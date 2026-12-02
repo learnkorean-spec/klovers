@@ -217,12 +217,15 @@ const KoreanPlacementPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { toast } = useToast();
 
   useSEO({
-    title: isAr ? "اختبار تحديد المستوى في اللغة الكورية" : "Korean Placement Test",
+    title: isAr ? "اختبار تحديد المستوى في اللغة الكورية" : isId ? "Tes Penempatan Bahasa Korea" : "Korean Placement Test",
     description: isAr
       ? "اختبار مجاني لتحديد المستوى في اللغة الكورية من كلوفرز: أسئلة قراءة بصيغ امتحان TOPIK تحدّد المستوى من تأسيس الهانغول حتى المستوى الرابع، مع ترشيح الدورة المناسبة."
+      : isId
+      ? "Ikuti tes penempatan bahasa Korea gratis dari Klovers. Temukan level TOPIK kamu dan dapatkan kelas yang paling cocok untuk perjalanan belajarmu."
       : "Take the free Klovers Korean placement test. Discover your TOPIK level and find the perfect course for your learning journey.",
     canonical: "https://kloversegy.com/placement-test",
   });
@@ -338,7 +341,7 @@ const KoreanPlacementPage = () => {
           setStep(Math.min(Math.max(d.step ?? 0, 0), EXAM_SECTIONS.length - 1));
           setStartedAt(d.startedAt ?? Date.now());
           setPhase("test");
-          toast({ title: isAr ? "تم استئناف الاختبار" : "Test resumed", description: isAr ? "استُعيد التقدّم السابق." : "Your previous progress has been restored." });
+          toast({ title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : "Test resumed", description: isAr ? "استُعيد التقدّم السابق." : isId ? "Progres sebelumnya telah dipulihkan." : "Your previous progress has been restored." });
         }
       }
     } catch { /* ignore */ }
@@ -514,9 +517,11 @@ const KoreanPlacementPage = () => {
       setSectionsSeen(parked.sectionsSeen);
       setPhase("result");
       toast({
-        title: isAr ? "حُفظت النتيجة" : "Your result is saved",
+        title: isAr ? "حُفظت النتيجة" : isId ? "Hasil tersimpan" : "Your result is saved",
         description: isAr
           ? "هذه نتيجة الاختبار الذي أُنجز للتو، وقد سُجّلت في الحساب."
+          : isId
+          ? "Ini hasil tes yang baru saja kamu selesaikan, sudah tersimpan di akunmu."
           : "This is the test you just took, now on your account.",
       });
     })();
@@ -637,14 +642,16 @@ const KoreanPlacementPage = () => {
       ? `أُنجز اختبار تحديد المستوى في اللغة الكورية من كلوفرز.\nالمستوى: ${info.labelAr}\nالاختبار متاح مجانًا: ${SITE_URL}/placement-test`
       : `I took the Klovers Korean Placement Test!\nMy level: ${info.labelEn}\nFind yours → ${SITE_URL}/placement-test`;
     navigator.clipboard.writeText(text)
-      .then(() => toast({ title: isAr ? "تم النسخ!" : "Copied to clipboard!", description: isAr ? "أصبحت مشاركة المستوى مع الأصدقاء متاحة." : "Share your level with friends." }))
-      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "يمكن نسخ الرابط لمشاركة النتيجة." : "Copy the link to share your result." }));
+      .then(() => toast({ title: isAr ? "تم النسخ!" : isId ? "Berhasil disalin!" : "Copied to clipboard!", description: isAr ? "أصبحت مشاركة المستوى مع الأصدقاء متاحة." : isId ? "Sekarang kamu bisa bagikan levelmu ke teman." : "Share your level with friends." }))
+      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "يمكن نسخ الرابط لمشاركة النتيجة." : isId ? "Salin link ini untuk membagikan hasilmu." : "Copy the link to share your result." }));
   };
 
   const handleWhatsAppEnroll = (res: ExamResult) => {
     const info = TOPIK_GRADES[res.grade];
     const text = encodeURIComponent(isAr
       ? `مرحبًا، أُنجز اختبار تحديد المستوى والنتيجة: ${info.labelAr}. ما خطوات الحجز؟`
+      : isId
+      ? `Halo, saya sudah menyelesaikan tes penempatan dan level saya: ${info.labelEn}. Bagaimana cara booking?`
       : `Hello! I finished the placement test and my level is: ${info.labelEn}. Can I book a place?`);
     trackAndOpenWhatsApp(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, { cta_label: "placement_enroll", metadata: { level: info.levelKey, score: res.score } });
   };
@@ -665,7 +672,7 @@ const KoreanPlacementPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-${res.grade}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل البطاقة!" : "Card downloaded!", description: isAr ? "يمكن مشاركة المستوى على مواقع التواصل." : "Share your level on social media." });
+    toast({ title: isAr ? "تم تحميل البطاقة!" : isId ? "Kartu berhasil diunduh!" : "Card downloaded!", description: isAr ? "يمكن مشاركة المستوى على مواقع التواصل." : isId ? "Bagikan levelmu di media sosial." : "Share your level on social media." });
   };
 
   const handleDownloadCertificate = (res: ExamResult) => {
@@ -685,12 +692,12 @@ const KoreanPlacementPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-certificate-${res.grade}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل الشهادة!" : "Certificate downloaded!", description: isAr ? "يمكن مشاركة الإنجاز على لينكدإن أو في السيرة الذاتية." : "Share your achievement on LinkedIn or CV." });
+    toast({ title: isAr ? "تم تحميل الشهادة!" : isId ? "Sertifikat berhasil diunduh!" : "Certificate downloaded!", description: isAr ? "يمكن مشاركة الإنجاز على لينكدإن أو في السيرة الذاتية." : isId ? "Bagikan pencapaianmu di LinkedIn atau CV." : "Share your achievement on LinkedIn or CV." });
   };
 
   const handleLeadSubmit = async () => {
     if (!leadName.trim() || !leadEmail.trim()) {
-      toast({ title: isAr ? "يُرجى إدخال الاسم والبريد الإلكتروني." : "Please enter your name and email.", variant: "destructive" }); return;
+      toast({ title: isAr ? "يُرجى إدخال الاسم والبريد الإلكتروني." : isId ? "Mohon masukkan nama dan email." : "Please enter your name and email.", variant: "destructive" }); return;
     }
     setLeadSaving(true);
     const levelKey = result ? TOPIK_GRADES[result.grade].levelKey : "";
@@ -705,7 +712,7 @@ const KoreanPlacementPage = () => {
     });
     setLeadSaving(false);
     if (error) {
-      toast({ title: isAr ? "تعذّر الحفظ. يُرجى المحاولة مرة أخرى." : "We could not save that. Please try again.", variant: "destructive" });
+      toast({ title: isAr ? "تعذّر الحفظ. يُرجى المحاولة مرة أخرى." : isId ? "Gagal menyimpan. Mohon coba lagi." : "We could not save that. Please try again.", variant: "destructive" });
       return;
     }
     setLeadSaved(true);
@@ -758,14 +765,14 @@ const KoreanPlacementPage = () => {
 
     setSavingExtras(false);
     if (error) {
-      toast({ variant: "destructive", title: isAr ? "لم يتم الحفظ" : "Could not save", description: isAr ? "يُرجى المحاولة مرة أخرى." : "Please try again." });
+      toast({ variant: "destructive", title: isAr ? "لم يتم الحفظ" : isId ? "Tidak tersimpan" : "Could not save", description: isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Mohon coba lagi." : "Please try again." });
       return;
     }
     if (!attemptId) setAttemptId(id);
     setExtrasSaved(true);
   };
 
-  const t = (ar: string, en: string) => (isAr ? ar : en);
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : en);
 
   // ---- question renderer ---------------------------------------------------
   const renderQuestion = (q: ExamQuestion) => (
@@ -823,10 +830,10 @@ const KoreanPlacementPage = () => {
   // ---- intro ---------------------------------------------------------------
   if (phase === "intro") {
     const FEATURES = [
-      { icon: Target, text: t("أسئلة بصيغ امتحان TOPIK الحقيقي", "Questions in the real TOPIK reading formats") },
-      { icon: Clock,  text: t("٥٢ سؤالًا، مع إمكانية الإنهاء مبكرًا", `${EXAM_MAX} questions, and you can finish early`) },
-      { icon: Save,   text: t("الإغلاق والعودة لاحقًا: التقدّم محفوظ", "Close it and come back, saved") },
-      { icon: Ban,    text: t("دون قاموس أو مترجم", "No dictionary, no translator") },
+      { icon: Target, text: t("أسئلة بصيغ امتحان TOPIK الحقيقي", "Questions in the real TOPIK reading formats", "Soal dengan format TOPIK asli") },
+      { icon: Clock,  text: t("٥٢ سؤالًا، مع إمكانية الإنهاء مبكرًا", `${EXAM_MAX} questions, and you can finish early`, `${EXAM_MAX} soal, bisa selesai lebih awal`) },
+      { icon: Save,   text: t("الإغلاق والعودة لاحقًا: التقدّم محفوظ", "Close it and come back, saved", "Tutup dan kembali lagi nanti, progres tersimpan") },
+      { icon: Ban,    text: t("دون قاموس أو مترجم", "No dictionary, no translator", "Tanpa kamus atau penerjemah") },
     ];
 
     return (
@@ -857,7 +864,7 @@ const KoreanPlacementPage = () => {
                   and nothing may push "Start the test" further down. */}
               <img
                 src="/assets/story/world-hangul-village.webp"
-                alt={isAr ? "قرية الهانغول، أول محطة في رحلة كلوفرز" : "Hangul Village, the first stop on the Klovers journey"}
+                alt={isAr ? "قرية الهانغول، أول محطة في رحلة كلوفرز" : isId ? "Desa Hangul, perhentian pertama dalam perjalanan Klovers" : "Hangul Village, the first stop on the Klovers journey"}
                 width={1600}
                 height={900}
                 decoding="async"
@@ -868,22 +875,24 @@ const KoreanPlacementPage = () => {
                 <div className="space-y-4 text-center">
                   <div className="inline-flex items-center gap-2 bg-klovers-yellow border border-charcoal/15 px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal">
                     <KloverIcon name="lightbulb-sprout" className="h-3.5 w-3.5" />
-                    {t("قرية الهانغول · مجاني ودون تسجيل", "Hangul Village · free, no sign-up")}
+                    {t("قرية الهانغول · مجاني ودون تسجيل", "Hangul Village · free, no sign-up", "Desa Hangul · gratis, tanpa pendaftaran")}
                   </div>
 
                   <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">
-                    {t("تحديد المستوى في اللغة الكورية", "Find your Korean level")}
+                    {t("تحديد المستوى في اللغة الكورية", "Find your Korean level", "Temukan level bahasa Koreamu")}
                   </h1>
 
                   {/* World mode: the test is the gate of Hangul Village. */}
                   <p className="text-sm font-semibold text-foreground max-w-md mx-auto leading-relaxed">
                     {t("عند بوابة قرية الهانغول، كلّ لافتة سؤال. ما يُقرأ منها يكشف أين تبدأ الرحلة.",
-                       "At the gate of Hangul Village, every signboard is a question. What you can read shows where your journey begins.")}
+                       "At the gate of Hangul Village, every signboard is a question. What you can read shows where your journey begins.",
+                       "Di gerbang Desa Hangul, setiap papan tanda adalah sebuah soal. Apa yang bisa kamu baca menunjukkan di mana perjalananmu dimulai.")}
                   </p>
 
                   <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
                     {t("أسئلة قراءة بصيغ امتحان TOPIK الحقيقي: اختبار واحد من ٥٢ سؤالًا، يبدأ بالأسهل ويغطّي المستويات من الأول إلى الرابع، ويمكن إنهاؤه في أي لحظة بعد أن تتجاوز الأسئلةُ المستوى الحالي.",
-                       `Reading questions in the real TOPIK formats. One test of ${EXAM_MAX} questions, easiest first, covering levels 1 to 4, and once the questions are past you, you can finish it yourself.`)}
+                       `Reading questions in the real TOPIK formats. One test of ${EXAM_MAX} questions, easiest first, covering levels 1 to 4, and once the questions are past you, you can finish it yourself.`,
+                       `Soal membaca dengan format TOPIK asli. Satu tes berisi ${EXAM_MAX} soal, dimulai dari yang termudah, mencakup level 1 sampai 4, dan begitu soal sudah melewati levelmu, kamu bisa mengakhirinya sendiri.`)}
                   </p>
                 </div>
 
@@ -891,7 +900,7 @@ const KoreanPlacementPage = () => {
                     named result is a clearer promise than "we'll tell you". */}
                 <div>
                   <p className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground text-center mb-3">
-                    {t("المستويات التي يقيسها هذا الاختبار", "THE LEVELS THIS TEST MEASURES")}
+                    {t("المستويات التي يقيسها هذا الاختبار", "THE LEVELS THIS TEST MEASURES", "LEVEL YANG DIUKUR TES INI")}
                   </p>
                   {/* Three across on a phone and five once there is room: five
                       cells at phone width leave each one too narrow for
@@ -912,7 +921,8 @@ const KoreanPlacementPage = () => {
                   </div>
                   <p className="text-[11px] text-muted-foreground text-center mt-2">
                     {t("الإجابة عمّا يمكن الإجابة عنه، والمجموع هو ما يحدّد المستوى، تمامًا كدرجات القطع في TOPIK نفسه. لا يوجد قسم يُنهي الاختبار فجأة.",
-                       "You answer what you can and your total decides the level, the way TOPIK's own cut scores work. No section ends the test on you.")}
+                       "You answer what you can and your total decides the level, the way TOPIK's own cut scores work. No section ends the test on you.",
+                       "Kamu menjawab apa yang kamu bisa, dan totalnya yang menentukan level, sama seperti cara skor batas TOPIK bekerja. Tidak ada bagian yang mengakhiri tes secara tiba-tiba.")}
                   </p>
                 </div>
 
@@ -938,11 +948,13 @@ const KoreanPlacementPage = () => {
                   >
                     <span className="block text-sm font-bold leading-snug">
                       {t("تسجيل الدخول أولًا لحفظ النتيجة",
-                         "Sign in first so your result is saved")}
+                         "Sign in first so your result is saved",
+                         "Masuk dulu agar hasilmu tersimpan")}
                     </span>
                     <span className="block text-xs text-muted-foreground leading-snug mt-0.5">
                       {t("يمكن البدء دون تسجيل، وسيظهر هذا الخيار مجددًا في النهاية.",
-                         "You can start without it, we'll ask again at the end.")}
+                         "You can start without it, we'll ask again at the end.",
+                         "Kamu bisa mulai tanpa masuk, kami akan tanya lagi di akhir.")}
                     </span>
                   </button>
                 )}
@@ -954,7 +966,7 @@ const KoreanPlacementPage = () => {
                     a competing option. */}
                 <div className="space-y-2.5 pt-1">
                   <Button size="lg" className="w-full font-semibold" onClick={startTest}>
-                    {t("بدء الاختبار", "Start the test")}
+                    {t("بدء الاختبار", "Start the test", "Mulai tes")}
                     <ArrowRight className={cn("h-4 w-4 ms-1.5", isAr && "rotate-180")} />
                   </Button>
 
@@ -965,11 +977,13 @@ const KoreanPlacementPage = () => {
                   >
                     <span className="block text-sm font-bold leading-snug">
                       {t("لا أستطيع قراءة الهانغول بعد: عرض مستواي",
-                         "I can't read Hangul yet, show me my level")}
+                         "I can't read Hangul yet, show me my level",
+                         "Saya belum bisa membaca Hangul, tunjukkan level saya")}
                     </span>
                     <span className="block text-xs text-muted-foreground leading-snug mt-0.5">
                       {t("دون أسئلة: انتقال مباشر إلى النتيجة.",
-                         "No questions, this takes you straight to your result.")}
+                         "No questions, this takes you straight to your result.",
+                         "Tanpa soal, langsung menuju hasilmu.")}
                     </span>
                   </button>
                 </div>
@@ -1009,7 +1023,7 @@ const KoreanPlacementPage = () => {
               </p>
               <div className="rounded-xl border border-primary/30 bg-primary/5 p-6 text-center space-y-2">
                 <BrandIcon name={GRADE_ICON[result.grade]} className="h-12 w-12 mx-auto" eager />
-                <p className="text-sm text-muted-foreground">{t("المستوى:", "Your level")}</p>
+                <p className="text-sm text-muted-foreground">{t("المستوى:", "Your level", "Levelmu")}</p>
                 <p className="text-3xl font-bold" dir="ltr">{info.labelKo}</p>
                 <p className="text-sm font-medium">{isAr ? info.labelAr : info.labelEn}</p>
                 <p className="text-sm text-muted-foreground">{isAr ? info.noteAr : info.noteEn}</p>
@@ -1020,11 +1034,11 @@ const KoreanPlacementPage = () => {
                   information, and her grade note already says what happened. */}
               {result.attempted > 0 && (
                 <div>
-                  <p className="text-sm font-semibold mb-2">{t("تفصيل الإجابات", "Answer breakdown")}</p>
+                  <p className="text-sm font-semibold mb-2">{t("تفصيل الإجابات", "Answer breakdown", "Rincian jawaban")}</p>
                   {/* Out of what she was asked, never out of 52. Nobody should be
                       told they got wrong a question they never saw. */}
                   <div className="flex items-center justify-between rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm mb-1.5">
-                    <span className="font-semibold">{t("المجموع", "Total")}</span>
+                    <span className="font-semibold">{t("المجموع", "Total", "Total")}</span>
                     <Badge dir="ltr">{isAr ? toArabicDigits(`${result.score} / ${result.attempted}`) : `${result.score} / ${result.attempted}`}</Badge>
                   </div>
                   <div className="space-y-1.5">
@@ -1038,12 +1052,14 @@ const KoreanPlacementPage = () => {
                   {result.stoppedEarly && (
                     <p className="text-xs text-muted-foreground mt-2">
                       {t("انتهى الاختبار هنا باختيارك، وحُسب هذا المستوى من الأقسام التي أُجيب عنها فعلًا.",
-                         "You chose to finish here, and this level is worked out from the sections you actually answered.")}
+                         "You chose to finish here, and this level is worked out from the sections you actually answered.",
+                         "Kamu memilih untuk berhenti di sini, dan level ini dihitung dari bagian-bagian yang benar-benar kamu jawab.")}
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground mt-2">
                     {t("تحدّد المستوى من مجموع الدرجات في الأقسام المعروضة، بالطريقة نفسها التي يقارن بها TOPIK المجموعَ بدرجة القطع.",
-                       "Your level comes from your total across the sections you were shown, the same way TOPIK measures a total against a cut score.")}
+                       "Your level comes from your total across the sections you were shown, the same way TOPIK measures a total against a cut score.",
+                       "Levelmu didapat dari totalmu di seluruh bagian yang ditampilkan, sama seperti cara TOPIK membandingkan total dengan skor batas.")}
                   </p>
                 </div>
               )}
@@ -1075,16 +1091,17 @@ const KoreanPlacementPage = () => {
                   <div>
                     <p className="font-semibold text-sm flex items-center gap-2">
                       <Save className="h-4 w-4" />
-                      {t("حفظ النتيجة", "Save your result")}
+                      {t("حفظ النتيجة", "Save your result", "Simpan hasilmu")}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {t("بعد تسجيل الدخول تُحفظ هذه الإجابات في الحساب مباشرة، ويصبح اختيار موعد المجموعة متاحًا. ودون ذلك لا تُسجَّل هذه النتيجة لدينا.",
-                         "Sign in and the answers you just gave are saved to your account, so you can pick your group time. Without it, this result is not recorded.")}
+                         "Sign in and the answers you just gave are saved to your account, so you can pick your group time. Without it, this result is not recorded.",
+                         "Masuk, dan jawaban yang baru saja kamu berikan akan tersimpan di akunmu, sehingga kamu bisa memilih waktu kelompokmu. Tanpa itu, hasil ini tidak tercatat.")}
                     </p>
                   </div>
                   <Button className="w-full" size="sm"
                     onClick={() => navigate(`/login?redirect=${encodeURIComponent("/placement-test")}`)}>
-                    {t("تسجيل الدخول وحفظ النتيجة", "Sign in and save my result")}
+                    {t("تسجيل الدخول وحفظ النتيجة", "Sign in and save my result", "Masuk dan simpan hasil saya")}
                   </Button>
                 </div>
               )}
@@ -1096,26 +1113,28 @@ const KoreanPlacementPage = () => {
                   {leadSaved ? (
                     <div className="text-center py-2 space-y-2">
                       <CheckCircle className="h-9 w-9 fill-klovers-green text-charcoal mx-auto" />
-                      <p className="font-semibold text-sm">{t("ستصل الخطة قريبًا.", "We'll send your plan shortly!")}</p>
+                      <p className="font-semibold text-sm">{t("ستصل الخطة قريبًا.", "We'll send your plan shortly!", "Rencanamu akan segera kami kirim!")}</p>
                     </div>
                   ) : (
                     <>
                       <div>
                         <p className="font-semibold text-sm">
-                          {t("إنشاء الحساب ليس مناسبًا الآن؟", "Not ready to make an account?")}
+                          {t("إنشاء الحساب ليس مناسبًا الآن؟", "Not ready to make an account?", "Belum siap membuat akun?")}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {isAr
                             ? `يكفي ترك الاسم والبريد الإلكتروني لتصل خطة مخصّصة لمستوى ${info.labelAr}. (الإجابات نفسها لن تُحفظ.)`
+                            : isId
+                            ? `Cukup tinggalkan nama dan email, dan kami akan kirimkan rencana belajar untuk level ${info.labelEn}. (Jawabanmu sendiri tidak disimpan.)`
                             : `Leave your name and email and we'll send a plan built for ${info.labelEn}. (Your answers themselves are not saved.)`}
                         </p>
                       </div>
                       <div className="grid sm:grid-cols-2 gap-2">
-                        <Input placeholder={t("الاسم", "Your name")} value={leadName} onChange={e => setLeadName(e.target.value)} />
-                        <Input placeholder={t("البريد الإلكتروني", "Your email")} type="email" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} />
+                        <Input placeholder={t("الاسم", "Your name", "Nama kamu")} value={leadName} onChange={e => setLeadName(e.target.value)} />
+                        <Input placeholder={t("البريد الإلكتروني", "Your email", "Email kamu")} type="email" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} />
                       </div>
                       <Button className="w-full" size="sm" onClick={handleLeadSubmit} disabled={leadSaving}>
-                        {leadSaving ? t("جارٍ الإرسال...", "Sending…") : t("إرسال الخطة", "Send me the plan")}
+                        {leadSaving ? t("جارٍ الإرسال...", "Sending…", "Mengirim...") : t("إرسال الخطة", "Send me the plan", "Kirim rencana belajar")}
                       </Button>
                     </>
                   )}
@@ -1134,52 +1153,53 @@ const KoreanPlacementPage = () => {
                 {userId && (
                   <Button size="sm" onClick={() => navigate("/dashboard/schedule")}
                     className="flex-1 min-w-[9rem] font-semibold">
-                    {t("اختيار موعد المجموعة", "Pick your group time")}
+                    {t("اختيار موعد المجموعة", "Pick your group time", "Pilih waktu kelompokmu")}
                   </Button>
                 )}
                 <Button size="sm" variant={userId ? "outline" : "default"} onClick={() => navigate("/free-trial")}
                   className="flex-1 min-w-[9rem] font-semibold">
-                  {t("حجز الحصة التجريبية المجانية", "Book My Free Trial")}
+                  {t("حجز الحصة التجريبية المجانية", "Book My Free Trial", "Pesan Kelas Gratis Saya")}
                 </Button>
                 <Button size="sm" variant="outline" className="flex-1 min-w-[9rem]" onClick={() => handleWhatsAppEnroll(result)}>
-                  {t("التواصل عبر واتساب", "WhatsApp us")}
+                  {t("التواصل عبر واتساب", "WhatsApp us", "Hubungi kami di WhatsApp")}
                 </Button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {SHOW_RESULT_SHARING && (
                   <>
                     <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleDownloadCard(result)}>
-                      <Download className="h-3.5 w-3.5" /> {t("بطاقة", "Card")}
+                      <Download className="h-3.5 w-3.5" /> {t("بطاقة", "Card", "Kartu")}
                     </Button>
                     <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleDownloadCertificate(result)}>
-                      <Download className="h-3.5 w-3.5" /> {t("شهادة", "Certificate")}
+                      <Download className="h-3.5 w-3.5" /> {t("شهادة", "Certificate", "Sertifikat")}
                     </Button>
                     <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleShare(result)}>
-                      <Share2 className="h-3.5 w-3.5" /> {t("مشاركة", "Share")}
+                      <Share2 className="h-3.5 w-3.5" /> {t("مشاركة", "Share", "Bagikan")}
                     </Button>
                   </>
                 )}
                 <Button variant="ghost" size="sm" className="flex-1 text-xs gap-1.5" onClick={handleRetake}>
-                  <RefreshCw className="h-3.5 w-3.5" /> {t("إعادة الاختبار", "Retake")}
+                  <RefreshCw className="h-3.5 w-3.5" /> {t("إعادة الاختبار", "Retake", "Ulangi tes")}
                 </Button>
               </div>
 
               {userId && !extrasSaved && (
                 <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm space-y-2">
                   <p className="font-semibold flex items-center gap-2"><PenLine className="h-4 w-4" />
-                    {t("تقييم أدق؟", "Want a sharper placement?")}</p>
+                    {t("تقييم أدق؟", "Want a sharper placement?", "Ingin penempatan yang lebih akurat?")}</p>
                   <p className="text-muted-foreground">
                     {t("إضافة عيّنة كتابة وتسجيل صوتي قصير تراجعهما المعلّمة قبل أول حصة. خطوة اختيارية تمامًا.",
-                       "Add a short writing sample and a voice recording for your teacher to review before your first class. Entirely optional.")}
+                       "Add a short writing sample and a voice recording for your teacher to review before your first class. Entirely optional.",
+                       "Tambahkan contoh tulisan singkat dan rekaman suara untuk ditinjau gurumu sebelum kelas pertamamu. Sepenuhnya opsional.")}
                   </p>
                   <Button size="sm" variant="outline" onClick={() => setPhase("extras")}>
-                    {t("إضافة الكتابة والصوت", "Add writing and voice")}
+                    {t("إضافة الكتابة والصوت", "Add writing and voice", "Tambahkan tulisan dan suara")}
                   </Button>
                 </div>
               )}
               {extrasSaved && (
                 <p className="text-sm text-charcoal dark:text-foreground bg-klovers-green/15 border border-klovers-green rounded-lg p-3">
-                  {t("حُفظت للمعلّمة. شكرًا.", "Saved for your teacher. Thank you!")}
+                  {t("حُفظت للمعلّمة. شكرًا.", "Saved for your teacher. Thank you!", "Tersimpan untuk gurumu. Terima kasih!")}
                 </p>
               )}
             </CardContent>
@@ -1199,9 +1219,9 @@ const KoreanPlacementPage = () => {
           <div ref={topRef} />
           <Card dir={isAr ? "rtl" : "ltr"}>
             <CardContent className="pt-6 space-y-5">
-              <h2 className="text-lg font-bold">{t("الكتابة والصوت للمعلّمة", "Writing and voice: for your teacher")}</h2>
+              <h2 className="text-lg font-bold">{t("الكتابة والصوت للمعلّمة", "Writing and voice: for your teacher", "Tulisan dan suara: untuk gurumu")}</h2>
               <p className="text-sm text-muted-foreground">
-                {t("لا يوجد تصحيح آلي هنا؛ المعلّمة هي من تراجع.", "Nothing here is auto-graded. Your teacher reviews it.")}
+                {t("لا يوجد تصحيح آلي هنا؛ المعلّمة هي من تراجع.", "Nothing here is auto-graded. Your teacher reviews it.", "Tidak ada penilaian otomatis di sini. Gurumu yang akan meninjaunya.")}
               </p>
 
               {SEJONG1_WRITING.map((p) => (
@@ -1230,19 +1250,19 @@ const KoreanPlacementPage = () => {
                         <Button type="button" size="sm" variant={recorded ? "outline" : "default"}
                           onClick={() => startRecording(p.id)} disabled={recordingId !== null}>
                           {recorded ? <RotateCcw className="h-3.5 w-3.5 me-1.5" /> : <Mic className="h-3.5 w-3.5 me-1.5" />}
-                          {recorded ? t("إعادة التسجيل", "Re-record") : t("تسجيل", "Record")}
+                          {recorded ? t("إعادة التسجيل", "Re-record", "Rekam ulang") : t("تسجيل", "Record", "Rekam")}
                         </Button>
                       ) : (
                         <Button type="button" size="sm" variant="destructive" onClick={stopRecording}>
-                          <Square className="h-3.5 w-3.5 me-1.5" /> {t("إيقاف", "Stop")}
+                          <Square className="h-3.5 w-3.5 me-1.5" /> {t("إيقاف", "Stop", "Berhenti")}
                         </Button>
                       )}
                       {recorded && !isRec && (
                         <Button type="button" size="sm" variant="ghost" onClick={() => playBack(p.id)}>
-                          <Play className="h-3.5 w-3.5 me-1.5" /> {t("تشغيل", "Play")}
+                          <Play className="h-3.5 w-3.5 me-1.5" /> {t("تشغيل", "Play", "Putar")}
                         </Button>
                       )}
-                      {recorded && <Badge variant="secondary" className="self-center">{t("مُسجَّل", "Recorded")}</Badge>}
+                      {recorded && <Badge variant="secondary" className="self-center">{t("مُسجَّل", "Recorded", "Terekam")}</Badge>}
                     </div>
                   </div>
                 );
@@ -1251,9 +1271,9 @@ const KoreanPlacementPage = () => {
               <div className="flex gap-2">
                 <Button onClick={saveExtras} disabled={savingExtras || recordingId !== null}>
                   {savingExtras && <Loader2 className="h-4 w-4 me-1.5 animate-spin" />}
-                  {t("الحفظ للمعلّمة", "Save for my teacher")}
+                  {t("الحفظ للمعلّمة", "Save for my teacher", "Simpan untuk guru saya")}
                 </Button>
-                <Button variant="ghost" onClick={() => setPhase("result")}>{t("العودة إلى النتيجة", "Back to result")}</Button>
+                <Button variant="ghost" onClick={() => setPhase("result")}>{t("العودة إلى النتيجة", "Back to result", "Kembali ke hasil")}</Button>
               </div>
             </CardContent>
           </Card>
@@ -1283,15 +1303,16 @@ const KoreanPlacementPage = () => {
 
         <div dir={isAr ? "rtl" : "ltr"} className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-semibold">{t("اختبار تحديد المستوى", "Korean Placement Test")}</span>
+            <span className="font-semibold">{t("اختبار تحديد المستوى", "Korean Placement Test", "Tes Penempatan Bahasa Korea")}</span>
             <span className="text-muted-foreground">
-              {t(`القسم ${toArabicDigits(step + 1)} من ${toArabicDigits(totalSteps)}`, `Section ${step + 1} of ${totalSteps}`)}
+              {t(`القسم ${toArabicDigits(step + 1)} من ${toArabicDigits(totalSteps)}`, `Section ${step + 1} of ${totalSteps}`, `Bagian ${step + 1} dari ${totalSteps}`)}
             </span>
           </div>
           <Progress value={sectionQuestions.length ? (answeredHere / sectionQuestions.length) * 100 : 0} />
           <p className="text-xs text-muted-foreground">
             {t(`أُجيب عن ${toArabicDigits(answeredHere)} من ${toArabicDigits(sectionQuestions.length)} في هذا القسم`,
-               `${answeredHere} of ${sectionQuestions.length} answered in this section`)}
+               `${answeredHere} of ${sectionQuestions.length} answered in this section`,
+               `${answeredHere} dari ${sectionQuestions.length} terjawab di bagian ini`)}
           </p>
         </div>
 
@@ -1308,7 +1329,8 @@ const KoreanPlacementPage = () => {
             {step === 0 && (
               <p className="text-sm">
                 {t("الإجابة عمّا يمكن الإجابة عنه. لا يوقف أي قسم الاختبار، وبدءًا من القسم الثالث يصبح قرار المتابعة أو التوقف اختياريًا.",
-                   "Answer what you can. No section stops the test, and from the third section onward it is you who decides whether to carry on.")}
+                   "Answer what you can. No section stops the test, and from the third section onward it is you who decides whether to carry on.",
+                   "Jawablah apa yang kamu bisa. Tidak ada bagian yang menghentikan tes, dan mulai dari bagian ketiga, kamu sendiri yang memutuskan untuk melanjutkan atau tidak.")}
               </p>
             )}
 
@@ -1318,10 +1340,11 @@ const KoreanPlacementPage = () => {
               <div className="rounded-lg border border-dashed border-border bg-muted/30 p-3 space-y-2">
                 <p className="text-sm text-muted-foreground">
                   {t("قراءة الحروف الكورية غير ممكنة بعد؟ هذا ليس رسوبًا، بل هو بالضبط المستوى الذي نبدأ منه.",
-                     "Cannot read the Korean alphabet yet? That is not a fail, it is exactly where we start.")}
+                     "Cannot read the Korean alphabet yet? That is not a fail, it is exactly where we start.",
+                     "Belum bisa membaca huruf Korea? Itu bukan kegagalan, itu justru titik awal kita.")}
                 </p>
                 <Button type="button" variant="outline" size="sm" onClick={handleCannotReadHangul}>
-                  {t("لا أستطيع قراءة الهانغول بعد: عرض مستواي", "I cannot read Hangul yet, show my level")}
+                  {t("لا أستطيع قراءة الهانغول بعد: عرض مستواي", "I cannot read Hangul yet, show my level", "Saya belum bisa membaca Hangul, tunjukkan level saya")}
                 </Button>
               </div>
             )}
@@ -1335,7 +1358,7 @@ const KoreanPlacementPage = () => {
             disabled={step === 0}
           >
             <ArrowLeft className={cn("h-4 w-4 me-1.5", isAr && "rotate-180")} />
-            {t("السابق", "Back")}
+            {t("السابق", "Back", "Kembali")}
           </Button>
           <div className="flex flex-wrap items-center justify-end gap-2">
             {/* Ghost and muted, sitting next to the primary rather than against
@@ -1343,11 +1366,11 @@ const KoreanPlacementPage = () => {
                 page is asking her to make. */}
             {section.mayStopAfter && (
               <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => stopHere(section.id)}>
-                {t("هذا أقصى ما أستطيع: عرض مستواي", "That's as far as I can go, show me my level")}
+                {t("هذا أقصى ما أستطيع: عرض مستواي", "That's as far as I can go, show me my level", "Ini batas kemampuan saya, tunjukkan level saya")}
               </Button>
             )}
             <Button onClick={nextSection}>
-              {step === totalSteps - 1 ? t("إنهاء الاختبار", "Finish") : t("التالي", "Next")}
+              {step === totalSteps - 1 ? t("إنهاء الاختبار", "Finish", "Selesai") : t("التالي", "Next", "Lanjut")}
               <ArrowRight className={cn("h-4 w-4 ms-1.5", isAr && "rotate-180")} />
             </Button>
           </div>
