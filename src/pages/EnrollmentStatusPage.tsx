@@ -14,8 +14,10 @@ const CheckIcon = () => (
 interface Step {
   label: string;
   labelAr: string;
+  labelId: string;
   detail: string;
   detailAr: string;
+  detailId: string;
   done: boolean;
   active: boolean;
 }
@@ -37,7 +39,7 @@ export default function EnrollmentStatusPage() {
   const navigate = useNavigate();
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [loading, setLoading] = useState(true);
-  const [lang, setLang] = useState<"ar" | "en">("ar");
+  const [lang, setLang] = useState<"ar" | "en" | "id">("ar");
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data: { user } }) => {
@@ -49,6 +51,7 @@ export default function EnrollmentStatusPage() {
         .eq("user_id", user.id)
         .maybeSingle();
       if (profile?.language === "en") setLang("en");
+      else if (profile?.language === "id") setLang("id");
 
       const { data } = await supabase
         .from("enrollments")
@@ -64,50 +67,63 @@ export default function EnrollmentStatusPage() {
   }, [navigate]);
 
   const isAr = lang === "ar";
+  const isId = lang === "id";
   const waUrl = "https://wa.me/201010003084";
 
   const steps: Step[] = enrollment ? [
     {
       label: "Payment received",
       labelAr: "تم استلام الدفع",
+      labelId: "Pembayaran diterima",
       detail: "Your seat is reserved.",
       detailAr: "مقعدك محجوز.",
+      detailId: "Kursimu sudah dipesan.",
       done: enrollment.payment_status === "PAID",
       active: enrollment.payment_status !== "PAID",
     },
     {
       label: "Group forming",
       labelAr: "تشكيل المجموعة",
+      labelId: "Pembentukan kelompok",
       detail: "We're matching you with the right group: 2–5 business days.",
       detailAr: "نقوم بمطابقتك مع المجموعة المناسبة: من 2 إلى 5 أيام عمل.",
+      detailId: "Kami sedang mencocokkanmu dengan kelompok yang tepat: 2 sampai 5 hari kerja.",
       done: !!enrollment.matched_at,
       active: enrollment.payment_status === "PAID" && !enrollment.matched_at,
     },
     {
       label: "Enrollment approved",
       labelAr: "تمت الموافقة على التسجيل",
+      labelId: "Pendaftaran disetujui",
       detail: "Your account is activated and classes are scheduled.",
       detailAr: "تم تفعيل حسابك وجدولة الحصص.",
+      detailId: "Akunmu sudah aktif dan jadwal kelas sudah diatur.",
       done: enrollment.approval_status === "APPROVED",
       active: !!enrollment.matched_at && enrollment.approval_status !== "APPROVED",
     },
     {
       label: "Class link sent",
       labelAr: "تم إرسال رابط الحصة",
+      labelId: "Tautan kelas sudah dikirim",
       detail: "Check your inbox, your meeting link is waiting.",
       detailAr: "تحقق من بريدك الإلكتروني، رابط الاجتماع في انتظارك.",
+      detailId: "Cek kotak masukmu, tautan kelasmu sudah menunggu.",
       done: !!enrollment.class_link_sent_at,
       active: enrollment.approval_status === "APPROVED" && !enrollment.class_link_sent_at,
     },
     {
       label: "First class",
       labelAr: "الحصة الأولى",
+      labelId: "Kelas pertama",
       detail: enrollment.first_class_date
         ? new Date(enrollment.first_class_date).toLocaleString("en-GB", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " (Cairo)"
         : "Date will be confirmed once your group is ready.",
       detailAr: enrollment.first_class_date
         ? new Date(enrollment.first_class_date).toLocaleString("ar-EG", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " (القاهرة)"
         : "سيتم تأكيد الموعد بمجرد اكتمال مجموعتك.",
+      detailId: enrollment.first_class_date
+        ? new Date(enrollment.first_class_date).toLocaleString("id-ID", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " (Kairo)"
+        : "Tanggal akan dikonfirmasi setelah kelompokmu siap.",
       done: !!(enrollment.first_class_date && new Date(enrollment.first_class_date) < new Date()),
       active: !!enrollment.class_link_sent_at && !enrollment.first_class_date,
     },
@@ -121,28 +137,28 @@ export default function EnrollmentStatusPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-lg space-y-6">
           <div className="text-center space-y-1">
-            <h1 className="text-2xl font-bold">{isAr ? "حالة تسجيلك" : "Your Enrollment Status"}</h1>
+            <h1 className="text-2xl font-bold">{isAr ? "حالة تسجيلك" : isId ? "Status Pendaftaranmu" : "Your Enrollment Status"}</h1>
             <p className="text-muted-foreground text-sm">
-              {isAr ? "متابعة الرحلة مع كلوفرز" : "Track your Klovers journey"}
+              {isAr ? "متابعة الرحلة مع كلوفرز" : isId ? "Pantau perjalananmu bersama Klovers" : "Track your Klovers journey"}
             </p>
           </div>
 
           {loading && (
             <Card><CardContent className="py-8 text-center text-muted-foreground">
-              {isAr ? "جاري التحميل…" : "Loading…"}
+              {isAr ? "جاري التحميل…" : isId ? "Memuat…" : "Loading…"}
             </CardContent></Card>
           )}
 
           {!loading && !enrollment && (
             <Card><CardContent className="py-8 text-center space-y-4">
-              <p className="text-muted-foreground">{isAr ? "لا يوجد تسجيل نشط." : "No active enrollment found."}</p>
-              <Button onClick={() => navigate("/enroll")}>{isAr ? "التسجيل الآن" : "Enroll Now"}</Button>
+              <p className="text-muted-foreground">{isAr ? "لا يوجد تسجيل نشط." : isId ? "Tidak ada pendaftaran aktif." : "No active enrollment found."}</p>
+              <Button onClick={() => navigate("/enroll")}>{isAr ? "التسجيل الآن" : isId ? "Daftar Sekarang" : "Enroll Now"}</Button>
             </CardContent></Card>
           )}
 
           {!loading && enrollment && (
             <Card>
-              <CardHeader><CardTitle className="text-base">{isAr ? "مراحل التسجيل" : "Enrollment Steps"}</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">{isAr ? "مراحل التسجيل" : isId ? "Tahapan Pendaftaran" : "Enrollment Steps"}</CardTitle></CardHeader>
               <CardContent>
                 <ol className="space-y-4">
                   {steps.map((step, i) => (
@@ -153,10 +169,10 @@ export default function EnrollmentStatusPage() {
                       </div>
                       <div>
                         <p className={`font-semibold text-sm ${step.done ? "text-foreground" : step.active ? "text-foreground" : "text-muted-foreground"}`}>
-                          {isAr ? step.labelAr : step.label}
-                          {step.active && <span className="ms-2 text-xs font-normal text-muted-foreground">{isAr ? "المرحلة الحالية" : "Current step"}</span>}
+                          {isAr ? step.labelAr : isId ? step.labelId : step.label}
+                          {step.active && <span className="ms-2 text-xs font-normal text-muted-foreground">{isAr ? "المرحلة الحالية" : isId ? "Tahap saat ini" : "Current step"}</span>}
                         </p>
-                        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? step.detailAr : step.detail}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? step.detailAr : isId ? step.detailId : step.detail}</p>
                       </div>
                     </li>
                   ))}
@@ -165,7 +181,7 @@ export default function EnrollmentStatusPage() {
                 {activeIdx !== -1 && (
                   <div className="mt-6 p-3 bg-muted border border-border rounded-lg text-sm text-center">
                     <p className="text-foreground">
-                      {isAr ? "هل من سؤال؟ يمكن التواصل مباشرة." : "Have a question? We're here."}
+                      {isAr ? "هل من سؤال؟ يمكن التواصل مباشرة." : isId ? "Ada pertanyaan? Kami siap membantu." : "Have a question? We're here."}
                     </p>
                     <a href={waUrl} className="inline-block mt-2 bg-primary text-primary-foreground px-4 py-1.5 rounded-lg text-xs font-semibold no-underline">
                       {isAr ? "واتساب" : "WhatsApp"}
@@ -175,7 +191,7 @@ export default function EnrollmentStatusPage() {
 
                 <div className="mt-4 text-center">
                   <Button variant="outline" size="sm" onClick={() => navigate("/dashboard")}>
-                    {isAr ? "لوحة الطالب" : "Student Dashboard"}
+                    {isAr ? "لوحة الطالب" : isId ? "Dasbor Siswa" : "Student Dashboard"}
                   </Button>
                 </div>
               </CardContent>
