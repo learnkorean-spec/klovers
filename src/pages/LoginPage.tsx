@@ -14,7 +14,7 @@ import { safeRedirect, withRedirect } from "@/lib/authRedirect";
 import { withTimeout, isServiceOutage } from "@/lib/withTimeout";
 
 const LoginPage = () => {
-  useSEO({ title: document.documentElement.lang === "ar" ? "تسجيل الدخول | كلوفرز" : "Login | Klovers", description: document.documentElement.lang === "ar" ? "تسجيل الدخول إلى حساب كلوفرز للوصول إلى الدروس ولوحة الطالب." : "Sign in to your Klovers account to access your Korean lessons, progress tracker, and student dashboard.", noindex: true });
+  useSEO({ title: document.documentElement.lang === "ar" ? "تسجيل الدخول | كلوفرز" : document.documentElement.lang === "id" ? "Masuk | Klovers" : "Login | Klovers", description: document.documentElement.lang === "ar" ? "تسجيل الدخول إلى حساب كلوفرز للوصول إلى الدروس ولوحة الطالب." : document.documentElement.lang === "id" ? "Masuk ke akun Klovers-mu untuk mengakses pelajaran bahasa Korea, pelacak progres, dan dashboard siswa." : "Sign in to your Klovers account to access your Korean lessons, progress tracker, and student dashboard.", noindex: true });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -24,6 +24,7 @@ const LoginPage = () => {
   const redirectTo = safeRedirect(searchParams.get("redirect"));
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   // If user is already authenticated (e.g. returning from OAuth), redirect immediately
   useEffect(() => {
@@ -184,16 +185,16 @@ const LoginPage = () => {
       if (error) {
         localStorage.removeItem("enroll_redirect");
         toast({
-          title: isAr ? "تسجيل الدخول عبر Google غير متاح" : "Google sign-in unavailable",
-          description: isAr ? "يرجى استخدام البريد الإلكتروني وكلمة المرور، أو التواصل مع الدعم." : "Please use email and password to log in, or contact support.",
+          title: isAr ? "تسجيل الدخول عبر Google غير متاح" : isId ? "Masuk dengan Google tidak tersedia" : "Google sign-in unavailable",
+          description: isAr ? "يرجى استخدام البريد الإلكتروني وكلمة المرور، أو التواصل مع الدعم." : isId ? "Gunakan email dan kata sandi untuk masuk, atau hubungi dukungan." : "Please use email and password to log in, or contact support.",
           variant: "destructive",
         });
       }
     } catch {
       localStorage.removeItem("enroll_redirect");
       toast({
-        title: isAr ? "فشل تسجيل الدخول" : "Sign-in failed",
-        description: isAr ? "يرجى استخدام البريد الإلكتروني وكلمة المرور." : "Please use email and password to log in.",
+        title: isAr ? "فشل تسجيل الدخول" : isId ? "Gagal masuk" : "Sign-in failed",
+        description: isAr ? "يرجى استخدام البريد الإلكتروني وكلمة المرور." : isId ? "Gunakan email dan kata sandi untuk masuk." : "Please use email and password to log in.",
         variant: "destructive",
       });
     }
@@ -210,7 +211,7 @@ const LoginPage = () => {
         <figure className="relative overflow-hidden rounded-3xl border border-border bg-charcoal shadow-sm">
           <img
             src="/assets/cluby/picnic.webp"
-            alt={isAr ? "آدم ولينا وأصدقاؤهما وكلوبي في نزهة على نهر الهان" : "Adam, Lina, their classmates and Cluby having a picnic by the Han river"}
+            alt={isAr ? "آدم ولينا وأصدقاؤهما وكلوبي في نزهة على نهر الهان" : isId ? "Adam, Lina, teman-teman mereka, dan Cluby sedang piknik di tepi Sungai Han" : "Adam, Lina, their classmates and Cluby having a picnic by the Han river"}
             width={1600}
             height={900}
             decoding="async"
@@ -218,10 +219,10 @@ const LoginPage = () => {
           />
           <figcaption className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-transparent p-6 pt-20 text-start lg:block">
             <span className="block font-display text-2xl font-extrabold leading-tight text-ivory">
-              {isAr ? "أهلًا بالعودة." : "Welcome back."}
+              {isAr ? "أهلًا بالعودة." : isId ? "Selamat datang kembali." : "Welcome back."}
             </span>
             <span className="mt-1 block text-sm text-ivory/80">
-              {isAr ? "كل شيء محفوظ، والرحلة تُستأنف من حيث توقفت." : "Everything is saved. The journey picks up where it paused."}
+              {isAr ? "كل شيء محفوظ، والرحلة تُستأنف من حيث توقفت." : isId ? "Semuanya tersimpan, perjalananmu dilanjutkan dari tempat terakhir kamu berhenti." : "Everything is saved. The journey picks up where it paused."}
             </span>
             <span className="mt-2 block text-xs font-semibold text-ivory/70">
               {trustCopy(language).ratingShort}
@@ -240,7 +241,7 @@ const LoginPage = () => {
             <CardTitle className="text-2xl">{t("auth.logIn")}</CardTitle>
             {/* One welcome per screen: from lg up the story panel's caption
                 says it, so this line shows only below lg. */}
-            <p className="text-sm text-muted-foreground mt-1 lg:hidden">{isAr ? "مرحبًا بالعودة، والتقدّم محفوظ." : "Welcome back, your progress is waiting for you."}</p>
+            <p className="text-sm text-muted-foreground mt-1 lg:hidden">{isAr ? "مرحبًا بالعودة، والتقدّم محفوظ." : isId ? "Selamat datang kembali, progresmu sudah menunggu." : "Welcome back, your progress is waiting for you."}</p>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleLogin} className="space-y-4">
