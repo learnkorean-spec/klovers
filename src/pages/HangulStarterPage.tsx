@@ -69,14 +69,14 @@ const COMPOUND_VOWELS: LetterRow[] = [
 ];
 
 /** The rules page at the end of the printed sheet. */
-const RULES: { en: string; ar: string; ex: string }[] = [
-  { en: "Every syllable is one block: a consonant, a vowel, and sometimes a final consonant.", ar: "كل مقطع مربع واحد: حرف ساكن وحرف مدّ، وأحيانًا حرف ساكن أخير.", ex: "가 · 한 · 국" },
-  { en: "Read a block left to right, then top to bottom.", ar: "يُقرأ المربع من اليسار إلى اليمين، ثم من أعلى إلى أسفل.", ex: "한 = ㅎ → ㅏ → ㄴ" },
-  { en: "Tall vowels sit to the right of the consonant; flat vowels sit under it.", ar: "حروف المدّ الطويلة تُكتب يمين الحرف الساكن، والمسطّحة تُكتب تحته.", ex: "가 · 거 · 고 · 구" },
-  { en: "No block starts with a vowel alone: a silent ㅇ holds its place.", ar: "لا يبدأ المربع بحرف مدّ وحده، بل يسبقه ㅇ صامت.", ex: "아 · 오 · 이" },
-  { en: "At the end of a block, ㅇ is no longer silent: it sounds \"ng\".", ar: "في آخر المربع لا يكون ㅇ صامتًا، بل يعطي المقطع صوتًا أنفيًا.", ex: "강 · 방 · 공" },
-  { en: "A final consonant is pronounced with only seven sounds: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.", ar: "الحرف الأخير يُنطق بسبعة أصوات فقط: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.", ex: "옷 → [옫] · 부엌 → [부억]" },
-  { en: "Write each letter top to bottom, left to right.", ar: "يُكتب كل حرف من أعلى إلى أسفل، ومن اليسار إلى اليمين.", ex: "ㄱ · ㅏ · 가" },
+const RULES: { en: string; ar: string; id: string; ex: string }[] = [
+  { en: "Every syllable is one block: a consonant, a vowel, and sometimes a final consonant.", ar: "كل مقطع مربع واحد: حرف ساكن وحرف مدّ، وأحيانًا حرف ساكن أخير.", id: "Setiap suku kata adalah satu blok: satu konsonan, satu vokal, dan kadang konsonan penutup.", ex: "가 · 한 · 국" },
+  { en: "Read a block left to right, then top to bottom.", ar: "يُقرأ المربع من اليسار إلى اليمين، ثم من أعلى إلى أسفل.", id: "Blok dibaca dari kiri ke kanan, lalu dari atas ke bawah.", ex: "한 = ㅎ → ㅏ → ㄴ" },
+  { en: "Tall vowels sit to the right of the consonant; flat vowels sit under it.", ar: "حروف المدّ الطويلة تُكتب يمين الحرف الساكن، والمسطّحة تُكتب تحته.", id: "Vokal tegak diletakkan di sebelah kanan konsonan, vokal datar diletakkan di bawahnya.", ex: "가 · 거 · 고 · 구" },
+  { en: "No block starts with a vowel alone: a silent ㅇ holds its place.", ar: "لا يبدأ المربع بحرف مدّ وحده، بل يسبقه ㅇ صامت.", id: "Tidak ada blok yang dimulai dengan vokal saja: ㅇ yang diam menempati posisinya.", ex: "아 · 오 · 이" },
+  { en: "At the end of a block, ㅇ is no longer silent: it sounds \"ng\".", ar: "في آخر المربع لا يكون ㅇ صامتًا، بل يعطي المقطع صوتًا أنفيًا.", id: "Di akhir blok, ㅇ tidak lagi diam: bunyinya menjadi \"ng\".", ex: "강 · 방 · 공" },
+  { en: "A final consonant is pronounced with only seven sounds: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.", ar: "الحرف الأخير يُنطق بسبعة أصوات فقط: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.", id: "Konsonan penutup hanya diucapkan dengan tujuh bunyi: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.", ex: "옷 → [옫] · 부엌 → [부억]" },
+  { en: "Write each letter top to bottom, left to right.", ar: "يُكتب كل حرف من أعلى إلى أسفل، ومن اليسار إلى اليمين.", id: "Setiap huruf ditulis dari atas ke bawah, dari kiri ke kanan.", ex: "ㄱ · ㅏ · 가" },
 ];
 
 const LetterGrid = ({ items, label, isAr }: { items: LetterRow[]; label: string; isAr: boolean }) => (
@@ -112,7 +112,8 @@ const LetterGrid = ({ items, label, isAr }: { items: LetterRow[]; label: string;
 const HangulStarterPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : en);
   const navigate = useNavigate();
   const [adding, setAdding] = useState(false);
 
@@ -137,15 +138,18 @@ const HangulStarterPage = () => {
       }
     } catch {
       window.location.href = isAr ? "/hangul-starter-ar.pdf" : "/hangul-starter-en.pdf";
+      // No Bahasa PDF exists yet, so Bahasa visitors also get the English sheet.
     } finally {
       setAdding(false);
     }
   };
 
   useSEO({
-    title: isAr ? "ورقة الهانغول المجانية: الأبجدية الكورية" : "Free Hangul Starter Sheet: Korean Alphabet | Klovers",
+    title: isAr ? "ورقة الهانغول المجانية: الأبجدية الكورية" : isId ? "Lembar Hangul Gratis: Alfabet Korea | Klovers" : "Free Hangul Starter Sheet: Korean Alphabet | Klovers",
     description: isAr
       ? "تعلُّم الأبجدية الكورية (الهانغول) مجانًا: الحروف الساكنة والمتحركة كاملة مع مقطع مثال لكل حرف وشرح مبسّط، وقابلة للطباعة."
+      : isId
+      ? "Pelajari alfabet Korea (Hangul) secara gratis. Konsonan dan vokal lengkap dengan panduan pengucapan, dijelaskan secara sederhana. Dapat dicetak."
       : "Learn the Korean alphabet (Hangul) for free. Complete consonants, vowels, and pronunciation guide, explained simply. Printable.",
     canonical: isAr ? "https://kloversegy.com/ar/hangul-starter" : "https://kloversegy.com/hangul-starter",
     alternates: { en: "https://kloversegy.com/hangul-starter", ar: "https://kloversegy.com/ar/hangul-starter" },
@@ -170,24 +174,25 @@ const HangulStarterPage = () => {
         <div className="hidden print:flex flex-col items-center justify-center text-center min-h-[250mm]" style={{ pageBreakAfter: "always" }}>
           <img src={kloversLogo} alt="Klovers" className="h-24 w-24 rounded-full border-4 border-klovers-yellow object-cover mb-4" />
           <p className="text-sm font-bold tracking-[0.25em] text-foreground/70 mb-2">
-            {tr("KLOVERS · HANGUL VILLAGE", "كلوفرز · قرية الهانغول")}
+            {tr("KLOVERS · HANGUL VILLAGE", "كلوفرز · قرية الهانغول", "KLOVERS · DESA HANGUL")}
           </p>
           <h2 className="font-display text-4xl font-black text-foreground mb-2">
-            {tr("Hangul starter sheet", "ورقة الهانغول")}
+            {tr("Hangul starter sheet", "ورقة الهانغول", "Lembar dasar Hangul")}
           </h2>
           <p className="text-base text-foreground/80 mb-6 max-w-md">
             {tr(
               "Every Korean letter on one sheet, with its sound, and the rules for reading a block.",
               "كل الحروف الكورية في ورقة واحدة، مع مقطع مثال لكل حرف وقواعد قراءة المقطع.",
+              "Setiap huruf Korea dalam satu lembar, dengan bunyinya, dan aturan membaca satu blok.",
             )}
           </p>
           <img
             src="/assets/story/world-hangul-village.webp"
-            alt={tr("Hangul Village", "قرية الهانغول")}
+            alt={tr("Hangul Village", "قرية الهانغول", "Desa Hangul")}
             className="w-full max-w-[160mm] rounded-2xl border-2 border-charcoal object-cover aspect-[16/9]"
           />
           <p className="mt-6 text-sm font-bold text-foreground">
-            {tr("Reham Elshrkawy · Al-Alsun Korean graduate", "ريهام الشرقاوي · خريجة الألسن، قسم اللغة الكورية")}
+            {tr("Reham Elshrkawy · Al-Alsun Korean graduate", "ريهام الشرقاوي · خريجة الألسن، قسم اللغة الكورية", "Reham Elshrkawy · Lulusan Bahasa Korea, Al-Alsun")}
           </p>
           <p className="text-xs text-muted-foreground" dir="ltr">kloversegy.com</p>
         </div>
@@ -195,7 +200,7 @@ const HangulStarterPage = () => {
         {/* Small running title above the tables on paper */}
         <div className="hidden print:flex items-center justify-between mb-3 border-b border-foreground/30 pb-1">
           <img src={kloversLogo} alt="" aria-hidden="true" className="h-8 w-8 rounded-full object-cover" />
-          <p className="text-xs font-bold text-foreground">{tr("Hangul starter sheet · Klovers", "ورقة الهانغول · كلوفرز")}</p>
+          <p className="text-xs font-bold text-foreground">{tr("Hangul starter sheet · Klovers", "ورقة الهانغول · كلوفرز", "Lembar dasar Hangul · Klovers")}</p>
           <p className="text-[10px] text-muted-foreground" dir="ltr">kloversegy.com</p>
         </div>
 
@@ -204,28 +209,29 @@ const HangulStarterPage = () => {
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <KloverIcon name="hanok-cherry-tree" className="mx-auto mb-3 h-16 w-16" />
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-foreground/70 mb-2">
-              {tr("Hangul Village · the first gate", "قرية الهانغول · البوابة الأولى")}
+              {tr("Hangul Village · the first gate", "قرية الهانغول · البوابة الأولى", "Desa Hangul · gerbang pertama")}
             </p>
             <h1 className="font-display text-3xl md:text-4xl font-black text-foreground mb-3">
-              {tr("Free Hangul starter sheet", "ورقة الهانغول المجانية")}
+              {tr("Free Hangul starter sheet", "ورقة الهانغول المجانية", "Lembar dasar Hangul gratis")}
             </h1>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto leading-relaxed">
               {tr(
                 "Every sign in the village is written in these letters. Here they all are on one page, with the right sound for each. Print it, keep it, and read the first sign today.",
                 "كل لافتة في القرية مكتوبة بهذه الحروف. وهنا تجتمع كلها في صفحة واحدة، مع مقطع مثال لكل حرف. طباعتها أو حفظها، ثم قراءة أول لافتة اليوم.",
+                "Setiap papan nama di desa ditulis dengan huruf-huruf ini. Di sini semuanya terkumpul dalam satu halaman, dengan bunyi yang tepat untuk masing-masing. Cetak, simpan, dan baca papan nama pertama hari ini.",
               )}
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Button asChild variant="outline">
                 <a href={isAr ? "/hangul-starter-ar.pdf" : "/hangul-starter-en.pdf"} download>
-                  {tr("Download the free PDF", "تحميل الورقة المجانية للطباعة")}
+                  {tr("Download the free PDF", "تحميل الورقة المجانية للطباعة", "Unduh PDF gratis")}
                 </a>
               </Button>
               <Button onClick={addBookToBag} disabled={adding}>
-                {adding ? tr("Opening the bag…", "جارٍ فتح الحقيبة…") : tr("Add the free book to your bag", "إضافة الكتاب المجاني إلى الحقيبة")}
+                {adding ? tr("Opening the bag…", "جارٍ فتح الحقيبة…", "Membuka tas…") : tr("Add the free book to your bag", "إضافة الكتاب المجاني إلى الحقيبة", "Tambahkan buku gratis ke tasmu")}
               </Button>
               <Button asChild variant="outline">
-                <Link to="/free-trial">{tr("Book a free class", "حجز حصة مجانية")}</Link>
+                <Link to="/free-trial">{tr("Book a free class", "حجز حصة مجانية", "Pesan kelas gratis")}</Link>
               </Button>
             </div>
           </div>
@@ -238,12 +244,13 @@ const HangulStarterPage = () => {
             {/* Syllable block explainer */}
             <div className="bg-card border border-border rounded-2xl p-5 mb-10 print:mb-4 print:p-3 print:border-foreground break-inside-avoid">
               <h2 className="font-black text-foreground mb-2">
-                {tr("How Korean syllable blocks work", "كيف تُبنى المقاطع الكورية")}
+                {tr("How Korean syllable blocks work", "كيف تُبنى المقاطع الكورية", "Cara kerja blok suku kata Korea")}
               </h2>
               <p className="text-sm text-muted-foreground mb-3">
                 {tr(
                   "Korean is written in syllable blocks: each block is one syllable, a consonant plus a vowel, sometimes with a final consonant.",
                   "تُكتب الكورية في مربعات، وكل مربع مقطع صوتي واحد: حرف ساكن وحرف مدّ، وأحيانًا حرف ساكن أخير.",
+                  "Bahasa Korea ditulis dalam blok suku kata: setiap blok adalah satu suku kata, satu konsonan ditambah satu vokal, kadang dengan konsonan penutup.",
                 )}
               </p>
               <div dir="ltr" className="flex flex-wrap gap-6 items-center">
@@ -265,22 +272,22 @@ const HangulStarterPage = () => {
 
             <LetterGrid
               items={CONSONANTS}
-              label={isAr ? "الحروف الساكنة الأساسية (١٤)" : "Basic Consonants (14)"}
+              label={isAr ? "الحروف الساكنة الأساسية (١٤)" : isId ? "Konsonan Dasar (14)" : "Basic Consonants (14)"}
               isAr={isAr}
             />
             <LetterGrid
               items={DOUBLE_CONSONANTS}
-              label={isAr ? "الحروف الساكنة المضاعفة (٥)" : "Double Consonants (5)"}
+              label={isAr ? "الحروف الساكنة المضاعفة (٥)" : isId ? "Konsonan Ganda (5)" : "Double Consonants (5)"}
               isAr={isAr}
             />
             <LetterGrid
               items={VOWELS}
-              label={isAr ? "حروف المد الأساسية (١٠)" : "Basic Vowels (10)"}
+              label={isAr ? "حروف المد الأساسية (١٠)" : isId ? "Vokal Dasar (10)" : "Basic Vowels (10)"}
               isAr={isAr}
             />
             <LetterGrid
               items={COMPOUND_VOWELS}
-              label={isAr ? "حروف المد المركبة (١١)" : "Compound Vowels (11)"}
+              label={isAr ? "حروف المد المركبة (١١)" : isId ? "Vokal Gabungan (11)" : "Compound Vowels (11)"}
               isAr={isAr}
             />
 
@@ -288,18 +295,18 @@ const HangulStarterPage = () => {
             <div className="hidden print:block" style={{ pageBreakBefore: "always" }}>
               <div className="flex items-center justify-between mb-3 border-b border-foreground/30 pb-1">
                 <img src={kloversLogo} alt="" aria-hidden="true" className="h-8 w-8 rounded-full object-cover" />
-                <p className="text-xs font-bold text-foreground">{tr("Reading rules · Klovers", "قواعد القراءة · كلوفرز")}</p>
+                <p className="text-xs font-bold text-foreground">{tr("Reading rules · Klovers", "قواعد القراءة · كلوفرز", "Aturan membaca · Klovers")}</p>
                 <p className="text-[10px] text-muted-foreground" dir="ltr">kloversegy.com</p>
               </div>
               <h2 className="font-display text-2xl font-black text-foreground mb-4">
-                {tr("Seven rules of Hangul Village", "سبع قواعد في قرية الهانغول")}
+                {tr("Seven rules of Hangul Village", "سبع قواعد في قرية الهانغول", "Tujuh aturan Desa Hangul")}
               </h2>
               <ol className="space-y-3 text-sm text-foreground">
                 {RULES.map((r, i) => (
                   <li key={i} className="flex gap-3 break-inside-avoid border border-border rounded-xl p-3">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-klovers-yellow font-black text-charcoal">{isAr ? toArabicDigits(i + 1) : i + 1}</span>
                     <div>
-                      <p className="font-bold">{isAr ? r.ar : r.en}</p>
+                      <p className="font-bold">{isAr ? r.ar : isId ? r.id : r.en}</p>
                       <p className="mt-1 font-ko text-lg" lang="ko" dir="ltr">{r.ex}</p>
                     </div>
                   </li>
@@ -309,6 +316,7 @@ const HangulStarterPage = () => {
                 {tr(
                   "The alphabet at Klovers is four live classes with the teacher. The first class is free: kloversegy.com/free-trial",
                   "الأبجدية في كلوفرز أربع حصص مباشرة مع المعلمة، والحصة الأولى مجانية: kloversegy.com/free-trial",
+                  "Alfabet di Klovers adalah empat kelas langsung bersama guru. Kelas pertama gratis: kloversegy.com/free-trial",
                 )}
               </p>
             </div>
@@ -316,16 +324,16 @@ const HangulStarterPage = () => {
             {/* Quick tips */}
             <div className="bg-ivory dark:bg-muted/30 border border-border rounded-2xl p-6 print:hidden">
               <h2 className="font-black text-foreground mb-3">
-                {tr("Three facts that make the village easy", "ثلاث حقائق تجعل القرية سهلة")}
+                {tr("Three facts that make the village easy", "ثلاث حقائق تجعل القرية سهلة", "Tiga fakta yang membuat desa ini mudah")}
               </h2>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>{tr("King Sejong had Hangul designed in 1443 so that anyone could learn to read quickly.", "صُمّم الهانغول بأمر الملك سيجونغ عام ١٤٤٣ م، ليتعلّم أي أحد القراءة بسرعة.")}</li>
-                <li>{tr("Many consonants are drawn from the shape the mouth makes to say them.", "كثير من الحروف الساكنة مرسوم على شكل الفم عند نطقها.")}</li>
-                <li>{tr("No need to memorize it all first: at Klovers the alphabet is four live classes with the teacher.", "لا حاجة إلى حفظ كل شيء أولًا: الأبجدية في كلوفرز أربع حصص مباشرة مع المعلمة.")}</li>
+                <li>{tr("King Sejong had Hangul designed in 1443 so that anyone could learn to read quickly.", "صُمّم الهانغول بأمر الملك سيجونغ عام ١٤٤٣ م، ليتعلّم أي أحد القراءة بسرعة.", "Raja Sejong merancang Hangul pada tahun 1443 agar siapa pun bisa belajar membaca dengan cepat.")}</li>
+                <li>{tr("Many consonants are drawn from the shape the mouth makes to say them.", "كثير من الحروف الساكنة مرسوم على شكل الفم عند نطقها.", "Banyak konsonan digambar dari bentuk mulut saat mengucapkannya.")}</li>
+                <li>{tr("No need to memorize it all first: at Klovers the alphabet is four live classes with the teacher.", "لا حاجة إلى حفظ كل شيء أولًا: الأبجدية في كلوفرز أربع حصص مباشرة مع المعلمة.", "Tidak perlu menghafal semuanya dulu: di Klovers, alfabet diajarkan dalam empat kelas langsung bersama guru.")}</li>
               </ul>
               <div className="mt-5">
                 <Button asChild className="w-full sm:w-auto">
-                  <Link to="/free-trial">{tr("Start with a real teacher, free", "البداية مع معلمة حقيقية، مجانًا")}</Link>
+                  <Link to="/free-trial">{tr("Start with a real teacher, free", "البداية مع معلمة حقيقية، مجانًا", "Mulai dengan guru sungguhan, gratis")}</Link>
                 </Button>
               </div>
             </div>
