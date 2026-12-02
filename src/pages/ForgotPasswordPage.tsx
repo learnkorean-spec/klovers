@@ -14,9 +14,11 @@ import { withTimeout, isServiceOutage } from "@/lib/withTimeout";
 
 const ForgotPasswordPage = () => {
   useSEO({
-    title: document.documentElement.lang === "ar" ? "استعادة كلمة المرور | كلوفرز" : "Forgot Password | Klovers",
+    title: document.documentElement.lang === "ar" ? "استعادة كلمة المرور | كلوفرز" : document.documentElement.lang === "id" ? "Lupa Kata Sandi | Klovers" : "Forgot Password | Klovers",
     description: document.documentElement.lang === "ar"
       ? "إرسال رابط لإعادة تعيين كلمة مرور حساب كلوفرز والعودة إلى الدروس."
+      : document.documentElement.lang === "id"
+      ? "Atur ulang kata sandi akun Klovers Anda untuk kembali mengakses pelajaran bahasa Korea Anda."
       : "Reset your Klovers account password to regain access to your Korean lessons.",
     noindex: true,
   });
@@ -27,6 +29,7 @@ const ForgotPasswordPage = () => {
   const redirectTo = searchParams.get("redirect");
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   // Park the destination before the student leaves for her inbox. The reset
   // link comes back to /reset-password with no memory of where she was headed,
@@ -62,12 +65,12 @@ const ForgotPasswordPage = () => {
           (error as { status?: number }).status === 429 ||
           /seconds|rate limit/i.test(error.message ?? "");
         const description = rateLimited
-          ? (isAr ? "طُلب رابط قبل لحظات. يمكن المحاولة مرة أخرى بعد دقيقة." : "A link was requested a moment ago. Please try again in a minute.")
+          ? (isAr ? "طُلب رابط قبل لحظات. يمكن المحاولة مرة أخرى بعد دقيقة." : isId ? "Tautan sudah diminta beberapa saat lalu. Silakan coba lagi dalam satu menit." : "A link was requested a moment ago. Please try again in a minute.")
           : isServiceOutage(error)
-          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : "The server isn't responding. Check your connection and try again.")
-          : (isAr ? "يُرجى التأكد من البريد الإلكتروني والمحاولة مرة أخرى." : "Please check the email address and try again.");
+          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : "The server isn't responding. Check your connection and try again.")
+          : (isAr ? "يُرجى التأكد من البريد الإلكتروني والمحاولة مرة أخرى." : isId ? "Silakan periksa alamat email dan coba lagi." : "Please check the email address and try again.");
         toast({
-          title: isAr ? "تعذّر إرسال الرابط" : "The link could not be sent",
+          title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : "The link could not be sent",
           description,
           variant: "destructive",
         });
@@ -77,10 +80,10 @@ const ForgotPasswordPage = () => {
       setSent(true);
     } catch (err) {
       toast({
-        title: isAr ? "تعذّر إرسال الرابط" : "The link could not be sent",
+        title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : "The link could not be sent",
         description: isServiceOutage(err)
-          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : "The server isn't responding. Check your connection and try again.")
-          : (isAr ? "يُرجى المحاولة مرة أخرى." : "Please try again."),
+          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : "The server isn't responding. Check your connection and try again.")
+          : (isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Silakan coba lagi." : "Please try again."),
         variant: "destructive",
       });
     } finally {
