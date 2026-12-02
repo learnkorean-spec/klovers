@@ -57,6 +57,7 @@ const TextbookPage = () => {
   const { userId, progress, league, loading: gamLoading } = useGamification();
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   useSEO({
     title: isAr ? config.titleAr : config.titleEn,
@@ -101,7 +102,7 @@ const TextbookPage = () => {
         <section className="container mx-auto px-4 max-w-4xl mb-4">
           <Link to="/textbook" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="h-4 w-4" />
-            {isAr ? "العودة للمكتبة" : "Back to Library"}
+            {isAr ? "العودة للمكتبة" : isId ? "Kembali ke Perpustakaan" : "Back to Library"}
           </Link>
         </section>
 
@@ -134,14 +135,14 @@ const TextbookPage = () => {
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
             {isDailyRoutine
-              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : "worlds"} · ${lessons.length} ${isAr ? "درس" : "lessons"}`
+              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
               : isKDrama
-              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : "worlds"} · ${lessons.length} ${isAr ? "درس" : "lessons"}`
+              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
               : isGrammarMastery
-              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : "worlds"} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : "lessons · All 6 Levels"}`
+              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : isId ? "pelajaran · Semua 6 Level" : "lessons · All 6 Levels"}`
               : isPictureVocab
-              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : "worlds"} · ${lessons.length} ${isAr ? "درس" : "lessons"}`
-              : `${WORLDS.filter(w => w.topikLevel === 1).length} ${isAr ? "عوالم توبيك ١" : "TOPIK 1 worlds"} · ${WORLDS.filter(w => w.topikLevel === 2).length} ${isAr ? "عوالم توبيك ٢" : "TOPIK 2 worlds"} · ${lessons.length} ${t("textbook.heroSubtitle")}`
+              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              : `${WORLDS.filter(w => w.topikLevel === 1).length} ${isAr ? "عوالم توبيك ١" : isId ? "dunia TOPIK 1" : "TOPIK 1 worlds"} · ${WORLDS.filter(w => w.topikLevel === 2).length} ${isAr ? "عوالم توبيك ٢" : isId ? "dunia TOPIK 2" : "TOPIK 2 worlds"} · ${lessons.length} ${t("textbook.heroSubtitle")}`
             }
           </p>
         </section>
@@ -181,7 +182,7 @@ const TextbookPage = () => {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
               {viewMode === "path" ? <Map className={cn("h-6 w-6", config.accent)} /> : <LayoutGrid className={cn("h-6 w-6", config.accent)} />}
-              {isAr ? "خريطة المهام" : "Mission Map"}
+              {isAr ? "خريطة المهام" : isId ? "Peta Misi" : "Mission Map"}
             </h2>
             <div className="flex gap-1 rounded-lg border border-border bg-card p-1">
               <Button
@@ -190,7 +191,7 @@ const TextbookPage = () => {
                 onClick={() => setViewMode("path")}
                 className="gap-1.5"
               >
-                <Map className="h-4 w-4" /> {isAr ? "مسار" : "Path"}
+                <Map className="h-4 w-4" /> {isAr ? "مسار" : isId ? "Jalur" : "Path"}
               </Button>
               <Button
                 variant={viewMode === "grid" ? "default" : "ghost"}
@@ -198,7 +199,7 @@ const TextbookPage = () => {
                 onClick={() => setViewMode("grid")}
                 className="gap-1.5"
               >
-                <LayoutGrid className="h-4 w-4" /> {isAr ? "شبكة" : "Grid"}
+                <LayoutGrid className="h-4 w-4" /> {isAr ? "شبكة" : isId ? "Kisi" : "Grid"}
               </Button>
             </div>
           </div>
@@ -219,10 +220,10 @@ const TextbookPage = () => {
           ) : fetchError ? (
             <div className="text-center py-16 rounded-2xl border border-[#FF3131]/40 bg-[#FF3131]/5">
               <AlertCircle className="mx-auto mb-3 h-8 w-8 text-wrong dark:text-[#FF3131]" aria-hidden="true" />
-              <p className="font-semibold text-foreground mb-1">{isAr ? "تعذّر تحميل الدروس" : "Failed to load lessons"}</p>
-              <p className="text-sm text-muted-foreground mb-4">{isAr ? "يرجى التحقق من اتصالك والمحاولة مرة أخرى." : "Please check your connection and try again."}</p>
+              <p className="font-semibold text-foreground mb-1">{isAr ? "تعذّر تحميل الدروس" : isId ? "Gagal memuat pelajaran" : "Failed to load lessons"}</p>
+              <p className="text-sm text-muted-foreground mb-4">{isAr ? "يرجى التحقق من اتصالك والمحاولة مرة أخرى." : isId ? "Periksa koneksimu dan coba lagi." : "Please check your connection and try again."}</p>
               <Button variant="outline" onClick={() => window.location.reload()}>
-                {isAr ? "إعادة المحاولة" : "Retry"}
+                {isAr ? "إعادة المحاولة" : isId ? "Coba Lagi" : "Retry"}
               </Button>
             </div>
           ) : viewMode === "path" ? (
@@ -283,7 +284,7 @@ const TextbookPage = () => {
                     <div className="flex items-center justify-between mb-2">
                       {/* needs Klovers icon: per-lesson icon (lesson.emoji from the database is no longer drawn) */}
                       <span className="grid h-10 w-10 place-items-center rounded-xl bg-muted"><config.icon className="h-6 w-6 text-foreground" aria-hidden="true" /></span>
-                      {completed && <span className="grid h-6 w-6 place-items-center rounded-full bg-klovers-green text-charcoal"><Check className="h-4 w-4" strokeWidth={3} aria-label={isAr ? "مكتمل" : "Completed"} /></span>}
+                      {completed && <span className="grid h-6 w-6 place-items-center rounded-full bg-klovers-green text-charcoal"><Check className="h-4 w-4" strokeWidth={3} aria-label={isAr ? "مكتمل" : isId ? "Selesai" : "Completed"} /></span>}
                     </div>
                     <p className={cn("text-xs font-semibold uppercase tracking-wide mb-1", config.accent)}>
                       {boss ? t("textbook.boss") : checkpoint ? t("textbook.checkpoint") : `${t("textbook.mission")} ${lesson.sort_order}`}
