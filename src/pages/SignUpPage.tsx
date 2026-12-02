@@ -28,7 +28,7 @@ import { withTimeout, isServiceOutage } from "@/lib/withTimeout";
 const PILL_ICONS = ["growth-chart", "game-crown", "books-stack"] as const;
 
 const SignUpPage = () => {
-  useSEO({ title: document.documentElement.lang === "ar" ? "إنشاء حساب | كلوفرز" : "Sign Up | Klovers", description: document.documentElement.lang === "ar" ? "إنشاء حساب مجاني في كلوفرز وبدء تعلّم الكورية بحصص مباشرة." : "Create your free Klovers account and start learning Korean with live interactive classes today.", noindex: true });
+  useSEO({ title: document.documentElement.lang === "ar" ? "إنشاء حساب | كلوفرز" : document.documentElement.lang === "id" ? "Daftar | Klovers" : "Sign Up | Klovers", description: document.documentElement.lang === "ar" ? "إنشاء حساب مجاني في كلوفرز وبدء تعلّم الكورية بحصص مباشرة." : document.documentElement.lang === "id" ? "Buat akun Klovers gratismu dan mulai belajar bahasa Korea dengan kelas interaktif langsung hari ini." : "Create your free Klovers account and start learning Korean with live interactive classes today.", noindex: true });
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,6 +56,7 @@ const SignUpPage = () => {
   }, [refParam]);
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const trust = trustCopy(language);
 
   // Remember where this signup was heading as soon as the page opens, not only
@@ -235,7 +236,7 @@ const SignUpPage = () => {
         <figure className="relative overflow-hidden rounded-3xl border border-border bg-charcoal shadow-sm">
           <img
             src="/assets/story/egg-teaser.webp"
-            alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : "Two friends discovering a glowing clover egg at night"}
+            alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : isId ? "Dua teman menemukan telur semanggi yang bersinar di malam hari" : "Two friends discovering a glowing clover egg at night"}
             width={1600}
             height={900}
             decoding="async"
@@ -243,10 +244,10 @@ const SignUpPage = () => {
           />
           <figcaption className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-transparent p-6 pt-20 text-start lg:block">
             <span className="block font-display text-2xl font-extrabold leading-tight text-ivory">
-              {isAr ? "كل رحلة تبدأ باكتشاف صغير." : "Every journey starts with one small discovery."}
+              {isAr ? "كل رحلة تبدأ باكتشاف صغير." : isId ? "Setiap perjalanan dimulai dari satu penemuan kecil." : "Every journey starts with one small discovery."}
             </span>
             <span className="mt-1 block text-sm text-ivory/80">
-              {isAr ? "حساب مجاني واحد، ومن اليوم تبدأ الرحلة." : "One free account, and yours starts today."}
+              {isAr ? "حساب مجاني واحد، ومن اليوم تبدأ الرحلة." : isId ? "Satu akun gratis, dan perjalananmu dimulai hari ini." : "One free account, and yours starts today."}
             </span>
           </figcaption>
         </figure>
@@ -261,15 +262,15 @@ const SignUpPage = () => {
           <span className="text-border">·</span>
           <span className="flex items-center gap-1.5"><KloverIcon name="diploma-scroll" className="h-3.5 w-3.5" /> {trust.studentsShort}</span>
           <span className="text-border">·</span>
-          <span className="font-semibold text-foreground">{isAr ? "مجاني" : "Free to join"}</span>
+          <span className="font-semibold text-foreground">{isAr ? "مجاني" : isId ? "Gratis bergabung" : "Free to join"}</span>
         </div>
 
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             {redirectTo === "/trial-booking" && (
               <div className="bg-ivory border border-charcoal/15 dark:border-klovers-yellow/30 dark:bg-muted rounded-xl px-4 py-3 mb-3 text-sm text-foreground">
-                <p className="font-black text-base mb-0.5 flex items-center justify-center gap-1.5"><KloverIcon name="badge-blossom" className="h-4 w-4 shrink-0" />{isAr ? "خطوة واحدة قبل الحصة المجانية" : "One step from your free class"}</p>
-                <p className="text-muted-foreground text-xs">{isAr ? "إنشاء حساب مجاني، ثم اختيار الموعد." : "Create a free account, then pick your slot."}</p>
+                <p className="font-black text-base mb-0.5 flex items-center justify-center gap-1.5"><KloverIcon name="badge-blossom" className="h-4 w-4 shrink-0" />{isAr ? "خطوة واحدة قبل الحصة المجانية" : isId ? "Satu langkah lagi menuju kelas gratismu" : "One step from your free class"}</p>
+                <p className="text-muted-foreground text-xs">{isAr ? "إنشاء حساب مجاني، ثم اختيار الموعد." : isId ? "Buat akun gratis, lalu pilih jadwalmu." : "Create a free account, then pick your slot."}</p>
               </div>
             )}
             <CardTitle className="text-2xl">{t("auth.createAccount") || "Create Account"}</CardTitle>
@@ -278,7 +279,7 @@ const SignUpPage = () => {
             </p>
             {/* Benefit pills */}
             <div className="flex flex-wrap justify-center gap-2 pt-3">
-              {(isAr ? ["اختبار مستوى مجاني", "ألعاب تعليمية تفاعلية", "كتاب دراسي كامل"] : ["Free placement test", "Interactive learning games", "Full textbook access"]).map((b, i) => {
+              {(isAr ? ["اختبار مستوى مجاني", "ألعاب تعليمية تفاعلية", "كتاب دراسي كامل"] : isId ? ["Tes penempatan gratis", "Game belajar interaktif", "Akses buku pelajaran lengkap"] : ["Free placement test", "Interactive learning games", "Full textbook access"]).map((b, i) => {
                 const pillIcon = PILL_ICONS[i] ?? "growth-chart";
                 return (
                   <span key={b} className="inline-flex items-center gap-1 text-[11px] bg-muted text-muted-foreground px-2.5 py-1 rounded-full font-medium">
@@ -334,6 +335,8 @@ const SignUpPage = () => {
                   : 1;
                 const labels = isAr
                   ? ["ضعيفة", "جيدة", "قوية"]
+                  : isId
+                  ? ["Lemah", "Baik", "Kuat"]
                   : ["Weak", "Good", "Strong"];
                 // Palette only: pink = weak, yellow = good, neon green = strong (fills).
                 const colors = ["bg-wrong-graphic", "bg-klovers-yellow", "bg-klovers-green"];
@@ -351,7 +354,7 @@ const SignUpPage = () => {
                 );
               })()}
               <label htmlFor="signup-phone" className="sr-only">
-                {isAr ? "رقم الواتساب (اختياري)" : "WhatsApp number (optional)"}
+                {isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : "WhatsApp number (optional)"}
               </label>
               <Input
                 id="signup-phone"
@@ -360,7 +363,7 @@ const SignUpPage = () => {
                 inputMode="tel"
                 dir="ltr"
                 autoComplete="tel"
-                placeholder={isAr ? "رقم الواتساب (اختياري)" : "WhatsApp number (optional)"}
+                placeholder={isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : "WhatsApp number (optional)"}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 maxLength={30}
@@ -368,11 +371,11 @@ const SignUpPage = () => {
               />
               {redirectTo !== "/trial-booking" && (
                 <Select value={level} onValueChange={setLevel}>
-                  <SelectTrigger aria-label={isAr ? "مستوى اللغة الكورية (اختياري)" : "Korean level (optional)"}>
-                    <SelectValue placeholder={isAr ? "مستوى اللغة الكورية (اختياري)" : "Korean level (optional)"} />
+                  <SelectTrigger aria-label={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"}>
+                    <SelectValue placeholder={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="not_sure">{isAr ? "غير محدد بعد" : "Not sure yet"}</SelectItem>
+                    <SelectItem value="not_sure">{isAr ? "غير محدد بعد" : isId ? "Belum yakin" : "Not sure yet"}</SelectItem>
                     {LEVEL_SELECT_OPTIONS.map((opt) => (
                       <SelectItem key={opt.value} value={opt.value}>
                         {opt.label}
