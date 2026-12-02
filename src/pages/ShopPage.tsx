@@ -23,21 +23,21 @@ import { useSEO } from "@/hooks/useSEO";
 import { SHOP_CATEGORIES, cartActions, trackShop, useCart, useShopProducts, visibleIn, type ShopProduct } from "@/lib/shop";
 import type { BrandIconName } from "@/lib/dashboardProgress";
 
-type Copy = { en: string; ar: string };
+type Copy = { en: string; ar: string; id: string };
 const CATEGORY_COPY: Record<(typeof SHOP_CATEGORIES)[number], { icon: BrandIconName; title: Copy; line: Copy }> = {
-  start:   { icon: "open-book",    title: { en: "Start",   ar: "البداية" },   line: { en: "Begin your Korean journey", ar: "الخطوة الأولى في الرحلة الكورية" } },
-  study:   { icon: "notebook",     title: { en: "Study",   ar: "الدراسة" },   line: { en: "Tools made for everyday learning", ar: "أدوات للتعلّم اليومي" } },
-  carry:   { icon: "passport",     title: { en: "Carry",   ar: "في الحقيبة" }, line: { en: "Take Korean with you", ar: "الكورية في كل طريق" } },
-  play:    { icon: "controller",   title: { en: "Play",    ar: "اللعب" },     line: { en: "Practise differently", ar: "تدريب بطريقة مختلفة" } },
-  collect: { icon: "cluby",        title: { en: "Collect", ar: "المقتنيات" }, line: { en: "Meet the Cluby collection", ar: "مجموعة كلوبي" } },
-  gift:    { icon: "reward-gift",  title: { en: "Gift",    ar: "الهدايا" },   line: { en: "Give someone their Korean beginning", ar: "بداية كورية تُهدى لشخص عزيز" } },
+  start:   { icon: "open-book",    title: { en: "Start",   ar: "البداية", id: "Mulai" },   line: { en: "Begin your Korean journey", ar: "الخطوة الأولى في الرحلة الكورية", id: "Mulai perjalanan bahasa Koreamu" } },
+  study:   { icon: "notebook",     title: { en: "Study",   ar: "الدراسة", id: "Belajar" },   line: { en: "Tools made for everyday learning", ar: "أدوات للتعلّم اليومي", id: "Alat untuk belajar setiap hari" } },
+  carry:   { icon: "passport",     title: { en: "Carry",   ar: "في الحقيبة", id: "Bawa serta" }, line: { en: "Take Korean with you", ar: "الكورية في كل طريق", id: "Bawa bahasa Korea ke mana saja" } },
+  play:    { icon: "controller",   title: { en: "Play",    ar: "اللعب", id: "Main" },     line: { en: "Practise differently", ar: "تدريب بطريقة مختلفة", id: "Latihan dengan cara berbeda" } },
+  collect: { icon: "cluby",        title: { en: "Collect", ar: "المقتنيات", id: "Koleksi" }, line: { en: "Meet the Cluby collection", ar: "مجموعة كلوبي", id: "Kenali koleksi Cluby" } },
+  gift:    { icon: "reward-gift",  title: { en: "Gift",    ar: "الهدايا", id: "Hadiah" },   line: { en: "Give someone their Korean beginning", ar: "بداية كورية تُهدى لشخص عزيز", id: "Berikan awal belajar bahasa Korea untuk seseorang" } },
 };
 
 function categoryCopy(cat: string) {
   return (CATEGORY_COPY as Record<string, (typeof CATEGORY_COPY)["start"] | undefined>)[cat];
 }
 
-export function ShopBar({ isAr, products }: { isAr: boolean; products: ShopProduct[] }) {
+export function ShopBar({ isAr, isId, products }: { isAr: boolean; isId?: boolean; products: ShopProduct[] }) {
   const cart = useCart();
   // /shop?bag=1 (from a story page's "add to bag") opens the bag straight away.
   const [open, setOpen] = useState(() => {
@@ -49,14 +49,14 @@ export function ShopBar({ isAr, products }: { isAr: boolean; products: ShopProdu
       <div className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="container mx-auto flex h-12 items-center justify-between px-4">
           <Link to="/shop" className="font-display text-sm font-bold tracking-wide text-foreground">
-            {isAr ? "متجر كلوفرز" : "Klovers Supply"}
+            {isAr ? "متجر كلوفرز" : isId ? "Toko Klovers" : "Klovers Supply"}
           </Link>
           <button
             type="button"
             onClick={() => setOpen(true)}
             className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {isAr ? "الحقيبة" : "Bag"}
+            {isAr ? "الحقيبة" : isId ? "Tas" : "Bag"}
             <span className="grid min-w-6 place-items-center rounded-full bg-klovers-yellow px-1.5 text-xs font-bold text-charcoal">
               {count}
             </span>
@@ -69,6 +69,8 @@ export function ShopBar({ isAr, products }: { isAr: boolean; products: ShopProdu
 }
 
 function ProductGrid({ products, isAr, loading }: { products: ShopProduct[]; isAr: boolean; loading: boolean }) {
+  const { language } = useLanguage();
+  const isId = language === "id";
   if (loading) {
     return (
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -80,10 +82,10 @@ function ProductGrid({ products, isAr, loading }: { products: ShopProduct[]; isA
     return (
       <div className="rounded-2xl border border-dashed border-border bg-ivory/60 px-6 py-12 text-center dark:bg-muted/30">
         <p className="font-display text-lg font-semibold text-foreground">
-          {isAr ? "يُجهَّز هذا الرف الآن." : "This shelf is being stocked."}
+          {isAr ? "يُجهَّز هذا الرف الآن." : isId ? "Rak ini sedang diisi." : "This shelf is being stocked."}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {isAr ? "تصل أولى الكتب قريبًا." : "The first books arrive soon."}
+          {isAr ? "تصل أولى الكتب قريبًا." : isId ? "Buku pertama akan segera tiba." : "The first books arrive soon."}
         </p>
       </div>
     );
@@ -96,13 +98,15 @@ function ProductGrid({ products, isAr, loading }: { products: ShopProduct[]; isA
 }
 
 function ShopUnavailable({ isAr }: { isAr: boolean }) {
+  const { language } = useLanguage();
+  const isId = language === "id";
   return (
     <div role="status" className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
       <p className="font-display text-lg font-semibold text-foreground">
-        {isAr ? "المتجر يستريح قليلًا." : "The shop is taking a short break."}
+        {isAr ? "المتجر يستريح قليلًا." : isId ? "Toko sedang istirahat sebentar." : "The shop is taking a short break."}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        {isAr ? "يُرجى العودة بعد دقائق." : "Please come back in a few minutes."}
+        {isAr ? "يُرجى العودة بعد دقائق." : isId ? "Silakan kembali lagi dalam beberapa menit." : "Please come back in a few minutes."}
       </p>
     </div>
   );
@@ -111,7 +115,8 @@ function ShopUnavailable({ isAr }: { isAr: boolean }) {
 export default function ShopPage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const { category } = useParams<{ category?: string }>();
   const [params, setParams] = useSearchParams();
   const order = params.get("order");
@@ -123,13 +128,14 @@ export default function ShopPage() {
   const catCopy = cat ? categoryCopy(cat) : undefined;
   const liveCategories = SHOP_CATEGORIES.filter((c) => all.some((p) => p.category === c));
 
-  const catTitle = cat ? (catCopy ? tr(catCopy.title.en, catCopy.title.ar) : tr(cat.replace(/-/g, " "), "مجموعة موسمية")) : "";
+  const catTitle = cat ? (catCopy ? tr(catCopy.title.en, catCopy.title.ar, catCopy.title.id) : tr(cat.replace(/-/g, " "), "مجموعة موسمية", "Koleksi musiman")) : "";
   useSEO({
-    title: cat ? tr(`${catTitle} · Klovers Supply`, `${catTitle} · متجر كلوفرز`) : tr("Klovers Supply · Korean books and study goods", "متجر كلوفرز · كتب ومستلزمات لتعلّم الكورية"),
+    title: cat ? tr(`${catTitle} · Klovers Supply`, `${catTitle} · متجر كلوفرز`, `${catTitle} · Toko Klovers`) : tr("Klovers Supply · Korean books and study goods", "متجر كلوفرز · كتب ومستلزمات لتعلّم الكورية", "Toko Klovers · Buku dan perlengkapan belajar bahasa Korea"),
     description: cat && catCopy
-      ? tr(`${catCopy.line.en}. Klovers books and study goods for learning Korean.`, `${catCopy.line.ar}. كتب ومستلزمات من كلوفرز لتعلّم الكورية.`)
+      ? tr(`${catCopy.line.en}. Klovers books and study goods for learning Korean.`, `${catCopy.line.ar}. كتب ومستلزمات من كلوفرز لتعلّم الكورية.`, `${catCopy.line.id}. Buku dan perlengkapan Klovers untuk belajar bahasa Korea.`)
       : tr("Klovers books and study goods that take Korean beyond the classroom. Digital books go straight to My books in the student dashboard.",
-           "كتب ومستلزمات من كلوفرز تحمل الكورية إلى ما بعد الحصة. الكتب الرقمية تُضاف مباشرة إلى «كتبي» في لوحة الطالب."),
+           "كتب ومستلزمات من كلوفرز تحمل الكورية إلى ما بعد الحصة. الكتب الرقمية تُضاف مباشرة إلى «كتبي» في لوحة الطالب.",
+           "Buku dan perlengkapan Klovers yang membawa bahasa Korea melampaui ruang kelas. Buku digital langsung masuk ke Buku Saya di dasbor siswa."),
     // The shop index has an Arabic twin (6 Oct 2026); category pages do not.
     canonical: cat ? `https://kloversegy.com/shop/${cat}` : isAr ? "https://kloversegy.com/ar/shop" : "https://kloversegy.com/shop",
     ...(cat ? {} : { alternates: { en: "https://kloversegy.com/shop", ar: "https://kloversegy.com/ar/shop" } }),
@@ -150,22 +156,22 @@ export default function ShopPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="main-content" className="pt-16">
-        <ShopBar isAr={isAr} products={data ?? []} />
+        <ShopBar isAr={isAr} isId={isId} products={data ?? []} />
 
         {order && (
           <div role="status" className={`border-b border-border ${order === "success" ? "bg-klovers-green" : "bg-ivory dark:bg-muted"}`}>
             <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-charcoal dark:text-foreground">
               <p className="font-medium">
                 {order === "success"
-                  ? tr("Payment received. The books are on their way to My books in your dashboard.", "تم استلام الدفع. تُضاف الكتب الآن إلى «كتبي» في لوحة الطالب.")
-                  : tr("Checkout was closed. The bag is still here.", "أُغلقت صفحة الدفع، والحقيبة ما زالت كما هي.")}
+                  ? tr("Payment received. The books are on their way to My books in your dashboard.", "تم استلام الدفع. تُضاف الكتب الآن إلى «كتبي» في لوحة الطالب.", "Pembayaran diterima. Buku sedang menuju Buku Saya di dasbormu.")
+                  : tr("Checkout was closed. The bag is still here.", "أُغلقت صفحة الدفع، والحقيبة ما زالت كما هي.", "Checkout ditutup. Tasmu masih di sini.")}
               </p>
               <div className="flex gap-2">
                 {order === "success" && (
-                  <Button asChild size="sm" variant="secondary"><Link to="/dashboard">{tr("Open My books", "فتح «كتبي»")}</Link></Button>
+                  <Button asChild size="sm" variant="secondary"><Link to="/dashboard">{tr("Open My books", "فتح «كتبي»", "Buka Buku Saya")}</Link></Button>
                 )}
                 <Button size="sm" variant="ghost" onClick={() => { params.delete("order"); setParams(params, { replace: true }); }}>
-                  {tr("Close", "إغلاق")}
+                  {tr("Close", "إغلاق", "Tutup")}
                 </Button>
               </div>
             </div>
@@ -175,8 +181,8 @@ export default function ShopPage() {
         {cat ? (
           <section className="py-10 md:py-14">
             <div className="container mx-auto max-w-6xl px-4">
-              <nav aria-label={tr("Breadcrumb", "مسار الصفحة")} className="mb-4 text-sm text-muted-foreground">
-                <Link to="/shop" className="hover:text-foreground hover:underline">{tr("Shop", "المتجر")}</Link>
+              <nav aria-label={tr("Breadcrumb", "مسار الصفحة", "Jejak navigasi")} className="mb-4 text-sm text-muted-foreground">
+                <Link to="/shop" className="hover:text-foreground hover:underline">{tr("Shop", "المتجر", "Toko")}</Link>
                 <span aria-hidden="true" className="mx-2">/</span>
                 <span className="text-foreground">{catTitle}</span>
               </nav>
@@ -184,7 +190,7 @@ export default function ShopPage() {
                 {catCopy && <BrandIcon name={catCopy.icon} className="h-14 w-14" eager />}
                 <div>
                   <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">{catTitle}</h1>
-                  {catCopy && <p className="mt-1 text-muted-foreground">{tr(catCopy.line.en, catCopy.line.ar)}</p>}
+                  {catCopy && <p className="mt-1 text-muted-foreground">{tr(catCopy.line.en, catCopy.line.ar, catCopy.line.id)}</p>}
                 </div>
               </div>
               {isError ? <ShopUnavailable isAr={isAr} /> : <ProductGrid products={shown} isAr={isAr} loading={isLoading} />}
@@ -205,6 +211,7 @@ export default function ShopPage() {
                     alt={tr(
                       "Lina packing a study tote with a book, notebook and flashcards on a hanok veranda at sunset",
                       "لينا تجهّز حقيبة الدراسة بكتاب ودفتر وبطاقات على شرفة بيت كوري تقليدي عند الغروب",
+                      "Lina mengemas tas belajar berisi buku, buku catatan dan kartu kata di teras hanok saat matahari terbenam",
                     )}
                     width={900}
                     height={1125}
@@ -221,24 +228,25 @@ export default function ShopPage() {
               <div className="container relative mx-auto max-w-6xl px-4 pb-12 pt-2 md:py-28">
                 <div className="max-w-md text-foreground md:text-charcoal">
                   <p className="mb-4 inline-block rounded-full bg-klovers-yellow px-3 py-1 text-xs font-semibold tracking-wide text-charcoal">
-                    {tr("Learn it. Carry it. Live it.", "تعلُّمها، وحملها، وعيشها.")}
+                    {tr("Learn it. Carry it. Live it.", "تعلُّمها، وحملها، وعيشها.", "Pelajari. Bawa. Jalani.")}
                   </p>
                   <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">
-                    {tr("Pack Your Korean Journey.", "حقيبة الرحلة الكورية.")}
+                    {tr("Pack Your Korean Journey.", "حقيبة الرحلة الكورية.", "Kemas Perjalanan Bahasa Koreamu.")}
                   </h1>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-charcoal/80">
                     {tr(
                       "By the courtyard gate, Lina keeps a bag ready for the next lesson. These are the books that go in it, made to take Korean beyond the classroom.",
                       "عند بوابة الفناء، تُبقي لينا حقيبة جاهزة للدرس التالي. وهذه هي الكتب التي توضع فيها، لتمتدّ الكورية إلى ما بعد الحصة.",
+                      "Di dekat gerbang halaman, Lina selalu menyiapkan tas untuk pelajaran berikutnya. Inilah buku-buku yang ada di dalamnya, dibuat untuk membawa bahasa Korea melampaui ruang kelas.",
                     )}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Button asChild size="lg" className="h-12 bg-klovers-yellow font-semibold text-charcoal hover:bg-klovers-yellow/90">
-                      <a href="#shelf">{tr("Shop the Journey", "تصفّح المتجر")}</a>
+                      <a href="#shelf">{tr("Shop the Journey", "تصفّح المتجر", "Jelajahi Toko")}</a>
                     </Button>
                     {liveCategories.includes("start") && (
                       <Button asChild size="lg" variant="outline" className="h-12 border-charcoal/40 bg-transparent text-foreground hover:bg-charcoal/5 md:text-charcoal">
-                        <Link to="/shop/start">{tr("Explore Starter Kits", "مجموعات البداية")}</Link>
+                        <Link to="/shop/start">{tr("Explore Starter Kits", "مجموعات البداية", "Jelajahi Paket Pemula")}</Link>
                       </Button>
                     )}
                   </div>
@@ -250,7 +258,7 @@ export default function ShopPage() {
             {liveCategories.length > 0 && (
               <section className="py-12 md:py-16">
                 <div className="container mx-auto max-w-6xl px-4">
-                  <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">{tr("Shop by journey", "حسب مرحلة الرحلة")}</h2>
+                  <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">{tr("Shop by journey", "حسب مرحلة الرحلة", "Belanja berdasarkan tahap")}</h2>
                   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {liveCategories.map((c) => {
                       const cc = CATEGORY_COPY[c];
@@ -262,8 +270,8 @@ export default function ShopPage() {
                         >
                           <BrandIcon name={cc.icon} className="h-12 w-12" />
                           <span>
-                            <span className="block font-display font-semibold text-foreground">{tr(cc.title.en, cc.title.ar)}</span>
-                            <span className="block text-sm text-muted-foreground">{tr(cc.line.en, cc.line.ar)}</span>
+                            <span className="block font-display font-semibold text-foreground">{tr(cc.title.en, cc.title.ar, cc.title.id)}</span>
+                            <span className="block text-sm text-muted-foreground">{tr(cc.line.en, cc.line.ar, cc.line.id)}</span>
                           </span>
                         </Link>
                       );
@@ -276,7 +284,7 @@ export default function ShopPage() {
             {/* 3 · The shelf */}
             <section id="shelf" className="scroll-mt-32 bg-ivory py-12 dark:bg-muted/30 md:py-16">
               <div className="container mx-auto max-w-6xl px-4">
-                <h2 className="mb-6 font-display text-2xl font-bold text-foreground md:text-3xl">{tr("On the shelf", "على الرف")}</h2>
+                <h2 className="mb-6 font-display text-2xl font-bold text-foreground md:text-3xl">{tr("On the shelf", "على الرف", "Di rak")}</h2>
                 {isError ? <ShopUnavailable isAr={isAr} /> : <ProductGrid products={all} isAr={isAr} loading={isLoading} />}
               </div>
             </section>
@@ -285,19 +293,19 @@ export default function ShopPage() {
             <section className="py-12 md:py-16" aria-labelledby="shop-how">
               <div className="container mx-auto max-w-6xl px-4">
                 <h2 id="shop-how" className="font-display text-2xl font-bold text-foreground md:text-3xl">
-                  {tr("How it works", "كيف يصل الكتاب")}
+                  {tr("How it works", "كيف يصل الكتاب", "Cara kerjanya")}
                 </h2>
                 <ol className="mt-6 grid gap-3 md:grid-cols-3">
                   {[
-                    { n: 1, en: "Pick a book and add it to the bag.", ar: "اختيار الكتاب وإضافته إلى الحقيبة." },
-                    { n: 2, en: "Pay safely by card: in Egyptian pounds inside Egypt, in US dollars everywhere else.", ar: "الدفع الآمن بالبطاقة: بالجنيه المصري داخل مصر، وبالدولار الأمريكي خارجها." },
-                    { n: 3, en: "The book waits in My books at once, ready to download and print.", ar: "يصل الكتاب فورًا إلى «كتبي»، جاهزًا للتحميل والطباعة." },
+                    { n: 1, en: "Pick a book and add it to the bag.", ar: "اختيار الكتاب وإضافته إلى الحقيبة.", id: "Pilih buku dan masukkan ke tas." },
+                    { n: 2, en: "Pay safely by card: in Egyptian pounds inside Egypt, in US dollars everywhere else.", ar: "الدفع الآمن بالبطاقة: بالجنيه المصري داخل مصر، وبالدولار الأمريكي خارجها.", id: "Bayar dengan aman memakai kartu: dalam pound Mesir di dalam Mesir, dalam dolar AS di luar Mesir." },
+                    { n: 3, en: "The book waits in My books at once, ready to download and print.", ar: "يصل الكتاب فورًا إلى «كتبي»، جاهزًا للتحميل والطباعة.", id: "Buku langsung tersedia di Buku Saya, siap diunduh dan dicetak." },
                   ].map((step) => (
                     <li key={step.n} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-klovers-yellow text-sm font-extrabold text-charcoal">
                         {isAr ? String(step.n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]) : step.n}
                       </span>
-                      <span className="text-sm leading-relaxed text-foreground">{tr(step.en, step.ar)}</span>
+                      <span className="text-sm leading-relaxed text-foreground">{tr(step.en, step.ar, step.id)}</span>
                     </li>
                   ))}
                 </ol>
@@ -310,7 +318,7 @@ export default function ShopPage() {
               <div className="container mx-auto grid max-w-5xl items-center gap-8 px-4 md:grid-cols-2">
                 <TapCluby
                   src="/assets/cluby/cluby-reading.webp"
-                  alt={tr("Cluby reading a Klovers book", "كلوبي يقرأ كتابًا")}
+                  alt={tr("Cluby reading a Klovers book", "كلوبي يقرأ كتابًا", "Cluby membaca buku Klovers")}
                   width={480}
                   height={480}
                   loading="lazy"
@@ -319,18 +327,19 @@ export default function ShopPage() {
                   className="w-full rounded-[28px]"
                 />
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">{tr("More than a file.", "أكثر من ملف.")}</h2>
+                  <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">{tr("More than a file.", "أكثر من ملف.", "Lebih dari sekadar file.")}</h2>
                   <p className="mt-3 leading-relaxed text-muted-foreground">
                     {tr(
                       "Every Klovers book bought here waits under My books in the student dashboard, next to the classes, the games and the review that Cluby keeps.",
                       "كل كتاب يُشترى من هنا يُحفَظ ضمن «كتبي» في لوحة الطالب، بجانب الحصص والألعاب والمراجعة التي يحفظها كلوبي.",
+                      "Setiap buku Klovers yang dibeli di sini tersimpan di Buku Saya pada dasbor siswa, di samping kelas, permainan dan ulasan yang dijaga Cluby.",
                     )}
                   </p>
                   <p className={isAr ? "mt-4 text-sm font-semibold text-foreground" : "mt-4 font-script text-lg text-foreground"}>
-                    {tr("I keep every page safe. · Cluby", "أحفظ كل صفحة. · كلوبي")}
+                    {tr("I keep every page safe. · Cluby", "أحفظ كل صفحة. · كلوبي", "Aku menjaga setiap halaman. · Cluby")}
                   </p>
                   <Button asChild variant="outline" className="mt-5 h-11">
-                    <Link to="/free-trial">{tr("Book a free class", "حجز حصة مجانية")}</Link>
+                    <Link to="/free-trial">{tr("Book a free class", "حجز حصة مجانية", "Pesan kelas gratis")}</Link>
                   </Button>
                 </div>
               </div>
