@@ -25,6 +25,7 @@ interface KoreanWritingTestProps {
 const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanWritingTestProps) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Generate prompts from lesson data
@@ -36,7 +37,11 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
       items.push({
         id: `word_${v.id}`,
         type: "type_word",
-        prompt: isAr ? `اكتب الكلمة الكورية لـ: "${v.meaning}"` : `Type the Korean word for: "${v.meaning}"`,
+        prompt: isAr
+          ? `اكتب الكلمة الكورية لـ: "${v.meaning}"`
+          : isId
+          ? `Tulis kata bahasa Korea untuk: "${v.meaning}"`
+          : `Type the Korean word for: "${v.meaning}"`,
         answer: v.korean,
         hint: v.romanization,
       });
@@ -47,7 +52,11 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
       items.push({
         id: `sent_${d.id}`,
         type: "type_sentence",
-        prompt: isAr ? `اكتب هذه الجملة بالكورية: "${d.english}"` : `Type this sentence in Korean: "${d.english}"`,
+        prompt: isAr
+          ? `اكتب هذه الجملة بالكورية: "${d.english}"`
+          : isId
+          ? `Tulis kalimat ini dalam bahasa Korea: "${d.english}"`
+          : `Type this sentence in Korean: "${d.english}"`,
         answer: d.korean,
       });
     });
@@ -59,6 +68,8 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
         type: "free_write",
         prompt: isAr
           ? `اكتب 2-3 جمل بالكورية عن "${lessonTitle}"`
+          : isId
+          ? `Tulis 2-3 kalimat dalam bahasa Korea tentang "${lessonTitle}"`
           : `Write 2-3 sentences in Korean about "${lessonTitle}"`,
         answer: "",
       });
@@ -144,7 +155,11 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
       <div className="text-center py-8">
         <Keyboard className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
         <p className="text-muted-foreground">
-          {isAr ? "لا توجد تمارين كتابة لهذا الدرس بعد" : "No writing exercises available for this lesson yet"}
+          {isAr
+            ? "لا توجد تمارين كتابة لهذا الدرس بعد"
+            : isId
+            ? "Belum ada latihan menulis untuk pelajaran ini"
+            : "No writing exercises available for this lesson yet"}
         </p>
       </div>
     );
@@ -167,17 +182,17 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
           )}>
             {score >= 80 ? "🎉 " : score >= 50 ? "👍 " : "📝 "}
             {score >= 80
-              ? (isAr ? "ممتاز! كتابتك رائعة!" : "Excellent! Great typing skills!")
+              ? (isAr ? "ممتاز! كتابتك رائعة!" : isId ? "Luar biasa! Kemampuan menulismu hebat!" : "Excellent! Great typing skills!")
               : score >= 50
-              ? (isAr ? "جيد! تحتاج بعض الممارسة" : "Good! Keep practicing!")
-              : (isAr ? "حاول مرة أخرى - الممارسة تصنع المعجزات!" : "Try again: practice makes perfect!")}
+              ? (isAr ? "جيد! تحتاج بعض الممارسة" : isId ? "Bagus! Terus berlatih!" : "Good! Keep practicing!")
+              : (isAr ? "حاول مرة أخرى - الممارسة تصنع المعجزات!" : isId ? "Coba lagi, latihan membuat sempurna!" : "Try again: practice makes perfect!")}
           </p>
           <p className="text-sm text-muted-foreground mb-4">
-            {isAr ? "نتيجة الكتابة" : "Writing Score"}: {score}%
+            {isAr ? "نتيجة الكتابة" : isId ? "Skor Menulis" : "Writing Score"}: {score}%
           </p>
           <Button onClick={resetTest} variant="default" className="gap-2">
             <RotateCcw className="h-4 w-4" />
-            {isAr ? "أعد المحاولة" : "Try Again"}
+            {isAr ? "أعد المحاولة" : isId ? "Coba Lagi" : "Try Again"}
           </Button>
         </div>
 
@@ -203,11 +218,11 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
                   <div className="flex-1">
                     <p className="text-sm text-muted-foreground mb-1">{p.prompt}</p>
                     <p className="text-foreground font-medium">
-                      {isAr ? "إجابتك" : "Your answer"}: <span className="font-korean">{result.userAnswer || "—"}</span>
+                      {isAr ? "إجابتك" : isId ? "Jawabanmu" : "Your answer"}: <span className="font-korean">{result.userAnswer || "—"}</span>
                     </p>
                     {p.answer && !result.correct && (
                       <p className="text-sm text-green-600 dark:text-green-400 mt-1">
-                        {isAr ? "الإجابة الصحيحة" : "Correct"}: <span className="font-korean font-bold">{p.answer}</span>
+                        {isAr ? "الإجابة الصحيحة" : isId ? "Benar" : "Correct"}: <span className="font-korean font-bold">{p.answer}</span>
                       </p>
                     )}
                   </div>
@@ -245,10 +260,10 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
             : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
         )}>
           {current?.type === "type_word"
-            ? (isAr ? "كلمة" : "Word")
+            ? (isAr ? "كلمة" : isId ? "Kata" : "Word")
             : current?.type === "type_sentence"
-            ? (isAr ? "جملة" : "Sentence")
-            : (isAr ? "كتابة حرة" : "Free Write")}
+            ? (isAr ? "جملة" : isId ? "Kalimat" : "Sentence")
+            : (isAr ? "كتابة حرة" : isId ? "Menulis Bebas" : "Free Write")}
         </span>
       </div>
 
@@ -267,14 +282,14 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
           <div className="mb-4">
             {showHint ? (
               <p className="text-sm text-muted-foreground italic">
-                💡 {isAr ? "تلميح" : "Hint"}: {current.hint}
+                💡 {isAr ? "تلميح" : isId ? "Petunjuk" : "Hint"}: {current.hint}
               </p>
             ) : (
               <button
                 onClick={() => setShowHint(true)}
                 className="text-sm text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                {isAr ? "إظهار التلميح" : "Show hint"}
+                {isAr ? "إظهار التلميح" : isId ? "Tampilkan petunjuk" : "Show hint"}
               </button>
             )}
           </div>
@@ -292,12 +307,12 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
                 <XCircle className="h-5 w-5 text-destructive" />
               )}
               <span className={cn("font-medium", result.correct ? "text-green-600 dark:text-green-400" : "text-destructive")}>
-                {result.correct ? (isAr ? "صحيح!" : "Correct!") : (isAr ? "خطأ" : "Incorrect")}
+                {result.correct ? (isAr ? "صحيح!" : isId ? "Benar!" : "Correct!") : (isAr ? "خطأ" : isId ? "Salah" : "Incorrect")}
               </span>
             </div>
             {!result.correct && current?.answer && (
               <p className="text-sm text-muted-foreground mt-1">
-                {isAr ? "الإجابة" : "Answer"}: <span className="font-korean font-bold text-foreground">{current.answer}</span>
+                {isAr ? "الإجابة" : isId ? "Jawaban" : "Answer"}: <span className="font-korean font-bold text-foreground">{current.answer}</span>
               </p>
             )}
           </div>
@@ -306,13 +321,15 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
             <Textarea
               value={freeWriteInput}
               onChange={(e) => setFreeWriteInput(e.target.value)}
-              placeholder={isAr ? "اكتب بالكورية هنا..." : "Type in Korean here..."}
+              placeholder={isAr ? "اكتب بالكورية هنا..." : isId ? "Ketik dalam bahasa Korea di sini..." : "Type in Korean here..."}
               className="min-h-[120px] text-lg font-korean"
               dir="ltr"
             />
             <p className="text-xs text-muted-foreground">
               {isAr
                 ? "💡 فعّل لوحة مفاتيح كورية على جهازك للكتابة بالكورية"
+                : isId
+                ? "💡 Aktifkan keyboard Korea di perangkatmu untuk mengetik dalam bahasa Korea"
                 : "💡 Enable Korean keyboard on your device to type in Korean"}
             </p>
             <Button
@@ -321,7 +338,7 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
               className="gap-2"
             >
               <ArrowRight className="h-4 w-4" />
-              {isAr ? "إرسال" : "Submit"}
+              {isAr ? "إرسال" : isId ? "Kirim" : "Submit"}
             </Button>
           </div>
         ) : (
@@ -331,7 +348,7 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={isAr ? "اكتب بالكورية..." : "Type in Korean..."}
+              placeholder={isAr ? "اكتب بالكورية..." : isId ? "Ketik dalam bahasa Korea..." : "Type in Korean..."}
               className="text-xl font-korean text-center h-14"
               dir="ltr"
               autoComplete="off"
@@ -341,6 +358,8 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
             <p className="text-xs text-muted-foreground text-center">
               {isAr
                 ? "💡 فعّل لوحة مفاتيح كورية واضغط Enter"
+                : isId
+                ? "💡 Aktifkan keyboard Korea lalu tekan Enter untuk mengirim"
                 : "💡 Enable Korean keyboard & press Enter to submit"}
             </p>
             <Button
@@ -349,7 +368,7 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
               className="w-full gap-2"
             >
               <ArrowRight className="h-4 w-4" />
-              {isAr ? "تحقق" : "Check"}
+              {isAr ? "تحقق" : isId ? "Periksa" : "Check"}
             </Button>
           </div>
         )}
