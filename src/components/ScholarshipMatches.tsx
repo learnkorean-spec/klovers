@@ -45,11 +45,11 @@ import {
 
 const DEGREE_KEY = "klovers_scholarship_degree";
 
-const DEGREE_OPTIONS: { id: DegreeIntent; ar: string; en: string }[] = [
-  { id: "school", ar: "طالب في الثانوية", en: "At school" },
-  { id: "enrolled", ar: "طالب جامعي", en: "At university" },
-  { id: "bachelor", ar: "خريج جامعي", en: "Graduate" },
-  { id: "master", ar: "دراسات عليا", en: "Postgraduate" },
+const DEGREE_OPTIONS: { id: DegreeIntent; ar: string; en: string; id_: string }[] = [
+  { id: "school", ar: "طالب في الثانوية", en: "At school", id_: "Masih sekolah" },
+  { id: "enrolled", ar: "طالب جامعي", en: "At university", id_: "Kuliah" },
+  { id: "bachelor", ar: "خريج جامعي", en: "Graduate", id_: "Lulusan" },
+  { id: "master", ar: "دراسات عليا", en: "Postgraduate", id_: "Pascasarjana" },
 ];
 
 function readStoredDegree(): DegreeIntent | null {
@@ -71,16 +71,17 @@ interface Props {
   levelLabel?: string;
 }
 
-const STATUS_STYLE: Record<MatchRow["status"], { ar: string; en: string; className: string }> = {
-  ready: { ar: "متاح لمستواك", en: "Open to you", className: "bg-klovers-green text-charcoal" },
-  needs: { ar: "يحتاج خطوة", en: "Needs a step", className: "bg-klovers-yellow text-charcoal" },
-  not_for_you: { ar: "غير متاح لك الآن", en: "Not for you yet", className: "border border-charcoal/25 text-charcoal/70" },
+const STATUS_STYLE: Record<MatchRow["status"], { ar: string; en: string; id_: string; className: string }> = {
+  ready: { ar: "متاح لمستواك", en: "Open to you", id_: "Terbuka untukmu", className: "bg-klovers-green text-charcoal" },
+  needs: { ar: "يحتاج خطوة", en: "Needs a step", id_: "Perlu satu langkah", className: "bg-klovers-yellow text-charcoal" },
+  not_for_you: { ar: "غير متاح لك الآن", en: "Not for you yet", id_: "Belum untukmu", className: "border border-charcoal/25 text-charcoal/70" },
 };
 
 const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const t = (ar: string, en: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const [degree, setDegree] = useState<DegreeIntent | null>(readStoredDegree);
 
   const rows = useMemo(
@@ -116,19 +117,24 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
           <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <div>
             <h3 className="font-semibold text-sm">
-              {t("أي منح كوريا يستطيع مستواك الوصول إليها؟", "Which Korean scholarships can your level reach?")}
+              {t(
+                "أي منح كوريا يستطيع مستواك الوصول إليها؟",
+                "Which Korean scholarships can your level reach?",
+                "Beasiswa Korea mana yang bisa dicapai levelmu?",
+              )}
             </h3>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {t(
                 "لا يوجد مستوى محسوب في حسابك بعد. اختبار تحديد المستوى مجاني، وبعد نتيجته تظهر المنح التي تناسبك مباشرة هنا.",
                 "There is no level on your account yet. The placement test is free, and your result turns this block into the programmes that fit you.",
+                "Belum ada level di akunmu. Tes penempatan gratis, dan hasilnya langsung mengubah blok ini menjadi daftar beasiswa yang cocok untukmu.",
               )}
             </p>
           </div>
         </div>
         <Button asChild size="sm" className="w-full">
           <Link to={isAr ? "/ar/placement-test" : "/placement-test"}>
-            {t("اختبار تحديد المستوى المجاني", "Take the free placement test")}
+            {t("اختبار تحديد المستوى المجاني", "Take the free placement test", "Ikuti tes penempatan gratis")}
           </Link>
         </Button>
       </section>
@@ -141,17 +147,23 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
         <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
         <div>
           <h3 className="font-semibold text-sm">
-            {t("أي منح كوريا يستطيع مستواك الوصول إليها؟", "Which Korean scholarships can your level reach?")}
+            {t(
+              "أي منح كوريا يستطيع مستواك الوصول إليها؟",
+              "Which Korean scholarships can your level reach?",
+              "Beasiswa Korea mana yang bisa dicapai levelmu?",
+            )}
           </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {levelLabel
               ? t(
                   `محسوبة على مستواك: ${levelLabel}. ثانية واحدة لمعرفة مرحلتك، ثم نعرض المنح التي تناسبك.`,
                   `Worked out from your level: ${levelLabel}. One tap for your stage, then we show which ones fit.`,
+                  `Dihitung dari levelmu: ${levelLabel}. Satu ketukan untuk tahapanmu, lalu kami tunjukkan mana yang cocok.`,
                 )
               : t(
                   "ثانية واحدة لمعرفة مرحلتك، ثم نعرض المنح التي تناسبها.",
                   "One tap for your stage, then we show which ones fit.",
+                  "Satu ketukan untuk tahapanmu, lalu kami tunjukkan mana yang cocok.",
                 )}
           </p>
         </div>
@@ -166,18 +178,20 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
         <p className="rounded-lg bg-muted/50 p-3 text-xs leading-relaxed">
           <span className="font-bold">
             {timeline.nextKey
-              ? t("خطتك في كلوفرز: ", "Your Klovers timeline: ")
-              : t("أنت في أعلى درجة في المسار. ", "You are at the top of the ladder. ")}
+              ? t("خطتك في كلوفرز: ", "Your Klovers timeline: ", "Garis waktu Klovers kamu: ")
+              : t("أنت في أعلى درجة في المسار. ", "You are at the top of the ladder. ", "Kamu sudah di level tertinggi. ")}
           </span>
           {timeline.nextKey &&
             t(
               `من ${getLevelShortLabel(timeline.currentKey, "ar")} إلى ${getLevelShortLabel(timeline.nextKey, "ar")} في نحو ${timeline.monthsToNext} شهور، المستوى ٢٤ حصة، وحصة واحدة في الأسبوع.`,
               `from ${getLevelShortLabel(timeline.currentKey, "en")} to ${getLevelShortLabel(timeline.nextKey, "en")} in about ${timeline.monthsToNext} months: a level is 24 classes, one class a week.`,
+              `dari ${getLevelShortLabel(timeline.currentKey, "en")} ke ${getLevelShortLabel(timeline.nextKey, "en")} dalam sekitar ${timeline.monthsToNext} bulan: satu level adalah 24 kelas, satu kelas per minggu.`,
             )}
           {!timeline.nextKey &&
             t(
               "والمسار كامل من الهانغول حتى المستوى السادس.",
               "The full path runs from Hangul to Level 6.",
+              "Jalur lengkapnya berjalan dari Hangul sampai Level 6.",
             )}
         </p>
       )}
@@ -185,7 +199,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
       {/* The one question the level cannot answer. */}
       <div>
         <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          {t("أنت الآن", "You are")}
+          {t("أنت الآن", "You are", "Kamu sekarang")}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {DEGREE_OPTIONS.map((o) => {
@@ -200,7 +214,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                   active ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary/60"
                 }`}
               >
-                {isAr ? o.ar : o.en}
+                {isAr ? o.ar : isId ? o.id_ : o.en}
               </button>
             );
           })}
@@ -214,6 +228,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
               {t(
                 `${reachable} من ${KOREA_SCHOLARSHIPS.length} منح مفتوحة لمستواك ومرحلتك.`,
                 `${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes are open to your level and stage.`,
+                `${reachable} dari ${KOREA_SCHOLARSHIPS.length} program terbuka untuk level dan tahapanmu.`,
               )}
             </p>
           ) : (
@@ -223,12 +238,14 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                 {t(
                   `${reachable} من ${KOREA_SCHOLARSHIPS.length} منح تناسب مستواك`,
                   `${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes fit your level`,
+                  `${reachable} dari ${KOREA_SCHOLARSHIPS.length} program cocok dengan levelmu`,
                 )}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
                   "الأسماء والمعلومات الرسمية متاحة للجميع على صفحة المنح. أما أي منحة تناسبك بالتحديد، وكم يفصلك عنها، فتظهر في حسابك.",
                   "The names and the official facts are public on the scholarships page. Which one specifically is yours, and how far off it is, appears in your account.",
+                  "Nama dan fakta resminya terbuka untuk umum di halaman beasiswa. Mana yang cocok untukmu secara spesifik, dan seberapa jauh lagi, muncul di akunmu.",
                 )}
               </p>
             </div>
@@ -245,12 +262,12 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                     <span className="text-sm font-semibold">{programme.name[isAr ? "ar" : "en"]}</span>
                     {signedIn ? (
                       <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${status.className}`}>
-                        {isAr ? status.ar : status.en}
+                        {isAr ? status.ar : isId ? status.id_ : status.en}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                         <Lock className="h-3 w-3" aria-hidden="true" />
-                        {t("بعد التسجيل", "After sign-in")}
+                        {t("بعد التسجيل", "After sign-in", "Setelah masuk akun")}
                       </span>
                     )}
                   </div>
@@ -269,12 +286,13 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                         )}
                         <span>
                           {row.monthsToLanguage === null
-                            ? t("لا يوجد مستوى محسوب بعد.", "No level to measure from yet.")
+                            ? t("لا يوجد مستوى محسوب بعد.", "No level to measure from yet.", "Belum ada level untuk diukur.")
                             : row.monthsToLanguage === 0
-                              ? t("اللغة ليست العقبة: ", "The language is not the obstacle: ")
+                              ? t("اللغة ليست العقبة: ", "The language is not the obstacle: ", "Bahasa bukan kendalanya: ")
                               : t(
                                   `يحتاج نحو ${row.monthsToLanguage} شهرًا من الدراسة للوصول إلى المستوى المطلوب. `,
                                   `About ${row.monthsToLanguage} months of study to reach the level asked for. `,
+                                  `Sekitar ${row.monthsToLanguage} bulan belajar untuk mencapai level yang disyaratkan. `,
                                 )}
                           {row.languageReason[isAr ? "ar" : "en"]}
                         </span>
@@ -299,12 +317,17 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
             {t(
               "«متاح لمستواك» تعني أن قواعد البرنامج نفسها لا تمنعك في هذه المرحلة، لا أنها قبول مضمون. الملف مطلوب في كل الحالات، وبعض البرامج تنافسية.",
               "“Open to you” means the programme's own rules do not stop you at this stage, not that you are accepted. Every programme needs a file, and some are competitive.",
+              "“Terbuka untukmu” berarti aturan program itu sendiri tidak menghalangimu pada tahap ini, bukan berarti kamu sudah diterima. Setiap program tetap butuh berkas pendaftaran, dan sebagian bersifat kompetitif.",
             )}
           </p>
 
           <Button asChild size="sm" variant="outline" className="w-full">
             <Link to={isAr ? "/ar/scholarships" : "/scholarships"}>
-              {t("البرامج الستة بالتفصيل مع المصادر الرسمية", "All six programmes, with the official sources")}
+              {t(
+                "البرامج الستة بالتفصيل مع المصادر الرسمية",
+                "All six programmes, with the official sources",
+                "Keenam program lengkap dengan sumber resminya",
+              )}
             </Link>
           </Button>
         </>
@@ -318,7 +341,11 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
       {guideSlug && (
         <Button asChild size="sm" variant="ghost" className="w-full">
           <Link to={`/blog/${guideSlug}`}>
-            {t("اقرأ دليل المنح الكامل في المجلة", "Read the full scholarships guide in the journal")}
+            {t(
+              "اقرأ دليل المنح الكامل في المجلة",
+              "Read the full scholarships guide in the journal",
+              "Baca panduan lengkap beasiswa di jurnal",
+            )}
           </Link>
         </Button>
       )}
