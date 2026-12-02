@@ -79,10 +79,35 @@ const BlogPage = () => {
       if (cancelled) return;
       if (error) {
         setFetchError(error.message);
-      } else {
-        setFetchError(null);
-        setPosts((data as JournalPost[]) || []);
+        setLoading(false);
+        return;
       }
+      // Bahasa Indonesia is a display-language toggle with no dedicated
+      // article set yet (translations are seeded in behind the scenes,
+      // slug-suffixed `-id` like Arabic's `-ar`). Rather than show an empty
+      // journal to an `id` reader, fall back to the English library until
+      // Bahasa articles exist for a given slug — same "graceful fallback"
+      // principle already used for untranslated UI strings elsewhere.
+      if ((data?.length ?? 0) === 0 && language === "id") {
+        const { data: enData, error: enError } = await supabase
+          .from("blog_posts")
+          .select(COLUMNS)
+          .eq("published", true)
+          .eq("lang", "en")
+          .order("published_at", { ascending: false })
+          .limit(300);
+        if (cancelled) return;
+        if (enError) {
+          setFetchError(enError.message);
+        } else {
+          setFetchError(null);
+          setPosts((enData as JournalPost[]) || []);
+        }
+        setLoading(false);
+        return;
+      }
+      setFetchError(null);
+      setPosts((data as JournalPost[]) || []);
       setLoading(false);
     })();
     return () => {

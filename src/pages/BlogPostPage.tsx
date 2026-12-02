@@ -156,6 +156,31 @@ const BlogPostPage = () => {
             .maybeSingle();
           if (arError) throw arError;
           setPost(arData as BlogPost | null);
+        } else if (language === "id" && !slug.endsWith("-id")) {
+          // Same partner-lookup pattern as Arabic's `-ar` suffix, for Bahasa
+          // Indonesia's `-id` sibling rows. Falls through to the English
+          // original (below, via `.maybeSingle()` returning null here) when
+          // no Bahasa translation exists for this slug yet.
+          const { data: idData, error: idError } = await supabase
+            .from("blog_posts")
+            .select("*")
+            .eq("slug", `${slug}-id`)
+            .eq("published", true)
+            .maybeSingle();
+          if (idError) throw idError;
+          if (idData) {
+            setPost(idData as BlogPost);
+          } else {
+            const { data: enData, error: enError } = await supabase
+              .from("blog_posts")
+              .select("*")
+              .eq("slug", slug)
+              .eq("lang", "en")
+              .eq("published", true)
+              .maybeSingle();
+            if (enError) throw enError;
+            setPost(enData as BlogPost | null);
+          }
         } else {
           setPost(null);
         }
