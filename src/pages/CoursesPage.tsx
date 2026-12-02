@@ -19,10 +19,13 @@ import { COURSE_CARDS } from "@/constants/courseCards";
 const CoursesPage = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
-    title: isAr ? "دورات اللغة الكورية" : "Korean Courses",
+    title: isAr ? "دورات اللغة الكورية" : isId ? "Kursus Bahasa Korea" : "Korean Courses",
     description: isAr
       ? "دورات كلوفرز الكورية: الحروف الكورية (الهانغول) في أربع حصص، ثم المستويات من ١ إلى ٦ تمهيدًا لاختبار TOPIK من ١ إلى ٦. حصص مباشرة مع المعلمة بالعربية أو الإنجليزية."
+      : isId
+      ? "Kursus bahasa Korea Klovers: alfabet Hangul dalam empat kelas, lalu Level 1-6 menuju TOPIK 1-6. Kelas langsung bersama pengajar, dalam bahasa Arab atau Inggris."
       : "Klovers Korean courses: the Hangul alphabet in four classes, then Levels 1-6 preparing you toward TOPIK 1-6. Live classes with a teacher, in Arabic or English.",
     canonical: "https://kloversegy.com/courses",
   });
@@ -74,7 +77,7 @@ const CoursesPage = () => {
     return () => { document.getElementById("courses-schema")?.remove(); };
   }, [isAr]);
 
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
 
   // World mode + brand guard (27 Sep 2026): the week is told as three stops
   // in the Klovers world, in neutral MSA, with Klovers icons instead of
@@ -82,18 +85,30 @@ const CoursesPage = () => {
   const weeklyItems: { icon: KloverIconName; title: string; description: string }[] = [
     {
       icon: "chat-annyeonghaseyo",
-      title: tr("The café table", "طاولة المقهى"),
-      description: tr("One live class a week with the teacher.", "حصة مباشرة واحدة كل أسبوع مع المعلمة."),
+      title: tr("The café table", "طاولة المقهى", "Meja kafe"),
+      description: tr(
+        "One live class a week with the teacher.",
+        "حصة مباشرة واحدة كل أسبوع مع المعلمة.",
+        "Satu kelas langsung setiap minggu bersama pengajar.",
+      ),
     },
     {
       icon: "flashcard-ga",
-      title: tr("The market", "السوق"),
-      description: tr("Homework and practice between classes.", "واجبات وتمارين بين الحصص."),
+      title: tr("The market", "السوق", "Pasar"),
+      description: tr(
+        "Homework and practice between classes.",
+        "واجبات وتمارين بين الحصص.",
+        "Pekerjaan rumah dan latihan di antara kelas.",
+      ),
     },
     {
       icon: "lightbulb-sprout",
-      title: tr("The memory garden", "حديقة الذكريات"),
-      description: tr("Feedback, questions and review of what was learned.", "ملاحظات وأسئلة ومراجعة لما سبق تعلّمه."),
+      title: tr("The memory garden", "حديقة الذكريات", "Taman kenangan"),
+      description: tr(
+        "Feedback, questions and review of what was learned.",
+        "ملاحظات وأسئلة ومراجعة لما سبق تعلّمه.",
+        "Umpan balik, pertanyaan, dan ulasan atas apa yang sudah dipelajari.",
+      ),
     },
   ];
 
@@ -106,11 +121,17 @@ const CoursesPage = () => {
         {/* Story (canon: progression from real learning; Cluby is the memory keeper). */}
         <StoryMoment
           image="/assets/story/courses-path.webp"
-          alt={isAr ? "آدم ولينا وكلوبي يصعدون درجات طريق حجري نحو جناح هانوك على قمة تلّة في سيول" : "Adam, Lina and Cluby climbing a stone path toward a hanok pavilion on a Seoul hilltop"}
-          eyebrow={isAr ? "حكاية كلوفرز" : "The Klovers story"}
-          title={isAr ? "مستوى بعد مستوى، مثل آدم ولينا" : "One level at a time, like Adam and Lina"}
+          alt={isAr
+            ? "آدم ولينا وكلوبي يصعدون درجات طريق حجري نحو جناح هانوك على قمة تلّة في سيول"
+            : isId
+            ? "Adam, Lina dan Cluby menaiki jalan batu menuju paviliun hanok di atas bukit Seoul"
+            : "Adam, Lina and Cluby climbing a stone path toward a hanok pavilion on a Seoul hilltop"}
+          eyebrow={isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : "The Klovers story"}
+          title={isAr ? "مستوى بعد مستوى، مثل آدم ولينا" : isId ? "Level demi level, seperti Adam dan Lina" : "One level at a time, like Adam and Lina"}
           body={isAr
             ? "آدم ولينا يصعدان الطريق نفسه الذي تصعده: الهانغول أولًا، ثم المستويات من ١ إلى ٦. وكلوبي يمشي معهما ويتذكّر كل كلمة يتعلّمانها. في كلوفرز، تتقدّم الحكاية فقط عندما يتقدّم تعلّمك الحقيقي."
+            : isId
+            ? "Adam dan Lina menempuh jalan yang sama denganmu: Hangul lebih dulu, lalu Level 1 sampai 6. Cluby berjalan bersama mereka dan mengingat setiap kata yang mereka pelajari. Di Klovers, kisah ini hanya berlanjut saat pembelajaranmu yang sesungguhnya juga berlanjut."
             : "Adam and Lina climb the same path you do: Hangul first, then Levels 1 to 6. Cluby walks with them and remembers every word they learn. At Klovers, the story moves forward only when your real learning does."}
         />
 
@@ -142,10 +163,14 @@ const CoursesPage = () => {
           <div className="container mx-auto px-4">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-2">
-                {tr("A week in the Klovers world", "أسبوع في عالم كلوفرز")}
+                {tr("A week in the Klovers world", "أسبوع في عالم كلوفرز", "Satu minggu di dunia Klovers")}
               </h2>
               <p className="text-muted-foreground">
-                {tr("Every week has the same three stops.", "لكل أسبوع المحطات الثلاث نفسها.")}
+                {tr(
+                  "Every week has the same three stops.",
+                  "لكل أسبوع المحطات الثلاث نفسها.",
+                  "Setiap minggu punya tiga pemberhentian yang sama.",
+                )}
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
