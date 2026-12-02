@@ -52,6 +52,7 @@ const LessonDetailPage = () => {
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const lessonTitle = lesson ? (isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en) : `Lesson ${lessonNum}`;
@@ -261,7 +262,7 @@ const LessonDetailPage = () => {
     dialogue_done: t("textbook.dialogue"),
     exercises_done: t("textbook.exercises"),
     reading_done: t("textbook.reading"),
-    writing_done: isAr ? "الكتابة" : "Writing",
+    writing_done: isAr ? "الكتابة" : isId ? "Menulis" : "Writing",
   };
 
   const SectionDoneButton = ({ section }: { section: "vocab_done" | "grammar_done" | "dialogue_done" | "exercises_done" | "reading_done" }) => {
@@ -422,7 +423,7 @@ const LessonDetailPage = () => {
               {lp?.reading_done && <CheckCircle2 className="h-3 w-3" />}
             </TabsTrigger>
             <TabsTrigger value="writing" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-klovers-yellow data-[state=active]:text-charcoal data-[state=active]:ring-1 data-[state=active]:ring-charcoal/15">
-              <PenLine className="h-4 w-4 hidden sm:block" /> {isAr ? "كتابة" : "Writing"}
+              <PenLine className="h-4 w-4 hidden sm:block" /> {isAr ? "كتابة" : isId ? "Menulis" : "Writing"}
               {(lp as any)?.writing_done && <CheckCircle2 className="h-3 w-3" />}
             </TabsTrigger>
           </TabsList>
@@ -450,7 +451,7 @@ const LessonDetailPage = () => {
                   className="gap-1.5 text-xs"
                 >
                   {showTranslations ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  {showTranslations ? (isAr ? "إخفاء الكل" : "Hide all") : (isAr ? "إظهار الكل" : "Show all")}
+                  {showTranslations ? (isAr ? "إخفاء الكل" : isId ? "Sembunyikan semua" : "Hide all") : (isAr ? "إظهار الكل" : isId ? "Tampilkan semua" : "Show all")}
                 </Button>
               </div>
             </div>
@@ -459,7 +460,7 @@ const LessonDetailPage = () => {
             {vocab.length > 0 && (
               <div className="mb-4">
                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-                  <span>{isAr ? "المفردات المدروسة" : "Cards studied"}</span>
+                  <span>{isAr ? "المفردات المدروسة" : isId ? "Kartu yang dipelajari" : "Cards studied"}</span>
                   <span className="font-semibold">{studiedCards.size} / {vocab.length}</span>
                 </div>
                 <Progress value={(studiedCards.size / vocab.length) * 100} className="h-1.5" />
@@ -526,9 +527,9 @@ const LessonDetailPage = () => {
                               title="Hear pronunciation"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
-                              {isAr ? "استماع" : "Hear"}
+                              {isAr ? "استماع" : isId ? "Dengar" : "Hear"}
                             </Button>
-                            <p className="text-xs text-muted-foreground mt-0.5">{isAr ? "الضغط للكشف" : "Tap to reveal"}</p>
+                            <p className="text-xs text-muted-foreground mt-0.5">{isAr ? "الضغط للكشف" : isId ? "Ketuk untuk mengungkap" : "Tap to reveal"}</p>
                           </div>
                           {/* Back — Meaning */}
                           <div
@@ -553,17 +554,17 @@ const LessonDetailPage = () => {
                 <div className="mt-6 rounded-xl border border-border bg-muted/30 p-4">
                   <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2 text-sm">
                     <Gamepad2 className="h-4 w-4 text-foreground" />
-                    {isAr ? "التدرّب بالألعاب" : "Practice with Games"}
+                    {isAr ? "التدرّب بالألعاب" : isId ? "Berlatih dengan Permainan" : "Practice with Games"}
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" variant="outline" asChild className="gap-1.5 text-xs">
-                      <Link to="/games">{isAr ? "مطابقة" : "Memory Match"}</Link>
+                      <Link to="/games">{isAr ? "مطابقة" : isId ? "Cocokkan Ingatan" : "Memory Match"}</Link>
                     </Button>
                     <Button size="sm" variant="outline" asChild className="gap-1.5 text-xs">
-                      <Link to="/games">{isAr ? "ترتيب الكلمات" : "Word Scramble"}</Link>
+                      <Link to="/games">{isAr ? "ترتيب الكلمات" : isId ? "Acak Kata" : "Word Scramble"}</Link>
                     </Button>
                     <Button size="sm" variant="outline" asChild className="gap-1.5 text-xs">
-                      <Link to="/games">{isAr ? "كل الألعاب" : "All Games"}</Link>
+                      <Link to="/games">{isAr ? "كل الألعاب" : isId ? "Semua Permainan" : "All Games"}</Link>
                     </Button>
                   </div>
                 </div>
@@ -753,9 +754,9 @@ const LessonDetailPage = () => {
                   <div className="mt-6 rounded-xl border border-border bg-card p-5 text-center">
                     <p className="text-3xl font-bold text-foreground mb-1">{correctCount}/{quizTotal}</p>
                     <p className="text-sm text-muted-foreground mb-3">
-                      {quizScore >= 80 ? (isAr ? "ممتاز! أداء رائع!" : "Excellent! Great job!") 
-                        : quizScore >= 50 ? (isAr ? "جيد! مراجعة الأخطاء تثبّت الدرس" : "Good! Review your mistakes") 
-                        : (isAr ? "مراجعة الدرس، ثم محاولة جديدة" : "Review and try again")}
+                      {quizScore >= 80 ? (isAr ? "ممتاز! أداء رائع!" : isId ? "Luar biasa! Kerja bagus!" : "Excellent! Great job!")
+                        : quizScore >= 50 ? (isAr ? "جيد! مراجعة الأخطاء تثبّت الدرس" : isId ? "Bagus! Tinjau kesalahanmu" : "Good! Review your mistakes")
+                        : (isAr ? "مراجعة الدرس، ثم محاولة جديدة" : isId ? "Tinjau lagi dan coba sekali lagi" : "Review and try again")}
                     </p>
                     <Button
                       variant="ghost"
@@ -766,7 +767,7 @@ const LessonDetailPage = () => {
                         setCorrectCount(0);
                       }}
                     >
-                      <RotateCcw className="me-1 h-4 w-4" aria-hidden="true" />{isAr ? "إعادة المحاولة" : "Retry Quiz"}
+                      <RotateCcw className="me-1 h-4 w-4" aria-hidden="true" />{isAr ? "إعادة المحاولة" : isId ? "Coba Lagi Kuis" : "Retry Quiz"}
                     </Button>
                   </div>
                 )}
@@ -803,12 +804,14 @@ const LessonDetailPage = () => {
           {/* WRITING - Korean Typing Test */}
           <TabsContent value="writing">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <PenLine className="h-5 w-5 text-foreground" /> {isAr ? "تمرين الكتابة" : "Writing Practice"}
+              <PenLine className="h-5 w-5 text-foreground" /> {isAr ? "تمرين الكتابة" : isId ? "Latihan Menulis" : "Writing Practice"}
               <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.writing} XP</span>
             </h2>
             <p className="text-sm text-muted-foreground mb-6">
               {isAr
                 ? "اختبار مهارات الكتابة بالكورية: كتابة الكلمات والجمل باستخدام لوحة المفاتيح الكورية."
+                : isId
+                ? "Uji kemampuan mengetik bahasa Koreamu! Ketik kata dan kalimat menggunakan keyboard Korea."
                 : "Test your Korean typing skills! Type words and sentences using a Korean keyboard."}
             </p>
             <KoreanWritingTest
@@ -833,14 +836,14 @@ const LessonDetailPage = () => {
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-klovers-yellow text-charcoal"><Gamepad2 className="h-6 w-6" aria-hidden="true" /></span>
           <div className="flex-1">
             <p className="font-bold text-foreground">
-              {isAr ? "مزيد من النقاط" : "Earn More XP!"}
+              {isAr ? "مزيد من النقاط" : isId ? "Dapatkan Lebih Banyak XP!" : "Earn More XP!"}
             </p>
             <p className="text-sm text-muted-foreground">
-              {isAr ? "ألعاب المفردات والهانغول تعزّز التعلّم" : "Play vocab & Hangul games to boost your learning"}
+              {isAr ? "ألعاب المفردات والهانغول تعزّز التعلّم" : isId ? "Mainkan permainan kosakata & Hangul untuk mempercepat belajarmu" : "Play vocab & Hangul games to boost your learning"}
             </p>
           </div>
           <span className="text-foreground font-semibold text-sm group-hover:underline">
-            {isAr ? "اللعب الآن" : "Play Now →"}
+            {isAr ? "اللعب الآن" : isId ? "Main Sekarang →" : "Play Now →"}
           </span>
         </Link>
 
