@@ -34,13 +34,20 @@ import { KOREA_SCHOLARSHIPS, VERIFIED_AT } from "@/constants/koreaScholarships";
 const ScholarshipsPage = () => {
   const { t, tArray, language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const lang = isAr ? "ar" : "en";
 
   useSEO({
-    title: isAr ? "منح كوريا: ستة برامج رسمية | كلوفرز" : "Korean Scholarships: Six Official Programmes | Klovers",
+    title: isAr
+      ? "منح كوريا: ستة برامج رسمية | كلوفرز"
+      : isId
+      ? "Beasiswa Korea: Enam Program Resmi | Klovers"
+      : "Korean Scholarships: Six Official Programmes | Klovers",
     description: isAr
       ? "ست منح كورية رسمية بالتفصيل: منحة الحكومة الكورية، وKAIST، ومؤسسة كوريا، وKOICA، والتبادل الطلابي. بما تغطيه كل منحة وشروطها ومواعيدها ومصادرها الرسمية."
+      : isId
+      ? "Enam beasiswa resmi Korea: GKS, KAIST, Korea Foundation, KOICA dan program pertukaran. Apa yang ditanggung, siapa yang memenuhi syarat, kapan mendaftar, dan sumber resminya."
       : "Six official Korean scholarships: GKS, KAIST, the Korea Foundation, KOICA and exchange. What each covers, who qualifies, when to apply and the official source.",
     canonical: isAr ? "https://kloversegy.com/ar/scholarships" : "https://kloversegy.com/scholarships",
     alternates: {
@@ -114,7 +121,7 @@ const ScholarshipsPage = () => {
                 className="h-12 rounded-full border-ivory/40 bg-transparent font-bold text-ivory hover:bg-ivory/10"
               >
                 <Link to={isAr ? "/ar/free-trial" : "/free-trial"}>
-                  {tr("Start with the language", "البداية باللغة")}
+                  {tr("Start with the language", "البداية باللغة", "Mulai dari bahasanya")}
                 </Link>
               </Button>
             </div>
@@ -130,6 +137,7 @@ const ScholarshipsPage = () => {
               alt={tr(
                 "A Korean campus walkway in spring, cherry blossom overhead, students walking toward the university building",
                 "ممر جامعي كوري في الربيع، أشجار الكرز فوق الممر، وطلاب يسيرون نحو مبنى الجامعة",
+                "Jalan setapak kampus Korea di musim semi, bunga sakura di atas, mahasiswa berjalan menuju gedung universitas",
               )}
               width={1024}
               height={576}
@@ -168,7 +176,7 @@ const ScholarshipsPage = () => {
         <section className="pb-14 md:pb-20">
           <div className="container mx-auto max-w-5xl px-4">
             <h2 className="text-2xl font-extrabold text-foreground md:text-3xl">
-              {tr("The six programmes", "البرامج الستة")}
+              {tr("The six programmes", "البرامج الستة", "Enam program ini")}
             </h2>
             <div className="mt-6 grid gap-4 sm:gap-5 lg:grid-cols-2">
               {KOREA_SCHOLARSHIPS.map((item) => (
@@ -187,12 +195,17 @@ const ScholarshipsPage = () => {
           <div className="container mx-auto max-w-5xl px-4">
             <div className="rounded-3xl border border-charcoal/15 bg-ivory p-6 text-center md:p-8">
               <p className="text-lg font-extrabold text-charcoal md:text-xl">
-                {tr("Which of these can your level reach?", "أي من هذه المنح يستطيع مستواك الوصول إليها؟")}
+                {tr(
+                  "Which of these can your level reach?",
+                  "أي من هذه المنح يستطيع مستواك الوصول إليها؟",
+                  "Beasiswa mana yang bisa dicapai levelmu?",
+                )}
               </p>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-charcoal/75">
                 {tr(
                   "All six programmes are listed here for everyone. The match, which ones are yours, and how many months stand between you and each, is worked out from your real level once you have taken the free placement test.",
                   "البرامج الستة معروضة هنا للجميع. أما المطابقة، أيها يناسبك، وكم شهرًا يفصلك عن كل واحدة، فتُحسب من مستواك الحقيقي بعد اختبار تحديد المستوى المجاني.",
+                  "Keenam program ini ditampilkan di sini untuk semua orang. Mana yang cocok untukmu, dan berapa bulan lagi menuju ke sana, dihitung dari level sebenarnya setelah kamu mengikuti tes penempatan gratis.",
                 )}
               </p>
               <Button size="lg" asChild className="mt-5 h-12 rounded-full px-8 font-bold">
@@ -239,18 +252,20 @@ const ScholarshipsPage = () => {
               {tr(
                 "Every scholarship above asks for Korean, or for English and a language year.",
                 "كل منحة أعلاه تطلب الكورية، أو الإنجليزية مع سنة لغة.",
+                "Setiap beasiswa di atas mensyaratkan bahasa Korea, atau bahasa Inggris ditambah satu tahun bahasa.",
               )}
             </p>
             <p className="max-w-2xl text-sm leading-relaxed text-ivory/75 md:text-base">
               {tr(
                 "That is the part Klovers does: live classes in a small group, a free placement test, and a path from Hangul to Level 6 with a teacher who explains in Arabic.",
                 "وهذا هو الجزء الذي تتولاه كلوفرز: حصص مباشرة في مجموعة صغيرة، واختبار تحديد مستوى مجاني، ومسار من الهانغول إلى المستوى السادس مع معلمة تشرح بالعربية.",
+                "Itulah bagian yang dikerjakan Klovers: kelas langsung dalam kelompok kecil, tes penempatan gratis, dan jalur dari Hangul sampai Level 6 bersama pengajar yang menjelaskan dalam bahasa Arab.",
               )}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button size="lg" asChild className="h-12 rounded-full font-bold">
                 <Link to={isAr ? "/ar/free-trial" : "/free-trial"}>
-                  {tr("Book a free class", "حجز حصة مجانية")}
+                  {tr("Book a free class", "حجز حصة مجانية", "Pesan kelas gratis")}
                 </Link>
               </Button>
               <Button
@@ -259,7 +274,7 @@ const ScholarshipsPage = () => {
                 asChild
                 className="h-12 rounded-full border-ivory/40 bg-transparent font-bold text-ivory hover:bg-ivory/10"
               >
-                <Link to={isAr ? "/ar/courses" : "/courses"}>{tr("See the levels", "عرض المستويات")}</Link>
+                <Link to={isAr ? "/ar/courses" : "/courses"}>{tr("See the levels", "عرض المستويات", "Lihat level")}</Link>
               </Button>
             </div>
           </div>
