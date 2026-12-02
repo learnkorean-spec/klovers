@@ -44,7 +44,7 @@ export const arabicMetaFor = (path: string) => {
  * /en/... to the unprefixed URL with ?lang=en, and this lets that choice win
  * over a saved Arabic preference instead of bouncing straight to /ar.
  */
-export const languageFromSearch = (search: string): "en" | "ar" | null => {
+export const languageFromSearch = (search: string): "en" | "ar" | "id" | null => {
   const value = new URLSearchParams(search).get("lang");
-  return value === "en" || value === "ar" ? value : null;
+  return value === "en" || value === "ar" || value === "id" ? value : null;
 };

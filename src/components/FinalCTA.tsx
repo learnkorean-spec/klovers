@@ -56,6 +56,7 @@ const QUIET_LINK =
 const FinalCTA = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
 
@@ -89,7 +90,7 @@ const FinalCTA = () => {
           <source media="(max-width: 767px)" srcSet="/assets/cluby/cta-cluby-seoul-mobile.webp" />
           <img
             src="/assets/cluby/cta-cluby-seoul.webp"
-            alt={isAr ? "كلوبي يلوّح من شرفة هانوك فوق سيول وقت الغروب" : "Cluby waving from a hanok terrace above Seoul at sunset"}
+            alt={isAr ? "كلوبي يلوّح من شرفة هانوك فوق سيول وقت الغروب" : isId ? "Cluby melambai dari teras hanok di atas Seoul saat senja" : "Cluby waving from a hanok terrace above Seoul at sunset"}
             width={1600}
             height={900}
             loading="lazy"
@@ -139,7 +140,7 @@ const FinalCTA = () => {
             className="relative mx-auto max-w-3xl text-[1.75rem] font-extrabold leading-tight text-charcoal sm:text-3xl lg:text-5xl"
             style={{ textShadow: "0 1px 14px rgba(255,249,236,0.65)" }}
           >
-            {isAr ? "بداية الرحلة مع الكورية" : "Ready to Start Your Korean Journey?"}
+            {isAr ? "بداية الرحلة مع الكورية" : isId ? "Siap Memulai Perjalanan Bahasa Koreamu?" : "Ready to Start Your Korean Journey?"}
           </h2>
           <p
             className="relative mx-auto mt-3 max-w-2xl text-base leading-relaxed text-charcoal/80 lg:text-lg"
@@ -158,8 +159,8 @@ const FinalCTA = () => {
 
           <div className="animate-stamp absolute -end-2 -top-8 z-20 grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-klovers-yellow bg-charcoal text-center shadow-lg md:-end-5 md:-top-10 md:h-24 md:w-24" aria-hidden="true">
             <span>
-              <span className="block text-xl font-extrabold leading-none text-klovers-yellow md:text-2xl">{isAr ? "مجاناً" : "FREE"}</span>
-              <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-widest text-ivory">{isAr ? "أول حصة" : "1st class"}</span>
+              <span className="block text-xl font-extrabold leading-none text-klovers-yellow md:text-2xl">{isAr ? "مجاناً" : isId ? "GRATIS" : "FREE"}</span>
+              <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-widest text-ivory">{isAr ? "أول حصة" : isId ? "Kelas pertama" : "1st class"}</span>
             </span>
           </div>
 
@@ -167,7 +168,7 @@ const FinalCTA = () => {
 
             {/* Stub */}
             <div className="relative flex flex-row items-center justify-center gap-4 bg-klovers-yellow px-6 py-6 text-charcoal md:flex-col md:gap-1 md:py-10">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] md:mb-1">{isAr ? "تذكرة دخول" : "Admit one"}</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] md:mb-1">{isAr ? "تذكرة دخول" : isId ? "Tiket masuk" : "Admit one"}</p>
               {/* 30 is TYPED, and it can diverge. The real trial length is
                   data: useUpcomingTrialSlots.ts reads `duration_min ?? 30`
                   from the get_trial_availability RPC. No prop or context
@@ -176,8 +177,8 @@ const FinalCTA = () => {
                   change it here too. */}
               <p className="font-display text-6xl font-extrabold leading-none md:text-7xl">{isAr ? "٣٠" : "30"}</p>
               <div className="text-start md:text-center">
-                <p className="text-sm font-extrabold uppercase tracking-wide">{isAr ? "دقيقة" : "minutes"}</p>
-                <p className="text-xs font-bold uppercase tracking-wide">{isAr ? "حصة مجانية" : "free class"}</p>
+                <p className="text-sm font-extrabold uppercase tracking-wide">{isAr ? "دقيقة" : isId ? "menit" : "minutes"}</p>
+                <p className="text-xs font-bold uppercase tracking-wide">{isAr ? "حصة مجانية" : isId ? "kelas gratis" : "free class"}</p>
               </div>
 
               <span aria-hidden="true" className="absolute inset-x-6 bottom-0 border-b-2 border-dashed border-charcoal/40 md:inset-x-auto md:inset-y-6 md:end-0 md:border-b-0 md:border-e-2" />
@@ -207,7 +208,7 @@ const FinalCTA = () => {
                   onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "final_cta_free_trial", metadata: { language } }); } catch {} }}
                 >
                   <Link to="/free-trial">
-                    {isAr ? "حجز حصة مجانية" : "Book Your Free Class"}
+                    {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratismu" : "Book Your Free Class"}
                     <ArrowRight className="h-5 w-5 rtl:rotate-180" />
                   </Link>
                 </Button>
@@ -217,7 +218,7 @@ const FinalCTA = () => {
                 <div className="flex flex-wrap items-center justify-center gap-x-6 md:justify-start">
                   <Link to="/placement-test" className={QUIET_LINK}>
                     <KloverIcon name="game-topik-sheet" className="h-5 w-5" />
-                    {isAr ? "أو تحديد المستوى مجانًا" : "or take the free placement test"}
+                    {isAr ? "أو تحديد المستوى مجانًا" : isId ? "atau ikuti tes penempatan gratis" : "or take the free placement test"}
                   </Link>
                   <a
                     href={WHATSAPP_BASE}
@@ -227,7 +228,7 @@ const FinalCTA = () => {
                     className={QUIET_LINK}
                   >
                     <KloverIcon name="chat-annyeong" className="h-5 w-5" />
-                    {isAr ? "أو التواصل عبر واتساب" : "or message us on WhatsApp"}
+                    {isAr ? "أو التواصل عبر واتساب" : isId ? "atau hubungi kami di WhatsApp" : "or message us on WhatsApp"}
                   </a>
                 </div>
 
@@ -235,7 +236,7 @@ const FinalCTA = () => {
                     The real duration is `duration_min ?? 30` in
                     useUpcomingTrialSlots.ts - see the note there. */}
                 <p className="text-xs text-ivory/60">
-                  {isAr ? "بدون بطاقة بنكية · ٣٠ دقيقة · معلمة حقيقية" : "No credit card · 30 minutes · A real teacher"}
+                  {isAr ? "بدون بطاقة بنكية · ٣٠ دقيقة · معلمة حقيقية" : isId ? "Tanpa kartu kredit · 30 menit · Pengajar sungguhan" : "No credit card · 30 minutes · A real teacher"}
                 </p>
               </div>
             </div>
@@ -247,10 +248,10 @@ const FinalCTA = () => {
             <KloverIcon name="calendar-check" className="h-9 w-9 shrink-0" />
             <div>
               <p className="text-sm font-extrabold leading-tight text-charcoal">
-                {isAr ? "أول حصة مجانية" : "Your first class is free"}
+                {isAr ? "أول حصة مجانية" : isId ? "Kelas pertamamu gratis" : "Your first class is free"}
               </p>
               <p className="mt-0.5 text-xs text-charcoal/75">
-                {isAr ? "دون دفع ودون بطاقة بنكية. وبعد الاشتراك، إن لم تكن الحصة المدفوعة الأولى مناسبة، يُردّ المبلغ أو يُعاد الحجز." : "Nothing to pay and no card needed. Once you enroll, if your first paid class isn't right for you, we refund or rebook."}
+                {isAr ? "دون دفع ودون بطاقة بنكية. وبعد الاشتراك، إن لم تكن الحصة المدفوعة الأولى مناسبة، يُردّ المبلغ أو يُعاد الحجز." : isId ? "Tidak perlu bayar, tidak perlu kartu. Setelah mendaftar, jika kelas berbayar pertamamu kurang cocok, kami kembalikan uangmu atau jadwalkan ulang." : "Nothing to pay and no card needed. Once you enroll, if your first paid class isn't right for you, we refund or rebook."}
               </p>
             </div>
           </div>

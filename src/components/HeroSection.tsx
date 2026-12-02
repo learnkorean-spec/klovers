@@ -115,6 +115,7 @@ const CLUBY_BADGE = {
 const HeroSection = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { slots } = useUpcomingTrialSlots();
 
   /**
@@ -123,12 +124,14 @@ const HeroSection = () => {
    * is scheduled - the honest rendering of both is to say nothing.
    */
   const nextClass = useMemo(() => {
+    // Bahasa visitors see English-taught classes, same as any other
+    // non-Arabic visitor (see translations.ts's "id" block comment).
     const want = isAr ? "ar" : "en";
     const mine = slots.find((s) => (s.language ?? "").toLowerCase().startsWith(want));
     const next = mine ?? slots[0];
     if (!next) return null;
     const tz = viewerTimezone();
-    const locale = isAr ? "ar-EG" : "en-US";
+    const locale = isAr ? "ar-EG" : isId ? "id-ID" : "en-US";
     const day = next.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz });
     const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz });
     let zoneName = "";
@@ -138,7 +141,7 @@ const HeroSection = () => {
         .find((p) => p.type === "timeZoneName")?.value ?? "";
     } catch { /* leave it off */ }
     return { day, time, zoneName };
-  }, [slots, isAr]);
+  }, [slots, isAr, isId]);
 
   // The static hero shell in index.html painted the photo before this
   // component existed. Now the real hero is on screen, so the shell goes.
@@ -198,26 +201,26 @@ const HeroSection = () => {
     {
       icon: "books-stack" as KloverIconName,
       tone: "bg-klovers-yellow",
-      title: isAr ? "دروس مرتّبة" : "Structured lessons",
-      body: isAr ? "من الهانغول إلى المحادثة" : "From Hangul to real conversations",
+      title: isAr ? "دروس مرتّبة" : isId ? "Pelajaran terstruktur" : "Structured lessons",
+      body: isAr ? "من الهانغول إلى المحادثة" : isId ? "Dari Hangul hingga percakapan nyata" : "From Hangul to real conversations",
     },
     {
       icon: "chat-annyeong" as KloverIconName,
       tone: "bg-ivory",
-      title: isAr ? "تدريب جماعي" : "Practice together",
-      body: isAr ? "مجموعات صغيرة مباشرة" : "Small live groups",
+      title: isAr ? "تدريب جماعي" : isId ? "Latihan bersama" : "Practice together",
+      body: isAr ? "مجموعات صغيرة مباشرة" : isId ? "Kelompok kecil, kelas langsung" : "Small live groups",
     },
     {
       icon: "globe-plane" as KloverIconName,
       tone: "bg-klovers-yellow",
-      title: isAr ? "كورية حقيقية" : "Real-life Korean",
-      body: isAr ? "لغة يومية وعملية وثقافية" : "Useful, practical, cultural",
+      title: isAr ? "كورية حقيقية" : isId ? "Korea yang nyata" : "Real-life Korean",
+      body: isAr ? "لغة يومية وعملية وثقافية" : isId ? "Berguna, praktis, dan membahas budaya" : "Useful, practical, cultural",
     },
     {
       icon: "namsan-tower" as KloverIconName,
       tone: "bg-ivory",
-      title: isAr ? "خطوة واضحة" : "A clear next step",
-      body: isAr ? "بعد كل حصة تتضح الخطوة التالية" : "After every class, you know what comes next",
+      title: isAr ? "خطوة واضحة" : isId ? "Langkah yang jelas" : "A clear next step",
+      body: isAr ? "بعد كل حصة تتضح الخطوة التالية" : isId ? "Setelah tiap kelas, kamu tahu langkah berikutnya" : "After every class, you know what comes next",
     },
   ];
 
@@ -312,13 +315,13 @@ const HeroSection = () => {
               style={{ textShadow: "0 4px 40px rgba(20,20,18,0.9), 0 2px 8px rgba(20,20,18,0.8)" }}
             >
               <span className={`block ${headlineSize}`}>
-                {isAr ? "التحدّث بالكورية يبدأ" : "Start Speaking Korean"}
+                {isAr ? "التحدّث بالكورية يبدأ" : isId ? "Mulai Bicara Bahasa Korea" : "Start Speaking Korean"}
               </span>
               <span
                 className={`block mt-1 ${headlineSize} text-klovers-yellow`}
                 style={{ textShadow: "0 0 60px rgba(255, 255, 0, 0.35), 0 4px 24px rgba(20,20,18,0.7)" }}
               >
-                {isAr ? "من الحصة الأولى" : "From Your First Live Class"}
+                {isAr ? "من الحصة الأولى" : isId ? "Sejak Kelas Langsung Pertamamu" : "From Your First Live Class"}
               </span>
             </h1>
 
@@ -345,7 +348,7 @@ const HeroSection = () => {
                   onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "homepage_hero_free_trial", metadata: { language } }); } catch {} }}
                 >
                   <KloverIcon name="game-lucky-bag" className="h-6 w-6" />
-                  {isAr ? "حجز حصة مجانية" : "Book a Free Class"}
+                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"}
                   <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </Button>
@@ -399,7 +402,7 @@ const HeroSection = () => {
             className="absolute top-24 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-ivory/35 bg-charcoal/70 px-4 text-xs font-semibold text-ivory backdrop-blur-sm transition-colors hover:border-ivory/60 hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-            {isAr ? "تشغيل الفيديو" : "Play video"}
+            {isAr ? "تشغيل الفيديو" : isId ? "Putar video" : "Play video"}
           </button>
         )}
       </section>
@@ -414,7 +417,7 @@ const HeroSection = () => {
         <div className="absolute bottom-full end-8 z-10 md:end-10">
           <TapCluby
             src={CLUBY_BADGE.src}
-            alt={isAr ? "كلوبي" : "Cluby"}
+            alt={isAr ? "كلوبي" : isId ? "Cluby" : "Cluby"}
             width={CLUBY_BADGE.width}
             height={CLUBY_BADGE.height}
             loading="lazy"
@@ -471,8 +474,8 @@ const HeroSection = () => {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-live-bright" />
               </span>
               <span>
-                <span className="font-semibold text-foreground">{isAr ? "أقرب حصة مجانية:" : "Next free class:"}</span>{" "}
-                {nextClass.day} · {nextClass.time} {isAr ? "بالتوقيت المحلي" : "your time"}
+                <span className="font-semibold text-foreground">{isAr ? "أقرب حصة مجانية:" : isId ? "Kelas gratis berikutnya:" : "Next free class:"}</span>{" "}
+                {nextClass.day} · {nextClass.time} {isAr ? "بالتوقيت المحلي" : isId ? "waktu lokalmu" : "your time"}
                 {nextClass.zoneName && <span className="text-muted-foreground"> ({nextClass.zoneName})</span>}
               </span>
             </div>
@@ -481,13 +484,15 @@ const HeroSection = () => {
           <p className="max-w-2xl text-xs text-muted-foreground sm:text-sm">
             {isAr
               ? "الحصص التجريبية تُفتح مرة كل شهر. وإن لم يكن هذا الموعد مناسبًا، فاختبار تحديد المستوى مفتوح كل يوم: "
-              : "Trial classes open once a month. If this date does not suit you, the placement test is open every day: "}
+              : isId
+                ? "Kelas percobaan dibuka sebulan sekali. Jika tanggal ini tidak cocok, tes penempatan terbuka setiap hari: "
+                : "Trial classes open once a month. If this date does not suit you, the placement test is open every day: "}
             <Link
               to="/placement-test"
               onClick={() => { try { logLeadEvent({ source_type: "placement_test", cta_label: "homepage_hero_placement", metadata: { language } }); } catch {} }}
               className="font-semibold text-foreground underline underline-offset-4 hover:text-foreground/80"
             >
-              {isAr ? "اختبار المستوى الآن" : "Take the placement test"}
+              {isAr ? "اختبار المستوى الآن" : isId ? "Ikuti tes penempatan" : "Take the placement test"}
             </Link>
           </p>
         </div>

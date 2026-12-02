@@ -23,7 +23,7 @@ const FREE_BADGE = "text-[10px] bg-klovers-yellow text-charcoal border border-ch
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { t, language, toggleLanguage } = useLanguage();
+  const { t, language, selectLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
@@ -203,10 +203,19 @@ const Header = () => {
             <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-8 w-8" aria-label={isAr ? "تبديل الوضع الليلي" : "Toggle dark mode"}>
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
-            <Button variant="ghost" size="sm" onClick={toggleLanguage} className="min-h-11 gap-1.5 text-xs px-2 xl:px-3">
-              <Globe className="h-3.5 w-3.5" />
-              {t("header", "langToggle")}
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="min-h-11 gap-1.5 text-xs px-2 xl:px-3">
+                  <Globe className="h-3.5 w-3.5" />
+                  {language === "ar" ? "العربية" : language === "id" ? "Bahasa" : "English"}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => selectLanguage("en")}>English</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => selectLanguage("ar")}>العربية</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => selectLanguage("id")}>Bahasa (Melayu/Indonesia)</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             {!user && (
               <Button size="sm" variant="outline" asChild className="min-h-11 gap-1.5 px-2.5 xl:px-3 border-foreground/30 text-foreground hover:bg-klovers-yellow hover:text-charcoal">
@@ -351,10 +360,24 @@ const Header = () => {
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                 {theme === "dark" ? (isAr ? "الوضع النهاري" : "Light Mode") : (isAr ? "الوضع الليلي" : "Dark Mode")}
               </Button>
-              <Button variant="ghost" size="sm" onClick={toggleLanguage} className="min-h-11 gap-2 justify-start">
-                <Globe className="h-4 w-4" />
-                {t("header", "langToggle")}
-              </Button>
+              <div className="flex items-center gap-1.5 min-h-11">
+                <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
+                {([
+                  ["en", "English"],
+                  ["ar", "العربية"],
+                  ["id", "Bahasa"],
+                ] as const).map(([code, label]) => (
+                  <Button
+                    key={code}
+                    variant={language === code ? "secondary" : "ghost"}
+                    size="sm"
+                    className="h-8 px-2 text-xs"
+                    onClick={() => selectLanguage(code)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
 
               {user ? (
                 <>

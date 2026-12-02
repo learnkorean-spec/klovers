@@ -3,7 +3,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { track } from "@/lib/tracking";
 import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/lib/arabicRoutes";
 
-type Language = "en" | "ar";
+// "id" is Bahasa (Indonesian-leaning, Malaysia/Indonesia audience, added 2 Dec
+// 2026). It has no dedicated URL twin yet (see translations.ts's "id" block
+// comment) — it is a display-language choice like a browser setting, not a
+// separate landing page, so none of the AR_HOME/twin logic below applies to it.
+type Language = "en" | "ar" | "id";
 
 /**
  * The Arabic homepage (24 Sep 2026). The one URL whose language is fixed by
@@ -52,6 +56,8 @@ function getPluralCategory(count: number, lang: Language): PluralCategory {
     if (count >= 11 && count <= 99) return "many";
     return "other";
   }
+  // Indonesian/Malay (CLDR: a single "other" category — no plural inflection).
+  if (lang === "id") return "other";
   // English (and fallback for other languages)
   return count === 1 ? "one" : "other";
 }
@@ -61,6 +67,14 @@ interface LanguageContextType {
   toggleLanguage: () => void;
   /** Set the language without moving URL (used by LanguageUrlSync). */
   setLanguage: (lang: Language) => void;
+  /**
+   * Switch to any of the three languages from a menu (the Header language
+   * dropdown). Unlike toggleLanguage (which is wired to the binary AR url
+   * twin for the old two-language pages), this only moves the URL when "ar"
+   * is entered or left — picking "id" never navigates, since Bahasa has no
+   * dedicated URL yet.
+   */
+  selectLanguage: (lang: Language) => void;
   t: (sectionOrPath: string, key?: string) => string;
   tArray: (sectionOrPath: string, key?: string) => any[];
   /**
@@ -151,7 +165,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const asked = languageFromSearch(window.location.search);
     if (asked) return asked;
     const saved = localStorage.getItem("k-lovers-lang");
-    if (saved === "ar" || saved === "en") return saved;
+    if (saved === "ar" || saved === "en" || saved === "id") return saved;
     // First visit, nothing chosen yet (24 Nov 2026): a browser set to Arabic
     // reads Arabic. Arabic posts, Arabic emails and WhatsApp links all point at
     // the English URLs ("/free-trial", "/enroll-now"), so an Arabic reader on a
@@ -265,6 +279,25 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     if (twin) goTo(twin);
   };
 
+  // 2 Dec 2026: three-way switch for the Header language menu. "ar" still
+  // moves between URL twins exactly like toggleLanguage; "id" (Bahasa) never
+  // does, since it has no twin pages yet — it's a plain display-language
+  // choice, the same state Arabic was in before 24 Sep 2026.
+  const selectLanguage = (to: Language) => {
+    const from = language;
+    if (from === to) return;
+    const path = window.location.pathname;
+    track.ga("language_switched", { from, to, page: path });
+    setLanguage(to);
+    if (to === "ar") {
+      const twin = arabicTwinOf(path);
+      if (twin) goTo(twin);
+    } else if (from === "ar") {
+      const twin = englishTwinOf(path);
+      if (twin) goTo(twin);
+    }
+  };
+
   const resolve = (sectionOrPath: string, key?: string): any => {
     let allKeys: string[];
     if (key !== undefined) {
@@ -277,6 +310,15 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     let result: any = translations[language] as any;
     for (const k of allKeys) {
       result = result?.[k];
+    }
+    // Bahasa is only partially translated (see translations.ts). Anything
+    // missing there falls back to English instead of showing a raw key or
+    // blank text, so an untranslated page stays readable.
+    if (result === undefined && language === "id") {
+      result = translations.en as any;
+      for (const k of allKeys) {
+        result = result?.[k];
+      }
     }
     return result;
   };
@@ -321,7 +363,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, toggleLanguage, setLanguage, t, tArray, tPlural, tInterpolate }}>
+    <LanguageContext.Provider value={{ language, toggleLanguage, setLanguage, selectLanguage, t, tArray, tPlural, tInterpolate }}>
       {children}
     </LanguageContext.Provider>
   );

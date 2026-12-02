@@ -31,8 +31,12 @@ const noEmoji = (text: string) => text.replace(/\p{Extended_Pictographic}|️/gu
 const FreeTrialPage = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  // Bahasa text is optional per call site (2 Dec 2026): when not given, a
+  // Bahasa visitor just sees the English copy, same graceful fallback as the
+  // rest of the "id" locale.
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : en);
 
   // World mode (25 Sep 2026): /free-trial is the Conversation Café, the
   // first stop in the Klovers world (src/config/klovers-world.ts). The copy
@@ -42,38 +46,41 @@ const FreeTrialPage = () => {
   // icons or emoji. Every fact below is unchanged: 30 minutes, live, free,
   // no card, once a month.
   const PERKS: { icon: KloverIconName; text: string }[] = [
-    { icon: "chat-annyeong",  text: tr("Live, with a real teacher", "مباشرة مع معلمة حقيقية") },
-    { icon: "calendar-check", text: tr("30 minutes", "ثلاثون دقيقة") },
-    { icon: "growth-chart",   text: tr("Your level, found", "تحديد المستوى") },
-    { icon: "sprout",         text: tr("Free, no card", "مجانية دون بطاقة") },
+    { icon: "chat-annyeong",  text: tr("Live, with a real teacher", "مباشرة مع معلمة حقيقية", "Langsung, bersama pengajar sungguhan") },
+    { icon: "calendar-check", text: tr("30 minutes", "ثلاثون دقيقة", "30 menit") },
+    { icon: "growth-chart",   text: tr("Your level, found", "تحديد المستوى", "Levelmu, ditemukan") },
+    { icon: "sprout",         text: tr("Free, no card", "مجانية دون بطاقة", "Gratis, tanpa kartu") },
   ];
 
   const STEPS: { icon: KloverIconName; num: string; title: string; text: string }[] = [
     {
       icon: "chat-annyeonghaseyo",
       num: "1",
-      title: tr("The first words", "الكلمات الأولى"),
+      title: tr("The first words", "الكلمات الأولى", "Kata-kata pertama"),
       text: tr(
         "A 30-minute live class with Reham, starting from 안녕하세요.",
         "حصة مباشرة مدتها ثلاثون دقيقة مع ريهام، تبدأ من 안녕하세요.",
+        "Kelas langsung 30 menit bersama Reham, dimulai dari 안녕하세요.",
       ),
     },
     {
       icon: "growth-chart",
       num: "2",
-      title: tr("The right table", "الطاولة المناسبة"),
+      title: tr("The right table", "الطاولة المناسبة", "Meja yang tepat"),
       text: tr(
         "A short placement check, so the next class starts at the right level.",
         "اختبار قصير لتحديد المستوى، لتبدأ الحصة التالية من المكان الصحيح.",
+        "Pengecekan level singkat, supaya kelas berikutnya dimulai dari level yang tepat.",
       ),
     },
     {
       icon: "books-stack",
       num: "3",
-      title: tr("The next step", "الخطوة التالية"),
+      title: tr("The next step", "الخطوة التالية", "Langkah berikutnya"),
       text: tr(
         "A clear recommendation for what comes next, with no pressure to buy.",
         "توصية واضحة بما يأتي بعد ذلك، دون أي ضغط للشراء.",
+        "Rekomendasi jelas untuk langkah selanjutnya, tanpa paksaan untuk membeli.",
       ),
     },
   ];
@@ -89,7 +96,7 @@ const FreeTrialPage = () => {
     Math.max(0, (slot.capacity ?? 0) - (slot.bookedCount ?? 0));
 
   const SLOT_HIGHLIGHTS = useMemo(() => {
-    const locale = isAr ? "ar-EG" : "en-US";
+    const locale = isAr ? "ar-EG" : isId ? "id-ID" : "en-US";
     const tz = viewerTimezone();
     // Page-language slots first (stable: the hook already sorts by start time).
     const ordered = [...slots].sort(
@@ -101,20 +108,20 @@ const FreeTrialPage = () => {
       time: slot.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }),
       languageLabel:
         slot.language === "arabic"
-          ? (isAr ? "الحصة بالعربية" : "Class in Arabic")
+          ? (isAr ? "الحصة بالعربية" : isId ? "Kelas berbahasa Arab" : "Class in Arabic")
           : slot.language === "english"
-            ? (isAr ? "الحصة بالإنجليزية" : "Class in English")
+            ? (isAr ? "الحصة بالإنجليزية" : isId ? "Kelas berbahasa Inggris" : "Class in English")
             : null,
       isFull: seatsLeft(slot) === 0,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slots, isAr]);
+  }, [slots, isAr, isId]);
 
   // Live seats remaining for the page's class language only, over open slots.
   const pageSlotsOpen = useMemo(
     () => slots.filter((s) => matchesPage(s.language) && seatsLeft(s) > 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [slots, isAr],
+    [slots, isAr, isId],
   );
   const spotsRemaining: number | null =
     slotsLoading || pageSlotsOpen.length === 0
@@ -142,10 +149,12 @@ const FreeTrialPage = () => {
   ];
 
   useSEO({
-    title: isAr ? "حجز حصة كورية مجانية" : "Book Your Free Korean Class",
+    title: isAr ? "حجز حصة كورية مجانية" : isId ? "Pesan Kelas Korea Gratismu" : "Book Your Free Korean Class",
     description: isAr
       ? "حصة كورية مباشرة مجانية مدتها ٣٠ دقيقة مع معلّمة حقيقية، بالعربية أو بالإنجليزية، ودون بطاقة دفع."
-      : "Try a free 30-minute live Korean class at Klovers. A real teacher, no credit card.",
+      : isId
+        ? "Coba kelas bahasa Korea langsung gratis selama 30 menit di Klovers. Pengajar sungguhan, tanpa kartu kredit."
+        : "Try a free 30-minute live Korean class at Klovers. A real teacher, no credit card.",
     canonical: "https://kloversegy.com/free-trial",
   });
 
@@ -207,7 +216,7 @@ const FreeTrialPage = () => {
     ]);
     document.head.appendChild(el);
     return () => { el.remove(); };
-  }, [slots, isAr]);
+  }, [slots, isAr, isId]);
 
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -301,15 +310,15 @@ const FreeTrialPage = () => {
                   {!slotsLoading && pageSlotsOpen.length > 0 && (
                     <span className="w-2 h-2 rounded-full bg-klovers-green animate-pulse" aria-hidden="true" />
                   )}
-                  {tr("Conversation Café · the first stop", "مقهى المحادثة · المحطة الأولى")}
+                  {tr("Conversation Café · the first stop", "مقهى المحادثة · المحطة الأولى", "Conversation Café · pemberhentian pertama")}
                 </span>
 
                 <h1 className="font-display text-5xl md:text-7xl font-black text-foreground leading-[0.95] tracking-tight mb-5">
-                  {tr("Your first Korean class,", "أول حصة كورية")}
+                  {tr("Your first Korean class,", "أول حصة كورية", "Kelas Korea pertamamu,")}
                   <br />
                   <span className="relative inline-block mt-2">
                     <span className="absolute -inset-x-2 -inset-y-1 bg-klovers-yellow -skew-x-2 rounded-lg" aria-hidden="true" />
-                    <span className="relative text-charcoal">{tr("free", "مجانًا")}</span>
+                    <span className="relative text-charcoal">{tr("free", "مجانًا", "gratis")}</span>
                   </span>
                 </h1>
 
@@ -317,6 +326,7 @@ const FreeTrialPage = () => {
                   {tr(
                     "Two friends, one café table, and the first Korean word they ever said out loud. The first class is that same table: 30 minutes, live, with Reham.",
                     "صديقان، وطاولة في مقهى، وأول كلمة كورية قيلت بصوتٍ مسموع. الحصة الأولى هي الطاولة نفسها: ثلاثون دقيقة مباشرة مع ريهام.",
+                    "Dua sahabat, satu meja kafe, dan kata bahasa Korea pertama yang mereka ucapkan dengan lantang. Kelas pertamamu ada di meja yang sama: 30 menit, langsung, bersama Reham.",
                   )}
                 </p>
 
@@ -330,23 +340,23 @@ const FreeTrialPage = () => {
                       size="lg"
                       onClick={handleBookCta}
                       className="text-base font-bold h-14 px-8 shadow-xl hover:scale-[1.02] transition-transform"
-                      aria-label={tr("Book the free Korean trial class", "حجز الحصة التجريبية المجانية")}
+                      aria-label={tr("Book the free Korean trial class", "حجز الحصة التجريبية المجانية", "Pesan kelas percobaan Korea gratis")}
                     >
-                      {tr("Book the free class", "حجز الحصة المجانية")}
+                      {tr("Book the free class", "حجز الحصة المجانية", "Pesan kelas gratis")}
                     </Button>
 
                     {/* Social proof: shown only when the live count supports it.
                         See SOCIAL_PROOF_MIN_COUNT. No invented avatars. */}
                     {bookedCount !== null && bookedCount >= SOCIAL_PROOF_MIN_COUNT && (
                       <p className="text-sm font-black text-foreground leading-tight self-center">
-                        {isAr ? `${bookedCount}+ حضروا الحصة التجريبية` : `${bookedCount}+ have taken the trial`}
+                        {isAr ? `${bookedCount}+ حضروا الحصة التجريبية` : isId ? `${bookedCount}+ sudah mengikuti kelas percobaan` : `${bookedCount}+ have taken the trial`}
                       </p>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground text-center md:text-start">
                     {user
-                      ? tr("Signed in. The dates are on the next page.", "تم تسجيل الدخول، والمواعيد في الصفحة التالية.")
-                      : tr("No account or card needed: just your name, email and WhatsApp number.", "لا حاجة إلى حساب أو بطاقة، فقط الاسم والبريد ورقم واتساب.")}
+                      ? tr("Signed in. The dates are on the next page.", "تم تسجيل الدخول، والمواعيد في الصفحة التالية.", "Sudah masuk. Tanggalnya ada di halaman berikutnya.")
+                      : tr("No account or card needed: just your name, email and WhatsApp number.", "لا حاجة إلى حساب أو بطاقة، فقط الاسم والبريد ورقم واتساب.", "Tidak perlu akun atau kartu: cukup nama, email, dan nomor WhatsApp.")}
                   </p>
 
                   {/* Live availability. Computed, not copy: capacity minus
@@ -360,7 +370,9 @@ const FreeTrialPage = () => {
                           <span className="w-2 h-2 rounded-full bg-klovers-green animate-pulse" aria-hidden="true" />
                           {isAr
                             ? `الأماكن المتبقية في الحصص بالعربية: ${toArabicDigits(spotsRemaining)}`
-                            : `${spotsRemaining} ${spotsRemaining === 1 ? "spot" : "spots"} left in English classes`}
+                            : isId
+                              ? `${spotsRemaining} tempat tersisa di kelas Bahasa Inggris`
+                              : `${spotsRemaining} ${spotsRemaining === 1 ? "spot" : "spots"} left in English classes`}
                         </span>
                       )}
                     </div>
@@ -387,7 +399,7 @@ const FreeTrialPage = () => {
                 <div className="mb-3 ms-auto w-fit max-w-[15rem] rounded-2xl border-2 border-charcoal bg-ivory px-4 py-2 text-charcoal shadow-md">
                   <p className="cluby-note">
                     <span lang="ko" dir="ltr" className="font-ko font-bold">안녕!</span>{" "}
-                    {tr("The seat next to me is still free.", "المقعد بجانبي ما زال فارغًا.")}
+                    {tr("The seat next to me is still free.", "المقعد بجانبي ما زال فارغًا.", "Kursi di sampingku masih kosong.")}
                   </p>
                 </div>
                 <img
@@ -395,6 +407,7 @@ const FreeTrialPage = () => {
                   alt={tr(
                     "Two friends and Cluby studying Korean together at a café table",
                     "صديقان مع كلوبي يدرسون الكورية معًا على طاولة في مقهى",
+                    "Dua sahabat dan Cluby belajar bahasa Korea bersama di meja kafe",
                   )}
                   width={1200}
                   height={800}
@@ -402,8 +415,8 @@ const FreeTrialPage = () => {
                   className="aspect-[4/5] w-full rounded-3xl border border-foreground/10 object-cover shadow-[0_24px_50px_-30px_rgba(46,46,46,0.7)]"
                 />
                 <div className="absolute -bottom-4 start-4 rounded-2xl bg-charcoal px-4 py-3 text-ivory shadow-xl">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-klovers-yellow">{tr("Free trial", "حصة تجريبية")}</p>
-                  <p className="text-sm font-black leading-tight">{tr("No credit card", "دون بطاقة بنكية")}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-klovers-yellow">{tr("Free trial", "حصة تجريبية", "Kelas gratis")}</p>
+                  <p className="text-sm font-black leading-tight">{tr("No credit card", "دون بطاقة بنكية", "Tanpa kartu kredit")}</p>
                 </div>
               </div>
 
@@ -415,10 +428,10 @@ const FreeTrialPage = () => {
         <section className="py-20 bg-charcoal">
           <div className="container mx-auto px-4 max-w-3xl">
             <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-klovers-yellow mb-2">
-              {tr("30 minutes at the café", "ثلاثون دقيقة في المقهى")}
+              {tr("30 minutes at the café", "ثلاثون دقيقة في المقهى", "30 menit di kafe")}
             </p>
             <h2 className="font-display text-3xl font-black text-ivory text-center mb-12">
-              {tr("Three moments at the table", "ثلاث لحظات على الطاولة")}
+              {tr("Three moments at the table", "ثلاث لحظات على الطاولة", "Tiga momen di meja")}
             </h2>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ivory/10 border border-ivory/10 rounded-3xl overflow-hidden">
               {STEPS.map(({ icon, num, title, text }) => (
@@ -441,7 +454,7 @@ const FreeTrialPage = () => {
         <section className="py-16 bg-muted/40 border-b border-border">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="font-display text-2xl font-black text-foreground text-center mb-8">
-              {tr("Heard at the café", "من أحاديث المقهى")}
+              {tr("Heard at the café", "من أحاديث المقهى", "Terdengar di kafe")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {TESTIMONIALS.map((t_) => (
@@ -469,7 +482,7 @@ const FreeTrialPage = () => {
             <div className="text-center mb-10">
               <KloverIcon name="calendar-blossom" className="mx-auto mb-3 h-14 w-14" />
               <h2 className="font-display text-3xl font-black text-foreground mb-2">
-                {tr("Pick a table", "اختيار الموعد")}
+                {tr("Pick a table", "اختيار الموعد", "Pilih meja")}
               </h2>
               <p className="text-sm text-muted-foreground">
                 {/* The cadence is a rule, not a shortage, and it reads as one.
@@ -481,6 +494,7 @@ const FreeTrialPage = () => {
                 {tr(
                   "Trial classes open once a month, on the first Friday and Saturday, and run as real small-group classes, so the number of seats is small. Times are shown in your own time zone.",
                   "تُفتح الحصص التجريبية مرة كل شهر، في أول جمعة وسبت منه، وتُدار كحصص حقيقية في مجموعات صغيرة، لذلك يكون عدد المقاعد محدودًا. والأوقات معروضة بالتوقيت المحلي.",
+                  "Kelas percobaan dibuka sekali sebulan, pada Jumat dan Sabtu pertama, dan berjalan sebagai kelas kelompok kecil sungguhan, jadi jumlah kursinya terbatas. Waktu ditampilkan sesuai zona waktumu.",
                 )}
               </p>
             </div>
@@ -499,12 +513,13 @@ const FreeTrialPage = () => {
             ) : SLOT_HIGHLIGHTS.length === 0 ? (
               <div className="border-2 border-dashed border-border rounded-2xl p-8 text-center mb-8">
                 <p className="text-sm font-semibold text-foreground mb-1">
-                  {tr("The next month's tables are not open yet.", "مواعيد الشهر القادم لم تُفتح بعد.")}
+                  {tr("The next month's tables are not open yet.", "مواعيد الشهر القادم لم تُفتح بعد.", "Jadwal bulan depan belum dibuka.")}
                 </p>
                 <p className="text-xs text-muted-foreground mb-4">
                   {tr(
                     "A WhatsApp message is enough to hold the first seat that opens.",
                     "رسالة على واتساب تكفي لحجز أول مقعد يُفتح.",
+                    "Cukup kirim pesan WhatsApp untuk mengamankan kursi pertama yang dibuka.",
                   )}
                 </p>
                 {/* Two ways on, because this is the one screen where a
@@ -519,7 +534,7 @@ const FreeTrialPage = () => {
                     className="w-full font-bold sm:w-auto"
                     onClick={() => trackAndOpenWhatsApp(WHATSAPP_BASE, { cta_label: "free_trial_no_slots_whatsapp" })}
                   >
-                    {tr("Message on WhatsApp", "مراسلة على واتساب")}
+                    {tr("Message on WhatsApp", "مراسلة على واتساب", "Kirim pesan di WhatsApp")}
                   </Button>
                   <Button
                     variant="ghost"
@@ -529,13 +544,14 @@ const FreeTrialPage = () => {
                       navigate("/placement-test");
                     }}
                   >
-                    {tr("Or take the placement test", "أو البدء باختبار تحديد المستوى")}
+                    {tr("Or take the placement test", "أو البدء باختبار تحديد المستوى", "Atau ikuti tes penempatan")}
                   </Button>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
                   {tr(
                     "The placement test is open every day and needs no booking.",
                     "اختبار تحديد المستوى مفتوح كل يوم ولا يحتاج حجزًا.",
+                    "Tes penempatan terbuka setiap hari dan tidak perlu reservasi.",
                   )}
                 </p>
               </div>
@@ -566,7 +582,7 @@ const FreeTrialPage = () => {
                       )}
                       {s.isFull && (
                         <span className="mt-2 inline-block rounded-full border-2 border-foreground bg-muted px-2.5 py-0.5 text-[11px] font-bold text-foreground">
-                          {tr("Full", "مكتمل")}
+                          {tr("Full", "مكتمل", "Penuh")}
                         </span>
                       )}
                     </div>
@@ -579,15 +595,16 @@ const FreeTrialPage = () => {
               size="lg"
               onClick={handleBookCta}
               className="w-full text-base font-bold h-14 shadow-xl hover:scale-[1.01] transition-transform"
-              aria-label={tr("Book the free Korean trial class", "حجز الحصة التجريبية المجانية")}
+              aria-label={tr("Book the free Korean trial class", "حجز الحصة التجريبية المجانية", "Pesan kelas percobaan Korea gratis")}
             >
-              {tr("Save a seat at the table", "حجز مقعد على الطاولة")}
+              {tr("Save a seat at the table", "حجز مقعد على الطاولة", "Amankan kursi di meja")}
             </Button>
 
             <p className="text-xs text-muted-foreground text-center mt-3">
               {tr(
                 "The trial class is free: nothing to pay, no card needed.",
                 "الحصة التجريبية مجانية، دون دفع ودون بطاقة بنكية.",
+                "Kelas percobaan ini gratis: tidak perlu bayar, tidak perlu kartu.",
               )}
             </p>
           </div>
