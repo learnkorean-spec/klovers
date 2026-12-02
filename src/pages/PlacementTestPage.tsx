@@ -188,6 +188,7 @@ const PlacementTestPage = () => {
   const { toast } = useToast();
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { speakKorean, isSpeaking, cancel: cancelSpeech } = useSpeech();
   const [userId, setUserId] = useState<string | null>(null);
   const [phase, setPhase] = useState<"test" | "review" | "result" | "speaking_test" | "listening_test" | "reading_test">("test");
@@ -288,7 +289,7 @@ const PlacementTestPage = () => {
         setPage(p ?? 0);
         setElapsedSeconds(e ?? 0);
         if (e) startTimeRef.current = Date.now() - e * 1000;
-        toast({ title: isAr ? "تم استئناف الاختبار" : "Test resumed", description: isAr ? "تمت استعادة التقدم السابق." : "Your previous progress has been restored." });
+        toast({ title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : "Test resumed", description: isAr ? "تمت استعادة التقدم السابق." : isId ? "Progres sebelumnya telah dipulihkan." : "Your previous progress has been restored." });
       }
     } catch { /* ignore */ }
     localStorage.removeItem("klovers_placement_draft"); // clear old v1 key
@@ -370,7 +371,7 @@ const PlacementTestPage = () => {
 
   const handleSubmit = async () => {
     if (totalAnswered === 0) {
-      toast({ title: isAr ? "الإجابة عن سؤال واحد على الأقل قبل الإرسال." : "Answer at least one question before submitting.", variant: "destructive" });
+      toast({ title: isAr ? "الإجابة عن سؤال واحد على الأقل قبل الإرسال." : isId ? "Jawab minimal satu soal sebelum mengirim." : "Answer at least one question before submitting.", variant: "destructive" });
       return;
     }
     finalTimeRef.current = elapsedSeconds;
@@ -408,8 +409,8 @@ const PlacementTestPage = () => {
   const handleShare = (res: PlacementResult) => {
     const text = `I scored ${res.score}/30 on the Klovers Korean Placement Test!\nMy level: ${res.levelLabel}\nFind yours → ${SITE_URL}/placement-test`;
     navigator.clipboard.writeText(text)
-      .then(() => toast({ title: isAr ? "تم النسخ!" : "Copied to clipboard!", description: isAr ? "مشاركة المستوى مع الأصدقاء متاحة الآن." : "Share your level with friends." }))
-      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "نسخ الرابط لمشاركة النتيجة." : "Copy the link to share your result." }));
+      .then(() => toast({ title: isAr ? "تم النسخ!" : isId ? "Berhasil disalin!" : "Copied to clipboard!", description: isAr ? "مشاركة المستوى مع الأصدقاء متاحة الآن." : isId ? "Sekarang kamu bisa bagikan levelmu ke teman." : "Share your level with friends." }))
+      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "نسخ الرابط لمشاركة النتيجة." : isId ? "Salin link ini untuk membagikan hasilmu." : "Copy the link to share your result." }));
   };
 
   const handleWhatsApp = (res: PlacementResult) => {
@@ -431,7 +432,7 @@ const PlacementTestPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-${res.levelKey}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل البطاقة!" : "Card downloaded!", description: isAr ? "مشاركة المستوى على مواقع التواصل متاحة الآن." : "Share your level on social media." });
+    toast({ title: isAr ? "تم تحميل البطاقة!" : isId ? "Kartu berhasil diunduh!" : "Card downloaded!", description: isAr ? "مشاركة المستوى على مواقع التواصل متاحة الآن." : isId ? "Bagikan levelmu di media sosial." : "Share your level on social media." });
   };
 
   const handleWhatsAppEnroll = (res: PlacementResult) => {
@@ -454,7 +455,7 @@ const PlacementTestPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-certificate-${res.levelKey}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل الشهادة!" : "Certificate downloaded!", description: isAr ? "مشاركة الإنجاز على LinkedIn أو في السيرة الذاتية متاحة الآن." : "Share your achievement on LinkedIn or CV." });
+    toast({ title: isAr ? "تم تحميل الشهادة!" : isId ? "Sertifikat berhasil diunduh!" : "Certificate downloaded!", description: isAr ? "مشاركة الإنجاز على LinkedIn أو في السيرة الذاتية متاحة الآن." : isId ? "Bagikan pencapaianmu di LinkedIn atau CV." : "Share your achievement on LinkedIn or CV." });
   };
 
   const startRecording = async () => {
@@ -473,7 +474,7 @@ const PlacementTestPage = () => {
       setIsRecording(true);
       setRecordingUrl(null);
     } catch {
-      toast({ title: isAr ? "تم رفض الوصول للميكروفون" : "Microphone access denied", description: isAr ? "تفعيل الوصول إلى الميكروفون مطلوب للتسجيل." : "Enable microphone access to record yourself.", variant: "destructive" });
+      toast({ title: isAr ? "تم رفض الوصول للميكروفون" : isId ? "Akses mikrofon ditolak" : "Microphone access denied", description: isAr ? "تفعيل الوصول إلى الميكروفون مطلوب للتسجيل." : isId ? "Aktifkan akses mikrofon untuk merekam suaramu." : "Enable microphone access to record yourself.", variant: "destructive" });
     }
   };
 
@@ -532,7 +533,7 @@ const PlacementTestPage = () => {
 
   const handleLeadSubmit = async () => {
     if (!leadName.trim() || !leadEmail.trim()) {
-      toast({ title: isAr ? "يرجى إدخال الاسم والبريد الإلكتروني." : "Please enter your name and email.", variant: "destructive" }); return;
+      toast({ title: isAr ? "يرجى إدخال الاسم والبريد الإلكتروني." : isId ? "Mohon masukkan nama dan email." : "Please enter your name and email.", variant: "destructive" }); return;
     }
     setLeadSaving(true);
     // First-touch campaign attribution captured on landing (see
@@ -573,24 +574,24 @@ const PlacementTestPage = () => {
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-1">
               <ClipboardList className="h-5 w-5 text-primary" />
-              <h1 className="text-2xl font-bold">{isAr ? "مراجعة الإجابات" : "Review Your Answers"}</h1>
+              <h1 className="text-2xl font-bold">{isAr ? "مراجعة الإجابات" : isId ? "Tinjau Jawabanmu" : "Review Your Answers"}</h1>
             </div>
-            <p className="text-sm text-muted-foreground">{isAr ? "الضغط على أي سؤال يعيد إليه لتغييره." : "Click any question to go back and change it."}</p>
+            <p className="text-sm text-muted-foreground">{isAr ? "الضغط على أي سؤال يعيد إليه لتغييره." : isId ? "Klik soal mana saja untuk kembali dan mengubahnya." : "Click any question to go back and change it."}</p>
           </div>
 
           {/* Stats */}
           <div className="flex gap-3 mb-6 text-sm flex-wrap">
             <span className="flex items-center gap-1.5 bg-klovers-green/20 border border-klovers-green text-charcoal dark:text-foreground px-3 py-1.5 rounded-full font-medium">
-              <span className="h-2 w-2 rounded-full bg-klovers-green border border-charcoal/40 inline-block" /> {isAr ? `${totalAnswered} تمت الإجابة` : `${totalAnswered} answered`}
+              <span className="h-2 w-2 rounded-full bg-klovers-green border border-charcoal/40 inline-block" /> {isAr ? `${totalAnswered} تمت الإجابة` : isId ? `${totalAnswered} terjawab` : `${totalAnswered} answered`}
             </span>
             {totalSkipped > 0 && (
               <span className="flex items-center gap-1.5 bg-klovers-yellow/25 border border-klovers-yellow text-charcoal dark:text-foreground px-3 py-1.5 rounded-full font-medium">
-                <span className="h-2 w-2 rounded-full bg-klovers-yellow border border-charcoal/40 inline-block" /> {isAr ? `${totalSkipped} تم التخطي` : `${totalSkipped} skipped`}
+                <span className="h-2 w-2 rounded-full bg-klovers-yellow border border-charcoal/40 inline-block" /> {isAr ? `${totalSkipped} تم التخطي` : isId ? `${totalSkipped} dilewati` : `${totalSkipped} skipped`}
               </span>
             )}
             {totalRemaining > 0 && (
               <span className="flex items-center gap-1.5 bg-muted text-muted-foreground px-3 py-1.5 rounded-full font-medium">
-                <span className="h-2 w-2 rounded-full bg-muted-foreground/40 inline-block" /> {isAr ? `${totalRemaining} لم يُحاول` : `${totalRemaining} not attempted`}
+                <span className="h-2 w-2 rounded-full bg-muted-foreground/40 inline-block" /> {isAr ? `${totalRemaining} لم يُحاول` : isId ? `${totalRemaining} belum dicoba` : `${totalRemaining} not attempted`}
               </span>
             )}
           </div>
@@ -630,10 +631,10 @@ const PlacementTestPage = () => {
 
           <div className="flex justify-between gap-3">
             <Button variant="outline" onClick={() => setPhase("test")}>
-              <ArrowLeft className="mr-2 h-4 w-4" /> {isAr ? "العودة للاختبار" : "Back to Test"}
+              <ArrowLeft className="mr-2 h-4 w-4" /> {isAr ? "العودة للاختبار" : isId ? "Kembali ke Tes" : "Back to Test"}
             </Button>
             <Button onClick={handleSubmit} disabled={submitting || totalAnswered === 0}>
-              {submitting ? (isAr ? "جارٍ الإرسال..." : "Submitting…") : (isAr ? "إرسال الاختبار" : "Submit Test")} <ArrowRight className="ml-2 h-4 w-4" />
+              {submitting ? (isAr ? "جارٍ الإرسال..." : isId ? "Mengirim..." : "Submitting…") : (isAr ? "إرسال الاختبار" : isId ? "Kirim Tes" : "Submit Test")} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </div>
         </main>
@@ -652,8 +653,8 @@ const PlacementTestPage = () => {
         <Header />
         <main id="main-content" className="flex-1 px-4 py-10 max-w-xl mx-auto w-full space-y-4">
           <div className="text-center space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "اختبار الاستماع" : "Listening Exam"}</p>
-            <h1 className="text-xl font-bold">{isAr ? `السؤال ${listeningIndex + 1} من ${questions.length}` : `Question ${listeningIndex + 1} of ${questions.length}`}</h1>
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "اختبار الاستماع" : isId ? "Tes Mendengarkan" : "Listening Exam"}</p>
+            <h1 className="text-xl font-bold">{isAr ? `السؤال ${listeningIndex + 1} من ${questions.length}` : isId ? `Soal ${listeningIndex + 1} dari ${questions.length}` : `Question ${listeningIndex + 1} of ${questions.length}`}</h1>
             <Progress value={(listeningIndex / questions.length) * 100} className="h-1.5 mt-2" />
           </div>
 
@@ -661,15 +662,15 @@ const PlacementTestPage = () => {
             <CardContent className="pt-6 pb-6 space-y-5">
               {/* Audio prompt */}
               <div className="flex flex-col items-center gap-3 bg-primary/5 rounded-xl border border-primary/15 py-5 px-4">
-                <p className="text-xs text-muted-foreground text-center">{isAr ? "الاستماع إلى الصوت الكوري ثم الإجابة أدناه" : "Listen to the Korean audio, then answer below"}</p>
+                <p className="text-xs text-muted-foreground text-center">{isAr ? "الاستماع إلى الصوت الكوري ثم الإجابة أدناه" : isId ? "Dengarkan audio bahasa Korea, lalu jawab di bawah" : "Listen to the Korean audio, then answer below"}</p>
                 <Button
                   className="gap-2"
                   variant="outline"
                   onClick={() => isSpeaking ? cancelSpeech() : speakKorean(q.audio!)}
                 >
                   {isSpeaking
-                    ? <><Square className="h-4 w-4" /> {isAr ? "إيقاف" : "Stop"}</>
-                    : <><Volume2 className="h-4 w-4" /> {isAr ? "تشغيل الصوت" : "Play Audio"}</>}
+                    ? <><Square className="h-4 w-4" /> {isAr ? "إيقاف" : isId ? "Berhenti" : "Stop"}</>
+                    : <><Volume2 className="h-4 w-4" /> {isAr ? "تشغيل الصوت" : isId ? "Putar Audio" : "Play Audio"}</>}
                 </Button>
               </div>
 
@@ -716,11 +717,11 @@ const PlacementTestPage = () => {
                   disabled={listeningSelected === null}
                   onClick={() => listeningSelected !== null && advanceListening(listeningSelected)}
                 >
-                  {isLast ? (isAr ? "إنهاء اختبار الاستماع" : "Finish Listening Exam") : (isAr ? "تأكيد الإجابة" : "Confirm Answer")} <ArrowRight className="ml-2 h-4 w-4" />
+                  {isLast ? (isAr ? "إنهاء اختبار الاستماع" : isId ? "Selesaikan Tes Mendengarkan" : "Finish Listening Exam") : (isAr ? "تأكيد الإجابة" : isId ? "Konfirmasi Jawaban" : "Confirm Answer")} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               ) : (
                 <p className="text-center text-xs text-muted-foreground">
-                  {isLast ? (isAr ? "جارٍ العودة للنتائج..." : "Returning to results…") : (isAr ? "جارٍ تحميل السؤال التالي..." : "Next question loading…")}
+                  {isLast ? (isAr ? "جارٍ العودة للنتائج..." : isId ? "Kembali ke hasil..." : "Returning to results…") : (isAr ? "جارٍ تحميل السؤال التالي..." : isId ? "Memuat soal berikutnya..." : "Next question loading…")}
                 </p>
               )}
             </CardContent>
@@ -730,7 +731,7 @@ const PlacementTestPage = () => {
             className="w-full text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => { cancelSpeech(); setPhase("result"); }}
           >
-            {isAr ? "تخطي اختبار الاستماع ← العودة للنتيجة" : "Skip listening exam → back to result"}
+            {isAr ? "تخطي اختبار الاستماع ← العودة للنتيجة" : isId ? "Lewati tes mendengarkan ← kembali ke hasil" : "Skip listening exam → back to result"}
           </button>
         </main>
         <Footer />
@@ -748,8 +749,8 @@ const PlacementTestPage = () => {
         <Header />
         <main id="main-content" className="flex-1 px-4 py-10 max-w-xl mx-auto w-full space-y-4">
           <div className="text-center space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "اختبار القراءة" : "Reading Exam"}</p>
-            <h1 className="text-xl font-bold">{isAr ? `السؤال ${readingIndex + 1} من ${questions.length}` : `Question ${readingIndex + 1} of ${questions.length}`}</h1>
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "اختبار القراءة" : isId ? "Tes Membaca" : "Reading Exam"}</p>
+            <h1 className="text-xl font-bold">{isAr ? `السؤال ${readingIndex + 1} من ${questions.length}` : isId ? `Soal ${readingIndex + 1} dari ${questions.length}` : `Question ${readingIndex + 1} of ${questions.length}`}</h1>
             <Progress value={(readingIndex / questions.length) * 100} className="h-1.5 mt-2" />
           </div>
 
@@ -803,11 +804,11 @@ const PlacementTestPage = () => {
                   disabled={readingSelected === null}
                   onClick={() => readingSelected !== null && advanceReading(readingSelected)}
                 >
-                  {isLast ? (isAr ? "إنهاء اختبار القراءة" : "Finish Reading Exam") : (isAr ? "تأكيد الإجابة" : "Confirm Answer")} <ArrowRight className="ml-2 h-4 w-4" />
+                  {isLast ? (isAr ? "إنهاء اختبار القراءة" : isId ? "Selesaikan Tes Membaca" : "Finish Reading Exam") : (isAr ? "تأكيد الإجابة" : isId ? "Konfirmasi Jawaban" : "Confirm Answer")} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               ) : (
                 <p className="text-center text-xs text-muted-foreground">
-                  {isLast ? (isAr ? "جارٍ العودة للنتائج..." : "Returning to results…") : (isAr ? "جارٍ تحميل السؤال التالي..." : "Next question loading…")}
+                  {isLast ? (isAr ? "جارٍ العودة للنتائج..." : isId ? "Kembali ke hasil..." : "Returning to results…") : (isAr ? "جارٍ تحميل السؤال التالي..." : isId ? "Memuat soal berikutnya..." : "Next question loading…")}
                 </p>
               )}
             </CardContent>
@@ -817,7 +818,7 @@ const PlacementTestPage = () => {
             className="w-full text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => setPhase("result")}
           >
-            {isAr ? "تخطي اختبار القراءة ← العودة للنتيجة" : "Skip reading exam → back to result"}
+            {isAr ? "تخطي اختبار القراءة ← العودة للنتيجة" : isId ? "Lewati tes membaca ← kembali ke hasil" : "Skip reading exam → back to result"}
           </button>
         </main>
         <Footer />
@@ -834,8 +835,8 @@ const PlacementTestPage = () => {
         <Header />
         <main id="main-content" className="flex-1 px-4 py-10 max-w-xl mx-auto w-full space-y-4">
           <div className="text-center space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "تقييم المحادثة" : "Speaking Assessment"}</p>
-            <h1 className="text-xl font-bold">{isAr ? `التمرين ${speakingIndex + 1} من 5` : `Prompt ${speakingIndex + 1} of 5`}</h1>
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">{isAr ? "تقييم المحادثة" : isId ? "Penilaian Berbicara" : "Speaking Assessment"}</p>
+            <h1 className="text-xl font-bold">{isAr ? `التمرين ${speakingIndex + 1} من 5` : isId ? `Latihan ${speakingIndex + 1} dari 5` : `Prompt ${speakingIndex + 1} of 5`}</h1>
             <Progress value={(speakingIndex / 5) * 100} className="h-1.5 mt-2" />
           </div>
 
@@ -855,21 +856,21 @@ const PlacementTestPage = () => {
                 onClick={() => isSpeaking ? cancelSpeech() : speakKorean(currentPrompt.korean)}
               >
                 {isSpeaking
-                  ? <><Square className="h-3.5 w-3.5" /> {isAr ? "إيقاف" : "Stop"}</>
-                  : <><Volume2 className="h-3.5 w-3.5" /> {isAr ? "الاستماع إلى النطق النموذجي" : "Hear model pronunciation"}</>}
+                  ? <><Square className="h-3.5 w-3.5" /> {isAr ? "إيقاف" : isId ? "Berhenti" : "Stop"}</>
+                  : <><Volume2 className="h-3.5 w-3.5" /> {isAr ? "الاستماع إلى النطق النموذجي" : isId ? "Dengarkan contoh pengucapan" : "Hear model pronunciation"}</>}
               </Button>
 
               {/* Record yourself */}
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground font-medium">{isAr ? "النطق ثم تقييم الأداء:" : "Say it yourself, then rate how you did:"}</p>
+                <p className="text-xs text-muted-foreground font-medium">{isAr ? "النطق ثم تقييم الأداء:" : isId ? "Ucapkan sendiri, lalu nilai kemampuanmu:" : "Say it yourself, then rate how you did:"}</p>
                 {!isRecording && !recordingUrl && (
                   <Button variant="outline" className="w-full gap-2" onClick={startRecording}>
-                    <Mic className="h-4 w-4" /> {isAr ? "تسجيل الصوت (اختياري)" : "Record yourself (optional)"}
+                    <Mic className="h-4 w-4" /> {isAr ? "تسجيل الصوت (اختياري)" : isId ? "Rekam suaramu (opsional)" : "Record yourself (optional)"}
                   </Button>
                 )}
                 {isRecording && (
                   <Button variant="destructive" className="w-full gap-2 animate-pulse" onClick={stopRecording}>
-                    <Square className="h-4 w-4" /> {isAr ? "إيقاف التسجيل" : "Stop recording"}
+                    <Square className="h-4 w-4" /> {isAr ? "إيقاف التسجيل" : isId ? "Berhenti merekam" : "Stop recording"}
                   </Button>
                 )}
                 {recordingUrl && !isRecording && (
@@ -885,7 +886,7 @@ const PlacementTestPage = () => {
                   className="text-charcoal dark:text-foreground border-klovers-green bg-klovers-green/15 hover:bg-klovers-green/30 font-semibold"
                   onClick={() => handleSpeakingRate(2)}
                 >
-                  {isAr ? "✓ أتقنتها" : "✓ Nailed it"}
+                  {isAr ? "✓ أتقنتها" : isId ? "✓ Berhasil" : "✓ Nailed it"}
                 </Button>
                 <Button
                   variant="outline"
@@ -893,7 +894,7 @@ const PlacementTestPage = () => {
                   className="text-charcoal dark:text-foreground border-klovers-yellow bg-klovers-yellow/20 hover:bg-klovers-yellow/40 font-semibold"
                   onClick={() => handleSpeakingRate(1)}
                 >
-                  {isAr ? "～ تقريباً" : "～ Almost"}
+                  {isAr ? "～ تقريباً" : isId ? "～ Hampir" : "～ Almost"}
                 </Button>
                 <Button
                   variant="outline"
@@ -901,7 +902,7 @@ const PlacementTestPage = () => {
                   className="text-charcoal dark:text-foreground border-wrong-graphic bg-wrong-graphic/15 hover:bg-wrong-graphic/25 font-semibold"
                   onClick={() => handleSpeakingRate(0)}
                 >
-                  {isAr ? "✗ واجهت صعوبة" : "✗ Struggled"}
+                  {isAr ? "✗ واجهت صعوبة" : isId ? "✗ Kesulitan" : "✗ Struggled"}
                 </Button>
               </div>
             </CardContent>
@@ -911,7 +912,7 @@ const PlacementTestPage = () => {
             className="w-full text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => { cancelSpeech(); setPhase("result"); }}
           >
-            {isAr ? "تخطي اختبار المحادثة ← العودة للنتيجة" : "Skip speaking test → go back to result"}
+            {isAr ? "تخطي اختبار المحادثة ← العودة للنتيجة" : isId ? "Lewati tes berbicara ← kembali ke hasil" : "Skip speaking test → go back to result"}
           </button>
         </main>
         <Footer />
@@ -921,13 +922,13 @@ const PlacementTestPage = () => {
 
   // ── Result screen ───────────────────────────────────────────
   if (phase === "result" && result) {
-    const meta = (isAr ? LEVEL_META_AR : LEVEL_META)[result.levelKey] ?? { emoji: "🎓", tagline: isAr ? "المستوى" : "Your Level", description: isAr ? "بداية الرحلة مع الكورية" : "Ready to start your Korean journey?" };
+    const meta = (isAr ? LEVEL_META_AR : LEVEL_META)[result.levelKey] ?? { emoji: "🎓", tagline: isAr ? "المستوى" : isId ? "Levelmu" : "Your Level", description: isAr ? "بداية الرحلة مع الكورية" : isId ? "Siap memulai perjalanan bahasa Koreamu?" : "Ready to start your Korean journey?" };
 
     const confidenceChip = result.confidence === "solid"
-      ? { label: isAr ? "تصنيف واثق" : "Confident placement", color: "bg-klovers-green/20 border border-klovers-green text-charcoal dark:text-foreground" }
+      ? { label: isAr ? "تصنيف واثق" : isId ? "Penempatan meyakinkan" : "Confident placement", color: "bg-klovers-green/20 border border-klovers-green text-charcoal dark:text-foreground" }
       : result.confidence === "borderline-up"
-      ? { label: isAr ? `قريب من ${meta.nextLabel ?? "المستوى التالي"}` : `Close to ${meta.nextLabel ?? "next level"}`, color: "bg-klovers-yellow/25 border border-klovers-yellow text-charcoal dark:text-foreground" }
-      : { label: isAr ? `على حافة ${meta.prevLabel ?? "المستوى السابق"}` : `On the edge of ${meta.prevLabel ?? "previous level"}`, color: "bg-klovers-yellow/25 border border-klovers-yellow text-charcoal dark:text-foreground" };
+      ? { label: isAr ? `قريب من ${meta.nextLabel ?? "المستوى التالي"}` : isId ? `Mendekati ${meta.nextLabel ?? "level berikutnya"}` : `Close to ${meta.nextLabel ?? "next level"}`, color: "bg-klovers-yellow/25 border border-klovers-yellow text-charcoal dark:text-foreground" }
+      : { label: isAr ? `على حافة ${meta.prevLabel ?? "المستوى السابق"}` : isId ? `Di ambang ${meta.prevLabel ?? "level sebelumnya"}` : `On the edge of ${meta.prevLabel ?? "previous level"}`, color: "bg-klovers-yellow/25 border border-klovers-yellow text-charcoal dark:text-foreground" };
 
     // Section breakdown (5 Vocab, 10 Grammar, 10 Reading, 5 Speaking)
     const sectionTotal = { Vocabulary: 5, Grammar: 10, Reading: 5, Listening: 5, Speaking: 5 };
@@ -975,7 +976,7 @@ const PlacementTestPage = () => {
               <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground flex-wrap">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="h-3.5 w-3.5 text-primary" />
-                  {isAr ? "النتيجة:" : "Score:"} <strong className="text-foreground">{result.score} / {PLACEMENT_QUESTIONS.length}</strong>
+                  {isAr ? "النتيجة:" : isId ? "Skor:" : "Score:"} <strong className="text-foreground">{result.score} / {PLACEMENT_QUESTIONS.length}</strong>
                 </span>
                 {finalTimeRef.current > 0 && (
                   <span className="flex items-center gap-1.5">
@@ -999,7 +1000,7 @@ const PlacementTestPage = () => {
                 <CardContent className="pt-5 pb-5 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider">
                     <KloverIcon name="badge-blossom" className="h-5 w-5" />
-                    {isAr ? "الخطة المقترحة" : "Recommended for you"}
+                    {isAr ? "الخطة المقترحة" : isId ? "Direkomendasikan untukmu" : "Recommended for you"}
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-foreground leading-tight">{planName}</h3>
@@ -1023,7 +1024,7 @@ const PlacementTestPage = () => {
                         navigate("/free-trial");
                       }}
                     >
-                      {isAr ? "حجز الحصة المجانية" : "Book My Free Trial"} <ArrowRight className="ml-2 h-4 w-4" />
+                      {isAr ? "حجز الحصة المجانية" : isId ? "Pesan Kelas Trial Gratisku" : "Book My Free Trial"} <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                     <button
                       onClick={() => {
@@ -1032,11 +1033,11 @@ const PlacementTestPage = () => {
                       }}
                       className="w-full text-xs text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
-                      {isAr ? "أو عرض خطط الأسعار" : "Or see full pricing"}
+                      {isAr ? "أو عرض خطط الأسعار" : isId ? "Atau lihat daftar harga lengkap" : "Or see full pricing"}
                     </button>
                   </div>
                   <p className="text-[10px] text-muted-foreground text-center">
-                    {isAr ? "+200 طالب تعلّموا مع ريهام · استرداد المبلغ أو إعادة الحجز إن لم تكن الحصة المدفوعة الأولى مناسبة" : "200+ students taught by Reham · refund or rebook if your first paid class isn't right"}
+                    {isAr ? "+200 طالب تعلّموا مع ريهام · استرداد المبلغ أو إعادة الحجز إن لم تكن الحصة المدفوعة الأولى مناسبة" : isId ? "200+ murid belajar bersama Reham. Uang kembali atau jadwal ulang jika kelas berbayar pertamamu kurang cocok" : "200+ students taught by Reham · refund or rebook if your first paid class isn't right"}
                   </p>
                 </CardContent>
               </Card>
@@ -1048,15 +1049,17 @@ const PlacementTestPage = () => {
             <CardContent className="pt-5 pb-5 space-y-5">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <TrendingUp className="h-4 w-4 text-primary" />
-                {isAr ? "تحليل الأداء" : "Performance breakdown"}
+                {isAr ? "تحليل الأداء" : isId ? "Rincian performa" : "Performance breakdown"}
               </div>
 
               {/* By section */}
               <div className="space-y-3">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{isAr ? "حسب المهارة" : "By skill"}</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{isAr ? "حسب المهارة" : isId ? "Berdasarkan keterampilan" : "By skill"}</p>
                 {(["Vocabulary", "Grammar", "Reading", "Listening", "Speaking"] as const).map(sec => {
                   const skillLabels: Record<string, string> = isAr
                     ? { Vocabulary: "المفردات", Grammar: "القواعد", Reading: "القراءة", Listening: "الاستماع", Speaking: "المحادثة" }
+                    : isId
+                    ? { Vocabulary: "Kosakata", Grammar: "Tata Bahasa", Reading: "Membaca", Listening: "Mendengarkan", Speaking: "Berbicara" }
                     : { Vocabulary: "Vocabulary", Grammar: "Grammar", Reading: "Reading", Listening: "Listening", Speaking: "Speaking" };
                   const correct = result.sectionScores[sec];
                   const total = sectionTotal[sec];
@@ -1079,6 +1082,8 @@ const PlacementTestPage = () => {
               {(() => {
                 const skillLabelsWeak: Record<string, string> = isAr
                   ? { Vocabulary: "المفردات", Grammar: "القواعد", Reading: "القراءة", Listening: "الاستماع", Speaking: "المحادثة" }
+                  : isId
+                  ? { Vocabulary: "Kosakata", Grammar: "Tata Bahasa", Reading: "Membaca", Listening: "Mendengarkan", Speaking: "Berbicara" }
                   : { Vocabulary: "Vocabulary", Grammar: "Grammar", Reading: "Reading", Listening: "Listening", Speaking: "Speaking" };
                 const weakest = (["Vocabulary", "Grammar", "Reading", "Listening", "Speaking"] as const)
                   .map(sec => ({ sec, pct: result.sectionScores[sec] / sectionTotal[sec] }))
@@ -1101,7 +1106,7 @@ const PlacementTestPage = () => {
                 return (
                   <div className="rounded-lg border border-klovers-yellow bg-klovers-yellow/15 px-4 py-3 space-y-1.5">
                     <p className="text-xs font-semibold text-charcoal dark:text-foreground flex items-center gap-1.5">
-                      <KloverIcon name="lightbulb-sprout" className="h-5 w-5" /> {isAr ? `أضعف مهارة: ${skillLabelsWeak[weakest.sec]}` : `Your weakest area: ${weakest.sec}`} ({result.sectionScores[weakest.sec]}/{sectionTotal[weakest.sec]})
+                      <KloverIcon name="lightbulb-sprout" className="h-5 w-5" /> {isAr ? `أضعف مهارة: ${skillLabelsWeak[weakest.sec]}` : isId ? `Keterampilan terlemahmu: ${skillLabelsWeak[weakest.sec]}` : `Your weakest area: ${weakest.sec}`} ({result.sectionScores[weakest.sec]}/{sectionTotal[weakest.sec]})
                     </p>
                     <p className="text-xs text-muted-foreground">{tip}</p>
                     <button
@@ -1116,7 +1121,7 @@ const PlacementTestPage = () => {
 
               {/* By TOPIK band */}
               <div className="space-y-3">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{isAr ? "حسب مستوى TOPIK" : "By TOPIK band"}</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{isAr ? "حسب مستوى TOPIK" : isId ? "Berdasarkan level TOPIK" : "By TOPIK band"}</p>
                 {bandBreakdown.map(({ band, correct, total }) => (
                   <div key={band} className="flex items-center gap-3 text-xs">
                     <span className="w-28 shrink-0 font-medium truncate">{band}</span>
@@ -1145,7 +1150,7 @@ const PlacementTestPage = () => {
                 >
                   <span className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 text-primary" />
-                    {isAr ? "خطة دراسة لمدة 4 أسابيع" : "Your 4-week study roadmap"}
+                    {isAr ? "خطة دراسة لمدة 4 أسابيع" : isId ? "Rencana belajar 4 minggumu" : "Your 4-week study roadmap"}
                   </span>
                   {showRoadmap ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </button>
@@ -1153,7 +1158,7 @@ const PlacementTestPage = () => {
                   <div className="mt-4 space-y-4">
                     {STUDY_ROADMAPS[result.levelKey].map((week) => (
                       <div key={week.week} className="border-t border-border pt-4 first:border-0 first:pt-0">
-                        <p className="text-xs font-bold text-primary mb-1.5">{isAr ? `الأسبوع ${week.week}: ${week.title}` : `Week ${week.week}: ${week.title}`}</p>
+                        <p className="text-xs font-bold text-primary mb-1.5">{isAr ? `الأسبوع ${week.week}: ${week.title}` : isId ? `Minggu ${week.week}: ${week.title}` : `Week ${week.week}: ${week.title}`}</p>
                         <ul className="space-y-1">
                           {week.tasks.map((task, ti) => (
                             <li key={ti} className="text-xs text-muted-foreground flex items-start gap-1.5">
@@ -1175,39 +1180,39 @@ const PlacementTestPage = () => {
               {/* 24 Sep 2026: the per-level student quotes that sat here
                   (SOCIAL_PROOF / SOCIAL_PROOF_AR) were removed. They matched
                   no real review, and Klovers never invents reviews. */}
-              <p className="text-sm font-semibold text-foreground text-center">{isAr ? "بداية التعلّم" : "Ready to start learning?"}</p>
+              <p className="text-sm font-semibold text-foreground text-center">{isAr ? "بداية التعلّم" : isId ? "Siap mulai belajar?" : "Ready to start learning?"}</p>
               <div className="flex gap-2">
                 <Button size="lg" className="flex-1" onClick={() => { track.custom("placement_recommendation_clicked", { level: result.levelKey, cta: "free_trial_bottom" }); logLeadEvent({ source_type: "placement", cta_label: "bottom_cta_free_trial", metadata: { level: result.levelKey } }); navigate("/free-trial"); }}>
-                  {isAr ? "حجز حصة مجانية" : "Book a Free Class"} <ArrowRight className="ml-2 h-4 w-4" />
+                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
                 <Button size="lg" variant="outline" className="flex-1 gap-2" onClick={() => handleWhatsAppEnroll(result)}>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current shrink-0" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                   </svg>
-                  {isAr ? "واتساب" : "WhatsApp Us"}
+                  {isAr ? "واتساب" : isId ? "WhatsApp Kami" : "WhatsApp Us"}
                 </Button>
               </div>
               {!userId && (
                 <Button variant="outline" className="w-full" onClick={() => navigate("/signup")}>
-                  {isAr ? "حفظ النتيجة: تسجيل مجاني" : "Save My Result: Sign Up Free"}
+                  {isAr ? "حفظ النتيجة: تسجيل مجاني" : isId ? "Simpan Hasilku: Daftar Gratis" : "Save My Result: Sign Up Free"}
                 </Button>
               )}
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => setLeadDialogOpen(true)}>
-                  {isAr ? "خطة دراسية مجانية" : "Get free study plan"}
+                  {isAr ? "خطة دراسية مجانية" : isId ? "Dapatkan rencana belajar gratis" : "Get free study plan"}
                 </Button>
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleDownloadCard(result)}>
-                  <Download className="h-3.5 w-3.5" /> {isAr ? "تحميل البطاقة" : "Download card"}
+                  <Download className="h-3.5 w-3.5" /> {isAr ? "تحميل البطاقة" : isId ? "Unduh kartu" : "Download card"}
                 </Button>
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleDownloadCertificate(result)}>
-                  <Download className="h-3.5 w-3.5" /> {isAr ? "الشهادة" : "Certificate"}
+                  <Download className="h-3.5 w-3.5" /> {isAr ? "الشهادة" : isId ? "Sertifikat" : "Certificate"}
                 </Button>
               </div>
               <div className="grid grid-cols-3 gap-2 pt-1">
                 {[
-                  { icon: <Users className="h-3.5 w-3.5" />, label: isAr ? "+200 طالب" : "200+ students" },
-                  { icon: <BookOpen className="h-3.5 w-3.5" />, label: isAr ? "من الهانغول إلى المستوى 6" : "Hangul to Level 6" },
-                  { icon: <Gamepad2 className="h-3.5 w-3.5" />, label: isAr ? "13 لعبة مجانية" : "13 free games" },
+                  { icon: <Users className="h-3.5 w-3.5" />, label: isAr ? "+200 طالب" : isId ? "200+ murid" : "200+ students" },
+                  { icon: <BookOpen className="h-3.5 w-3.5" />, label: isAr ? "من الهانغول إلى المستوى 6" : isId ? "Dari Hangul sampai Level 6" : "Hangul to Level 6" },
+                  { icon: <Gamepad2 className="h-3.5 w-3.5" />, label: isAr ? "13 لعبة مجانية" : isId ? "13 game gratis" : "13 free games" },
                 ].map(({ icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1 bg-muted/50 rounded-lg p-2 text-center">
                     <span className="text-muted-foreground">{icon}</span>
@@ -1217,21 +1222,21 @@ const PlacementTestPage = () => {
               </div>
               <div className="flex gap-2 pt-1">
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleShare(result)}>
-                  <Share2 className="h-3.5 w-3.5" /> {isAr ? "نسخ النتيجة" : "Copy result"}
+                  <Share2 className="h-3.5 w-3.5" /> {isAr ? "نسخ النتيجة" : isId ? "Salin hasil" : "Copy result"}
                 </Button>
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={() => handleWhatsApp(result)}>
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current shrink-0" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                   </svg>
-                  {isAr ? "واتساب" : "WhatsApp"}
+                  {isAr ? "واتساب" : isId ? "WhatsApp" : "WhatsApp"}
                 </Button>
                 <Button variant="outline" size="sm" className="flex-1 text-xs gap-1.5" onClick={handleRetake}>
-                  <RefreshCw className="h-3.5 w-3.5" /> {isAr ? "إعادة" : "Retake"}
+                  <RefreshCw className="h-3.5 w-3.5" /> {isAr ? "إعادة" : isId ? "Ulangi" : "Retake"}
                 </Button>
               </div>
               {/* Sub-test CTAs */}
               <div className="space-y-2">
-                <p className="text-xs font-medium text-muted-foreground text-center uppercase tracking-wider">{isAr ? "تعمّق في المهارات" : "Skill deep-dives"}</p>
+                <p className="text-xs font-medium text-muted-foreground text-center uppercase tracking-wider">{isAr ? "تعمّق في المهارات" : isId ? "Pendalaman keterampilan" : "Skill deep-dives"}</p>
 
                 {/* Listening Exam */}
                 {listeningAnswers.length === 0 ? (
@@ -1244,13 +1249,13 @@ const PlacementTestPage = () => {
                       setPhase("listening_test");
                     }}
                   >
-                    <Volume2 className="h-4 w-4" /> {isAr ? "اختبار الاستماع (5 أسئلة · ~5 دقائق)" : "Listening Exam (5 questions · ~5 min)"}
+                    <Volume2 className="h-4 w-4" /> {isAr ? "اختبار الاستماع (5 أسئلة · ~5 دقائق)" : isId ? "Tes Mendengarkan (5 soal · ~5 menit)" : "Listening Exam (5 questions · ~5 min)"}
                   </Button>
                 ) : (
                   <div className="rounded-lg border border-charcoal/15 bg-ivory dark:bg-muted/40 px-4 py-3 space-y-1">
                     <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <Volume2 className="h-3.5 w-3.5 text-charcoal dark:text-klovers-yellow" />
-                      {isAr ? "الاستماع:" : "Listening:"} {listeningAnswers.filter((a, i) => a === (LISTENING_EXAM[result.levelKey] ?? LISTENING_EXAM["hangul"])[i]?.correctIndex).length}/{listeningAnswers.length}
+                      {isAr ? "الاستماع:" : isId ? "Mendengarkan:" : "Listening:"} {listeningAnswers.filter((a, i) => a === (LISTENING_EXAM[result.levelKey] ?? LISTENING_EXAM["hangul"])[i]?.correctIndex).length}/{listeningAnswers.length}
                     </p>
                     <p className="text-xs text-muted-foreground">{subTestSummary(listeningAnswers.filter((a, i) => a === (LISTENING_EXAM[result.levelKey] ?? LISTENING_EXAM["hangul"])[i]?.correctIndex).length, listeningAnswers.length, isAr ? "الاستماع" : "Listening", isAr)}</p>
                   </div>
@@ -1267,13 +1272,13 @@ const PlacementTestPage = () => {
                       setPhase("reading_test");
                     }}
                   >
-                    <BookOpen className="h-4 w-4" /> {isAr ? "اختبار القراءة (5 نصوص · ~5 دقائق)" : "Reading Exam (5 passages · ~5 min)"}
+                    <BookOpen className="h-4 w-4" /> {isAr ? "اختبار القراءة (5 نصوص · ~5 دقائق)" : isId ? "Tes Membaca (5 bacaan · ~5 menit)" : "Reading Exam (5 passages · ~5 min)"}
                   </Button>
                 ) : (
                   <div className="rounded-lg border border-charcoal/15 bg-ivory dark:bg-muted/40 px-4 py-3 space-y-1">
                     <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <BookOpen className="h-3.5 w-3.5 text-charcoal dark:text-klovers-yellow" />
-                      {isAr ? "القراءة:" : "Reading:"} {readingAnswers.filter((a, i) => a === (READING_EXAM[result.levelKey] ?? READING_EXAM["hangul"])[i]?.correctIndex).length}/{readingAnswers.length}
+                      {isAr ? "القراءة:" : isId ? "Membaca:" : "Reading:"} {readingAnswers.filter((a, i) => a === (READING_EXAM[result.levelKey] ?? READING_EXAM["hangul"])[i]?.correctIndex).length}/{readingAnswers.length}
                     </p>
                     <p className="text-xs text-muted-foreground">{subTestSummary(readingAnswers.filter((a, i) => a === (READING_EXAM[result.levelKey] ?? READING_EXAM["hangul"])[i]?.correctIndex).length, readingAnswers.length, isAr ? "القراءة" : "Reading", isAr)}</p>
                   </div>
@@ -1286,7 +1291,7 @@ const PlacementTestPage = () => {
                     className="w-full gap-2"
                     onClick={() => { setSpeakingIndex(0); setSpeakingRatings([]); setRecordingUrl(null); setPhase("speaking_test"); }}
                   >
-                    <Mic className="h-4 w-4" /> {isAr ? "اختبار المحادثة (5 تمارين · ~3 دقائق)" : "Speaking Test (5 prompts · ~3 min)"}
+                    <Mic className="h-4 w-4" /> {isAr ? "اختبار المحادثة (5 تمارين · ~3 دقائق)" : isId ? "Tes Berbicara (5 latihan · ~3 menit)" : "Speaking Test (5 prompts · ~3 min)"}
                   </Button>
                 ) : null}
               </div>
@@ -1295,13 +1300,13 @@ const PlacementTestPage = () => {
                 <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 space-y-1">
                   <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     <Mic className="h-3.5 w-3.5 text-primary" />
-                    {isAr ? "نتيجة المحادثة:" : "Speaking score:"} {speakingRatings.reduce((a, b) => a + b, 0)}/10
+                    {isAr ? "نتيجة المحادثة:" : isId ? "Skor berbicara:" : "Speaking score:"} {speakingRatings.reduce((a, b) => a + b, 0)}/10
                   </p>
                   <p className="text-xs text-muted-foreground">{speakingSummary(speakingRatings, result.levelKey, isAr)}</p>
                 </div>
               )}
               <button onClick={() => navigate("/")} className="w-full text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                {isAr ? "العودة للرئيسية" : "Back to home"}
+                {isAr ? "العودة للرئيسية" : isId ? "Kembali ke beranda" : "Back to home"}
               </button>
             </CardContent>
           </Card>
@@ -1315,7 +1320,7 @@ const PlacementTestPage = () => {
               >
                 <span className="flex items-center gap-2">
                   <BookOpen className="h-4 w-4 text-primary" />
-                  {isAr ? "مراجعة الإجابات والشروحات" : "Review answers & explanations"}
+                  {isAr ? "مراجعة الإجابات والشروحات" : isId ? "Tinjau jawaban & penjelasan" : "Review answers & explanations"}
                 </span>
                 {showExplanations ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </button>
@@ -1343,7 +1348,7 @@ const PlacementTestPage = () => {
                             className="flex items-center gap-1 text-foreground hover:underline text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             onClick={() => speakKorean(q.passage!)}
                           >
-                            <Volume2 className="h-3 w-3" /> {isAr ? "الاستماع مجددًا" : "Listen again"}
+                            <Volume2 className="h-3 w-3" /> {isAr ? "الاستماع مجددًا" : isId ? "Dengarkan lagi" : "Listen again"}
                           </button>
                         </div>
                       )}
@@ -1352,11 +1357,11 @@ const PlacementTestPage = () => {
                         <div className="ml-7 text-xs space-y-1 mb-2">
                           {!isCorrect && (
                             <p className="text-wrong dark:text-[#FF3131]">
-                              {isAr ? "الإجابة:" : "Your answer:"} {q.options[userAnswer] ?? "—"}
+                              {isAr ? "الإجابة:" : isId ? "Jawabanmu:" : "Your answer:"} {q.options[userAnswer] ?? "—"}
                             </p>
                           )}
                           <p className="text-correct font-medium">
-                            {isAr ? "الصحيح:" : "Correct:"} {q.options[q.correctIndex]}
+                            {isAr ? "الصحيح:" : isId ? "Benar:" : "Correct:"} {q.options[q.correctIndex]}
                           </p>
                         </div>
                       )}
@@ -1378,31 +1383,31 @@ const PlacementTestPage = () => {
           <Dialog open={leadDialogOpen} onOpenChange={setLeadDialogOpen}>
             <DialogContent className="max-w-sm">
               <DialogHeader>
-                <DialogTitle>{isAr ? "خطة دراسية مجانية" : "Get your free study plan"}</DialogTitle>
+                <DialogTitle>{isAr ? "خطة دراسية مجانية" : isId ? "Dapatkan rencana belajar gratismu" : "Get your free study plan"}</DialogTitle>
                 <DialogDescription>
-                  {isAr ? `تصل خطة دراسية مخصصة لمستوى ${levelLabelFor(result.levelLabel, true)} إلى البريد الإلكتروني.` : `We'll send a personalised ${result.levelLabel} study plan to your inbox.`}
+                  {isAr ? `تصل خطة دراسية مخصصة لمستوى ${levelLabelFor(result.levelLabel, true)} إلى البريد الإلكتروني.` : isId ? `Kami akan kirimkan rencana belajar ${result.levelLabel} yang dipersonalisasi ke emailmu.` : `We'll send a personalised ${result.levelLabel} study plan to your inbox.`}
                 </DialogDescription>
               </DialogHeader>
               {leadSaved ? (
                 <div className="text-center py-4 space-y-2">
                   <CheckCircle className="h-10 w-10 fill-klovers-green text-charcoal mx-auto" />
-                  <p className="font-semibold text-sm">{isAr ? "تصل الخطة قريبًا!" : "We'll send your plan shortly!"}</p>
+                  <p className="font-semibold text-sm">{isAr ? "تصل الخطة قريبًا!" : isId ? "Rencanamu akan segera kami kirim!" : "We'll send your plan shortly!"}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <Input
-                    placeholder={isAr ? "الاسم" : "Your name"}
+                    placeholder={isAr ? "الاسم" : isId ? "Namamu" : "Your name"}
                     value={leadName}
                     onChange={e => setLeadName(e.target.value)}
                   />
                   <Input
-                    placeholder={isAr ? "البريد الإلكتروني" : "Your email"}
+                    placeholder={isAr ? "البريد الإلكتروني" : isId ? "Emailmu" : "Your email"}
                     type="email"
                     value={leadEmail}
                     onChange={e => setLeadEmail(e.target.value)}
                   />
                   <Button className="w-full" onClick={handleLeadSubmit} disabled={leadSaving}>
-                    {leadSaving ? (isAr ? "جارٍ الإرسال..." : "Sending…") : (isAr ? "إرسال الخطة" : "Send me the plan")}
+                    {leadSaving ? (isAr ? "جارٍ الإرسال..." : isId ? "Mengirim..." : "Sending…") : (isAr ? "إرسال الخطة" : isId ? "Kirimkan rencananya" : "Send me the plan")}
                   </Button>
                 </div>
               )}
@@ -1422,8 +1427,8 @@ const PlacementTestPage = () => {
       <Header />
       <main id="main-content" className="flex-1 px-4 py-8 max-w-3xl mx-auto w-full">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-1">{isAr ? "اختبار تحديد المستوى" : "Placement Test"}</h1>
-          <p className="text-muted-foreground text-sm">{isAr ? "5 دقائق · إجابة كل سؤال أو تخطيه، والاختيار بالأرقام 1–4." : "5 minutes · answer or skip each question, press 1–4 to select."}</p>
+          <h1 className="text-3xl font-bold mb-1">{isAr ? "اختبار تحديد المستوى" : isId ? "Tes Penempatan" : "Placement Test"}</h1>
+          <p className="text-muted-foreground text-sm">{isAr ? "5 دقائق · إجابة كل سؤال أو تخطيه، والاختيار بالأرقام 1–4." : isId ? "5 menit. Jawab atau lewati tiap soal, tekan 1 sampai 4 untuk memilih." : "5 minutes · answer or skip each question, press 1–4 to select."}</p>
         </div>
 
         {/* Absolute-beginner shortcut. Mid-quiz abandonment data showed a
@@ -1436,10 +1441,10 @@ const PlacementTestPage = () => {
             <KloverIcon name="sprout" className="h-10 w-10" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-foreground leading-tight">
-                {isAr ? "البداية من الصفر؟" : "Total beginner?"}
+                {isAr ? "البداية من الصفر؟" : isId ? "Benar-benar pemula?" : "Total beginner?"}
               </p>
               <p className="text-xs text-muted-foreground">
-                {isAr ? "يمكن تخطّي الاختبار وحجز الحصة التجريبية مباشرةً." : "Skip the test and book your free trial directly."}
+                {isAr ? "يمكن تخطّي الاختبار وحجز الحصة التجريبية مباشرةً." : isId ? "Lewati tesnya dan langsung pesan kelas trial gratismu." : "Skip the test and book your free trial directly."}
               </p>
             </div>
             <Button
@@ -1451,7 +1456,7 @@ const PlacementTestPage = () => {
                 navigate("/free-trial?level=hangul");
               }}
             >
-              {isAr ? "حجز التجربة" : "Book trial"} <ArrowRight className="h-3 w-3 ml-1" />
+              {isAr ? "حجز التجربة" : isId ? "Pesan trial" : "Book trial"} <ArrowRight className="h-3 w-3 ml-1" />
             </Button>
           </div>
         )}
@@ -1460,7 +1465,7 @@ const PlacementTestPage = () => {
         <div className="mb-4 space-y-2">
           <div className="flex justify-between text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              {isAr ? `القسم ${page + 1} من ${TOTAL_PAGES}` : `Section ${page + 1} of ${TOTAL_PAGES}`}
+              {isAr ? `القسم ${page + 1} من ${TOTAL_PAGES}` : isId ? `Bagian ${page + 1} dari ${TOTAL_PAGES}` : `Section ${page + 1} of ${TOTAL_PAGES}`}
               {elapsedSeconds > 0 && (
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Timer className="h-3 w-3" />{formatTime(elapsedSeconds)}
@@ -1468,12 +1473,12 @@ const PlacementTestPage = () => {
               )}
             </span>
             <span className="flex items-center gap-3 text-xs">
-              <span className="rounded-full bg-klovers-green/20 border border-klovers-green px-2 text-charcoal dark:text-foreground font-medium">{isAr ? `${totalAnswered} تمت الإجابة` : `${totalAnswered} answered`}</span>
-              {totalSkipped > 0 && <span className="rounded-full bg-klovers-yellow/25 border border-klovers-yellow px-2 text-charcoal dark:text-foreground font-medium">{isAr ? `${totalSkipped} تم التخطي` : `${totalSkipped} skipped`}</span>}
-              {totalRemaining > 0 && <span>{isAr ? `${totalRemaining} متبقي` : `${totalRemaining} left`}</span>}
+              <span className="rounded-full bg-klovers-green/20 border border-klovers-green px-2 text-charcoal dark:text-foreground font-medium">{isAr ? `${totalAnswered} تمت الإجابة` : isId ? `${totalAnswered} terjawab` : `${totalAnswered} answered`}</span>
+              {totalSkipped > 0 && <span className="rounded-full bg-klovers-yellow/25 border border-klovers-yellow px-2 text-charcoal dark:text-foreground font-medium">{isAr ? `${totalSkipped} تم التخطي` : isId ? `${totalSkipped} dilewati` : `${totalSkipped} skipped`}</span>}
+              {totalRemaining > 0 && <span>{isAr ? `${totalRemaining} متبقي` : isId ? `${totalRemaining} tersisa` : `${totalRemaining} left`}</span>}
               <span className="flex items-center gap-1 ml-1 text-muted-foreground" title="Auto-advance to next question after answering">
                 <Switch id="auto-advance" checked={autoAdvance} onCheckedChange={toggleAutoAdvance} className="scale-75 origin-right" />
-                <label htmlFor="auto-advance" className="cursor-pointer select-none hidden sm:inline">{isAr ? "تلقائي" : "Auto"}</label>
+                <label htmlFor="auto-advance" className="cursor-pointer select-none hidden sm:inline">{isAr ? "تلقائي" : isId ? "Otomatis" : "Auto"}</label>
               </span>
             </span>
           </div>
@@ -1548,7 +1553,7 @@ const PlacementTestPage = () => {
 
                   {q.passage && q.section === "Listening" ? (
                     <div className="flex flex-col items-center gap-2 mb-4 py-4 bg-primary/5 rounded-xl border border-primary/15">
-                      <p className="text-xs text-muted-foreground">{isAr ? "الاستماع إلى النص ثم الإجابة أدناه" : "Listen to the passage, then answer below"}</p>
+                      <p className="text-xs text-muted-foreground">{isAr ? "الاستماع إلى النص ثم الإجابة أدناه" : isId ? "Dengarkan bacaannya, lalu jawab di bawah" : "Listen to the passage, then answer below"}</p>
                       <Button
                         variant="outline"
                         size="sm"
@@ -1556,8 +1561,8 @@ const PlacementTestPage = () => {
                         onClick={() => isSpeaking ? cancelSpeech() : speakKorean(q.passage!)}
                       >
                         {isSpeaking
-                          ? <><Square className="h-3.5 w-3.5" /> {isAr ? "إيقاف" : "Stop"}</>
-                          : <><Volume2 className="h-3.5 w-3.5" /> {isAr ? "استماع" : "Listen"}</>}
+                          ? <><Square className="h-3.5 w-3.5" /> {isAr ? "إيقاف" : isId ? "Berhenti" : "Stop"}</>
+                          : <><Volume2 className="h-3.5 w-3.5" /> {isAr ? "استماع" : isId ? "Dengarkan" : "Listen"}</>}
                       </Button>
                     </div>
                   ) : q.passage ? (
@@ -1568,12 +1573,12 @@ const PlacementTestPage = () => {
 
                   {isSkipped ? (
                     <div className="flex items-center justify-between ml-1">
-                      <span className="text-sm text-muted-foreground italic">{isAr ? "تم التخطي: يحتسب كـ 0" : "Skipped: counts as 0"}</span>
+                      <span className="text-sm text-muted-foreground italic">{isAr ? "تم التخطي: يحتسب كـ 0" : isId ? "Dilewati: dihitung 0" : "Skipped: counts as 0"}</span>
                       <button
                         onClick={(e) => { e.stopPropagation(); handleUnskip(q.id); }}
                         className="flex items-center gap-1.5 text-xs text-foreground hover:underline font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
-                        <Undo2 className="h-3.5 w-3.5" /> {isAr ? "الإجابة عن هذا السؤال" : "Answer this question"}
+                        <Undo2 className="h-3.5 w-3.5" /> {isAr ? "الإجابة عن هذا السؤال" : isId ? "Jawab soal ini" : "Answer this question"}
                       </button>
                     </div>
                   ) : (
@@ -1614,7 +1619,7 @@ const PlacementTestPage = () => {
                           onClick={(e) => { e.stopPropagation(); handleSkip(q.id); }}
                           className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
-                          <SkipForward className="h-3.5 w-3.5" /> {isAr ? "تخطي هذا السؤال" : "Skip this question"}
+                          <SkipForward className="h-3.5 w-3.5" /> {isAr ? "تخطي هذا السؤال" : isId ? "Lewati soal ini" : "Skip this question"}
                         </button>
                       </div>
                     </>
@@ -1628,16 +1633,16 @@ const PlacementTestPage = () => {
         {/* Navigation */}
         <div className="flex justify-between mt-8 pb-8 gap-3">
           <Button variant="outline" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
-            <ArrowLeft className="mr-2 h-4 w-4" /> {isAr ? "السابق" : "Previous"}
+            <ArrowLeft className="mr-2 h-4 w-4" /> {isAr ? "السابق" : isId ? "Sebelumnya" : "Previous"}
           </Button>
 
           {page < TOTAL_PAGES - 1 ? (
             <Button onClick={() => setPage((p) => p + 1)}>
-              {isAr ? "التالي" : "Next"} <ArrowRight className="ml-2 h-4 w-4" />
+              {isAr ? "التالي" : isId ? "Berikutnya" : "Next"} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           ) : (
             <Button onClick={() => setPhase("review")} disabled={totalAnswered === 0}>
-              <ClipboardList className="mr-2 h-4 w-4" /> {isAr ? "مراجعة وإرسال" : "Review & Submit"}
+              <ClipboardList className="mr-2 h-4 w-4" /> {isAr ? "مراجعة وإرسال" : isId ? "Tinjau & Kirim" : "Review & Submit"}
             </Button>
           )}
         </div>
