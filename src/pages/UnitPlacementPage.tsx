@@ -57,6 +57,7 @@ const UnitPlacementPage = () => {
   const { user, loading: authLoading } = useAuth();
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { toast } = useToast();
 
   const [phase, setPhase] = useState<Phase>("intro");
@@ -94,9 +95,11 @@ const UnitPlacementPage = () => {
       setStartedAt(d.startedAt || Date.now());
       setPhase("test");
       toast({
-        title: isAr ? "تم استئناف الاختبار" : "Test resumed",
+        title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : "Test resumed",
         description: isAr
           ? "استُعيدت الإجابات السابقة. لا تُحفظ التسجيلات الصوتية في المسودة، فيُعاد تسجيلها."
+          : isId
+          ? "Jawaban sebelumnya telah dipulihkan. Rekaman suara tidak disimpan di draf, jadi perlu direkam ulang."
           : "Your previous answers were restored. Audio recordings are not kept in the draft.",
       });
     } catch {
@@ -136,6 +139,8 @@ const UnitPlacementPage = () => {
       setMicError(
         isAr
           ? "هذا المتصفح لا يدعم التسجيل الصوتي. يُترك هذا القسم فارغًا، ويقيّمه فريق التدريس في الحصة."
+          : isId
+          ? "Browser ini tidak mendukung perekaman suara. Biarkan bagian ini kosong, guru akan menilainya secara langsung."
           : "This browser cannot record audio. Leave this section empty, your teacher will assess it live.",
       );
       return;
@@ -156,6 +161,8 @@ const UnitPlacementPage = () => {
       setMicError(
         isAr
           ? "تعذّر الوصول إلى الميكروفون. يلزم السماح للمتصفح باستخدامه، أو ترك هذا القسم ليقيّمه فريق التدريس في الحصة."
+          : isId
+          ? "Akses mikrofon ditolak. Izinkan di browser-mu, atau lewati bagian ini dan guru akan menilainya secara langsung."
           : "Microphone access was denied. Allow it in your browser, or skip this section and your teacher will assess it live.",
       );
       setRecordingId(null);
@@ -222,9 +229,11 @@ const UnitPlacementPage = () => {
     if (error) {
       toast({
         variant: "destructive",
-        title: isAr ? "لم يتم الحفظ" : "Could not save",
+        title: isAr ? "لم يتم الحفظ" : isId ? "Gagal disimpan" : "Could not save",
         description: isAr
           ? "النتيجة ظاهرة أدناه، لكن لم يتم حفظها. يمكن إعادة المحاولة أو التقاط صورة للشاشة."
+          : isId
+          ? "Hasilmu ditampilkan di bawah, tapi tidak tersimpan. Coba lagi, atau ambil tangkapan layar."
           : "Your result is shown below but was not saved. Try again, or screenshot it.",
       });
     } else {
@@ -244,7 +253,7 @@ const UnitPlacementPage = () => {
     );
   }
 
-  const t = (ar: string, en: string) => (isAr ? ar : en);
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : en);
 
   // ---- render helpers -----------------------------------------------------
   const renderQuestion = (q: SejongQuestion, index: number) => (
@@ -310,7 +319,7 @@ const UnitPlacementPage = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
                 <GraduationCap className="h-6 w-6 text-primary" />
-                {t("اختبار تحديد الوحدة", "Unit placement test")}
+                {t("اختبار تحديد الوحدة", "Unit placement test", "Tes penempatan unit")}
               </CardTitle>
               <p className="text-sm text-muted-foreground" dir="ltr">세종한국어 1 · 예비편 ~ 12과</p>
             </CardHeader>
@@ -319,22 +328,23 @@ const UnitPlacementPage = () => {
                 {t(
                   "يحدد هذا الاختبار وحدة البداية في كتاب 세종한국어 1، ولا يعطي درجة كلية.",
                   "This test decides which unit of Sejong Korean 1 you start from. It is not scored as a single total.",
+                  "Tes ini menentukan unit awal di buku Sejong Korean 1. Tidak ada nilai total tunggal.",
                 )}
               </p>
               <ul className="space-y-1.5 list-disc ms-5 text-muted-foreground">
-                <li>{t("٦ أقسام اختيار من متعدد وقراءة، تتصحح تلقائيًا.", "6 multiple-choice and reading sections, graded automatically.")}</li>
-                <li>{t("٣ أسئلة كتابة بالكورية، يصحّحها فريق التدريس.", "3 Korean writing questions, marked by your teacher.")}</li>
-                <li>{t("٥ أسئلة شفهية بالتسجيل الصوتي، يقيّمها فريق التدريس. يمكن تخطيها.", "5 spoken questions recorded with your microphone, assessed by your teacher. You may skip them.")}</li>
-                <li>{t("حوالي ٣٠ دقيقة. يمكن إغلاق الصفحة والعودة لاحقًا، فالإجابات محفوظة.", "About 30 minutes. You can close the page and come back, your answers are saved.")}</li>
-                <li>{t("دون قاموس أو ترجمة، فالنتيجة الصادقة هي التي تحدد المكان الصحيح.", "No dictionary or translator, an honest result is what puts you in the right place.")}</li>
+                <li>{t("٦ أقسام اختيار من متعدد وقراءة، تتصحح تلقائيًا.", "6 multiple-choice and reading sections, graded automatically.", "6 bagian pilihan ganda dan membaca, dinilai otomatis.")}</li>
+                <li>{t("٣ أسئلة كتابة بالكورية، يصحّحها فريق التدريس.", "3 Korean writing questions, marked by your teacher.", "3 soal menulis bahasa Korea, dinilai oleh gurumu.")}</li>
+                <li>{t("٥ أسئلة شفهية بالتسجيل الصوتي، يقيّمها فريق التدريس. يمكن تخطيها.", "5 spoken questions recorded with your microphone, assessed by your teacher. You may skip them.", "5 soal lisan yang direkam dengan mikrofonmu, dinilai oleh gurumu. Boleh dilewati.")}</li>
+                <li>{t("حوالي ٣٠ دقيقة. يمكن إغلاق الصفحة والعودة لاحقًا، فالإجابات محفوظة.", "About 30 minutes. You can close the page and come back, your answers are saved.", "Sekitar 30 menit. Kamu bisa menutup halaman dan kembali lagi, jawabanmu tersimpan.")}</li>
+                <li>{t("دون قاموس أو ترجمة، فالنتيجة الصادقة هي التي تحدد المكان الصحيح.", "No dictionary or translator, an honest result is what puts you in the right place.", "Tanpa kamus atau penerjemah, hasil yang jujur yang menempatkanmu di posisi yang tepat.")}</li>
               </ul>
               <div className="flex gap-2 pt-2">
                 <Button onClick={() => { setStartedAt(Date.now()); setPhase("test"); }}>
-                  {t("بدء الاختبار", "Start the test")}
+                  {t("بدء الاختبار", "Start the test", "Mulai tes")}
                   <ArrowRight className={cn("h-4 w-4", isAr ? "mr-2 rotate-180" : "ml-2")} />
                 </Button>
                 <Button variant="outline" onClick={() => navigate("/dashboard")}>
-                  {t("رجوع", "Back")}
+                  {t("رجوع", "Back", "Kembali")}
                 </Button>
               </div>
             </CardContent>
@@ -355,13 +365,13 @@ const UnitPlacementPage = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
-                {t("نتيجتك", "Your result")}
+                {t("نتيجتك", "Your result", "Hasilmu")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="rounded-xl border border-primary/30 bg-primary/5 p-5 text-center space-y-2">
                 <p className="text-sm text-muted-foreground">
-                  {t("نقطة البداية المناسبة", "Your starting point")}
+                  {t("نقطة البداية المناسبة", "Your starting point", "Titik mulaimu")}
                 </p>
                 <p className="text-2xl font-bold" dir="ltr">{result.start.labelKo}</p>
                 <p className="text-sm">{isAr ? result.start.labelAr : result.start.labelEn}</p>
@@ -369,7 +379,7 @@ const UnitPlacementPage = () => {
 
               <div>
                 <p className="text-sm font-semibold mb-2">
-                  {t("تفصيل الأقسام", "Section breakdown")}
+                  {t("تفصيل الأقسام", "Section breakdown", "Rincian bagian")}
                 </p>
                 <div className="space-y-1.5">
                   {SEJONG1_SECTIONS.map((s) => {
@@ -401,6 +411,7 @@ const UnitPlacementPage = () => {
                   {t(
                     `المجموع التلقائي ${result.mcqScore} من ${SEJONG1_MCQ_MAX} ، لكن نقطة البداية يحددها أول قسم لم يُجتز، لا المجموع.`,
                     `Auto-graded total ${result.mcqScore} of ${SEJONG1_MCQ_MAX}, but your starting point comes from the first section you did not pass, not from the total.`,
+                    `Total yang dinilai otomatis ${result.mcqScore} dari ${SEJONG1_MCQ_MAX}, tapi titik mulaimu ditentukan oleh bagian pertama yang tidak kamu lulus, bukan dari totalnya.`,
                   )}
                 </p>
               </div>
@@ -408,19 +419,20 @@ const UnitPlacementPage = () => {
               <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm">
                 <p className="font-semibold mb-1 flex items-center gap-2">
                   <PenLine className="h-4 w-4" />
-                  {t("الكتابة والشفهي", "Writing and speaking")}
+                  {t("الكتابة والشفهي", "Writing and speaking", "Menulis dan berbicara")}
                 </p>
                 <p className="text-muted-foreground">
                   {t(
                     "حُفظت الإجابات لفريق التدريس، وسيراجعها ويؤكد نقطة البداية، وقد يعدّلها إذا كان مستوى الإنتاج أضعف أو أقوى من مستوى الفهم.",
                     "Saved for your teacher. They will review them and confirm your starting point, and it can move if your production is weaker or stronger than your comprehension.",
+                    "Tersimpan untuk gurumu. Mereka akan meninjaunya dan memastikan titik mulaimu, yang bisa berubah jika kemampuan produksimu lebih lemah atau lebih kuat dari pemahamanmu.",
                   )}
                 </p>
               </div>
 
               <div className="flex gap-2">
                 <Button onClick={() => navigate("/dashboard")}>
-                  {t("رجوع للوحة التحكم", "Back to dashboard")}
+                  {t("رجوع للوحة التحكم", "Back to dashboard", "Kembali ke dashboard")}
                 </Button>
               </div>
             </CardContent>
@@ -444,7 +456,7 @@ const UnitPlacementPage = () => {
         <div dir={isAr ? "rtl" : "ltr"} className="space-y-2">
           <div className="flex items-center justify-between text-sm">
             <span className="font-semibold">
-              {t("اختبار تحديد الوحدة", "Unit placement test")}
+              {t("اختبار تحديد الوحدة", "Unit placement test", "Tes penempatan unit")}
             </span>
             <span className="text-muted-foreground" dir="ltr">
               {step + 1} / {TOTAL_STEPS}
@@ -464,10 +476,10 @@ const UnitPlacementPage = () => {
               </>
             )}
             {isWritingStep && (
-              <CardTitle className="text-lg">{t("القسم (ز): الكتابة", "Section G: Writing")}</CardTitle>
+              <CardTitle className="text-lg">{t("القسم (ز): الكتابة", "Section G: Writing", "Bagian G: Menulis")}</CardTitle>
             )}
             {isSpeakingStep && (
-              <CardTitle className="text-lg">{t("القسم (ح): الشفهي", "Section H: Speaking")}</CardTitle>
+              <CardTitle className="text-lg">{t("القسم (ح): الشفهي", "Section H: Speaking", "Bagian H: Berbicara")}</CardTitle>
             )}
           </CardHeader>
 
@@ -495,6 +507,7 @@ const UnitPlacementPage = () => {
                   {t(
                     `تمت الإجابة عن ${answeredInStep} من ${questionsBySection[sectionStep.id].length}. الأسئلة الفارغة جزء طبيعي من تحديد المستوى.`,
                     `${answeredInStep} of ${questionsBySection[sectionStep.id].length} answered. Leaving questions blank is a normal part of placement.`,
+                    `${answeredInStep} dari ${questionsBySection[sectionStep.id].length} terjawab. Membiarkan soal kosong adalah hal yang wajar dalam tes penempatan.`,
                   )}
                 </p>
               </>
@@ -507,6 +520,7 @@ const UnitPlacementPage = () => {
                   {t(
                     "الكتابة بالكورية. وعند تعذّر الإجابة عن سؤال، يُترك والانتقال إلى التالي.",
                     "Write in Korean. If you cannot answer one, leave it and move on.",
+                    "Tulis dalam bahasa Korea. Jika tidak bisa menjawab satu soal, lewati saja dan lanjutkan.",
                   )}
                 </p>
                 {SEJONG1_WRITING.map((p) => (
@@ -536,6 +550,7 @@ const UnitPlacementPage = () => {
                   {t(
                     "تسجيل الإجابة صوتيًا. وإن لم يعمل الميكروفون، يُترك هذا القسم ليقيّمه فريق التدريس في الحصة.",
                     "Record your answer. If your microphone does not work, skip this section, your teacher will assess it live.",
+                    "Rekam jawabanmu. Jika mikrofon tidak berfungsi, lewati bagian ini, gurumu akan menilainya secara langsung.",
                   )}
                 </p>
                 {micError && (
@@ -562,23 +577,23 @@ const UnitPlacementPage = () => {
                             {recorded
                               ? <RotateCcw className="h-3.5 w-3.5 me-1.5" />
                               : <Mic className="h-3.5 w-3.5 me-1.5" />}
-                            {recorded ? t("إعادة التسجيل", "Re-record") : t("تسجيل", "Record")}
+                            {recorded ? t("إعادة التسجيل", "Re-record", "Rekam ulang") : t("تسجيل", "Record", "Rekam")}
                           </Button>
                         ) : (
                           <Button type="button" size="sm" variant="destructive" onClick={stopRecording}>
                             <Square className="h-3.5 w-3.5 me-1.5" />
-                            {t("إيقاف", "Stop")}
+                            {t("إيقاف", "Stop", "Berhenti")}
                           </Button>
                         )}
                         {recorded && !isRec && (
                           <Button type="button" size="sm" variant="ghost" onClick={() => playBack(p.id)}>
                             <Play className="h-3.5 w-3.5 me-1.5" />
-                            {t("تشغيل", "Play")}
+                            {t("تشغيل", "Play", "Putar")}
                           </Button>
                         )}
                         {recorded && (
                           <Badge variant="secondary" className="self-center">
-                            {t("تم التسجيل", "Recorded")}
+                            {t("تم التسجيل", "Recorded", "Terekam")}
                           </Badge>
                         )}
                       </div>
@@ -597,18 +612,18 @@ const UnitPlacementPage = () => {
             disabled={step === 0 || submitting}
           >
             <ArrowLeft className={cn("h-4 w-4 me-1.5", isAr && "rotate-180")} />
-            {t("السابق", "Back")}
+            {t("السابق", "Back", "Kembali")}
           </Button>
 
           {step < TOTAL_STEPS - 1 ? (
             <Button onClick={() => setStep((s) => s + 1)} disabled={submitting}>
-              {t("التالي", "Next")}
+              {t("التالي", "Next", "Berikutnya")}
               <ArrowRight className={cn("h-4 w-4 ms-1.5", isAr && "rotate-180")} />
             </Button>
           ) : (
             <Button onClick={submit} disabled={submitting || recordingId !== null}>
               {submitting && <Loader2 className="h-4 w-4 me-1.5 animate-spin" />}
-              {t("إنهاء وإظهار النتيجة", "Finish and see my result")}
+              {t("إنهاء وإظهار النتيجة", "Finish and see my result", "Selesai dan lihat hasilku")}
             </Button>
           )}
         </div>
