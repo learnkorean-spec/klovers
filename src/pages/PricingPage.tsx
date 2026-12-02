@@ -93,6 +93,7 @@ const FAQ = () => {
 const ExitNudge = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const [visible, setVisible] = useState(false);
   const dismissed = useRef(false);
   const shownLogged = useRef(false);
@@ -173,7 +174,7 @@ const ExitNudge = () => {
           {/* Cluby holding his star, in place of the old gift emoji. */}
           <img
             src="/assets/cluby/cluby-star.webp"
-            alt={isAr ? "كلوبي يحمل نجمة" : "Cluby holding a star"}
+            alt={isAr ? "كلوبي يحمل نجمة" : isId ? "Cluby memegang bintang" : "Cluby holding a star"}
             width={333}
             height={440}
             decoding="async"
@@ -210,12 +211,13 @@ const ExitNudge = () => {
 const PricingStory = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   return (
     <div className="container mx-auto px-4 pt-6 md:pt-10">
       <figure className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
         <img
           src="/assets/cluby/cafe.webp"
-          alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : "Two friends and Cluby studying Korean together at a café"}
+          alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : isId ? "Dua teman dan Cluby belajar bahasa Korea bersama di kafe" : "Two friends and Cluby studying Korean together at a café"}
           width={1200}
           height={800}
           decoding="async"
@@ -223,7 +225,11 @@ const PricingStory = () => {
         />
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent px-4 pb-3 pt-10 text-start md:px-6 md:pb-4">
           <span className="font-display text-sm font-extrabold text-ivory md:text-lg">
-            {isAr ? "صديقان، وطاولة واحدة في المقهى، وقليل من الكورية كل أسبوع." : "Two friends, one café table, a little more Korean every week."}
+            {isAr
+              ? "صديقان، وطاولة واحدة في المقهى، وقليل من الكورية كل أسبوع."
+              : isId
+              ? "Dua teman, satu meja kafe, dan sedikit lebih banyak bahasa Korea setiap minggu."
+              : "Two friends, one café table, a little more Korean every week."}
           </span>
         </figcaption>
       </figure>
@@ -234,10 +240,13 @@ const PricingStory = () => {
 const PricingPage = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
-    title: isAr ? "الأسعار والخطط" : "Pricing & Plans",
+    title: isAr ? "الأسعار والخطط" : isId ? "Harga & Paket" : "Pricing & Plans",
     description: isAr
       ? "أسعار كلوفرز تختلف حسب البلد. حصص جماعية مرة في الأسبوع لمدة شهر أو ٣ أو ٦ أشهر (٤ أو ١٢ أو ٢٤ حصة)، وحصص خاصة أيضًا."
+      : isId
+      ? "Harga Klovers ditentukan berdasarkan negara. Kelas grup seminggu sekali: 1, 3, atau 6 bulan (4, 12, atau 24 kelas). Kelas privat juga tersedia."
       : "Klovers prices are set by country. Group classes once a week: 1, 3 or 6 months (4, 12 or 24 classes). Private classes too.",
     canonical: "https://kloversegy.com/pricing",
   });

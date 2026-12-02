@@ -33,8 +33,10 @@ type Door = {
   tone: string;
   titleEn: string;
   titleAr: string;
+  titleId: string;
   bodyEn: string;
   bodyAr: string;
+  bodyId: string;
 };
 
 const DOORS: Door[] = [
@@ -44,8 +46,10 @@ const DOORS: Door[] = [
     tone: "bg-klovers-yellow",
     titleEn: "Live classes",
     titleAr: "حصص مباشرة",
+    titleId: "Kelas langsung",
     bodyEn: "Learn with a real teacher, in a small group.",
     bodyAr: "تعلّم مع معلمة حقيقية في مجموعة صغيرة.",
+    bodyId: "Belajar dengan guru sungguhan, dalam kelompok kecil.",
   },
   {
     to: "/review",
@@ -53,8 +57,10 @@ const DOORS: Door[] = [
     tone: "bg-ivory",
     titleEn: "Practice",
     titleAr: "تدريب",
+    titleId: "Latihan",
     bodyEn: "Review your vocabulary between classes so it sticks.",
     bodyAr: "مراجعة المفردات بين الحصص لتثبت في الذاكرة.",
+    bodyId: "Ulas kosakatamu di antara kelas agar lebih melekat.",
   },
   {
     to: "/games",
@@ -62,8 +68,10 @@ const DOORS: Door[] = [
     tone: "bg-ivory",
     titleEn: "Games",
     titleAr: "الألعاب",
+    titleId: "Permainan",
     bodyEn: "Hangul, words and grammar as games. Free to start.",
     bodyAr: "الهانغول والمفردات والقواعد في شكل ألعاب. مجانية للبدء.",
+    bodyId: "Hangul, kosakata, dan tata bahasa dalam bentuk permainan. Gratis untuk memulai.",
   },
   {
     to: "/games",
@@ -71,8 +79,10 @@ const DOORS: Door[] = [
     tone: "bg-klovers-yellow",
     titleEn: "Cluby",
     titleAr: "كلوبي",
+    titleId: "Cluby",
     bodyEn: "Your study buddy, who travels with every language and cheers you on in every game world.",
     bodyAr: "رفيق المذاكرة، يسافر مع كل لغة ويشجّعك في كل عالم من عوالم الألعاب.",
+    bodyId: "Teman belajarmu, yang bepergian dengan setiap bahasa dan menyemangatimu di setiap dunia permainan.",
   },
   {
     to: "/journey/before-korea",
@@ -80,8 +90,10 @@ const DOORS: Door[] = [
     tone: "bg-ivory",
     titleEn: "Culture",
     titleAr: "الثقافة",
+    titleId: "Budaya",
     bodyEn: "Korea's story, from the first legend to today. The first stop of the journey.",
     bodyAr: "حكاية كوريا، من أول أسطورة حتى اليوم. أولى محطات الرحلة.",
+    bodyId: "Kisah Korea, dari legenda pertama hingga hari ini. Pemberhentian pertama dalam perjalanan.",
   },
   {
     to: "/courses",
@@ -89,8 +101,10 @@ const DOORS: Door[] = [
     tone: "bg-ivory",
     titleEn: "Learning path",
     titleAr: "مسار التعلّم",
+    titleId: "Jalur belajar",
     bodyEn: "Hangul, then Levels 1 to 6. Always know what comes next.",
     bodyAr: "الهانغول، ثم المستويات من ١ إلى ٦، وتعرف دائمًا الخطوة التالية.",
+    bodyId: "Hangul, lalu Level 1 sampai 6. Selalu tahu langkah berikutnya.",
   },
 ];
 
@@ -103,20 +117,23 @@ const SOFT_EDGE = {
 const MoreThanAClass = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <section id="more-than-a-class" className="bg-background py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <span className="mb-4 inline-block rounded-full border border-charcoal/10 bg-klovers-yellow px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-charcoal">
-            {isAr ? "أكثر من مجرد حصص" : "More than live classes"}
+            {isAr ? "أكثر من مجرد حصص" : isId ? "Lebih dari sekadar kelas langsung" : "More than live classes"}
           </span>
           <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
-            {isAr ? "كل ما يلزم للاستمرار" : "Everything that keeps you going"}
+            {isAr ? "كل ما يلزم للاستمرار" : isId ? "Semua yang membuatmu terus maju" : "Everything that keeps you going"}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
             {isAr
               ? "الحصة هي البداية، والتدريب والألعاب والثقافة لتثبيت الدروس."
+              : isId
+              ? "Kelas adalah awalnya. Latihan, permainan, dan budaya membuatnya melekat."
               : "The class is where it starts. Practice, games and culture make it stick."}
           </p>
         </div>
@@ -145,10 +162,10 @@ const MoreThanAClass = () => {
                   <KloverIcon name={d.icon} className="mb-2 h-11 w-11 sm:h-12 sm:w-12" />
                 ) : null}
                 <h3 className="flex items-center gap-1 font-display text-base font-bold">
-                  {isAr ? d.titleAr : d.titleEn}
+                  {isAr ? d.titleAr : isId ? d.titleId : d.titleEn}
                   <ArrowRight className="h-4 w-4 opacity-60 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true" />
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-charcoal/70">{isAr ? d.bodyAr : d.bodyEn}</p>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-charcoal/70">{isAr ? d.bodyAr : isId ? d.bodyId : d.bodyEn}</p>
               </Link>
             ))}
           </div>
@@ -156,7 +173,7 @@ const MoreThanAClass = () => {
           {/* The hanok-alley scene, end side, large screens only. */}
           <img
             src="/assets/cluby/scene-hanok.webp"
-            alt={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : "Adam, Lina and Cluby walking through a hanok alley under cherry blossoms"}
+            alt={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : isId ? "Adam, Lina, dan Cluby berjalan di gang hanok di bawah bunga sakura" : "Adam, Lina and Cluby walking through a hanok alley under cherry blossoms"}
             width={1086}
             height={1448}
             loading="lazy"
@@ -173,13 +190,13 @@ const MoreThanAClass = () => {
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
           >
             <KloverIcon name="flashcard-ga" className="h-6 w-6" />
-            {isAr ? "بداية مع الهانغول؟ ورقة البداية المجانية" : "New to Hangul? Get the free starter sheet"}
+            {isAr ? "بداية مع الهانغول؟ ورقة البداية المجانية" : isId ? "Baru mengenal Hangul? Dapatkan lembar awal gratis" : "New to Hangul? Get the free starter sheet"}
           </Link>
           <Link
             to="/blog"
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
           >
-            {isAr ? "قراءة المدونة" : "Read the Journal"}
+            {isAr ? "قراءة المدونة" : isId ? "Baca Jurnal" : "Read the Journal"}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </p>

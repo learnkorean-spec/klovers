@@ -45,9 +45,12 @@ const FADE_LEFT = {
 const CommunityBand = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const alt = isAr
     ? "صديقان مع كلوبي في نزهة على ضفاف نهر الهان"
-    : "Two friends and Cluby at a picnic by the Han river";
+    : isId
+      ? "Dua sahabat dan Cluby piknik di tepi sungai Han"
+      : "Two friends and Cluby at a picnic by the Han river";
 
   return (
     <section className="relative overflow-hidden border-y border-charcoal/10 bg-primary dark:bg-klovers-yellow/90">
@@ -85,7 +88,9 @@ const CommunityBand = () => {
             <p className="text-xl font-extrabold leading-tight text-charcoal md:text-2xl">
               {isAr
                 ? `أكثر من ${toArabicDigits(COMMUNITY.replace(/[^0-9]/g, ""))} متابع في مجتمع كلوفرز`
-                : `Join ${COMMUNITY} people in the Klovers community`}
+                : isId
+                  ? `Bergabunglah dengan ${COMMUNITY} orang di komunitas Klovers`
+                  : `Join ${COMMUNITY} people in the Klovers community`}
             </p>
             {/* /70, not /65. Charcoal at 65% over this band's bg-primary
                 (yellow) measured 4.40:1 in light and 4.00:1 over the dark
@@ -95,7 +100,9 @@ const CommunityBand = () => {
             <p className="mt-1 text-sm text-charcoal/70 md:text-base">
               {isAr
                 ? "متابعونا على وسائل التواصل: أسئلة، وتدريب، ومتعلّمون يتعلّمون معًا"
-                : "Our followers across social media: questions, practice, and people learning alongside you"}
+                : isId
+                  ? "Pengikut kami di media sosial: tanya jawab, latihan, dan sesama pembelajar"
+                  : "Our followers across social media: questions, practice, and people learning alongside you"}
             </p>
 
             {/* These two stay on logLeadEvent: clicking through to the
@@ -111,7 +118,7 @@ const CommunityBand = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "community", cta_label: "community_band_telegram" }); } catch {} }}
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                {isAr ? "تيليجرام" : "Telegram"}
+                {isAr ? "تيليجرام" : isId ? "Telegram" : "Telegram"}
               </a>
               <a
                 href="https://www.facebook.com/kloversegy"
@@ -121,7 +128,7 @@ const CommunityBand = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "community", cta_label: "community_band_facebook" }); } catch {} }}
               >
                 <Facebook className="h-4 w-4" aria-hidden="true" />
-                {isAr ? "فيسبوك" : "Facebook"}
+                {isAr ? "فيسبوك" : isId ? "Facebook" : "Facebook"}
               </a>
             </div>
           </div>

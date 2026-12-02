@@ -56,6 +56,7 @@ const SOFT_EDGE = {
 const HowItWorks = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <section className="py-16 md:py-28 bg-card">
@@ -79,13 +80,13 @@ const HowItWorks = () => {
         <div className="max-w-4xl mx-auto mt-10 md:mt-12 bg-background border border-border rounded-2xl p-5 sm:p-6">
           <p className="text-center mb-4">
             <span className="inline-block bg-klovers-yellow text-charcoal text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-              {isAr ? "ماذا يحدث في الحصة الأولى" : "What your first class looks like"}
+              {isAr ? "ماذا يحدث في الحصة الأولى" : isId ? "Apa yang terjadi di kelas pertamamu" : "What your first class looks like"}
             </span>
           </p>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-6">
             <img
               src="/assets/cluby/online-class.webp"
-              alt={isAr ? "صديقان في حصة كورية مباشرة أونلاين على اللابتوب" : "Two friends in a live online Korean class on a laptop"}
+              alt={isAr ? "صديقان في حصة كورية مباشرة أونلاين على اللابتوب" : isId ? "Dua teman dalam kelas Korea langsung secara online di laptop" : "Two friends in a live online Korean class on a laptop"}
               width={1058}
               height={960}
               loading="lazy"
@@ -99,6 +100,11 @@ const HowItWorks = () => {
                 "قراءة أول ١٠ حروف هانغول ونطقها نطقًا صحيحًا",
                 "محادثة قصيرة مباشرة مع باقي الطلاب",
                 "تحديد المستوى وشرح الخطوة التالية من المعلمة",
+              ] : isId ? [
+                "Perkenalkan dirimu dalam bahasa Korea, bahkan jika kamu belum tahu apa-apa sekarang",
+                "Membaca 10 huruf Hangul pertamamu dengan pelafalan yang benar",
+                "Melakukan percakapan singkat langsung dengan siswa lain",
+                "Gurumu menentukan levelmu dan merancang langkah berikutnya",
               ] : [
                 "Introduce yourself in Korean, even if you know zero right now",
                 "Read your first 10 Hangul characters with correct pronunciation",
@@ -125,7 +131,7 @@ const HowItWorks = () => {
             onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "how_it_works_cta", metadata: { language } }); } catch {} }}
           >
             <Link to="/free-trial">
-              {isAr ? "حجز حصة مجانية" : "Book a Free Class"}
+              {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"}
               <ArrowRight className="h-5 w-5 rtl:rotate-180" />
             </Link>
           </Button>

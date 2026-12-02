@@ -30,6 +30,7 @@ import { logEngagementEvent } from "@/lib/leadTracking";
 const JoinOurTeam = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <section className="py-16 md:py-20 bg-muted/40 border-t border-border">
@@ -39,11 +40,13 @@ const JoinOurTeam = () => {
             <GraduationCap className="h-7 w-7 text-charcoal" aria-hidden="true" />
           </div>
           <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight mb-3">
-            {isAr ? "نبحث عن معلمين ومعلمات للانضمام إلينا" : "We're Growing Our Teaching Team"}
+            {isAr ? "نبحث عن معلمين ومعلمات للانضمام إلينا" : isId ? "Kami Sedang Memperluas Tim Pengajar Kami" : "We're Growing Our Teaching Team"}
           </h2>
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
             {isAr
               ? "هل تدرّسين أو تدرّس اللغة الكورية؟ كلوفرز تتوسّع عبر كل المستويات من الهانغول حتى المستوى السادس، ونرحّب بمعلمين جدد ينضمون لفريق التدريس."
+              : isId
+              ? "Apakah kamu mengajar bahasa Korea? Klovers sedang berkembang di setiap level, dari Hangul hingga Level 6, dan kami mencari guru baru untuk bergabung."
               : "Do you teach Korean? Klovers is expanding across every level, from Hangul through Level 6, and we're looking for new teachers to join."}
           </p>
           <Button size="lg" asChild className="gap-2 text-base font-bold h-12 px-8 rounded-full">
@@ -51,7 +54,7 @@ const JoinOurTeam = () => {
               to="/teach-with-us"
               onClick={() => { try { logEngagementEvent({ source_type: "homepage", cta_label: "join_team_cta" }); } catch {} }}
             >
-              {isAr ? "التقدّم للتدريس معنا" : "Apply to Teach With Us"}
+              {isAr ? "التقدّم للتدريس معنا" : isId ? "Lamar untuk Mengajar Bersama Kami" : "Apply to Teach With Us"}
               <ArrowRight className="h-5 w-5 rtl:rotate-180" />
             </Link>
           </Button>

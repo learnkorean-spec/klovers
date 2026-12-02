@@ -13,9 +13,12 @@ const TiktokIcon = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
 const Footer = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   const learnLinks = isAr
     ? [{ to: "/hangul-starter", label: "ورقة هانغول المجانية" }, { to: "/textbook", label: "الكتاب المدرسي" }, { to: "/games", label: "الألعاب" }, { to: "/review", label: "مراجعة المفردات" }, { to: "/placement-test", label: "اختبار تحديد المستوى" }, { to: "/shop", label: "متجر كلوفرز" }, { to: "/journey", label: "رحلة كوريا" }, { to: "/topik-exam-preparation", label: "التحضير لاختبار TOPIK" }, { to: "/learn-korean-kdramas", label: "تعلّم الكورية من الدراما" }, { to: "/scholarships", label: "المنح الدراسية" }]
+    : isId
+    ? [{ to: "/hangul-starter", label: "Lembar Hangul Gratis" }, { to: "/textbook", label: "Buku Teks" }, { to: "/games", label: "Permainan" }, { to: "/review", label: "Ulasan Kosakata" }, { to: "/placement-test", label: "Tes Penempatan" }, { to: "/shop", label: "Klovers Supply" }, { to: "/journey", label: "Perjalanan Korea" }, { to: "/topik-exam-preparation", label: "Persiapan Ujian TOPIK" }, { to: "/learn-korean-kdramas", label: "Belajar Korea dengan K-Drama" }, { to: "/scholarships", label: "Beasiswa" }]
     : [{ to: "/hangul-starter", label: "Free Hangul Sheet" }, { to: "/textbook", label: "Textbook" }, { to: "/games", label: "Games" }, { to: "/review", label: "Vocabulary Review" }, { to: "/placement-test", label: "Placement Test" }, { to: "/shop", label: "Klovers Supply" }, { to: "/journey", label: "Korea Journey" }, { to: "/topik-exam-preparation", label: "TOPIK Preparation" }, { to: "/learn-korean-kdramas", label: "Learn Korean with K-Dramas" }, { to: "/scholarships", label: "Scholarships" }];
 
   // Reham's personal 1:1 lessons (19 Oct 2026) — a separate, lighter-weight
@@ -23,10 +26,14 @@ const Footer = () => {
   // footer column rather than being folded into "Learn".
   const personalLessonLinks = isAr
     ? [{ to: "/learn-hungarian", label: "المجرية (خاصة وجماعية)" }, { to: "/learn-english", label: "الإنجليزية (خاصة وجماعية)" }, { to: "/learn-arabic", label: "العربية (خاصة وجماعية)" }]
+    : isId
+    ? [{ to: "/learn-hungarian", label: "Hungaria (privat & grup)" }, { to: "/learn-english", label: "Inggris (privat & grup)" }, { to: "/learn-arabic", label: "Arab (privat & grup)" }]
     : [{ to: "/learn-hungarian", label: "Hungarian (private & group)" }, { to: "/learn-english", label: "English (private & group)" }, { to: "/learn-arabic", label: "Arabic (private & group)" }];
 
   const companyLinks = isAr
     ? [{ to: "/courses", label: "الدورات" }, { to: "/pricing", label: "الأسعار" }, { to: "/about", label: "من نحن" }, { to: "/blog", label: "المدونة" }, { to: "/contact", label: "تواصل معنا" }, { to: "/faq", label: "الأسئلة الشائعة" }]
+    : isId
+    ? [{ to: "/courses", label: "Kursus" }, { to: "/pricing", label: "Harga" }, { to: "/about", label: "Tentang Kami" }, { to: "/blog", label: "Blog" }, { to: "/contact", label: "Kontak" }, { to: "/faq", label: "FAQ" }]
     : [{ to: "/courses", label: "Courses" }, { to: "/pricing", label: "Pricing" }, { to: "/about", label: "About" }, { to: "/blog", label: "Blog" }, { to: "/contact", label: "Contact" }, { to: "/faq", label: "FAQ" }];
 
   /**
@@ -51,7 +58,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-3">
-              <span className="font-bold text-xl">{isAr ? "كلوفرز" : "Klovers"}</span>
+              <span className="font-bold text-xl">{isAr ? "كلوفرز" : isId ? "Klovers" : "Klovers"}</span>
             </Link>
             <p className="text-background/70 text-sm leading-relaxed mb-4">
               {t("footer", "tagline")}
@@ -68,7 +75,7 @@ const Footer = () => {
 
           {/* Learn */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "تعلم" : "Learn"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "تعلم" : isId ? "Belajar" : "Learn"}</h3>
             <ul className="space-y-1">
               {learnLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -82,7 +89,7 @@ const Footer = () => {
 
           {/* Personal lessons (Hungarian, English, Arabic — 19 Oct 2026) */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "دروس خاصة وجماعية" : "Private & Group Lessons"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "دروس خاصة وجماعية" : isId ? "Les Privat & Grup" : "Private & Group Lessons"}</h3>
             <ul className="space-y-1">
               {personalLessonLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -96,7 +103,7 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "الشركة" : "Company"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "الشركة" : isId ? "Perusahaan" : "Company"}</h3>
             <ul className="space-y-1">
               {companyLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -114,7 +121,11 @@ const Footer = () => {
                 an h4 here skipped a level for anyone navigating by headings. */}
             <h3 className="font-semibold mb-4 text-background">{t("footer", "joinCommunity")}</h3>
             <p className="text-background/60 text-xs mb-4 leading-relaxed">
-              {isAr ? "مجتمع يجمع متعلمي اللغة الكورية حول العالم، ومساحة للتواصل معهم." : "Join our community and connect with Korean learners worldwide."}
+              {isAr
+                ? "مجتمع يجمع متعلمي اللغة الكورية حول العالم، ومساحة للتواصل معهم."
+                : isId
+                ? "Bergabunglah dengan komunitas kami dan terhubung dengan pelajar bahasa Korea di seluruh dunia."
+                : "Join our community and connect with Korean learners worldwide."}
             </p>
             <div className="flex gap-2 flex-wrap">
               {social.map(({ href, Icon, label }) => (
@@ -147,14 +158,14 @@ const Footer = () => {
               to reach. /70 is 7.2:1. */}
           <p className="text-background/70 text-xs">
             © {isAr ? toArabicDigits(new Date().getFullYear()) : new Date().getFullYear()}{" "}
-            {isAr ? "كلوفرز. جميع الحقوق محفوظة." : "Klovers. All rights reserved."}
+            {isAr ? "كلوفرز. جميع الحقوق محفوظة." : isId ? "Klovers. Semua hak dilindungi." : "Klovers. All rights reserved."}
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="inline-block py-1 text-background/75 hover:text-background text-xs transition-colors">
-              {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
+              {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy"}
             </Link>
             <Link to="/terms" className="inline-block py-1 text-background/75 hover:text-background text-xs transition-colors">
-              {isAr ? "الشروط والأحكام" : "Terms of Service"}
+              {isAr ? "الشروط والأحكام" : isId ? "Syarat Layanan" : "Terms of Service"}
             </Link>
           </div>
         </div>

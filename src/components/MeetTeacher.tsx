@@ -40,14 +40,15 @@ import { STUDENTS_TAUGHT, TEACHING_YEARS, TEACHING_YEARS_COUNT, toArabicDigits }
  */
 
 const HIGHLIGHTS = [
-  { icon: "student-girl-heart" as KloverIconName, value: STUDENTS_TAUGHT, en: "Students taught", ar: "طالب تعلّموا معها" },
-  { icon: "books-stack" as KloverIconName, value: TEACHING_YEARS, en: "Years teaching Korean", ar: "عامًا في تدريس الكورية" },
-  { icon: "chat-annyeong" as KloverIconName, value: "EN", valueAr: "عربي · إنجليزي", en: "1:1 lessons in English", ar: "حصص بالعربية أو الإنجليزية" },
+  { icon: "student-girl-heart" as KloverIconName, value: STUDENTS_TAUGHT, en: "Students taught", ar: "طالب تعلّموا معها", id: "Siswa yang diajar" },
+  { icon: "books-stack" as KloverIconName, value: TEACHING_YEARS, en: "Years teaching Korean", ar: "عامًا في تدريس الكورية", id: "Tahun mengajar bahasa Korea" },
+  { icon: "chat-annyeong" as KloverIconName, value: "EN", valueAr: "عربي · إنجليزي", valueId: "EN", en: "1:1 lessons in English", ar: "حصص بالعربية أو الإنجليزية", id: "Les 1:1 dalam bahasa Inggris" },
 ];
 
 const MeetTeacher = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <section className="py-20 md:py-28 bg-background overflow-hidden">
@@ -56,10 +57,10 @@ const MeetTeacher = () => {
         {/* Section header */}
         <div className="text-center mb-16">
           <span className="inline-block bg-klovers-yellow text-charcoal text-xs font-bold tracking-[0.2em] uppercase px-5 py-2 rounded-full mb-5 border border-charcoal/10 shadow-sm">
-            {isAr ? "المعلمة" : "Your teacher"}
+            {isAr ? "المعلمة" : isId ? "Gurumu" : "Your teacher"}
           </span>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight">
-            {isAr ? "التعرّف على المعلمة" : "Meet Your Teacher"}
+            {isAr ? "التعرّف على المعلمة" : isId ? "Kenalan dengan Gurumu" : "Meet Your Teacher"}
           </h2>
         </div>
 
@@ -86,7 +87,7 @@ const MeetTeacher = () => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white ring-1 ring-charcoal/10 w-64 sm:w-72 md:w-80 lg:w-96">
                 <img
                   src={rehamPhoto}
-                  alt={isAr ? "ريهام الشرقاوي، معلمة اللغة الكورية" : "Reham Elshrkawy, Korean teacher"}
+                  alt={isAr ? "ريهام الشرقاوي، معلمة اللغة الكورية" : isId ? "Reham Elshrkawy, guru bahasa Korea" : "Reham Elshrkawy, Korean teacher"}
                   loading="lazy"
                   decoding="async"
                   className="w-full aspect-[4/5] object-cover object-top"
@@ -97,11 +98,11 @@ const MeetTeacher = () => {
                   <div className="flex items-center gap-2 mb-1">
                     <KloverIcon name="diploma-scroll" className="h-6 w-6" />
                     <span className="text-klovers-yellow text-xs font-bold tracking-wider uppercase">
-                      {isAr ? "خريجة الألسن، قسم اللغة الكورية" : "Al-Alsun Korean graduate"}
+                      {isAr ? "خريجة الألسن، قسم اللغة الكورية" : isId ? "Lulusan Al-Alsun, Bahasa Korea" : "Al-Alsun Korean graduate"}
                     </span>
                   </div>
                   <p className="text-white font-bold text-lg leading-tight">{isAr ? "ريهام الشرقاوي" : "Reham Elshrkawy"}</p>
-                  <p className="text-white/85 text-sm font-semibold mt-0.5">{isAr ? "مؤسسة كلوفرز ومعلمة الكورية" : "Founder & Korean teacher"}</p>
+                  <p className="text-white/85 text-sm font-semibold mt-0.5">{isAr ? "مؤسسة كلوفرز ومعلمة الكورية" : isId ? "Pendiri & guru bahasa Korea" : "Founder & Korean teacher"}</p>
                 </div>
               </div>
             </div>
@@ -117,23 +118,29 @@ const MeetTeacher = () => {
               <p className="text-foreground font-medium">
                 {isAr
                   ? `تدرّس ريهام اللغة الكورية منذ ${toArabicDigits(TEACHING_YEARS_COUNT)} عامًا، وتعلّم معها أكثر من ${toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))} طالب. تخرّجت في كلية الألسن، قسم اللغة الكورية وآدابها.`
+                  : isId
+                  ? `Reham telah mengajar bahasa Korea selama ${TEACHING_YEARS_COUNT} tahun dan telah mengajar lebih dari ${STUDENTS_TAUGHT.replace("+", "")} siswa secara langsung. Ia belajar bahasa dan sastra Korea di Fakultas Al-Alsun.`
                   : `Reham has taught Korean for ${TEACHING_YEARS_COUNT} years and has taught more than ${STUDENTS_TAUGHT.replace("+", "")} students herself. She studied Korean language and literature at the Faculty of Al-Alsun.`}
               </p>
               <p>
                 {isAr
                   ? "الحصة معها حديث حقيقي من الدقيقة الأولى: الشرح بالعربية أو الإنجليزية، وتصحيح النطق أثناء الكلام، وفي المجموعة الصغيرة يأخذ كل طالب دوره."
+                  : isId
+                  ? "Kelasnya dibangun di sekitar berbicara sejak menit pertama: ia menjelaskan setiap poin dengan sederhana, membetulkan pelafalanmu saat kamu berbicara, dan dalam kelompok kecil setiap siswa mendapat gilirannya."
                   : "Her classes are built around speaking from the first minute: she explains every point simply, corrects your pronunciation while you talk, and in a small group everyone gets their turn."}
               </p>
               <p>
                 {isAr
                   ? "بعد كل حصة تتضح الخطوة التالية، من الهانغول حتى المستوى السادس."
+                  : isId
+                  ? "Setelah setiap kelas kamu tahu langkah berikutnya, dari Hangul sampai Level 6."
                   : "After every class you know what comes next: from Hangul all the way to Level 6."}
               </p>
             </div>
 
             {/* Stat cards */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
-              {HIGHLIGHTS.map(({ icon, value, valueAr, en, ar }: { icon: KloverIconName; value: string; valueAr?: string; en: string; ar: string }) => (
+              {HIGHLIGHTS.map(({ icon, value, valueAr, valueId, en, ar, id }: { icon: KloverIconName; value: string; valueAr?: string; valueId?: string; en: string; ar: string; id: string }) => (
                 <div
                   key={en}
                   className="group flex flex-col items-center text-center bg-card hover:bg-klovers-yellow/40 border border-border hover:border-klovers-yellow rounded-2xl p-3 sm:p-5 transition-all duration-300"
@@ -141,8 +148,8 @@ const MeetTeacher = () => {
                   <div className="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center mb-3 border border-klovers-yellow">
                     <KloverIcon name={icon} className="h-10 w-10" />
                   </div>
-                  <span className="text-foreground font-extrabold text-base sm:text-xl leading-none" dir={isAr && valueAr ? "rtl" : "ltr"}>{isAr ? (valueAr ?? toArabicDigits(value)) : value}</span>
-                  <span className="text-muted-foreground text-xs md:text-sm mt-1 leading-snug">{isAr ? ar : en}</span>
+                  <span className="text-foreground font-extrabold text-base sm:text-xl leading-none" dir={isAr && valueAr ? "rtl" : "ltr"}>{isAr ? (valueAr ?? toArabicDigits(value)) : isId ? (valueId ?? value) : value}</span>
+                  <span className="text-muted-foreground text-xs md:text-sm mt-1 leading-snug">{isAr ? ar : isId ? id : en}</span>
                 </div>
               ))}
             </div>
@@ -150,13 +157,17 @@ const MeetTeacher = () => {
             {/* Typical path — in Klovers levels, see the note above */}
             <div className="bg-muted/50 rounded-2xl p-4 border border-border">
               <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
-                {isAr ? "مسار طالب مبتدئ" : "A beginner's first months"}
+                {isAr ? "مسار طالب مبتدئ" : isId ? "Perjalanan bulan-bulan pertama" : "A beginner's first months"}
               </p>
               <div className="flex gap-0 items-stretch">
                 {(isAr ? [
                   { m: "الشهر الأول", desc: "الهانغول وأول جمل" },
                   { m: "الشهور ٢–٥", desc: "دروس المستوى الأول وتدريب على التحدّث" },
                   { m: "الشهر السادس", desc: "إتمام المستوى الأول" },
+                ] : isId ? [
+                  { m: "Bulan 1", desc: "Hangul + frasa pertama" },
+                  { m: "Bulan 2–5", desc: "Pelajaran Level 1 dan latihan bicara" },
+                  { m: "Bulan 6", desc: "Level 1 selesai" },
                 ] : [
                   { m: "Month 1", desc: "Hangul + first phrases" },
                   { m: "Months 2–5", desc: "Level 1 lessons and speaking practice" },
@@ -183,7 +194,7 @@ const MeetTeacher = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "meet_teacher_cta", metadata: { language } }); } catch {} }}
               >
                 <Link to="/free-trial">
-                  {isAr ? "حجز حصة مجانية" : "Book a Free Class"}
+                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"}
                   <ArrowRight className="h-5 w-5 rtl:rotate-180" />
                 </Link>
               </Button>
@@ -194,17 +205,17 @@ const MeetTeacher = () => {
                 competes with the Korean group-class CTA above it — these are
                 a separate, lighter offering for a different need. */}
             <p className="text-sm text-muted-foreground -mt-4">
-              {isAr ? "تدرّس ريهام أيضًا دروسًا فردية في " : "Reham also teaches 1:1 lessons in "}
+              {isAr ? "تدرّس ريهام أيضًا دروسًا فردية في " : isId ? "Reham juga mengajar les 1:1 dalam bahasa " : "Reham also teaches 1:1 lessons in "}
               <Link to="/learn-hungarian" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "المجرية" : "Hungarian"}
+                {isAr ? "المجرية" : isId ? "Hungaria" : "Hungarian"}
               </Link>
-              {isAr ? "، و" : ", "}
+              {isAr ? "، و" : isId ? ", " : ", "}
               <Link to="/learn-english" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "الإنجليزية" : "English"}
+                {isAr ? "الإنجليزية" : isId ? "Inggris" : "English"}
               </Link>
-              {isAr ? "، و" : " and "}
+              {isAr ? "، و" : isId ? ", dan " : " and "}
               <Link to="/learn-arabic" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "العربية" : "Arabic"}
+                {isAr ? "العربية" : isId ? "Arab" : "Arabic"}
               </Link>
               .
             </p>

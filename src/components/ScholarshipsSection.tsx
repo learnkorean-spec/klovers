@@ -45,12 +45,19 @@ const COPY = {
     clubyNote: "A scholarship starts with one page: read the official guideline first.",
     covers: "The six programmes cover",
   },
+  id: {
+    imageAlt: "Jalan kampus Korea di musim semi, bunga sakura di atas, siswa berjalan menuju gedung universitas",
+    clubyAlt: "Cluby, teman belajar, membaca buku",
+    clubyNote: "Beasiswa dimulai dengan satu halaman: baca panduan resmi terlebih dahulu.",
+    covers: "Keenam program ini mencakup",
+  },
 };
 
 const ScholarshipsSection = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
-  const copy = COPY[isAr ? "ar" : "en"];
+  const isId = language === "id";
+  const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
 
   return (
     <section id="scholarships" className="relative overflow-hidden bg-charcoal py-16 md:py-24">

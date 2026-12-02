@@ -70,6 +70,7 @@ const readDismissed = (): boolean => {
 const ReturningStudentBanner = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { user, loading } = useAuth();
   const [dismissed, setDismissed] = useState(() =>
     readDismissed()
@@ -122,11 +123,13 @@ const ReturningStudentBanner = () => {
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center pe-14">
         <div className="flex items-center gap-2 flex-wrap justify-center">
           <span className="bg-ivory/20 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
-            {isAr ? "أهلًا بالعودة" : "Welcome back"}
+            {isAr ? "أهلًا بالعودة" : isId ? "Selamat datang kembali" : "Welcome back"}
           </span>
           <span className="text-sm font-medium">
             {isAr
               ? "للطلاب الذين أنهوا دورتهم معنا: خصم ٢٠٪ عند العودة."
+              : isId
+              ? "Kamu telah menyelesaikan kursus bersama kami, kembalilah dan dapatkan diskon 20%."
               : "You finished your course with us, come back and take 20% off."}
           </span>
         </div>
@@ -134,13 +137,13 @@ const ReturningStudentBanner = () => {
           to="/welcome-back"
           className="inline-flex min-h-11 items-center gap-1.5 bg-secondary text-secondary-foreground text-xs font-semibold px-4 py-1.5 rounded-full hover:bg-secondary/90 transition-colors shrink-0"
         >
-          {isAr ? "عرض العودة" : "See your offer"}
+          {isAr ? "عرض العودة" : isId ? "Lihat penawaranmu" : "See your offer"}
         </Link>
       </div>
       <button
         onClick={handleDismiss}
         className="absolute end-2 top-1/2 -translate-y-1/2 inline-flex min-h-11 min-w-11 items-center justify-center hover:bg-white/20 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        aria-label={isAr ? "إغلاق" : "Dismiss"}
+        aria-label={isAr ? "إغلاق" : isId ? "Tutup" : "Dismiss"}
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>

@@ -165,10 +165,12 @@ const noEmoji = (text: string) =>
 const ReviewCard = ({
   review,
   isAr,
+  isId,
   "aria-hidden": ariaHidden,
 }: {
   review: (typeof reviews)[0];
   isAr: boolean;
+  isId?: boolean;
   "aria-hidden"?: boolean;
 }) => {
   const initials = review.name
@@ -198,7 +200,7 @@ const ReviewCard = ({
             <div className="flex items-center gap-1.5 mt-0.5">
               <KloverIcon name="badge-blossom" className="h-4 w-4" />
               <span className="text-xs font-semibold text-foreground/80">
-                {isAr ? "توصية" : "Recommends"}
+                {isAr ? "توصية" : isId ? "Merekomendasikan" : "Recommends"}
               </span>
               <span className="text-xs text-muted-foreground">· {isAr ? arDate(review.date) : review.date}</span>
             </div>
@@ -210,7 +212,7 @@ const ReviewCard = ({
         </div>
         {/* Source as a word, not a third-party logo (brand guard). */}
         <span className="text-[11px] font-semibold text-muted-foreground flex-shrink-0 mt-0.5">
-          {isAr ? "فيسبوك" : "Facebook"}
+          {isAr ? "فيسبوك" : isId ? "Facebook" : "Facebook"}
         </span>
       </div>
       <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">{noEmoji(review.text)}</p>
@@ -222,11 +224,13 @@ const ScrollRow = ({
   items,
   direction,
   isAr,
+  isId,
   paused,
 }: {
   items: (typeof reviews)[0][];
   direction: "left" | "right";
   isAr: boolean;
+  isId?: boolean;
   paused: boolean;
 }) => {
   const doubled = [...items, ...items]; // duplicate for seamless loop
@@ -259,6 +263,7 @@ const ScrollRow = ({
             key={i}
             review={r}
             isAr={isAr}
+            isId={isId}
             aria-hidden={i >= items.length ? true : undefined}
           />
         ))}
@@ -270,6 +275,7 @@ const ScrollRow = ({
 const TestimonialsSection = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const shown = reviewsFor(isAr ? "ar" : "en");
   // WCAG 2.2.2 (Pause, Stop, Hide): movement that starts on its own and runs
   // longer than five seconds needs a mechanism to stop it. Hover alone is not
@@ -291,7 +297,7 @@ const TestimonialsSection = () => {
         >
           <KloverIcon name="game-chat-smile" className="h-5 w-5" />
           <span className="text-sm font-semibold text-charcoal">
-            {isAr ? "المراجعات على فيسبوك" : "Reviews on Facebook"}
+            {isAr ? "المراجعات على فيسبوك" : isId ? "Ulasan di Facebook" : "Reviews on Facebook"}
           </span>
         </a>
 
@@ -335,10 +341,16 @@ const TestimonialsSection = () => {
           <span className="text-lg font-bold text-foreground">
             {isAr
               ? `${toArabicDigits(FACEBOOK_RECOMMENDATIONS.percent)}٪ يوصون بها`
+              : isId
+              ? `${FACEBOOK_RECOMMENDATIONS.percent}% merekomendasikan`
               : `${FACEBOOK_RECOMMENDATIONS.percent}% recommend`}
           </span>
           <span className="text-muted-foreground text-sm">
-            {isAr ? `من ${toArabicDigits(FACEBOOK_RECOMMENDATIONS.count)} مراجعة على فيسبوك` : `from ${FACEBOOK_RECOMMENDATIONS.count} reviews on Facebook`}
+            {isAr
+              ? `من ${toArabicDigits(FACEBOOK_RECOMMENDATIONS.count)} مراجعة على فيسبوك`
+              : isId
+              ? `dari ${FACEBOOK_RECOMMENDATIONS.count} ulasan di Facebook`
+              : `from ${FACEBOOK_RECOMMENDATIONS.count} reviews on Facebook`}
           </span>
         </div>
 
@@ -350,13 +362,13 @@ const TestimonialsSection = () => {
         >
           {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
           {paused
-            ? isAr ? "تشغيل حركة المراجعات" : "Resume review motion"
-            : isAr ? "إيقاف حركة المراجعات" : "Pause review motion"}
+            ? isAr ? "تشغيل حركة المراجعات" : isId ? "Lanjutkan gerakan ulasan" : "Resume review motion"
+            : isAr ? "إيقاف حركة المراجعات" : isId ? "Jeda gerakan ulasan" : "Pause review motion"}
         </button>
       </div>
 
       {/* One rail, in the reader's language. */}
-      <ScrollRow items={shown} direction="left" isAr={isAr} paused={paused} />
+      <ScrollRow items={shown} direction="left" isAr={isAr} isId={isId} paused={paused} />
     </section>
   );
 };

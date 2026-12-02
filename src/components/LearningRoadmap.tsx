@@ -117,6 +117,7 @@ type Pt = { x: number; y: number };
 const LearningRoadmap = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const [activeStep, setActiveStep] = useState(0);
   // Starts true on purpose - see the 2026-09-23 (a) note above.
   const [visible, setVisible] = useState(true);
@@ -155,8 +156,8 @@ const LearningRoadmap = () => {
       >
         <span className="flex flex-col items-center gap-0.5 whitespace-nowrap rounded-2xl bg-charcoal px-3 py-2 text-center text-[11px] font-bold leading-tight text-ivory shadow-md">
           <KloverIcon name="game-crown" className="h-5 w-5" />
-          <span>{isAr ? "المستوى ٦" : "Level 6"}</span>
-          <span className="font-medium text-ivory/70">{isAr ? "وما بعده" : "and beyond"}</span>
+          <span>{isAr ? "المستوى ٦" : isId ? "Level 6" : "Level 6"}</span>
+          <span className="font-medium text-ivory/70">{isAr ? "وما بعده" : isId ? "dan seterusnya" : "and beyond"}</span>
         </span>
       </div>
 
@@ -225,6 +226,8 @@ const LearningRoadmap = () => {
             <span className="inline-block rounded-md bg-charcoal px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ivory">
               {isAr
                 ? `${toArabicDigits(STAGES.length)} محطات · من الهانغول للمستوى ٦`
+                : isId
+                ? `${STAGES.length} pemberhentian · Hangul → Level 6`
                 : `${STAGES.length} stops · Hangul → Level 6`}
             </span>
             <h2 className="mt-4 text-4xl font-extrabold leading-tight text-foreground md:text-5xl">
@@ -247,7 +250,7 @@ const LearningRoadmap = () => {
                 ivory ground this line measured 4.13:1 at `text-sm` - under the
                 4.5:1 AA floor for body text. */}
             <p className="mt-1 text-sm text-muted-foreground">
-              {isAr ? "الضغط على أي محطة يعرض تفاصيلها" : "Tap any stop on the path for its details"}
+              {isAr ? "الضغط على أي محطة يعرض تفاصيلها" : isId ? "Ketuk pemberhentian mana pun di jalur untuk detailnya" : "Tap any stop on the path for its details"}
             </p>
           </div>
 

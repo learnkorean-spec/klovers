@@ -32,6 +32,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [exchangeUnread, setExchangeUnread] = useState(0);
   const isAr = language === "ar";
+  const isId = language === "id";
 
   // Language Exchange match notifications (Re's request, 4 Nov 2026): a
   // small unread count on the nav link, so a match is noticed site-wide and
@@ -85,18 +86,18 @@ const Header = () => {
     { href: "/", label: t("header", "home") },
     { href: "/courses", label: t("header", "courses") },
     { href: "/pricing", label: t("header", "pricing") },
-    { href: "/textbook", label: isAr ? "الكتاب" : "Textbook" },
-    { href: "/games", label: isAr ? "ألعاب" : "Games", badge: !user ? (isAr ? "مجاني" : "Free") : undefined },
+    { href: "/textbook", label: isAr ? "الكتاب" : isId ? "Buku Teks" : "Textbook" },
+    { href: "/games", label: isAr ? "ألعاب" : isId ? "Permainan" : "Games", badge: !user ? (isAr ? "مجاني" : isId ? "Gratis" : "Free") : undefined },
     {
       href: "/exchange",
-      label: isAr ? "تبادل اللغة" : "Language Exchange",
-      badge: user ? (exchangeUnread > 0 ? String(exchangeUnread) : undefined) : (isAr ? "جديد" : "New"),
+      label: isAr ? "تبادل اللغة" : isId ? "Pertukaran Bahasa" : "Language Exchange",
+      badge: user ? (exchangeUnread > 0 ? String(exchangeUnread) : undefined) : (isAr ? "جديد" : isId ? "Baru" : "New"),
     },
-    { href: "/shop", label: isAr ? "المتجر" : "Shop" },
+    { href: "/shop", label: isAr ? "المتجر" : isId ? "Toko" : "Shop" },
   ];
 
   const moreLinks = [
-    { href: "/blog", label: isAr ? "المدونة" : "Blog" },
+    { href: "/blog", label: isAr ? "المدونة" : isId ? "Blog" : "Blog" },
     { href: "/about", label: t("header", "about") },
     { href: "/faq", label: t("header", "faq") },
     { href: "/contact", label: t("header", "contact") },
@@ -105,9 +106,9 @@ const Header = () => {
     // menu rather than the logged-in account dropdown (Re, 23 Oct 2026: asked
     // to cross-link them from the main site; account dropdown rejected as the
     // wrong spot since it only shows to signed-in Korean students).
-    { href: "/learn-arabic", label: isAr ? "تعلّم العربية — مكتوب" : "Learn Arabic — maktub" },
-    { href: "/learn-english", label: isAr ? "تعلّم الإنجليزية — Voca" : "Learn English — Voca" },
-    { href: "/learn-hungarian", label: isAr ? "تعلّم المجرية — Buda" : "Learn Hungarian — Buda" },
+    { href: "/learn-arabic", label: isAr ? "تعلّم العربية — مكتوب" : isId ? "Belajar Bahasa Arab — maktub" : "Learn Arabic — maktub" },
+    { href: "/learn-english", label: isAr ? "تعلّم الإنجليزية — Voca" : isId ? "Belajar Bahasa Inggris — Voca" : "Learn English — Voca" },
+    { href: "/learn-hungarian", label: isAr ? "تعلّم المجرية — Buda" : isId ? "Belajar Bahasa Hungaria — Buda" : "Learn Hungarian — Buda" },
   ];
 
   const allLinks = [...primaryLinks, ...moreLinks];
@@ -137,11 +138,11 @@ const Header = () => {
    */
   return (
     <>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium focus:shadow-lg">{isAr ? "الانتقال إلى المحتوى" : "Skip to main content"}</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium focus:shadow-lg">{isAr ? "الانتقال إلى المحتوى" : isId ? "Lompat ke konten utama" : "Skip to main content"}</a>
     <header className={`fixed top-0 left-0 right-0 z-50 bg-background transition-shadow duration-300 ${scrolled ? "shadow-sm" : ""} border-b border-border`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between gap-2 h-16">
-          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={isAr ? "الصفحة الرئيسية لكلوفرز" : "Klovers homepage"}>
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={isAr ? "الصفحة الرئيسية لكلوفرز" : isId ? "Beranda Klovers" : "Klovers homepage"}>
             <img src={kloversLogo} alt="" className="h-9 w-9 rounded-full object-cover" loading="eager" />
             <span className="font-bold text-lg text-foreground">{isAr ? "كلوفرز" : "Klovers"}</span>
           </Link>
@@ -170,7 +171,7 @@ const Header = () => {
             {/* More dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger className="px-2 xl:px-3 py-2 min-h-11 rounded-md text-sm font-medium whitespace-nowrap text-foreground/75 hover:text-foreground hover:bg-accent/50 transition-colors inline-flex items-center gap-1">
-                {isAr ? "المزيد" : "More"}
+                {isAr ? "المزيد" : isId ? "Lainnya" : "More"}
                 <ChevronDown className="h-3.5 w-3.5" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="w-40">
@@ -200,7 +201,7 @@ const Header = () => {
               Spending a measured layout margin to move it from 32 to 44 is
               the worse of the two trades. */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0">
-            <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-8 w-8" aria-label={isAr ? "تبديل الوضع الليلي" : "Toggle dark mode"}>
+            <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-8 w-8" aria-label={isAr ? "تبديل الوضع الليلي" : isId ? "Alihkan mode gelap" : "Toggle dark mode"}>
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
             <DropdownMenu>
@@ -224,7 +225,7 @@ const Header = () => {
                   onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "header_free_trial" }); } catch {} }}
                 >
                   <Gift className="h-3.5 w-3.5" />
-                  {isAr ? "حصة مجانية" : "Free Trial"}
+                  {isAr ? "حصة مجانية" : isId ? "Kelas Gratis" : "Free Trial"}
                 </Link>
               </Button>
             )}
@@ -253,43 +254,43 @@ const Header = () => {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => navigate("/dashboard")}>
                     <LayoutDashboard className="h-4 w-4 me-2" />
-                    {isAr ? "لوحة التحكم" : "My Dashboard"}
+                    {isAr ? "لوحة التحكم" : isId ? "Dasbor Saya" : "My Dashboard"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/world", { state: { from: location.pathname } })}>
                     <KloverIcon name="hanok-cherry-tree" className="h-4 w-4 me-2" />
-                    {isAr ? "عالم كلوفرز" : "KLOVERS World"}
+                    {isAr ? "عالم كلوفرز" : isId ? "Dunia KLOVERS" : "KLOVERS World"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/trial-booking")}>
                     <Gift className="h-4 w-4 me-2" />
-                    {isAr ? "حجز حصة مجانية" : "Book Free Trial"}
+                    {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book Free Trial"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/profile")}>
                     <Settings className="h-4 w-4 me-2" />
-                    {isAr ? "ملفي الشخصي" : "My Profile"}
+                    {isAr ? "ملفي الشخصي" : isId ? "Profil Saya" : "My Profile"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/dashboard/schedule")}>
                     <CalendarDays className="h-4 w-4 me-2" />
-                    {isAr ? "جدولي" : "My Schedule"}
+                    {isAr ? "جدولي" : isId ? "Jadwal Saya" : "My Schedule"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/daily-quiz")}>
                     <Zap className="h-4 w-4 me-2" />
-                    {isAr ? "اختبار يومي" : "Daily Quiz"}
+                    {isAr ? "اختبار يومي" : isId ? "Kuis Harian" : "Daily Quiz"}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/review")}>
                     <Brain className="h-4 w-4 me-2" />
-                    {isAr ? "مراجعة المفردات" : "Vocab Review"}
+                    {isAr ? "مراجعة المفردات" : isId ? "Ulasan Kosakata" : "Vocab Review"}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
                     <LogOut className="h-4 w-4 me-2" />
-                    {isAr ? "تسجيل الخروج" : "Logout"}
+                    {isAr ? "تسجيل الخروج" : isId ? "Keluar" : "Logout"}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <Button size="sm" asChild className="min-h-11 rounded-full">
                 <Link to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} rel="nofollow">
-                  {isAr ? "تسجيل الدخول" : "Sign In"}
+                  {isAr ? "تسجيل الدخول" : isId ? "Masuk" : "Sign In"}
                 </Link>
               </Button>
             )}
@@ -303,7 +304,7 @@ const Header = () => {
               className="lg:hidden inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-charcoal bg-klovers-yellow ps-1.5 pe-3 text-xs font-bold text-charcoal"
             >
               <KloverIcon name="hanok-cherry-tree" className="h-7 w-7" />
-              {isAr ? "العالم" : "World"}
+              {isAr ? "العالم" : isId ? "Dunia" : "World"}
             </Link>
           )}
 
@@ -311,7 +312,7 @@ const Header = () => {
           <button
             className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? (isAr ? "إغلاق قائمة التنقل" : "Close navigation menu") : (isAr ? "فتح قائمة التنقل" : "Open navigation menu")}
+            aria-label={isMenuOpen ? (isAr ? "إغلاق قائمة التنقل" : isId ? "Tutup menu navigasi" : "Close navigation menu") : (isAr ? "فتح قائمة التنقل" : isId ? "Buka menu navigasi" : "Open navigation menu")}
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-5 w-5 text-foreground" /> : <Menu className="h-5 w-5 text-foreground" />}
@@ -334,7 +335,7 @@ const Header = () => {
                 className="mb-1 inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-charcoal bg-klovers-yellow px-3 text-sm font-bold text-charcoal"
               >
                 <KloverIcon name="hanok-cherry-tree" className="h-8 w-8" />
-                {isAr ? "دخول عالم كلوفرز" : "Enter KLOVERS World"}
+                {isAr ? "دخول عالم كلوفرز" : isId ? "Masuk ke Dunia KLOVERS" : "Enter KLOVERS World"}
               </Link>
               {allLinks.map((link) => (
                 <Link
@@ -358,7 +359,7 @@ const Header = () => {
 
               <Button variant="ghost" size="sm" onClick={toggleTheme} className="min-h-11 gap-2 justify-start">
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                {theme === "dark" ? (isAr ? "الوضع النهاري" : "Light Mode") : (isAr ? "الوضع الليلي" : "Dark Mode")}
+                {theme === "dark" ? (isAr ? "الوضع النهاري" : isId ? "Mode Terang" : "Light Mode") : (isAr ? "الوضع الليلي" : isId ? "Mode Gelap" : "Dark Mode")}
               </Button>
               <div className="flex items-center gap-1.5 min-h-11">
                 <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -382,27 +383,27 @@ const Header = () => {
               {user ? (
                 <>
                   <Button variant="outline" asChild className="min-h-11 w-full" onClick={() => setIsMenuOpen(false)}>
-                    <Link to="/dashboard"><LayoutDashboard className="h-4 w-4 me-2" />{isAr ? "لوحة التحكم" : "My Dashboard"}</Link>
+                    <Link to="/dashboard"><LayoutDashboard className="h-4 w-4 me-2" />{isAr ? "لوحة التحكم" : isId ? "Dasbor Saya" : "My Dashboard"}</Link>
                   </Button>
                   <div className="grid grid-cols-3 gap-2">
                     <Button variant="ghost" size="sm" asChild className="min-h-11 w-full" onClick={() => setIsMenuOpen(false)}>
-                      <Link to="/dashboard/schedule"><CalendarDays className="h-4 w-4 me-1" />{isAr ? "جدول" : "Schedule"}</Link>
+                      <Link to="/dashboard/schedule"><CalendarDays className="h-4 w-4 me-1" />{isAr ? "جدول" : isId ? "Jadwal" : "Schedule"}</Link>
                     </Button>
                     <Button variant="ghost" size="sm" asChild className="min-h-11 w-full" onClick={() => setIsMenuOpen(false)}>
-                      <Link to="/daily-quiz"><Zap className="h-4 w-4 me-1" />{isAr ? "اختبار" : "Quiz"}</Link>
+                      <Link to="/daily-quiz"><Zap className="h-4 w-4 me-1" />{isAr ? "اختبار" : isId ? "Kuis" : "Quiz"}</Link>
                     </Button>
                     <Button variant="ghost" size="sm" asChild className="min-h-11 w-full" onClick={() => setIsMenuOpen(false)}>
-                      <Link to="/review"><Brain className="h-4 w-4 me-1" />{isAr ? "مراجعة" : "Review"}</Link>
+                      <Link to="/review"><Brain className="h-4 w-4 me-1" />{isAr ? "مراجعة" : isId ? "Ulasan" : "Review"}</Link>
                     </Button>
                   </div>
                   <Button variant="ghost" className="min-h-11 w-full justify-start text-destructive" onClick={() => { handleLogout(); setIsMenuOpen(false); }}>
-                    <LogOut className="h-4 w-4 me-2" />{isAr ? "تسجيل الخروج" : "Logout"}
+                    <LogOut className="h-4 w-4 me-2" />{isAr ? "تسجيل الخروج" : isId ? "Keluar" : "Logout"}
                   </Button>
                 </>
               ) : (
                 <Button asChild className="min-h-11 w-full rounded-full" onClick={() => setIsMenuOpen(false)}>
                   <Link to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} rel="nofollow">
-                    {isAr ? "تسجيل الدخول" : "Sign In"}
+                    {isAr ? "تسجيل الدخول" : isId ? "Masuk" : "Sign In"}
                   </Link>
                 </Button>
               )}

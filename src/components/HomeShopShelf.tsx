@@ -36,9 +36,9 @@ const SOFT_EDGE = {
   maskComposite: "intersect",
 } as const;
 
-function money(amount: number, currency: string, isAr: boolean) {
+function money(amount: number, currency: string, isAr: boolean, isId?: boolean) {
   try {
-    return new Intl.NumberFormat(isAr ? "ar-EG" : "en-GB", { style: "currency", currency: currency.toUpperCase() }).format(amount / 100);
+    return new Intl.NumberFormat(isAr ? "ar-EG" : isId ? "id-ID" : "en-GB", { style: "currency", currency: currency.toUpperCase() }).format(amount / 100);
   } catch {
     return `${(amount / 100).toFixed(2)} ${currency.toUpperCase()}`;
   }
@@ -47,7 +47,8 @@ function money(amount: number, currency: string, isAr: boolean) {
 const HomeShopShelf = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : en);
 
   const sectionRef = useRef<HTMLElement>(null);
   const [listings, setListings] = useState<Listing[] | null>(null);
@@ -103,6 +104,7 @@ const HomeShopShelf = () => {
             alt={tr(
               "Lina sitting on a bench at a hanok courtyard gate with her book bag beside her",
               "لينا تجلس على مقعد عند بوابة فناء هانوك وحقيبة كتبها بجانبها",
+              "Lina duduk di bangku dekat gerbang halaman hanok dengan tas bukunya di sampingnya",
             )}
             width={1086}
             height={1448}
@@ -115,15 +117,16 @@ const HomeShopShelf = () => {
 
         <div className="text-foreground">
           <span className="mb-4 inline-block rounded-full border border-charcoal/10 bg-klovers-yellow px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-charcoal">
-            {tr("Klovers Supply", "متجر كلوفرز")}
+            {tr("Klovers Supply", "متجر كلوفرز", "Klovers Supply")}
           </span>
           <h2 id="shop-shelf-title" className="text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
-            {tr("Our own books, for self-study", "كتبنا الخاصة، للدراسة الذاتية")}
+            {tr("Our own books, for self-study", "كتبنا الخاصة، للدراسة الذاتية", "Buku kami sendiri, untuk belajar mandiri")}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
             {tr(
               "Klovers writes the textbooks it teaches from. They are now sold as self-study editions with answer keys, and open in My books right after purchase.",
               "تكتب كلوفرز الكتب التي تدرّس منها، وهي متاحة الآن كنسخ للدراسة الذاتية مع مفتاح الإجابات، وتُفتح في «كتبي» مباشرة بعد الشراء.",
+              "Klovers menulis sendiri buku teks yang digunakan untuk mengajar. Kini buku-buku itu dijual sebagai edisi belajar mandiri dengan kunci jawaban, dan terbuka di Buku Saya segera setelah pembelian.",
             )}
           </p>
 
@@ -153,17 +156,17 @@ const HomeShopShelf = () => {
                   {isAr ? `${book.subtitleAr} · كتاب رقمي` : `${book.subtitleEn} · digital book`}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {tr("Answer key included. Opens in My books after purchase.", "مع مفتاح الإجابات. يُفتح في «كتبي» بعد الشراء.")}
+                  {tr("Answer key included. Opens in My books after purchase.", "مع مفتاح الإجابات. يُفتح في «كتبي» بعد الشراء.", "Termasuk kunci jawaban. Terbuka di Buku Saya setelah pembelian.")}
                 </p>
                 <div className="mt-3">
                   {listing ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-klovers-green bg-ivory px-3 py-1 text-sm font-bold text-charcoal">
                       <span className="h-2 w-2 rounded-full bg-klovers-green" aria-hidden="true" />
-                      {(() => { const p = localPrice(listing.price, currencyForLanguage(isAr)); return money(p.amount, p.currency, isAr); })()}
+                      {(() => { const p = localPrice(listing.price, currencyForLanguage(isAr)); return money(p.amount, p.currency, isAr, isId); })()}
                     </span>
                   ) : listings !== null ? (
                     <span className="inline-block rounded-full bg-klovers-yellow px-3 py-1 text-xs font-bold text-charcoal">
-                      {tr("On its way to the shelf", "في الطريق إلى الرف")}
+                      {tr("On its way to the shelf", "في الطريق إلى الرف", "Sedang menuju ke rak")}
                     </span>
                   ) : null}
                 </div>
@@ -177,14 +180,14 @@ const HomeShopShelf = () => {
               onClick={() => { try { logEngagementEvent({ source_type: "homepage", cta_label: "shop_shelf_visit" }); } catch { /* never blocks */ } }}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-klovers-yellow px-6 font-semibold text-charcoal shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
             >
-              {listing ? tr("See the book", "عرض الكتاب") : tr("Visit the shop", "زيارة المتجر")}
+              {listing ? tr("See the book", "عرض الكتاب", "Lihat buku") : tr("Visit the shop", "زيارة المتجر", "Kunjungi toko")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
             {listing && (<Link
               to="/shop"
               className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
             >
-              {tr("Everything in Klovers Supply", "كل ما في متجر كلوفرز")}
+              {tr("Everything in Klovers Supply", "كل ما في متجر كلوفرز", "Semua di Klovers Supply")}
             </Link>)}
           </div>
         </div>

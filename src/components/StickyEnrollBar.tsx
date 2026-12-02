@@ -56,6 +56,7 @@ const StickyEnrollBar = ({ lang, source = "page" }: StickyEnrollBarProps = {}) =
   const { language: siteLanguage } = useLanguage();
   const language = lang ?? siteLanguage;
   const isAr = language === "ar";
+  const isId = language === "id";
   const isMobile = useIsMobile();
   const [scrolledPast, setScrolledPast] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -99,7 +100,7 @@ const StickyEnrollBar = ({ lang, source = "page" }: StickyEnrollBarProps = {}) =
       ref={barRef}
       className="fixed bottom-0 left-0 right-0 z-40 animate-in slide-in-from-bottom-2 duration-300 border-t border-primary/40 bg-charcoal px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       role="complementary"
-      aria-label={isAr ? "حجز حصة مجانية" : "Book a free class"}
+      aria-label={isAr ? "حجز حصة مجانية" : isId ? "Pesan kelas gratis" : "Book a free class"}
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
         <Link
@@ -107,7 +108,7 @@ const StickyEnrollBar = ({ lang, source = "page" }: StickyEnrollBarProps = {}) =
           onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "sticky_bar_free_trial", metadata: { language, source } }); } catch {} }}
           className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          {isAr ? "حجز حصة مجانية" : "Book Free Class"}
+          {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book Free Class"}
           <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         </Link>
         {isAr && (
@@ -124,7 +125,7 @@ const StickyEnrollBar = ({ lang, source = "page" }: StickyEnrollBarProps = {}) =
         )}
         <button
           onClick={dismiss}
-          aria-label={isAr ? "إخفاء" : "Dismiss"}
+          aria-label={isAr ? "إخفاء" : isId ? "Tutup" : "Dismiss"}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white/60 hover:text-white/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <X className="h-4 w-4" aria-hidden="true" />
