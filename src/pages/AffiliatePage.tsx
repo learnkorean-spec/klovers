@@ -73,18 +73,67 @@ const EN_COPY: Record<string, string> = {
   heroSubtitle: "Partner with Klovers: a unique link to share, and 20% of each new student's first payment.",
 };
 
+// Bahasa (Indonesia), same one-off-commission constraint as the English copy.
+const ID_COPY: Record<string, string> = {
+  heroBadge: "Program Afiliasi",
+  heroTitleLine1: "Komisi 20%",
+  heroTitleLine2: "untuk setiap siswa yang mendaftar lewat link referral kamu",
+  heroSubtitle: "Jadi mitra Klovers: link referral khusus untuk dibagikan, dan komisi 20% dari pembayaran pertama setiap siswa baru.",
+  applyFree: "Daftar Sekarang, Gratis",
+  statCommission: "Persentase komisi",
+  statCookieDuration: "Masa berlaku referral",
+  howItWorksTitle: "Cara Kerjanya",
+  step1Action: "Daftar",
+  step1Desc: "Isi formulir di bawah ini, lalu link referral khusus kamu dikirim lewat email setelah disetujui.",
+  step2Action: "Bagikan",
+  step2Desc: "Bagikan link ke audiens kamu lewat konten dan kanal yang biasa kamu pakai.",
+  step3Action: "Dapatkan Komisi",
+  step3Desc: "Komisi 20% dari pembayaran pertama setiap siswa yang mendaftar lewat link kamu.",
+  applyTitle: "Daftar untuk Program Afiliasi",
+  applySubtitle: "Pendaftaran gratis, dan semua permohonan ditinjau.",
+  nameRequired: "Nama dan email wajib diisi.",
+  submitError: "Permohonan tidak dapat dikirim. Silakan coba lagi.",
+  applicationReceived: "Permohonan Diterima",
+  applicationReceivedDesc: "Permohonan kamu sedang ditinjau. Link referral khusus dikirim lewat email setelah disetujui.",
+  backToHome: "Kembali ke Beranda",
+  fullNameLabel: "Nama Lengkap",
+  fullNamePlaceholder: "Nama lengkap",
+  emailLabel: "Email",
+  platformLabel: "Platform Utama",
+  platformPlaceholder: "Contoh: YouTube, TikTok, atau Instagram",
+  audienceLabel: "Jumlah Audiens (perkiraan)",
+  audiencePlaceholder: "Contoh: 5.000 pengikut",
+  whyJoinLabel: "Alasan ingin bergabung (opsional)",
+  whyJoinPlaceholder: "Ceritakan singkat tentang audiens dan kontenmu...",
+  submittingBtn: "Mengirim…",
+  submitApplication: "Kirim Permohonan",
+  termsNote: "Komisi dibayarkan setiap bulan lewat transfer bank atau PayPal.",
+  pageFaqTitle: "Pertanyaan yang Sering Diajukan",
+  faqQ1: "Siapa yang bisa mendaftar?",
+  faqA1: "Siapa pun yang punya audiens yang tertarik belajar bahasa Korea: kreator konten di YouTube dan TikTok, blogger, pengajar bahasa, dan siswa yang suka berbagi.",
+  faqQ2: "Bagaimana komisi dibayarkan?",
+  faqA2: "Komisi 20% dari biaya pendaftaran dibayarkan satu kali setelah siswa menyelesaikan pembayaran pertamanya, dan diproses setiap bulan.",
+  faqQ3: "Bagaimana referral dilacak?",
+  faqA3: "Setelah disetujui, kamu menerima link referral khusus. Setiap pendaftaran lewat link ini dihitung selama 30 hari.",
+  faqQ4: "Apakah ada batas minimum pembayaran?",
+  faqA4: "Saldo di atas 10 dolar dibayarkan, dan saldo yang lebih kecil dibawa ke bulan berikutnya.",
+};
+
 export default function AffiliatePage() {
   const { t: baseT, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const t = (key: string): string => {
     const short = key.startsWith("affiliate.") ? key.slice("affiliate.".length) : key;
-    const local = isAr ? AR_COPY[short] : EN_COPY[short];
+    const local = isAr ? AR_COPY[short] : isId ? ID_COPY[short] : EN_COPY[short];
     return local ?? baseT(key);
   };
   useSEO({
-    title: isAr ? "برنامج الشركاء: عمولة ٢٠٪" : "Affiliate Program: Earn 20% Commission",
+    title: isAr ? "برنامج الشركاء: عمولة ٢٠٪" : isId ? "Program Afiliasi: Dapatkan Komisi 20%" : "Affiliate Program: Earn 20% Commission",
     description: isAr
       ? "الانضمام إلى برنامج شركاء كلوفرز: رابط إحالة خاص وعمولة ٢٠٪ من أول دفعة لكل طالب جديد في دورات اللغة الكورية."
+      : isId
+      ? "Bergabung dengan program afiliasi Klovers. Dapatkan komisi 20% dari pembayaran pertama setiap siswa yang kamu referensikan untuk kursus bahasa Korea kami."
       : "Join the Klovers affiliate program. Earn 20% of each referred student's first payment for our Korean language courses.",
     canonical: isAr ? "https://kloversegy.com/ar/affiliate" : "https://kloversegy.com/affiliate",
     alternates: { en: "https://kloversegy.com/affiliate", ar: "https://kloversegy.com/ar/affiliate" },
@@ -188,7 +237,7 @@ export default function AffiliatePage() {
                 programme is built on, in the Klovers story style. */}
             <img
               src="/assets/cluby/picnic.webp"
-              alt={isAr ? "أصدقاء يتشاركون نزهة على ضفة نهر الهان مع كلوبي" : "Friends sharing a picnic by the Han river with Cluby"}
+              alt={isAr ? "أصدقاء يتشاركون نزهة على ضفة نهر الهان مع كلوبي" : isId ? "Teman-teman piknik bersama Cluby di tepi Sungai Han" : "Friends sharing a picnic by the Han river with Cluby"}
               width={1600}
               height={900}
               loading="lazy"
