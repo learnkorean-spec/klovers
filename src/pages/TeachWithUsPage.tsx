@@ -35,12 +35,15 @@ const MESSAGE_MAX = 500;
 const TeachWithUsPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const { toast } = useToast();
 
   useSEO({
-    title: isAr ? "التدريس مع كلوفرز" : "Teach With Klovers",
+    title: isAr ? "التدريس مع كلوفرز" : isId ? "Mengajar Bersama Klovers" : "Teach With Klovers",
     description: isAr
       ? "انضم أو انضمي لفريق تدريس اللغة الكورية في كلوفرز. قدّم طلبك الآن عبر كل المستويات من الهانغول حتى المستوى السادس."
+      : isId
+      ? "Bergabunglah dengan tim pengajar bahasa Korea di Klovers. Lamar sekarang untuk mengajar level apa pun, dari Hangul hingga Level 6."
       : "Join the Korean teaching team at Klovers. Apply to teach any level, from Hangul through Level 6.",
     canonical: "https://kloversegy.com/teach-with-us",
   });
@@ -67,13 +70,13 @@ const TeachWithUsPage = () => {
 
   const buildFallbackMessage = () => {
     const lines = [
-      `${isAr ? "طلب تدريس" : "Teaching application"}`,
-      `${isAr ? "الاسم" : "Name"}: ${form.full_name}`,
-      `${isAr ? "البريد الإلكتروني" : "Email"}: ${form.email}`,
+      `${isAr ? "طلب تدريس" : isId ? "Lamaran mengajar" : "Teaching application"}`,
+      `${isAr ? "الاسم" : isId ? "Nama" : "Name"}: ${form.full_name}`,
+      `${isAr ? "البريد الإلكتروني" : isId ? "Email" : "Email"}: ${form.email}`,
     ];
-    if (form.phone) lines.push(`${isAr ? "الهاتف" : "Phone"}: ${form.phone}`);
-    if (levels.length) lines.push(`${isAr ? "المستويات" : "Levels"}: ${levels.join(", ")}`);
-    if (form.years_experience) lines.push(`${isAr ? "سنوات الخبرة" : "Experience"}: ${form.years_experience}`);
+    if (form.phone) lines.push(`${isAr ? "الهاتف" : isId ? "Telepon" : "Phone"}: ${form.phone}`);
+    if (levels.length) lines.push(`${isAr ? "المستويات" : isId ? "Level" : "Levels"}: ${levels.join(", ")}`);
+    if (form.years_experience) lines.push(`${isAr ? "سنوات الخبرة" : isId ? "Pengalaman" : "Experience"}: ${form.years_experience}`);
     if (form.message) lines.push("", form.message);
     return lines.join("\n");
   };
@@ -104,16 +107,18 @@ const TeachWithUsPage = () => {
 
       setSent(true);
       toast({
-        title: isAr ? "تم استلام طلبك" : "Application received",
-        description: isAr ? "سنراجع طلبك ونتواصل معك قريبًا." : "We'll review it and get back to you soon.",
+        title: isAr ? "تم استلام طلبك" : isId ? "Lamaran Anda telah diterima" : "Application received",
+        description: isAr ? "سنراجع طلبك ونتواصل معك قريبًا." : isId ? "Kami akan meninjau lamaran Anda dan menghubungi Anda segera." : "We'll review it and get back to you soon.",
       });
     } catch (err) {
       setFailed(true);
       console.error("[teach-with-us] insert failed:", err);
       toast({
-        title: isAr ? "تعذّر إرسال الطلب" : "Could not send your application",
+        title: isAr ? "تعذّر إرسال الطلب" : isId ? "Lamaran Anda tidak dapat dikirim" : "Could not send your application",
         description: isAr
           ? "طلبك محفوظ ولم يُفقد. يمكنك إرساله عبر واتساب من الزر بالأسفل."
+          : isId
+          ? "Tidak ada yang hilang. Kirim lewat WhatsApp menggunakan tombol di bawah."
           : "Nothing was lost — send it on WhatsApp using the button below.",
         variant: "destructive",
       });
@@ -133,11 +138,13 @@ const TeachWithUsPage = () => {
                 <CheckCircle2 className="h-8 w-8 text-primary" />
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-foreground mb-3">
-                {isAr ? "تم استلام طلبك" : "Application received"}
+                {isAr ? "تم استلام طلبك" : isId ? "Lamaran Anda telah diterima" : "Application received"}
               </h1>
               <p className="text-muted-foreground">
                 {isAr
                   ? "شكرًا لاهتمامك بالتدريس مع كلوفرز. سنراجع طلبك ونتواصل معك قريبًا."
+                  : isId
+                  ? "Terima kasih atas minat Anda mengajar bersama Klovers. Kami akan meninjau lamaran Anda dan menghubungi Anda segera."
                   : "Thanks for your interest in teaching with Klovers. We'll review your application and reach out soon."}
               </p>
             </div>
@@ -156,11 +163,13 @@ const TeachWithUsPage = () => {
           <div className="container mx-auto px-4">
             <div className="text-center mb-10 max-w-2xl mx-auto">
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-4">
-                {isAr ? "التدريس مع كلوفرز" : "Teach With Klovers"}
+                {isAr ? "التدريس مع كلوفرز" : isId ? "Mengajar Bersama Klovers" : "Teach With Klovers"}
               </h1>
               <p className="text-muted-foreground">
                 {isAr
                   ? "نتوسّع عبر كل المستويات من الهانغول حتى المستوى السادس، ونرحّب بمعلمين ومعلمات جدد. أخبرنا عن نفسك أدناه."
+                  : isId
+                  ? "Kami sedang berkembang di setiap level, dari Hangul hingga Level 6, dan menyambut pengajar baru. Ceritakan tentang diri Anda di bawah ini."
                   : "We're expanding across every level, from Hangul through Level 6, and welcome new teachers. Tell us about yourself below."}
               </p>
             </div>
@@ -185,7 +194,7 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <label htmlFor="teach-name" className="text-sm font-medium text-foreground mb-1 block">
-                        {isAr ? "الاسم الكامل" : "Full name"}
+                        {isAr ? "الاسم الكامل" : isId ? "Nama lengkap" : "Full name"}
                       </label>
                       <Input
                         id="teach-name"
@@ -198,7 +207,7 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <label htmlFor="teach-email" className="text-sm font-medium text-foreground mb-1 block">
-                        {isAr ? "البريد الإلكتروني" : "Email"}
+                        {isAr ? "البريد الإلكتروني" : isId ? "Email" : "Email"}
                       </label>
                       <Input
                         id="teach-email"
@@ -212,7 +221,7 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <label htmlFor="teach-phone" className="text-sm font-medium text-foreground mb-1 block">
-                        {isAr ? "رقم الهاتف (اختياري)" : "Phone (optional)"}
+                        {isAr ? "رقم الهاتف (اختياري)" : isId ? "Nomor telepon (opsional)" : "Phone (optional)"}
                       </label>
                       <Input
                         id="teach-phone"
@@ -225,7 +234,7 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <span className="text-sm font-medium text-foreground mb-2 block">
-                        {isAr ? "أي المستويات يمكنك تدريسها؟" : "Which levels can you teach?"}
+                        {isAr ? "أي المستويات يمكنك تدريسها؟" : isId ? "Level mana yang bisa Anda ajar?" : "Which levels can you teach?"}
                       </span>
                       <div className="grid grid-cols-2 gap-2">
                         {LEVELS.map((l) => (
@@ -245,12 +254,12 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <label htmlFor="teach-experience" className="text-sm font-medium text-foreground mb-1 block">
-                        {isAr ? "سنوات الخبرة في التدريس" : "Years of teaching experience"}
+                        {isAr ? "سنوات الخبرة في التدريس" : isId ? "Tahun pengalaman mengajar" : "Years of teaching experience"}
                       </label>
                       <Input
                         id="teach-experience"
                         autoComplete="off"
-                        placeholder={isAr ? "مثال: ٣ سنوات" : "e.g. 3 years"}
+                        placeholder={isAr ? "مثال: ٣ سنوات" : isId ? "contoh: 3 tahun" : "e.g. 3 years"}
                         value={form.years_experience}
                         onChange={(e) => setForm({ ...form, years_experience: e.target.value })}
                       />
@@ -258,7 +267,7 @@ const TeachWithUsPage = () => {
 
                     <div>
                       <label htmlFor="teach-message" className="text-sm font-medium text-foreground mb-1 block">
-                        {isAr ? "نبذة عنك (اختياري)" : "Tell us about yourself (optional)"}
+                        {isAr ? "نبذة عنك (اختياري)" : isId ? "Ceritakan tentang diri Anda (opsional)" : "Tell us about yourself (optional)"}
                       </label>
                       <Textarea
                         id="teach-message"
@@ -271,7 +280,7 @@ const TeachWithUsPage = () => {
 
                     <Button type="submit" className="w-full gap-2" disabled={sending}>
                       <Send className="h-4 w-4" />
-                      {sending ? (isAr ? "جارٍ الإرسال…" : "Sending…") : isAr ? "إرسال الطلب" : "Submit Application"}
+                      {sending ? (isAr ? "جارٍ الإرسال…" : isId ? "Mengirim…" : "Sending…") : isAr ? "إرسال الطلب" : isId ? "Kirim Lamaran" : "Submit Application"}
                     </Button>
 
                     {failed && (
@@ -279,6 +288,8 @@ const TeachWithUsPage = () => {
                         <p className="text-sm text-foreground">
                           {isAr
                             ? "تعذّر الإرسال عبر الموقع، وطلبك لم يُفقد. يمكنك إرساله الآن عبر واتساب."
+                            : isId
+                            ? "Mengirim lewat situs tidak berhasil. Tidak ada yang hilang. Kirim lewat WhatsApp sekarang."
                             : "Sending through the site didn't work. Nothing was lost — send it on WhatsApp now."}
                         </p>
                         <button
@@ -287,7 +298,7 @@ const TeachWithUsPage = () => {
                           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
                           <MessageCircle className="h-4 w-4" />
-                          {isAr ? "إرسال عبر واتساب" : "Send on WhatsApp"}
+                          {isAr ? "إرسال عبر واتساب" : isId ? "Kirim lewat WhatsApp" : "Send on WhatsApp"}
                         </button>
                       </div>
                     )}
@@ -303,11 +314,13 @@ const TeachWithUsPage = () => {
           image="/assets/cluby/online-class.webp"
           width={1058}
           height={960}
-          alt={isAr ? "آدم ولينا في حصة كورية مباشرة أونلاين" : "Adam and Lina in a live online Korean class"}
-          eyebrow={isAr ? "حكاية كلوفرز" : "The Klovers story"}
-          title={isAr ? "خلف كل حكاية، معلّم حقيقي" : "Behind every story, a real teacher"}
+          alt={isAr ? "آدم ولينا في حصة كورية مباشرة أونلاين" : isId ? "Adam dan Lina dalam kelas bahasa Korea langsung secara online" : "Adam and Lina in a live online Korean class"}
+          eyebrow={isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : "The Klovers story"}
+          title={isAr ? "خلف كل حكاية، معلّم حقيقي" : isId ? "Di balik setiap kisah, ada pengajar sungguhan" : "Behind every story, a real teacher"}
           body={isAr
             ? "آدم ولينا وكلوبي هم حكاية كلوفرز، لكن من يعلّم هو معلّم حقيقي في حصة مباشرة. انضم إلينا وكن أنت هذا المعلّم."
+            : isId
+            ? "Adam, Lina dan Cluby adalah kisah Klovers, tetapi yang mengajar selalu pengajar sungguhan dalam kelas langsung. Bergabunglah dan jadilah pengajar itu."
             : "Adam, Lina and Cluby are the Klovers story, but the person who teaches is always a real teacher in a live class. Join us and be that teacher."}
         />
       </main>
