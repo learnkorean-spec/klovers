@@ -63,7 +63,7 @@ export function ShopBar({ isAr, isId, products }: { isAr: boolean; isId?: boolea
           </button>
         </div>
       </div>
-      <CartDrawer open={open} onOpenChange={setOpen} products={products} isAr={isAr} />
+      <CartDrawer open={open} onOpenChange={setOpen} products={products} isAr={isAr} isId={isId} />
     </>
   );
 }

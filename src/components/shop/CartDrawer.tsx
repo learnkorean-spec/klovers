@@ -17,9 +17,10 @@ import { useAuth } from "@/hooks/useAuth";
  * The bag. Lines whose product is no longer in the shop are dropped from
  * view (and from checkout) rather than shown with a stale price.
  */
-export function CartDrawer({ open, onOpenChange, products, isAr }: {
-  open: boolean; onOpenChange: (o: boolean) => void; products: ShopProduct[]; isAr: boolean;
+export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
+  open: boolean; onOpenChange: (o: boolean) => void; products: ShopProduct[]; isAr: boolean; isId?: boolean;
 }) {
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const cart = useCart();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -47,6 +48,8 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
     const total = currencies.size === 1 ? formatPrice(subtotal, [...currencies][0], isAr) : "";
     const text = isAr
       ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل على ${MANUAL_PAY_NUMBER} (فودافون كاش / فوري / إنستا باي) أو تحويل بنكي، وأرسل الإيصال هنا.`
+      : isId
+      ? `Halo, saya ingin membayar secara manual (tanpa kartu) untuk: ${items}.${total ? ` Total: ${total}.` : ""} Saya akan mengirim bukti transfer di sini.`
       : `Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
     return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
   };
@@ -87,13 +90,17 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
     if (reason === "sign_in") {
       navigate(`/login?redirect=${encodeURIComponent("/shop")}`);
     } else if (reason === "owned") {
-      setNotice(isAr
-        ? "أحد الكتب في الحقيبة موجود بالفعل ضمن «كتبي» في لوحة الطالب، ويمكن حذفه من الحقيبة."
-        : "One of these books is already in My books on your dashboard. It can be removed from the bag.");
+      setNotice(tr(
+        "One of these books is already in My books on your dashboard. It can be removed from the bag.",
+        "أحد الكتب في الحقيبة موجود بالفعل ضمن «كتبي» في لوحة الطالب، ويمكن حذفه من الحقيبة.",
+        "Salah satu buku di tas ini sudah ada di Buku Saya pada dasbormu. Buku itu bisa dihapus dari tas.",
+      ));
     } else {
-      setNotice(isAr
-        ? "تعذّر فتح صفحة الدفع الآن. يُرجى المحاولة بعد قليل."
-        : "Checkout could not open right now. Please try again in a moment.");
+      setNotice(tr(
+        "Checkout could not open right now. Please try again in a moment.",
+        "تعذّر فتح صفحة الدفع الآن. يُرجى المحاولة بعد قليل.",
+        "Halaman checkout tidak bisa dibuka sekarang. Silakan coba lagi sebentar lagi.",
+      ));
     }
   };
 
@@ -101,16 +108,16 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
     <Sheet open={open} onOpenChange={(o) => { if (!o) setDownloads(null); onOpenChange(o); }}>
       <SheetContent side={isAr ? "left" : "right"} className="flex w-full flex-col gap-0 bg-background p-0 sm:max-w-md" dir={isAr ? "rtl" : "ltr"}>
         <SheetHeader className="border-b border-border py-4 pl-5 pr-12 text-start">
-          <SheetTitle className="font-display text-lg">{isAr ? "الحقيبة" : "Your bag"}</SheetTitle>
+          <SheetTitle className="font-display text-lg">{tr("Your bag", "الحقيبة", "Tasmu")}</SheetTitle>
           <SheetDescription className="sr-only">
-            {isAr ? "المنتجات المختارة قبل الدفع" : "Items chosen before checkout"}
+            {tr("Items chosen before checkout", "المنتجات المختارة قبل الدفع", "Barang yang dipilih sebelum checkout")}
           </SheetDescription>
         </SheetHeader>
 
         {downloads ? (
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-6">
             <p className="font-display text-lg font-semibold text-foreground">
-              {isAr ? "الكتاب جاهز للتنزيل." : "Your book is ready."}
+              {tr("Your book is ready.", "الكتاب جاهز للتنزيل.", "Bukumu sudah siap.")}
             </p>
             <ul className="space-y-2">
               {downloads.map((d) => (
@@ -122,7 +129,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
                   >
                     <span className="truncate">{d.name}</span>
                     <span className="shrink-0 text-primary-foreground rounded-full bg-primary px-3 py-1 text-xs">
-                      {isAr ? "تنزيل" : "Download"}
+                      {tr("Download", "تنزيل", "Unduh")}
                     </span>
                   </a>
                 </li>
@@ -130,25 +137,25 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
             </ul>
             <p className="text-xs text-muted-foreground">
               {downloads[0]?.signedIn
-                ? (isAr ? "أُضيف أيضًا إلى «كتبي» في لوحة الطالب، ويمكن تنزيله منها في أي وقت." : "It was also added to My books on your dashboard, so it can be downloaded there any time.")
-                : (isAr ? "الرابط صالح لعشر دقائق. لحفظ الكتاب في «كتبي» وتنزيله لاحقًا يمكن إنشاء حساب مجاني." : "This link works for ten minutes. A free account keeps the book in My books for later.")}
+                ? tr("It was also added to My books on your dashboard, so it can be downloaded there any time.", "أُضيف أيضًا إلى «كتبي» في لوحة الطالب، ويمكن تنزيله منها في أي وقت.", "Buku ini juga ditambahkan ke Buku Saya di dasbormu, jadi bisa diunduh dari sana kapan saja.")
+                : tr("This link works for ten minutes. A free account keeps the book in My books for later.", "الرابط صالح لعشر دقائق. لحفظ الكتاب في «كتبي» وتنزيله لاحقًا يمكن إنشاء حساب مجاني.", "Tautan ini berlaku selama sepuluh menit. Buat akun gratis agar buku tersimpan di Buku Saya untuk nanti.")}
             </p>
             {!downloads[0]?.signedIn && (
               <Button variant="outline" onClick={() => navigate(`/signup?redirect=${encodeURIComponent("/shop")}`)}>
-                {isAr ? "إنشاء حساب مجاني" : "Create a free account"}
+                {tr("Create a free account", "إنشاء حساب مجاني", "Buat akun gratis")}
               </Button>
             )}
           </div>
         ) : lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
             <p className="font-display text-base font-semibold text-foreground">
-              {isAr ? "الحقيبة فارغة." : "The bag is empty."}
+              {tr("The bag is empty.", "الحقيبة فارغة.", "Tas masih kosong.")}
             </p>
             <p className="text-sm text-muted-foreground">
-              {isAr ? "يمكن البدء بكتاب واحد من الرف." : "One book from the shelf is a good start."}
+              {tr("One book from the shelf is a good start.", "يمكن البدء بكتاب واحد من الرف.", "Satu buku dari rak adalah awal yang baik.")}
             </p>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              {isAr ? "متابعة التصفّح" : "Keep browsing"}
+              {tr("Keep browsing", "متابعة التصفّح", "Lanjut menjelajah")}
             </Button>
           </div>
         ) : (
@@ -173,13 +180,13 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
                     </p>
                     <div className="mt-auto flex items-center gap-2">
                       {product.bookId ? (
-                        <span className="text-xs text-muted-foreground">{isAr ? "نسخة واحدة" : "One copy"}</span>
+                        <span className="text-xs text-muted-foreground">{tr("One copy", "نسخة واحدة", "Satu salinan")}</span>
                       ) : (
                         <div className="flex items-center rounded-full border border-border">
                           <button
                             type="button"
                             className="grid h-9 w-9 place-items-center rounded-full hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            aria-label={isAr ? "تقليل الكمية" : "Decrease quantity"}
+                            aria-label={tr("Decrease quantity", "تقليل الكمية", "Kurangi jumlah")}
                             onClick={() => cartActions.setQuantity(line.priceId, line.quantity - 1)}
                           >
                             <Minus className="h-3.5 w-3.5" />
@@ -188,7 +195,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
                           <button
                             type="button"
                             className="grid h-9 w-9 place-items-center rounded-full hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            aria-label={isAr ? "زيادة الكمية" : "Increase quantity"}
+                            aria-label={tr("Increase quantity", "زيادة الكمية", "Tambah jumlah")}
                             onClick={() => cartActions.setQuantity(line.priceId, line.quantity + 1)}
                           >
                             <Plus className="h-3.5 w-3.5" />
@@ -200,7 +207,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
                   <button
                     type="button"
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    aria-label={isAr ? `حذف ${productName(product, isAr)}` : `Remove ${productName(product, isAr)}`}
+                    aria-label={isAr ? `حذف ${productName(product, isAr)}` : isId ? `Hapus ${productName(product, isAr)}` : `Remove ${productName(product, isAr)}`}
                     onClick={() => cartActions.remove(line.priceId)}
                   >
                     <X className="h-4 w-4" />
@@ -213,10 +220,10 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
               <KloverIcon name="flashcard-ga" className="h-10 w-10" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-foreground">
-                  {isAr ? "هدية مجانية مع كل طلب" : "A free gift with every order"}
+                  {tr("A free gift with every order", "هدية مجانية مع كل طلب", "Hadiah gratis di setiap pesanan")}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {isAr ? "ورقة الهانغول للمبتدئين، بصيغة PDF." : "The Hangul starter sheet, as a PDF."}
+                  {tr("The Hangul starter sheet, as a PDF.", "ورقة الهانغول للمبتدئين، بصيغة PDF.", "Lembar pemula Hangul, dalam format PDF.")}
                 </p>
               </div>
               <a
@@ -224,14 +231,14 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
                 download
                 className="shrink-0 text-xs font-semibold text-foreground underline underline-offset-4 hover:opacity-80"
               >
-                {isAr ? "تحميل" : "Download"}
+                {tr("Download", "تحميل", "Unduh")}
               </a>
             </div>
 
             <div className="space-y-3 border-t border-border px-5 py-4">
               {currencies.size === 1 && !isFreeBag && (
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">{isAr ? "المجموع" : "Subtotal"}</span>
+                  <span className="text-muted-foreground">{tr("Subtotal", "المجموع", "Subtotal")}</span>
                   <span className="font-semibold text-foreground">
                     {formatPrice(subtotal, [...currencies][0], isAr)}
                   </span>
@@ -241,6 +248,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
               {!isFreeBag && isEgp && (
                 <EgyptPay
                   isAr={isAr}
+                  isId={isId}
                   total={subtotal}
                   lines={lines}
                   onDone={() => lines.forEach((x) => cartActions.remove(x.line.priceId))}
@@ -250,23 +258,27 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
               )}
               <Button variant={isEgp && !isFreeBag ? "outline" : "default"} className="h-12 w-full text-base font-semibold" onClick={checkout} disabled={busy}>
                 {isFreeBag
-                  ? (busy ? (isAr ? "جارٍ التجهيز…" : "Getting it ready…") : (isAr ? "إتمام الطلب وتنزيل مجاني" : "Check out and download free"))
-                  : (busy ? (isAr ? "جارٍ فتح صفحة الدفع…" : "Opening checkout…") : isEgp ? (isAr ? "أو الدفع بالبطاقة" : "Or pay by card") : (isAr ? "الدفع الآمن" : "Checkout Securely"))}
+                  ? (busy ? tr("Getting it ready…", "جارٍ التجهيز…", "Sedang disiapkan…") : tr("Check out and download free", "إتمام الطلب وتنزيل مجاني", "Checkout dan unduh gratis"))
+                  : (busy ? tr("Opening checkout…", "جارٍ فتح صفحة الدفع…", "Membuka halaman checkout…") : isEgp ? tr("Or pay by card", "أو الدفع بالبطاقة", "Atau bayar dengan kartu") : tr("Checkout Securely", "الدفع الآمن", "Checkout dengan Aman"))}
               </Button>
 
               <p className="text-center text-xs text-muted-foreground">
                 {isFreeBag
-                  ? (isAr ? "مجاني بالكامل، دون بطاقة ودون حساب." : "Completely free: no card and no account needed.")
-                  : isAr
-                  ? "الدفع بالبطاقة عبر صفحة دفع آمنة، ويتطلّب الشراء تسجيل الدخول لإضافة الكتب إلى «كتبي»."
-                  : "Card payment happens on a secure payment page. Signing in is needed so books land in My books."}
+                  ? tr("Completely free: no card and no account needed.", "مجاني بالكامل، دون بطاقة ودون حساب.", "Sepenuhnya gratis: tanpa kartu dan tanpa akun.")
+                  : tr(
+                      "Card payment happens on a secure payment page. Signing in is needed so books land in My books.",
+                      "الدفع بالبطاقة عبر صفحة دفع آمنة، ويتطلّب الشراء تسجيل الدخول لإضافة الكتب إلى «كتبي».",
+                      "Pembayaran kartu dilakukan di halaman pembayaran yang aman. Masuk akun diperlukan agar buku masuk ke Buku Saya.",
+                    )}
               </p>
               {!isFreeBag && (
                 <p className="text-center text-xs text-muted-foreground">
-                  {isAr
-                    ? "الكتب ملفات رقمية: لا يُردّ ثمن الكتاب بعد تحميله، إلا إذا لم يعمل الملف أو دُفع ثمنه مرتين بالخطأ. "
-                    : "Books are digital files: a book is not refunded once downloaded, unless the file does not work or it was paid for twice by mistake. "}
-                  <Link to="/terms" className="underline underline-offset-4">{isAr ? "الشروط" : "Terms"}</Link>
+                  {tr(
+                    "Books are digital files: a book is not refunded once downloaded, unless the file does not work or it was paid for twice by mistake. ",
+                    "الكتب ملفات رقمية: لا يُردّ ثمن الكتاب بعد تحميله، إلا إذا لم يعمل الملف أو دُفع ثمنه مرتين بالخطأ. ",
+                    "Buku adalah berkas digital: biaya buku tidak dikembalikan setelah diunduh, kecuali berkasnya tidak berfungsi atau terbayar dua kali karena kesalahan. ",
+                  )}
+                  <Link to="/terms" className="underline underline-offset-4">{tr("Terms", "الشروط", "Ketentuan")}</Link>
                 </p>
               )}
             </div>
@@ -285,8 +297,9 @@ export function CartDrawer({ open, onOpenChange, products, isAr }: {
  * approves it in MONEY IN, which then calls edge function shop-manual-fulfil to
  * put the books in My books.
  */
-function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
+function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: {
   isAr: boolean;
+  isId?: boolean;
   total: number;
   lines: { line: { priceId: string }; product: ShopProduct }[];
   onDone: () => void;
@@ -299,16 +312,16 @@ function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
   const [sender, setSender] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [problem, setProblem] = useState<string | null>(null);
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const amount = total / 100;
   const books = lines.map((x) => x.product.bookId).filter((b): b is string => !!b);
 
   if (state === "sent") {
     return (
       <div role="status" className="rounded-xl border-2 border-klovers-green bg-ivory p-4 text-sm text-charcoal dark:bg-card dark:text-foreground">
-        <p className="font-bold">{tr("Receipt received.", "تم استلام الإيصال.")}</p>
+        <p className="font-bold">{tr("Receipt received.", "تم استلام الإيصال.", "Bukti pembayaran diterima.")}</p>
         <p className="mt-1">
-          {tr("The book is added to My books as soon as the transfer is confirmed.", "يُضاف الكتاب إلى «كتبي» فور تأكيد التحويل.")}
+          {tr("The book is added to My books as soon as the transfer is confirmed.", "يُضاف الكتاب إلى «كتبي» فور تأكيد التحويل.", "Buku akan ditambahkan ke Buku Saya segera setelah transfer dikonfirmasi.")}
         </p>
       </div>
     );
@@ -317,13 +330,13 @@ function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
   const submit = async () => {
     setProblem(null);
     if (!user) { onSignIn(); return; }
-    if (!file) { setProblem(tr("Please attach the receipt.", "يُرجى إرفاق صورة الإيصال.")); return; }
-    if (file.size > 5 * 1024 * 1024) { setProblem(tr("The file is larger than 5 MB.", "حجم الملف أكبر من ٥ ميجابايت.")); return; }
+    if (!file) { setProblem(tr("Please attach the receipt.", "يُرجى إرفاق صورة الإيصال.", "Silakan lampirkan bukti pembayaran.")); return; }
+    if (file.size > 5 * 1024 * 1024) { setProblem(tr("The file is larger than 5 MB.", "حجم الملف أكبر من ٥ ميجابايت.", "Ukuran berkas lebih dari 5 MB.")); return; }
     setState("sending");
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
     const path = `${user.id}/shop-${Date.now()}.${ext}`;
     const { error: upErr } = await supabase.storage.from("receipts").upload(path, file, { upsert: false });
-    if (upErr) { setState("error"); setProblem(tr("The receipt could not be uploaded. Please try again.", "تعذّر رفع الإيصال. يُرجى المحاولة مرة أخرى.")); return; }
+    if (upErr) { setState("error"); setProblem(tr("The receipt could not be uploaded. Please try again.", "تعذّر رفع الإيصال. يُرجى المحاولة مرة أخرى.", "Bukti pembayaran gagal diunggah. Silakan coba lagi.")); return; }
     const names = lines.map((x) => productName(x.product, true)).join("، ");
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
     const { error: rpcErr } = await supabase.rpc("student_submit_payment_claim" as never, {
@@ -338,7 +351,7 @@ function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
     } as never);
     if (rpcErr) {
       setState("error");
-      setProblem(tr("The payment could not be recorded. Please try again or message us on WhatsApp.", "تعذّر تسجيل الدفع. يُرجى المحاولة مرة أخرى أو التواصل عبر واتساب."));
+      setProblem(tr("The payment could not be recorded. Please try again or message us on WhatsApp.", "تعذّر تسجيل الدفع. يُرجى المحاولة مرة أخرى أو التواصل عبر واتساب.", "Pembayaran tidak dapat dicatat. Silakan coba lagi atau hubungi kami lewat WhatsApp."));
       return;
     }
     trackShop({ event: "begin_checkout", items: lines.length, value: amount, currency: "egp" }, "egypt_receipt_sent");
@@ -348,17 +361,17 @@ function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
 
   return (
     <div className="space-y-3 rounded-xl border-2 border-charcoal bg-ivory p-4 text-charcoal dark:bg-card dark:text-foreground">
-      <p className="text-sm font-bold">{tr("Pay from Egypt: Vodafone Cash or InstaPay", "الدفع من مصر: فودافون كاش أو إنستاباي")}</p>
+      <p className="text-sm font-bold">{tr("Pay from Egypt: Vodafone Cash or InstaPay", "الدفع من مصر: فودافون كاش أو إنستاباي", "Bayar dari Mesir: Vodafone Cash atau InstaPay")}</p>
       <ol className="list-decimal space-y-1 ps-5 text-sm">
         <li>
-          {tr("Send ", "تحويل ")}<b>{formatPrice(total, "egp", isAr)}</b>{tr(" to ", " إلى الرقم ")}
+          {tr("Send ", "تحويل ", "Kirim ")}<b>{formatPrice(total, "egp", isAr)}</b>{tr(" to ", " إلى الرقم ", " ke ")}
           <b dir="ltr" className="whitespace-nowrap">{MANUAL_PAY_NUMBER}</b>
         </li>
-        <li>{tr("Attach a photo of the receipt and send it.", "إرفاق صورة الإيصال وإرساله.")}</li>
-        <li>{tr("The book arrives in My books once the transfer is confirmed.", "يصل الكتاب إلى «كتبي» بعد تأكيد التحويل.")}</li>
+        <li>{tr("Attach a photo of the receipt and send it.", "إرفاق صورة الإيصال وإرساله.", "Lampirkan foto bukti pembayaran dan kirimkan.")}</li>
+        <li>{tr("The book arrives in My books once the transfer is confirmed.", "يصل الكتاب إلى «كتبي» بعد تأكيد التحويل.", "Buku akan masuk ke Buku Saya setelah transfer dikonfirmasi.")}</li>
       </ol>
       <fieldset className="flex gap-2">
-        <legend className="sr-only">{tr("Payment method", "طريقة الدفع")}</legend>
+        <legend className="sr-only">{tr("Payment method", "طريقة الدفع", "Metode pembayaran")}</legend>
         {(["vodafone_cash", "instapay"] as const).map((m) => (
           <label key={m} className={`flex-1 cursor-pointer rounded-lg border-2 px-3 py-2 text-center text-sm font-semibold ${method === m ? "border-charcoal bg-klovers-yellow text-charcoal" : "border-border"}`}>
             <input type="radio" name="egypt-pay-method" value={m} checked={method === m} onChange={() => setMethod(m)} className="sr-only" />
@@ -367,23 +380,23 @@ function EgyptPay({ isAr, total, lines, onDone, onSignIn, whatsappHref }: {
         ))}
       </fieldset>
       <label className="block text-sm">
-        <span className="mb-1 block font-semibold">{tr("Receipt (photo or PDF)", "صورة الإيصال (صورة أو ملف PDF)")}</span>
+        <span className="mb-1 block font-semibold">{tr("Receipt (photo or PDF)", "صورة الإيصال (صورة أو ملف PDF)", "Bukti pembayaran (foto atau PDF)")}</span>
         <input id="egypt-pay-receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full text-xs" />
       </label>
       <label className="block text-sm">
-        <span className="mb-1 block font-semibold">{tr("Sender name or number (optional)", "اسم المُحوِّل أو رقمه (اختياري)")}</span>
+        <span className="mb-1 block font-semibold">{tr("Sender name or number (optional)", "اسم المُحوِّل أو رقمه (اختياري)", "Nama atau nomor pengirim (opsional)")}</span>
         <input id="egypt-pay-sender" type="text" value={sender} onChange={(e) => setSender(e.target.value)} maxLength={80}
           className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm" />
       </label>
       {problem && <p role="alert" className="text-sm font-semibold">{problem}</p>}
       <Button className="h-11 w-full font-bold" onClick={submit} disabled={state === "sending"}>
         {state === "sending"
-          ? tr("Sending…", "جارٍ الإرسال…")
-          : user ? tr("Send the receipt", "إرسال الإيصال") : tr("Sign in to send the receipt", "تسجيل الدخول لإرسال الإيصال")}
+          ? tr("Sending…", "جارٍ الإرسال…", "Sedang mengirim…")
+          : user ? tr("Send the receipt", "إرسال الإيصال", "Kirim bukti pembayaran") : tr("Sign in to send the receipt", "تسجيل الدخول لإرسال الإيصال", "Masuk akun untuk mengirim bukti pembayaran")}
       </Button>
       <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="block text-center text-xs font-semibold underline underline-offset-4">
-        {tr("Bank transfer or a question? WhatsApp", "تحويل بنكي أو استفسار؟ واتساب")}
+        {tr("Bank transfer or a question? WhatsApp", "تحويل بنكي أو استفسار؟ واتساب", "Transfer bank atau ada pertanyaan? WhatsApp")}
       </a>
     </div>
   );
