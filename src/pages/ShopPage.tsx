@@ -92,7 +92,7 @@ function ProductGrid({ products, isAr, loading }: { products: ShopProduct[]; isA
   }
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-      {products.map((p) => <ProductCard key={p.id} product={p} isAr={isAr} />)}
+      {products.map((p) => <ProductCard key={p.id} product={p} isAr={isAr} isId={isId} />)}
     </div>
   );
 }

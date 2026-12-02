@@ -20,7 +20,8 @@ import {
 export default function ShopProductPage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
   const { slug = "" } = useParams<{ slug: string }>();
   const { data, isLoading, isError } = useShopProducts();
   const cart = useCart();
@@ -42,7 +43,7 @@ export default function ShopProductPage() {
   const description = product ? productDescription(product, isAr) : null;
 
   useSEO({
-    title: product ? tr(`${name} · Klovers Supply`, `${name} · متجر كلوفرز`) : tr("Klovers Supply", "متجر كلوفرز"),
+    title: product ? tr(`${name} · Klovers Supply`, `${name} · متجر كلوفرز`, `${name} · Toko Klovers`) : tr("Klovers Supply", "متجر كلوفرز", "Toko Klovers"),
     description: description?.slice(0, 155) || undefined,
     canonical,
     ogImage: product?.images[0],
@@ -86,10 +87,10 @@ export default function ShopProductPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="main-content" className="pt-16">
-        <ShopBar isAr={isAr} products={data ?? []} />
+        <ShopBar isAr={isAr} isId={isId} products={data ?? []} />
         <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-          <nav aria-label={tr("Breadcrumb", "مسار الصفحة")} className="mb-6 text-sm text-muted-foreground">
-            <Link to="/shop" className="hover:text-foreground hover:underline">{tr("Shop", "المتجر")}</Link>
+          <nav aria-label={tr("Breadcrumb", "مسار الصفحة", "Jejak halaman")} className="mb-6 text-sm text-muted-foreground">
+            <Link to="/shop" className="hover:text-foreground hover:underline">{tr("Shop", "المتجر", "Toko")}</Link>
             {product && (<><span aria-hidden="true" className="mx-2">/</span><span className="text-foreground">{name}</span></>)}
           </nav>
 
@@ -101,12 +102,12 @@ export default function ShopProductPage() {
           ) : !product ? (
             <div role="status" className="rounded-2xl border border-border bg-card px-6 py-14 text-center">
               <h1 className="font-display text-2xl font-bold text-foreground">
-                {isError ? tr("The shop is taking a short break.", "المتجر يستريح قليلًا.") : tr("This item is not on the shelf.", "هذا المنتج غير موجود على الرف.")}
+                {isError ? tr("The shop is taking a short break.", "المتجر يستريح قليلًا.", "Toko sedang istirahat sebentar.") : tr("This item is not on the shelf.", "هذا المنتج غير موجود على الرف.", "Barang ini tidak ada di rak.")}
               </h1>
               <p className="mt-2 text-muted-foreground">
-                {isError ? tr("Please come back in a few minutes.", "يُرجى العودة بعد دقائق.") : tr("It may have sold out or moved.", "ربما نفد أو نُقل إلى مكان آخر.")}
+                {isError ? tr("Please come back in a few minutes.", "يُرجى العودة بعد دقائق.", "Silakan kembali dalam beberapa menit.") : tr("It may have sold out or moved.", "ربما نفد أو نُقل إلى مكان آخر.", "Mungkin sudah habis atau dipindahkan.")}
               </p>
-              <Button asChild className="mt-6 h-11"><Link to="/shop">{tr("Back to the shop", "العودة إلى المتجر")}</Link></Button>
+              <Button asChild className="mt-6 h-11"><Link to="/shop">{tr("Back to the shop", "العودة إلى المتجر", "Kembali ke toko")}</Link></Button>
             </div>
           ) : (
             <>
@@ -132,7 +133,7 @@ export default function ShopProductPage() {
                           key={src}
                           type="button"
                           onClick={() => setImageIndex(i)}
-                          aria-label={tr(`Show image ${i + 1}`, `عرض الصورة ${i + 1}`)}
+                          aria-label={tr(`Show image ${i + 1}`, `عرض الصورة ${i + 1}`, `Tampilkan gambar ${i + 1}`)}
                           aria-pressed={i === imageIndex}
                           className={`h-20 w-16 overflow-hidden rounded-lg border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${i === imageIndex ? "border-charcoal dark:border-ivory" : "border-transparent"}`}
                         >
@@ -147,7 +148,7 @@ export default function ShopProductPage() {
                 <div className="flex flex-col">
                   {product.bookId && (
                     <span className="mb-3 w-fit rounded-full bg-klovers-yellow px-3 py-1 text-xs font-semibold text-charcoal">
-                      {tr("Digital book", "كتاب رقمي")}
+                      {tr("Digital book", "كتاب رقمي", "Buku digital")}
                     </span>
                   )}
                   <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl">{name}</h1>
@@ -156,14 +157,14 @@ export default function ShopProductPage() {
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {product.price.amount === 0 && product.bookId
-                      ? tr("Free. Add it to the bag, check out and download it. No card and no account needed.", "مجاني. يُضاف إلى الحقيبة ثم يُتمّ الطلب ويُنزَّل مباشرة، دون بطاقة ودون حساب.")
+                      ? tr("Free. Add it to the bag, check out and download it. No card and no account needed.", "مجاني. يُضاف إلى الحقيبة ثم يُتمّ الطلب ويُنزَّل مباشرة، دون بطاقة ودون حساب.", "Gratis. Tambahkan ke tas, selesaikan pesanan dan unduh langsung. Tanpa kartu dan tanpa akun.")
                       : product.bookId
-                      ? tr("Available now. After payment the book is added to My books in the student dashboard.", "متوفر الآن. بعد الدفع يُضاف الكتاب إلى «كتبي» في لوحة الطالب.")
-                      : tr("Available now.", "متوفر الآن.")}
+                      ? tr("Available now. After payment the book is added to My books in the student dashboard.", "متوفر الآن. بعد الدفع يُضاف الكتاب إلى «كتبي» في لوحة الطالب.", "Tersedia sekarang. Setelah pembayaran, buku akan ditambahkan ke Buku Saya di dasbor murid.")
+                      : tr("Available now.", "متوفر الآن.", "Tersedia sekarang.")}
                   </p>
 
                   {extras && extras.facts.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={tr("At a glance", "باختصار")}>
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={tr("At a glance", "باختصار", "Sekilas")}>
                       {extras.facts.map((f) => (
                         <li key={f.en} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground">
                           {tr(f.en, f.ar)}
@@ -174,14 +175,14 @@ export default function ShopProductPage() {
 
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                     <Button className="h-12 flex-1 text-base font-semibold" onClick={add} disabled={inBag}>
-                      {inBag ? tr("In your bag", "موجود في الحقيبة") : tr("Add to bag", "إضافة إلى الحقيبة")}
+                      {inBag ? tr("In your bag", "موجود في الحقيبة", "Sudah di tasmu") : tr("Add to bag", "إضافة إلى الحقيبة", "Tambahkan ke tas")}
                     </Button>
                   </div>
 
 
                   {description && (
                     <div className="mt-8 border-t border-border pt-6">
-                      <h2 className="mb-2 font-display text-lg font-semibold text-foreground">{tr("About this item", "عن المنتج")}</h2>
+                      <h2 className="mb-2 font-display text-lg font-semibold text-foreground">{tr("About this item", "عن المنتج", "Tentang barang ini")}</h2>
                       <p className="whitespace-pre-line leading-relaxed text-muted-foreground">{description}</p>
                     </div>
                   )}
@@ -190,9 +191,9 @@ export default function ShopProductPage() {
 
               {related.length > 0 && (
                 <section className="mt-14">
-                  <h2 className="mb-5 font-display text-xl font-bold text-foreground">{tr("From the same shelf", "من الرف نفسه")}</h2>
+                  <h2 className="mb-5 font-display text-xl font-bold text-foreground">{tr("From the same shelf", "من الرف نفسه", "Dari rak yang sama")}</h2>
                   <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                    {related.map((p) => <ProductCard key={p.id} product={p} isAr={isAr} />)}
+                    {related.map((p) => <ProductCard key={p.id} product={p} isAr={isAr} isId={isId} />)}
                   </div>
                 </section>
               )}

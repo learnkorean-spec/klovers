@@ -24,7 +24,7 @@ export function ProductImage({ product, isAr, className = "", eager = false }: {
   );
 }
 
-export function ProductCard({ product, isAr }: { product: ShopProduct; isAr: boolean }) {
+export function ProductCard({ product, isAr, isId }: { product: ShopProduct; isAr: boolean; isId?: boolean }) {
   return (
     <Link
       to={`/shop/products/${product.slug}`}
@@ -35,7 +35,7 @@ export function ProductCard({ product, isAr }: { product: ShopProduct; isAr: boo
         <div className="flex flex-wrap gap-1.5">
           {product.bookId && (
             <span className="w-fit rounded-full bg-klovers-yellow px-2.5 py-0.5 text-[11px] font-semibold text-charcoal">
-              {isAr ? "كتاب رقمي" : "Digital book"}
+              {isAr ? "كتاب رقمي" : isId ? "Buku digital" : "Digital book"}
             </span>
           )}
         </div>
