@@ -21,12 +21,19 @@ import { ERAS } from "@/constants/eras";
 export default function JourneyHubPage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   useSEO({
-    title: isAr ? "رحلة عبر زمن كوريا" : "A Journey Through Korea's Time",
+    title: isAr
+      ? "رحلة عبر زمن كوريا"
+      : isId
+        ? "Perjalanan Melintasi Waktu Korea"
+        : "A Journey Through Korea's Time",
     description: isAr
       ? "خمس محطات من تاريخ كوريا: من أسطورة دانغون ومملكة سيلا وعصر جوسون والهانغول، إلى بيت الهانوك والموجة الكورية اليوم."
-      : "Five stations of Korean history: the Dangun legend, Silla, the Joseon era and Hangul, the hanok house, and today's Korean wave.",
+      : isId
+        ? "Lima stasiun sejarah Korea: dari legenda Dangun, Kerajaan Silla, era Joseon dan Hangul, rumah hanok, hingga gelombang Korea hari ini."
+        : "Five stations of Korean history: the Dangun legend, Silla, the Joseon era and Hangul, the hanok house, and today's Korean wave.",
     canonical: isAr ? "https://kloversegy.com/ar/journey" : "https://kloversegy.com/journey",
     alternates: { en: "https://kloversegy.com/journey", ar: "https://kloversegy.com/ar/journey" },
   });
@@ -38,15 +45,17 @@ export default function JourneyHubPage() {
         <section className="bg-charcoal text-ivory px-4 py-14 md:py-20">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-block bg-klovers-yellow text-charcoal text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-              {isAr ? "شارع الثقافة" : "Culture Street"}
+              {isAr ? "شارع الثقافة" : isId ? "Jalan Budaya" : "Culture Street"}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight">
-              {isAr ? "رحلة عبر زمن كوريا" : "A journey through Korea's time"}
+              {isAr ? "رحلة عبر زمن كوريا" : isId ? "Perjalanan melintasi waktu Korea" : "A journey through Korea's time"}
             </h1>
             <p className="mt-4 text-ivory/85 text-base md:text-lg leading-relaxed">
               {isAr
                 ? "كل كلمة كورية جاءت من مكان وزمن حقيقيين. خمس محطات، من أول أسطورة إلى اليوم، ولكل محطة كلماتها."
-                : "Every Korean word comes from a real place and a real time. Five stations, from the first legend to today, each with its own words."}
+                : isId
+                  ? "Setiap kata Korea datang dari tempat dan masa yang nyata. Lima stasiun, dari legenda pertama hingga hari ini, masing-masing dengan katanya sendiri."
+                  : "Every Korean word comes from a real place and a real time. Five stations, from the first legend to today, each with its own words."}
             </p>
           </div>
         </section>
@@ -54,12 +63,22 @@ export default function JourneyHubPage() {
         <StoryMoment
           image="/assets/story/journey-palace.webp"
           height={1067}
-          alt={isAr ? "آدم ولينا وكلوبي بحقائب صفراء أمام بوابة قصر كوري قديم" : "Adam, Lina and Cluby with yellow suitcases at the gate of an old Korean palace"}
-          eyebrow={isAr ? "المحطة الأولى" : "The first stop"}
-          title={isAr ? "تبدأ الرحلة من كوريا" : "The journey starts in Korea"}
-          body={isAr
-            ? "هنا يبدأ آدم ولينا وكلوبي رحلتهم: في ماضي كوريا وحاضرها. كل محطة بالأسفل تضيف كلمات حقيقية إلى حكايتهم وإلى تعلّمك. وبعد كوريا، يسافر الثلاثي مع كل لغة جديدة في كلوفرز."
-            : "This is where Adam, Lina and Cluby begin: in Korea's past and present. Every station below adds real words to their story, and to your learning. After Korea, the trio travels with every new language at Klovers."}
+          alt={
+            isAr
+              ? "آدم ولينا وكلوبي بحقائب صفراء أمام بوابة قصر كوري قديم"
+              : isId
+                ? "Adam, Lina dan Cluby dengan koper kuning di gerbang istana kuno Korea"
+                : "Adam, Lina and Cluby with yellow suitcases at the gate of an old Korean palace"
+          }
+          eyebrow={isAr ? "المحطة الأولى" : isId ? "Pemberhentian pertama" : "The first stop"}
+          title={isAr ? "تبدأ الرحلة من كوريا" : isId ? "Perjalanan dimulai dari Korea" : "The journey starts in Korea"}
+          body={
+            isAr
+              ? "هنا يبدأ آدم ولينا وكلوبي رحلتهم: في ماضي كوريا وحاضرها. كل محطة بالأسفل تضيف كلمات حقيقية إلى حكايتهم وإلى تعلّمك. وبعد كوريا، يسافر الثلاثي مع كل لغة جديدة في كلوفرز."
+              : isId
+                ? "Di sinilah Adam, Lina dan Cluby memulai perjalanan mereka: di masa lalu dan masa kini Korea. Setiap stasiun di bawah menambahkan kata-kata nyata ke cerita mereka dan ke pembelajaranmu. Setelah Korea, trio ini bepergian bersama setiap bahasa baru di Klovers."
+                : "This is where Adam, Lina and Cluby begin: in Korea's past and present. Every station below adds real words to their story, and to your learning. After Korea, the trio travels with every new language at Klovers."
+          }
         />
 
         <section className="px-4 py-12 md:py-16">
@@ -87,7 +106,8 @@ export default function JourneyHubPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <span className="text-xs font-bold text-muted-foreground">
-                      {isAr ? `المحطة ${(i + 1).toLocaleString("ar-EG")}` : `Station ${i + 1}`} · {isAr ? era.datesAr : era.datesEn}
+                      {isAr ? `المحطة ${(i + 1).toLocaleString("ar-EG")}` : isId ? `Stasiun ${i + 1}` : `Station ${i + 1}`} ·{" "}
+                      {isAr ? era.datesAr : era.datesEn}
                     </span>
                     <h2 className="mt-1 font-display text-lg font-bold text-foreground">
                       {isAr ? era.titleAr : era.titleEn}
@@ -96,7 +116,7 @@ export default function JourneyHubPage() {
                       {isAr ? era.introAr : era.introEn}
                     </p>
                     <span className="mt-auto pt-4 inline-flex w-fit rounded-full border-2 border-charcoal bg-klovers-yellow px-3 py-1 text-xs font-bold text-charcoal">
-                      {isAr ? "دخول المحطة" : "Enter the station"}
+                      {isAr ? "دخول المحطة" : isId ? "Masuki stasiun" : "Enter the station"}
                     </span>
                   </div>
                 </Link>
@@ -108,25 +128,31 @@ export default function JourneyHubPage() {
         <section className="px-4 pb-16">
           <div className="max-w-3xl mx-auto rounded-2xl bg-accent p-6 text-center text-charcoal">
             <h2 className="font-display text-xl font-bold">
-              {isAr ? "من التاريخ إلى أول جملة كورية" : "From the history to your first Korean sentence"}
+              {isAr
+                ? "من التاريخ إلى أول جملة كورية"
+                : isId
+                  ? "Dari sejarah ke kalimat Korea pertamamu"
+                  : "From the history to your first Korean sentence"}
             </h2>
             <p className="mt-2 text-sm leading-relaxed">
               {isAr
                 ? "أول حصة مباشرة مجانية، بالعربية أو بالإنجليزية."
-                : "The first live class is free."}
+                : isId
+                  ? "Kelas langsung pertamamu gratis."
+                  : "The first live class is free."}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <Link
                 to={isAr ? "/ar/free-trial" : "/free-trial"}
                 className="rounded-xl border-2 border-charcoal bg-klovers-yellow px-5 py-2.5 text-sm font-bold text-charcoal"
               >
-                {isAr ? "حجز حصة مجانية" : "Book a free class"}
+                {isAr ? "حجز حصة مجانية" : isId ? "Pesan kelas gratis" : "Book a free class"}
               </Link>
               <Link
                 to={isAr ? "/ar/blog" : "/blog"}
                 className="rounded-xl border-2 border-charcoal bg-ivory px-5 py-2.5 text-sm font-bold text-charcoal"
               >
-                {isAr ? "مجلة كلوفرز" : "The Klovers journal"}
+                {isAr ? "مجلة كلوفرز" : isId ? "Jurnal Klovers" : "The Klovers journal"}
               </Link>
             </div>
           </div>
