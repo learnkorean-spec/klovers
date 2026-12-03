@@ -43,6 +43,7 @@ import { VOCA_INK, VOCA_PAPER, VocaStudentHeader, VocaStudentFooter } from "@/co
 
 const DAY_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const DAY_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DAY_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
 const CAFE_IMAGE = "/assets/story/world-conversation-cafe.webp";
 
@@ -105,6 +106,35 @@ const COPY = {
     loadFailed: "We could not load your details.",
     refresh: "Try again",
   },
+  id: {
+    title: "Kelasku",
+    subtitle: "Jadwal dan paketmu, di satu tempat.",
+    world: "Kafe Percakapan",
+    cluby: "“Mejamu sudah disiapkan. Setiap kelas menambah satu kalimat baru di atasnya.”",
+    cafeAlt: "Kafe Percakapan di dunia Klovers, tempat kalimat bahasa Korea pertama diucapkan",
+    weekly: "Jadwal mingguanmu",
+    noWeekly: "Belum ada jadwal mingguan yang tercatat. Kirim pesan ke saya dan kita akan menentukannya.",
+    bundle: "Paketmu",
+    noBundle: "Belum ada paket yang tercatat saat ini.",
+    used: "Terpakai",
+    left: "Tersisa",
+    ofN: "dari",
+    classes: "kelas",
+    upcoming: "Kelas mendatang",
+    noUpcoming: "Belum ada yang dijadwalkan saat ini.",
+    join: "Masuk ke kelas",
+    owes: "Ada pembayaran yang jatuh tempo",
+    bundleUnpaid: "Paketmu belum dibayar",
+    bundleDue: (amount: string, label: string) => `${amount} jatuh tempo untuk paket "${label}". Silakan bayar, lalu unggah bukti pembayaran.`,
+    bundlePending: "Pembayaran sudah dikirim, menunggu konfirmasi dari pengajarmu.",
+    payNow: "Bayar sekarang",
+    pay: "Unggah bukti bayar",
+    lastCovered: "Ini kelas terakhir dalam paketmu saat ini, kelas berikutnya memulai paket baru.",
+    notPrivate: "Halaman ini untuk murid kelas privat. Akunmu tidak memiliki kelas privat.",
+    backToDashboard: "Kembali ke akunmu",
+    loadFailed: "Kami tidak bisa memuat detailmu.",
+    refresh: "Coba lagi",
+  },
 };
 
 interface RosterRow {
@@ -156,9 +186,10 @@ const MyLessonsPage = () => {
   const navigate = useNavigate();
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
-  const c = isAr ? COPY.ar : COPY.en;
-  const DAY = isAr ? DAY_AR : DAY_EN;
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const c = isAr ? COPY.ar : isId ? COPY.id : COPY.en;
+  const DAY = isAr ? DAY_AR : isId ? DAY_ID : DAY_EN;
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -331,7 +362,7 @@ const MyLessonsPage = () => {
       <main id="main-content" className={voca ? "pt-10 pb-16 px-4" : "pt-24 pb-16 px-4"}>
         <div className="max-w-2xl mx-auto space-y-5">
 
-          <ExchangeAnnouncement isAr={isAr} surface="english_dashboard" />
+          <ExchangeAnnouncement isAr={isAr} isId={isId} surface="english_dashboard" />
 
           {inWorld ? (
             <div className="space-y-2">
@@ -353,7 +384,7 @@ const MyLessonsPage = () => {
                   </h1>
                 </div>
               </div>
-              <p className="cluby-note text-sm text-foreground/80" lang={isAr ? "ar" : "en"}>{c.cluby}</p>
+              <p className="cluby-note text-sm text-foreground/80" lang={isAr ? "ar" : isId ? "id" : "en"}>{c.cluby}</p>
               <p className="text-sm text-muted-foreground">{c.subtitle}</p>
             </div>
           ) : (
@@ -411,7 +442,7 @@ const MyLessonsPage = () => {
             </Card>
           )}
 
-          {inWorld && <WorldEntryCard isAr={isAr} compact />}
+          {inWorld && <WorldEntryCard isAr={isAr} isId={isId} compact />}
 
           <Card>
             <CardHeader className="pb-3">
@@ -429,7 +460,7 @@ const MyLessonsPage = () => {
                       <span className="font-medium">{DAY[cl.weekday]}</span>{" "}
                       <span className="tabular-nums">{hhmm(cl.start_time)}</span>{" "}
                       <span className="text-xs text-muted-foreground">
-                        · {cl.duration_minutes} {isAr ? "دقيقة" : "min"}
+                        · {cl.duration_minutes} {isAr ? "دقيقة" : isId ? "menit" : "min"}
                       </span>
                     </li>
                   ))}

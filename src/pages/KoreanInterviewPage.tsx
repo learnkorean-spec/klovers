@@ -77,19 +77,30 @@ const PAGE_COPY = {
     aiDesc: "أسئلة وأجوبة مخصّصة بالذكاء الاصطناعي",
     errorDesc: "حدث خطأ. يُرجى المحاولة مرة أخرى بعد قليل.",
   },
+  id: {
+    aiDesc: "Tanya jawab yang disesuaikan, dibuat dengan AI",
+    errorDesc: "Ada yang tidak beres. Silakan coba lagi sebentar lagi.",
+  },
 } as const;
 
 export default function KoreanInterviewPage() {
   const { t, language } = useLanguage();
-  const copy = language === "ar" ? PAGE_COPY.ar : PAGE_COPY.en;
+  const copy = language === "ar" ? PAGE_COPY.ar : language === "id" ? PAGE_COPY.id : PAGE_COPY.en;
   const trust = trustCopy(language);
   // Tab title and description follow the page language (28 Sep 2026): the
   // Arabic version used to keep the English ones.
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
-    title: isAr ? "التدريب على مقابلة العمل بالكورية" : "Korean Interview Training, AI-Powered | Klovers",
+    title: isAr
+      ? "التدريب على مقابلة العمل بالكورية"
+      : isId
+      ? "Pelatihan Wawancara Kerja Bahasa Korea, Didukung AI | Klovers"
+      : "Korean Interview Training, AI-Powered | Klovers",
     description: isAr
       ? "تدريب على أسئلة مقابلات العمل بالكورية: أسئلة وأجوبة مخصّصة بالذكاء الاصطناعي، مع سؤالين مجانيين وإمكانية فتح أسئلة إضافية."
+      : isId
+      ? "Berlatih pertanyaan wawancara kerja bahasa Korea dengan tanya jawab personal buatan AI. Dapatkan 2 pertanyaan gratis, tingkatkan untuk lebih banyak."
       : "Practice Korean job interview questions with AI-generated personalized Q&A. Get 2 free questions, upgrade for more.",
     canonical: isAr ? "https://kloversegy.com/ar/interview-training" : "https://kloversegy.com/interview-training",
     alternates: { en: "https://kloversegy.com/interview-training", ar: "https://kloversegy.com/ar/interview-training" },
@@ -306,12 +317,22 @@ export default function KoreanInterviewPage() {
           image="/assets/world/why-career-v3.webp"
           width={1200}
           height={800}
-          alt={isAr ? "آدم ولينا في اجتماع عمل باللغة الكورية مع زميل كوري في مكتب في سيول" : "Adam and Lina in a Korean-language work meeting with a Korean colleague in a Seoul office"}
-          eyebrow={isAr ? "حكاية كلوفرز" : "The Klovers story"}
-          title={isAr ? "من الفصل إلى المكتب" : "From the classroom to the office"}
-          body={isAr
-            ? "آدم ولينا بدآ بالهانغول مثلك تمامًا. واليوم يجلسان في اجتماع عمل في سيول ويتكلّمان الكورية بثقة. هذا التدريب هو الخطوة بين الاثنين."
-            : "Adam and Lina started with Hangul, just like you. Today they sit in a work meeting in Seoul and speak Korean with confidence. This training is the step in between."}
+          alt={
+            isAr
+              ? "آدم ولينا في اجتماع عمل باللغة الكورية مع زميل كوري في مكتب في سيول"
+              : isId
+              ? "Adam dan Lina dalam rapat kerja berbahasa Korea bersama rekan kerja Korea di kantor di Seoul"
+              : "Adam and Lina in a Korean-language work meeting with a Korean colleague in a Seoul office"
+          }
+          eyebrow={isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : "The Klovers story"}
+          title={isAr ? "من الفصل إلى المكتب" : isId ? "Dari ruang kelas ke kantor" : "From the classroom to the office"}
+          body={
+            isAr
+              ? "آدم ولينا بدآ بالهانغول مثلك تمامًا. واليوم يجلسان في اجتماع عمل في سيول ويتكلّمان الكورية بثقة. هذا التدريب هو الخطوة بين الاثنين."
+              : isId
+              ? "Adam dan Lina memulai dengan Hangul, persis sepertimu. Kini mereka duduk di rapat kerja di Seoul dan berbicara bahasa Korea dengan percaya diri. Pelatihan ini adalah langkah di antara keduanya."
+              : "Adam and Lina started with Hangul, just like you. Today they sit in a work meeting in Seoul and speak Korean with confidence. This training is the step in between."
+          }
         />
 
         {/* ── How It Works ── */}
