@@ -22,10 +22,10 @@ type Chapter = {
   who: "lina" | "adam" | "cluby";
   img: string;
   face: string;
-  name: { en: string; ar: string };
-  title: { en: string; ar: string };
-  line: { en: string; ar: string };
-  tags: { en: string; ar: string }[];
+  name: { en: string; ar: string; id: string };
+  title: { en: string; ar: string; id: string };
+  line: { en: string; ar: string; id: string };
+  tags: { en: string; ar: string; id: string }[];
 };
 
 const CHAPTERS: Chapter[] = [
@@ -33,65 +33,72 @@ const CHAPTERS: Chapter[] = [
     who: "lina",
     img: "/assets/exchange/exchange-meetup.webp",
     face: "/assets/exchange/avatars/lina-cafe-yellow.webp",
-    name: { en: "Lina", ar: "لينا" },
-    title: { en: "Chapter 1 · The café table", ar: "الفصل ١ · طاولة المقهى" },
+    name: { en: "Lina", ar: "لينا", id: "Lina" },
+    title: { en: "Chapter 1 · The café table", ar: "الفصل ١ · طاولة المقهى", id: "Bab 1 · Meja kafe" },
     line: {
       en: "After Seoul, I wanted more than lessons. I found people who love K-dramas as much as I do, and now we talk about them in Korean.",
       ar: "بعد سيول أردت أكثر من الدروس. وجدت أشخاصًا يحبون الدراما الكورية مثلي، والآن نتحدث عنها بالكورية.",
+      id: "Setelah Seoul, aku ingin lebih dari sekadar pelajaran. Aku menemukan orang-orang yang menyukai K-drama sepertiku, dan sekarang kami membicarakannya dalam bahasa Korea.",
     },
     tags: [
-      { en: "K-dramas", ar: "الدراما الكورية" },
-      { en: "Cafés", ar: "المقاهي" },
-      { en: "Culture", ar: "الثقافة" },
+      { en: "K-dramas", ar: "الدراما الكورية", id: "K-drama" },
+      { en: "Cafés", ar: "المقاهي", id: "Kafe" },
+      { en: "Culture", ar: "الثقافة", id: "Budaya" },
     ],
   },
   {
     who: "adam",
     img: "/assets/story/world-seoul-journey.webp",
     face: "/assets/exchange/avatars/adam-classic.webp",
-    name: { en: "Adam", ar: "آدم" },
-    title: { en: "Chapter 2 · Friends from everywhere", ar: "الفصل ٢ · أصدقاء من كل مكان" },
+    name: { en: "Adam", ar: "آدم", id: "Adam" },
+    title: { en: "Chapter 2 · Friends from everywhere", ar: "الفصل ٢ · أصدقاء من كل مكان", id: "Bab 2 · Teman dari mana saja" },
     line: {
       en: "I plan a weekly chat with a partner who shares my interests. Same time, same table, a little more Korean every week.",
       ar: "أرتّب محادثة أسبوعية مع شريك يشاركني اهتماماتي. نفس الموعد، نفس الطاولة، وكورية أكثر قليلًا كل أسبوع.",
+      id: "Aku menjadwalkan obrolan mingguan dengan teman yang punya minat sama. Waktu sama, meja sama, dan sedikit lebih banyak bahasa Korea setiap minggu.",
     },
     tags: [
-      { en: "Travel", ar: "السفر" },
-      { en: "Food", ar: "الطعام" },
-      { en: "Weekly practice", ar: "تمرين أسبوعي" },
+      { en: "Travel", ar: "السفر", id: "Jalan-jalan" },
+      { en: "Food", ar: "الطعام", id: "Makanan" },
+      { en: "Weekly practice", ar: "تمرين أسبوعي", id: "Latihan mingguan" },
     ],
   },
   {
     who: "cluby",
     img: "/assets/cluby/picnic.webp",
     face: "/assets/exchange/avatars/cluby-celebrate.webp",
-    name: { en: "Cluby", ar: "كلوبي" },
-    title: { en: "Chapter 3 · Your turn", ar: "الفصل ٣ · دورك أنت" },
+    name: { en: "Cluby", ar: "كلوبي", id: "Cluby" },
+    title: { en: "Chapter 3 · Your turn", ar: "الفصل ٣ · دورك أنت", id: "Bab 3 · Giliranmu" },
     line: {
       en: "Every new friend is a reason to celebrate! Tell us what you love, and I will help you find someone who loves it too.",
       ar: "كل صديق جديد سبب للاحتفال! قل لنا ماذا تحب، وسأساعدك تجد من يحبه أيضًا.",
+      id: "Setiap teman baru adalah alasan untuk merayakan! Ceritakan apa yang kamu suka, dan aku akan membantumu menemukan orang yang menyukainya juga.",
     },
     tags: [
-      { en: "Music", ar: "الموسيقى" },
-      { en: "Games", ar: "الألعاب" },
-      { en: "Your interests", ar: "اهتماماتك" },
+      { en: "Music", ar: "الموسيقى", id: "Musik" },
+      { en: "Games", ar: "الألعاب", id: "Gim" },
+      { en: "Your interests", ar: "اهتماماتك", id: "Minatmu" },
     ],
   },
 ];
 
 /** Full section for the PolyglotMatch landing page. */
-export function ExchangeJourney({ isAr }: { isAr: boolean }) {
-  const t = (v: { en: string; ar: string }) => (isAr ? v.ar : v.en);
+export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: boolean }) {
+  const t = (v: { en: string; ar: string; id: string }) => (isAr ? v.ar : isId ? v.id : v.en);
   return (
     <section className="relative mx-auto max-w-6xl px-6 pb-24" aria-labelledby="pm-journey-title">
       <div className="mb-10 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE600]/40 bg-[#FFE600]/10 px-4 py-1.5 text-[13px] font-bold text-[#FFE600]">
-          🍀 {isAr ? "رحلة كلوفرز مستمرة" : "The KLOVERS journey continues"}
+          🍀 {isAr ? "رحلة كلوفرز مستمرة" : isId ? "Perjalanan KLOVERS berlanjut" : "The KLOVERS journey continues"}
         </span>
         <h2 id="pm-journey-title" className="pm-display mt-5 text-[26px] font-bold sm:text-[34px]">
           {isAr ? (
             <>
               لينا وآدم وكلوبي <span className="pm-fuse-text">يقابلون أصدقاء جددًا</span>
+            </>
+          ) : isId ? (
+            <>
+              Lina, Adam, dan Cluby <span className="pm-fuse-text">bertemu teman baru</span>
             </>
           ) : (
             <>
@@ -102,6 +109,8 @@ export function ExchangeJourney({ isAr }: { isAr: boolean }) {
         <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-[1.8] text-[#C3BEDB]">
           {isAr
             ? "تعلّموا الكورية معًا من قرية الهانغول حتى سيول. الآن تبدأ الرحلة التالية: أشخاص حقيقيون من بلاد مختلفة يشاركونهم نفس الاهتمامات. وأنت معهم."
+            : isId
+            ? "Mereka belajar bahasa Korea bersama, dari Desa Hangul hingga Seoul. Sekarang perjalanan berikutnya dimulai: orang-orang sungguhan dari berbagai tempat yang punya minat yang sama. Dan kamu ikut juga."
             : "They learned Korean together, from Hangul Village all the way to Seoul. Now the next trip starts: real people from different places who share the same interests. And you are coming too."}
         </p>
       </div>
@@ -160,8 +169,8 @@ export function ExchangeJourney({ isAr }: { isAr: boolean }) {
 }
 
 /** Slim version for the top of the app (/exchange/app) and the home card. */
-export function ExchangeJourneyStrip({ isAr, className = "" }: { isAr: boolean; className?: string }) {
-  const faces = CHAPTERS.map((c) => ({ src: c.face, alt: isAr ? c.name.ar : c.name.en }));
+export function ExchangeJourneyStrip({ isAr, isId = false, className = "" }: { isAr: boolean; isId?: boolean; className?: string }) {
+  const faces = CHAPTERS.map((c) => ({ src: c.face, alt: isAr ? c.name.ar : isId ? c.name.id : c.name.en }));
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
@@ -184,6 +193,10 @@ export function ExchangeJourneyStrip({ isAr, className = "" }: { isAr: boolean; 
         {isAr ? (
           <>
             <span className="font-extrabold text-[#FFE600]">رحلتنا مستمرة:</span> بعد كوريا نقابل أصدقاء يشاركوننا اهتماماتنا. اختر اهتماماتك وتعالَ معنا.
+          </>
+        ) : isId ? (
+          <>
+            <span className="font-extrabold text-[#FFE600]">Perjalanan kami berlanjut:</span> setelah Korea, kami bertemu teman yang punya minat sama. Pilih minatmu dan ikutlah bersama kami.
           </>
         ) : (
           <>

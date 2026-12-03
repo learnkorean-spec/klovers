@@ -4,6 +4,8 @@ import { ExchangeJourneyStrip } from "@/components/exchange/ExchangeJourney";
 
 interface ExchangeEntryCardProps {
   isAr: boolean;
+  /** Bahasa (Indonesian/Malay) display mode. Optional, defaults to false. */
+  isId?: boolean;
   /** Dashboard size: a shorter picture, same door — matches WorldEntryCard's own prop. */
   compact?: boolean;
 }
@@ -25,6 +27,14 @@ const COPY = {
     cta: "ابحث عن شريك",
     note: "مجانًا · صور افتراضية فقط، دون صور شخصية.",
   },
+  id: {
+    eyebrow: "Baru · PolyglotMatch dari Klovers",
+    titleLead: "Cari",
+    titleAccent: "teman pertukaran bahasa",
+    line: "Dapatkan kecocokan dengan pelajar yang punya minat sama, pilih waktu yang cocok untuk kalian berdua, dan mulai mengobrol langsung di Klovers. Tanpa perlu memasang apa pun.",
+    cta: "Cari teman",
+    note: "Gratis · pelajar menampilkan avatar, bukan foto.",
+  },
 } as const;
 
 /**
@@ -37,8 +47,8 @@ const COPY = {
  * (public/assets/exchange/exchange-meetup.webp, 18 Nov 2026), friends and
  * study companions per the story canon, never posed as a couple.
  */
-export default function ExchangeEntryCard({ isAr, compact = false }: ExchangeEntryCardProps) {
-  const copy = COPY[isAr ? "ar" : "en"];
+export default function ExchangeEntryCard({ isAr, isId = false, compact = false }: ExchangeEntryCardProps) {
+  const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
 
   /*
    * 18 Nov 2026 (Re: "fix and must be merged"): the card used to wear
@@ -77,7 +87,7 @@ export default function ExchangeEntryCard({ isAr, compact = false }: ExchangeEnt
               {copy.titleLead} <span className="pm-fuse-text">{copy.titleAccent}</span>
             </h2>
             <p className="text-sm leading-relaxed text-[#C3BEDB]">{copy.line}</p>
-            {!compact && <ExchangeJourneyStrip isAr={isAr} />}
+            {!compact && <ExchangeJourneyStrip isAr={isAr} isId={isId} />}
             <div className="mt-1 flex flex-wrap items-center gap-3">
               <Link
                 to="/exchange/app"
@@ -92,7 +102,7 @@ export default function ExchangeEntryCard({ isAr, compact = false }: ExchangeEnt
           <div className={`relative order-first overflow-hidden md:order-last ${compact ? "h-40" : "h-56"} md:h-auto md:min-h-[320px]`}>
             <img
               src="/assets/exchange/exchange-meetup.webp"
-              alt={isAr ? "آدم ولينا وكلوبي مع أصدقاء جدد في لقاء تبادل لغة في مقهى في سول" : "Adam, Lina and Cluby with new friends at a language-exchange meetup in a Seoul café"}
+              alt={isAr ? "آدم ولينا وكلوبي مع أصدقاء جدد في لقاء تبادل لغة في مقهى في سول" : isId ? "Adam, Lina, dan Cluby bersama teman baru di pertemuan pertukaran bahasa di kafe Seoul" : "Adam, Lina and Cluby with new friends at a language-exchange meetup in a Seoul café"}
               width={1376}
               height={768}
               loading="lazy"

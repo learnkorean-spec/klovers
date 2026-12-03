@@ -20,6 +20,13 @@ const COPY = {
     cta: "ابحث عن شريك",
     dismiss: "إخفاء هذا الإعلان",
   },
+  id: {
+    badge: "Baru",
+    title: "Pertukaran bahasa sudah dibuka",
+    line: "Berlatih bersama teman sungguhan. Gratis, dan langsung di Klovers.",
+    cta: "Cari teman",
+    dismiss: "Sembunyikan pengumuman ini",
+  },
 } as const;
 
 const dismissed = () => {
@@ -44,10 +51,10 @@ const dismissed = () => {
  * asked for "the exchange color, not green". Dismissed per browser; bump the key's version
  * to announce again.
  */
-export default function ExchangeAnnouncement({ isAr, surface }: { isAr: boolean; surface: "korean_dashboard" | "english_dashboard" }) {
+export default function ExchangeAnnouncement({ isAr, isId = false, surface }: { isAr: boolean; isId?: boolean; surface: "korean_dashboard" | "english_dashboard" }) {
   const [hidden, setHidden] = useState(dismissed);
   if (hidden) return null;
-  const c = COPY[isAr ? "ar" : "en"];
+  const c = COPY[isAr ? "ar" : isId ? "id" : "en"];
 
   const hide = () => {
     try {

@@ -1016,7 +1016,7 @@ const StudentDashboard = () => {
           {alertsBlock}
 
           {/* "Language exchange is open": on every tab, until dismissed. */}
-          <ExchangeAnnouncement isAr={language === "ar"} surface="korean_dashboard" />
+          <ExchangeAnnouncement isAr={language === "ar"} isId={language === "id"} surface="korean_dashboard" />
 
           {/* ── TODAY: what do I do now? ── */}
           <TabsContent value="today" className={panel}>
@@ -1381,9 +1381,9 @@ const StudentDashboard = () => {
 
           {/* ── EXPLORE: the world, partners, audio, extra practice ── */}
           <TabsContent value="explore" className={panel}>
-            <WorldEntryCard isAr={language === "ar"} compact />
-            <ExchangeEntryCard isAr={language === "ar"} compact />
-            <A0AudioEntryCard isAr={language === "ar"} />
+            <WorldEntryCard isAr={language === "ar"} isId={language === "id"} compact />
+            <ExchangeEntryCard isAr={language === "ar"} isId={language === "id"} compact />
+            <A0AudioEntryCard isAr={language === "ar"} isId={language === "id"} />
             <section aria-labelledby="practice-extras-heading" className="space-y-4 pt-2">
               <h2 id="practice-extras-heading" className="font-display text-base font-semibold text-foreground">{dc("morePractice")}</h2>
               <Suspense fallback={<div className="h-20 bg-muted/40 rounded-xl animate-pulse" />}>

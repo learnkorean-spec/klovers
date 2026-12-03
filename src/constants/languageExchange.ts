@@ -13,56 +13,58 @@ export interface LanguageOption {
   code: string;
   en: string;
   ar: string;
+  id: string;
 }
 
 // Korean and the sibling-brand languages (maktub/Voca/Buda) first, then the
 // most commonly requested exchange languages.
 export const EXCHANGE_LANGUAGES: LanguageOption[] = [
-  { code: "ko", en: "Korean", ar: "الكورية" },
-  { code: "ar", en: "Arabic", ar: "العربية" },
-  { code: "en", en: "English", ar: "الإنجليزية" },
-  { code: "hu", en: "Hungarian", ar: "المجرية" },
-  { code: "fr", en: "French", ar: "الفرنسية" },
-  { code: "es", en: "Spanish", ar: "الإسبانية" },
-  { code: "de", en: "German", ar: "الألمانية" },
-  { code: "ja", en: "Japanese", ar: "اليابانية" },
-  { code: "zh", en: "Chinese", ar: "الصينية" },
-  { code: "tr", en: "Turkish", ar: "التركية" },
-  { code: "it", en: "Italian", ar: "الإيطالية" },
-  { code: "ru", en: "Russian", ar: "الروسية" },
+  { code: "ko", en: "Korean", ar: "الكورية", id: "Bahasa Korea" },
+  { code: "ar", en: "Arabic", ar: "العربية", id: "Bahasa Arab" },
+  { code: "en", en: "English", ar: "الإنجليزية", id: "Bahasa Inggris" },
+  { code: "hu", en: "Hungarian", ar: "المجرية", id: "Bahasa Hungaria" },
+  { code: "fr", en: "French", ar: "الفرنسية", id: "Bahasa Prancis" },
+  { code: "es", en: "Spanish", ar: "الإسبانية", id: "Bahasa Spanyol" },
+  { code: "de", en: "German", ar: "الألمانية", id: "Bahasa Jerman" },
+  { code: "ja", en: "Japanese", ar: "اليابانية", id: "Bahasa Jepang" },
+  { code: "zh", en: "Chinese", ar: "الصينية", id: "Bahasa Mandarin" },
+  { code: "tr", en: "Turkish", ar: "التركية", id: "Bahasa Turki" },
+  { code: "it", en: "Italian", ar: "الإيطالية", id: "Bahasa Italia" },
+  { code: "ru", en: "Russian", ar: "الروسية", id: "Bahasa Rusia" },
 ];
 
-export const languageLabel = (code: string, lang: "en" | "ar"): string =>
+export const languageLabel = (code: string, lang: "en" | "ar" | "id"): string =>
   EXCHANGE_LANGUAGES.find((l) => l.code === code)?.[lang] ?? code;
 
 export interface InterestOption {
   key: string;
   en: string;
   ar: string;
+  id: string;
 }
 
 export const EXCHANGE_INTERESTS: InterestOption[] = [
-  { key: "kpop", en: "K-pop", ar: "كيبوب" },
-  { key: "kdrama", en: "K-drama", ar: "دراما كورية" },
-  { key: "cooking", en: "Cooking", ar: "الطبخ" },
-  { key: "travel", en: "Travel", ar: "السفر" },
-  { key: "gaming", en: "Gaming", ar: "الألعاب" },
-  { key: "movies", en: "Movies", ar: "الأفلام" },
-  { key: "music", en: "Music", ar: "الموسيقى" },
-  { key: "anime", en: "Anime", ar: "الأنمي" },
-  { key: "sports", en: "Sports", ar: "الرياضة" },
-  { key: "reading", en: "Reading", ar: "القراءة" },
-  { key: "photography", en: "Photography", ar: "التصوير" },
-  { key: "fitness", en: "Fitness", ar: "اللياقة" },
-  { key: "tech", en: "Technology", ar: "التقنية" },
-  { key: "art", en: "Art", ar: "الفن" },
-  { key: "culture", en: "Culture", ar: "الثقافة" },
-  { key: "history", en: "History", ar: "التاريخ" },
-  { key: "fashion", en: "Fashion", ar: "الموضة" },
-  { key: "pets", en: "Pets", ar: "الحيوانات الأليفة" },
+  { key: "kpop", en: "K-pop", ar: "كيبوب", id: "K-pop" },
+  { key: "kdrama", en: "K-drama", ar: "دراما كورية", id: "K-drama" },
+  { key: "cooking", en: "Cooking", ar: "الطبخ", id: "Memasak" },
+  { key: "travel", en: "Travel", ar: "السفر", id: "Jalan-jalan" },
+  { key: "gaming", en: "Gaming", ar: "الألعاب", id: "Gim" },
+  { key: "movies", en: "Movies", ar: "الأفلام", id: "Film" },
+  { key: "music", en: "Music", ar: "الموسيقى", id: "Musik" },
+  { key: "anime", en: "Anime", ar: "الأنمي", id: "Anime" },
+  { key: "sports", en: "Sports", ar: "الرياضة", id: "Olahraga" },
+  { key: "reading", en: "Reading", ar: "القراءة", id: "Membaca" },
+  { key: "photography", en: "Photography", ar: "التصوير", id: "Fotografi" },
+  { key: "fitness", en: "Fitness", ar: "اللياقة", id: "Kebugaran" },
+  { key: "tech", en: "Technology", ar: "التقنية", id: "Teknologi" },
+  { key: "art", en: "Art", ar: "الفن", id: "Seni" },
+  { key: "culture", en: "Culture", ar: "الثقافة", id: "Budaya" },
+  { key: "history", en: "History", ar: "التاريخ", id: "Sejarah" },
+  { key: "fashion", en: "Fashion", ar: "الموضة", id: "Mode" },
+  { key: "pets", en: "Pets", ar: "الحيوانات الأليفة", id: "Hewan peliharaan" },
 ];
 
-export const interestLabel = (key: string, lang: "en" | "ar"): string =>
+export const interestLabel = (key: string, lang: "en" | "ar" | "id"): string =>
   EXCHANGE_INTERESTS.find((i) => i.key === key)?.[lang] ?? key;
 
 export const EXCHANGE_MIN_AGE = 16;
@@ -79,18 +81,19 @@ export interface GoalOption {
   key: string;
   en: string;
   ar: string;
+  id: string;
 }
 
 export const EXCHANGE_GOALS: GoalOption[] = [
-  { key: "study_partner", en: "Study partner", ar: "شريك دراسة" },
-  { key: "culture_friend", en: "Culture friend", ar: "صديق ثقافي" },
-  { key: "topik_prep", en: "TOPIK prep", ar: "تحضير اختبار TOPIK" },
-  { key: "native_practice", en: "Practice with a native speaker", ar: "ممارسة مع متحدث أصلي" },
-  { key: "casual_chat", en: "Casual chat", ar: "دردشة ودّية" },
-  { key: "travel_prep", en: "Travel prep", ar: "تحضير للسفر" },
+  { key: "study_partner", en: "Study partner", ar: "شريك دراسة", id: "Teman belajar" },
+  { key: "culture_friend", en: "Culture friend", ar: "صديق ثقافي", id: "Teman budaya" },
+  { key: "topik_prep", en: "TOPIK prep", ar: "تحضير اختبار TOPIK", id: "Persiapan TOPIK" },
+  { key: "native_practice", en: "Practice with a native speaker", ar: "ممارسة مع متحدث أصلي", id: "Berlatih dengan penutur asli" },
+  { key: "casual_chat", en: "Casual chat", ar: "دردشة ودّية", id: "Obrolan santai" },
+  { key: "travel_prep", en: "Travel prep", ar: "تحضير للسفر", id: "Persiapan jalan-jalan" },
 ];
 
-export const goalLabel = (key: string, lang: "en" | "ar"): string =>
+export const goalLabel = (key: string, lang: "en" | "ar" | "id"): string =>
   EXCHANGE_GOALS.find((g) => g.key === key)?.[lang] ?? key;
 
 export const EXCHANGE_MAX_GOALS = 3;
@@ -117,53 +120,57 @@ export interface GenderOption {
   key: string;
   en: string;
   ar: string;
+  id: string;
 }
 
 export const EXCHANGE_GENDERS: GenderOption[] = [
-  { key: "male", en: "Male", ar: "ذكر" },
-  { key: "female", en: "Female", ar: "أنثى" },
+  { key: "male", en: "Male", ar: "ذكر", id: "Pria" },
+  { key: "female", en: "Female", ar: "أنثى", id: "Wanita" },
 ];
 
 export const EXCHANGE_LOOKING_FOR_GENDERS: GenderOption[] = [
-  { key: "male", en: "Male", ar: "ذكر" },
-  { key: "female", en: "Female", ar: "أنثى" },
-  { key: "any", en: "Either", ar: "الاثنان" },
+  { key: "male", en: "Male", ar: "ذكر", id: "Pria" },
+  { key: "female", en: "Female", ar: "أنثى", id: "Wanita" },
+  { key: "any", en: "Either", ar: "الاثنان", id: "Keduanya" },
 ];
 
-export const genderLabel = (key: string | null | undefined, lang: "en" | "ar"): string =>
+export const genderLabel = (key: string | null | undefined, lang: "en" | "ar" | "id"): string =>
   EXCHANGE_GENDERS.find((g) => g.key === key)?.[lang] ?? (key ?? "");
 
-export const lookingForGenderLabel = (key: string, lang: "en" | "ar"): string =>
+export const lookingForGenderLabel = (key: string, lang: "en" | "ar" | "id"): string =>
   EXCHANGE_LOOKING_FOR_GENDERS.find((g) => g.key === key)?.[lang] ?? key;
 
 /** Days and time-of-day buckets used to build an availability slot token
  *  ("Monday:evening"). Day names in English/Arabic mirror MySchedulePage's
  *  DAY_NAMES_EN/DAY_NAMES_AR so a day reads the same everywhere in the app. */
 export const EXCHANGE_DAYS = [
-  { en: "Sunday", ar: "الأحد" },
-  { en: "Monday", ar: "الإثنين" },
-  { en: "Tuesday", ar: "الثلاثاء" },
-  { en: "Wednesday", ar: "الأربعاء" },
-  { en: "Thursday", ar: "الخميس" },
-  { en: "Friday", ar: "الجمعة" },
-  { en: "Saturday", ar: "السبت" },
+  { en: "Sunday", ar: "الأحد", id: "Minggu" },
+  { en: "Monday", ar: "الإثنين", id: "Senin" },
+  { en: "Tuesday", ar: "الثلاثاء", id: "Selasa" },
+  { en: "Wednesday", ar: "الأربعاء", id: "Rabu" },
+  { en: "Thursday", ar: "الخميس", id: "Kamis" },
+  { en: "Friday", ar: "الجمعة", id: "Jumat" },
+  { en: "Saturday", ar: "السبت", id: "Sabtu" },
 ];
 
-export const EXCHANGE_TIME_BUCKETS: { key: string; en: string; ar: string }[] = [
-  { key: "morning", en: "Morning", ar: "صباحًا" },
-  { key: "afternoon", en: "Afternoon", ar: "ظهرًا" },
-  { key: "evening", en: "Evening", ar: "مساءً" },
-  { key: "night", en: "Night", ar: "ليلًا" },
+export const EXCHANGE_TIME_BUCKETS: { key: string; en: string; ar: string; id: string }[] = [
+  { key: "morning", en: "Morning", ar: "صباحًا", id: "Pagi" },
+  { key: "afternoon", en: "Afternoon", ar: "ظهرًا", id: "Siang" },
+  { key: "evening", en: "Evening", ar: "مساءً", id: "Sore" },
+  { key: "night", en: "Night", ar: "ليلًا", id: "Malam" },
 ];
 
-/** "Monday:evening" -> "Monday evenings" / "الإثنين مساءً". Unknown or
- *  malformed tokens fall back to the raw string rather than throwing. */
-export function formatAvailabilitySlot(token: string, lang: "en" | "ar"): string {
+/** "Monday:evening" -> "Monday evenings" / "الإثنين مساءً" / "Senin sore".
+ *  Unknown or malformed tokens fall back to the raw string rather than
+ *  throwing. */
+export function formatAvailabilitySlot(token: string, lang: "en" | "ar" | "id"): string {
   const [dayEn, bucketKey] = token.split(":");
   const day = EXCHANGE_DAYS.find((d) => d.en === dayEn);
   const bucket = EXCHANGE_TIME_BUCKETS.find((b) => b.key === bucketKey);
   if (!day || !bucket) return token;
-  return lang === "ar" ? `${day.ar} ${bucket.ar}` : `${day.en} ${bucket.en}`;
+  if (lang === "ar") return `${day.ar} ${bucket.ar}`;
+  if (lang === "id") return `${day.id} ${bucket.id}`;
+  return `${day.en} ${bucket.en}`;
 }
 
 /** Short, friendly timezone label ("Bangkok", "Cairo") for display next to an
@@ -207,11 +214,11 @@ export const avatarStyleFromValue = (v: string | null | undefined) => {
   return ALL_AVATAR_DEFS.find((a) => a.key === key) ?? null;
 };
 
-export const REPORT_REASONS: { key: string; en: string; ar: string }[] = [
-  { key: "harassment", en: "Harassment or abuse", ar: "مضايقة أو إساءة" },
-  { key: "inappropriate", en: "Inappropriate content", ar: "محتوى غير لائق" },
-  { key: "fake", en: "Fake profile", ar: "حساب وهمي" },
-  { key: "spam", en: "Spam or scam", ar: "رسائل مزعجة أو احتيال" },
-  { key: "underage", en: "Appears underage", ar: "يبدو قاصرًا" },
-  { key: "other", en: "Other", ar: "سبب آخر" },
+export const REPORT_REASONS: { key: string; en: string; ar: string; id: string }[] = [
+  { key: "harassment", en: "Harassment or abuse", ar: "مضايقة أو إساءة", id: "Pelecehan atau penyalahgunaan" },
+  { key: "inappropriate", en: "Inappropriate content", ar: "محتوى غير لائق", id: "Konten tidak pantas" },
+  { key: "fake", en: "Fake profile", ar: "حساب وهمي", id: "Profil palsu" },
+  { key: "spam", en: "Spam or scam", ar: "رسائل مزعجة أو احتيال", id: "Spam atau penipuan" },
+  { key: "underage", en: "Appears underage", ar: "يبدو قاصرًا", id: "Tampak di bawah umur" },
+  { key: "other", en: "Other", ar: "سبب آخر", id: "Lainnya" },
 ];
