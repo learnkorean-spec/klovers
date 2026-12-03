@@ -12,14 +12,15 @@ const NotFound = () => {
   const location = useLocation();
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   const QUICK_LINKS = [
-    { href: "/", label: isAr ? "الرئيسية" : "Home", icon: Home, desc: isAr ? "العودة للبداية" : "Back to the start" },
-    { href: "/free-trial", label: isAr ? "حصة مجانية" : "Free Trial", icon: BookOpen, desc: isAr ? "احجز حصة مجانية" : "Book a free class", badge: isAr ? "مجاني" : "Free" },
-    { href: "/games", label: isAr ? "ألعاب مجانية" : "Free Games", icon: Gamepad2, desc: isAr ? "العب بدون تسجيل" : "Play without logging in" },
-    { href: "/placement-test", label: isAr ? "اختبار المستوى" : "Placement Test", icon: BookOpen, desc: isAr ? "اعرف مستواك" : "Find your level" },
-    { href: "/pricing", label: isAr ? "الأسعار" : "Pricing", icon: FileText, desc: isAr ? "الخطط والأسعار" : "See plans & costs" },
-    { href: "/faq", label: isAr ? "الأسئلة الشائعة" : "FAQ", icon: HelpCircle, desc: isAr ? "أسئلة شائعة" : "Common questions" },
+    { href: "/", label: isAr ? "الرئيسية" : isId ? "Beranda" : "Home", icon: Home, desc: isAr ? "العودة للبداية" : isId ? "Kembali ke awal" : "Back to the start" },
+    { href: "/free-trial", label: isAr ? "حصة مجانية" : isId ? "Kelas Percobaan" : "Free Trial", icon: BookOpen, desc: isAr ? "احجز حصة مجانية" : isId ? "Pesan kelas percobaan gratis" : "Book a free class", badge: isAr ? "مجاني" : isId ? "Gratis" : "Free" },
+    { href: "/games", label: isAr ? "ألعاب مجانية" : isId ? "Permainan Gratis" : "Free Games", icon: Gamepad2, desc: isAr ? "العب بدون تسجيل" : isId ? "Main tanpa perlu mendaftar" : "Play without logging in" },
+    { href: "/placement-test", label: isAr ? "اختبار المستوى" : isId ? "Tes Penempatan" : "Placement Test", icon: BookOpen, desc: isAr ? "اعرف مستواك" : isId ? "Temukan levelmu" : "Find your level" },
+    { href: "/pricing", label: isAr ? "الأسعار" : isId ? "Harga" : "Pricing", icon: FileText, desc: isAr ? "الخطط والأسعار" : isId ? "Lihat paket dan harga" : "See plans & costs" },
+    { href: "/faq", label: isAr ? "الأسئلة الشائعة" : isId ? "FAQ" : "FAQ", icon: HelpCircle, desc: isAr ? "أسئلة شائعة" : isId ? "Pertanyaan umum" : "Common questions" },
   ];
 
   useEffect(() => {
@@ -47,10 +48,10 @@ const NotFound = () => {
                 </span>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">{isAr ? "잠깐!: \"انتظر!\" بالكورية" : "잠깐!: \"Wait!\" in Korean"}</p>
-            <h1 className="text-3xl font-extrabold text-foreground">{isAr ? "الصفحة غير موجودة" : "Page not found"}</h1>
+            <p className="text-xs text-muted-foreground">{isAr ? "잠깐!: \"انتظر!\" بالكورية" : isId ? "잠깐!: \"Tunggu!\" dalam bahasa Korea" : "잠깐!: \"Wait!\" in Korean"}</p>
+            <h1 className="text-3xl font-extrabold text-foreground">{isAr ? "الصفحة غير موجودة" : isId ? "Halaman tidak ditemukan" : "Page not found"}</h1>
             <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-              {isAr ? "هذه الصفحة غير موجودة أو تم نقلها. إليك بعض الأماكن التي قد تبحث عنها:" : "This page doesn't exist or has been moved. Here are some places you might be looking for:"}
+              {isAr ? "هذه الصفحة غير موجودة أو تم نقلها. إليك بعض الأماكن التي قد تبحث عنها:" : isId ? "Halaman ini tidak ada atau sudah dipindahkan. Berikut beberapa tempat yang mungkin kamu cari:" : "This page doesn't exist or has been moved. Here are some places you might be looking for:"}
             </p>
           </div>
 
@@ -79,7 +80,7 @@ const NotFound = () => {
           </div>
 
           <Button asChild size="lg" className="gap-2">
-            <Link to="/"><Home className="h-4 w-4" /> {isAr ? "العودة للرئيسية" : "Back to Home"}</Link>
+            <Link to="/"><Home className="h-4 w-4" /> {isAr ? "العودة للرئيسية" : isId ? "Kembali ke Beranda" : "Back to Home"}</Link>
           </Button>
 
         </div>
