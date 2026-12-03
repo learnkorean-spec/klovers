@@ -12,7 +12,15 @@ import { KlobiFigure, Ko, num } from "./shared";
  * collected, and one soft next step. If stops are still unvisited it points at
  * the next one; once all six are seen it points at the real thing — a class.
  */
-export default function JourneyMilestone({ isAr, onGoToStage }: { isAr: boolean; onGoToStage: (id: StageId) => void }) {
+export default function JourneyMilestone({
+  isAr,
+  isId = false,
+  onGoToStage,
+}: {
+  isAr: boolean;
+  isId?: boolean;
+  onGoToStage: (id: StageId) => void;
+}) {
   const p = useJourneyProgress();
   const nextStage = useMemo(() => STAGES.find((s) => !p.stopsSeen.includes(s.id)), [p.stopsSeen]);
   const recent = p.words.slice(-6).reverse();
@@ -30,22 +38,36 @@ export default function JourneyMilestone({ isAr, onGoToStage }: { isAr: boolean;
             <div className="flex-1">
               <h2 id="milestone-title" className="font-display text-2xl font-extrabold sm:text-3xl">
                 {nextStage
-                  ? isAr ? "الرحلة مستمرة" : "Your journey continues"
+                  ? isAr
+                    ? "الرحلة مستمرة"
+                    : isId
+                      ? "Perjalananmu terus berlanjut"
+                      : "Your journey continues"
                   : p.articlesRead.length === 0
-                    ? isAr ? "مرّت الرحلة بكل المحطات، والخطوة التالية اختيار قصة للبدء" : "You've passed every stop, pick a story to begin"
-                    : isAr ? "اكتملت زيارة كل محطات الرحلة!" : "You've visited every stop!"}
+                    ? isAr
+                      ? "مرّت الرحلة بكل المحطات، والخطوة التالية اختيار قصة للبدء"
+                      : isId
+                        ? "Kamu sudah melewati semua stasiun, saatnya pilih cerita untuk mulai"
+                        : "You've passed every stop, pick a story to begin"
+                    : isAr
+                      ? "اكتملت زيارة كل محطات الرحلة!"
+                      : isId
+                        ? "Kamu sudah mengunjungi semua stasiun!"
+                        : "You've visited every stop!"}
               </h2>
               <p className="mt-2 text-muted-foreground">
                 {isAr
                   ? `${num(p.articlesRead.length, true)} مقالة مكتملة · ${num(p.words.length, true)} كلمة في المجموعة · ${num(journeyXp(p), true)} نقطة`
-                  : `${p.articlesRead.length} articles finished · ${p.words.length} words collected · ${journeyXp(p)} XP`}
+                  : isId
+                    ? `${p.articlesRead.length} artikel selesai · ${p.words.length} kata terkumpul · ${journeyXp(p)} XP`
+                    : `${p.articlesRead.length} articles finished · ${p.words.length} words collected · ${journeyXp(p)} XP`}
               </p>
             </div>
           </div>
 
           {recent.length > 0 && (
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-foreground/70">{isAr ? "أحدث الكلمات" : "Your latest words"}</h3>
+              <h3 className="text-sm font-bold text-foreground/70">{isAr ? "أحدث الكلمات" : isId ? "Kata-kata terbarumu" : "Your latest words"}</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {recent.map((w) => (
                   <li key={w.ko} className="rounded-2xl border border-border bg-background px-3.5 py-2">
@@ -60,16 +82,16 @@ export default function JourneyMilestone({ isAr, onGoToStage }: { isAr: boolean;
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {nextStage && (
               <Button size="lg" className="h-12 rounded-full px-7 font-bold" onClick={() => onGoToStage(nextStage.id)}>
-                {isAr ? `متابعة الرحلة: ${nextStage.title.ar}` : `Continue: ${nextStage.title.en}`}
+                {isAr ? `متابعة الرحلة: ${nextStage.title.ar}` : isId ? `Lanjutkan: ${nextStage.title.en}` : `Continue: ${nextStage.title.en}`}
               </Button>
             )}
             <Button asChild size="lg" variant={nextStage ? "outline" : "default"} className="h-12 rounded-full border-foreground/30 px-7 font-bold">
               <Link to="/free-trial" onClick={() => trackJourney("course_cta_clicked", { cta: "milestone_free_trial" })}>
-                {isAr ? "بدء تعلّم الكورية مع مدرّس" : "Start learning Korean with a teacher"}
+                {isAr ? "بدء تعلّم الكورية مع مدرّس" : isId ? "Mulai belajar bahasa Korea dengan guru" : "Start learning Korean with a teacher"}
               </Link>
             </Button>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">{isAr ? "الحصة الأولى مجانية، دون بطاقة بنكية." : "Your first class is free, no card needed."}</p>
+          <p className="mt-3 text-xs text-muted-foreground">{isAr ? "الحصة الأولى مجانية، دون بطاقة بنكية." : isId ? "Kelas pertamamu gratis, tanpa kartu." : "Your first class is free, no card needed."}</p>
         </div>
       </div>
     </section>

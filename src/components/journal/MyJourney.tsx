@@ -9,20 +9,22 @@ import { trackJourney } from "@/lib/journeyAnalytics";
 import { Ko, num, type JournalPost } from "./shared";
 
 /** "How do you want to discover Korea?" — each choice jumps to a stage. */
-const CHOICES: { stage: StageId; ar: string; en: string; icon: Parameters<typeof KloverIcon>[0]["name"] }[] = [
-  { stage: "discover", ar: "الثقافة", en: "Culture", icon: "palace-blossoms" },
-  { stage: "drama", ar: "الدراما", en: "K-drama", icon: "game-headphones-music" },
-  { stage: "understand", ar: "الكلمات", en: "Words", icon: "flashcard-ga" },
-  { stage: "experience", ar: "الحياة اليومية", en: "Daily life", icon: "game-subway" },
-  { stage: "test", ar: "التحديات", en: "Challenges", icon: "game-checklist-pencil" },
+const CHOICES: { stage: StageId; ar: string; en: string; id: string; icon: Parameters<typeof KloverIcon>[0]["name"] }[] = [
+  { stage: "discover", ar: "الثقافة", en: "Culture", id: "Budaya", icon: "palace-blossoms" },
+  { stage: "drama", ar: "الدراما", en: "K-drama", id: "Drama Korea", icon: "game-headphones-music" },
+  { stage: "understand", ar: "الكلمات", en: "Words", id: "Kosakata", icon: "flashcard-ga" },
+  { stage: "experience", ar: "الحياة اليومية", en: "Daily life", id: "Kehidupan sehari-hari", icon: "game-subway" },
+  { stage: "test", ar: "التحديات", en: "Challenges", id: "Tantangan", icon: "game-checklist-pencil" },
 ];
 
 export default function MyJourney({
   isAr,
+  isId = false,
   posts,
   onGoToStage,
 }: {
   isAr: boolean;
+  isId?: boolean;
   posts: JournalPost[];
   onGoToStage: (id: StageId) => void;
 }) {
@@ -59,7 +61,7 @@ export default function MyJourney({
                 <Ko className="font-medium text-ivory/70">나의 한국 여행</Ko>
               </p>
               <h2 id="my-journey-title" className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
-                {isAr ? "رحلتي في كوريا" : "My Korea journey"}
+                {isAr ? "رحلتي في كوريا" : isId ? "Perjalanan Korea-ku" : "My Korea journey"}
               </h2>
 
               <div className="mt-6 flex items-end gap-3">
@@ -67,7 +69,7 @@ export default function MyJourney({
                   {num(readHere, isAr)}
                   <span className="text-2xl text-ivory/60"> / {num(total, isAr)}</span>
                 </p>
-                <p className="pb-1 text-sm text-ivory/80">{isAr ? "محطة مكتشفة" : "stops discovered"}</p>
+                <p className="pb-1 text-sm text-ivory/80">{isAr ? "محطة مكتشفة" : isId ? "stasiun ditemukan" : "stops discovered"}</p>
               </div>
               <div
                 className="mt-4 h-2.5 overflow-hidden rounded-full bg-ivory/15"
@@ -75,16 +77,16 @@ export default function MyJourney({
                 aria-valuemin={0}
                 aria-valuemax={total}
                 aria-valuenow={readHere}
-                aria-label={isAr ? "التقدّم في الرحلة" : "Your journey progress"}
+                aria-label={isAr ? "التقدّم في الرحلة" : isId ? "Kemajuan perjalananmu" : "Your journey progress"}
               >
                 <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${Math.max(pct, readHere ? 2 : 0)}%` }} />
               </div>
 
               <dl className="mt-6 grid grid-cols-3 gap-3">
                 {[
-                  { icon: Languages, v: progress.words.length, l: isAr ? "كلمة محفوظة" : "words saved" },
-                  { icon: CheckCircle2, v: progress.quizzes.length, l: isAr ? "إجابة صحيحة" : "right answers" },
-                  { icon: Sparkles, v: xp, l: isAr ? "نقاط الرحلة" : "journey XP" },
+                  { icon: Languages, v: progress.words.length, l: isAr ? "كلمة محفوظة" : isId ? "kata tersimpan" : "words saved" },
+                  { icon: CheckCircle2, v: progress.quizzes.length, l: isAr ? "إجابة صحيحة" : isId ? "jawaban benar" : "right answers" },
+                  { icon: Sparkles, v: xp, l: isAr ? "نقاط الرحلة" : isId ? "XP perjalanan" : "journey XP" },
                 ].map(({ icon: Icon, v, l }) => (
                   <div key={l} className="rounded-2xl bg-ivory/[0.07] p-3">
                     <dt className="flex items-center gap-1 text-[11px] font-semibold text-ivory/70">
@@ -97,8 +99,16 @@ export default function MyJourney({
               </dl>
               <p className="mt-3 text-xs text-ivory/60">
                 {readHere === 0
-                  ? isAr ? "كل مقال مكتمل محطة جديدة. التقدّم محفوظ على هذا الجهاز." : "Every article you finish is a new stop. Progress is saved on this device."
-                  : isAr ? "التقدّم محفوظ على هذا الجهاز." : "Your progress is saved on this device."}
+                  ? isAr
+                    ? "كل مقال مكتمل محطة جديدة. التقدّم محفوظ على هذا الجهاز."
+                    : isId
+                      ? "Setiap artikel yang kamu selesaikan adalah stasiun baru. Kemajuan disimpan di perangkat ini."
+                      : "Every article you finish is a new stop. Progress is saved on this device."
+                  : isAr
+                    ? "التقدّم محفوظ على هذا الجهاز."
+                    : isId
+                      ? "Kemajuanmu disimpan di perangkat ini."
+                      : "Your progress is saved on this device."}
               </p>
             </div>
 
@@ -106,7 +116,11 @@ export default function MyJourney({
             <div className="flex flex-col gap-6">
               <div>
                 <h3 className="text-sm font-bold text-ivory/80">
-                  {isAr ? `الوجهات · ${num(found, isAr)} من ${num(destinations.length, isAr)}` : `Destinations · ${found} of ${destinations.length}`}
+                  {isAr
+                    ? `الوجهات · ${num(found, isAr)} من ${num(destinations.length, isAr)}`
+                    : isId
+                      ? `Destinasi · ${found} dari ${destinations.length}`
+                      : `Destinations · ${found} of ${destinations.length}`}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {destinations.map((d) => (
@@ -119,15 +133,15 @@ export default function MyJourney({
                     >
                       <Ko className={cn("text-xs", d.found ? "text-charcoal/70" : "text-ivory/45")}>{d.ko}</Ko>
                       {d.label[isAr ? "ar" : "en"]}
-                      {d.found && <span className="sr-only">{isAr ? " (مكتشفة)" : " (discovered)"}</span>}
+                      {d.found && <span className="sr-only">{isAr ? " (مكتشفة)" : isId ? " (ditemukan)" : " (discovered)"}</span>}
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div className="rounded-3xl bg-card p-5 text-foreground">
-                <h3 className="font-display text-lg font-extrabold">{isAr ? "من أين يبدأ اكتشاف كوريا؟" : "How do you want to discover Korea?"}</h3>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={isAr ? "اختيار الطريق" : "Choose your path"}>
+                <h3 className="font-display text-lg font-extrabold">{isAr ? "من أين يبدأ اكتشاف كوريا؟" : isId ? "Dari mana kamu ingin menemukan Korea?" : "How do you want to discover Korea?"}</h3>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={isAr ? "اختيار الطريق" : isId ? "Pilih jalurmu" : "Choose your path"}>
                   {CHOICES.map((c) => {
                     const active = progress.path === c.stage;
                     return (
@@ -147,7 +161,7 @@ export default function MyJourney({
                         )}
                       >
                         <KloverIcon name={c.icon} className="h-8 w-8" />
-                        {isAr ? c.ar : c.en}
+                        {isAr ? c.ar : isId ? c.id : c.en}
                       </button>
                     );
                   })}
@@ -157,7 +171,7 @@ export default function MyJourney({
           </div>
 
           {/* ── The six stops, as a route ── */}
-          <nav aria-label={isAr ? "محطات الرحلة" : "Journey stops"} className="border-t border-ivory/10 px-4 py-5 sm:px-8">
+          <nav aria-label={isAr ? "محطات الرحلة" : isId ? "Stasiun perjalanan" : "Journey stops"} className="border-t border-ivory/10 px-4 py-5 sm:px-8">
             <ol className="relative grid grid-cols-6 gap-1">
               <span aria-hidden="true" className="absolute inset-x-[8%] top-5 border-t-2 border-dashed border-ivory/25" />
               {STAGES.map((s) => {

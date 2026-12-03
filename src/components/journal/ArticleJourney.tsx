@@ -16,7 +16,7 @@ import OptimizedImage from "@/components/OptimizedImage";
 import { cn } from "@/lib/utils";
 import { useSpeech } from "@/hooks/useSpeech";
 import { STAGE_BY_ID, type StageId } from "@/constants/blogJourney";
-import { HAS_HANGUL, LEVEL_LABEL, PURE_HANGUL, type ArticleLevel, type VocabItem } from "@/lib/articleVocab";
+import { HAS_HANGUL, LEVEL_LABEL, LEVEL_LABEL_ID, PURE_HANGUL, type ArticleLevel, type VocabItem } from "@/lib/articleVocab";
 import { journey, useJourneyProgress } from "@/lib/journeyProgress";
 import { trackJourney } from "@/lib/journeyAnalytics";
 import { CoverFallback, KlobiFigure, Ko, LearningMeta, learningFor, minutesLabel, num, useInView, wordsLabel } from "./shared";
@@ -31,34 +31,45 @@ export function ArticleLearningIntro({
   level,
   stage,
   isAr,
+  isId = false,
 }: {
   vocabCount: number;
   minutes: number | null;
   level: ArticleLevel;
   stage: StageId;
   isAr: boolean;
+  isId?: boolean;
 }) {
   const s = STAGE_BY_ID[stage];
   const items: string[] = [];
-  if (vocabCount) items.push(wordsLabel(vocabCount, isAr));
-  if (CULTURAL.includes(stage)) items.push(isAr ? "مفهوم ثقافي" : "a cultural insight");
+  if (vocabCount) items.push(wordsLabel(vocabCount, isAr, isId));
+  if (CULTURAL.includes(stage)) items.push(isAr ? "مفهوم ثقافي" : isId ? "satu wawasan budaya" : "a cultural insight");
   return (
-    <aside aria-label={isAr ? "ما يقدّمه المقال" : "What you'll learn"} className="mb-8 rounded-3xl border border-border bg-card p-5">
+    <aside
+      aria-label={isAr ? "ما يقدّمه المقال" : isId ? "Yang ditawarkan artikel ini" : "What you'll learn"}
+      className="mb-8 rounded-3xl border border-border bg-card p-5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to={`/blog#stage-${stage}`}
           className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-primary px-3 py-1 text-xs font-extrabold text-charcoal"
         >
-          {isAr ? `المحطة ${num(Number(s.num), true)} · ${s.title.ar}` : `Stop ${s.num} · ${s.title.en}`}
+          {isAr
+            ? `المحطة ${num(Number(s.num), true)} · ${s.title.ar}`
+            : isId
+              ? `Stasiun ${s.num} · ${s.title.en}`
+              : `Stop ${s.num} · ${s.title.en}`}
         </Link>
         <p className="text-xs font-semibold text-muted-foreground">
-          {minutes ? `${minutesLabel(minutes, isAr)} · ` : ""}
-          {LEVEL_LABEL[level][isAr ? "ar" : "en"]}
+          {minutes ? `${minutesLabel(minutes, isAr, isId)} · ` : ""}
+          {isAr ? LEVEL_LABEL[level].ar : isId ? LEVEL_LABEL_ID[level] : LEVEL_LABEL[level].en}
         </p>
       </div>
       {items.length > 0 && (
         <>
-          <p className="mt-4 text-sm font-bold text-foreground">{isAr ? "ما يقدّمه هذا المقال:" : "In this article you'll learn:"}</p>
+          <p className="mt-4 text-sm font-bold text-foreground">
+            {isAr ? "ما يقدّمه هذا المقال:" : isId ? "Yang ditawarkan artikel ini:" : "In this article you'll learn:"}
+          </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {items.map((i) => (
               <li key={i} className="rounded-full border border-border bg-background px-3 py-1 text-sm font-semibold">
@@ -70,7 +81,11 @@ export function ArticleLearningIntro({
       )}
       {vocabCount > 0 && (
         <p className="mt-3 text-xs text-muted-foreground">
-          {isAr ? "الضغط على أي كلمة كورية في المقال يعرض معناها ويتيح حفظها." : "Tap any Korean word in the article to see its meaning and save it."}
+          {isAr
+            ? "الضغط على أي كلمة كورية في المقال يعرض معناها ويتيح حفظها."
+            : isId
+              ? "Ketuk kata Korea mana pun di artikel untuk melihat artinya dan menyimpannya."
+              : "Tap any Korean word in the article to see its meaning and save it."}
         </p>
       )}
     </aside>
@@ -79,14 +94,14 @@ export function ArticleLearningIntro({
 
 /* ───────────────────────────── inline: <KoreanWord /> ───────────────────────────── */
 
-function SpeakButton({ text, isAr }: { text: string; isAr: boolean }) {
+function SpeakButton({ text, isAr, isId = false }: { text: string; isAr: boolean; isId?: boolean }) {
   const { speakKorean } = useSpeech();
   if (typeof window !== "undefined" && !("speechSynthesis" in window) && typeof Audio === "undefined") return null;
   return (
     <button
       type="button"
       onClick={() => speakKorean(text, { rate: 0.85 })}
-      aria-label={isAr ? `الاستماع: ${text}` : `Listen: ${text}`}
+      aria-label={isAr ? `الاستماع: ${text}` : isId ? `Dengarkan: ${text}` : `Listen: ${text}`}
       className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Volume2 className="h-5 w-5" aria-hidden="true" />
@@ -100,7 +115,7 @@ function SpeakButton({ text, isAr }: { text: string; isAr: boolean }) {
  * the lessons use; hidden where unsupported), save. Keyboard and screen
  * readers get it through Radix Popover.
  */
-export function KoreanWord({ item, from, isAr, children }: { item: VocabItem; from: string; isAr: boolean; children?: ReactNode }) {
+export function KoreanWord({ item, from, isAr, isId = false, children }: { item: VocabItem; from: string; isAr: boolean; isId?: boolean; children?: ReactNode }) {
   const { words } = useJourneyProgress();
   const saved = words.some((w) => w.ko === item.ko);
   return (
@@ -120,7 +135,7 @@ export function KoreanWord({ item, from, isAr, children }: { item: VocabItem; fr
         {item.rom && !isAr && <p className="mt-1 text-sm text-muted-foreground">{item.rom}</p>}
         {item.meaning && <p className="mt-2 text-base font-semibold leading-snug">{item.meaning}</p>}
         <div className="mt-4 flex items-center gap-2">
-          <SpeakButton text={item.ko} isAr={isAr} />
+          <SpeakButton text={item.ko} isAr={isAr} isId={isId} />
           <button
             type="button"
             disabled={saved}
@@ -133,7 +148,13 @@ export function KoreanWord({ item, from, isAr, children }: { item: VocabItem; fr
             )}
           >
             {saved ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
-            {saved ? (isAr ? "في المجموعة" : "Saved") : isAr ? "حفظ الكلمة" : "Save word"}
+            {saved
+              ? (isAr ? "في المجموعة" : isId ? "Sudah tersimpan" : "Saved")
+              : isAr
+                ? "حفظ الكلمة"
+                : isId
+                  ? "Simpan kata"
+                  : "Save word"}
           </button>
         </div>
       </PopoverContent>
@@ -178,14 +199,14 @@ const HAS_ARABIC = /[؀-ۿ]/;
  *
  * Everything else renders exactly as before.
  */
-export function koreanWordComponents(vocab: VocabItem[], from: string, isAr: boolean) {
+export function koreanWordComponents(vocab: VocabItem[], from: string, isAr: boolean, isId = false) {
   const byKo = new Map(vocab.map((v) => [v.ko, v]));
   // Only words the article itself glosses: a tap that reveals no meaning
   // teaches nothing, so unglossed bold Hangul stays plain bold.
   const wrap = (children: ReactNode) => {
     const t = textOf(children)?.trim();
     const item = t && PURE_HANGUL.test(t) ? byKo.get(t) : undefined;
-    return item?.meaning ? <KoreanWord item={item} from={from} isAr={isAr} /> : null;
+    return item?.meaning ? <KoreanWord item={item} from={from} isAr={isAr} isId={isId} /> : null;
   };
   return {
     strong: ({ children, node: _node, ...props }: { children?: ReactNode; node?: unknown }) =>
@@ -214,11 +235,13 @@ export function ArticleLearnedToday({
   vocab,
   slug,
   isAr,
+  isId = false,
   hasNextStop,
 }: {
   vocab: VocabItem[];
   slug: string;
   isAr: boolean;
+  isId?: boolean;
   hasNextStop: boolean;
 }) {
   const { words } = useJourneyProgress();
@@ -235,9 +258,11 @@ export function ArticleLearnedToday({
         </div>
         <div>
           <p className="text-xs font-bold text-primary">
-            {isAr ? "قراءة ← تعلّم ← جمع" : "Read → Learn → Collect"}
+            {isAr ? "قراءة ← تعلّم ← جمع" : isId ? "Baca → Pelajari → Kumpulkan" : "Read → Learn → Collect"}
           </p>
-          <h2 id="learned-today" className="font-display text-2xl font-extrabold">{isAr ? "حصيلة اليوم" : "Today you learned"}</h2>
+          <h2 id="learned-today" className="font-display text-2xl font-extrabold">
+            {isAr ? "حصيلة اليوم" : isId ? "Yang kamu pelajari hari ini" : "Today you learned"}
+          </h2>
         </div>
       </div>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -249,7 +274,13 @@ export function ArticleLearnedToday({
         ))}
       </ul>
       <p className="sr-only" aria-live="polite">
-        {justSaved ? (isAr ? `تم حفظ ${justSaved} كلمة` : `${justSaved} words saved`) : ""}
+        {justSaved
+          ? isAr
+            ? `تم حفظ ${justSaved} كلمة`
+            : isId
+              ? `${justSaved} kata tersimpan`
+              : `${justSaved} words saved`
+          : ""}
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button
@@ -263,10 +294,20 @@ export function ArticleLearnedToday({
           }}
         >
           {allSaved ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
-          {allSaved ? (isAr ? "الكلمات في المجموعة" : "Words saved") : isAr ? "حفظ الكلمات" : "Save the words"}
+          {allSaved
+            ? isAr
+              ? "الكلمات في المجموعة"
+              : isId
+                ? "Kata-kata tersimpan"
+                : "Words saved"
+            : isAr
+              ? "حفظ الكلمات"
+              : isId
+                ? "Simpan kata-kata"
+                : "Save the words"}
         </Button>
         <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-ivory/30 bg-transparent px-6 font-bold text-ivory hover:bg-ivory/10 hover:text-ivory">
-          <Link to="/blog#stage-test">{isAr ? "اختبار الذات" : "Test yourself"}</Link>
+          <Link to="/blog#stage-test">{isAr ? "اختبار الذات" : isId ? "Uji diri sendiri" : "Test yourself"}</Link>
         </Button>
         {hasNextStop && (
           <Button
@@ -275,7 +316,7 @@ export function ArticleLearnedToday({
             className="h-12 rounded-full border-ivory/30 bg-transparent px-6 font-bold text-ivory hover:bg-ivory/10 hover:text-ivory"
             onClick={() => document.getElementById("next-stop")?.scrollIntoView({ behavior: "smooth", block: "start" })}
           >
-            {isAr ? "المحطة التالية" : "Next stop"}
+            {isAr ? "المحطة التالية" : isId ? "Stasiun berikutnya" : "Next stop"}
           </Button>
         )}
       </div>
@@ -294,7 +335,7 @@ export interface NextStopPost {
   hero_alt: string;
 }
 
-export function NextStop({ post, isAr, fromSlug }: { post: NextStopPost; isAr: boolean; fromSlug: string }) {
+export function NextStop({ post, isAr, isId = false, fromSlug }: { post: NextStopPost; isAr: boolean; isId?: boolean; fromSlug: string }) {
   const learning = learningFor(post);
   const { articlesRead } = useJourneyProgress();
   const stage = STAGE_BY_ID[learning.stage];
@@ -302,7 +343,7 @@ export function NextStop({ post, isAr, fromSlug }: { post: NextStopPost; isAr: b
     <div id="next-stop" className="scroll-mt-24">
       <h2 className="mb-4 flex items-center gap-3 font-display text-2xl font-extrabold text-foreground">
         <KlobiFigure pose="wave" className="h-12 w-auto" />
-        {isAr ? "المحطة القادمة" : "Your next stop"}
+        {isAr ? "المحطة القادمة" : isId ? "Stasiun berikutnya" : "Your next stop"}
       </h2>
       <Link
         to={`/blog/${post.slug}`}
@@ -312,13 +353,17 @@ export function NextStop({ post, isAr, fromSlug }: { post: NextStopPost; isAr: b
         <OptimizedImage src={post.hero_image} alt={post.hero_alt || post.title} variant="card" sizes="(max-width: 640px) 100vw, 320px" className="!rounded-none sm:!aspect-auto sm:h-full" fallback={<CoverFallback stage={learning.stage} />} />
         <div className="flex flex-col gap-3 p-5 sm:p-6">
           <span className="w-fit rounded-full bg-primary px-3 py-1 text-xs font-extrabold text-charcoal">
-            {isAr ? `المحطة ${num(Number(stage.num), true)} · ${stage.title.ar}` : `Stop ${stage.num} · ${stage.title.en}`}
+            {isAr
+              ? `المحطة ${num(Number(stage.num), true)} · ${stage.title.ar}`
+              : isId
+                ? `Stasiun ${stage.num} · ${stage.title.en}`
+                : `Stop ${stage.num} · ${stage.title.en}`}
           </span>
           <h3 className="text-xl font-bold leading-snug text-foreground">{post.title}</h3>
-          <LearningMeta learning={learning} isAr={isAr} className="text-sm" />
+          <LearningMeta learning={learning} isAr={isAr} isId={isId} className="text-sm" />
           <p className="text-sm text-muted-foreground line-clamp-2">{post.description}</p>
           <span className="mt-auto inline-flex h-11 w-fit items-center gap-2 rounded-full bg-charcoal px-5 text-sm font-bold text-ivory">
-            {isAr ? "متابعة الرحلة" : "Continue the journey"}
+            {isAr ? "متابعة الرحلة" : isId ? "Lanjutkan perjalanan" : "Continue the journey"}
             <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
           </span>
         </div>
@@ -326,7 +371,9 @@ export function NextStop({ post, isAr, fromSlug }: { post: NextStopPost; isAr: b
       <p className="mt-3 text-sm text-muted-foreground">
         {isAr
           ? `اكتمل حتى الآن ${num(articlesRead.length, true)} ${articlesRead.length >= 3 && articlesRead.length <= 10 ? "محطات" : "محطة"} في هذه الرحلة.`
-          : `You've completed ${articlesRead.length} stop${articlesRead.length === 1 ? "" : "s"} on your journey so far.`}
+          : isId
+            ? `Kamu telah menyelesaikan ${articlesRead.length} stasiun dalam perjalanan ini sejauh ini.`
+            : `You've completed ${articlesRead.length} stop${articlesRead.length === 1 ? "" : "s"} on your journey so far.`}
       </p>
     </div>
   );
@@ -351,5 +398,5 @@ export function ArticleEndSentinel({ slug }: { slug: string }) {
   return <div ref={ref} aria-hidden="true" className="h-px" />;
 }
 
-export const useMemoVocabComponents = (vocab: VocabItem[], from: string, isAr: boolean) =>
-  useMemo(() => koreanWordComponents(vocab, from, isAr), [vocab, from, isAr]);
+export const useMemoVocabComponents = (vocab: VocabItem[], from: string, isAr: boolean, isId = false) =>
+  useMemo(() => koreanWordComponents(vocab, from, isAr, isId), [vocab, from, isAr, isId]);

@@ -51,12 +51,19 @@ const prefersReducedMotion = () =>
 const BlogPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   useSEO({
-    title: isAr ? "مجلة كلوفرز: كوريا واللغة الكورية" : "Klovers Journal: Discover Korea, Learn Korean",
+    title: isAr
+      ? "مجلة كلوفرز: كوريا واللغة الكورية"
+      : isId
+        ? "Jurnal Klovers: Temukan Korea, Belajar Bahasa Korea"
+        : "Klovers Journal: Discover Korea, Learn Korean",
     description: isAr
       ? "مقالات وكلمات وقصص وتجارب عن كوريا واللغة الكورية بالعربية، في رحلة من ست محطات مع كلوفرز."
-      : "Articles, words, stories and experiences about Korea and the Korean language: a six-stop journey with Klovers.",
+      : isId
+        ? "Artikel, kata, cerita dan pengalaman tentang Korea dan bahasa Korea: perjalanan enam stasiun bersama Klovers."
+        : "Articles, words, stories and experiences about Korea and the Korean language: a six-stop journey with Klovers.",
     canonical: "https://kloversegy.com/blog",
   });
 
@@ -203,16 +210,25 @@ const BlogPage = () => {
         {fetchError ? (
           <div className="flex flex-col items-center justify-center space-y-4 px-4 pb-20 pt-32 text-center">
             <AlertTriangle className="h-10 w-10 text-destructive" aria-hidden="true" />
-            <h1 className="font-semibold text-foreground">{isAr ? "تعذّر تحميل المقالات" : "Couldn't load articles"}</h1>
-            <p className="max-w-xs text-sm text-muted-foreground">{isAr ? "حدث خطأ مؤقت في الاتصال. تُرجى إعادة المحاولة بعد قليل." : "A temporary connection problem. Please try again shortly."}</p>
+            <h1 className="font-semibold text-foreground">
+              {isAr ? "تعذّر تحميل المقالات" : isId ? "Artikel gagal dimuat" : "Couldn't load articles"}
+            </h1>
+            <p className="max-w-xs text-sm text-muted-foreground">
+              {isAr
+                ? "حدث خطأ مؤقت في الاتصال. تُرجى إعادة المحاولة بعد قليل."
+                : isId
+                  ? "Ada masalah koneksi sementara. Coba lagi sebentar lagi."
+                  : "A temporary connection problem. Please try again shortly."}
+            </p>
             <Button onClick={() => window.location.reload()} variant="outline">
-              {isAr ? "إعادة المحاولة" : "Try again"}
+              {isAr ? "إعادة المحاولة" : isId ? "Coba lagi" : "Try again"}
             </Button>
           </div>
         ) : (
           <>
             <JournalHero
               isAr={isAr}
+              isId={isId}
               featured={featured}
               totalPosts={posts.length}
               loading={loading}
@@ -220,37 +236,37 @@ const BlogPage = () => {
               onBrowse={() => scrollToId("all-articles")}
             />
 
-            <MyJourney isAr={isAr} posts={posts} onGoToStage={goToStage} />
+            <MyJourney isAr={isAr} isId={isId} posts={posts} onGoToStage={goToStage} />
 
             {/* 01 · Discover — photo mosaic: one lead, four compact. */}
-            <JourneyStage id="discover" isAr={isAr} count={byStage.discover.length} onSeeAll={seeAll}>
+            <JourneyStage id="discover" isAr={isAr} isId={isId} count={byStage.discover.length} onSeeAll={seeAll}>
               {discover.length > 0 && (
                 <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
                   <Reveal>
-                    <ArticleCard post={discover[0]} isAr={isAr} />
+                    <ArticleCard post={discover[0]} isAr={isAr} isId={isId} />
                   </Reveal>
                   <ul className="grid content-start gap-2">
                     {discover.slice(1).map((p, i) => (
                       <li key={p.id}>
                         <Reveal delay={i * 60}>
-                          <ArticleCard post={p} variant="compact" isAr={isAr} />
+                          <ArticleCard post={p} variant="compact" isAr={isAr} isId={isId} />
                         </Reveal>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
-              <EraStrip isAr={isAr} />
+              <EraStrip isAr={isAr} isId={isId} />
             </JourneyStage>
 
             {/* 02 · Understand — the untranslatable words, on Charcoal. */}
-            <JourneyStage id="understand" isAr={isAr} tone="dark" count={byStage.understand.length} onSeeAll={seeAll}>
-              <WordStories words={UNTRANSLATABLE} isAr={isAr} resolve={resolve} />
+            <JourneyStage id="understand" isAr={isAr} isId={isId} tone="dark" count={byStage.understand.length} onSeeAll={seeAll}>
+              <WordStories words={UNTRANSLATABLE} isAr={isAr} isId={isId} resolve={resolve} />
               {understand.length > 0 && (
                 <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {understand.map((p) => (
                     <li key={p.id}>
-                      <ArticleCard post={p} isAr={isAr} />
+                      <ArticleCard post={p} isAr={isAr} isId={isId} />
                     </li>
                   ))}
                 </ul>
@@ -258,13 +274,13 @@ const BlogPage = () => {
             </JourneyStage>
 
             {/* 03 · Experience — postcards from an ordinary day. */}
-            <JourneyStage id="experience" isAr={isAr} count={byStage.experience.length} onSeeAll={seeAll}>
+            <JourneyStage id="experience" isAr={isAr} isId={isId} count={byStage.experience.length} onSeeAll={seeAll}>
               {experience.length > 0 && (
                 <ul className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
                   {experience.map((p, i) => (
                     <li key={p.id} className={i % 2 ? "lg:mt-10" : ""}>
                       <Reveal delay={i * 60}>
-                        <ArticleCard post={p} variant="postcard" isAr={isAr} />
+                        <ArticleCard post={p} variant="postcard" isAr={isAr} isId={isId} />
                       </Reveal>
                     </li>
                   ))}
@@ -273,13 +289,13 @@ const BlogPage = () => {
             </JourneyStage>
 
             {/* 04 · Drama — scenes with subtitles, on Charcoal. */}
-            <JourneyStage id="drama" isAr={isAr} tone="dark" count={byStage.drama.length} onSeeAll={seeAll}>
-              <DramaLines lines={DRAMA_LINES} isAr={isAr} resolve={resolve} />
+            <JourneyStage id="drama" isAr={isAr} isId={isId} tone="dark" count={byStage.drama.length} onSeeAll={seeAll}>
+              <DramaLines lines={DRAMA_LINES} isAr={isAr} isId={isId} resolve={resolve} />
               {drama.length > 0 && (
                 <ul className="mt-8 grid gap-2 rounded-3xl bg-card p-2 md:grid-cols-3">
                   {drama.map((p) => (
                     <li key={p.id}>
-                      <ArticleCard post={p} variant="compact" isAr={isAr} />
+                      <ArticleCard post={p} variant="compact" isAr={isAr} isId={isId} />
                     </li>
                   ))}
                 </ul>
@@ -287,13 +303,13 @@ const BlogPage = () => {
             </JourneyStage>
 
             {/* 05 · Speak — a conversation. */}
-            <JourneyStage id="speak" isAr={isAr} tone="muted" count={byStage.speak.length} onSeeAll={seeAll}>
-              <SpeakPhrases phrases={SPEAK_PHRASES} isAr={isAr} resolve={resolve} />
+            <JourneyStage id="speak" isAr={isAr} isId={isId} tone="muted" count={byStage.speak.length} onSeeAll={seeAll}>
+              <SpeakPhrases phrases={SPEAK_PHRASES} isAr={isAr} isId={isId} resolve={resolve} />
               {speak.length > 0 && (
                 <ul className="mt-8 grid gap-2 rounded-3xl border border-border bg-background p-2 md:grid-cols-3">
                   {speak.map((p) => (
                     <li key={p.id}>
-                      <ArticleCard post={p} variant="compact" isAr={isAr} />
+                      <ArticleCard post={p} variant="compact" isAr={isAr} isId={isId} />
                     </li>
                   ))}
                 </ul>
@@ -301,16 +317,18 @@ const BlogPage = () => {
             </JourneyStage>
 
             {/* 06 · Test yourself — the quiz, with study guides beside it. */}
-            <JourneyStage id="test" isAr={isAr} count={byStage.test.length} onSeeAll={seeAll}>
+            <JourneyStage id="test" isAr={isAr} isId={isId} count={byStage.test.length} onSeeAll={seeAll}>
               <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-                <MiniQuiz questions={QUIZ} isAr={isAr} />
+                <MiniQuiz questions={QUIZ} isAr={isAr} isId={isId} />
                 {study.length > 0 && (
                   <div>
-                    <h3 className="mb-3 text-sm font-bold text-charcoal/70 dark:text-foreground/70">{isAr ? "استعداد للخطوة التالية" : "Ready for the next step"}</h3>
+                    <h3 className="mb-3 text-sm font-bold text-charcoal/70 dark:text-foreground/70">
+                      {isAr ? "استعداد للخطوة التالية" : isId ? "Siap untuk langkah berikutnya" : "Ready for the next step"}
+                    </h3>
                     <ul className="grid gap-2">
                       {study.map((p) => (
                         <li key={p.id}>
-                          <ArticleCard post={p} variant="compact" isAr={isAr} />
+                          <ArticleCard post={p} variant="compact" isAr={isAr} isId={isId} />
                         </li>
                       ))}
                     </ul>
@@ -319,9 +337,9 @@ const BlogPage = () => {
               </div>
             </JourneyStage>
 
-            <AllArticles posts={posts} loading={loading} isAr={isAr} filter={filter} onFilter={setFilter} />
+            <AllArticles posts={posts} loading={loading} isAr={isAr} isId={isId} filter={filter} onFilter={setFilter} />
 
-            <JourneyMilestone isAr={isAr} onGoToStage={goToStage} />
+            <JourneyMilestone isAr={isAr} isId={isId} onGoToStage={goToStage} />
 
             <FinalCTA />
           </>

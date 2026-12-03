@@ -133,6 +133,17 @@ export const STAGE_CATEGORY: Record<StageId, L> = {
   test: { ar: "الدراسة والاختبارات", en: "Study & TOPIK" },
 };
 
+/** Bahasa (Indonesian/Malay) labels. Kept separate from STAGE_CATEGORY so its
+ * `{ ar, en }` shape, used elsewhere as a simple lookup, is unchanged. */
+export const STAGE_CATEGORY_ID: Record<StageId, string> = {
+  discover: "Budaya & sejarah",
+  understand: "Bahasa",
+  experience: "Hidup di Korea",
+  drama: "Drama & K-pop Korea",
+  speak: "Bahasa Korea sehari-hari",
+  test: "Belajar & TOPIK",
+};
+
 export const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s])) as Record<StageId, JourneyStage>;
 
 /** First match wins. Order matters: legends before drama (dokkaebi-…-kdrama is folklore). */

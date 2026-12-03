@@ -14,8 +14,8 @@ import KloverIcon from "@/components/KloverIcon";
 import Korean from "@/components/Korean";
 import { cn } from "@/lib/utils";
 import { BLOG_LEARNING_META } from "@/constants/blogLearningMeta";
-import { STAGE_BY_ID, STAGE_CATEGORY, stageForSlug, type KlobiPose, type StageId } from "@/constants/blogJourney";
-import { articleLevel, baseSlug, LEVEL_LABEL, readingMinutes, type ArticleLevel } from "@/lib/articleVocab";
+import { STAGE_BY_ID, STAGE_CATEGORY, STAGE_CATEGORY_ID, stageForSlug, type KlobiPose, type StageId } from "@/constants/blogJourney";
+import { articleLevel, baseSlug, LEVEL_LABEL, LEVEL_LABEL_ID, readingMinutes, type ArticleLevel } from "@/lib/articleVocab";
 import { journey, useJourneyProgress } from "@/lib/journeyProgress";
 import { trackJourney } from "@/lib/journeyAnalytics";
 
@@ -171,21 +171,27 @@ export function arCount(n: number, one: string, two: string, few: string, many: 
   return n >= 3 && n <= 10 ? `${d} ${few}` : `${d} ${many}`;
 }
 
-export const minutesLabel = (m: number, isAr: boolean) =>
-  isAr ? arCount(m, "دقيقة", "دقيقتان", "دقائق", "دقيقة") : `${m} min`;
+export const minutesLabel = (m: number, isAr: boolean, isId = false) =>
+  isAr ? arCount(m, "دقيقة", "دقيقتان", "دقائق", "دقيقة") : isId ? `${m} menit` : `${m} min`;
 
-export const wordsLabel = (w: number, isAr: boolean) =>
-  isAr ? arCount(w, "كلمة كورية", "كلمتان كوريتان", "كلمات كورية", "كلمة كورية") : `${w} Korean word${w === 1 ? "" : "s"}`;
+export const wordsLabel = (w: number, isAr: boolean, isId = false) =>
+  isAr
+    ? arCount(w, "كلمة كورية", "كلمتان كوريتان", "كلمات كورية", "كلمة كورية")
+    : isId
+      ? `${w} kata Korea`
+      : `${w} Korean word${w === 1 ? "" : "s"}`;
 
 /** Compact indicators: time · level · words. Only what exists is shown. */
 export function LearningMeta({
   learning,
   isAr,
+  isId = false,
   tone = "light",
   className,
 }: {
   learning: PostLearning;
   isAr: boolean;
+  isId?: boolean;
   tone?: "light" | "dark";
   className?: string;
 }) {
@@ -195,24 +201,24 @@ export function LearningMeta({
       {learning.minutes && (
         <li className="inline-flex items-center gap-1">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-          {minutesLabel(learning.minutes, isAr)}
+          {minutesLabel(learning.minutes, isAr, isId)}
         </li>
       )}
       <li className="inline-flex items-center gap-1">
         <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", tone === "dark" ? "bg-primary" : "bg-foreground/60")} />
-        {LEVEL_LABEL[learning.level][isAr ? "ar" : "en"]}
+        {isAr ? LEVEL_LABEL[learning.level].ar : isId ? LEVEL_LABEL_ID[learning.level] : LEVEL_LABEL[learning.level].en}
       </li>
       {learning.words && (
         <li className="inline-flex items-center gap-1">
           <Languages className="h-3.5 w-3.5" aria-hidden="true" />
-          {wordsLabel(learning.words, isAr)}
+          {wordsLabel(learning.words, isAr, isId)}
         </li>
       )}
     </ul>
   );
 }
 
-export function CategoryChip({ stage, isAr, tone = "light" }: { stage: StageId; isAr: boolean; tone?: "light" | "dark" | "yellow" }) {
+export function CategoryChip({ stage, isAr, isId = false, tone = "light" }: { stage: StageId; isAr: boolean; isId?: boolean; tone?: "light" | "dark" | "yellow" }) {
   return (
     <span
       className={cn(
@@ -222,19 +228,27 @@ export function CategoryChip({ stage, isAr, tone = "light" }: { stage: StageId; 
         tone === "yellow" && "bg-primary text-charcoal",
       )}
     >
-      {STAGE_CATEGORY[stage][isAr ? "ar" : "en"]}
+      {isAr ? STAGE_CATEGORY[stage].ar : isId ? STAGE_CATEGORY_ID[stage] : STAGE_CATEGORY[stage].en}
     </span>
   );
 }
 
 /* ─────────────────────────────── Bookmark ─────────────────────────────── */
 
-export function BookmarkButton({ slug, title, isAr, className }: { slug: string; title: string; isAr: boolean; className?: string }) {
+export function BookmarkButton({ slug, title, isAr, isId = false, className }: { slug: string; title: string; isAr: boolean; isId?: boolean; className?: string }) {
   const { bookmarks } = useJourneyProgress();
   const on = bookmarks.includes(baseSlug(slug));
   const label = on
-    ? isAr ? `إزالة «${title}» من المحفوظات` : `Remove “${title}” from saved`
-    : isAr ? `حفظ «${title}» لوقت لاحق` : `Save “${title}” for later`;
+    ? isAr
+      ? `إزالة «${title}» من المحفوظات`
+      : isId
+        ? `Hapus "${title}" dari simpanan`
+        : `Remove “${title}” from saved`
+    : isAr
+      ? `حفظ «${title}» لوقت لاحق`
+      : isId
+        ? `Simpan "${title}" untuk nanti`
+        : `Save “${title}” for later`;
   return (
     <button
       type="button"
@@ -303,6 +317,7 @@ export function ArticleCard({
   post,
   variant = "standard",
   isAr,
+  isId = false,
   priority = false,
   headingLevel = 3,
   stacked = false,
@@ -311,6 +326,7 @@ export function ArticleCard({
   post: JournalPost;
   variant?: CardVariant;
   isAr: boolean;
+  isId?: boolean;
   priority?: boolean;
   headingLevel?: 2 | 3;
   /** featured only: image above text at every width (for narrow columns). */
@@ -324,7 +340,7 @@ export function ArticleCard({
   const onOpen = () => trackJourney("article_opened", { slug: post.slug, from: `card_${variant}` });
   const doneBadge = done && (
     <span className="inline-flex items-center gap-1 rounded-full bg-charcoal px-2 py-0.5 text-[11px] font-bold text-ivory">
-      <Check className="h-3 w-3 text-klovers-green" strokeWidth={3} aria-hidden="true" /> {isAr ? "تمت الزيارة" : "Visited"}
+      <Check className="h-3 w-3 text-klovers-green" strokeWidth={3} aria-hidden="true" /> {isAr ? "تمت الزيارة" : isId ? "Sudah dikunjungi" : "Visited"}
     </span>
   );
 
@@ -336,7 +352,7 @@ export function ArticleCard({
         </div>
         <div className="min-w-0 flex-1 py-0.5">
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
-            <CategoryChip stage={learning.stage} isAr={isAr} />
+            <CategoryChip stage={learning.stage} isAr={isAr} isId={isId} />
             {doneBadge}
           </div>
           <H className="text-[0.95rem] font-bold leading-snug text-foreground line-clamp-2">
@@ -344,7 +360,7 @@ export function ArticleCard({
               {post.title}
             </Link>
           </H>
-          <LearningMeta learning={learning} isAr={isAr} className="mt-1.5" />
+          <LearningMeta learning={learning} isAr={isAr} isId={isId} className="mt-1.5" />
         </div>
       </article>
     );
@@ -365,7 +381,7 @@ export function ArticleCard({
         />
         <div className="bg-charcoal p-4">
           <div className="mb-1.5 flex flex-wrap gap-1.5">
-            <CategoryChip stage={learning.stage} isAr={isAr} tone="dark" />
+            <CategoryChip stage={learning.stage} isAr={isAr} isId={isId} tone="dark" />
             {doneBadge}
           </div>
           <H className="font-display text-base font-bold leading-snug line-clamp-2">
@@ -373,18 +389,18 @@ export function ArticleCard({
               {post.title}
             </Link>
           </H>
-          <LearningMeta learning={learning} isAr={isAr} tone="dark" className="mt-2" />
+          <LearningMeta learning={learning} isAr={isAr} isId={isId} tone="dark" className="mt-2" />
         </div>
-        <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} className="absolute top-3 end-3 z-10" />
+        <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} isId={isId} className="absolute top-3 end-3 z-10" />
       </article>
     );
   }
 
   if (variant === "featured") {
     const outcome: string[] = [];
-    if (learning.words) outcome.push(wordsLabel(learning.words, isAr));
+    if (learning.words) outcome.push(wordsLabel(learning.words, isAr, isId));
     if (learning.stage === "discover" || learning.stage === "experience" || learning.stage === "understand")
-      outcome.push(isAr ? "مفهوم ثقافي واحد" : "1 cultural insight");
+      outcome.push(isAr ? "مفهوم ثقافي واحد" : isId ? "1 wawasan budaya" : "1 cultural insight");
     return (
       <article className={cn("group relative grid overflow-hidden rounded-[2rem] border border-border bg-card shadow-sm", !stacked && "lg:grid-cols-[1.25fr_1fr]", className)}>
         <div className="relative">
@@ -398,12 +414,12 @@ export function ArticleCard({
             className={cn("!aspect-[16/10] !rounded-none", !stacked && "lg:!aspect-auto lg:h-full")}
           />
           <span className="absolute top-4 start-4 rounded-full bg-primary px-3 py-1 text-xs font-extrabold text-charcoal shadow-sm">
-            {isAr ? "القصة المختارة" : "Featured story"}
+            {isAr ? "القصة المختارة" : isId ? "Kisah unggulan" : "Featured story"}
           </span>
         </div>
         <div className={cn("flex flex-col gap-4 p-6 sm:p-8", !stacked && "lg:p-10")}>
           <div className="flex flex-wrap items-center gap-2">
-            <CategoryChip stage={learning.stage} isAr={isAr} />
+            <CategoryChip stage={learning.stage} isAr={isAr} isId={isId} />
             {doneBadge}
           </div>
           <H className="font-display text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">
@@ -412,10 +428,10 @@ export function ArticleCard({
             </Link>
           </H>
           <p className="text-base leading-relaxed text-muted-foreground line-clamp-3">{post.description}</p>
-          <LearningMeta learning={learning} isAr={isAr} className="text-sm" />
+          <LearningMeta learning={learning} isAr={isAr} isId={isId} className="text-sm" />
           {outcome.length > 0 && (
             <div className="rounded-2xl bg-muted/70 p-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-foreground/70">{isAr ? "ما يقدّمه المقال" : "You'll learn"}</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-foreground/70">{isAr ? "ما يقدّمه المقال" : isId ? "Akan kamu pelajari" : "You'll learn"}</p>
               <ul className="flex flex-wrap gap-2">
                 {outcome.map((o) => (
                   <li key={o} className="rounded-full bg-card px-3 py-1 text-sm font-semibold text-foreground border border-border">
@@ -427,10 +443,10 @@ export function ArticleCard({
           )}
           <div className="mt-auto flex items-center justify-between gap-3 pt-2">
             <span className="inline-flex h-11 items-center gap-2 rounded-full bg-charcoal px-5 text-sm font-bold text-ivory transition-colors group-hover:bg-charcoal/90">
-              {isAr ? "قراءة القصة" : "Read the story"}
+              {isAr ? "قراءة القصة" : isId ? "Baca kisahnya" : "Read the story"}
               <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
             </span>
-            <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} className="relative z-10" />
+            <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} isId={isId} className="relative z-10" />
           </div>
         </div>
       </article>
@@ -450,7 +466,7 @@ export function ArticleCard({
       />
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
-          <CategoryChip stage={learning.stage} isAr={isAr} />
+          <CategoryChip stage={learning.stage} isAr={isAr} isId={isId} />
           {doneBadge}
         </div>
         <H className="text-lg font-bold leading-snug text-foreground line-clamp-2">
@@ -459,9 +475,9 @@ export function ArticleCard({
           </Link>
         </H>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">{post.description}</p>
-        <LearningMeta learning={learning} isAr={isAr} className="mt-4 border-t border-border pt-3" />
+        <LearningMeta learning={learning} isAr={isAr} isId={isId} className="mt-4 border-t border-border pt-3" />
       </div>
-      <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} className="absolute top-3 end-3 z-10" />
+      <BookmarkButton slug={post.slug} title={post.title} isAr={isAr} isId={isId} className="absolute top-3 end-3 z-10" />
     </article>
   );
 }

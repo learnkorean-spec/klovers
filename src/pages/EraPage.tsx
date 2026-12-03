@@ -38,6 +38,7 @@ const EraPage = () => {
   const { eraId } = useParams<{ eraId: string }>();
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const era = getEra(eraId);
 
   useSEO({
@@ -66,7 +67,7 @@ const EraPage = () => {
       <main id="main-content" className="pt-16">
         {/* ── Where you are on the journey ─────────────────── */}
         <nav
-          aria-label={isAr ? "محطات الرحلة" : "Journey stations"}
+          aria-label={isAr ? "محطات الرحلة" : isId ? "Stasiun perjalanan" : "Journey stations"}
           className="container mx-auto px-4 max-w-4xl pt-8"
         >
           <div className="relative">
@@ -107,7 +108,11 @@ const EraPage = () => {
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
-                {isAr ? `المحطة ${toArabicDigits(index + 1)} من ${toArabicDigits(ERAS.length)}` : `Station ${index + 1} of ${ERAS.length}`}
+                {isAr
+                  ? `المحطة ${toArabicDigits(index + 1)} من ${toArabicDigits(ERAS.length)}`
+                  : isId
+                    ? `Stasiun ${index + 1} dari ${ERAS.length}`
+                    : `Station ${index + 1} of ${ERAS.length}`}
               </p>
               <h1 className="font-display text-4xl md:text-6xl font-extrabold text-foreground leading-tight">
                 {isAr ? era.titleAr : era.titleEn}
@@ -146,7 +151,7 @@ const EraPage = () => {
         {/* ── At a glance ─────────────────────────────────── */}
         <section className="container mx-auto px-4 max-w-5xl pb-10">
           <h2 className="font-display text-2xl md:text-3xl font-extrabold text-foreground mb-5">
-            {isAr ? "العصر في لمحة" : "This era at a glance"}
+            {isAr ? "العصر في لمحة" : isId ? "Era ini sekilas" : "This era at a glance"}
           </h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {era.milestones.map((m) => (
@@ -163,7 +168,7 @@ const EraPage = () => {
         {/* ── The story ───────────────────────────────────── */}
         <section className="container mx-auto px-4 max-w-2xl pb-12">
           <h2 className="font-display text-2xl md:text-3xl font-extrabold text-foreground mb-5">
-            {isAr ? "القصة" : "The story"}
+            {isAr ? "القصة" : isId ? "Ceritanya" : "The story"}
           </h2>
           <div className="space-y-4">
             {story.map((paragraph, i) => (
@@ -178,7 +183,7 @@ const EraPage = () => {
         {era.posts.length > 0 && (
           <section className="container mx-auto px-4 max-w-5xl pb-12">
             <h2 className="font-display text-2xl md:text-3xl font-extrabold text-foreground mb-5">
-              {isAr ? "مقالات عن هذا العصر" : "Read about this era"}
+              {isAr ? "مقالات عن هذا العصر" : isId ? "Baca tentang era ini" : "Read about this era"}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {era.posts.map((post) => (
@@ -204,7 +209,7 @@ const EraPage = () => {
                       {isAr ? post.blurbAr : post.blurbEn}
                     </p>
                     <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-foreground pt-1">
-                      {isAr ? "قراءة المقال" : "Read more"}
+                      {isAr ? "قراءة المقال" : isId ? "Baca selengkapnya" : "Read more"}
                     </span>
                   </div>
                 </Link>
@@ -216,7 +221,7 @@ const EraPage = () => {
         {/* ── Words from this era ─────────────────────────── */}
         <section className="container mx-auto px-4 max-w-5xl pb-12">
           <h2 className="font-display text-2xl md:text-3xl font-extrabold text-foreground mb-5">
-            {isAr ? "كلمات من هذا العصر" : "Words from this era"}
+            {isAr ? "كلمات من هذا العصر" : isId ? "Kosakata dari era ini" : "Words from this era"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {era.words.map((w) => (
@@ -237,19 +242,25 @@ const EraPage = () => {
           <div className="rounded-3xl bg-foreground text-background p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div>
               <h2 className="font-display text-xl md:text-2xl font-extrabold">
-                {isAr ? "تعلُّم هذه الكلمات في حصة مباشرة" : "Learn these words in a live class"}
+                {isAr
+                  ? "تعلُّم هذه الكلمات في حصة مباشرة"
+                  : isId
+                    ? "Pelajari kata-kata ini di kelas langsung"
+                    : "Learn these words in a live class"}
               </h2>
               <p className="text-sm md:text-base text-background/75 mt-2">
                 {isAr
                   ? "كل كلمة في الحصة تأتي من مكان حقيقي وزمن حقيقي."
-                  : "Every word you learn comes from a real place and a real time."}
+                  : isId
+                    ? "Setiap kata yang kamu pelajari berasal dari tempat dan waktu yang nyata."
+                    : "Every word you learn comes from a real place and a real time."}
               </p>
             </div>
             <Link
               to="/free-trial"
               className="inline-flex items-center justify-center rounded-xl bg-klovers-yellow text-charcoal font-bold px-6 py-3 text-base transition-opacity hover:opacity-90"
             >
-              {isAr ? "بدء التجربة المجانية" : "Start Free Trial"}
+              {isAr ? "بدء التجربة المجانية" : isId ? "Mulai Uji Coba Gratis" : "Start Free Trial"}
             </Link>
           </div>
         </section>
@@ -262,7 +273,7 @@ const EraPage = () => {
                 <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                 <span>
                   <span className="block text-xs text-muted-foreground">
-                    {isAr ? "المحطة السابقة" : "Previous station"}
+                    {isAr ? "المحطة السابقة" : isId ? "Stasiun sebelumnya" : "Previous station"}
                   </span>
                   <span className="block font-display text-lg font-extrabold text-foreground">
                     {isAr ? prev.titleAr : prev.titleEn}
@@ -276,7 +287,7 @@ const EraPage = () => {
               <Link to={`/journey/${next.id}`} className="group flex items-center gap-3 text-end">
                 <span>
                   <span className="block text-xs text-muted-foreground">
-                    {isAr ? "المحطة التالية" : "Next station"}
+                    {isAr ? "المحطة التالية" : isId ? "Stasiun berikutnya" : "Next station"}
                   </span>
                   <span className="block font-display text-lg font-extrabold text-foreground">
                     {isAr ? next.titleAr : next.titleEn}

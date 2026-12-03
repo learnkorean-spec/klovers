@@ -17,7 +17,15 @@ import { KlobiFigure, Ko, num } from "./shared";
  * Feedback is announced through an aria-live region, and the result is never
  * colour alone: every state carries a ✓ or ✗ shape and a word.
  */
-export default function MiniQuiz({ questions, isAr }: { questions: QuizQuestion[]; isAr: boolean }) {
+export default function MiniQuiz({
+  questions,
+  isAr,
+  isId = false,
+}: {
+  questions: QuizQuestion[];
+  isAr: boolean;
+  isId?: boolean;
+}) {
   const L = isAr ? "ar" : "en";
   const { quizzes } = useJourneyProgress();
   const [idx, setIdx] = useState(0);
@@ -70,22 +78,40 @@ export default function MiniQuiz({ questions, isAr }: { questions: QuizQuestion[
           <KlobiFigure pose="thumbsup" className="h-20 w-20" />
         </div>
         <h3 className="mt-5 font-display text-2xl font-extrabold">
-          {all ? (isAr ? "عمل رائع! اكتملت كل التحديات" : "Well done, every challenge complete") : isAr ? "انتهت الجولة" : "Round complete"}
+          {all
+            ? isAr
+              ? "عمل رائع! اكتملت كل التحديات"
+              : isId
+                ? "Kerja bagus! Semua tantangan selesai"
+                : "Well done, every challenge complete"
+            : isAr
+              ? "انتهت الجولة"
+              : isId
+                ? "Putaran selesai"
+                : "Round complete"}
         </h3>
         <p className="mt-2 text-muted-foreground">
           {earned > 0
-            ? isAr ? `+${num(earned, true)} نقطة للرحلة في هذه الجولة.` : `+${earned} journey XP this round.`
-            : isAr ? "يمكن إعادة الجولة في أي وقت لتثبيت الدرس." : "Replay any time to lock in what you learned."}
+            ? isAr
+              ? `+${num(earned, true)} نقطة للرحلة في هذه الجولة.`
+              : isId
+                ? `+${earned} XP perjalanan di putaran ini.`
+                : `+${earned} journey XP this round.`
+            : isAr
+              ? "يمكن إعادة الجولة في أي وقت لتثبيت الدرس."
+              : isId
+                ? "Ulangi kapan saja untuk memperkuat yang sudah kamu pelajari."
+                : "Replay any time to lock in what you learned."}
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 rounded-full px-7 font-bold">
             <Link to="/placement-test" onClick={() => trackJourney("course_cta_clicked", { cta: "placement_after_quiz" })}>
-              {isAr ? "اكتشاف المستوى الحقيقي مجانًا" : "Find your real level: free"}
+              {isAr ? "اكتشاف المستوى الحقيقي مجانًا" : isId ? "Temukan level aslimu: gratis" : "Find your real level: free"}
             </Link>
           </Button>
           <Button variant="outline" size="lg" className="h-12 rounded-full px-6 font-bold" onClick={restart}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            {isAr ? "إعادة الجولة" : "Play again"}
+            {isAr ? "إعادة الجولة" : isId ? "Main lagi" : "Play again"}
           </Button>
         </div>
       </div>
@@ -96,7 +122,7 @@ export default function MiniQuiz({ questions, isAr }: { questions: QuizQuestion[
     <div className="rounded-[2rem] border border-border bg-card p-5 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-bold text-foreground/70">
-          {isAr ? `سؤال ${num(idx + 1, true)} من ${num(questions.length, true)}` : `Question ${idx + 1} of ${questions.length}`}
+          {isAr ? `سؤال ${num(idx + 1, true)} من ${num(questions.length, true)}` : isId ? `Pertanyaan ${idx + 1} dari ${questions.length}` : `Question ${idx + 1} of ${questions.length}`}
         </p>
         <ol className="flex gap-1.5" aria-hidden="true">
           {questions.map((x, i) => (
@@ -161,22 +187,32 @@ export default function MiniQuiz({ questions, isAr }: { questions: QuizQuestion[
             <div>
               <p className="flex items-center gap-2 font-extrabold text-correct">
                 <Check className="h-5 w-5" aria-hidden="true" />
-                {isAr ? "صحيح" : "Correct"}
+                {isAr ? "صحيح" : isId ? "Benar" : "Correct"}
                 {justEarned && (
-                  <span className="journal-pop rounded-full bg-primary px-2.5 py-0.5 text-sm text-charcoal">{isAr ? `+${num(XP.quizCorrect, true)} نقاط للرحلة` : `+${XP.quizCorrect} XP`}</span>
+                  <span className="journal-pop rounded-full bg-primary px-2.5 py-0.5 text-sm text-charcoal">{isAr ? `+${num(XP.quizCorrect, true)} نقاط للرحلة` : isId ? `+${XP.quizCorrect} XP` : `+${XP.quizCorrect} XP`}</span>
                 )}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-foreground">{q.explain[L]}</p>
             </div>
             <Button onClick={next} className="h-11 shrink-0 rounded-full px-6 font-bold">
-              {idx + 1 < questions.length ? (isAr ? "السؤال التالي" : "Next question") : isAr ? "النتيجة" : "See result"}
+              {idx + 1 < questions.length
+                ? isAr
+                  ? "السؤال التالي"
+                  : isId
+                    ? "Pertanyaan berikutnya"
+                    : "Next question"
+                : isAr
+                  ? "النتيجة"
+                  : isId
+                    ? "Lihat hasil"
+                    : "See result"}
             </Button>
           </div>
         )}
         {picked && !correct && (
           <p className="flex items-center gap-2 rounded-2xl bg-wrong-surface p-4 font-bold text-wrong">
             <X className="h-5 w-5" aria-hidden="true" />
-            {isAr ? "محاولة أخرى" : "Try again"}
+            {isAr ? "محاولة أخرى" : isId ? "Coba lagi" : "Try again"}
           </p>
         )}
       </div>

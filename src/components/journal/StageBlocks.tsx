@@ -17,12 +17,14 @@ function SaveWordButton({
   rom,
   meaning,
   isAr,
+  isId = false,
   tone = "light",
 }: {
   ko: string;
   rom?: string;
   meaning?: string;
   isAr: boolean;
+  isId?: boolean;
   tone?: "light" | "dark";
 }) {
   const { words } = useJourneyProgress();
@@ -42,20 +44,30 @@ function SaveWordButton({
       )}
     >
       {saved ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
-      {saved ? (isAr ? "في المجموعة" : "In your collection") : isAr ? "حفظ الكلمة" : "Save word"}
+      {saved
+        ? isAr
+          ? "في المجموعة"
+          : isId
+            ? "Sudah tersimpan"
+            : "In your collection"
+        : isAr
+          ? "حفظ الكلمة"
+          : isId
+            ? "Simpan kata"
+            : "Save word"}
       <span className="sr-only"><Ko>{ko}</Ko></span>
     </button>
   );
 }
 
-function ListenButton({ text, isAr, tone = "light" }: { text: string; isAr: boolean; tone?: "light" | "dark" }) {
+function ListenButton({ text, isAr, isId = false, tone = "light" }: { text: string; isAr: boolean; isId?: boolean; tone?: "light" | "dark" }) {
   const { speakKorean } = useSpeech();
   if (typeof window !== "undefined" && !("speechSynthesis" in window) && typeof Audio === "undefined") return null;
   return (
     <button
       type="button"
       onClick={() => speakKorean(text, { rate: 0.85 })}
-      aria-label={isAr ? `الاستماع: ${text}` : `Listen: ${text}`}
+      aria-label={isAr ? `الاستماع: ${text}` : isId ? `Dengarkan: ${text}` : `Listen: ${text}`}
       className={cn(
         "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         tone === "dark" ? "border-ivory/25 text-ivory hover:bg-ivory/10" : "border-border bg-card text-foreground hover:bg-muted",
@@ -68,13 +80,13 @@ function ListenButton({ text, isAr, tone = "light" }: { text: string; isAr: bool
 
 /* ─────────────── 02 · كلمة لا تُترجم — the word is the hero ─────────────── */
 
-export function WordStories({ words, isAr, resolve }: { words: WordStory[]; isAr: boolean; resolve: ResolveSlug }) {
+export function WordStories({ words, isAr, isId = false, resolve }: { words: WordStory[]; isAr: boolean; isId?: boolean; resolve: ResolveSlug }) {
   const [open, setOpen] = useState<string | null>(null);
   const L = isAr ? "ar" : "en";
   return (
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-1 text-xs font-extrabold text-charcoal">
-        {isAr ? "سلسلة · كلمة لا تُترجم" : "Series · Untranslatable"}
+        {isAr ? "سلسلة · كلمة لا تُترجم" : isId ? "Seri · Kata tak terterjemahkan" : "Series · Untranslatable"}
       </p>
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {words.map((w, i) => {
@@ -110,7 +122,7 @@ export function WordStories({ words, isAr, resolve }: { words: WordStory[]; isAr
                     onClick={() => trackJourney("article_opened", { slug, from: "word_story" })}
                     className="mt-3 block font-bold underline decoration-2 underline-offset-4"
                   >
-                    {isAr ? "قراءة القصة كاملة" : "Read the full story"}
+                    {isAr ? "قراءة القصة كاملة" : isId ? "Baca cerita lengkap" : "Read the full story"}
                   </Link>
                 )}
               </div>
@@ -123,10 +135,10 @@ export function WordStories({ words, isAr, resolve }: { words: WordStory[]; isAr
                     onClick={() => setOpen(w.ko)}
                     className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-primary px-3.5 text-[0.8125rem] font-bold text-charcoal sm:text-sm sm:px-5 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
                   >
-                    {isAr ? "اكتشاف المعنى" : "Discover the meaning"}
+                    {isAr ? "اكتشاف المعنى" : isId ? "Temukan artinya" : "Discover the meaning"}
                   </button>
                 ) : (
-                  <SaveWordButton ko={w.ko} rom={w.rom} meaning={w.meaning[L]} isAr={isAr} />
+                  <SaveWordButton ko={w.ko} rom={w.rom} meaning={w.meaning[L]} isAr={isAr} isId={isId} />
                 )}
               </div>
             </li>
@@ -139,17 +151,17 @@ export function WordStories({ words, isAr, resolve }: { words: WordStory[]; isAr
 
 /* ─────────────── 04 · تعلم من الدراما — a scene, with subtitles ─────────────── */
 
-export function DramaLines({ lines, isAr, resolve }: { lines: Expression[]; isAr: boolean; resolve: ResolveSlug }) {
+export function DramaLines({ lines, isAr, isId = false, resolve }: { lines: Expression[]; isAr: boolean; isId?: boolean; resolve: ResolveSlug }) {
   const L = isAr ? "ar" : "en";
   return (
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-1 text-xs font-extrabold text-charcoal">
         <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
-        {isAr ? "سلسلة · التعلّم من الدراما" : "Series · Learn from K-drama"}
+        {isAr ? "سلسلة · التعلّم من الدراما" : isId ? "Seri · Belajar dari drama Korea" : "Series · Learn from K-drama"}
       </p>
       {/* Phones: one swipeable strip of scenes (snap), so four tall cards don't
           stack into a wall. From md up, a plain two-column grid. */}
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0" aria-label={isAr ? "مشاهد: اسحب لرؤية المزيد" : "Scenes: swipe for more"}>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0" aria-label={isAr ? "مشاهد: اسحب لرؤية المزيد" : isId ? "Adegan: geser untuk lihat lainnya" : "Scenes: swipe for more"}>
         {lines.map((l, i) => {
           const slug = l.article ? resolve(l.article) : null;
           return (
@@ -159,7 +171,7 @@ export function DramaLines({ lines, isAr, resolve }: { lines: Expression[]; isAr
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-3 bg-black/60" />
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-black/60" />
                 <span className="absolute top-5 start-5 rounded bg-ivory/10 px-2 py-0.5 tabular-nums text-[11px] font-semibold text-ivory/70" dir="ltr">
-                  {isAr ? "مشهد" : "SCENE"} {String(i + 1).padStart(2, "0")}
+                  {isAr ? "مشهد" : isId ? "ADEGAN" : "SCENE"} {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="text-center">
                   <Ko className="block text-3xl font-black text-ivory drop-shadow sm:text-4xl">{l.ko}</Ko>
@@ -174,20 +186,20 @@ export function DramaLines({ lines, isAr, resolve }: { lines: Expression[]; isAr
                       <span aria-hidden="true"> · </span>
                     </>
                   )}
-                  {isAr ? "حرفيًا: " : "Literally: "}
+                  {isAr ? "حرفيًا: " : isId ? "Harfiah: " : "Literally: "}
                   {l.literal[L]}
                 </p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-ivory/90">{l.context[L]}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <ListenButton text={l.ko} isAr={isAr} tone="dark" />
-                  <SaveWordButton ko={l.ko} rom={l.rom} meaning={l.meaning[L]} isAr={isAr} tone="dark" />
+                  <ListenButton text={l.ko} isAr={isAr} isId={isId} tone="dark" />
+                  <SaveWordButton ko={l.ko} rom={l.rom} meaning={l.meaning[L]} isAr={isAr} isId={isId} tone="dark" />
                   {slug && (
                     <Link
                       to={`/blog/${slug}`}
                       onClick={() => trackJourney("article_opened", { slug, from: "drama_line" })}
                       className="inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-ivory underline decoration-primary decoration-2 underline-offset-4"
                     >
-                      {isAr ? "المزيد من الدراما" : "More drama lines"}
+                      {isAr ? "المزيد من الدراما" : isId ? "Lebih banyak dialog drama" : "More drama lines"}
                     </Link>
                   )}
                 </div>
@@ -202,12 +214,12 @@ export function DramaLines({ lines, isAr, resolve }: { lines: Expression[]; isAr
 
 /* ─────────────── 05 · تكلم مثل الكوريين — a conversation ─────────────── */
 
-export function SpeakPhrases({ phrases, isAr, resolve }: { phrases: Expression[]; isAr: boolean; resolve: ResolveSlug }) {
+export function SpeakPhrases({ phrases, isAr, isId = false, resolve }: { phrases: Expression[]; isAr: boolean; isId?: boolean; resolve: ResolveSlug }) {
   const L = isAr ? "ar" : "en";
   return (
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-charcoal px-3.5 py-1 text-xs font-extrabold text-ivory">
-        {isAr ? "سلسلة · الكلام كما يتكلّم الكوريون" : "Series · Speak like Koreans"}
+        {isAr ? "سلسلة · الكلام كما يتكلّم الكوريون" : isId ? "Seri · Bicara seperti orang Korea" : "Series · Speak like Koreans"}
       </p>
       <ul className="grid gap-5 md:grid-cols-2">
         {phrases.map((p) => {
@@ -222,7 +234,7 @@ export function SpeakPhrases({ phrases, isAr, resolve }: { phrases: Expression[]
                 </div>
                 {p.register && (
                   <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[11px] font-bold text-foreground/80">
-                    {p.register === "polite" ? (isAr ? "مهذب" : "Polite") : isAr ? "غير رسمي" : "Casual"}
+                    {p.register === "polite" ? (isAr ? "مهذب" : isId ? "Sopan" : "Polite") : isAr ? "غير رسمي" : isId ? "Santai" : "Casual"}
                   </span>
                 )}
               </div>
@@ -234,15 +246,15 @@ export function SpeakPhrases({ phrases, isAr, resolve }: { phrases: Expression[]
               </div>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">{p.context[L]}</p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <ListenButton text={p.ko} isAr={isAr} />
-                <SaveWordButton ko={p.ko} rom={p.rom} meaning={p.meaning[L]} isAr={isAr} />
+                <ListenButton text={p.ko} isAr={isAr} isId={isId} />
+                <SaveWordButton ko={p.ko} rom={p.rom} meaning={p.meaning[L]} isAr={isAr} isId={isId} />
                 {slug && (
                   <Link
                     to={`/blog/${slug}`}
                     onClick={() => trackJourney("article_opened", { slug, from: "speak_phrase" })}
                     className="inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-foreground underline decoration-2 underline-offset-4"
                   >
-                    {isAr ? "كيف يستخدمها الكوريون" : "How Koreans use it"}
+                    {isAr ? "كيف يستخدمها الكوريون" : isId ? "Bagaimana orang Korea memakainya" : "How Koreans use it"}
                   </Link>
                 )}
               </div>
@@ -261,10 +273,15 @@ export function SpeakPhrases({ phrases, isAr, resolve }: { phrases: Expression[]
  * /journey/:eraId (EraPage.tsx) instead of rebuilding a history timeline
  * here. Five internal links, no new content.
  */
-export function EraStrip({ isAr }: { isAr: boolean }) {
+export function EraStrip({ isAr, isId = false }: { isAr: boolean; isId?: boolean }) {
   return (
-    <nav aria-label={isAr ? "رحلة عبر زمن كوريا" : "Journey through Korea's time"} className="mt-8 rounded-3xl border border-border bg-card p-4 sm:p-5">
-      <p className="mb-3 text-sm font-bold text-foreground/70">{isAr ? "رحلة عبر زمن كوريا" : "Journey through Korea's time"}</p>
+    <nav
+      aria-label={isAr ? "رحلة عبر زمن كوريا" : isId ? "Perjalanan melintasi waktu Korea" : "Journey through Korea's time"}
+      className="mt-8 rounded-3xl border border-border bg-card p-4 sm:p-5"
+    >
+      <p className="mb-3 text-sm font-bold text-foreground/70">
+        {isAr ? "رحلة عبر زمن كوريا" : isId ? "Perjalanan melintasi waktu Korea" : "Journey through Korea's time"}
+      </p>
       <ol className="grid gap-2 sm:grid-cols-5">
         {ERAS.map((e, i) => (
           <li key={e.id}>

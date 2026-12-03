@@ -103,3 +103,11 @@ export const LEVEL_LABEL: Record<ArticleLevel, { ar: string; en: string }> = {
   intermediate: { ar: "متوسط", en: "Intermediate" },
   advanced: { ar: "متقدم", en: "Advanced" },
 };
+
+/** Bahasa (Indonesian/Malay) labels. Kept separate from LEVEL_LABEL so its
+ * `{ ar, en }` shape, used elsewhere as a simple lookup, is unchanged. */
+export const LEVEL_LABEL_ID: Record<ArticleLevel, string> = {
+  beginner: "Pemula",
+  intermediate: "Menengah",
+  advanced: "Mahir",
+};

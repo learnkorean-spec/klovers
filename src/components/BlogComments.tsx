@@ -17,6 +17,8 @@ interface Comment {
 interface BlogCommentsProps {
   postId: string;
   isAr: boolean;
+  /** Bahasa (Indonesian/Malay) display mode. Optional, defaults to false. */
+  isId?: boolean;
 }
 
 const T = {
@@ -48,10 +50,24 @@ const T = {
     tooShort: "يجب ألا يقل التعليق عن حرفين.",
     signedInAs: "تعليق باسم",
   },
+  id: {
+    heading: "Komentar",
+    loading: "Memuat komentar…",
+    empty: "Jadilah yang pertama berkomentar.",
+    name: "Namamu",
+    message: "Tulis komentar…",
+    submit: "Kirim komentar",
+    submitting: "Mengirim…",
+    successMsg: "Komentar terkirim!",
+    errorMsg: "Komentar tidak dapat dikirim. Coba lagi.",
+    required: "Masukkan nama dan komentarmu.",
+    tooShort: "Komentar minimal harus 2 karakter.",
+    signedInAs: "Berkomentar sebagai",
+  },
 };
 
-const BlogComments = ({ postId, isAr }: BlogCommentsProps) => {
-  const t = isAr ? T.ar : T.en;
+const BlogComments = ({ postId, isAr, isId = false }: BlogCommentsProps) => {
+  const t = isAr ? T.ar : isId ? T.id : T.en;
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
@@ -213,7 +229,7 @@ const BlogComments = ({ postId, isAr }: BlogCommentsProps) => {
                 <User className="h-4 w-4 text-muted-foreground" />
                 {c.author_name}
                 <span className="ms-auto text-xs font-normal text-muted-foreground">
-                  {new Date(c.created_at).toLocaleDateString(isAr ? "ar-EG" : "en-US", {
+                  {new Date(c.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : "en-US", {
                     year: "numeric",
                     month: "short",
                     day: "numeric",

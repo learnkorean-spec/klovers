@@ -20,6 +20,7 @@ import { ArticleCard, KlobiFigure, Ko, num, type JournalPost } from "./shared";
  */
 export default function JournalHero({
   isAr,
+  isId = false,
   featured,
   totalPosts,
   loading,
@@ -27,6 +28,7 @@ export default function JournalHero({
   onBrowse,
 }: {
   isAr: boolean;
+  isId?: boolean;
   featured: JournalPost | null;
   totalPosts: number;
   loading: boolean;
@@ -49,7 +51,7 @@ export default function JournalHero({
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold text-foreground">
               <KloverIcon name="books-stack" className="h-3.5 w-3.5" />
-              {isAr ? "شارع الثقافة · مجلة كلوفرز" : "Culture Street · The Klovers Journal"}
+              {isAr ? "شارع الثقافة · مجلة كلوفرز" : isId ? "Jalan Budaya · Jurnal Klovers" : "Culture Street · The Klovers Journal"}
               <span aria-hidden="true" className="text-foreground/40">·</span>
               <Ko className="font-medium">한국 여행</Ko>
             </p>
@@ -59,6 +61,14 @@ export default function JournalHero({
                   اكتشاف كوريا{" "}
                   <span className="relative inline-block">
                     <span className="relative z-10 dark:text-primary">خطوة بخطوة</span>
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-3 rounded-sm bg-primary dark:hidden sm:h-4" />
+                  </span>
+                </>
+              ) : isId ? (
+                <>
+                  Temukan Korea,{" "}
+                  <span className="relative inline-block">
+                    <span className="relative z-10 dark:text-primary">selangkah demi selangkah</span>
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-3 rounded-sm bg-primary dark:hidden sm:h-4" />
                   </span>
                 </>
@@ -75,7 +85,9 @@ export default function JournalHero({
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               {isAr
                 ? "تُضاء الفوانيس على امتداد شارع الثقافة مع نهاية النهار. كلّ مقال باب مفتوح: كلمة، أو قصة، أو عادة، أو مشهد من يوم كوري عادي."
-                : "Lanterns come on along Culture Street as the day ends. Every article is an open door: a word, a story, a custom, a scene from an ordinary Korean day."}
+                : isId
+                  ? "Lampion menyala di sepanjang Jalan Budaya saat hari berakhir. Setiap artikel adalah pintu terbuka: sebuah kata, cerita, kebiasaan, atau adegan dari hari biasa di Korea."
+                  : "Lanterns come on along Culture Street as the day ends. Every article is an open door: a word, a story, a custom, a scene from an ordinary Korean day."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button
@@ -87,18 +99,18 @@ export default function JournalHero({
                   onStart();
                 }}
               >
-                {isAr ? "بدء الرحلة" : "Start your journey"}
+                {isAr ? "بدء الرحلة" : isId ? "Mulai perjalananmu" : "Start your journey"}
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button size="lg" variant="outline" className="h-12 rounded-full border-foreground/30 bg-card px-7 text-base font-bold" onClick={onBrowse}>
-                {isAr ? "استكشاف المقالات" : "Browse articles"}
+                {isAr ? "استكشاف المقالات" : isId ? "Jelajahi artikel" : "Browse articles"}
               </Button>
             </div>
             <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               {[
-                { v: loading ? "—" : num(totalPosts, isAr), l: isAr ? "مقالة" : "articles" },
-                { v: num(6, isAr), l: isAr ? "محطات" : "stops" },
-                { v: isAr ? "العربية" : "AR · EN", l: isAr ? "لغة المقالات" : "in your language" },
+                { v: loading ? "—" : num(totalPosts, isAr), l: isAr ? "مقالة" : isId ? "artikel" : "articles" },
+                { v: num(6, isAr), l: isAr ? "محطات" : isId ? "stasiun" : "stops" },
+                { v: isAr ? "العربية" : "AR · EN", l: isAr ? "لغة المقالات" : isId ? "dalam bahasamu" : "in your language" },
               ].map((s) => (
                 <div key={s.l} className="flex items-baseline gap-1.5">
                   <dt className="sr-only">{s.l}</dt>
@@ -113,7 +125,7 @@ export default function JournalHero({
             <div className="relative rotate-[1.5deg] overflow-hidden rounded-[2rem] border-4 border-card shadow-xl">
               <img
                 src="/assets/story/world-culture-street.webp"
-                alt={isAr ? "شارع الثقافة الكورية من عالم قصة كلوفرز" : "Culture Street, a Korean street from the Klovers story world"}
+                alt={isAr ? "شارع الثقافة الكورية من عالم قصة كلوفرز" : isId ? "Jalan Budaya, jalan Korea dari dunia kisah Klovers" : "Culture Street, a Korean street from the Klovers story world"}
                 width={1600}
                 height={900}
                 decoding="async"
@@ -130,7 +142,11 @@ export default function JournalHero({
             </div>
             <div className="absolute -bottom-6 end-2 flex items-end gap-2 sm:end-6">
               <p className="mb-8 hidden max-w-[11rem] rounded-2xl rounded-ee-sm bg-card px-3.5 py-2 text-sm font-medium leading-snug text-foreground shadow-md sm:block">
-                {isAr ? "أنا كلوبي. كلّ شارع هنا يبدو مألوفًا، ولا أذكر السبب بعد." : "I'm Cluby. Every street here feels familiar, and I can't remember why yet."}
+                {isAr
+                  ? "أنا كلوبي. كلّ شارع هنا يبدو مألوفًا، ولا أذكر السبب بعد."
+                  : isId
+                    ? "Aku Cluby. Setiap jalan di sini terasa familier, dan aku belum ingat kenapa."
+                    : "I'm Cluby. Every street here feels familiar, and I can't remember why yet."}
               </p>
               <div className="rounded-full border border-border bg-card p-2 shadow-lg journal-klobi-enter">
                 {/* Re's reading pose, wired up 25 Sep 2026: pose="reading" resolves to
@@ -153,7 +169,7 @@ export default function JournalHero({
               </div>
             </div>
           ) : (
-            featured && <ArticleCard post={featured} variant="featured" isAr={isAr} priority headingLevel={2} />
+            featured && <ArticleCard post={featured} variant="featured" isAr={isAr} isId={isId} priority headingLevel={2} />
           )}
         </div>
       </div>
