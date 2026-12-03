@@ -44,10 +44,26 @@ const uiLanguage = (): UiLanguage => {
   }
 };
 
+// `UiLanguage` (src/constants/levels.ts) is "en" | "ar" only — no Bahasa
+// short labels exist yet (documented content-data gap), so `getLevelShortLabel`
+// still gets the "en"/"ar" value above. `isId` here only picks this banner's
+// own inline copy, which falls back to the same "en" lang value for the
+// select's level options.
+const rawLang = (): "en" | "ar" | "id" => {
+  if (typeof window === "undefined") return "en";
+  try {
+    const saved = window.localStorage.getItem("k-lovers-lang");
+    return saved === "ar" || saved === "id" ? saved : "en";
+  } catch {
+    return "en";
+  }
+};
+
 const LevelConfirmBanner = () => {
   const navigate = useNavigate();
   const lang = uiLanguage();
   const isAr = lang === "ar";
+  const isId = rawLang() === "id";
 
   const [show, setShow] = useState(false);
   const [levels, setLevels] = useState<string[]>([]);
@@ -164,32 +180,36 @@ const LevelConfirmBanner = () => {
               <div className="flex-1">
                 <p className="font-semibold flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-                  {isAr ? "تم تأكيد مستواك" : "Your level is confirmed"}
+                  {isAr ? "تم تأكيد مستواك" : isId ? "Level kamu sudah dikonfirmasi" : "Your level is confirmed"}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isAr
                     ? "اختيار الموعد المناسب الآن."
+                    : isId
+                    ? "Sekarang pilih jadwal kelas yang paling cocok untukmu."
                     : "Now choose the class time that suits you."}
                 </p>
                 <Button className="mt-3" onClick={() => navigate("/enroll-now")}>
-                  {isAr ? "اختيار الموعد" : "Choose your time"}
+                  {isAr ? "اختيار الموعد" : isId ? "Pilih jadwalmu" : "Choose your time"}
                 </Button>
               </div>
             ) : (
               <div className="flex-1">
                 <p className="font-semibold">
-                  {isAr ? "أكّدي مستواكِ" : "Confirm your level"}
+                  {isAr ? "أكّدي مستواكِ" : isId ? "Konfirmasi levelmu" : "Confirm your level"}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isAr
                     ? "هذا هو المستوى الذي ستُسجَّلين به. تأكّدي منه قبل اختيار ميعادك."
+                    : isId
+                    ? "Ini adalah level yang akan kamu daftarkan. Periksa dulu sebelum memilih jadwal kelas."
                     : "This is the level you will be enrolled at. Check it before you pick a class time."}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-2 mt-3 sm:items-center">
                   <Select value={chosen} onValueChange={setChosen}>
                     <SelectTrigger className="w-full sm:w-64">
-                      <SelectValue placeholder={isAr ? "اختيار المستوى" : "Select your level"} />
+                      <SelectValue placeholder={isAr ? "اختيار المستوى" : isId ? "Pilih levelmu" : "Select your level"} />
                     </SelectTrigger>
                     <SelectContent>
                       {levels.map((key) => (
@@ -202,7 +222,7 @@ const LevelConfirmBanner = () => {
 
                   <Button onClick={confirm} disabled={!chosen || saving}>
                     {saving && <Loader2 className="h-4 w-4 animate-spin me-2" aria-hidden="true" />}
-                    {isAr ? "تأكيد" : "Confirm"}
+                    {isAr ? "تأكيد" : isId ? "Konfirmasi" : "Confirm"}
                   </Button>
                 </div>
 
@@ -210,6 +230,8 @@ const LevelConfirmBanner = () => {
                   <p className="text-sm text-destructive mt-2" role="alert">
                     {isAr
                       ? "لم يُحفظ المستوى. حاولي مرة أخرى، أو راسلينا على واتساب."
+                      : isId
+                      ? "Gagal disimpan. Coba lagi, atau hubungi kami di WhatsApp."
                       : "That did not save. Try again, or message us on WhatsApp."}
                   </p>
                 )}

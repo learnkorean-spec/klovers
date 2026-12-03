@@ -117,7 +117,7 @@ function LessonNode({
 
         <div className="mt-2 text-center max-w-[140px]">
           <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-            {isAr ? `الدرس ${lesson.sort_order}` : `Lesson ${lesson.sort_order}`}
+            {isAr ? `الدرس ${lesson.sort_order}` : isId ? `Pelajaran ${lesson.sort_order}` : `Lesson ${lesson.sort_order}`}
           </p>
           <p className="text-xs font-semibold text-foreground leading-tight truncate">
             {isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
@@ -132,6 +132,7 @@ function LessonNode({
 export default function DailyRoutinePathMap({ lessons, lessonProgress, userId, bookSlug }: Props) {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <div className="space-y-8">
@@ -174,10 +175,10 @@ export default function DailyRoutinePathMap({ lessons, lessonProgress, userId, b
           </div>
           <div className="text-left">
             <p className="font-bold text-foreground text-lg">
-              {isAr ? "العب ألعاباً لكسب المزيد من XP!" : "Play Games for More XP!"}
+              {isAr ? "العب ألعاباً لكسب المزيد من XP!" : isId ? "Main game untuk dapat lebih banyak XP!" : "Play Games for More XP!"}
             </p>
             <p className="text-sm text-muted-foreground">
-              {isAr ? "تدرب على المفردات الكورية بطريقة ممتعة" : "Practice Korean vocab with fun mini-games"}
+              {isAr ? "تدرب على المفردات الكورية بطريقة ممتعة" : isId ? "Latih kosakata Korea lewat mini-game yang seru" : "Practice Korean vocab with fun mini-games"}
             </p>
           </div>
           <span className="text-2xl">🎮</span>

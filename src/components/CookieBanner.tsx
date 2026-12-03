@@ -26,6 +26,7 @@ import { useBottomSlot } from "@/lib/bottomLayer";
 const CookieBanner = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   // Read synchronously. This was `useState(false)` plus a `useEffect`, which
   // painted the page once without the notice and then pushed it in - a layout
@@ -45,7 +46,7 @@ const CookieBanner = () => {
   return (
     <div
       role="region"
-      aria-label={isAr ? "إشعار ملفات تعريف الارتباط" : "Cookie notice"}
+      aria-label={isAr ? "إشعار ملفات تعريف الارتباط" : isId ? "Pemberitahuan cookie" : "Cookie notice"}
       dir={isAr ? "rtl" : "ltr"}
       className="klovers-consent fixed bottom-0 inset-x-0 z-[150] p-3 sm:p-4 pointer-events-none"
     >
@@ -53,9 +54,11 @@ const CookieBanner = () => {
         <p className="text-xs sm:text-sm text-muted-foreground flex-1 leading-snug sm:leading-relaxed">
           {isAr
             ? "نستخدم ملفات تعريف الارتباط للتحليلات لتحسين التجربة. القبول أو الرفض متاح، ويعمل الموقع بشكل طبيعي في الحالتين. التفاصيل في "
-            : "We use analytics cookies to improve your experience. You can accept or decline; the site works the same either way. See our "}
+            : isId
+              ? "Kami menggunakan cookie analitik untuk meningkatkan pengalamanmu. Kamu bisa menerima atau menolak, situs tetap berjalan normal di kedua pilihan. Lihat "
+              : "We use analytics cookies to improve your experience. You can accept or decline; the site works the same either way. See our "}
           <a href="/privacy-policy" className="underline hover:text-foreground transition-colors">
-            {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
+            {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy"}
           </a>
           {isAr ? "." : "."}
         </p>
@@ -66,14 +69,14 @@ const CookieBanner = () => {
             onClick={() => choose("denied")}
             className="h-8 min-w-[5.5rem] text-xs font-semibold"
           >
-            {isAr ? "رفض" : "Decline"}
+            {isAr ? "رفض" : isId ? "Tolak" : "Decline"}
           </Button>
           <Button
             size="sm"
             onClick={() => choose("granted")}
             className="h-8 min-w-[5.5rem] text-xs font-semibold"
           >
-            {isAr ? "موافق" : "Accept"}
+            {isAr ? "موافق" : isId ? "Terima" : "Accept"}
           </Button>
         </div>
       </div>

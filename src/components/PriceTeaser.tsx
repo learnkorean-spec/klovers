@@ -131,6 +131,7 @@ export const useStartingPrice = (): { amount: number; currency: string; resolved
 const PriceTeaser = ({ className = "", source }: { className?: string; source: string }) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const price = useStartingPrice();
 
   /*
@@ -150,17 +151,23 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
         ? `${toArabicDigits(price.amount.toLocaleString("en-US"))} ${CURRENCY_AR[price.currency] ?? price.currency}`
         : `${price.amount.toLocaleString("en-US")} ${price.currency}`
     : null;
+  // isId always takes the same non-Arabic rendering as English above (Latin
+  // digits, same thousands separator); no separate branch needed there.
 
   return (
     <p className={`text-sm text-muted-foreground ${className}`}>
       {amount ? (
         isAr ? (
           <>الحصص الجماعية المباشرة تبدأ من <strong className="text-foreground">{amount}</strong> شهريًا · ٤ حصص في الشهر</>
+        ) : isId ? (
+          <>Kelas kelompok langsung mulai dari <strong className="text-foreground">{amount}/bulan</strong> · 4 kelas langsung</>
         ) : (
           <>Live group classes from <strong className="text-foreground">{amount}/month</strong> · 4 live classes</>
         )
       ) : isAr ? (
         "الأسعار حسب البلد"
+      ) : isId ? (
+        "Harga tergantung negara"
       ) : (
         "Prices depend on your country"
       )}
@@ -174,10 +181,14 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
             Say so, and make the country picker the way out of it - the link is
             already where they choose. */}
         {!price
-          ? isAr ? "عرض الأسعار" : "View pricing"
+          ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : "View pricing"
           : price.resolved
-            ? isAr ? "عرض الأسعار" : "View pricing"
-            : isAr ? "الأسعار بالدولار: اختيار البلد يُظهر السعر المحلي" : "Prices in USD: choose your country for local pricing"}
+            ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : "View pricing"
+            : isAr
+              ? "الأسعار بالدولار: اختيار البلد يُظهر السعر المحلي"
+              : isId
+                ? "Harga dalam USD: pilih negaramu untuk melihat harga lokal"
+                : "Prices in USD: choose your country for local pricing"}
         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
       </Link>
     </p>

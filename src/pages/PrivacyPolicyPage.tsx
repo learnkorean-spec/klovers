@@ -206,14 +206,21 @@ const AR: LegalContent = {
 const PrivacyPolicyPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
-    title: isAr ? "سياسة الخصوصية" : "Privacy Policy",
+    title: isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy",
     description: isAr
       ? "كيف تجمع كلوفرز بياناتك الشخصية وتستخدمها وتحميها، والخدمات التي تُشارَك معها، وطريقة الاطلاع عليها أو حذفها."
+      : isId
+      ? "Bagaimana Klovers mengumpulkan, menggunakan dan melindungi informasi pribadimu, layanan apa saja yang kami bagikan datanya, dan cara mengakses atau menghapusnya."
       : "How Klovers collects, uses and protects your personal information, which services we share it with, and how to access or delete it.",
     canonical: isAr ? "https://kloversegy.com/ar/privacy-policy" : "https://kloversegy.com/privacy-policy",
     alternates: { en: "https://kloversegy.com/privacy-policy", ar: "https://kloversegy.com/ar/privacy-policy" },
   });
+  // The full legal text (EN/AR objects above) stays on English fallback for
+  // Bahasa readers: it is reviewed legal wording about data rights and
+  // obligations, not quick UI copy, so it needs its own translation pass
+  // with the same care the Arabic version got, not a ternary add here.
   return <LegalDocument content={isAr ? AR : EN} isAr={isAr} />;
 };
 

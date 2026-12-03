@@ -152,6 +152,7 @@ function LessonNode({
 export default function WorldPathMap({ lessons, lessonProgress, userId, bookSlug }: WorldPathMapProps) {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
 
   return (
     <div className="space-y-8">
@@ -197,10 +198,10 @@ export default function WorldPathMap({ lessons, lessonProgress, userId, bookSlug
           </div>
           <div className="text-left">
             <p className="font-bold text-foreground text-lg">
-              {isAr ? "العب ألعاباً لكسب المزيد من XP!" : "Play Games for More XP!"}
+              {isAr ? "العب ألعاباً لكسب المزيد من XP!" : isId ? "Main game untuk dapat lebih banyak XP!" : "Play Games for More XP!"}
             </p>
             <p className="text-sm text-muted-foreground">
-              {isAr ? "تدرب على المفردات والحروف الكورية بطريقة ممتعة" : "Practice vocab & Hangul with fun mini-games"}
+              {isAr ? "تدرب على المفردات والحروف الكورية بطريقة ممتعة" : isId ? "Latih kosakata & Hangul lewat mini-game yang seru" : "Practice vocab & Hangul with fun mini-games"}
             </p>
           </div>
           <span className="text-2xl">🎮</span>

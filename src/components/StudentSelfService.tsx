@@ -120,8 +120,17 @@ const PAYMENT_METHOD_AR: Record<string, string> = {
   "Bank transfer": "تحويل بنكي",
   Other: "أخرى",
 };
+const PAYMENT_METHOD_ID: Record<string, string> = {
+  "Vodafone Cash": "Vodafone Cash",
+  Fawry: "Fawry",
+  InstaPay: "InstaPay",
+  "Bank transfer": "Transfer bank",
+  Other: "Lainnya",
+};
 // Display only — the stored currency code never changes.
 const CURRENCY_AR: Record<string, string> = { USD: "دولار", EGP: "جنيه", EUR: "يورو", SAR: "ريال", AED: "درهم" };
+// Display only — the stored currency code never changes.
+const CURRENCY_ID: Record<string, string> = { USD: "USD", EGP: "EGP", EUR: "EUR", SAR: "SAR", AED: "AED" };
 const PAY_NUMBER = MANUAL_PAY_NUMBER;
 const WHATSAPP = "https://wa.me/201010003084";
 
@@ -133,9 +142,9 @@ function cairoToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
 }
 
-function formatDate(iso: string, isAr = false): string {
+function formatDate(iso: string, isAr = false, isId = false): string {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : "en-GB", {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : "en-GB", {
     weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
   });
 }
@@ -187,22 +196,23 @@ function receiptKey(userId: string, file: File): string {
 }
 
 /** Icon + colour + label for one claim's status — never colour alone (brand rule). */
-function claimStatusMeta(status: string, tr: (en: string, ar: string) => string) {
+function claimStatusMeta(status: string, tr: (en: string, ar: string, id?: string) => string) {
   if (status === "approved") {
-    return { Icon: CheckCircle2, label: tr("Confirmed", "مؤكَّد"), cls: "border-correct/30 bg-correct/10 text-correct" };
+    return { Icon: CheckCircle2, label: tr("Confirmed", "مؤكَّد", "Dikonfirmasi"), cls: "border-correct/30 bg-correct/10 text-correct" };
   }
   if (status === "rejected") {
-    return { Icon: XCircle, label: tr("Not found", "لم يُعثر عليه"), cls: "border-wrong/30 bg-wrong-surface text-wrong" };
+    return { Icon: XCircle, label: tr("Not found", "لم يُعثر عليه", "Tidak ditemukan"), cls: "border-wrong/30 bg-wrong-surface text-wrong" };
   }
-  return { Icon: Clock, label: tr("Waiting", "بانتظار التأكيد"), cls: "border-border bg-muted text-muted-foreground" };
+  return { Icon: Clock, label: tr("Waiting", "بانتظار التأكيد", "Menunggu"), cls: "border-border bg-muted text-muted-foreground" };
 }
 
 const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
-  const methodLabel = (m: string) => (isAr ? PAYMENT_METHOD_AR[m] ?? m : m);
-  const currencyLabel = (c: string | null | undefined) => (c ? (isAr ? CURRENCY_AR[c] ?? c : c) : "");
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const methodLabel = (m: string) => (isAr ? PAYMENT_METHOD_AR[m] ?? m : isId ? PAYMENT_METHOD_ID[m] ?? m : m);
+  const currencyLabel = (c: string | null | undefined) => (c ? (isAr ? CURRENCY_AR[c] ?? c : isId ? CURRENCY_ID[c] ?? c : c) : "");
 
   const [loading, setLoading] = useState(true);
   const [studentId, setStudentId] = useState<string | null>(null);
@@ -318,7 +328,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
       .sort((a, b) => a.start.getTime() - b.start.getTime()),
     [weekly],
   );
-  const locale = isAr ? "ar-EG-u-nu-latn" : "en-GB";
+  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : "en-GB";
   const fmtTime = (d: Date) => d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
   const fmtDay = (d: Date) => d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
 
@@ -335,14 +345,15 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
     } as never);
     setBusy(null);
     if (error) {
-      toast({ title: tr("Could not send that", "تعذّر الإرسال"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Could not send that", "تعذّر الإرسال", "Tidak dapat mengirim"), description: error.message, variant: "destructive" });
       return;
     }
     toast({
-      title: tr("Sent to your teacher", "تم الإرسال إلى المعلّمة"),
+      title: tr("Sent to your teacher", "تم الإرسال إلى المعلّمة", "Terkirim ke gurumu"),
       description: tr(
         "She confirms it, and then it comes off your balance.",
         "بعد تأكيد المعلّمة تُخصم الحصة من الرصيد.",
+        "Setelah dikonfirmasi oleh gurumu, kelas ini akan dikurangi dari saldomu.",
       ),
     });
     void load();
@@ -351,13 +362,13 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   async function submitClaim() {
     const value = Number(amount);
     if (!Number.isFinite(value) || value <= 0) {
-      toast({ title: tr("Enter the amount you paid", "يُرجى كتابة المبلغ المدفوع"), variant: "destructive" });
+      toast({ title: tr("Enter the amount you paid", "يُرجى كتابة المبلغ المدفوع", "Masukkan jumlah yang kamu bayar"), variant: "destructive" });
       return;
     }
     if (receipt && receipt.size > MAX_RECEIPT_BYTES) {
       toast({
-        title: tr("That image is too large", "الصورة كبيرة جدًا"),
-        description: tr("Send one under 8 MB.", "يُرجى إرسال صورة أصغر من 8 ميغابايت."),
+        title: tr("That image is too large", "الصورة كبيرة جدًا", "Gambar itu terlalu besar"),
+        description: tr("Send one under 8 MB.", "يُرجى إرسال صورة أصغر من 8 ميغابايت.", "Kirim yang ukurannya di bawah 8 MB."),
         variant: "destructive",
       });
       return;
@@ -376,7 +387,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
       if (uploadError) {
         setBusy(null);
         toast({
-          title: tr("The image did not send", "تعذّر إرسال الصورة"),
+          title: tr("The image did not send", "تعذّر إرسال الصورة", "Gambar gagal terkirim"),
           description: uploadError.message,
           variant: "destructive",
         });
@@ -397,12 +408,12 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
     } as never);
     setBusy(null);
     if (error) {
-      toast({ title: tr("Could not send that", "تعذّر الإرسال"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Could not send that", "تعذّر الإرسال", "Tidak dapat mengirim"), description: error.message, variant: "destructive" });
       return;
     }
     toast({
-      title: tr("Thank you: sent", "شكرًا: تم الإرسال"),
-      description: tr("Your teacher will confirm it shortly.", "ستؤكّده المعلّمة قريبًا."),
+      title: tr("Thank you: sent", "شكرًا: تم الإرسال", "Terima kasih: terkirim"),
+      description: tr("Your teacher will confirm it shortly.", "ستؤكّده المعلّمة قريبًا.", "Gurumu akan segera mengonfirmasinya."),
     });
     setShowForm(false);
     setAmount("");
@@ -423,13 +434,14 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
             <KloverIcon name="calendar-check" className="h-7 w-7" />
-            {tr("My lessons", "حصصي")}
+            {tr("My lessons", "حصصي", "Pelajaranku")}
           </CardTitle>
           {bundle && (
             <p className="text-sm text-muted-foreground">
               {tr(
                 `${used} of ${bundle.total_classes} taught · ${remaining} left`,
                 `المُنجَز ${used} من ${bundle.total_classes} · المتبقي ${remaining}`,
+                `${used} dari ${bundle.total_classes} selesai · sisa ${remaining}`,
               )}
               {bundle.label && !isAr ? ` · ${bundle.label}` : ""}
             </p>
@@ -439,7 +451,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
           {/* The weekly class, in the viewer's own time — one block, even across midnight. */}
           {upcoming.length > 0 && (
             <div className="space-y-2 rounded-lg border bg-ivory p-3 text-charcoal dark:bg-card dark:text-foreground">
-              <p className="text-sm font-medium">{tr("Next class", "الحصة القادمة")}</p>
+              <p className="text-sm font-medium">{tr("Next class", "الحصة القادمة", "Kelas berikutnya")}</p>
               {upcoming.map(({ c, start }) => {
                 const end = new Date(start.getTime() + c.duration_minutes * 60_000);
                 return (
@@ -449,12 +461,12 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 );
               })}
               <p className="text-xs text-muted-foreground">
-                {tr("Shown in your local time.", "المواعيد بالتوقيت المحلي للجهاز.")}
+                {tr("Shown in your local time.", "المواعيد بالتوقيت المحلي للجهاز.", "Ditampilkan sesuai waktu lokalmu.")}
               </p>
               {meetingUrl && (
                 <Button asChild size="sm" className="w-full sm:w-auto">
                   <a href={meetingUrl} target="_blank" rel="noreferrer">
-                    {tr("Join the class", "الانضمام إلى الحصة")}
+                    {tr("Join the class", "الانضمام إلى الحصة", "Gabung ke kelas")}
                   </a>
                 </Button>
               )}
@@ -466,6 +478,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               {tr(
                 "Nothing waiting. After a lesson, it appears here to confirm.",
                 "لا يوجد ما ينتظر التأكيد. بعد كل حصة تظهر هنا لتأكيدها.",
+                "Belum ada yang menunggu. Setelah kelas, akan muncul di sini untuk dikonfirmasi.",
               )}
             </p>
           ) : (
@@ -475,21 +488,21 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium">{formatDate(s.session_date, isAr)}</p>
+                  <p className="text-sm font-medium">{formatDate(s.session_date, isAr, isId)}</p>
                   <p className="text-xs text-muted-foreground">
                     {s.student_confirmed_at
-                      ? tr("Sent, waiting for your teacher", "تم الإرسال، بانتظار المعلّمة")
-                      : tr("Did this lesson happen?", "هل تمّ حضور هذه الحصة؟")}
+                      ? tr("Sent, waiting for your teacher", "تم الإرسال، بانتظار المعلّمة", "Terkirim, menunggu gurumu")
+                      : tr("Did this lesson happen?", "هل تمّ حضور هذه الحصة؟", "Apakah kelas ini sudah berlangsung?")}
                   </p>
                 </div>
                 {s.student_confirmed_at ? (
                   <Badge variant="secondary" className="gap-1">
                     <Clock className="h-3 w-3" aria-hidden="true" />
-                    {tr("Waiting", "بانتظار التأكيد")}
+                    {tr("Waiting", "بانتظار التأكيد", "Menunggu")}
                   </Badge>
                 ) : (
                   <Button size="sm" disabled={busy === s.id} onClick={() => void confirmSession(s.id)}>
-                    {busy === s.id ? <Loader2 className="h-4 w-4 animate-spin" /> : tr("I attended", "تمّ الحضور")}
+                    {busy === s.id ? <Loader2 className="h-4 w-4 animate-spin" /> : tr("I attended", "تمّ الحضور", "Saya hadir")}
                   </Button>
                 )}
               </div>
@@ -503,33 +516,34 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
             <div className="rounded-lg border p-3">
               <p className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
                 <CheckCircle2 className="h-4 w-4" />
-                {tr("Lessons counted on this package", "الحصص المحسوبة في هذه الباقة")}
+                {tr("Lessons counted on this package", "الحصص المحسوبة في هذه الباقة", "Kelas yang dihitung di paket ini")}
               </p>
               {taught.length > 0 ? (
                 <ul className="space-y-0.5">
                   {taught.map(s => (
                     <li key={s.id} className="text-sm text-muted-foreground">
-                      {formatDate(s.session_date, isAr)}
+                      {formatDate(s.session_date, isAr, isId)}
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  {tr("None yet on this package.", "لا توجد حصص محسوبة في هذه الباقة بعد.")}
+                  {tr("None yet on this package.", "لا توجد حصص محسوبة في هذه الباقة بعد.", "Belum ada di paket ini.")}
                 </p>
               )}
               {bundle && (
                 <p className="mt-2 text-xs text-muted-foreground">
                   {remaining === 0
-                    ? tr("This package is fully used.", "استُخدمت الباقة بالكامل.")
+                    ? tr("This package is fully used.", "استُخدمت الباقة بالكامل.", "Paket ini sudah habis dipakai.")
                     : tr(
                         `${remaining} lesson${remaining === 1 ? "" : "s"} left on this package.`,
                         `المتبقي في الباقة: ${remaining} ${remaining === 1 ? "حصة" : "حصص"}.`,
+                        `Sisa ${remaining} kelas di paket ini.`,
                       )}
                 </p>
               )}
               <p className="mt-1 text-xs text-muted-foreground">
-                {tr(`${allTaught} lessons in total since the start.`, `إجمالي الحصص منذ البداية: ${allTaught}.`)}
+                {tr(`${allTaught} lessons in total since the start.`, `إجمالي الحصص منذ البداية: ${allTaught}.`, `Total ${allTaught} kelas sejak awal.`)}
               </p>
             </div>
           )}
@@ -541,7 +555,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2" style={accent ? { color: accent } : undefined}>
             {accent ? <Wallet className="h-5 w-5" /> : <KloverIcon name="game-lucky-bag" className="h-7 w-7" />}
-            {tr("Payment", "الدفع")}
+            {tr("Payment", "الدفع", "Pembayaran")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -559,6 +573,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   {tr(
                     `${bundle.total_price} ${bundle.currency ?? ""} due for this package.`,
                     `المستحق: ${bundle.total_price} ${currencyLabel(bundle.currency)}`,
+                    `${bundle.total_price} ${currencyLabel(bundle.currency)} belum dibayar untuk paket ini.`,
                   )}
                 </p>
               </div>
@@ -566,22 +581,22 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               <div className="flex items-center gap-2 rounded-lg border border-correct/30 bg-correct/10 p-3 text-correct">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <p className="text-sm font-medium">
-                  {tr("Received, thank you.", "تم الاستلام، شكرًا.")}
+                  {tr("Received, thank you.", "تم الاستلام، شكرًا.", "Sudah diterima, terima kasih.")}
                 </p>
               </div>
             )
           )}
 
           <div className="rounded-lg border bg-ivory p-3 text-sm text-charcoal dark:bg-card dark:text-foreground">
-            <p className="font-medium">{tr("How to pay", "طريقة الدفع")}</p>
+            <p className="font-medium">{tr("How to pay", "طريقة الدفع", "Cara membayar")}</p>
             <p className="text-muted-foreground">
-              {tr("Vodafone Cash or Fawry on", "فودافون كاش أو فوري على الرقم")}{" "}
+              {tr("Vodafone Cash or Fawry on", "فودافون كاش أو فوري على الرقم", "Vodafone Cash atau Fawry ke")}{" "}
               <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{PAY_NUMBER}</span>.{" "}
-              {tr("For a bank transfer, ask on", "للتحويل البنكي، يمكن السؤال عبر")}{" "}
+              {tr("For a bank transfer, ask on", "للتحويل البنكي، يمكن السؤال عبر", "Untuk transfer bank, tanyakan lewat")}{" "}
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold underline">
-                {tr("WhatsApp", "واتساب")}
+                {tr("WhatsApp", "واتساب", "WhatsApp")}
               </a>{" "}
-              {tr("and we will send the details.", "وتُرسَل التفاصيل.")}
+              {tr("and we will send the details.", "وتُرسَل التفاصيل.", "dan kami akan kirim detailnya.")}
             </p>
           </div>
 
@@ -592,13 +607,13 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               style={accent && owes ? { backgroundColor: accent, color: "#ffffff" } : undefined}
               onClick={openClaimForm}
             >
-              {tr("I have paid: upload the receipt", "تمّ الدفع: رفع صورة الإيصال")}
+              {tr("I have paid: upload the receipt", "تمّ الدفع: رفع صورة الإيصال", "Sudah bayar: unggah bukti")}
             </Button>
           ) : (
             <div className="space-y-2 rounded-lg border bg-ivory p-3 dark:bg-card">
               <div className="grid gap-2 sm:grid-cols-2">
                 <label className="text-xs">
-                  {tr("Amount", "المبلغ")}
+                  {tr("Amount", "المبلغ", "Jumlah")}
                   <input
                     type="number"
                     inputMode="decimal"
@@ -608,7 +623,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   />
                 </label>
                 <label className="text-xs">
-                  {tr("Currency", "العملة")}
+                  {tr("Currency", "العملة", "Mata uang")}
                   <input
                     value={currency}
                     onChange={e => setCurrency(e.target.value.toUpperCase())}
@@ -616,7 +631,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   />
                 </label>
                 <label className="text-xs">
-                  {tr("Date paid", "تاريخ الدفع")}
+                  {tr("Date paid", "تاريخ الدفع", "Tanggal bayar")}
                   <input
                     type="date"
                     max={cairoToday()}
@@ -626,7 +641,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   />
                 </label>
                 <label className="text-xs">
-                  {tr("How you paid", "طريقة الدفع")}
+                  {tr("How you paid", "طريقة الدفع", "Cara bayar")}
                   <select
                     value={method}
                     onChange={e => setMethod(e.target.value)}
@@ -641,7 +656,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   purpose: a student who paid at a kiosk and kept no screenshot
                   must still be able to say so. */}
               <label className="block text-xs">
-                {tr("Photo of the receipt (optional)", "صورة الإيصال (اختياري)")}
+                {tr("Photo of the receipt (optional)", "صورة الإيصال (اختياري)", "Foto bukti bayar (opsional)")}
                 <input
                   type="file"
                   accept="image/*,application/pdf"
@@ -657,7 +672,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               </label>
 
               <label className="block text-xs">
-                {tr("Name or number it came from (optional)", "الاسم أو الرقم الذي تم التحويل منه (اختياري)")}
+                {tr("Name or number it came from (optional)", "الاسم أو الرقم الذي تم التحويل منه (اختياري)", "Nama atau nomor pengirim (opsional)")}
                 <input
                   value={senderName}
                   onChange={e => setSenderName(e.target.value)}
@@ -665,7 +680,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 />
               </label>
               <label className="block text-xs">
-                {tr("Anything else (optional)", "ملاحظات أخرى (اختياري)")}
+                {tr("Anything else (optional)", "ملاحظات أخرى (اختياري)", "Catatan lain (opsional)")}
                 <input
                   value={note}
                   onChange={e => setNote(e.target.value)}
@@ -679,10 +694,10 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   onClick={() => void submitClaim()}
                   style={accent ? { backgroundColor: accent, color: "#ffffff" } : undefined}
                 >
-                  {busy === "claim" ? <Loader2 className="h-4 w-4 animate-spin" /> : tr("Send", "إرسال")}
+                  {busy === "claim" ? <Loader2 className="h-4 w-4 animate-spin" /> : tr("Send", "إرسال", "Kirim")}
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => setShowForm(false)}>
-                  {tr("Cancel", "إلغاء")}
+                  {tr("Cancel", "إلغاء", "Batal")}
                 </Button>
               </div>
             </div>
@@ -695,7 +710,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 return (
                   <div key={c.id} className="flex items-center justify-between gap-2 text-xs">
                     <span className="truncate text-muted-foreground">
-                      {c.amount} {currencyLabel(c.currency)} · {formatDate(c.paid_on, isAr)} · {methodLabel(c.method)}
+                      {c.amount} {currencyLabel(c.currency)} · {formatDate(c.paid_on, isAr, isId)} · {methodLabel(c.method)}
                       {c.receipt_path && (
                         <Paperclip className="ms-1 inline h-3 w-3" aria-hidden="true" />
                       )}

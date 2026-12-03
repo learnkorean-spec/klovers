@@ -183,6 +183,7 @@ const AppInner = () => {
 // Reads the page language from <html lang> so it works outside the language provider.
 const PageLoader = () => {
   const isAr = typeof document !== "undefined" && document.documentElement.lang === "ar";
+  const isId = typeof document !== "undefined" && document.documentElement.lang === "id";
   // On the homepage, index.html's static hero shell is already on screen while
   // this chunk loads; a spinner drawn on top of it landed in the middle of the
   // subtitle (18 Nov 2026). Keep the status for screen readers, drop the ring.
@@ -192,14 +193,14 @@ const PageLoader = () => {
   if (heroShell) {
     return (
       <div role="status" className="sr-only">
-        {isAr ? "جارٍ التحميل…" : "Loading…"}
+        {isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : "Loading…"}
       </div>
     );
   }
   return (
-    <div role="status" aria-label={isAr ? "جارٍ تحميل الصفحة" : "Loading page"} className="min-h-screen flex items-center justify-center">
+    <div role="status" aria-label={isAr ? "جارٍ تحميل الصفحة" : isId ? "Memuat halaman" : "Loading page"} className="min-h-screen flex items-center justify-center">
       <div className="w-8 h-8 border-4 border-klovers-yellow border-t-transparent rounded-full animate-spin" aria-hidden="true" />
-      <span className="sr-only">{isAr ? "جارٍ التحميل…" : "Loading…"}</span>
+      <span className="sr-only">{isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : "Loading…"}</span>
     </div>
   );
 };

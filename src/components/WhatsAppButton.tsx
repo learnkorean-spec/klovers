@@ -18,6 +18,7 @@ const WA_NUMBER = WHATSAPP_NUMBER;
 const WhatsAppButton = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const bottomBarUp = useAnyBottomSlotActive();
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t("whatsappFab.message"))}`;
 
@@ -33,7 +34,7 @@ const WhatsAppButton = () => {
         className={`pointer-events-none absolute top-1/2 -translate-y-1/2 bg-foreground text-background text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg hidden sm:block ${isAr ? "left-[calc(100%+0.75rem)]" : "right-[calc(100%+0.75rem)]"}`}
         aria-hidden="true"
       >
-        {isAr ? "التواصل عبر واتساب" : "Chat with us"}
+        {isAr ? "التواصل عبر واتساب" : isId ? "Hubungi kami" : "Chat with us"}
       </span>
       {/* WhatsApp SVG icon */}
       <svg viewBox="0 0 32 32" fill="#2E2E2E" className="w-7 h-7" aria-hidden="true">

@@ -21,6 +21,9 @@ import KloverIcon from "@/components/KloverIcon";
 
 /** Arabic names for the tier countries, so the Arabic page stays in one language. */
 const COUNTRY_AR: Record<string, string> = {"Egypt": "مصر", "Morocco": "المغرب", "Tunisia": "تونس", "Algeria": "الجزائر", "Libya": "ليبيا", "Jordan": "الأردن", "Lebanon": "لبنان", "Iraq": "العراق", "Syria": "سوريا", "Sudan": "السودان", "Yemen": "اليمن", "Malaysia": "ماليزيا", "Indonesia": "إندونيسيا", "Thailand": "تايلاند", "Vietnam": "فيتنام", "Philippines": "الفلبين", "India": "الهند", "Pakistan": "باكستان", "Brazil": "البرازيل", "Mexico": "المكسيك", "Colombia": "كولومبيا", "Argentina": "الأرجنتين", "Turkey": "تركيا", "UAE": "الإمارات", "Saudi Arabia": "السعودية", "Qatar": "قطر", "Bahrain": "البحرين", "Oman": "عُمان", "Kuwait": "الكويت", "United States": "الولايات المتحدة", "United Kingdom": "المملكة المتحدة", "Germany": "ألمانيا", "France": "فرنسا", "Canada": "كندا", "Australia": "أستراليا", "Japan": "اليابان", "South Korea": "كوريا الجنوبية", "China": "الصين"};
+/** Bahasa (Indonesian/Malay) country names, since isId is Latin-script but
+ *  country names are still worth localizing, same role as COUNTRY_AR. */
+const COUNTRY_ID: Record<string, string> = {"Egypt": "Mesir", "Morocco": "Maroko", "Tunisia": "Tunisia", "Algeria": "Aljazair", "Libya": "Libya", "Jordan": "Yordania", "Lebanon": "Lebanon", "Iraq": "Irak", "Syria": "Suriah", "Sudan": "Sudan", "Yemen": "Yaman", "Malaysia": "Malaysia", "Indonesia": "Indonesia", "Thailand": "Thailand", "Vietnam": "Vietnam", "Philippines": "Filipina", "India": "India", "Pakistan": "Pakistan", "Brazil": "Brasil", "Mexico": "Meksiko", "Colombia": "Kolombia", "Argentina": "Argentina", "Turkey": "Turki", "UAE": "UEA", "Saudi Arabia": "Arab Saudi", "Qatar": "Qatar", "Bahrain": "Bahrain", "Oman": "Oman", "Kuwait": "Kuwait", "United States": "Amerika Serikat", "United Kingdom": "Inggris Raya", "Germany": "Jerman", "France": "Prancis", "Canada": "Kanada", "Australia": "Australia", "Japan": "Jepang", "South Korea": "Korea Selatan", "China": "Tiongkok"};
 const CURRENCY_AR: Record<string, string> = {
   EGP: "جنيه", USD: "دولار", MAD: "درهم مغربي", TND: "دينار تونسي", DZD: "دينار جزائري",
   LYD: "دينار ليبي", JOD: "دينار أردني", IQD: "دينار عراقي", MYR: "رينجت", IDR: "روبية إندونيسية",
@@ -137,12 +140,13 @@ const PricingSection = () => {
   const [classType, setClassType] = useState<ClassType>("group");
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   // The badge and trust-strip strings below were English-only on a site whose
   // main script is Arabic. They live here rather than in translations.ts for
   // the same reason WhyLearnKorean's copy does: that file is too large to edit
   // in place with the tooling available. Move them when there is git access.
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
-  const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : c);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : isId ? COUNTRY_ID[c] ?? c : c);
   // Once she has picked a country herself, a late-arriving profile must not
   // yank the page out from under her.
   const pickedByVisitor = useRef(false);
@@ -198,9 +202,19 @@ const PricingSection = () => {
     if (n <= 1) return "";
     if (price.local && price.currency) {
       const per = Math.round(price.local / n);
-      return isAr ? `${arNumber(per)} ${CURRENCY_AR[price.currency] ?? price.currency} شهريًا` : `${per.toLocaleString()} ${price.currency}/mo`;
+      return isAr
+        ? `${arNumber(per)} ${CURRENCY_AR[price.currency] ?? price.currency} شهريًا`
+        : isId
+        ? `${per.toLocaleString()} ${price.currency}/bln`
+        : `${per.toLocaleString()} ${price.currency}/mo`;
     }
-    if (price.usd) return isAr ? `${toArabicDigits(Math.round(price.usd / n))} دولار شهريًا` : `$${Math.round(price.usd / n)}/mo`;
+    if (price.usd) {
+      return isAr
+        ? `${toArabicDigits(Math.round(price.usd / n))} دولار شهريًا`
+        : isId
+        ? `$${Math.round(price.usd / n)}/bln`
+        : `$${Math.round(price.usd / n)}/mo`;
+    }
     return "";
   };
 
@@ -340,17 +354,17 @@ const PricingSection = () => {
                     {/* Most Popular: on local for discounted countries, on regional globally */}
                     {isDiscountedCountry && (
                       <Badge className={`${TAG} bg-foreground text-background`}>
-                        <KloverIcon name="growth-chart" className="h-3 w-3 mr-1 fill-current" /> {tr("Most Popular", "الأكثر طلباً")}
+                        <KloverIcon name="growth-chart" className="h-3 w-3 mr-1 fill-current" /> {tr("Most Popular", "الأكثر طلباً", "Paling Populer")}
                       </Badge>
                     )}
                     {isDiscountedCountry && (
                       <Badge className={`${TAG} bg-correct text-correct-foreground`}>
-                        <KloverIcon name="lightbulb-sprout" className="h-3 w-3 mr-1" /> {tr("Discount!", "خصم!")}
+                        <KloverIcon name="lightbulb-sprout" className="h-3 w-3 mr-1" /> {tr("Discount!", "خصم!", "Diskon!")}
                       </Badge>
                     )}
                     {tierKey === "regional" && !isDiscountedCountry && isActive && (
                       <Badge className={`${TAG} bg-foreground text-background`}>
-                        <KloverIcon name="growth-chart" className="h-3 w-3 mr-1 fill-current" /> {tr("Most Popular", "الأكثر طلباً")}
+                        <KloverIcon name="growth-chart" className="h-3 w-3 mr-1 fill-current" /> {tr("Most Popular", "الأكثر طلباً", "Paling Populer")}
                       </Badge>
                     )}
                   </div>
@@ -403,7 +417,7 @@ const PricingSection = () => {
                                 {t("pricing", `durations.${price.duration}`) !== `durations.${price.duration}` ? t("pricing", `durations.${price.duration}`) : price.duration}
                               </p>
                               {isActive && isBestValue && (
-                                <span className="text-[10px] font-bold text-primary-foreground bg-primary border border-charcoal/40 px-1.5 py-0.5 rounded-full leading-none">{tr("Best Value", "أفضل قيمة")}</span>
+                                <span className="text-[10px] font-bold text-primary-foreground bg-primary border border-charcoal/40 px-1.5 py-0.5 rounded-full leading-none">{tr("Best Value", "أفضل قيمة", "Nilai Terbaik")}</span>
                               )}
                             </div>
                             <p className="text-xs text-muted-foreground">
@@ -442,7 +456,7 @@ const PricingSection = () => {
                                 {t("pricing", `durations.${price.duration}`) !== `durations.${price.duration}` ? t("pricing", `durations.${price.duration}`) : price.duration}
                               </p>
                               {isActive && isBestValue && (
-                                <span className="text-[10px] font-bold text-primary-foreground bg-primary border border-charcoal/40 px-1.5 py-0.5 rounded-full leading-none">{tr("Best Value", "أفضل قيمة")}</span>
+                                <span className="text-[10px] font-bold text-primary-foreground bg-primary border border-charcoal/40 px-1.5 py-0.5 rounded-full leading-none">{tr("Best Value", "أفضل قيمة", "Nilai Terbaik")}</span>
                               )}
                             </div>
                             <p className="text-xs text-muted-foreground">
@@ -550,7 +564,7 @@ const PricingSection = () => {
                       className="w-full flex items-center justify-center gap-1.5 text-xs text-muted-foreground hover:text-foreground py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                       <KloverIcon name="game-chat-smile" className="h-5 w-5" />
-                      {tr("Flexible / installment payment? Chat with us", "الدفع بالتقسيط أو بمرونة؟ المراسلة عبر واتساب")}
+                      {tr("Flexible / installment payment? Chat with us", "الدفع بالتقسيط أو بمرونة؟ المراسلة عبر واتساب", "Pembayaran fleksibel / cicilan? Hubungi kami")}
                     </button>
                   </div>
                 </CardContent>
@@ -563,25 +577,25 @@ const PricingSection = () => {
         <div className="mt-12 flex flex-wrap justify-center gap-6 text-center">
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="badge-blossom" className="h-10 w-10" />
-            <p className="text-sm font-semibold text-foreground">{tr("Guarantee after the first paid class", "ضمان بعد أول حصة مدفوعة")}</p>
-            <p className="text-xs text-muted-foreground">{tr("Not happy after the first paid class? Refund or rebook.", "استرداد المبلغ أو إعادة الحجز عند عدم الرضا بعد أول حصة مدفوعة.")}</p>
+            <p className="text-sm font-semibold text-foreground">{tr("Guarantee after the first paid class", "ضمان بعد أول حصة مدفوعة", "Garansi setelah kelas berbayar pertama")}</p>
+            <p className="text-xs text-muted-foreground">{tr("Not happy after the first paid class? Refund or rebook.", "استرداد المبلغ أو إعادة الحجز عند عدم الرضا بعد أول حصة مدفوعة.", "Tidak puas setelah kelas berbayar pertama? Dana kembali atau jadwal ulang.")}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="growth-chart" className="h-10 w-10" />
-            <p className="text-sm font-semibold text-foreground">{tr(`${RATING.value} ★ Google rating`, `تقييم ${toArabicDigits(RATING.value).replace(".", "٫")} على جوجل`)}</p>
-            <p className="text-xs text-muted-foreground">{tr(`From ${RATING.count} Google reviews`, `من ${toArabicDigits(RATING.count)} مراجعات جوجل`)}</p>
+            <p className="text-sm font-semibold text-foreground">{tr(`${RATING.value} ★ Google rating`, `تقييم ${toArabicDigits(RATING.value).replace(".", "٫")} على جوجل`, `${RATING.value} ★ rating Google`)}</p>
+            <p className="text-xs text-muted-foreground">{tr(`From ${RATING.count} Google reviews`, `من ${toArabicDigits(RATING.count)} مراجعات جوجل`, `Dari ${RATING.count} ulasan Google`)}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="chat-annyeong" className="h-10 w-10" />
             {/* Verified facts only, the same ones MeetTeacher states. The old
                 line claimed "TOPIK-certified", which is not one of them. */}
-            <p className="text-sm font-semibold text-foreground">{tr("1:1 lessons in English", "الشرح بالعربية أو الإنجليزية")}</p>
-            <p className="text-xs text-muted-foreground">{tr("Al-Alsun Korean graduate · 13 years teaching", "خريجة الألسن، قسم اللغة الكورية · ١٣ عامًا من التدريس")}</p>
+            <p className="text-sm font-semibold text-foreground">{tr("1:1 lessons in English", "الشرح بالعربية أو الإنجليزية", "Les 1:1 dalam bahasa Inggris")}</p>
+            <p className="text-xs text-muted-foreground">{tr("Al-Alsun Korean graduate · 13 years teaching", "خريجة الألسن، قسم اللغة الكورية · ١٣ عامًا من التدريس", "Lulusan Al-Alsun jurusan Korea · 13 tahun mengajar")}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="calendar-check" className="h-10 w-10" />
-            <p className="text-sm font-semibold text-foreground">{tr("Secure Checkout", "دفع آمن")}</p>
-            <p className="text-xs text-muted-foreground">{tr("One-time payment · No auto-charge", "دفع لمرة واحدة · دون خصم تلقائي")}</p>
+            <p className="text-sm font-semibold text-foreground">{tr("Secure Checkout", "دفع آمن", "Pembayaran Aman")}</p>
+            <p className="text-xs text-muted-foreground">{tr("One-time payment · No auto-charge", "دفع لمرة واحدة · دون خصم تلقائي", "Pembayaran sekali · Tanpa penagihan otomatis")}</p>
           </div>
         </div>
       </div>

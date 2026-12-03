@@ -69,7 +69,8 @@ const DEFAULT_CAPACITY = 6;
 const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }: TrialSlotPickerProps) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
   const backLabel = isAr ? "→ رجوع" : "← Back";
   const [slots, setSlots] = useState<TrialSlot[]>([]);
   const [loading, setLoading] = useState(true);
@@ -134,10 +135,10 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
     return (
       <div className="text-center py-8 space-y-3">
         <p className="text-sm text-destructive">
-          {tr("Could not load the available times. Please try again.", "تعذّر تحميل المواعيد المتاحة. المحاولة مرة أخرى بعد قليل.")}
+          {tr("Could not load the available times. Please try again.", "تعذّر تحميل المواعيد المتاحة. المحاولة مرة أخرى بعد قليل.", "Gagal memuat jadwal yang tersedia. Coba lagi.")}
         </p>
         <Button variant="outline" size="sm" onClick={onBack}>
-          {tr("Go back", "الرجوع")}
+          {tr("Go back", "الرجوع", "Kembali")}
         </Button>
       </div>
     );
@@ -169,16 +170,16 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
       <div className="text-center py-8 space-y-4">
         <KloverIcon name="calendar-blossom" className="h-14 w-14 mx-auto" />
         <p className="text-sm font-semibold text-foreground">
-          {tr("All sessions are currently full", "جميع الحصص مكتملة حاليًا")}
+          {tr("All sessions are currently full", "جميع الحصص مكتملة حاليًا", "Semua kelas sedang penuh")}
         </p>
         {waitlistDone ? (
           <div className="flex items-center justify-center gap-2 text-sm font-semibold text-charcoal bg-klovers-green border-2 border-charcoal rounded-xl px-4 py-3">
-            {tr("You're on the list. An email will arrive when a seat opens.", "تم التسجيل في قائمة الانتظار، وستصل رسالة عند فتح مقعد.")}
+            {tr("You're on the list. An email will arrive when a seat opens.", "تم التسجيل في قائمة الانتظار، وستصل رسالة عند فتح مقعد.", "Kamu sudah masuk daftar tunggu. Email akan dikirim saat kursi tersedia.")}
           </div>
         ) : (
           <div className="space-y-2">
             <p className="text-xs text-muted-foreground">
-              {tr("Leave an email and a message will arrive when a seat opens.", "يكفي البريد الإلكتروني، وستصل رسالة عند فتح مقعد.")}
+              {tr("Leave an email and a message will arrive when a seat opens.", "يكفي البريد الإلكتروني، وستصل رسالة عند فتح مقعد.", "Tulis emailmu dan pesan akan dikirim saat kursi tersedia.")}
             </p>
             <div className="flex gap-2">
               <Input
@@ -196,7 +197,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
                 disabled={waitlistSubmitting || !waitlistEmail.trim()}
                 onClick={handleWaitlist}
               >
-                {tr("Notify me", "إشعار عند فتح مقعد")}
+                {tr("Notify me", "إشعار عند فتح مقعد", "Beri tahu saya")}
               </Button>
             </div>
           </div>
@@ -207,17 +208,17 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
             needs another path forward, not just a waitlist. */}
         <div className="border-t border-border pt-4">
           <p className="text-xs text-muted-foreground mb-2">
-            {tr("Don't want to wait? Book a private class instead, pick any time that works for you.", "لتفادي الانتظار، يمكن حجز حصة خاصة بدلًا من ذلك، واختيار أي وقت مناسب من كل الأوقات المتاحة.")}
+            {tr("Don't want to wait? Book a private class instead, pick any time that works for you.", "لتفادي الانتظار، يمكن حجز حصة خاصة بدلًا من ذلك، واختيار أي وقت مناسب من كل الأوقات المتاحة.", "Tidak mau menunggu? Pesan kelas privat saja, pilih waktu yang cocok untukmu.")}
           </p>
           <Button variant="outline" size="sm" asChild className="w-full">
             <Link to="/enroll-now?classType=private">
-              {tr("Book a private class", "حجز حصة خاصة")}
+              {tr("Book a private class", "حجز حصة خاصة", "Pesan kelas privat")}
             </Link>
           </Button>
         </div>
 
         <Button variant="outline" size="sm" onClick={onBack}>
-          {tr("Go back", "الرجوع")}
+          {tr("Go back", "الرجوع", "Kembali")}
         </Button>
       </div>
     );
@@ -283,14 +284,14 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
         <Button variant="ghost" size="sm" onClick={onBack}>
           {backLabel}
         </Button>
-        <p className="text-sm text-muted-foreground">{tr("Pick your trial day", "اختيار يوم الحصة التجريبية")}</p>
+        <p className="text-sm text-muted-foreground">{tr("Pick your trial day", "اختيار يوم الحصة التجريبية", "Pilih hari kelas percobaanmu")}</p>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="trial-day">{tr("Trial day", "يوم الحصة")}</Label>
+        <Label htmlFor="trial-day">{tr("Trial day", "يوم الحصة", "Hari kelas percobaan")}</Label>
         <Select value={selectedKey} onValueChange={setSelectedKey} disabled={submitting}>
           <SelectTrigger id="trial-day" className="w-full">
-            <SelectValue placeholder={tr("Choose a trial session", "اختيار موعد الحصة")} />
+            <SelectValue placeholder={tr("Choose a trial session", "اختيار موعد الحصة", "Pilih jadwal kelas percobaan")} />
           </SelectTrigger>
           <SelectContent>
             {availableSlots.map((s) => (
@@ -303,15 +304,15 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
       </div>
 
       <p className="text-xs text-muted-foreground text-center">
-        {tr("All times shown in your local time zone", "جميع الأوقات معروضة بالتوقيت المحلي")} (<span dir="ltr">{userTz.replace(/_/g, " ")}</span>)
+        {tr("All times shown in your local time zone", "جميع الأوقات معروضة بالتوقيت المحلي", "Semua waktu ditampilkan sesuai zona waktu lokalmu")} (<span dir="ltr">{userTz.replace(/_/g, " ")}</span>)
       </p>
 
       {/* Alternative path for a student who wants a time outside the four
           fixed group slots — a paid private class instead of a free trial. */}
       <p className="text-xs text-muted-foreground text-center">
-        {tr("Prefer a different time? ", "هل يناسبك وقت آخر؟ ")}
+        {tr("Prefer a different time? ", "هل يناسبك وقت آخر؟ ", "Mau waktu lain? ")}
         <Link to="/enroll-now?classType=private" className="underline underline-offset-2 hover:text-foreground">
-          {tr("Book a private class", "حجز حصة خاصة")}
+          {tr("Book a private class", "حجز حصة خاصة", "Pesan kelas privat")}
         </Link>
       </p>
 
@@ -323,10 +324,10 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
         onClick={commit}
       >
         {submitting
-          ? tr("Booking…", "جارٍ الحجز…")
+          ? tr("Booking…", "جارٍ الحجز…", "Sedang memesan…")
           : selectedKey
-          ? tr("Book this trial", "حجز هذه الحصة")
-          : tr("Select a trial day", "اختيار يوم الحصة أولًا")}
+          ? tr("Book this trial", "حجز هذه الحصة", "Pesan kelas percobaan ini")
+          : tr("Select a trial day", "اختيار يوم الحصة أولًا", "Pilih hari kelas percobaan dulu")}
       </Button>
     </div>
   );

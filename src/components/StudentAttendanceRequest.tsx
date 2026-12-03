@@ -37,17 +37,18 @@ interface StudentAttendanceRequestProps {
   userId: string;
 }
 
-const statusConfig: Record<string, { label: string; labelAr: string; icon: React.ElementType; variant: "default" | "secondary" | "destructive" | "outline"; color: string }> = {
-  PENDING: { label: "Pending", labelAr: "قيد المراجعة", icon: Clock, variant: "secondary", color: "text-muted-foreground" },
-  APPROVED: { label: "Approved", labelAr: "مؤكَّد", icon: CheckCircle2, variant: "default", color: "text-primary" },
-  REJECTED: { label: "Rejected", labelAr: "مرفوض", icon: XCircle, variant: "destructive", color: "text-destructive" },
+const statusConfig: Record<string, { label: string; labelAr: string; labelId: string; icon: React.ElementType; variant: "default" | "secondary" | "destructive" | "outline"; color: string }> = {
+  PENDING: { label: "Pending", labelAr: "قيد المراجعة", labelId: "Menunggu", icon: Clock, variant: "secondary", color: "text-muted-foreground" },
+  APPROVED: { label: "Approved", labelAr: "مؤكَّد", labelId: "Disetujui", icon: CheckCircle2, variant: "default", color: "text-primary" },
+  REJECTED: { label: "Rejected", labelAr: "مرفوض", labelId: "Ditolak", icon: XCircle, variant: "destructive", color: "text-destructive" },
 };
 
-/** Arabic when the site is in Arabic; the English stays the source of truth. */
+/** Arabic when the site is in Arabic, Bahasa when it is Bahasa; the English stays the source of truth. */
 const useTr = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  return { isAr, tr: (en: string, ar: string) => (isAr ? ar : en) };
+  const isId = language === "id";
+  return { isAr, isId, tr: (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en) };
 };
 
 interface EligibleEnrollment {
@@ -107,20 +108,20 @@ const LockedCard = ({ reason }: { reason?: "unpaid" | "limit" }) => {
         <CardTitle className="text-lg flex items-center gap-2">
           <Lock className="h-5 w-5 text-muted-foreground" />
           {isLimit
-            ? tr("Reached limit (−3). Renew required.", "وصلت للحد (−3). يلزم تجديد الباقة.")
-            : tr("Attendance is available after payment", "تسجيل الحضور متاح بعد الدفع")}
+            ? tr("Reached limit (−3). Renew required.", "وصلت للحد (−3). يلزم تجديد الباقة.", "Mencapai batas (−3). Perlu perpanjangan.")
+            : tr("Attendance is available after payment", "تسجيل الحضور متاح بعد الدفع", "Absensi tersedia setelah pembayaran")}
         </CardTitle>
         <CardDescription>
           {isLimit
-            ? tr("You've used 3 extra classes beyond your package. Please renew to continue.", "استخدمت 3 حصص إضافية بعد انتهاء باقتك. جدّد الباقة لتكمل.")
-            : tr("Complete enrollment and payment to unlock attendance tracking.", "أكمل التسجيل والدفع لتفعيل متابعة الحضور.")}
+            ? tr("You've used 3 extra classes beyond your package. Please renew to continue.", "استخدمت 3 حصص إضافية بعد انتهاء باقتك. جدّد الباقة لتكمل.", "Kamu sudah memakai 3 kelas tambahan di luar paketmu. Perpanjang untuk melanjutkan.")
+            : tr("Complete enrollment and payment to unlock attendance tracking.", "أكمل التسجيل والدفع لتفعيل متابعة الحضور.", "Selesaikan pendaftaran dan pembayaran untuk membuka pelacakan absensi.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-3">
         <Button onClick={() => navigate(isLimit ? "/courses" : "/enroll-now")}>
-          {isLimit ? tr("Renew Package", "جدّد الباقة") : tr("Enroll Now", "سجّل الآن")}
+          {isLimit ? tr("Renew Package", "جدّد الباقة", "Perpanjang Paket") : tr("Enroll Now", "سجّل الآن", "Daftar Sekarang")}
         </Button>
-        <Button variant="outline" onClick={() => navigate("/student")}>{tr("View My Enrollments", "عرض تسجيلاتي")}</Button>
+        <Button variant="outline" onClick={() => navigate("/student")}>{tr("View My Enrollments", "عرض تسجيلاتي", "Lihat Pendaftaran Saya")}</Button>
       </CardContent>
     </Card>
   );
@@ -134,15 +135,16 @@ const NegativeBalanceBanner = ({ remaining }: { remaining: number }) => {
     <div className="flex items-start gap-3 p-4 rounded-lg border border-destructive/50 bg-destructive/10 mb-4">
       <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
       <div className="flex-1 space-y-1">
-        <p className="text-sm font-medium text-foreground">{tr("Balance negative", "الرصيد بالسالب")} (<span dir="ltr">{remaining}</span>)</p>
+        <p className="text-sm font-medium text-foreground">{tr("Balance negative", "الرصيد بالسالب", "Saldo negatif")} (<span dir="ltr">{remaining}</span>)</p>
         <p className="text-xs text-muted-foreground">
           {tr(
             `You've exceeded your package by ${overCount} ${overCount === 1 ? "class" : "classes"}. Allowed until −3. A reminder will be sent.`,
             `تجاوزت باقتك، الحصص الإضافية: ${overCount}. المسموح حتى −3، وسيصلك تذكير.`,
+            `Kamu melebihi paketmu sebanyak ${overCount} kelas. Diperbolehkan hingga −3, dan kamu akan menerima pengingat.`,
           )}
         </p>
         <Button size="sm" variant="destructive" className="mt-2" onClick={() => navigate("/enroll-now")}>
-          {tr("Renew Package", "جدّد الباقة")}
+          {tr("Renew Package", "جدّد الباقة", "Perpanjang Paket")}
         </Button>
       </div>
     </div>
@@ -170,7 +172,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
-  const { isAr, tr } = useTr();
+  const { isAr, isId, tr } = useTr();
   const dateFnsLocale = isAr ? arEG : undefined;
 
   const loadData = useCallback(async () => {
@@ -221,14 +223,14 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
     if (!eligible) {
       setUnlocked(false);
       setEnrollment(null);
-      toast({ title: tr("You need an active paid enrollment", "تحتاج إلى تسجيل نشط ومدفوع"), description: tr("Please enroll and complete payment first.", "سجّل وأكمل الدفع أولًا."), variant: "destructive" });
+      toast({ title: tr("You need an active paid enrollment", "تحتاج إلى تسجيل نشط ومدفوع", "Kamu memerlukan pendaftaran berbayar yang aktif"), description: tr("Please enroll and complete payment first.", "سجّل وأكمل الدفع أولًا.", "Silakan daftar dan selesaikan pembayaran terlebih dahulu."), variant: "destructive" });
       return;
     }
 
     const dateStr = format(date, "yyyy-MM-dd");
     const exists = requests.find(r => r.request_date === dateStr && r.status !== "REJECTED");
     if (exists) {
-      toast({ title: tr("Already requested", "تم الطلب من قبل"), description: tr("You already have a request for this date.", "لديك طلب بالفعل لهذا التاريخ."), variant: "destructive" });
+      toast({ title: tr("Already requested", "تم الطلب من قبل", "Sudah diajukan"), description: tr("You already have a request for this date.", "لديك طلب بالفعل لهذا التاريخ.", "Kamu sudah memiliki permintaan untuk tanggal ini."), variant: "destructive" });
       return;
     }
 
@@ -247,15 +249,17 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
       const result = Array.isArray(data) ? data[0] : data;
       const approved = result?.status === "APPROVED";
       toast({
-        title: approved ? tr("Attendance confirmed!", "تم تأكيد الحضور!") : tr("Attendance submitted!", "تم إرسال الحضور!"),
+        title: approved ? tr("Attendance confirmed!", "تم تأكيد الحضور!", "Kehadiran dikonfirmasi!") : tr("Attendance submitted!", "تم إرسال الحضور!", "Kehadiran terkirim!"),
         description: approved
           ? tr(
               `${format(date, "MMM d, yyyy")} confirmed automatically: ${result.sessions_remaining} session(s) left.`,
               `${format(date, "d MMMM yyyy", { locale: dateFnsLocale })} تم تأكيده تلقائيًا، الحصص المتبقية: ${result.sessions_remaining}.`,
+              `${format(date, "d MMMM yyyy")} dikonfirmasi otomatis: ${result.sessions_remaining} sesi tersisa.`,
             )
           : tr(
               `${format(date, "MMM d, yyyy")} sent for review.`,
               `${format(date, "d MMMM yyyy", { locale: dateFnsLocale })} أُرسل للمراجعة.`,
+              `${format(date, "d MMMM yyyy")} dikirim untuk ditinjau.`,
             ),
       });
       loadData();
@@ -270,9 +274,9 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
       .delete()
       .eq("id", requestId);
     if (error) {
-      toast({ title: tr("Error", "خطأ"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Error", "خطأ", "Kesalahan"), description: error.message, variant: "destructive" });
     } else {
-      toast({ title: tr("Request cancelled", "تم إلغاء الطلب"), description: tr("Your pending attendance request has been removed.", "تم حذف طلب الحضور المعلّق.") });
+      toast({ title: tr("Request cancelled", "تم إلغاء الطلب", "Permintaan dibatalkan"), description: tr("Your pending attendance request has been removed.", "تم حذف طلب الحضور المعلّق.", "Permintaan kehadiranmu yang tertunda telah dihapus.") });
       loadData();
     }
     setDeleting(null);
@@ -334,21 +338,21 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
         <CardHeader className="pb-2">
           <CardTitle className="text-lg flex items-center gap-2">
             <CalendarIcon className="h-5 w-5" />
-            {tr("My Class Dates", "مواعيد حصصي")}
+            {tr("My Class Dates", "مواعيد حصصي", "Jadwal Kelasku")}
           </CardTitle>
-          <p className="text-xs text-muted-foreground">{tr("Tap a date to mark your attendance", "اضغط على التاريخ لتسجيل حضورك")}</p>
+          <p className="text-xs text-muted-foreground">{tr("Tap a date to mark your attendance", "اضغط على التاريخ لتسجيل حضورك", "Ketuk tanggal untuk menandai kehadiranmu")}</p>
           <div className="flex gap-3 flex-wrap mt-1">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-primary border border-foreground/30" />
-              <span className="text-xs text-muted-foreground">{tr("Attended", "حضرت")}</span>
+              <span className="text-xs text-muted-foreground">{tr("Attended", "حضرت", "Hadir")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-secondary border border-foreground/20" />
-              <span className="text-xs text-muted-foreground">{tr("Pending", "قيد المراجعة")}</span>
+              <span className="text-xs text-muted-foreground">{tr("Pending", "قيد المراجعة", "Menunggu")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-destructive border border-destructive/50" />
-              <span className="text-xs text-muted-foreground">{tr("Rejected", "مرفوض")}</span>
+              <span className="text-xs text-muted-foreground">{tr("Rejected", "مرفوض", "Ditolak")}</span>
             </div>
           </div>
         </CardHeader>
@@ -356,7 +360,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
           {isNegative && <NegativeBalanceBanner remaining={remaining} />}
           {submitting && (
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-              <Loader2 className="h-4 w-4 animate-spin" /> {tr("Submitting…", "جارٍ الإرسال…")}
+              <Loader2 className="h-4 w-4 animate-spin" /> {tr("Submitting…", "جارٍ الإرسال…", "Mengirim…")}
             </div>
           )}
           <Calendar
@@ -381,9 +385,9 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
       {openRequests.length > 0 && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg">{tr("My attendance requests", "طلبات الحضور")}</CardTitle>
+            <CardTitle className="text-lg">{tr("My attendance requests", "طلبات الحضور", "Permintaan kehadiranku")}</CardTitle>
             <p className="text-xs text-muted-foreground">
-              {tr("Waiting for review or not accepted", "قيد المراجعة أو غير مقبولة")}
+              {tr("Waiting for review or not accepted", "قيد المراجعة أو غير مقبولة", "Menunggu tinjauan atau tidak diterima")}
             </p>
           </CardHeader>
           <CardContent>
@@ -399,11 +403,11 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
                       </div>
                       <div>
                         <p className="text-sm font-medium text-foreground">{formatDate(r.request_date)}</p>
-                        <p className="text-xs text-muted-foreground">{tr("Self-reported", "سجّلته بنفسك")}</p>
+                        <p className="text-xs text-muted-foreground">{tr("Self-reported", "سجّلته بنفسك", "Dilaporkan sendiri")}</p>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <Badge variant={cfg.variant} className="shrink-0 whitespace-nowrap">{isAr ? cfg.labelAr : cfg.label}</Badge>
+                      <Badge variant={cfg.variant} className="shrink-0 whitespace-nowrap">{isAr ? cfg.labelAr : isId ? cfg.labelId : cfg.label}</Badge>
                       {r.status === "PENDING" && (
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
@@ -412,7 +416,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
                               size="icon"
                               className="h-8 w-8"
                               disabled={deleting === r.id}
-                              aria-label={tr(`Cancel request for ${formatDate(r.request_date)}`, `إلغاء طلب ${formatDate(r.request_date)}`)}
+                              aria-label={tr(`Cancel request for ${formatDate(r.request_date)}`, `إلغاء طلب ${formatDate(r.request_date)}`, `Batalkan permintaan untuk ${formatDate(r.request_date)}`)}
                             >
                               {deleting === r.id ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -423,18 +427,19 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>{tr("Cancel this request?", "إلغاء هذا الطلب؟")}</AlertDialogTitle>
+                              <AlertDialogTitle>{tr("Cancel this request?", "إلغاء هذا الطلب؟", "Batalkan permintaan ini?")}</AlertDialogTitle>
                               <AlertDialogDescription>
                                 {tr(
                                   `This will remove your pending attendance request for ${formatDate(r.request_date)}.`,
                                   `سيتم حذف طلب الحضور المعلّق بتاريخ ${formatDate(r.request_date)}.`,
+                                  `Ini akan menghapus permintaan kehadiranmu yang tertunda untuk ${formatDate(r.request_date)}.`,
                                 )}
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>{tr("Keep", "إبقاء")}</AlertDialogCancel>
+                              <AlertDialogCancel>{tr("Keep", "إبقاء", "Simpan")}</AlertDialogCancel>
                               <AlertDialogAction onClick={() => handleCancelRequest(r.id)}>
-                                {tr("Cancel Request", "إلغاء الطلب")}
+                                {tr("Cancel Request", "إلغاء الطلب", "Batalkan Permintaan")}
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>

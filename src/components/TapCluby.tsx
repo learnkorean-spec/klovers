@@ -24,23 +24,23 @@ import { cloudVoiceFits, playCloudKorean } from "@/lib/cloudVoice";
  *  - Sound only after a tap (mobile autoplay rules), one clip at a time.
  */
 
-type Line = { ko: string; rom: string; en: string; ar: string };
+type Line = { ko: string; rom: string; en: string; ar: string; id: string };
 
 /** A0 / Book 1 level lines only: short, useful, and kind. */
 const LINES: Line[] = [
-  { ko: "안녕하세요!", rom: "annyeonghaseyo", en: "Hello!", ar: "مرحبًا!" },
-  { ko: "화이팅!", rom: "hwaiting", en: "You can do it!", ar: "تقدر تعملها!" },
-  { ko: "반가워요!", rom: "bangawoyo", en: "Nice to meet you!", ar: "سعيد بلقائك!" },
-  { ko: "잘했어요!", rom: "jalhaesseoyo", en: "Well done!", ar: "أحسنت!" },
-  { ko: "같이 공부해요!", rom: "gachi gongbuhaeyo", en: "Let's study together!", ar: "يلا نذاكر سوا!" },
-  { ko: "괜찮아요!", rom: "gwaenchanayo", en: "It's okay!", ar: "ولا يهمك!" },
-  { ko: "고마워요!", rom: "gomawoyo", en: "Thank you!", ar: "شكرًا!" },
-  { ko: "오늘도 좋은 하루!", rom: "oneuldo joeun haru", en: "Have a good day!", ar: "يومك سعيد!" },
-  { ko: "한국어 재미있어요!", rom: "hangugeo jaemiisseoyo", en: "Korean is fun!", ar: "الكوري ممتع!" },
-  { ko: "다시 만나요!", rom: "dasi mannayo", en: "See you again!", ar: "نشوفك تاني!" },
+  { ko: "안녕하세요!", rom: "annyeonghaseyo", en: "Hello!", ar: "مرحبًا!", id: "Halo!" },
+  { ko: "화이팅!", rom: "hwaiting", en: "You can do it!", ar: "تقدر تعملها!", id: "Kamu pasti bisa!" },
+  { ko: "반가워요!", rom: "bangawoyo", en: "Nice to meet you!", ar: "سعيد بلقائك!", id: "Senang bertemu denganmu!" },
+  { ko: "잘했어요!", rom: "jalhaesseoyo", en: "Well done!", ar: "أحسنت!", id: "Bagus sekali!" },
+  { ko: "같이 공부해요!", rom: "gachi gongbuhaeyo", en: "Let's study together!", ar: "يلا نذاكر سوا!", id: "Ayo belajar bersama!" },
+  { ko: "괜찮아요!", rom: "gwaenchanayo", en: "It's okay!", ar: "ولا يهمك!", id: "Tidak apa-apa!" },
+  { ko: "고마워요!", rom: "gomawoyo", en: "Thank you!", ar: "شكرًا!", id: "Terima kasih!" },
+  { ko: "오늘도 좋은 하루!", rom: "oneuldo joeun haru", en: "Have a good day!", ar: "يومك سعيد!", id: "Semoga harimu menyenangkan!" },
+  { ko: "한국어 재미있어요!", rom: "hangugeo jaemiisseoyo", en: "Korean is fun!", ar: "الكوري ممتع!", id: "Bahasa Korea itu seru!" },
+  { ko: "다시 만나요!", rom: "dasi mannayo", en: "See you again!", ar: "نشوفك تاني!", id: "Sampai jumpa lagi!" },
 ];
 
-const DIZZY: Line = { ko: "어지러워요!", rom: "eojireowoyo", en: "I'm dizzy!", ar: "أنا دايخ!" };
+const DIZZY: Line = { ko: "어지러워요!", rom: "eojireowoyo", en: "I'm dizzy!", ar: "أنا دايخ!", id: "Aku pusing!" };
 
 function sayKorean(text: string) {
   const browser = () => {
@@ -75,6 +75,7 @@ export function TapCluby({
 }: Props) {
   const { language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const [line, setLine] = useState<Line | null>(null);
   const [anim, setAnim] = useState<"" | "hop" | "spin">("");
   const [nonce, setNonce] = useState(0);
@@ -104,7 +105,11 @@ export function TapCluby({
     hideTimer.current = window.setTimeout(() => setLine(null), 3200);
   };
 
-  const label = isAr ? `${alt}، اضغط ليقول جملة كورية` : `${alt}. Tap to hear a Korean phrase`;
+  const label = isAr
+    ? `${alt}، اضغط ليقول جملة كورية`
+    : isId
+    ? `${alt}. Ketuk untuk mendengar kalimat bahasa Korea`
+    : `${alt}. Tap to hear a Korean phrase`;
 
   return (
     <button
@@ -146,7 +151,7 @@ export function TapCluby({
             </span>
             <span className="block text-[11px] italic leading-tight text-muted-foreground">{line.rom}</span>
             <span lang={isAr ? "ar" : "en"} className="mt-0.5 block text-xs font-semibold leading-tight text-foreground/80">
-              {isAr ? line.ar : line.en}
+              {isAr ? line.ar : isId ? line.id : line.en}
             </span>
           </span>
         </span>
