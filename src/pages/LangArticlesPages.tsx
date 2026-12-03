@@ -143,6 +143,10 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
     );
   }
   const next = brand.articles[(i + 1) % brand.articles.length];
+  // Keep in step with moreArticles() in scripts/lib/lang-article-pages.mjs (prerendered copy).
+  const more = [2, 3]
+    .map((d) => brand.articles[(i + d) % brand.articles.length])
+    .filter((m, k, arr) => m !== a && arr.indexOf(m) === k);
   return (
     <div className="min-h-screen bg-background">
       <BrandBar brand={brand} />
@@ -187,6 +191,18 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
               </span>
               <ArrowLeft className="h-5 w-5 shrink-0" />
             </Link>
+            {more.length > 0 && (
+              <nav className="mt-8">
+                <h2 className="text-xl font-bold" style={{ color: brand.ink }}>مقالات ذات صلة</h2>
+                <ul className="mt-3 space-y-2">
+                  {more.map((m) => (
+                    <li key={m.slug}>
+                      <Link to={`${brand.path}/articles/${m.slug}`} className="underline" style={{ color: brand.ink }}>{m.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </article>
       </main>

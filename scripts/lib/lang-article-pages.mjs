@@ -66,7 +66,7 @@ export function buildIndexBody(brand, articles) {
   );
 }
 
-export function buildArticleBody(brand, article, next) {
+export function buildArticleBody(brand, article, next, more = []) {
   const sections = article.sections
     .map(
       (s) =>
@@ -85,8 +85,20 @@ export function buildArticleBody(brand, article, next) {
     `<p><strong>جرّب حصة مع ريهام</strong> حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا. ` +
     `<a href="${escAttr(`${brand.path}#trial`)}">احجز حصة تجريبية</a></p>` +
     `<p>المقال التالي: <a href="${escAttr(`${brand.path}/articles/${next.slug}`)}">${esc(next.title)}</a></p>` +
+    (more.length
+      ? `<nav><h2>مقالات ذات صلة</h2><ul>` +
+        more
+          .map((m) => `<li><a href="${escAttr(`${brand.path}/articles/${m.slug}`)}">${esc(m.title)}</a></li>`)
+          .join("") +
+        `</ul></nav>`
+      : "") +
     `</article></main></div>`
   );
+}
+
+/** The two articles after `next`, circular. Same rule as ArticleView in LangArticlesPages.tsx. */
+export function moreArticles(articles, i) {
+  return [2, 3].map((d) => articles[(i + d) % articles.length]).filter((a, k, arr) => a !== articles[i] && arr.indexOf(a) === k);
 }
 
 /**
@@ -127,7 +139,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         lang: "ar",
         title: `${a.title} | ${brand.name}`,
         description: a.description,
-        body: buildArticleBody(brand, a, next),
+        body: buildArticleBody(brand, a, next, moreArticles(articles, i)),
         articleLd: true,
         published: LANG_ARTICLES_DATE,
         modified: LANG_ARTICLES_DATE,

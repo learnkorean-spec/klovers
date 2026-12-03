@@ -7,6 +7,7 @@ import {
   LANG_BRANDS,
   buildLangArticleRoutes,
   buildArticleBody,
+  moreArticles,
 } from "./lib/lang-article-pages.mjs";
 
 const BASE = "https://kloversegy.com";
@@ -63,6 +64,17 @@ describe("buildLangArticleRoutes", () => {
     expect(body).toContain("&lt;b&gt;3&lt;/b&gt; &amp; اختبار");
     expect(body).not.toContain("<b>3</b>");
     expect(body).toContain('href="/learn-english/articles/slug-1"');
+  });
+
+  it("adds related-article links beyond the next one, never to itself", () => {
+    const list = brands[0].articles;
+    const more = moreArticles(list, 0);
+    expect(more.length).toBeGreaterThan(0);
+    expect(more).not.toContain(list[0]);
+    const body = buildArticleBody(brands[0], list[0], list[1], more);
+    expect(body).toContain("مقالات ذات صلة");
+    for (const m of more) expect(body).toContain(`href="/learn-english/articles/${m.slug}"`);
+    expect(buildArticleBody(brands[0], list[0], list[1])).not.toContain("مقالات ذات صلة");
   });
 
   it("refuses an empty library instead of shipping an empty index", () => {
