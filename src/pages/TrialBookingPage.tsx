@@ -257,6 +257,7 @@ function localToday(): string {
 
 const TrialBookingPage = () => {
   const { t, language } = useLanguage();
+  const isId = language === "id";
   // Transactional page behind auth: a real page for the signed-in user, but
   // nothing a search result should land on. Mirrors the Disallow in robots.txt.
   // The canonical is dropped with it - a noindex page should not nominate
@@ -393,9 +394,11 @@ const TrialBookingPage = () => {
 
     if (!user && (!guestName.trim() || !guestEmailIsValid)) {
       toast({
-        title: language === "ar" ? "يُرجى كتابة الاسم والبريد" : "Add your name and email",
+        title: language === "ar" ? "يُرجى كتابة الاسم والبريد" : isId ? "Isi nama dan emailmu" : "Add your name and email",
         description: language === "ar"
           ? "يُرسَل رابط الحصة وتفاصيلها إلى البريد الإلكتروني."
+          : isId
+          ? "Link dan detail kelas dikirim ke emailmu."
           : "We send the class link and details to your email.",
         variant: "destructive",
       });
@@ -411,9 +414,11 @@ const TrialBookingPage = () => {
     // No number, no booking. See the comment on the `phone` state above.
     if (!phoneIsValid) {
       toast({
-        title: language === "ar" ? "رقم الواتساب مطلوب" : "WhatsApp number required",
+        title: language === "ar" ? "رقم الواتساب مطلوب" : isId ? "Nomor WhatsApp wajib diisi" : "WhatsApp number required",
         description: language === "ar"
           ? "يُستخدم الرقم لإرسال رابط الحصة إن لم يصل البريد."
+          : isId
+          ? "Kami butuh nomormu untuk mengirim link kelas kalau email tidak sampai."
           : "We need your number so we can send you the class link if email fails.",
         variant: "destructive",
       });
@@ -568,7 +573,7 @@ const TrialBookingPage = () => {
       logLeadEvent({ source_type: "free_trial", cta_label: "booking_failed", metadata: { reason: err?.message || "unknown" } });
       toast({
         title: t("trialBooking.somethingWrong"),
-        description: language === "ar" ? t("trialBooking.tryAgain") : (err.message || t("trialBooking.tryAgain")),
+        description: language === "ar" ? t("trialBooking.tryAgain") : (isId ? t("trialBooking.tryAgain") : (err.message || t("trialBooking.tryAgain"))),
         variant: "destructive",
       });
     } finally {
@@ -689,7 +694,7 @@ const TrialBookingPage = () => {
     } catch (err: any) {
       toast({
         title: t("trialBooking.somethingWrong"),
-        description: language === "ar" ? t("trialBooking.tryAgain") : (err.message || t("trialBooking.tryAgain")),
+        description: language === "ar" ? t("trialBooking.tryAgain") : (isId ? t("trialBooking.tryAgain") : (err.message || t("trialBooking.tryAgain"))),
         variant: "destructive",
       });
     } finally {
@@ -764,6 +769,8 @@ const TrialBookingPage = () => {
                 <p className="text-muted-foreground mt-3 text-sm max-w-md mx-auto">
                   {language === "ar"
                     ? "ولتغيير الموعد، المراسلة متاحة عبر واتساب."
+                    : isId
+                    ? "Butuh waktu lain? Hubungi kami di WhatsApp."
                     : "Need a different time? Message us on WhatsApp."}
                 </p>
               )}
@@ -790,7 +797,7 @@ const TrialBookingPage = () => {
               <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
                 <KloverIcon name="globe-plane" className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <span className="text-xs text-muted-foreground">
-                  {language === "ar" ? "البلد:" : "Your country:"}
+                  {language === "ar" ? "البلد:" : isId ? "Negara:" : "Your country:"}
                 </span>
                 <Select value={selectedCountry} onValueChange={handleCountryChange}>
                   <SelectTrigger className="h-7 text-xs w-auto min-w-[130px] border-dashed">
@@ -810,7 +817,7 @@ const TrialBookingPage = () => {
               {/* Class language badge on confirmation */}
               <div className="mt-3 flex items-center justify-center gap-2">
                 <span className="text-xs text-muted-foreground">
-                  {language === "ar" ? "لغة الحصة:" : "Class language:"}
+                  {language === "ar" ? "لغة الحصة:" : isId ? "Bahasa kelas:" : "Class language:"}
                 </span>
                 <div className="flex gap-1.5">
                   <button
@@ -822,7 +829,7 @@ const TrialBookingPage = () => {
                         : "border-border text-muted-foreground hover:border-primary/40"
                     }`}
                   >
-                    {language === "ar" ? "عربي" : "Arabic"}
+                    {language === "ar" ? "عربي" : isId ? "Arab" : "Arabic"}
                   </button>
                   <button
                     type="button"
@@ -833,7 +840,7 @@ const TrialBookingPage = () => {
                         : "border-border text-muted-foreground hover:border-primary/40"
                     }`}
                   >
-                    {language === "ar" ? "إنجليزي" : "English"}
+                    {language === "ar" ? "إنجليزي" : isId ? "Inggris" : "English"}
                   </button>
                 </div>
               </div>
@@ -875,11 +882,13 @@ const TrialBookingPage = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-sm text-foreground">
-                        {language === "ar" ? "استلمي لينك الحصة على تيليجرام" : "Get your class link on Telegram"}
+                        {language === "ar" ? "استلمي لينك الحصة على تيليجرام" : isId ? "Dapatkan link kelasmu di Telegram" : "Get your class link on Telegram"}
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {language === "ar"
                           ? "افتحي البوت واضغطي Start، وهنبعتلك اللينك قبل الحصة."
+                          : isId
+                          ? "Buka bot dan tekan Start, kami akan kirim link sebelum kelas."
                           : "Open the bot and press Start. We'll send the link before class."}
                       </p>
                     </div>
@@ -942,6 +951,8 @@ const TrialBookingPage = () => {
                     <p className="text-xs text-muted-foreground">
                       {language === "ar"
                         ? `حصص جماعية من ${getStartingPrice(selectedCountry, true)} · مجموعات صغيرة`
+                        : isId
+                        ? `Kelas grup mulai dari ${getStartingPrice(selectedCountry, false)} · kelompok kecil`
                         : `Group classes from ${getStartingPrice(selectedCountry, false)} · small groups`}
                     </p>
                   </div>
@@ -954,10 +965,12 @@ const TrialBookingPage = () => {
                     track.custom("post_trial_cta_clicked", { cta: "share" });
                     const shareText = language === "ar"
                       ? "حجزتُ حصة كورية مجانية مع كلوفرز، والتجربة متاحة للجميع."
+                      : isId
+                      ? "Baru saja memesan kelas Korea gratis di Klovers. Kamu juga harus coba."
                       : "Just booked a free Korean class with Klovers. You should try it too.";
                     const shareUrl = "https://kloversegy.com/free-trial";
                     if (navigator.share) {
-                      navigator.share({ title: language === "ar" ? "حصة كلوفرز المجانية" : "Klovers Free Trial", text: shareText, url: shareUrl }).catch(() => {});
+                      navigator.share({ title: language === "ar" ? "حصة كلوفرز المجانية" : isId ? "Kelas Gratis Klovers" : "Klovers Free Trial", text: shareText, url: shareUrl }).catch(() => {});
                     } else {
                       window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, "_blank", "noopener,noreferrer");
                     }
@@ -969,10 +982,10 @@ const TrialBookingPage = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm text-foreground">
-                      {language === "ar" ? "المشاركة مع صديق" : "Tell a friend"}
+                      {language === "ar" ? "المشاركة مع صديق" : isId ? "Ajak teman" : "Tell a friend"}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {language === "ar" ? "الحصة المجانية متاحة للجميع، والتجربة أجمل مع صديق" : "Invite a friend to join your free class"}
+                      {language === "ar" ? "الحصة المجانية متاحة للجميع، والتجربة أجمل مع صديق" : isId ? "Kelas gratis ini terbuka untuk semua, dan lebih seru bareng teman" : "Invite a friend to join your free class"}
                     </p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180 group-hover:text-foreground group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -984,7 +997,7 @@ const TrialBookingPage = () => {
             <div className="border border-border rounded-2xl p-5 mb-4 bg-muted/30">
               <p className="text-sm font-bold text-foreground mb-1 flex items-center gap-1.5">
                 <Link2 className="h-4 w-4 text-foreground" />
-                {language === "ar" ? "صديق يحب الدراما الكورية؟" : "Got a friend who loves K-dramas?"}
+                {language === "ar" ? "صديق يحب الدراما الكورية؟" : isId ? "Ada teman yang suka K-Drama?" : "Got a friend who loves K-dramas?"}
               </p>
               {/* Only a signed-in booker gets a ?ref= link; a guest shares the
                   same public free-trial link as everyone, so it is not called
@@ -993,9 +1006,13 @@ const TrialBookingPage = () => {
                 {user
                   ? (language === "ar"
                       ? "رابط شخصي للمشاركة: حصة مجانية للصديق، ومجتمع يكبر معًا."
+                      : isId
+                      ? "Bagikan link pribadimu. Mereka dapat kelas gratis, kamu bantu komunitas tumbuh."
                       : "Share your personal link. They get a free class, you help grow the community.")
                   : (language === "ar"
                       ? "رابط الحصة المجانية للمشاركة: حصة مجانية للصديق، ومجتمع يكبر معًا."
+                      : isId
+                      ? "Bagikan link kelas gratis. Mereka dapat kelas gratis, kamu bantu komunitas tumbuh."
                       : "Share the free-class link. They get a free class, you help grow the community.")}
               </p>
               <div className="flex gap-2">
@@ -1004,8 +1021,8 @@ const TrialBookingPage = () => {
                   value={referralShareUrl}
                   className="flex-1 text-xs bg-background border border-border rounded-lg px-3 py-2 text-muted-foreground truncate"
                   aria-label={user
-                    ? (language === "ar" ? "رابط الإحالة" : "Your referral link")
-                    : (language === "ar" ? "رابط الحصة المجانية" : "Free-class link")}
+                    ? (language === "ar" ? "رابط الإحالة" : isId ? "Link referralmu" : "Your referral link")
+                    : (language === "ar" ? "رابط الحصة المجانية" : isId ? "Link kelas gratis" : "Free-class link")}
                 />
                 <button
                   onClick={async () => {
@@ -1016,10 +1033,10 @@ const TrialBookingPage = () => {
                     setTimeout(() => setReferralCopied(false), 2000);
                   }}
                   className="flex-shrink-0 flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold px-3 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  aria-label={language === "ar" ? "نسخ رابط الإحالة" : "Copy referral link"}
+                  aria-label={language === "ar" ? "نسخ رابط الإحالة" : isId ? "Salin link referral" : "Copy referral link"}
                 >
                   {referralCopied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
-                  {referralCopied ? (language === "ar" ? "تم النسخ" : "Copied!") : (language === "ar" ? "نسخ" : "Copy")}
+                  {referralCopied ? (language === "ar" ? "تم النسخ" : isId ? "Tersalin!" : "Copied!") : (language === "ar" ? "نسخ" : isId ? "Salin" : "Copy")}
                 </button>
               </div>
             </div>
@@ -1051,7 +1068,7 @@ const TrialBookingPage = () => {
                 onClick={() => navigate(user ? "/dashboard" : "/signup")}
                 className="hover:text-foreground underline underline-offset-2 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <LayoutDashboard className="h-3 w-3" /> {user ? t("trialBooking.goDashboard") : (language === "ar" ? "إنشاء حساب مجاني" : "Create a free account")}
+                <LayoutDashboard className="h-3 w-3" /> {user ? t("trialBooking.goDashboard") : (language === "ar" ? "إنشاء حساب مجاني" : isId ? "Buat akun gratis" : "Create a free account")}
               </button>
             </div>
           </div>
@@ -1073,7 +1090,7 @@ const TrialBookingPage = () => {
                 src="/assets/cluby/cluby-wave.webp"
                 width={314}
                 height={440}
-                alt={language === "ar" ? "كلوبي يلوّح بالترحيب" : "Cluby waving hello"}
+                alt={language === "ar" ? "كلوبي يلوّح بالترحيب" : isId ? "Cluby melambai menyapa" : "Cluby waving hello"}
                 wrapperClassName="shrink-0"
                 notePlacement="bottom"
                 className="h-16 md:h-24 w-auto drop-shadow-md"
@@ -1139,7 +1156,7 @@ const TrialBookingPage = () => {
                 <div className="mb-4 space-y-3">
                   <div className="space-y-1.5">
                     <Label htmlFor="trial-name" className="text-sm font-medium">
-                      {language === "ar" ? "الاسم" : "Your name"} <span className="text-destructive">*</span>
+                      {language === "ar" ? "الاسم" : isId ? "Namamu" : "Your name"} <span className="text-destructive">*</span>
                     </Label>
                     <Input
                       id="trial-name"
@@ -1150,7 +1167,7 @@ const TrialBookingPage = () => {
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="trial-email" className="text-sm font-medium">
-                      {language === "ar" ? "البريد الإلكتروني" : "Your email"} <span className="text-destructive">*</span>
+                      {language === "ar" ? "البريد الإلكتروني" : isId ? "Emailmu" : "Your email"} <span className="text-destructive">*</span>
                     </Label>
                     <Input
                       id="trial-email"
@@ -1164,6 +1181,8 @@ const TrialBookingPage = () => {
                     <p className="text-xs text-muted-foreground">
                       {language === "ar"
                         ? "لا حاجة لحساب أو كلمة مرور، يُرسَل رابط الحصة إلى البريد الإلكتروني."
+                        : isId
+                        ? "Tidak perlu akun atau kata sandi, kami kirim link kelas ke emailmu."
                         : "No account or password needed, we email you the class link."}
                     </p>
                   </div>
@@ -1175,7 +1194,7 @@ const TrialBookingPage = () => {
               <div className="mb-4 space-y-1.5">
                 <Label htmlFor="trial-phone" className="text-sm font-medium flex items-center gap-1.5">
                   <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />
-                  {language === "ar" ? "رقم الواتساب" : "WhatsApp number"}
+                  {language === "ar" ? "رقم الواتساب" : isId ? "Nomor WhatsApp" : "WhatsApp number"}
                   <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -1192,6 +1211,8 @@ const TrialBookingPage = () => {
                 <p className="text-xs text-muted-foreground">
                   {language === "ar"
                     ? "يُرسَل رابط الحصة إلى البريد الإلكتروني، ويُستخدم واتساب فقط إن لم يصل البريد."
+                    : isId
+                    ? "Kami kirim link kelas ke email, dan pakai WhatsApp hanya kalau tidak sampai."
                     : "We email the class link, and use WhatsApp only if it does not arrive."}
                 </p>
               </div>
@@ -1201,12 +1222,12 @@ const TrialBookingPage = () => {
                 <div className="mb-4 space-y-1.5">
                   <Label htmlFor="trial-country" className="text-sm font-medium flex items-center gap-1.5">
                     <KloverIcon name="globe-plane" className="h-3.5 w-3.5 text-muted-foreground" />
-                    {language === "ar" ? "البلد" : "Your country"}
-                    <span className="text-[10px] text-muted-foreground font-normal">{language === "ar" ? "(للأسعار)" : "(for pricing)"}</span>
+                    {language === "ar" ? "البلد" : isId ? "Negaramu" : "Your country"}
+                    <span className="text-[10px] text-muted-foreground font-normal">{language === "ar" ? "(للأسعار)" : isId ? "(untuk harga)" : "(for pricing)"}</span>
                   </Label>
                   <Select value={selectedCountry} onValueChange={handleCountryChange}>
                     <SelectTrigger id="trial-country">
-                      <SelectValue placeholder={language === "ar" ? "اختيار البلد" : "Select your country"} />
+                      <SelectValue placeholder={language === "ar" ? "اختيار البلد" : isId ? "Pilih negaramu" : "Select your country"} />
                     </SelectTrigger>
                     <SelectContent>
                       {ALL_COUNTRIES.map(c => (
@@ -1220,7 +1241,7 @@ const TrialBookingPage = () => {
               {/* Class language — auto-detected from country, user can override */}
               <div className="mb-6 space-y-1.5">
                 <Label className="text-sm font-medium">
-                  {language === "ar" ? "لغة الحصة" : "Class language"}
+                  {language === "ar" ? "لغة الحصة" : isId ? "Bahasa kelas" : "Class language"}
                 </Label>
                 <div className="flex gap-2">
                   <button
@@ -1232,7 +1253,7 @@ const TrialBookingPage = () => {
                         : "border-border bg-card text-muted-foreground hover:border-primary/40"
                     }`}
                   >
-                    {language === "ar" ? "عربي" : "Arabic"}
+                    {language === "ar" ? "عربي" : isId ? "Arab" : "Arabic"}
                   </button>
                   <button
                     type="button"
@@ -1243,12 +1264,14 @@ const TrialBookingPage = () => {
                         : "border-border bg-card text-muted-foreground hover:border-primary/40"
                     }`}
                   >
-                    {language === "ar" ? "إنجليزي" : "English"}
+                    {language === "ar" ? "إنجليزي" : isId ? "Inggris" : "English"}
                   </button>
                 </div>
                 <p className="text-[11px] text-muted-foreground">
                   {language === "ar"
                     ? "اختير تلقائيًا حسب البلد، ويمكن تغييره"
+                    : isId
+                    ? "Dipilih otomatis sesuai negaramu, bisa diubah"
                     : "Auto-selected based on your country, you can change it"}
                 </p>
               </div>
