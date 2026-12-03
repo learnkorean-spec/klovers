@@ -67,6 +67,7 @@ const CertificatePage = () => {
 
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   const [params] = useSearchParams();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [name, setName] = useState("Student");
@@ -316,7 +317,7 @@ const CertificatePage = () => {
       <div className="relative mb-6 w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-charcoal">
         <img
           src="/assets/story/world-seoul-journey.webp"
-          alt={isAr ? "رحلة سيول، آخر عوالم كلوفرز" : "The Seoul Journey, the last of the Klovers worlds"}
+          alt={isAr ? "رحلة سيول، آخر عوالم كلوفرز" : isId ? "Perjalanan Seoul, dunia terakhir Klovers" : "The Seoul Journey, the last of the Klovers worlds"}
           width={1600}
           height={900}
           loading="lazy"
@@ -326,7 +327,7 @@ const CertificatePage = () => {
         <div aria-hidden="true" className="absolute inset-0 bg-charcoal/70" />
         <div className="relative px-5 py-5 text-center">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-klovers-yellow">
-            {isAr ? "رحلة سيول · محطة على الطريق الذي بدأ مع أول حرف" : "Seoul Journey · a stop on the road that began with the first letter"}
+            {isAr ? "رحلة سيول · محطة على الطريق الذي بدأ مع أول حرف" : isId ? "Perjalanan Seoul · satu titik di jalan yang dimulai dari huruf pertama" : "Seoul Journey · a stop on the road that began with the first letter"}
           </p>
           <h1 className="mt-1 text-2xl font-bold text-white">{t("certificatePage.pageTitle")}</h1>
           <p className="mt-1 text-sm text-white/85">{t("certificatePage.pageSubtitle")}</p>

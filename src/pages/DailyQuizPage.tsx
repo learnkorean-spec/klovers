@@ -41,6 +41,7 @@ interface QuizResult {
 const DailyQuizPage = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
     title: "Daily Quiz - Klovers",
     description: "Test your vocabulary knowledge with our daily quiz.",
@@ -339,7 +340,7 @@ const DailyQuizPage = () => {
               <div className="relative -mx-2 mb-3 aspect-[16/7] max-h-80 overflow-hidden rounded-xl border border-border bg-ivory dark:bg-card">
                 <img
                   src="/assets/story/world-vocabulary-market.webp"
-                  alt={isAr ? "سوق المفردات، بأكشاكه وفوانيسه في عالم كلوفرز" : "The Vocabulary Market, its stalls and lanterns, in the Klovers world"}
+                  alt={isAr ? "سوق المفردات، بأكشاكه وفوانيسه في عالم كلوفرز" : isId ? "Pasar Kosakata, dengan kios dan lampionnya, di dunia Klovers" : "The Vocabulary Market, its stalls and lanterns, in the Klovers world"}
                   width={1600}
                   height={900}
                   loading="lazy"
@@ -349,12 +350,12 @@ const DailyQuizPage = () => {
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
                 <p className="absolute inset-x-0 bottom-0 p-3 text-start text-[11px] font-extrabold uppercase tracking-wider text-klovers-yellow">
                   <Zap className="me-1 inline h-3.5 w-3.5 fill-klovers-yellow align-[-2px]" aria-hidden="true" />
-                  {isAr ? "سوق المفردات" : "Vocabulary Market"}
+                  {isAr ? "سوق المفردات" : isId ? "Pasar Kosakata" : "Vocabulary Market"}
                 </p>
               </div>
               <CardTitle className="text-2xl">{t("dailyQuiz.dailyChallengeTitle")}</CardTitle>
               <p className="text-sm text-muted-foreground">
-                {isAr ? "الأكشاك مفتوحة، وكلمات اليوم معروضة من الدروس المكتملة." : "The stalls are open. Today's words are laid out from the lessons already finished."}
+                {isAr ? "الأكشاك مفتوحة، وكلمات اليوم معروضة من الدروس المكتملة." : isId ? "Kios-kios sudah buka, dan kosakata hari ini diambil dari pelajaran yang sudah selesai." : "The stalls are open. Today's words are laid out from the lessons already finished."}
               </p>
             </CardHeader>
             <CardContent className="space-y-6">

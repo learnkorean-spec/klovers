@@ -121,6 +121,7 @@ const Index = () => {
   const { pathname } = useLocation();
   const onArabicUrl = pathname === "/ar";
   const isAr = language === "ar";
+  const isId = language === "id";
   useSEO({
     title: isAr ? HOME_TITLE_AR : HOME_TITLE,
     description: isAr ? HOME_DESCRIPTION_AR : HOME_DESCRIPTION,
@@ -301,7 +302,7 @@ const Index = () => {
             up or not (clicking in prompts sign-up/log-in, same as the page itself). */}
         <div id="language-exchange">
           <NearViewport>
-            <ExchangeEntryCard isAr={isAr} />
+            <ExchangeEntryCard isAr={isAr} isId={isId} />
           </NearViewport>
         </div>
         {/* Desire — reinforces motivation after seeing proof */}
