@@ -61,6 +61,7 @@ function BookCover({ id, className }: { id: BookId; className: string }) {
 export function MyBooksCard(_props: { clubyAwake?: boolean }) {
   const { lang } = useDashCopy();
   const isAr = lang === "ar";
+  const isId = lang === "id";
   const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -99,7 +100,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
       .createSignedUrl(book.path, 60 * 60, { download: book.fileName });
     setBusy(null);
     if (err || !data?.signedUrl) {
-      setError(isAr ? "تعذّر تحميل الكتاب الآن. يُرجى المحاولة بعد قليل." : "The book could not be downloaded right now. Please try again shortly.");
+      setError(isAr ? "تعذّر تحميل الكتاب الآن. يُرجى المحاولة بعد قليل." : isId ? "Buku tidak bisa diunduh sekarang. Coba lagi sebentar lagi." : "The book could not be downloaded right now. Please try again shortly.");
       return;
     }
     // Cluby's gift book: count the download (admin Books library shows the total).
@@ -135,13 +136,13 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
           <div className="min-w-0">
             <h2 id="dash-books-title" className="font-display text-base font-bold text-foreground sm:text-lg">
               {allBought
-                ? (isAr ? "كتبي" : "My books")
-                : (isAr ? "هدية الانضمام إلى الدورة" : "A gift for joining our course")}
+                ? (isAr ? "كتبي" : isId ? "Buku-bukuku" : "My books")
+                : (isAr ? "هدية الانضمام إلى الدورة" : isId ? "Hadiah untuk bergabung dengan kursus kami" : "A gift for joining our course")}
             </h2>
             <p className="text-sm text-muted-foreground">
               {allBought
-                ? (isAr ? "الكتب جاهزة للتحميل الآن" : "Your books are ready to download")
-                : (isAr ? "الكتاب جاهز للتحميل الآن" : "Your book is ready: download it now")}
+                ? (isAr ? "الكتب جاهزة للتحميل الآن" : isId ? "Buku-bukumu siap diunduh" : "Your books are ready to download")
+                : (isAr ? "الكتاب جاهز للتحميل الآن" : isId ? "Bukumu sudah siap, unduh sekarang" : "Your book is ready: download it now")}
             </p>
           </div>
         </div>
@@ -153,17 +154,21 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
               <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-foreground/10 bg-background p-3">
                 <BookCover id={id} className="h-[78px] w-[60px]" />
                 <div className="min-w-0 flex-1">
+                  {/* BOOKS only carries titleAr/titleEn and subtitleAr/subtitleEn
+                      (content-data, no Bahasa variant yet), so this line stays
+                      on the existing isAr/English fallback, same principle as
+                      the rest of the Bahasa sweep. */}
                   <p className="text-sm font-semibold leading-snug text-foreground">{isAr ? book.titleAr : book.titleEn}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{isAr ? book.subtitleAr : book.subtitleEn}</p>
                   {asksForReview(r) && (
                     <a
-                      href={`${WHATSAPP_BASE}?text=${encodeURIComponent(isAr ? `رأيي في كتاب «${book.titleAr}»: ` : `My review of “${book.titleEn}”: `)}`}
+                      href={`${WHATSAPP_BASE}?text=${encodeURIComponent(isAr ? `رأيي في كتاب «${book.titleAr}»: ` : isId ? `Ulasanku tentang buku "${book.titleEn}": ` : `My review of “${book.titleEn}”: `)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => { void logEngagementEvent({ source_type: "shop", cta_label: "review_tap", metadata: { book_id: id } }); }}
                       className="mt-1 inline-block text-xs font-semibold text-foreground underline underline-offset-4"
                     >
-                      {isAr ? "ما رأيك في الكتاب؟ رسالة قصيرة عبر واتساب" : "How is the book? Tell us on WhatsApp"}
+                      {isAr ? "ما رأيك في الكتاب؟ رسالة قصيرة عبر واتساب" : isId ? "Bagaimana bukunya? Beri tahu kami lewat WhatsApp" : "How is the book? Tell us on WhatsApp"}
                     </a>
                   )}
                 </div>
@@ -173,7 +178,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
                   disabled={busy === id}
                   className="min-h-11 shrink-0 rounded-xl border-2 border-charcoal bg-klovers-yellow px-4 text-sm font-bold text-charcoal disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground max-sm:w-full"
                 >
-                  {busy === id ? (isAr ? "جارٍ التحميل…" : "Preparing…") : (isAr ? "التحميل الآن" : "Download now")}
+                  {busy === id ? (isAr ? "جارٍ التحميل…" : isId ? "Sedang menyiapkan…" : "Preparing…") : (isAr ? "التحميل الآن" : isId ? "Unduh sekarang" : "Download now")}
                 </button>
               </li>
             );
@@ -185,7 +190,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
             onClick={() => setShowAll(true)}
             className="mt-3 text-sm font-semibold text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           >
-            {isAr ? `عرض كل الكتب (${hiddenCount})` : `Show all books (${hiddenCount})`}
+            {isAr ? `عرض كل الكتب (${hiddenCount})` : isId ? `Lihat semua buku (${hiddenCount})` : `Show all books (${hiddenCount})`}
           </button>
         )}
         {error && <p className="mt-2 text-xs text-destructive" role="alert">{error}</p>}
