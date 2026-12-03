@@ -59,7 +59,8 @@ const HomeGamesSection = () => {
   const navigate = useNavigate();
   const { t, language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const isId = language === "id";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : en);
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -81,7 +82,7 @@ const HomeGamesSection = () => {
     { icon: Gamepad2, value: String(totalGames), label: tr("Games", "لعبة") },
     { icon: Zap, value: "+XP", label: tr("Every Win", "كل فوز") },
     { icon: Unlock, value: String(FREE_GAME_IDS.length), label: tr("No Signup Needed", "بدون تسجيل") },
-    { icon: Trophy, value: tr("Free", "مجاني"), label: tr("Forever", "للأبد") },
+    { icon: Trophy, value: tr("Free", "مجاني", "Gratis"), label: tr("Forever", "للأبد", "Selamanya") },
   ];
 
   return (
@@ -182,7 +183,7 @@ const HomeGamesSection = () => {
                   </span>
                 ) : isFree ? (
                   <span className={`absolute end-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${look.badge}`}>
-                    {tr("Free", "مجاني")}
+                    {tr("Free", "مجاني", "Gratis")}
                   </span>
                 ) : null}
 

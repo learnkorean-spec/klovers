@@ -3,6 +3,16 @@ import { WORLD_COPY } from "@/game/config/copy";
 
 interface WorldEntryCardProps {
   isAr: boolean;
+  /**
+   * Bahasa display mode. Optional, defaults to false. Covers this card's own
+   * two inline strings only: WORLD_COPY (src/game/config/copy.ts), which
+   * supplies entryEyebrow/entryTitle/entryLine/entryCta/entryNote below, is
+   * the whole KLOVERS World 3D game's text dictionary and only has "en"/"ar"
+   * keys (WorldLang type). Translating that is a dedicated content pass, not
+   * a single-file add, so it stays on its existing English fallback for
+   * Bahasa readers, same as the other site-wide content-data gaps.
+   */
+  isId?: boolean;
   /** Dashboard size: a shorter picture, the same door. */
   compact?: boolean;
 }
@@ -15,7 +25,7 @@ interface WorldEntryCardProps {
  * The picture is the existing egg-teaser scene — the same hanok courtyard
  * and plinth the 3D lobby is built on.
  */
-export default function WorldEntryCard({ isAr, compact = false }: WorldEntryCardProps) {
+export default function WorldEntryCard({ isAr, isId = false, compact = false }: WorldEntryCardProps) {
   const copy = WORLD_COPY[isAr ? "ar" : "en"];
   const { pathname } = useLocation();
 
@@ -24,7 +34,7 @@ export default function WorldEntryCard({ isAr, compact = false }: WorldEntryCard
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-border bg-charcoal text-ivory md:grid-cols-[1.1fr_1fr]">
         <img
           src="/assets/story/egg-teaser.webp"
-          alt={isAr ? "الصديقان أمام بيضة البرسيم في ساحة الهانوك" : "The two friends beside the clover egg in the hanok courtyard"}
+          alt={isAr ? "الصديقان أمام بيضة البرسيم في ساحة الهانوك" : isId ? "Kedua teman di dekat telur semanggi di halaman hanok" : "The two friends beside the clover egg in the hanok courtyard"}
           width={1600}
           height={900}
           loading="lazy"
