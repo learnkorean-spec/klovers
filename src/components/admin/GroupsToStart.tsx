@@ -12,6 +12,7 @@ import { LEVELS, getLevelShortLabel, normalizeLevel } from "@/constants/levels";
 // The welcome letter lives in its own file: see the note on welcomeOpenId.
 import GroupWelcomeSender from "./GroupWelcomeSender";
 import GroupResetButton from "./GroupResetButton";
+import JoinLinkButton from "./JoinLinkButton";
 
 /**
  * Starting a group — the one action nothing in the UI could do.
@@ -1210,6 +1211,7 @@ export default function GroupsToStart() {
                     {phase === "waiting" && needed > 0 && ` · needs ${needed} more`}
                   </Badge>
                   <Badge variant="secondary" className="text-[10px]">{g.language}</Badge>
+                  <JoinLinkButton level={g.level} dayOfWeek={g.dayOfWeek} />
                   {live && (
                     <Badge className="bg-mint-strong text-charcoal hover:bg-mint-strong text-[10px]">
                       in class now

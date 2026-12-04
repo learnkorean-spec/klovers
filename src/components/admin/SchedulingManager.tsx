@@ -24,6 +24,7 @@ import { useAuth } from "@/hooks/useAuth";
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 import { LEVEL_KEYS, mapLegacyLevel, getLevelShortLabel, LEVEL_SELECT_OPTIONS } from "@/constants/levels";
 import { formatTime, convertSlotToTimezone } from "@/lib/admin-utils";
+import JoinLinkButton from "./JoinLinkButton";
 import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import { sendTrialConfirmationEmail } from "@/lib/trialConfirmationEmail";
 import type { PkgGroup } from "@/types/admin";
@@ -524,6 +525,7 @@ const PackagesManager = ({ onSwitchToGroups }: { onSwitchToGroups?: () => void }
                     </div>
                   </TableCell>
                   <TableCell className="text-right space-x-1">
+                    {p.course_type !== "private" && <JoinLinkButton level={p.level} dayOfWeek={p.day_of_week} label="Invite" />}
                     <Button variant="ghost" size="sm" onClick={() => openEdit(p)} aria-label={`Edit ${getLevelShortLabel(p.level)} ${p.course_type || "group"} slot`}><Pencil className="h-4 w-4" /></Button>
                     {pkgHasGroup[p.id] ? (
                       <Button variant="ghost" size="sm" onClick={() => onSwitchToGroups?.()} title="View group in Groups tab">
