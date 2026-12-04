@@ -95,7 +95,7 @@ async function sendGroupReminder(
   meetingUrl: string,
   whenLabel: string,
   lang: string,
-) {
+): Promise<{ ok: true } | { ok: false; reason: string }> {
   const text = lang === "en"
     ? `Hi everyone 👋\nClass starts in 15 minutes (around ${whenLabel}).\nClass link:\n${meetingUrl}`
     : `هاي يا بنات 👋\nالحصة هتبدأ خلال 15 دقيقة (الساعة ${whenLabel}).\nلينك الحصة:\n${meetingUrl}`;
@@ -105,10 +105,13 @@ async function sendGroupReminder(
     body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
   });
   if (!res.ok) {
-    console.error("telegram sendMessage (group class reminder) failed", res.status, await res.text());
-    return false;
+    const body = await res.text();
+    console.error("telegram sendMessage (group class reminder) failed", res.status, body);
+    let reason = `HTTP ${res.status}`;
+    try { reason = JSON.parse(body)?.description ?? reason; } catch { /* keep HTTP status */ }
+    return { ok: false, reason };
   }
-  return true;
+  return { ok: true };
 }
 
 Deno.serve(async (req) => {
@@ -160,8 +163,24 @@ Deno.serve(async (req) => {
     // student in this chat is explicitly set to English.
     const lang = group.every((r) => r.language === "en") ? "en" : "ar";
     const whenLabel = timeLabel(first.session_date, first.start_time, first.timezone, lang);
-    const ok = await sendGroupReminder(cfg.bot_token, first.chat_id, first.meeting_url, whenLabel, lang);
-    if (ok) {
+    const result = await sendGroupReminder(cfg.bot_token, first.chat_id, first.meeting_url, whenLabel, lang);
+    if (!result.ok) {
+      // Added 4 Dec 2026: a deleted group and a student who blocked the bot
+      // both failed here silently, and Re only found out when nobody got the
+      // link. Tell her on Telegram, in time to send the link by hand.
+      const names = group.map((r) => r.full_name || "طالبة").join("، ");
+      await fetch(`https://api.telegram.org/bot${cfg.bot_token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: cfg.admin_chat_id,
+          text: `\u26A0\uFE0F تذكير الحصة ما وصلش (${whenLabel}) لـ ${names}\nالسبب: ${result.reason}\nابعتي لينك الحصة بنفسك:\n${first.meeting_url}`,
+          disable_web_page_preview: true,
+        }),
+      }).catch((e) => console.error("failed to alert admin about reminder failure", e));
+      continue;
+    }
+    {
       const { error: insErr } = await supabase
         .from("telegram_group_reminder_log")
         .insert(group.map((r) => ({ session_id: r.session_id, user_id: r.user_id })));
