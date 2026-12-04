@@ -48,6 +48,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import AdminShell from "@/components/admin/AdminShell";
 import { useWeekReview, WEEK_DAYS } from "@/hooks/admin/useWeekReview";
+import { useCountryBreakdown, NO_COUNTRY } from "@/hooks/admin/useCountryBreakdown";
 import {
   UserPlus, CalendarCheck, Wallet, GraduationCap, ArrowRight, ChevronDown,
 } from "lucide-react";
@@ -123,6 +124,7 @@ const Empty = ({ children }: { children: React.ReactNode }) => (
 
 const AdminActivity = () => {
   const { data, isLoading, error } = useWeekReview();
+  const { data: countries, error: countriesError } = useCountryBreakdown(WEEK_DAYS);
   const [showActions, setShowActions] = useState(false);
 
   const totalBooked = (data?.sessions ?? []).reduce((n, s) => n + s.booked, 0);
@@ -237,6 +239,62 @@ const AdminActivity = () => {
                           </div>
                         </div>
                       ))}
+                    </CardContent>
+                  </Card>
+                )}
+              </Section>
+
+              {/* WHERE THEY COME FROM */}
+              <Section
+                title="WHERE THEY COME FROM"
+                note={
+                  countries
+                    ? `Signups, trials and enrolments by country, all time. ${countries.withCountry} of ${countries.totalSignups} signups have a country; the rest are in the last row so the gap stays visible.`
+                    : "Signups, trials and enrolments by country, all time."
+                }
+                action={{ to: "/admin?tab=leads", label: "Leads" }}
+              >
+                {countriesError ? (
+                  <Empty>Could not load countries.</Empty>
+                ) : !countries ? (
+                  <Skeleton className="h-40 rounded-lg" />
+                ) : countries.rows.length === 0 ? (
+                  <Empty>No signups yet.</Empty>
+                ) : (
+                  <Card>
+                    <CardContent className="p-0 overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="text-left text-xs text-muted-foreground border-b">
+                            <th className="px-4 py-2 font-medium">Country</th>
+                            <th className="px-3 py-2 font-medium text-right">Signups</th>
+                            <th className="px-3 py-2 font-medium text-right">Last {WEEK_DAYS} days</th>
+                            <th className="px-3 py-2 font-medium text-right">Trial</th>
+                            <th className="px-3 py-2 font-medium text-right">Enrolled</th>
+                            <th className="px-3 py-2 font-medium text-right">Paid</th>
+                            <th className="px-4 py-2 font-medium text-right">Signup to trial</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y">
+                          {countries.rows.map(r => (
+                            <tr key={r.country}>
+                              <td className="px-4 py-2.5">
+                                {r.country === NO_COUNTRY
+                                  ? <Badge variant="outline" className="border-amber-400 text-amber-700">{r.country}</Badge>
+                                  : <span className="font-medium">{r.country}</span>}
+                              </td>
+                              <td className="px-3 py-2.5 text-right tabular-nums">{r.signups}</td>
+                              <td className="px-3 py-2.5 text-right tabular-nums">{r.last7}</td>
+                              <td className="px-3 py-2.5 text-right tabular-nums">{r.trials}</td>
+                              <td className="px-3 py-2.5 text-right tabular-nums">{r.enrolled}</td>
+                              <td className="px-3 py-2.5 text-right tabular-nums">{r.paid}</td>
+                              <td className="px-4 py-2.5 text-right tabular-nums text-muted-foreground">
+                                {r.signups > 0 ? `${r.trials} of ${r.signups}` : "—"}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </CardContent>
                   </Card>
                 )}
