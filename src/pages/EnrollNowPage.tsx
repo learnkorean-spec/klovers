@@ -254,8 +254,12 @@ const EnrollNowPage = () => {
   // Track whether this is the initial load (to avoid clearing rehydrated preferredDays)
   const [initialLevelLoad, setInitialLevelLoad] = useState(true);
 
-  // Reset slots when classType changes
+  // Reset slots when classType changes. Skip the very first run: on mount it
+  // used to wipe the day/package that a direct link (?days=, ?packageId=,
+  // ?slot=) had just put into state, so shared links never preselected a class.
+  const classTypeFirstRun = useRef(true);
   useEffect(() => {
+    if (classTypeFirstRun.current) { classTypeFirstRun.current = false; return; }
     setLevelSlots([]);
     setPreferredDays([]);
     setSelectedPackageId(null);
@@ -452,6 +456,19 @@ const EnrollNowPage = () => {
         } catch (e) {
           console.error("fn_suggest_group_slots backfill failed:", e);
         }
+      }
+      // Direct join link (/join/hangul-friday -> ?slot=<schedule_packages.id>):
+      // show that exact class and select it, even when it is not one of the
+      // two ranked suggestions. A full or inactive class is simply not in
+      // `slots`, so the student falls back to the normal choices.
+      const wantedSlotId = searchParams.get("slot");
+      const wantedSlot = wantedSlotId ? slots.find((s) => s.packageId === wantedSlotId) : undefined;
+      if (wantedSlot && initialLevelLoad) {
+        const { demand: _d, ...wanted } = wantedSlot;
+        const rest = topSlots.filter((s) => s.packageId !== wanted.packageId);
+        topSlots.splice(0, topSlots.length, wanted, ...rest.slice(0, 1));
+        setPreferredDays([wanted.day]);
+        setSelectedPackageId(wanted.packageId);
       }
       setLevelSlots(topSlots);
 
