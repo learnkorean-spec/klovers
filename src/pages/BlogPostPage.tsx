@@ -437,10 +437,6 @@ const BlogPostPage = () => {
       keywords: (post.keywords || []).join(", "),
       articleSection: TYPE_LABEL[post.article_type] || post.article_type,
       articleBody: post.content?.substring(0, 500) + "...",
-      speakable: {
-        "@type": "SpeakableSpecification",
-        "xpath": ["/html/head/title", "/html/body/article/h1", "/html/body/article/p"]
-      }
     });
 
     // JSON-LD: FAQPage — same shared parser scripts/prerender-meta.mjs uses at
