@@ -263,7 +263,7 @@ export const AdminKpiStrip = memo(function AdminKpiStrip({ overviewRows, actiona
                 ) : (
                   <p className="text-lg font-bold text-foreground leading-tight tabular-nums">{kpi.value}</p>
                 )}
-                <p className="text-[11px] font-medium text-foreground/80 leading-tight truncate">{kpi.label}</p>
+                <p title={kpi.label} className="text-[11px] font-medium text-foreground/80 leading-tight truncate">{kpi.label}</p>
               </Link>
               {kpi.parts ? (
                 <p className="relative z-10 text-[10px] text-muted-foreground leading-tight truncate">
@@ -281,7 +281,7 @@ export const AdminKpiStrip = memo(function AdminKpiStrip({ overviewRows, actiona
                   ))}
                 </p>
               ) : kpi.sublabel && (
-                <p className="text-[10px] text-muted-foreground leading-tight truncate">{kpi.sublabel}</p>
+                <p title={kpi.sublabel} className="text-[10px] text-muted-foreground leading-tight truncate">{kpi.sublabel}</p>
               )}
             </div>
             {kpi.sparkData && kpi.sparkData.length > 0 && !isLoading && (

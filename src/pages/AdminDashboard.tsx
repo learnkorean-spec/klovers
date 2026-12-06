@@ -1101,7 +1101,11 @@ const AdminDashboard = () => {
             isLoading={overviewLoading}
           />
 
-          <LifecycleFunnel pendingCount={actionableEnrollments} />
+          {/* The funnel counts leads going to enrolled. The Learning screens
+              (My students, Availability, Attendance, ...) are about students
+              who are already here, and have their own numbers, so on them
+              this row only pushed the work below the fold. */}
+          {activeGroup !== "learn" && <LifecycleFunnel pendingCount={actionableEnrollments} />}
 
           {/* Collapsible Insights — student health + referral program */}
           {(overviewRows.length > 0 || referralStats.total > 0 || referralStats.totalClicks > 0) && (
