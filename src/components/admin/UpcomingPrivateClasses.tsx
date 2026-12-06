@@ -4,7 +4,9 @@
  * for a lesson stays in the confirm queue on My Students.
  */
 import { useMemo } from "react";
-import { CalendarClock } from "lucide-react";
+import { CalendarClock, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ADD_STUDENT_EVENT } from "@/lib/adminEvents";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMyStudents, useUpcomingScheduledSessions } from "@/hooks/admin/useMyStudents";
@@ -85,12 +87,21 @@ const UpcomingPrivateClasses = () => {
 
   return (
     <Card className="mb-6">
-      <CardHeader className="pb-3">
+      <CardHeader className="pb-3 flex-row items-center justify-between space-y-0 gap-3">
         <CardTitle className="text-base flex items-center gap-2">
           <CalendarClock className="h-4 w-4 text-primary" />
           Private classes, next 7 days
           {total > 0 && <Badge variant="secondary">{total}</Badge>}
         </CardTitle>
+        {/* The real button lives in the My students card below the timetable;
+            this opens the same form so it is not a scroll away. */}
+        <Button
+          size="sm"
+          onClick={() => window.dispatchEvent(new Event(ADD_STUDENT_EVENT))}
+          className="bg-klovers-yellow text-charcoal hover:bg-klovers-yellow/90"
+        >
+          <Plus className="h-4 w-4 mr-1" /> Add student
+        </Button>
       </CardHeader>
       <CardContent>
         {isLoading ? (

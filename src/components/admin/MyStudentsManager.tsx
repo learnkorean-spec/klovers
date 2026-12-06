@@ -10,7 +10,8 @@
  * A class that runs past midnight is ONE class, stored as one row
  * (start + duration) and shown as one line. It is never split into two entries.
  */
-import { useMemo, useState } from "react";
+import { ADD_STUDENT_EVENT } from "@/lib/adminEvents";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -836,6 +837,11 @@ const MyStudentsManager = () => {
   const unconfirmSession = useUnconfirmSession();
 
   const [studentDraft, setStudentDraft] = useState<StudentDraft | null>(null);
+  useEffect(() => {
+    const open = () => setStudentDraft(emptyStudent());
+    window.addEventListener(ADD_STUDENT_EVENT, open);
+    return () => window.removeEventListener(ADD_STUDENT_EVENT, open);
+  }, []);
   const [classDraft, setClassDraft] = useState<ClassDraft | null>(null);
   // Off by default: a class added later has a genuinely later start, so this
   // has to be an explicit choice each time, not a remembered preference.

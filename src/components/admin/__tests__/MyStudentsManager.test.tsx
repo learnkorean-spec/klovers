@@ -10,7 +10,8 @@
  * migration PR.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, within, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, within, fireEvent, waitFor, act } from "@testing-library/react";
+import { ADD_STUDENT_EVENT } from "@/lib/adminEvents";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { BundleBalance, MyStudentWithClasses, StudentBundle, StudentClassSession } from "@/types/students";
 
@@ -1276,5 +1277,15 @@ describe("bundle actions live on the card, where Re looks — not a click deeper
     expect(within(dialog).queryByRole("button", { name: /^Edit$/i })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole("button", { name: /New bundle/i })).not.toBeInTheDocument();
     expect(within(dialog).queryByText(/16 English classes/)).not.toBeInTheDocument();
+  });
+});
+
+describe("Add student from the timetable header", () => {
+  it("opens the same form as the button on the My students card", () => {
+    draw();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    act(() => { window.dispatchEvent(new Event(ADD_STUDENT_EVENT)); });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(within(screen.getByRole("dialog")).getByText(/Add student/i)).toBeInTheDocument();
   });
 });

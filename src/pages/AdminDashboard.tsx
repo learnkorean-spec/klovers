@@ -1001,6 +1001,21 @@ const AdminDashboard = () => {
 
   const TAB_CLS = "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium border border-border/60 data-[state=active]:bg-primary data-[state=active]:text-black data-[state=active]:border-primary data-[state=active]:shadow-sm bg-background hover:bg-muted transition-colors gap-1.5 h-auto";
 
+  // From lg up the sidebar already lists these screens as visible links, so a
+  // second pill for each in the tab row is a duplicate (the learning row had
+  // ten pills, five of them also in the sidebar). Below lg the sidebar is
+  // gone, so the pill stays. Screens the sidebar does not link visibly
+  // (Preferences, Matcher, Groups, Attendance, Leagues, ...) keep their pill:
+  // for those this row is the only way in. Payments & classes is a route of
+  // its own in the sidebar (/admin/payments), not this tab, so it also stays.
+  const SIDEBAR_TABS = new Set(
+    [...ADMIN_NAV.primary, ...ADMIN_NAV.secondary]
+      .filter((i) => i.to === `/admin?tab=${i.id}`)
+      .map((i) => i.id),
+  );
+  const tabCls = (value: string) => cn(TAB_CLS, SIDEBAR_TABS.has(value) && "lg:hidden");
+
+
   // EVERY value that has a <TabsContent> below must appear in exactly one group.
   // A tab missing from here is not merely ungrouped - `activeGroup` falls back
   // to "ops", so the link opens the Operations pill row, `inActiveGroup` is
@@ -1269,13 +1284,13 @@ const AdminDashboard = () => {
                 isMobile ? "hidden" : "flex"
               )}>
                 {inActiveGroup("students") && (
-                  <TabsTrigger value="students" className={TAB_CLS}>
+                  <TabsTrigger value="students" className={tabCls("students")}>
                     <Users className="h-3.5 w-3.5" /> Users
                     <span className="opacity-60">({overviewRows.length})</span>
                   </TabsTrigger>
                 )}
                 {inActiveGroup("enrollments") && (
-                  <TabsTrigger value="enrollments" className={TAB_CLS}>
+                  <TabsTrigger value="enrollments" className={tabCls("enrollments")}>
                     <FileCheck className="h-3.5 w-3.5" /> Enrollments
                     {actionableEnrollments > 0 && (
                       <span className="relative inline-flex">
@@ -1286,7 +1301,7 @@ const AdminDashboard = () => {
                   </TabsTrigger>
                 )}
                 {inActiveGroup("leads") && (
-                  <TabsTrigger value="leads" className={TAB_CLS}>
+                  <TabsTrigger value="leads" className={tabCls("leads")}>
                     <Users className="h-3.5 w-3.5" /> New Leads
                     {newLeadsCount > 0 && (
                       <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{newLeadsCount}</Badge>
@@ -1294,7 +1309,7 @@ const AdminDashboard = () => {
                   </TabsTrigger>
                 )}
                 {inActiveGroup("trials") && (
-                  <TabsTrigger value="trials" className={TAB_CLS}>
+                  <TabsTrigger value="trials" className={tabCls("trials")}>
                     <Users className="h-3.5 w-3.5" /> Trial Classes
                     {trialStats.pending > 0 && (
                       <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{trialStats.pending}</Badge>
@@ -1302,63 +1317,63 @@ const AdminDashboard = () => {
                   </TabsTrigger>
                 )}
                 {inActiveGroup("personal-trials") && (
-                  <TabsTrigger value="personal-trials" className={TAB_CLS}>
+                  <TabsTrigger value="personal-trials" className={tabCls("personal-trials")}>
                     <CalendarPlus className="h-3.5 w-3.5" /> Personal Trials
                   </TabsTrigger>
                 )}
                 {inActiveGroup("lead-funnel") && (
-                  <TabsTrigger value="lead-funnel" className={TAB_CLS}>
+                  <TabsTrigger value="lead-funnel" className={tabCls("lead-funnel")}>
                     <TrendingUp className="h-3.5 w-3.5" /> Funnel Analytics
                   </TabsTrigger>
                 )}
                 {inActiveGroup("manage") && (
-                  <TabsTrigger value="manage" className={TAB_CLS}>
+                  <TabsTrigger value="manage" className={tabCls("manage")}>
                     <Package className="h-3.5 w-3.5" /> Student Admin
                   </TabsTrigger>
                 )}
                 {inActiveGroup("sales") && (
-                  <TabsTrigger value="sales" className={TAB_CLS}>
+                  <TabsTrigger value="sales" className={tabCls("sales")}>
                     <BarChart3 className="h-3.5 w-3.5" /> Sales
                   </TabsTrigger>
                 )}
                 {inActiveGroup("promos") && (
-                  <TabsTrigger value="promos" className={TAB_CLS}>
+                  <TabsTrigger value="promos" className={tabCls("promos")}>
                     <Tag className="h-3.5 w-3.5" /> Promos
                   </TabsTrigger>
                 )}
                 {inActiveGroup("my-students") && (
-                  <TabsTrigger value="my-students" className={TAB_CLS}>
+                  <TabsTrigger value="my-students" className={tabCls("my-students")}>
                     <GraduationCap className="h-3.5 w-3.5" /> My Students
                   </TabsTrigger>
                 )}
                 {inActiveGroup("payments-board") && (
-                  <TabsTrigger value="payments-board" className={TAB_CLS}>
+                  <TabsTrigger value="payments-board" className={tabCls("payments-board")}>
                     <CreditCard className="h-3.5 w-3.5" /> Payments &amp; classes
                   </TabsTrigger>
                 )}
                 {inActiveGroup("placement-tests") && (
-                  <TabsTrigger value="placement-tests" className={TAB_CLS}>Placement Tests</TabsTrigger>
+                  <TabsTrigger value="placement-tests" className={tabCls("placement-tests")}>Placement Tests</TabsTrigger>
                 )}
                 {inActiveGroup("preferences") && (
-                  <TabsTrigger value="preferences" className={TAB_CLS}>
+                  <TabsTrigger value="preferences" className={tabCls("preferences")}>
                     <BarChart3 className="h-3.5 w-3.5" /> Preferences
                   </TabsTrigger>
                 )}
                 {inActiveGroup("availability") && (
-                  <TabsTrigger value="availability" className={TAB_CLS}>
+                  <TabsTrigger value="availability" className={tabCls("availability")}>
                     <Clock className="h-3.5 w-3.5" /> Group Availability
                   </TabsTrigger>
                 )}
                 {inActiveGroup("teacher-onboarding") && (
-                  <TabsTrigger value="teacher-onboarding" className={TAB_CLS}>
+                  <TabsTrigger value="teacher-onboarding" className={tabCls("teacher-onboarding")}>
                     <GraduationCap className="h-3.5 w-3.5" /> Teacher Onboarding
                   </TabsTrigger>
                 )}
                 {inActiveGroup("group-matcher") && (
-                  <TabsTrigger value="group-matcher" className={TAB_CLS}>Matcher</TabsTrigger>
+                  <TabsTrigger value="group-matcher" className={tabCls("group-matcher")}>Matcher</TabsTrigger>
                 )}
                 {inActiveGroup("group-attendance") && (
-                  <TabsTrigger value="group-attendance" className={TAB_CLS}>
+                  <TabsTrigger value="group-attendance" className={tabCls("group-attendance")}>
                     <Users className="h-3.5 w-3.5" /> Groups
                     {pendingAttendance > 0 && (
                       <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{pendingAttendance}</Badge>
@@ -1366,78 +1381,78 @@ const AdminDashboard = () => {
                   </TabsTrigger>
                 )}
                 {inActiveGroup("session-attendance") && (
-                  <TabsTrigger value="session-attendance" className={TAB_CLS}>
+                  <TabsTrigger value="session-attendance" className={tabCls("session-attendance")}>
                     <FileCheck className="h-3.5 w-3.5" /> Attendance
                   </TabsTrigger>
                 )}
                 {inActiveGroup("league-users") && (
-                  <TabsTrigger value="league-users" className={TAB_CLS}>
+                  <TabsTrigger value="league-users" className={tabCls("league-users")}>
                     <Trophy className="h-3.5 w-3.5" /> Leagues
                   </TabsTrigger>
                 )}
                 {inActiveGroup("books") && (
-                  <TabsTrigger value="books" className={TAB_CLS}>
+                  <TabsTrigger value="books" className={tabCls("books")}>
                     <BookOpen className="h-3.5 w-3.5" /> Books
                   </TabsTrigger>
                 )}
                 {inActiveGroup("trial-books") && (
-                  <TabsTrigger value="trial-books" className={TAB_CLS}>
+                  <TabsTrigger value="trial-books" className={tabCls("trial-books")}>
                     <Clock className="h-3.5 w-3.5" /> Trial Books
                   </TabsTrigger>
                 )}
                 {inActiveGroup("book-plan") && (
-                  <TabsTrigger value="book-plan" className={TAB_CLS}>
+                  <TabsTrigger value="book-plan" className={tabCls("book-plan")}>
                     <BookOpen className="h-3.5 w-3.5" /> Book Plan
                   </TabsTrigger>
                 )}
                 {inActiveGroup("pictures") && (
-                  <TabsTrigger value="pictures" className={TAB_CLS}>
+                  <TabsTrigger value="pictures" className={tabCls("pictures")}>
                     <Image className="h-3.5 w-3.5" /> Pictures
                   </TabsTrigger>
                 )}
                 {inActiveGroup("brand") && (
-                  <TabsTrigger value="brand" className={TAB_CLS}>
+                  <TabsTrigger value="brand" className={tabCls("brand")}>
                     <Palette className="h-3.5 w-3.5" /> Brand
                   </TabsTrigger>
                 )}
                 {inActiveGroup("conversation-audio") && (
-                  <TabsTrigger value="conversation-audio" className={TAB_CLS}>
+                  <TabsTrigger value="conversation-audio" className={tabCls("conversation-audio")}>
                     <Volume2 className="h-3.5 w-3.5" /> Book audio
                   </TabsTrigger>
                 )}
                 {inActiveGroup("blog") && (
-                  <TabsTrigger value="blog" className={TAB_CLS}>Blog</TabsTrigger>
+                  <TabsTrigger value="blog" className={tabCls("blog")}>Blog</TabsTrigger>
                 )}
                 {inActiveGroup("seo-orchestration") && (
-                  <TabsTrigger value="seo-orchestration" className={TAB_CLS}>
+                  <TabsTrigger value="seo-orchestration" className={tabCls("seo-orchestration")}>
                     <Sparkles className="h-3.5 w-3.5" /> SEO AI
                   </TabsTrigger>
                 )}
                 {inActiveGroup("image-audit") && (
-                  <TabsTrigger value="image-audit" className={TAB_CLS}>
+                  <TabsTrigger value="image-audit" className={tabCls("image-audit")}>
                     <Image className="h-3.5 w-3.5" /> Images
                   </TabsTrigger>
                 )}
                 {inActiveGroup("campaigns") && (
-                  <TabsTrigger value="campaigns" className={TAB_CLS}>
+                  <TabsTrigger value="campaigns" className={tabCls("campaigns")}>
                     <Mail className="h-3.5 w-3.5" /> Campaigns
                   </TabsTrigger>
                 )}
                 {inActiveGroup("notifications") && (
-                  <TabsTrigger value="notifications" className={TAB_CLS}>
+                  <TabsTrigger value="notifications" className={tabCls("notifications")}>
                     <Bell className="h-3.5 w-3.5" /> Alerts
                   </TabsTrigger>
                 )}
                 {inActiveGroup("scheduling") && (
-                  <TabsTrigger value="scheduling" className={TAB_CLS}>Scheduling</TabsTrigger>
+                  <TabsTrigger value="scheduling" className={tabCls("scheduling")}>Scheduling</TabsTrigger>
                 )}
                 {inActiveGroup("settings") && (
-                  <TabsTrigger value="settings" className={TAB_CLS}>
+                  <TabsTrigger value="settings" className={tabCls("settings")}>
                     <Settings className="h-3.5 w-3.5" /> Settings
                   </TabsTrigger>
                 )}
                 {inActiveGroup("connectors") && (
-                  <TabsTrigger value="connectors" className={TAB_CLS}>
+                  <TabsTrigger value="connectors" className={tabCls("connectors")}>
                     <Lock className="h-3.5 w-3.5" /> Connectors
                   </TabsTrigger>
                 )}
