@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { readConsent, saveConsent, type ConsentChoice } from "@/lib/consent";
@@ -39,9 +40,20 @@ const CookieBanner = () => {
     }
   });
 
-  const allowed = useBottomSlot("consent", show);
+  // The admin panel is for staff, not visitors: the notice only covered the
+  // bottom of the page (and the content under it) there.
+  const { pathname } = useLocation();
+  const inAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
-  if (!show || !allowed) return null;
+  const allowed = useBottomSlot("consent", show && !inAdmin);
+
+  // The buttons call this. Store the choice (GA4 + Meta Pixel), then hide.
+  const choose = (choice: ConsentChoice) => {
+    saveConsent(choice);
+    setShow(false);
+  };
+
+  if (!show || !allowed || inAdmin) return null;
 
   return (
     <div

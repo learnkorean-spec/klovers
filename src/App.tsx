@@ -214,8 +214,8 @@ const App = () => (
         <Sonner position="bottom-center" />
         <AppInner />
         <WhatsAppButton />
-        <CookieBanner />
         <BrowserRouter>
+          <CookieBanner />
           <PageViewTracker />
           <LanguageUrlSync />
           <InstallPrompt />
