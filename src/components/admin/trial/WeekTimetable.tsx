@@ -93,7 +93,7 @@ const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
  * differently - the label was simply naming the wrong country. It is written
  * out rather than left as "+7" because the next move might not be free.
  */
-const VIEW_TZ = { cairo: "Africa/Cairo", thailand: "Asia/Bangkok" } as const;
+const VIEW_TZ = { cairo: "Africa/Cairo", thailand: "Asia/Kuala_Lumpur" } as const;
 type ViewZone = keyof typeof VIEW_TZ;
 
 /** The week the "after the clock change" view is anchored to. 1 Nov 2026 is a Sunday. */
@@ -439,7 +439,7 @@ const WeekTimetable = () => {
           <p className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground">SHOW TIMES IN</p>
           <div className="flex gap-1 rounded-lg border p-1">
             <button type="button" className={seg(view === "cairo")} onClick={() => setView("cairo")}>Cairo</button>
-            <button type="button" className={seg(view === "thailand")} onClick={() => setView("thailand")}>Thailand</button>
+            <button type="button" className={seg(view === "thailand")} onClick={() => setView("thailand")}>Malaysia</button>
           </div>
         </div>
         <div className="space-y-1.5">
@@ -582,7 +582,7 @@ const WeekTimetable = () => {
                   </p>
                   <p className="text-xs tabular-nums text-muted-foreground">
                     {SHORT[r.weekday]} {label(r.start)}–{label(r.start + r.minutes)} ·{" "}
-                    {view === "cairo" ? "Cairo" : "Thailand"}
+                    {view === "cairo" ? "Cairo" : "Malaysia"}
                     {r.date && ` · ${dayMonth(r.date)}`}
                   </p>
                 </div>
@@ -623,7 +623,7 @@ const WeekTimetable = () => {
         <span>
           Blocks drawn side by side in one day are <strong className="font-semibold text-foreground">overlapping</strong>,
           not adjacent. Private lessons are stored against the teacher's own clock
-          (Asia/Bangkok) and Klovers classes against Cairo, so read the week in
+          (Asia/Kuala_Lumpur) and Klovers classes against Cairo, so read the week in
           both periods before moving anything — not only the one you are in.
         </span>
       </p>

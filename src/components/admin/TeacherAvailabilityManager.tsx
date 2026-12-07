@@ -45,7 +45,7 @@ const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /** Her clock and the students' clock. Every time on this screen is shown in both. */
 const ZONES = {
-  thailand: { tz: "Asia/Bangkok", short: "Thailand" },
+  thailand: { tz: "Asia/Kuala_Lumpur", short: "Malaysia" },
   cairo: { tz: "Africa/Cairo", short: "Cairo" },
 } as const;
 type ZoneKey = keyof typeof ZONES;
@@ -568,7 +568,7 @@ const TeacherAvailabilityManager = () => {
           <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
           <span>
             Clashes are checked on two weeks — this one and a November one — because Klovers classes
-            are anchored to Cairo and your own hours to Thailand, and the two move an hour apart when
+            are anchored to Cairo and your own hours to Malaysia, and the two move an hour apart when
             Egypt leaves summer time on 30&nbsp;October. The full week, including the classes already
             running, is on <strong className="font-semibold text-foreground">/admin/week</strong>.
           </span>

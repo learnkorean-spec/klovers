@@ -525,8 +525,8 @@ Deno.serve(async (req) => {
       // existing reminder and attendance-ask sweeps (every 15 minutes) pick
       // it up and handle the rest on their own, same as a regular class.
       //
-      // Syntax (time is Bangkok time, same convention as every other class
-      // time stored in the system):
+      // Syntax (time is Kuala Lumpur time, same convention as every other class
+      // time stored in the system since 7 Dec 2026):
       //   /newclass <student name> today|tomorrow|YYYY-MM-DD HH:MM
       // Examples:
       //   /newclass Namy today 19:00
@@ -543,10 +543,10 @@ Deno.serve(async (req) => {
         if (/^\d{4}-\d{2}-\d{2}$/.test(when)) {
           sessionDate = when;
         } else {
-          // "today"/"tomorrow" relative to Bangkok's current date, since
+          // "today"/"tomorrow" relative to Kuala Lumpur's current date, since
           // that's the timezone every class time is stored in.
           const bkkParts = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Bangkok",
+            timeZone: "Asia/Kuala_Lumpur",
             year: "numeric",
             month: "2-digit",
             day: "2-digit",

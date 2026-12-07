@@ -239,8 +239,10 @@ export function useUpsertClass() {
       const { error } = await supabase
         .from("teacher_student_classes")
         // The page states every class time is the teacher's own clock
-        // (ADMIN_TIMEZONE, Bangkok). Labelling new rows Kuala_Lumpur put each
-        // new class an hour off; all 10 existing rows are Asia/Bangkok.
+        // (ADMIN_TIMEZONE, Kuala Lumpur since she moved to Malaysia on
+        // 7 Dec 2026). New rows must carry that same zone or each new class
+        // lands an hour off. Classes that ended before the move keep
+        // Asia/Bangkok, which is still correct for them.
         .insert({ ...input, timezone: TIMEZONE });
       if (error) throw error;
     },

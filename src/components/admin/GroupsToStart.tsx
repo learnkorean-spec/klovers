@@ -329,7 +329,7 @@ function cairoTodayISO(): string {
 /**
  * The weekday (0–6) and minutes-past-midnight it is RIGHT NOW in Cairo.
  *
- * The admin is in Bangkok, five or six hours ahead depending on Cairo's DST,
+ * The admin is in Malaysia, six or seven hours ahead depending on Cairo's DST,
  * so "is this class on now" cannot be asked of the local clock: for most of
  * her evening it is still the previous Cairo day.
  */
@@ -408,21 +408,21 @@ function tzOffsetMinutes(date: Date, timeZone: string): number {
 /**
  * A class's day/time is always entered and stored as Cairo wall-clock time
  * (every `schedule_packages` row is timezone Africa/Cairo). The teacher
- * scheduling it works from Thailand, so the same instant is shown back in
- * Asia/Bangkok — accounting for Cairo's DST (Egypt resumed it in 2023),
- * which Bangkok never observes, so the gap isn't a fixed number of hours
+ * scheduling it works from Malaysia, so the same instant is shown back in
+ * Asia/Kuala_Lumpur — accounting for Cairo's DST (Egypt resumed it in 2023),
+ * which Malaysia never observes, so the gap isn't a fixed number of hours
  * year-round.
  */
-function cairoToBangkok(dayOfWeek: number | null, hhmmStr: string): { day: string; time: string } | null {
+function cairoToMalaysia(dayOfWeek: number | null, hhmmStr: string): { day: string; time: string } | null {
   if (dayOfWeek == null || !hhmmStr) return null;
   const isoDate = nextWeekdayISO(dayOfWeek);
   const guessUTC = new Date(`${isoDate}T${hhmmStr}:00Z`);
   if (Number.isNaN(guessUTC.getTime())) return null;
   const cairoOffset = tzOffsetMinutes(guessUTC, "Africa/Cairo");
   const actualUTC = new Date(guessUTC.getTime() - cairoOffset * 60000);
-  const day = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Bangkok", weekday: "long" }).format(actualUTC);
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kuala_Lumpur", weekday: "long" }).format(actualUTC);
   const time = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Bangkok", hour: "numeric", minute: "2-digit", hour12: true,
+    timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit", hour12: true,
   }).format(actualUTC);
   return { day, time };
 }
@@ -1232,8 +1232,8 @@ export default function GroupsToStart() {
                 <p className="text-[11px] text-muted-foreground">
                   {g.when && <span>{g.when} · </span>}
                   {(() => {
-                    const bkk = cairoToBangkok(g.dayOfWeek, hhmm(g.startTime));
-                    return bkk ? <span>{bkk.day} {bkk.time} Bangkok for you · </span> : null;
+                    const bkk = cairoToMalaysia(g.dayOfWeek, hhmm(g.startTime));
+                    return bkk ? <span>{bkk.day} {bkk.time} Malaysia for you · </span> : null;
                   })()}
                   {g.seated > 0
                     ? `${g.seated} of ${g.members.length} member${g.members.length === 1 ? "" : "s"} linked to an enrolment`
@@ -1486,10 +1486,10 @@ export default function GroupsToStart() {
                         {savingEdit ? "Saving…" : "Save"}
                       </Button>
                       {editDay !== "" && editTime && (() => {
-                        const bkk = cairoToBangkok(Number(editDay), editTime);
+                        const bkk = cairoToMalaysia(Number(editDay), editTime);
                         return bkk ? (
                           <p className="text-[11px] font-medium text-foreground">
-                            = {bkk.day} {bkk.time} for you in Bangkok
+                            = {bkk.day} {bkk.time} for you in Malaysia
                           </p>
                         ) : null;
                       })()}

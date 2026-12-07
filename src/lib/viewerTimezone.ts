@@ -38,7 +38,7 @@ const ADMIN_TZ_LS_KEY = "klovers_admin_timezone";
 
 /**
  * Admin/teacher viewer timezone.
- * Default: ADMIN_TIMEZONE from constants/scheduling (currently Asia/Bangkok).
+ * Default: ADMIN_TIMEZONE from constants/scheduling (currently Asia/Kuala_Lumpur).
  * Overridable via localStorage so a future admin can change it without a code push.
  */
 export function getAdminTimezone(): string {

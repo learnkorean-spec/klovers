@@ -51,10 +51,10 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 
-/** Re teaches from Bangkok. TEACHER_TZ moves it with no redeploy if she moves. */
-const TEACHER_TZ = Deno.env.get("TEACHER_TZ") || "Asia/Bangkok";
+/** Re teaches from Malaysia (Kuala Lumpur). TEACHER_TZ moves it with no redeploy if she moves. */
+const TEACHER_TZ = Deno.env.get("TEACHER_TZ") || "Asia/Kuala_Lumpur";
 
-/** The Cairo hour this is sent at. 09:00 Cairo is early afternoon in Bangkok. */
+/** The Cairo hour this is sent at. 09:00 Cairo is mid afternoon in Kuala Lumpur. */
 const SEND_HOUR_CAIRO = Number(Deno.env.get("TEACHER_BRIEF_HOUR_CAIRO") ?? "9");
 
 /** TEACHER_BRIEF_TO overrides the recipients, same pattern as WEEKLY_REPORT_TO. */

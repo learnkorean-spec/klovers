@@ -80,7 +80,7 @@ function zonedToInstant(date: string, time: string, tz: string): Date {
 function timeLabel(sessionDate: string, startTime: string, classTz: string, country: string | null, lang: string): string {
   const zone = zoneFor(country);
   try {
-    const at = zonedToInstant(sessionDate, startTime, classTz || "Asia/Bangkok");
+    const at = zonedToInstant(sessionDate, startTime, classTz || "Asia/Kuala_Lumpur");
     const clock = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "ar-EG-u-nu-latn", {
       hour: "numeric", minute: "2-digit", timeZone: zone.tz,
     }).format(at);
