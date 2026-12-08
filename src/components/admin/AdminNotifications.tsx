@@ -518,7 +518,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
   const dateLabel = (d: string | null) =>
     d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) : "";
 
-  const resolvePrivate = async (sessionId: string, outcome: "attended" | "absent_excused" | "no_show_charged") => {
+  const resolvePrivate = async (sessionId: string, outcome: "attended" | "cancelled_no_charge" | "no_show_charged") => {
     setBusyId(sessionId);
     const counted = outcome === "attended" || outcome === "no_show_charged";
     const { error } = await supabase
@@ -574,11 +574,11 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
             <Button size="sm" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "attended")}>
               Attended
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "absent_excused")}>
-              Absent (no charge)
+            <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "cancelled_no_charge")} title="Class did not happen. No credit is used.">
+              Cancel
             </Button>
-            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "no_show_charged")}>
-              No-show (charge)
+            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "no_show_charged")} title="Student did not come. The class is counted.">
+              No show
             </Button>
           </div>
         </div>
@@ -590,13 +590,13 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
           </span>
           <div className="flex gap-1 flex-wrap">
             <Button size="sm" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "present")}>
-              Present
+              Attended
             </Button>
-            <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "excused")}>
-              Excused (no charge)
+            <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "excused")} title="Class did not happen. No charge.">
+              Cancel
             </Button>
-            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "absent")}>
-              Absent
+            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "absent")} title="Student did not come.">
+              No show
             </Button>
           </div>
         </div>
