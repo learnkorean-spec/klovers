@@ -44,6 +44,15 @@ interface BundlePaymentFields {
   remaining_classes?: number | null;
   /** "YYYY-MM-DD", each a counted class, oldest first. */
   done_dates?: string[] | null;
+  /** Full price of the package, when part of it came from the student's credit. */
+  package_price?: number | string | null;
+  /** Credit already taken off the package. 0 or missing means none. */
+  credit_used?: number | string | null;
+}
+
+/** "4377.00" -> "4377", "49.50" -> "49.5". */
+function plain(n: number): string {
+  return String(Math.round(n * 100) / 100);
 }
 
 /**
@@ -120,6 +129,11 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
   // Kept as sent. A price is not a place to be clever with formatting: the
   // number in the letter has to be the number on the card.
   const amount = String(f.amount ?? "").trim();
+  // When credit paid part of the package, the letter says so; otherwise
+  // "for the whole package" would read as if the remainder were the full price.
+  const creditUsed = Number(f.credit_used ?? 0);
+  const packagePrice = Number(f.package_price ?? 0);
+  const partial = creditUsed > 0 && packagePrice > creditUsed;
 
   if (isAr) {
     return {
@@ -135,7 +149,10 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
 
         <p style="margin-bottom: 4px;"><strong>الباقي — ${arClasses(remaining)}</strong></p>
 
-        <p><strong>المبلغ:</strong> ${amount} ${currency} للباقة كاملة.</p>
+        ${partial
+          ? `<p><strong>المبلغ المطلوب:</strong> ${amount} ${currency}.</p>
+        <p style="color: ${BRAND_MUTED};">سعر الباقة ${plain(packagePrice)} ${currency}، واتخصم منه ${plain(creditUsed)} ${currency} من رصيدك.</p>`
+          : `<p><strong>المبلغ:</strong> ${amount} ${currency} للباقة كاملة.</p>`}
 
         <p style="margin-bottom: 4px;"><strong>طريقة الدفع</strong></p>
         <p>فودافون كاش أو فوري على <strong dir="ltr">${PAY_NUMBER}</strong>. ولمن يفضّل التحويل البنكي، تُرسل البيانات عند التواصل عبر واتساب.</p>
@@ -165,7 +182,10 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
 
       <p style="margin-bottom: 4px;"><strong>Left — ${enClasses(remaining)}</strong></p>
 
-      <p><strong>Amount:</strong> ${amount} ${currency} for the whole package.</p>
+      ${partial
+        ? `<p><strong>Amount due:</strong> ${amount} ${currency}.</p>
+      <p style="color: ${BRAND_MUTED};">The package is ${plain(packagePrice)} ${currency}; ${plain(creditUsed)} ${currency} of it came from your credit.</p>`
+        : `<p><strong>Amount:</strong> ${amount} ${currency} for the whole package.</p>`}
 
       <p style="margin-bottom: 4px;"><strong>How to pay</strong></p>
       <p>Vodafone Cash or Fawry on <strong dir="ltr">${PAY_NUMBER}</strong>. For a bank transfer, message me on WhatsApp and I will send the details.</p>
