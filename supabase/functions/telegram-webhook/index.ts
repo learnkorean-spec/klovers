@@ -88,6 +88,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 type Db = any;
 import { refreshChat } from "../_shared/telegram.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
+import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -691,6 +692,12 @@ Deno.serve(async (req) => {
 
     if (!isPrivate) return new Response("ok");
 
+    // Shared link from a class-group welcome: ask for her email (linkByEmail.ts).
+    if (startMatch && startMatch[1] === "join") {
+      await handleJoinStart(supabase, cfg.bot_token, sendMessage, chatId, from);
+      return new Response("ok");
+    }
+
     if (startMatch) {
       const code = startMatch[1];
       if (!code) {
@@ -791,6 +798,11 @@ We'll send your trial class link here before it starts, and you can write to us 
           `🔗 ${studentName || "طالب"} ربط تيليجرام${handle}` +
           (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مربوط بحساب تيليجرام تاني قبل كده، واتنقل للحساب الجديد." : ""));
       }
+      return new Response("ok");
+    }
+
+    // An email from a chat not tied to an account yet: link by email.
+    if (await handleEmailLink(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, text)) {
       return new Response("ok");
     }
 

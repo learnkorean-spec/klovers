@@ -61,6 +61,30 @@ async function findUser(supabase: Db, tgId: number): Promise<string | null> {
   return prof?.[0]?.user_id ?? null;
 }
 
+export const BOT_JOIN_LINK = "https://t.me/learnkoreanwithkloversbot?start=join";
+
+/** The class a site group runs: its direct join link and an Arabic label. */
+export async function classInfo(supabase: Db, groupId: string | null): Promise<{ joinLink: string; classLabel: string }> {
+  const { data: group } = groupId
+    ? await supabase.from("pkg_groups").select("id, package_id").eq("id", groupId).maybeSingle()
+    : { data: null };
+  const { data: pkg } = group?.package_id
+    ? await supabase.from("schedule_packages")
+      .select("level, day_of_week, start_time").eq("id", group.package_id).maybeSingle()
+    : { data: null };
+  const level: string = pkg?.level ?? "";
+  const dow: number | null = pkg?.day_of_week ?? null;
+  const joinLink = level && dow != null && dow >= 0 && dow <= 6
+    ? `https://kloversegy.com/ar/join/${level.toLowerCase()}-${DAY_SLUGS[dow]}`
+    : "https://kloversegy.com/ar/enroll-now";
+  const classLabel = [
+    LEVEL_AR[level] ?? level,
+    dow != null ? `يوم ${DAY_AR[dow]}` : "",
+    pkg?.start_time ? `الساعة ${timeAr(pkg.start_time)} بتوقيت القاهرة` : "",
+  ].filter(Boolean).join("، ");
+  return { joinLink, classLabel };
+}
+
 /** Returns true when the chat is a mapped class group (the join is handled). */
 export async function handleClassGroupJoin(
   supabase: Db,
@@ -76,23 +100,7 @@ export async function handleClassGroupJoin(
   const groupId: string | null = chat?.pkg_group_id ?? null;
   if (!groupId) return false;
 
-  const { data: group } = await supabase.from("pkg_groups")
-    .select("id, name, package_id").eq("id", groupId).maybeSingle();
-  const { data: pkg } = group?.package_id
-    ? await supabase.from("schedule_packages")
-      .select("level, day_of_week, start_time").eq("id", group.package_id).maybeSingle()
-    : { data: null };
-
-  const level: string = pkg?.level ?? "";
-  const dow: number | null = pkg?.day_of_week ?? null;
-  const joinLink = level && dow != null && dow >= 0 && dow <= 6
-    ? `https://kloversegy.com/ar/join/${level.toLowerCase()}-${DAY_SLUGS[dow]}`
-    : "https://kloversegy.com/ar/enroll-now";
-  const classLabel = [
-    LEVEL_AR[level] ?? level,
-    dow != null ? `يوم ${DAY_AR[dow]}` : "",
-    pkg?.start_time ? `الساعة ${timeAr(pkg.start_time)} بتوقيت القاهرة` : "",
-  ].filter(Boolean).join("، ");
+  const { joinLink, classLabel } = await classInfo(supabase, groupId);
 
   for (const m of members) {
     if (m.is_bot || !m.id) continue;
@@ -101,11 +109,25 @@ export async function handleClassGroupJoin(
     const gaps: string[] = [];
 
     if (!userId) {
+      // Remember her, so pressing Start on the bot later can tie this
+      // Telegram account to the site account she registers.
+      await supabase.from("telegram_group_joins").upsert({
+        tg_user_id: m.id,
+        group_chat_id: chatId,
+        tg_username: m.username ?? null,
+        tg_first_name: m.first_name ?? null,
+        joined_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "tg_user_id" });
       gaps.push("مش مربوطة بأي حساب على الموقع (البوت مش عارف هي مين)");
     } else {
       const { data: seat } = await supabase.from("pkg_group_members")
         .select("member_status").eq("group_id", groupId).eq("user_id", userId).maybeSingle();
       if (!seat || seat.member_status !== "active") gaps.push("مش متسجلة في الجروب ده على الموقع");
+
+      const { data: tl } = await supabase.from("telegram_links")
+        .select("chat_id").eq("user_id", userId).maybeSingle();
+      if (!tl?.chat_id) gaps.push("مش مربوطة بالبوت (مش هتوصلها تنبيهات الحصص)");
 
       const { data: enr } = await supabase.from("enrollments")
         .select("payment_status")
@@ -121,7 +143,9 @@ export async function handleClassGroupJoin(
       ? `${hello} في جروب ${chatTitle} 🇰🇷🌸\n` +
         `عشان مكانك في الكلاس يتثبت وتوصلك مواعيد الحصص ولينك الحصة والكتاب، سجلي من هنا:\n` +
         `👉 ${joinLink}\n` +
-        `الكلاس هيكون متختار جاهز: ${classLabel}.\n` +
+        `الكلاس هيكون متختار جاهز: ${classLabel}.\n\n` +
+        `وبعد ما تسجلي، دوسي هنا واضغطي Start عشان توصلك مواعيد الحصص ولينك الكلاس على تيليجرام:\n` +
+        `👉 ${BOT_JOIN_LINK}\n\n` +
         `لو عندك أي سؤال اكتبيه هنا.`
       : `${hello} في جروب ${chatTitle} 🇰🇷🌸 نورتي!`);
 
@@ -129,7 +153,7 @@ export async function handleClassGroupJoin(
       `👋 ${name || "حد جديد"} دخل جروب "${chatTitle}".\n` +
       (gaps.length
         ? `ناقص:\n${gaps.map((g) => `• ${g}`).join("\n")}\n` +
-          (needsSignup ? `اتبعتلها في الجروب لينك التسجيل: ${joinLink}` : "")
+          (needsSignup ? `اتبعتلها في الجروب لينك التسجيل (${joinLink}) ولينك البوت.` : "")
         : "✅ حسابها وتسجيلها ومكانها في الجروب كلهم تمام."));
   }
   return true;
