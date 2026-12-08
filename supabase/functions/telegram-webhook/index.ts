@@ -87,6 +87,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 // deno-lint-ignore no-explicit-any
 type Db = any;
 import { refreshChat } from "../_shared/telegram.ts";
+import { handleClassGroupJoin } from "./classGroupJoin.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -468,6 +469,16 @@ Deno.serve(async (req) => {
     if (!msg?.chat?.id) return new Response("ok");
 
     const chatId: number = msg.chat.id;
+
+    // --- new joiner in a CLASS group mapped to a site group: send her the
+    // register link for this class and tell Re which steps she is missing.
+    if (Array.isArray(msg.new_chat_members) && msg.new_chat_members.length > 0 && !WELCOME_GROUP_CHAT_IDS.has(chatId)) {
+      const handled = await handleClassGroupJoin(
+        supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage,
+        chatId, msg.chat.title ?? "", msg.new_chat_members,
+      );
+      if (handled) return new Response("ok");
+    }
 
     // --- new member welcome (community groups only; channels don't emit
     // this event) -------------------------------------------------------
