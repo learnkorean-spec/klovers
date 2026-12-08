@@ -37,7 +37,44 @@ interface BookingRow {
   timezone: string | null;
   meeting_url: string | null;
   email_sent_at: string | null;
+  confirmation_token: string | null;
   created_at: string;
+}
+
+/**
+ * The message Re sends from the WhatsApp and Telegram buttons: signed by
+ * her, with the student's own confirm-attendance link (same /trial-confirm
+ * link the pre-trial email uses) and a pointer to the trial book waiting on
+ * the dashboard. No dashes, written the way she talks.
+ */
+function trialMessage(b: BookingRow, when: string | null): string {
+  const firstName = (b.name ?? "").trim().split(/\s+/)[0] || "there";
+  const name = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+  const confirmUrl = b.confirmation_token
+    ? `https://kloversegy.com/trial-confirm?token=${b.confirmation_token}&response=yes`
+    : "https://kloversegy.com/dashboard";
+  const lines = [
+    `Hi ${name}! \u{1F44B} This is Teacher Reham from Klovers Korean \u{1F1F0}\u{1F1F7}`,
+    "",
+    "I'm so happy you booked your free trial class with us! I can't wait to meet you and start your Korean journey together \u{2728}",
+  ];
+  if (when) {
+    lines.push("", `\u{1F4C5} Your class: ${when} at ${b.start_time ?? "TBA"} (${(b.timezone ?? "Africa/Cairo").replace("Africa/Cairo", "Cairo time")})`);
+  }
+  lines.push(
+    "",
+    "\u{2705} Please confirm you're coming by tapping here:",
+    confirmUrl,
+    "",
+    "\u{1F381} A little gift for you: your free trial book is ready on your dashboard. Download it before class so you can follow along with me:",
+    "https://kloversegy.com/dashboard",
+    "",
+    "If you have any question at all, just message me here. See you in class! \u{1F60A}",
+    "",
+    "Teacher Reham",
+    "Klovers Korean",
+  );
+  return lines.join("\n");
 }
 
 /** "2026-11-14" -> "Sat 14 Nov". Parsed as a plain date, never shifted by a timezone. */
@@ -78,7 +115,7 @@ const NewTraffic = () => {
           .limit(500),
         supabase
           .from("trial_bookings")
-          .select("id, name, email, phone, status, class_language, trial_date, start_time, timezone, meeting_url, email_sent_at, created_at")
+          .select("id, name, email, phone, status, class_language, trial_date, start_time, timezone, meeting_url, email_sent_at, confirmation_token, created_at")
           .gte("created_at", since)
           .neq("status", "cancelled")
           .order("created_at", { ascending: false })
@@ -160,16 +197,18 @@ const NewTraffic = () => {
               {data.bookings.map((b) => {
                 const waDigits = b.phone?.replace(/[^0-9]/g, "") ?? "";
                 const hasPhone = waDigits.length >= 8;
-                const firstName = (b.name ?? "").trim().split(/\s+/)[0] || "there";
-                const waMsg = encodeURIComponent(
-                  `Hi ${firstName}! \u{1F44B} This is Klovers Korean — just making sure you have everything for your free trial. Let me know if you have any questions!`,
-                );
+                const trialWhen = formatTrialDate(b.trial_date);
+                const msg = trialMessage(b, trialWhen);
+                // api.whatsapp.com keeps emoji intact; wa.me's redirect
+                // turned the wave into "\uFFFD" in WhatsApp Web.
                 const waLink = hasPhone
-                  ? `https://wa.me/${waDigits}?text=${waMsg}`
-                  : `https://wa.me/?text=${waMsg}`;
+                  ? `https://api.whatsapp.com/send?phone=${waDigits}&text=${encodeURIComponent(msg)}`
+                  : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+                // Telegram can't open a chat by phone number with text, so
+                // this opens Telegram's share sheet with the same message.
+                const tgLink = `https://t.me/share/url?url=${encodeURIComponent("https://kloversegy.com/dashboard")}&text=${encodeURIComponent(msg)}`;
                 const tgLinked = data.telegramLinked.has(b.id);
                 const emailSent = !!b.email_sent_at;
-                const trialWhen = formatTrialDate(b.trial_date);
                 return (
                   <div key={b.id} className="flex flex-col gap-1.5 px-2.5 py-2 text-xs">
                     <div className="flex items-center justify-between gap-2">
@@ -206,13 +245,12 @@ const NewTraffic = () => {
                           {hasPhone ? "WhatsApp" : "No number"}
                         </a>
                       </Button>
-                      <Badge
-                        variant={tgLinked ? "default" : "secondary"}
-                        className="h-6 gap-1 px-2 text-[11px] font-normal"
-                      >
-                        <Send className="h-3 w-3" />
-                        {tgLinked ? "Telegram linked" : "Not on Telegram yet"}
-                      </Badge>
+                      <Button asChild size="sm" variant={tgLinked ? "default" : "secondary"} className="h-6 px-2 text-[11px] font-normal">
+                        <a href={tgLink} target="_blank" rel="noopener noreferrer" title="Send the trial message on Telegram">
+                          <Send className="mr-1 h-3 w-3" />
+                          {tgLinked ? "Telegram linked" : "Not on Telegram yet"}
+                        </a>
+                      </Button>
                       <Badge
                         variant={emailSent ? "default" : "destructive"}
                         className="h-6 gap-1 px-2 text-[11px] font-normal"
