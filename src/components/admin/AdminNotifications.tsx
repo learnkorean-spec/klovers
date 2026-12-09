@@ -20,8 +20,10 @@ import {
   CalendarDays,
   Wrench,
   Send,
+  Receipt,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { ReceiptModal } from "@/components/admin/dialogs/ReceiptModal";
 
 /**
  * Which drawer a notification belongs in.
@@ -696,6 +698,70 @@ const PendingAttendanceSection = () => {
   );
 };
 
+/**
+ * Re, 9 Dec 2026: "must be able to open the receipts". A "payment submitted"
+ * (or new enrollment) row only said that a receipt exists; seeing it meant
+ * going to the Enrollments tab and finding the student. This button finds the
+ * student's newest enrollment that has a receipt (related_user_id is the
+ * student's auth user id on these rows) and opens it in the same ReceiptModal
+ * the Enrollments tab uses. Storage keys are resolved with a signed URL, the
+ * same as AdminDashboard.handleViewReceipt.
+ */
+const ReceiptButton = ({ notification }: { notification: Notification }) => {
+  const [loading, setLoading] = useState(false);
+  const [modal, setModal] = useState<{ url: string; isPdf: boolean; studentName: string } | null>(null);
+  const uid = notification.related_user_id;
+  if (!uid) return null;
+
+  const studentName =
+    notification.message.match(/^New enrollment: (.+?) \(/)?.[1] ||
+    notification.message.match(/^(.+?) submitted a payment receipt/)?.[1] ||
+    "Student";
+
+  const open = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from("enrollments")
+        .select("receipt_url, approval_status, created_at")
+        .eq("user_id", uid)
+        .not("receipt_url", "is", null)
+        .neq("receipt_url", "")
+        .neq("receipt_url", "manual")
+        .order("created_at", { ascending: false })
+        .limit(5);
+      if (error) throw error;
+      const row = (data || []).find((r: any) => !String(r.receipt_url).startsWith("stripe:")) as any;
+      if (!row) {
+        toast({ title: "No receipt found", description: "This student has not uploaded a receipt yet." });
+        return;
+      }
+      let url: string = row.receipt_url;
+      if (!url.startsWith("http")) {
+        const signed = await supabase.storage.from("receipts").createSignedUrl(url, 3600);
+        if (signed.error || !signed.data?.signedUrl) throw new Error("Could not load the receipt file.");
+        url = signed.data.signedUrl;
+      }
+      const isPdf = row.receipt_url.toLowerCase().split("?")[0].endsWith(".pdf");
+      setModal({ url, isPdf, studentName });
+    } catch (err: any) {
+      toast({ title: "Could not open the receipt", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Button variant="outline" size="sm" className="mt-2 h-8 text-xs" onClick={open} disabled={loading}>
+        {loading ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <Receipt className="h-3.5 w-3.5 mr-1" />}
+        View receipt
+      </Button>
+      <ReceiptModal receiptModal={modal} onClose={() => setModal(null)} />
+    </>
+  );
+};
+
 const AdminNotifications = () => {
   const queryClient = useQueryClient();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -931,6 +997,10 @@ const AdminNotifications = () => {
                         right here instead of sending Re to another screen. */}
                     {(n.type === "attendance_claim" || n.type === "attendance_claim_negative") && (
                       <AttendanceClaimPanel notification={n} />
+                    )}
+
+                    {(n.type === "payment_submitted" || n.type === "new_enrollment" || n.type === "payment_received") && (
+                      <ReceiptButton notification={n} />
                     )}
 
                     {/* Show created group name badge if exists */}
