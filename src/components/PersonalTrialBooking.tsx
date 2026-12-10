@@ -53,6 +53,21 @@ function formatSlotDate(dateStr: string, isAr: boolean): string {
   });
 }
 
+/** "18:00" → "6:00 PM" or, on the Arabic site, "6:00 م" (no mixed languages). */
+function formatSlotTime(time: string, isAr: boolean): string {
+  const [h, m] = time.split(":").map(Number);
+  const h12 = h % 12 || 12;
+  const mm = String(m || 0).padStart(2, "0");
+  if (isAr) return `${h12}:${mm} ${h >= 12 ? "م" : "ص"}`;
+  return `${h12}:${mm} ${h >= 12 ? "PM" : "AM"}`;
+}
+
+/** Cairo is the only zone slots are stored in; name it in the visitor's language. */
+function formatZone(tz: string, isAr: boolean): string {
+  if (tz === "Africa/Cairo") return isAr ? "بتوقيت القاهرة" : "Cairo time";
+  return tz;
+}
+
 const PersonalTrialBooking = ({
   language,
   accentColor = "#a9502f",
@@ -154,8 +169,8 @@ const PersonalTrialBooking = ({
           </h3>
           <p className="text-foreground/70">
             {tr(
-              `${formatSlotDate(booked.date, false)} at ${booked.start_time_12h} (${booked.timezone})`,
-              `${formatSlotDate(booked.date, true)} الساعة ${booked.start_time_12h} (${booked.timezone})`,
+              `${formatSlotDate(booked.date, false)} at ${formatSlotTime(booked.start_time, false)} (${formatZone(booked.timezone, false)})`,
+              `${formatSlotDate(booked.date, true)} الساعة ${formatSlotTime(booked.start_time, true)} (${formatZone(booked.timezone, true)})`,
             )}
           </p>
           <p className="mt-3 text-sm text-foreground/60">
@@ -202,7 +217,9 @@ const PersonalTrialBooking = ({
                       }
                     >
                       <div className="font-semibold text-foreground">{formatSlotDate(slot.date, isAr)}</div>
-                      <div className="text-sm text-foreground/70">{slot.start_time_12h}</div>
+                      <div className="text-sm text-foreground/70">
+                        {formatSlotTime(slot.start_time, isAr)} {formatZone(slot.timezone, isAr)}
+                      </div>
                     </button>
                   );
                 })}
