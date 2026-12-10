@@ -384,6 +384,7 @@ const LearnHungarianPage = () => {
           signalText="#111111"
           headingStyle={displayFont}
           trialHref="#trial"
+          monthlyOverrides={{ local: { private: 60, group: 32 } }}
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}

@@ -68,6 +68,13 @@ interface PersonalLessonPricingProps {
   highlightTier?: TierKey;
   /** Anchor href for the "Book a free trial" button below the prices. */
   trialHref?: string;
+  /**
+   * Per-page monthly price overrides (4 lessons), for a language whose
+   * price differs from the canonical stripePrices table. Hungarian (Buda)
+   * uses this: Re set Egypt & nearby to $15 private / $8 group per lesson
+   * on 10 Dec 2026.
+   */
+  monthlyOverrides?: Partial<Record<TierKey, Partial<Record<ClassType, number>>>>;
 }
 
 const PersonalLessonPricing = ({
@@ -80,6 +87,7 @@ const PersonalLessonPricing = ({
   headingStyle,
   highlightTier = "local",
   trialHref = "#trial",
+  monthlyOverrides,
 }: PersonalLessonPricingProps) => {
   // Private and group are both offered in all four languages (confirmed 19 Nov
   // 2026). Both prices come from the same canonical table in stripePrices.ts.
@@ -125,7 +133,7 @@ const PersonalLessonPricing = ({
         </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {TIER_ORDER.map((tier) => {
-            const monthly = tierPrices[tier][classType][1];
+            const monthly = monthlyOverrides?.[tier]?.[classType] ?? tierPrices[tier][classType][1];
             const perLesson = monthly / 4;
             const isHighlighted = tier === highlightTier;
             const label = TIER_LABEL[tier];

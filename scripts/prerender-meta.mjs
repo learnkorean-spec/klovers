@@ -91,6 +91,11 @@ const PERSONAL_LESSON_OFFERS = [
   { "@type": "Offer", name: "Gulf, US, UK & Europe", price: "30.00", priceCurrency: "USD" },
 ];
 
+/** Hungarian (Buda) local tier differs: Re set $15 private on 10 Dec 2026. */
+const HUNGARIAN_LESSON_OFFERS = PERSONAL_LESSON_OFFERS.map((o) =>
+  o.name === "Egypt & nearby" ? { ...o, price: "15.00" } : o,
+);
+
 /**
  * Blog author as JSON-LD (GEO-09, 27 Sep 2026). Posts Reham wrote carry a real
  * Person, so answer engines can tie the article to a named teacher. Every other
@@ -931,7 +936,7 @@ const MARKETING_ROUTES = [
       inLanguage: ["hu", "ar", "en"],
       courseMode: "online",
       teaches: "Hungarian, for a move, a Balassi Institute or Stipendium Hungaricum scholarship, or a Hungarian family",
-      offers: PERSONAL_LESSON_OFFERS,
+      offers: HUNGARIAN_LESSON_OFFERS,
     },
   },
   {

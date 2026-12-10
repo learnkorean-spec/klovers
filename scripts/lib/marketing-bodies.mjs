@@ -326,13 +326,13 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
       <p>Priced by region, same lessons everywhere. 4 lessons a month, billed monthly. Choose private (1:1) or group.</p>
       <h3>Private (1:1)</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
+        <li><strong>Egypt &amp; nearby</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;15/lesson, &#36;60/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;30/lesson, &#36;120/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong>: &#36;6.25/lesson, &#36;25/month</li>
+        <li><strong>Egypt &amp; nearby</strong>: &#36;8/lesson, &#36;32/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
       </ul>
