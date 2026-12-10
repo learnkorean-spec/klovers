@@ -56,8 +56,9 @@ function formatTime12h(time: string): string {
 
 // Every personal trial page shows exactly this many days to choose from.
 const MIN_OPEN_DAYS = 2;
-// Times (Cairo) used when a day is filled in automatically.
-const DEFAULT_TIMES = ["18:00", "20:00"];
+// Times (Cairo) used when a day is filled in automatically: one morning and
+// one evening trial each day (Re's rule, 10 Dec 2026).
+const DEFAULT_TIMES = ["10:00", "20:00"];
 // How far ahead to look for a free day before giving up.
 const TOP_UP_HORIZON_DAYS = 21;
 // A slot starting sooner than this is no longer offered.
