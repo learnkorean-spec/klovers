@@ -65,10 +65,10 @@ const DEFAULT_SLOTS = [
   { time: "17:00", tz: "Asia/Kuala_Lumpur" },
   { time: "18:00", tz: "Africa/Cairo" },
 ];
-// Days that are free at both times (0 = Sunday): Friday and Sunday.
-// Saturday has a private class at 5 PM Malaysia; Monday to Thursday have a
-// 10:30 PM Malaysia class that ends exactly at the midnight trial.
-const FREE_WEEKDAYS = new Set([0, 5]);
+// A trial day is only opened when both times are clear of Re's real
+// schedule: her group classes (pkg_group_sessions) and her weekly private
+// classes (teacher_student_classes), with this much gap on each side.
+const CLASH_BUFFER_MINUTES = 15;
 // How far ahead to look for a free day before giving up.
 const TOP_UP_HORIZON_DAYS = 21;
 // A slot starting sooner than this is no longer offered.
@@ -156,6 +156,79 @@ async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
     }));
 }
 
+type Busy = { start: number; end: number };
+
+/**
+ * Re's teaching times from `fromDate` to `toDate`, as real instants.
+ * Group sessions are dated rows; private classes repeat weekly (weekday
+ * 0 = Sunday, in the class's own zone) between effective_from and effective_to.
+ */
+async function loadBusy(supabase: Db, fromDate: string, toDate: string): Promise<Busy[]> {
+  const busy: Busy[] = [];
+
+  const { data: sessions, error: sErr } = await supabase
+    .from("pkg_group_sessions")
+    .select("session_date, group_id")
+    .gte("session_date", addDays(fromDate, -1))
+    .lte("session_date", addDays(toDate, 1));
+  if (sErr) throw sErr;
+  const groupIds = [...new Set((sessions ?? []).map((r: { group_id: string }) => r.group_id))];
+  if (groupIds.length > 0) {
+    const { data: groups, error: gErr } = await supabase
+      .from("pkg_groups")
+      .select("id, package_id, is_active")
+      .in("id", groupIds);
+    if (gErr) throw gErr;
+    const pkgIds = [...new Set((groups ?? []).map((g: { package_id: string }) => g.package_id))];
+    const { data: pkgs, error: pErr } = await supabase
+      .from("schedule_packages")
+      .select("id, start_time, duration_min, timezone")
+      .in("id", pkgIds);
+    if (pErr) throw pErr;
+    const groupById = new Map((groups ?? []).map((g: { id: string }) => [g.id, g]));
+    const pkgById = new Map((pkgs ?? []).map((p: { id: string }) => [p.id, p]));
+    for (const row of sessions ?? []) {
+      const g = groupById.get(row.group_id) as { package_id: string; is_active: boolean } | undefined;
+      if (!g || g.is_active === false) continue;
+      const p = pkgById.get(g.package_id) as { start_time: string; duration_min: number; timezone: string | null } | undefined;
+      if (!p) continue;
+      const start = slotInstant(row.session_date, p.start_time, p.timezone || "Africa/Cairo");
+      busy.push({ start, end: start + (p.duration_min || 60) * 60_000 });
+    }
+  }
+
+  const { data: classes, error: cErr } = await supabase
+    .from("teacher_student_classes")
+    .select("weekday, start_time, duration_minutes, timezone, effective_from, effective_to");
+  if (cErr) throw cErr;
+  for (let d = addDays(fromDate, -1); d <= addDays(toDate, 1); d = addDays(d, 1)) {
+    const weekday = new Date(`${d}T00:00:00Z`).getUTCDay();
+    for (const c of classes ?? []) {
+      if (c.weekday !== weekday) continue;
+      if (c.effective_from && d < c.effective_from) continue;
+      if (c.effective_to && d > c.effective_to) continue;
+      const start = slotInstant(d, c.start_time, c.timezone || TEACHER_TZ);
+      busy.push({ start, end: start + (c.duration_minutes || 60) * 60_000 });
+    }
+  }
+  return busy;
+}
+
+function clashes(start: number, durationMin: number, busy: Busy[]): boolean {
+  const gap = CLASH_BUFFER_MINUTES * 60_000;
+  const end = start + durationMin * 60_000;
+  return busy.some((b) => start < b.end + gap && end + gap > b.start);
+}
+
+/** Open slots that do not clash with Re's classes (her schedule may have changed since they were made). */
+async function listClearSlots(supabase: Db): Promise<OpenSlot[]> {
+  const slots = await listOpenSlots(supabase);
+  if (slots.length === 0) return slots;
+  const today = teacherNow().date;
+  const busy = await loadBusy(supabase, addDays(today, -1), addDays(today, TOP_UP_HORIZON_DAYS + 1));
+  return slots.filter((s) => !clashes(slotInstant(s.date, s.start_time, s.timezone), s.duration_min || 30, busy));
+}
+
 /**
  * Add default-time slots on the next free days until there are
  * MIN_OPEN_DAYS open days. A day that already has any slot row (active,
@@ -176,12 +249,15 @@ async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
   if (error) throw error;
   const takenDays = new Set((existing ?? []).map((r: { slot_date: string }) => r.slot_date));
 
+  const busy = await loadBusy(supabase, tomorrow, horizon);
+
   const rows: { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number }[] = [];
   let needed = MIN_OPEN_DAYS - openDays.size;
   for (let i = 1; i <= TOP_UP_HORIZON_DAYS && needed > 0; i++) {
     const day = addDays(now.date, i);
     if (takenDays.has(day) || openDays.has(day)) continue;
-    if (!FREE_WEEKDAYS.has(new Date(`${day}T00:00:00Z`).getUTCDay())) continue;
+    // Skip any day where either trial time would clash with a class.
+    if (DEFAULT_SLOTS.some(({ time, tz }) => clashes(slotInstant(day, time, tz), 30, busy))) continue;
     for (const { time, tz } of DEFAULT_SLOTS) {
       rows.push({ slot_date: day, start_time: time, duration_min: 30, timezone: tz, capacity: 1 });
     }
@@ -227,14 +303,14 @@ Deno.serve(async (req) => {
         });
       }
 
-      const openSlots = await listOpenSlots(supabase);
+      const openSlots = await listClearSlots(supabase);
 
       // Re's rule (10 Dec 2026): every trial must always offer 2 days to
       // choose from. If the calendar has fewer than 2 open days, fill the
       // next free days with the default times and read the list again.
       if (new Set(openSlots.map((s) => s.date)).size < MIN_OPEN_DAYS) {
         await topUpSlots(supabase, openSlots);
-        openSlots.splice(0, openSlots.length, ...(await listOpenSlots(supabase)));
+        openSlots.splice(0, openSlots.length, ...(await listClearSlots(supabase)));
       }
 
       const firstDays = [...new Set(openSlots.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
