@@ -21,9 +21,20 @@ import {
   Wrench,
   Send,
   Receipt,
+  BadgeCheck,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { ReceiptModal } from "@/components/admin/dialogs/ReceiptModal";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 /**
  * Which drawer a notification belongs in.
@@ -762,6 +773,122 @@ const ReceiptButton = ({ notification }: { notification: Notification }) => {
   );
 };
 
+/**
+ * Re, 10 Dec 2026: "i must be able to confirm the receipts and open the bundle
+ * after i confirm". Finds the student's newest enrollment that has a receipt
+ * and is still waiting for a decision, asks once, then calls
+ * admin_confirm_receipt: it marks it paid and approved (same approve_enrollment
+ * the Enrollments tab uses) and, for a renewal, moves her group seat onto the
+ * new bundle so classes come off it.
+ */
+type PendingReceipt = {
+  id: string;
+  amount: number | null;
+  currency: string | null;
+  classes_included: number | null;
+};
+
+const ConfirmReceiptButton = ({ notification, onConfirmed }: { notification: Notification; onConfirmed: () => void }) => {
+  const qc = useQueryClient();
+  const uid = notification.related_user_id;
+  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<PendingReceipt | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  if (!uid) return null;
+
+  const studentName =
+    notification.message.match(/^New enrollment: (.+?) \(/)?.[1] ||
+    notification.message.match(/^(.+?) submitted a payment receipt/)?.[1] ||
+    "the student";
+
+  const find = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from("enrollments")
+        .select("id, amount, currency, classes_included, receipt_url, approval_status, payment_provider, enrollment_status")
+        .eq("user_id", uid)
+        .is("deleted_at", null)
+        .in("payment_provider", ["manual", "egypt_manual"])
+        .not("receipt_url", "is", null)
+        .neq("receipt_url", "")
+        .neq("receipt_url", "manual")
+        .not("approval_status", "in", "(APPROVED,REJECTED)")
+        .order("created_at", { ascending: false })
+        .limit(1);
+      if (error) throw error;
+      const row = (data || [])[0] as any;
+      if (!row) {
+        toast({ title: "Nothing to confirm", description: "This student has no receipt waiting. It may already be confirmed." });
+        setDone("Already confirmed");
+        return;
+      }
+      setPending({ id: row.id, amount: row.amount, currency: row.currency, classes_included: row.classes_included });
+    } catch (err: any) {
+      toast({ title: "Could not load the enrollment", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const confirm = async () => {
+    if (!pending) return;
+    setBusy(true);
+    const { data, error } = await supabase.rpc("admin_confirm_receipt" as any, { _enrollment_id: pending.id });
+    setBusy(false);
+    if (error) {
+      toast({ title: "Could not confirm", description: error.message, variant: "destructive" });
+      return;
+    }
+    const r = (data || {}) as any;
+    const msg = r.seated
+      ? `Bundle open: ${r.sessions_remaining} of ${r.sessions_total} classes, on her group seat.`
+      : `Paid and approved: ${r.sessions_remaining} classes. She has no group seat yet, place her in a group.`;
+    toast({ title: `${studentName}: receipt confirmed`, description: msg });
+    setDone(msg);
+    setPending(null);
+    onConfirmed();
+    qc.invalidateQueries({ queryKey: ["admin"] });
+  };
+
+  if (done) {
+    return (
+      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-green-700">
+        <BadgeCheck className="h-3.5 w-3.5" /> {done}
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <Button size="sm" className="mt-2 h-8 text-xs" onClick={find} disabled={loading}>
+        {loading ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <BadgeCheck className="h-3.5 w-3.5 mr-1" />}
+        Confirm receipt &amp; open bundle
+      </Button>
+      <AlertDialog open={!!pending} onOpenChange={(o) => { if (!o && !busy) setPending(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirm {studentName}'s payment?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {pending?.amount ?? "?"} {pending?.currency ?? ""} for {pending?.classes_included ?? "?"} classes. This marks it paid and
+              approved and opens the bundle. If she is already in a group, her seat moves to this bundle and any classes left on (or taken past)
+              her old one are carried over. The student may get the usual approval email. You cannot undo this from here.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
+            <AlertDialogAction disabled={busy} onClick={(e) => { e.preventDefault(); confirm(); }}>
+              {busy && <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" />}
+              Confirm and open bundle
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+};
+
 const AdminNotifications = () => {
   const queryClient = useQueryClient();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -1000,7 +1127,10 @@ const AdminNotifications = () => {
                     )}
 
                     {(n.type === "payment_submitted" || n.type === "new_enrollment" || n.type === "payment_received") && (
-                      <ReceiptButton notification={n} />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <ReceiptButton notification={n} />
+                        <ConfirmReceiptButton notification={n} onConfirmed={() => { if (!n.read) markRead(n.id); }} />
+                      </div>
                     )}
 
                     {/* Show created group name badge if exists */}
