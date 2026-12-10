@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { Play, Pause, Volume2 } from "lucide-react";
 import { findConversation } from "@/constants/conversations";
 import { useSpeech } from "@/hooks/useSpeech";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
  * /c/:code — what a QR code printed in a Klovers book opens.
@@ -21,6 +22,13 @@ export default function ConversationPage() {
   const { code } = useParams<{ code: string }>();
   const convo = useMemo(() => findConversation(code), [code]);
   const { speakKorean, cancel } = useSpeech({ language: "ko-KR", rate: 0.85, cloud: false });
+  // 10 Dec 2026: the page chrome follows the visitor's language (Re's rule:
+  // English or Arabic, never a mix). The line translations are the Arabic
+  // book's own text, so they stay as printed.
+  const { language } = useLanguage();
+  const isAr = language === "ar";
+  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const dir = isAr ? "rtl" : "ltr";
 
   const [playing, setPlaying] = useState<number | null>(null);
   const [hasAudio, setHasAudio] = useState<boolean[]>([]);
@@ -45,11 +53,11 @@ export default function ConversationPage() {
   }, [convo]);
 
   useEffect(() => {
-    if (convo) document.title = `محادثة: ${convo.title} | كلوفرز`;
+    if (convo) document.title = isAr ? `محادثة: ${convo.title} | كلوفرز` : `Conversation: ${convo.title} | Klovers`;
     return () => {
-      document.title = "كلوفرز";
+      document.title = isAr ? "كلوفرز" : "Klovers";
     };
-  }, [convo]);
+  }, [convo, isAr]);
 
   useEffect(() => () => {
     audioRef.current?.pause();
@@ -58,13 +66,13 @@ export default function ConversationPage() {
 
   if (!convo) {
     return (
-      <main dir="rtl" className="mx-auto max-w-lg px-5 py-20 text-center">
-        <h1 className="text-2xl font-bold">لم نجد هذه المحادثة</h1>
+      <main dir={dir} className="mx-auto max-w-lg px-5 py-20 text-center">
+        <h1 className="text-2xl font-bold">{tr("We couldn't find this conversation", "لم نجد هذه المحادثة")}</h1>
         <p className="mt-3 text-muted-foreground">
-          تأكّد من الرمز المطبوع في الكتاب، أو افتح صفحة الكتب.
+          {tr("Check the code printed in the book, or open the books page.", "تأكّد من الرمز المطبوع في الكتاب، أو افتح صفحة الكتب.")}
         </p>
         <Link to="/shop" className="mt-6 inline-block font-bold underline">
-          كتب كلوفرز
+          {tr("Klovers books", "كتب كلوفرز")}
         </Link>
       </main>
     );
@@ -96,15 +104,15 @@ export default function ConversationPage() {
 
   return (
     <>
-      <main dir="rtl" className="mx-auto max-w-2xl px-5 py-10">
+      <main dir={dir} className="mx-auto max-w-2xl px-5 py-10">
         <p className="text-sm font-bold text-muted-foreground">{convo.book}</p>
         <h1 className="mt-1 text-3xl font-black tracking-tight">
-          محادثة: {convo.title}
+          {tr("Conversation", "محادثة")}: <span dir="rtl">{convo.title}</span>
         </h1>
         <div className="mt-2 h-1.5 w-16 rounded-full bg-[#FFFF00]" />
         <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
           <Volume2 className="h-4 w-4" />
-          اضغط أي سطر لتسمعه. الحصة {convo.lesson}.
+          {tr(`Tap any line to hear it. Lesson ${convo.lesson}.`, `اضغط أي سطر لتسمعه. الحصة ${convo.lesson}.`)}
         </p>
 
         <ol className="mt-7 space-y-3">
@@ -113,8 +121,8 @@ export default function ConversationPage() {
               <button
                 type="button"
                 onClick={() => playLine(i)}
-                aria-label={`استمع إلى سطر ${i + 1}`}
-                className="flex w-full items-start gap-3 rounded-2xl border border-border bg-card p-4 text-right transition hover:border-[#FFFF00] focus-visible:outline focus-visible:outline-2"
+                aria-label={tr(`Listen to line ${i + 1}`, `استمع إلى سطر ${i + 1}`)}
+                className="flex w-full items-start gap-3 rounded-2xl border border-border bg-card p-4 text-start transition hover:border-[#FFFF00] focus-visible:outline focus-visible:outline-2"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00] text-foreground">
                   {playing === i ? (
@@ -130,7 +138,7 @@ export default function ConversationPage() {
                   <span dir="ltr" className="mt-1 block text-left text-lg font-semibold">
                     {line.ko}
                   </span>
-                  <span className="mt-1 block text-sm text-muted-foreground">
+                  <span dir="rtl" className="mt-1 block text-sm text-muted-foreground">
                     {line.ar}
                   </span>
                 </span>
@@ -140,7 +148,7 @@ export default function ConversationPage() {
         </ol>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          تعلّم الكورية. عِشها. أحبّها.
+          {tr("Learn Korean. Live it. Love it.", "تعلّم الكورية. عِشها. أحبّها.")}
         </p>
       </main>
     </>

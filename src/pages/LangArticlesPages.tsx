@@ -6,16 +6,21 @@
  * path, so every nav item stays the door's own content and never links out to
  * the Korean blog (see the header notes in LearnEnglishPage / LearnHungarianPage).
  *
- * Articles are written in Arabic for Arabic-speaking learners, so the reading
- * column is always right-to-left whatever the site language is.
+ * 10 Dec 2026 (Re: "all must be English or Arabic depending on the language
+ * the person chooses"): every article now has an English edition
+ * (vocaArticlesEn.ts / budaArticlesEn.ts). The page follows the site language:
+ * Arabic text right-to-left, English text left-to-right, never a mix.
  */
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { VOCA_ARTICLES, type LangArticle } from "@/content/vocaArticles";
+import { VOCA_ARTICLES, type LangArticle, type LangArticleText } from "@/content/vocaArticles";
 import { BUDA_ARTICLES } from "@/content/budaArticles";
+import { VOCA_ARTICLES_EN } from "@/content/vocaArticlesEn";
+import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
 
 interface Brand {
   key: "voca" | "buda";
@@ -28,6 +33,7 @@ interface Brand {
   signal: string;
   signalText: string;
   articles: LangArticle[];
+  articlesEn: Record<string, LangArticleText>;
 }
 
 export const VOCA_BRAND: Brand = {
@@ -41,6 +47,7 @@ export const VOCA_BRAND: Brand = {
   signal: "#FFFF00",
   signalText: "#111111",
   articles: VOCA_ARTICLES,
+  articlesEn: VOCA_ARTICLES_EN,
 };
 
 export const BUDA_BRAND: Brand = {
@@ -54,11 +61,23 @@ export const BUDA_BRAND: Brand = {
   signal: "#D9A648",
   signalText: "#111111",
   articles: BUDA_ARTICLES,
+  articlesEn: BUDA_ARTICLES_EN,
 };
 
 const BASE = "https://kloversegy.com";
 
-const BrandBar = ({ brand }: { brand: Brand }) => (
+/** The visitor's language: Arabic text for "ar", English for everything else. */
+const useArticleLang = (brand: Brand) => {
+  const { language } = useLanguage();
+  const isAr = language === "ar";
+  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const text = (a: LangArticle): LangArticleText => (isAr ? a : brand.articlesEn[a.slug] ?? a);
+  return { isAr, tr, text, dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : "en" } as const;
+};
+
+const BrandBar = ({ brand }: { brand: Brand }) => {
+  const { tr } = useArticleLang(brand);
+  return (
   <header className="sticky top-0 z-40 border-b border-white/10 text-white" style={{ backgroundColor: brand.ink }}>
     <div className="container mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
       <Link to={brand.path} className="text-xl font-extrabold tracking-tight">
@@ -66,32 +85,43 @@ const BrandBar = ({ brand }: { brand: Brand }) => (
       </Link>
       <nav className="flex items-center gap-4 text-sm" aria-label="Articles">
         <Link to={`${brand.path}/articles`} className="text-white/80 hover:text-white">
-          المقالات
+          {tr("Articles", "المقالات")}
         </Link>
         <Button size="sm" asChild className="rounded-full font-semibold" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
-          <Link to={`${brand.path}#trial`}>احجز حصة تجريبية</Link>
+          <Link to={`${brand.path}#trial`}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
         </Button>
       </nav>
     </div>
   </header>
-);
+  );
+};
 
 const ArticlesIndex = ({ brand }: { brand: Brand }) => {
+  const { isAr, tr, text, dir, lang } = useArticleLang(brand);
   useSEO({
-    title: `مقالات لتعلّم ${brand.langAr} بشرح بالعربية | ${brand.name}`,
-    description: `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
+    title: isAr
+      ? `مقالات لتعلّم ${brand.langAr} بشرح بالعربية | ${brand.name}`
+      : `Articles on learning ${brand.langEn} | ${brand.name}`,
+    description: isAr
+      ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`
+      : `${brand.articles.length} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
     canonical: `${BASE}${brand.path}/articles`,
   });
   return (
     <div className="min-h-screen bg-background">
       <BrandBar brand={brand} />
-      <main id="main-content" dir="rtl" lang="ar">
+      <main id="main-content" dir={dir} lang={lang}>
         <section className="py-16 text-white" style={{ backgroundColor: brand.ink }}>
           <div className="container mx-auto px-4 max-w-5xl">
             <p className="text-sm font-semibold" style={{ color: brand.signal }}>{brand.name}</p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold">مقالات لتعلّم {brand.langAr}</h1>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold">
+              {tr(`Articles on learning ${brand.langEn}`, `مقالات لتعلّم ${brand.langAr}`)}
+            </h1>
             <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">
-              {brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.
+              {tr(
+                `${brand.articles.length} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
+                `${brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
+              )}
             </p>
           </div>
         </section>
@@ -104,10 +134,10 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                 className="flex flex-col rounded-2xl border-2 bg-white p-5 transition hover:-translate-y-0.5"
                 style={{ borderColor: brand.ink }}
               >
-                <h2 className="text-lg font-bold leading-snug" style={{ color: brand.ink }}>{a.title}</h2>
-                <p className="mt-2 flex-1 text-sm text-foreground/70 leading-relaxed">{a.description}</p>
+                <h2 className="text-lg font-bold leading-snug" style={{ color: brand.ink }}>{text(a).title}</h2>
+                <p className="mt-2 flex-1 text-sm text-foreground/70 leading-relaxed">{text(a).description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground/60">
-                  <Clock className="h-3.5 w-3.5" /> {a.minutes} دقائق قراءة
+                  <Clock className="h-3.5 w-3.5" /> {tr(`${a.minutes} min read`, `${a.minutes} دقائق قراءة`)}
                 </span>
               </Link>
             ))}
@@ -123,20 +153,22 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   const { slug } = useParams();
   const i = brand.articles.findIndex((a) => a.slug === slug);
   const a = i >= 0 ? brand.articles[i] : undefined;
+  const { tr, text, dir, lang } = useArticleLang(brand);
+  const t = a ? text(a) : undefined;
   useSEO({
-    title: a ? `${a.title} | ${brand.name}` : `مقالات ${brand.name}`,
-    description: a?.description,
+    title: t ? `${t.title} | ${brand.name}` : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
+    description: t?.description,
     canonical: `${BASE}${brand.path}/articles${a ? `/${a.slug}` : ""}`,
     type: "article",
     noindex: !a,
   });
-  if (!a) {
+  if (!a || !t) {
     return (
       <div className="min-h-screen bg-background">
         <BrandBar brand={brand} />
-        <main className="container mx-auto max-w-3xl px-4 py-20 text-center" dir="rtl" lang="ar">
-          <h1 className="text-2xl font-bold">لم نجد هذا المقال</h1>
-          <Link to={`${brand.path}/articles`} className="mt-6 inline-block underline">كل المقالات</Link>
+        <main className="container mx-auto max-w-3xl px-4 py-20 text-center" dir={dir} lang={lang}>
+          <h1 className="text-2xl font-bold">{tr("We couldn't find this article", "لم نجد هذا المقال")}</h1>
+          <Link to={`${brand.path}/articles`} className="mt-6 inline-block underline">{tr("All articles", "كل المقالات")}</Link>
         </main>
         <Footer />
       </div>
@@ -150,22 +182,22 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   return (
     <div className="min-h-screen bg-background">
       <BrandBar brand={brand} />
-      <main id="main-content" dir="rtl" lang="ar">
+      <main id="main-content" dir={dir} lang={lang}>
         <article>
           <header className="py-14 text-white" style={{ backgroundColor: brand.ink }}>
             <div className="container mx-auto max-w-3xl px-4">
               <Link to={`${brand.path}/articles`} className="inline-flex items-center gap-1 text-sm text-white/75 hover:text-white">
-                <ArrowRight className="h-4 w-4" /> كل المقالات
+                {dir === "rtl" ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />} {tr("All articles", "كل المقالات")}
               </Link>
-              <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">{a.title}</h1>
-              <p className="mt-4 text-white/80 leading-relaxed">{a.description}</p>
+              <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">{t.title}</h1>
+              <p className="mt-4 text-white/80 leading-relaxed">{t.description}</p>
               <p className="mt-4 inline-flex items-center gap-1 text-sm" style={{ color: brand.signal }}>
-                <Clock className="h-4 w-4" /> {a.minutes} دقائق قراءة · ريهام الشرقاوي
+                <Clock className="h-4 w-4" /> {tr(`${a.minutes} min read · Reham Elshrkawy`, `${a.minutes} دقائق قراءة · ريهام الشرقاوي`)}
               </p>
             </div>
           </header>
           <div className="container mx-auto max-w-3xl px-4 py-12">
-            {a.sections.map((s, k) => (
+            {t.sections.map((s, k) => (
               <section key={k} className="mb-10">
                 <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{s.heading}</h2>
                 {s.paragraphs.map((p, j) => (
@@ -174,10 +206,12 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
               </section>
             ))}
             <div className="mt-12 rounded-2xl p-6 text-white" style={{ backgroundColor: brand.ink }}>
-              <p className="text-lg font-bold">جرّب حصة مع ريهام</p>
-              <p className="mt-2 text-white/80">حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا.</p>
+              <p className="text-lg font-bold">{tr("Try a lesson with Reham", "جرّب حصة مع ريهام")}</p>
+              <p className="mt-2 text-white/80">
+                {tr("A short trial lesson to find your level and what you really need.", "حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا.")}
+              </p>
               <Button asChild className="mt-4 rounded-full font-semibold" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
-                <Link to={`${brand.path}#trial`}>احجز حصة تجريبية</Link>
+                <Link to={`${brand.path}#trial`}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
               </Button>
             </div>
             <Link
@@ -186,18 +220,18 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
               style={{ borderColor: brand.ink }}
             >
               <span>
-                <span className="block text-xs font-semibold text-foreground/60">المقال التالي</span>
-                <span className="font-bold" style={{ color: brand.ink }}>{next.title}</span>
+                <span className="block text-xs font-semibold text-foreground/60">{tr("Next article", "المقال التالي")}</span>
+                <span className="font-bold" style={{ color: brand.ink }}>{text(next).title}</span>
               </span>
-              <ArrowLeft className="h-5 w-5 shrink-0" />
+              {dir === "rtl" ? <ArrowLeft className="h-5 w-5 shrink-0" /> : <ArrowRight className="h-5 w-5 shrink-0" />}
             </Link>
             {more.length > 0 && (
               <nav className="mt-8">
-                <h2 className="text-xl font-bold" style={{ color: brand.ink }}>مقالات ذات صلة</h2>
+                <h2 className="text-xl font-bold" style={{ color: brand.ink }}>{tr("Related articles", "مقالات ذات صلة")}</h2>
                 <ul className="mt-3 space-y-2">
                   {more.map((m) => (
                     <li key={m.slug}>
-                      <Link to={`${brand.path}/articles/${m.slug}`} className="underline" style={{ color: brand.ink }}>{m.title}</Link>
+                      <Link to={`${brand.path}/articles/${m.slug}`} className="underline" style={{ color: brand.ink }}>{text(m).title}</Link>
                     </li>
                   ))}
                 </ul>

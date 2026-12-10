@@ -6,6 +6,9 @@ export interface LangArticle {
   sections: { heading: string; paragraphs: string[] }[];
 }
 
+/** One language edition of an article (the English ones live in vocaArticlesEn.ts / budaArticlesEn.ts). */
+export type LangArticleText = Pick<LangArticle, "title" | "description" | "sections">;
+
 export const VOCA_ARTICLES: LangArticle[] = [
   {
     slug: "english-from-zero-first-month",

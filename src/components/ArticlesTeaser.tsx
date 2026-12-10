@@ -27,10 +27,10 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
             {isAr ? `مقالات لتعلّم ${langAr}` : `Articles on learning ${langEn}`}
           </h2>
           <Link to={`${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
-            {isAr ? `كل المقالات (${list.length})` : `All ${list.length} articles, in Arabic`}
+            {isAr ? `كل المقالات (${list.length})` : `All ${list.length} articles`}
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3" dir="rtl" lang="ar">
+        <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : "en"}>
           {list.slice(0, 3).map((a) => (
             <Link
               key={a.slug}
@@ -38,8 +38,8 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
               className="rounded-2xl border-2 bg-white p-5 transition hover:-translate-y-0.5"
               style={{ borderColor: ink }}
             >
-              <h3 className="text-lg font-bold leading-snug" style={{ color: ink }}>{a.title}</h3>
-              <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{a.description}</p>
+              <h3 className="text-lg font-bold leading-snug" style={{ color: ink }}>{isAr ? a.title : a.titleEn}</h3>
+              <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{isAr ? a.description : a.descriptionEn}</p>
             </Link>
           ))}
         </div>
