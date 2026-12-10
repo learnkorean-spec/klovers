@@ -102,6 +102,8 @@ const VocaArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").the
 const VocaArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.VocaArticlePage })));
 const BudaArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.BudaArticlesIndexPage })));
 const BudaArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.BudaArticlePage })));
+const MaktubArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.MaktubArticlesIndexPage })));
+const MaktubArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.MaktubArticlePage })));
 // The scholarships page carries a real Arabic twin (/ar/scholarships), listed in
 // scripts/lib/arabic-page-meta.mjs and scripts/lib/arabic-pages.mjs.
 const ScholarshipsPage = lazy(() => import("./pages/ScholarshipsPage"));
@@ -251,6 +253,8 @@ const App = () => (
                 <Route path="/ar/learn-english/articles/:slug" element={<VocaArticlePage />} />
                 <Route path="/ar/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />
                 <Route path="/ar/learn-hungarian/articles/:slug" element={<BudaArticlePage />} />
+                <Route path="/ar/learn-arabic/articles" element={<MaktubArticlesIndexPage />} />
+                <Route path="/ar/learn-arabic/articles/:slug" element={<MaktubArticlePage />} />
                 {/* Klovers Supply index (6 Oct 2026). Category pages stay English-URL only. */}
                 <Route path="/ar/shop" element={<ShopPage />} />
                 <Route path="/ar/hangul-starter" element={<HangulStarterPage />} />
@@ -337,6 +341,8 @@ const App = () => (
                 <Route path="/learn-english/articles/:slug" element={<VocaArticlePage />} />
                 <Route path="/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />
                 <Route path="/learn-hungarian/articles/:slug" element={<BudaArticlePage />} />
+                <Route path="/learn-arabic/articles" element={<MaktubArticlesIndexPage />} />
+                <Route path="/learn-arabic/articles/:slug" element={<MaktubArticlePage />} />
                 <Route path="/scholarships" element={<ScholarshipsPage />} />
                 <Route path="/interview-training" element={<KoreanInterviewPage />} />
                 <Route path="/welcome-back" element={<ReturningStudentsLandingPage />} />

@@ -9,6 +9,7 @@ import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import cairoRooftop from "@/assets/arabic-cairo-rooftop.jpg";
 import ArabicJourneyMap from "@/components/maktub/ArabicJourneyMap";
+import ArticlesTeaser from "@/components/ArticlesTeaser";
 
 /**
  * /learn-arabic and /ar/learn-arabic
@@ -157,7 +158,7 @@ const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; t
   );
 };
 
-const MaktubFooter = ({ tr }: { isAr: boolean; tr: TrFn }) => (
+const MaktubFooter = ({ isAr, tr }: { isAr: boolean; tr: TrFn }) => (
   <footer className="border-t border-white/10 text-white" style={{ backgroundColor: FOREST }}>
     <div className="container mx-auto max-w-5xl px-4 py-12">
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
@@ -189,12 +190,9 @@ const MaktubFooter = ({ tr }: { isAr: boolean; tr: TrFn }) => (
           <div className="flex flex-col gap-2">
             <span className="font-semibold text-white/90">{tr("More", "المزيد")}</span>
             <a href="#trial-booking" className="text-white/70 hover:text-white">{tr("Book a trial class", "احجز حصة تجريبية")}</a>
-            <a href="https://mkatub.kloversegy.com/articles" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
+            <Link to={`${isAr ? "/ar" : ""}/learn-arabic/articles`} className="text-white/70 hover:text-white">
               {tr("Articles", "مقالات")}
-            </a>
-            <a href="https://mkatub.kloversegy.com" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
-              {tr("Full maktub site", "موقع maktub الكامل")}
-            </a>
+            </Link>
           </div>
           <div className="flex flex-col gap-2">
             <span className="font-semibold text-white/90">{tr("Klovers family", "عائلة كلوفرز")}</span>
@@ -372,15 +370,13 @@ const LearnArabicPage = () => {
           />
           <div className="container relative mx-auto px-4 py-24 sm:py-32 max-w-5xl">
             <div className="max-w-2xl">
-              <a
-                href="https://mkatub.kloversegy.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to={`${isAr ? "/ar" : ""}/learn-arabic/articles`}
                 className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold transition hover:bg-white/10"
                 style={{ borderColor: KLOVERS_GREEN, color: KLOVERS_GREEN }}
               >
-                {tr("Part of maktub: see the full site", "جزء من مكتوب: شاهد الموقع الكامل")}
-              </a>
+                {tr("maktub: 18 articles on learning Arabic", "مكتوب: 18 مقالًا عن تعلّم العربية")}
+              </Link>
               <p className="text-lg" style={{ fontFamily: "Cairo, system-ui, sans-serif", color: KLOVERS_GREEN }} dir="rtl" lang="ar">
                 اهلا بيك في كلوفرز
               </p>
@@ -597,6 +593,9 @@ const LearnArabicPage = () => {
             />
           </div>
         </section>
+
+        {/* Articles (10 Dec 2026): maktub's library moved here from mkatub.kloversegy.com. */}
+        <ArticlesTeaser path="/learn-arabic" ink={FOREST} paper="#ffffff" isAr={isAr} langAr="العربية" langEn="Arabic" />
 
         {/* Common questions */}
         <section id="faq" className="py-20 border-b scroll-mt-24" style={{ backgroundColor: SAND }}>

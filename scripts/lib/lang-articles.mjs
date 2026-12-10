@@ -53,10 +53,34 @@ export const HUNGARIAN_ARTICLE_SLUGS = [
   "what-you-pay-for-online-hungarian",
 ];
 
+/** maktub (Arabic), moved in from mkatub.kloversegy.com on 10 Dec 2026. */
+export const ARABIC_ARTICLE_SLUGS = [
+  "fusha-vs-egyptian-arabic",
+  "starting-arabic-from-zero",
+  "why-egyptian-arabic",
+  "how-long-to-learn-arabic",
+  "arabic-for-english-speakers-challenges",
+  "best-way-to-learn-arabic-alphabet",
+  "online-tutor-vs-language-app",
+  "business-arabic-what-you-actually-need",
+  "arabic-greetings-and-etiquette",
+  "egyptian-vs-levantine-vs-gulf-arabic",
+  "traveling-to-egypt-how-much-arabic",
+  "fusha-quranic-arabic-religious-study",
+  "one-on-one-tutoring-vs-classroom-arabic",
+  "egyptian-arabic-phrases-for-beginners",
+  "arabic-for-korean-speakers",
+  "how-much-does-learning-arabic-cost",
+  "learning-arabic-from-egyptian-movies-and-tv",
+  "common-beginner-mistakes-learning-arabic"
+];
+
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [
   "/learn-english/articles",
   ...ENGLISH_ARTICLE_SLUGS.map((s) => `/learn-english/articles/${s}`),
   "/learn-hungarian/articles",
   ...HUNGARIAN_ARTICLE_SLUGS.map((s) => `/learn-hungarian/articles/${s}`),
+  "/learn-arabic/articles",
+  ...ARABIC_ARTICLE_SLUGS.map((s) => `/learn-arabic/articles/${s}`),
 ];

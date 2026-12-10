@@ -1,6 +1,6 @@
 /**
- * Article block for the Voca (English) and Buda (Hungarian) landing pages,
- * 18 Nov 2026. Reads only the light title list (src/content/articleTitles.ts,
+ * Article block for the Voca (English), Buda (Hungarian) and, since 10 Dec 2026,
+ * maktub (Arabic) landing pages, 18 Nov 2026. Reads only the light title list (src/content/articleTitles.ts,
  * generated from the article files) so the landing pages do not ship every
  * article body; the full library is lazy-loaded on /…/articles.
  */
@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { ARTICLE_TITLES } from "@/content/articleTitles";
 
 interface Props {
-  path: "/learn-english" | "/learn-hungarian";
+  path: "/learn-english" | "/learn-hungarian" | "/learn-arabic";
   ink: string;
   paper: string;
   isAr: boolean;

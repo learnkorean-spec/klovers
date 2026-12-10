@@ -10,4 +10,4 @@ export interface ArticlePictures {
   inline?: ArticlePicture;
   thumb?: string;
 }
-export const LANG_ARTICLE_IMAGES: Record<"voca" | "buda", Record<string, ArticlePictures>>;
+export const LANG_ARTICLE_IMAGES: Record<"voca" | "buda" | "maktub", Record<string, ArticlePictures>>;

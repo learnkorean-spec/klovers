@@ -1,6 +1,6 @@
 /**
- * lang-article-pages.mjs — prerendered routes for the Voca (English) and Buda
- * (Hungarian) article libraries.
+ * lang-article-pages.mjs — prerendered routes for the Voca (English), Buda
+ * (Hungarian) and maktub (Arabic, since 10 Dec 2026) article libraries.
  *
  * WHY THIS EXISTS
  *
@@ -34,7 +34,13 @@
 export const LANG_BRANDS = [
   { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
   { key: "buda", name: "Buda", path: "/learn-hungarian", langAr: "المجرية", langEn: "Hungarian" },
+  // maktub moved in from mkatub.kloversegy.com on 10 Dec 2026. Its booking widget is #trial-booking,
+  // and its readers are learning Arabic, so the Arabic copy does not say "explained in Arabic".
+  { key: "maktub", name: "maktub", path: "/learn-arabic", langAr: "العربية", langEn: "Arabic", trial: "#trial-booking", forArabicLearners: true },
 ];
+
+/** The brand's booking anchor on its landing page. */
+const trialOf = (brand) => brand.trial || "#trial";
 
 /** Published and modified date of the 18 + 18 articles (the day they shipped). */
 export const LANG_ARTICLES_DATE = "2026-11-18";
@@ -56,13 +62,16 @@ const COPY = {
   ar: {
     allArticles: "كل المقالات",
     book: "احجز حصة تجريبية",
-    minutes: (n) => `${n} دقائق قراءة · ريهام الشرقاوي`,
+    minutes: (n) => `${n === 2 ? "دقيقتان للقراءة" : `${n} دقائق قراءة`} · ريهام الشرقاوي`,
     tryTitle: "جرّب حصة مع ريهام",
     tryText: "حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا.",
     next: "المقال التالي",
     related: "مقالات ذات صلة",
     indexH1: (b) => `مقالات لتعلّم ${b.langAr}`,
-    indexIntro: (n) => `${n} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
+    indexIntro: (n, b) =>
+      b?.forArabicLearners
+        ? `${n} مقالًا عمليًا لمن يتعلّم العربية: الفصحى أم العامية، من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`
+        : `${n} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
     crumbHome: "الرئيسية",
     crumbArticles: (b) => `مقالات ${b.name}`,
   },
@@ -89,12 +98,16 @@ export function indexMeta(brand, count, lang = "ar") {
   if (lang === "en") {
     return {
       title: `Articles on learning ${brand.langEn} | ${brand.name}`,
-      description: `${count} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
+      description: brand.forArabicLearners
+        ? `${count} practical articles on learning ${brand.langEn}: Fusha or Egyptian dialect, starting from zero, pronunciation, and learning with a tutor.`
+        : `${count} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
     };
   }
   return {
-    title: `مقالات لتعلّم ${brand.langAr} بشرح بالعربية | ${brand.name}`,
-    description: `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
+    title: `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${brand.name}`,
+    description: brand.forArabicLearners
+      ? `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
+      : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
   };
 }
 
@@ -118,9 +131,9 @@ export function buildIndexBody(brand, articles, lang = "ar") {
   return (
     `<div id="lang-articles-prerendered" ${wrapAttrs(lang)}><main>` +
     `<h1>${esc(c.indexH1(brand))}</h1>` +
-    `<p>${esc(c.indexIntro(articles.length))}</p>` +
+    `<p>${esc(c.indexIntro(articles.length, brand))}</p>` +
     `<ul>${items}</ul>` +
-    `<p><a href="${escAttr(L(`${brand.path}#trial`))}">${esc(c.book)}</a></p>` +
+    `<p><a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `</main></div>`
   );
 }
@@ -137,7 +150,7 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
   const sections = article.sections
     .map(
       (s, k) =>
-        `<section><h2>${esc(s.heading)}</h2>` +
+        `<section>${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}` +
         s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("") +
         (k === 0 && pics.inline ? `<figure>${imgTag(pics.inline, lang)}</figure>` : "") +
         `</section>`
@@ -152,7 +165,7 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
     (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
     sections +
     `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
-    `<a href="${escAttr(L(`${brand.path}#trial`))}">${esc(c.book)}</a></p>` +
+    `<a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `<p>${esc(c.next)}: <a href="${escAttr(L(`${brand.path}/articles/${next.slug}`))}">${esc(next.title)}</a></p>` +
     (more.length
       ? `<nav><h2>${esc(c.related)}</h2><ul>` +

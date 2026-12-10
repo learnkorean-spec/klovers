@@ -1,4 +1,4 @@
-/** Generated from vocaArticles.ts and budaArticles.ts (18 Nov 2026), English titles added 10 Dec 2026. Light list for the landing-page teasers. */
+/** Generated from vocaArticles.ts, budaArticles.ts (18 Nov 2026) and maktubArticles.ts (10 Dec 2026), English titles added 10 Dec 2026. Light list for the landing-page teasers. */
 export const ARTICLE_TITLES: Record<string, { slug: string; title: string; description: string; titleEn: string; descriptionEn: string }[]> = {
  "/learn-english": [
   {
@@ -254,6 +254,134 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "ما الذي يجعل درس الهنغارية الأونلاين يستحق ثمنه: وقت المعلم والتحضير والتصحيح والمتابعة، وأسئلة نطرحها قبل الدفع لأي معلم.",
    "titleEn": "What are we really paying for when we learn Hungarian online?",
    "descriptionEn": "What makes an online Hungarian lesson worth its price: the teacher's time, preparation, correction and follow-up, and questions to ask before paying any teacher."
+  }
+ ],
+ "/learn-arabic": [
+  {
+   "slug": "fusha-vs-egyptian-arabic",
+   "title": "الفصحى أم العامية المصرية: أيهما تتعلّم أولًا؟",
+   "description": "الفصحى والعامية المصرية تخدمان أهدافًا مختلفة. إليك كيف تعرف أيهما يناسب هدفك.",
+   "titleEn": "Fusha vs. Egyptian Arabic: which should you actually learn first?",
+   "descriptionEn": "Modern Standard Arabic and spoken Egyptian dialect serve different goals. Here's how to tell which one matches yours."
+  },
+  {
+   "slug": "starting-arabic-from-zero",
+   "title": "تعلّم العربية من الصفر: الشهر الأول بشكل واقعي",
+   "description": "ما الذي يحدث فعلًا في أول أسابيع تعلّم العربية: الحروف، والأصوات، والمكان الذي يتعثر فيه أغلب المبتدئين.",
+   "titleEn": "Starting Arabic from zero: a realistic first month",
+   "descriptionEn": "What actually happens in the first weeks of learning Arabic: the script, the sounds, and the most common place beginners get stuck."
+  },
+  {
+   "slug": "why-egyptian-arabic",
+   "title": "لماذا تكون العامية المصرية غالبًا أول لهجة يتعلّمها الناس",
+   "description": "العامية المصرية ليست اللهجة الوحيدة التي تستحق التعلّم، لكن هناك سببًا واضحًا يجعلها عادةً الأسهل للبداية.",
+   "titleEn": "Why Egyptian Arabic is often the first dialect people learn",
+   "descriptionEn": "Egyptian Arabic isn't the only spoken dialect worth learning, but there's a concrete reason it's usually the easiest to start with."
+  },
+  {
+   "slug": "how-long-to-learn-arabic",
+   "title": "كم يستغرق تعلّم العربية فعلًا؟",
+   "description": "لا توجد إجابة واحدة، لكن المدة الواقعية تعتمد كثيرًا على هدفك ولغتك الأم، وعلى ما إذا كنت تتعلّم الفصحى أو لهجة أو الاثنتين.",
+   "titleEn": "How long does it actually take to learn Arabic?",
+   "descriptionEn": "There's no single answer, but the honest range depends heavily on your goal, your native language, and whether you're learning Fusha, a dialect, or both."
+  },
+  {
+   "slug": "arabic-for-english-speakers-challenges",
+   "title": "العربية للمتحدثين بالإنجليزية: التحديات الحقيقية (والتي لا تهم كثيرًا)",
+   "description": "الحروف وأصوات الحلق تأخذ كل الاهتمام، لكنها ليست ما يبطئ المتحدثين بالإنجليزية فعلًا. إليك ما يبطئهم.",
+   "titleEn": "Arabic for English speakers: the real challenges (and the ones that don't matter)",
+   "descriptionEn": "The script and a few throat sounds get all the attention, but they're not what actually slows English speakers down. Here's what does."
+  },
+  {
+   "slug": "best-way-to-learn-arabic-alphabet",
+   "title": "أفضل طريقة لتعلّم الحروف العربية (دون أن تستسلم في الأسبوع الأول)",
+   "description": "ترتيب عملي لتعلّم الحروف العربية وأصواتها وقواعد وصلها، والخطأ الشائع الذي يجعلها تبدو أصعب مما هي.",
+   "titleEn": "The best way to learn the Arabic alphabet (without burning out in week one)",
+   "descriptionEn": "A practical order for learning Arabic letters, sounds, and joining rules, and the common mistake that makes the alphabet feel harder than it is."
+  },
+  {
+   "slug": "online-tutor-vs-language-app",
+   "title": "معلّم عربية أونلاين أم تطبيق لتعلّم اللغات: فيمَ ينفع كل منهما؟",
+   "description": "التطبيقات والمعلّمون لا يتنافسون على المهمة نفسها. إليك أين يفيد كل منهما فعلًا، وأين يتوقف التقدم عند الاعتماد على واحد فقط.",
+   "titleEn": "Online Arabic tutor vs. a language-learning app: what each is actually good for",
+   "descriptionEn": "Apps and live tutors aren't competing for the same job. Here's where each genuinely helps, and where relying on only one tends to stall progress."
+  },
+  {
+   "slug": "business-arabic-what-you-actually-need",
+   "title": "العربية للأعمال: ما يحتاجه المهنيون فعلًا (وما هو مضيعة للوقت)",
+   "description": "العمل مع زملاء أو عملاء يتحدثون العربية لا يتطلب إتقان كل شيء. إليك ما تقدّمه وما تتجاوزه.",
+   "titleEn": "Business Arabic: what professionals actually need (and what's a waste of time)",
+   "descriptionEn": "Working with Arabic-speaking colleagues or clients doesn't require fluency in everything. Here's what to prioritize and what to skip."
+  },
+  {
+   "slug": "arabic-greetings-and-etiquette",
+   "title": "التحيات وآداب الحديث في العربية: ما تحتاج معرفته قبل أن تقول «مرحبا»",
+   "description": "للتحيات العربية وزن اجتماعي أكبر من مقابلاتها الإنجليزية، والخطأ البسيط فيها يُلاحظ. إليك ما يهم فعلًا.",
+   "titleEn": "Arabic greetings and etiquette: what to know before you say \"marhaba\"",
+   "descriptionEn": "Arabic greetings carry more social weight than their English equivalents, and getting them slightly wrong is noticeable. Here's what actually matters."
+  },
+  {
+   "slug": "egyptian-vs-levantine-vs-gulf-arabic",
+   "title": "المصرية والشامية والخليجية: ما مدى الاختلاف بينها فعلًا؟",
+   "description": "اللهجات العربية ليست مجرد لكنات للغة منطوقة واحدة، بل مختلفة بما يكفي لأن يحتاج المتحدثون الأصليون أحيانًا إلى التكيف ليفهموا بعضهم.",
+   "titleEn": "Egyptian vs. Levantine vs. Gulf Arabic: how different are they, really?",
+   "descriptionEn": "Arabic dialects aren't accents of one spoken language; they're distinct enough that native speakers sometimes need to adjust to understand each other."
+  },
+  {
+   "slug": "traveling-to-egypt-how-much-arabic",
+   "title": "السفر إلى مصر: كم تحتاج من العربية فعلًا؟",
+   "description": "يمكنك التدبر في المناطق السياحية الكبرى في مصر بقليل من العربية، لكن القليل يصنع فرقًا كبيرًا. إليك ما يفيد تعلّمه قبل السفر.",
+   "titleEn": "Traveling to Egypt: how much Arabic do you actually need?",
+   "descriptionEn": "You can get by in Egypt's major tourist areas with minimal Arabic, but a little goes a long way: here's what's actually useful to learn before you go."
+  },
+  {
+   "slug": "fusha-quranic-arabic-religious-study",
+   "title": "تعلّم العربية للدراسة الدينية: الفصحى والعربية القرآنية والفرق بينهما",
+   "description": "كثير من الطلاب الذين يدرسون العربية لأسباب دينية يخلطون بين العربية القرآنية والفصحى المعاصرة. هما مترابطتان لكن غير متطابقتين، وإليك الفرق.",
+   "titleEn": "Learning Arabic for religious study: Fusha, Quranic Arabic, and the difference",
+   "descriptionEn": "Students studying Arabic for religious reasons often conflate Quranic Arabic with Modern Standard Arabic. They're related but not identical: here's the distinction."
+  },
+  {
+   "slug": "one-on-one-tutoring-vs-classroom-arabic",
+   "title": "دروس العربية الفردية أم الفصل الجماعي: لماذا يهم هذا في العربية أكثر من معظم اللغات",
+   "description": "الفصول الجماعية تنجح مع لغات كثيرة، لكن متطلبات النطق في العربية وانقسام الفصحى والعامية يجعلان الاهتمام الفردي أثمن بكثير.",
+   "titleEn": "One-on-one Arabic tutoring vs. a classroom: why it matters more for Arabic than for most languages",
+   "descriptionEn": "Group classes work fine for many languages, but Arabic's pronunciation demands and the Fusha/dialect split make individual attention disproportionately valuable."
+  },
+  {
+   "slug": "egyptian-arabic-phrases-for-beginners",
+   "title": "عبارات العامية المصرية التي يجب أن يبدأ بها كل مبتدئ",
+   "description": "ليست قائمة من 200 كلمة، بل مجموعة صغيرة من عبارات العامية المصرية التي تؤدي أكبر دور في محادثة حقيقية.",
+   "titleEn": "Egyptian Arabic phrases every beginner should actually start with",
+   "descriptionEn": "Not a 200-word vocabulary dump: the small handful of Egyptian Arabic phrases that do the most work in a real conversation."
+  },
+  {
+   "slug": "arabic-for-korean-speakers",
+   "title": "العربية للمتحدثين بالكورية: ما المختلف فعلًا (وما ليس مختلفًا)",
+   "description": "الكورية والعربية لا تشتركان في عائلة لغوية ولا كتابة ولا ترتيب جملة، لكن الفجوة ليست عشوائية كما تبدو حين تعرف أين هي بالضبط.",
+   "titleEn": "Arabic for Korean speakers: what's actually different (and what isn't)",
+   "descriptionEn": "Korean and Arabic don't share a language family, a script, or sentence order: but the gap isn't as random as it looks once you know where it actually is."
+  },
+  {
+   "slug": "how-much-does-learning-arabic-cost",
+   "title": "كم تكلفة تعلّم العربية أونلاين فعلًا؟",
+   "description": "أسعار دروس العربية أونلاين تختلف كثيرًا، ومعظم هذا الاختلاف يعود إلى عوامل محددة قليلة لا إلى العشوائية.",
+   "titleEn": "How much does it actually cost to learn Arabic online?",
+   "descriptionEn": "Prices for online Arabic lessons vary a lot, and most of that variation comes down to a handful of concrete factors, not randomness."
+  },
+  {
+   "slug": "learning-arabic-from-egyptian-movies-and-tv",
+   "title": "تعلّم العربية من الأفلام والمسلسلات المصرية: هل ينجح فعلًا؟",
+   "description": "الأفلام والمسلسلات المصرية مكمّل حقيقي ومفيد لتعلّم العامية المصرية، لكن ليس بالطريقة التي يظنها أغلب الناس.",
+   "titleEn": "Learning Arabic from Egyptian movies and TV: does it actually work?",
+   "descriptionEn": "Egyptian film and television are a real, useful supplement to learning Egyptian Arabic: but not quite in the way most people assume."
+  },
+  {
+   "slug": "common-beginner-mistakes-learning-arabic",
+   "title": "أخطاء شائعة عند المبتدئين في تعلّم العربية (وحلول بسيطة لكل منها)",
+   "description": "قليل من الأخطاء يفسر معظم الإحباط الذي يشعر به المبتدئون مع العربية، ولا شيء منها له علاقة بالقدرة.",
+   "titleEn": "Common beginner mistakes when learning Arabic (and simple fixes for each)",
+   "descriptionEn": "A handful of mistakes account for most of the frustration beginners report with Arabic: none of them are about ability."
   }
  ]
 };

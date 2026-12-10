@@ -1303,6 +1303,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
   const sources = {
     voca: ["vocaArticles.ts", "VOCA_ARTICLES", "vocaArticlesEn.ts", "VOCA_ARTICLES_EN"],
     buda: ["budaArticles.ts", "BUDA_ARTICLES", "budaArticlesEn.ts", "BUDA_ARTICLES_EN"],
+    maktub: ["maktubArticles.ts", "MAKTUB_ARTICLES", "maktubArticlesEn.ts", "MAKTUB_ARTICLES_EN"],
   };
   const brands = [];
   for (const brand of LANG_BRANDS) {
@@ -1321,7 +1322,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
     }
   }
   MARKETING_ROUTES.push(...langRoutes);
-  console.log(`Added ${langRoutes.length} Voca/Buda article routes (index + articles).`);
+  console.log(`Added ${langRoutes.length} Voca/Buda/maktub article routes (index + articles).`);
 }
 
 const routes = [...MARKETING_ROUTES, ...blogRoutes];

@@ -67,7 +67,7 @@ export const ARABIC_TWIN_PATHS = ARABIC_PAGE_META.map((p) => p.path);
  * ARABIC_TWIN_PATHS on purpose: the sitemap and prerender add these pages
  * themselves (scripts/lib/lang-articles.mjs, lang-article-pages.mjs).
  */
-export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian)\/articles(\/[a-z0-9-]+)?$/;
+export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian|learn-arabic)\/articles(\/[a-z0-9-]+)?$/;
 
 export const arabicTwinOf = (path) =>
   ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) ? "/ar" + path : null;

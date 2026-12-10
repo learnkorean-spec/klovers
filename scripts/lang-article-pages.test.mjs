@@ -42,7 +42,8 @@ describe("buildLangArticleRoutes", () => {
   const routes = buildLangArticleRoutes(BASE, brands);
 
   it("makes one index plus one route per article, per brand, in both languages", () => {
-    expect(routes).toHaveLength(2 * 2 * (1 + 3));
+    expect(routes).toHaveLength(LANG_BRANDS.length * 2 * (1 + 3));
+    expect(LANG_BRANDS.map((b) => b.key)).toEqual(["voca", "buda", "maktub"]);
   });
 
   it("gives every route its own head in its own language, never the generic one", () => {
@@ -128,6 +129,33 @@ describe("buildLangArticleRoutes", () => {
 
   it("refuses an empty library instead of shipping an empty index", () => {
     expect(() => buildLangArticleRoutes(BASE, [{ ...LANG_BRANDS[0], articles: [] }])).toThrow();
+  });
+});
+
+describe("maktub (moved in from mkatub.kloversegy.com)", () => {
+  const routes = buildLangArticleRoutes(BASE, brands);
+  const maktub = brands.find((b) => b.key === "maktub");
+
+  it("lives under /learn-arabic and books on #trial-booking", () => {
+    const en = routes.find((r) => r.path === "/learn-arabic/articles/slug-1");
+    const ar = routes.find((r) => r.path === "/ar/learn-arabic/articles/slug-1");
+    expect(en.alternates).toEqual({ en: "/learn-arabic/articles/slug-1", ar: "/ar/learn-arabic/articles/slug-1" });
+    expect(en.body).toContain('href="/learn-arabic#trial-booking"');
+    expect(ar.body).toContain('href="/ar/learn-arabic#trial-booking"');
+    expect(ar.title).toBe("عنوان 1 | maktub");
+  });
+
+  it("never says 'explained in Arabic' to people learning Arabic", () => {
+    const idx = routes.find((r) => r.path === "/ar/learn-arabic/articles");
+    expect(idx.title).not.toContain("بشرح بالعربية");
+    expect(routes.find((r) => r.path === "/ar/learn-english/articles").title).toContain("بشرح بالعربية");
+  });
+
+  it("skips the h2 of an opening section with no heading", () => {
+    const a = { ...article(9), sections: [{ heading: "", paragraphs: ["Intro"] }, { heading: "H", paragraphs: ["Body"] }] };
+    const body = buildArticleBody(maktub, a, article(1), [], "en");
+    expect(body).toContain("<section><p>Intro</p></section>");
+    expect(body.match(/<h2>/g)).toHaveLength(1);
   });
 });
 

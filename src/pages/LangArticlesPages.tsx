@@ -1,15 +1,18 @@
 /**
  * Article libraries for the sibling language doors (18 Nov 2026, Re's request:
  * "maktub has 18 articles, add the same in the others and make the three on the
- * same level"). maktub keeps its own site (mkatub.kloversegy.com/articles); Voca
- * (English) and Buda (Hungarian) get their library here, under their own page
- * path, so every nav item stays the door's own content and never links out to
+ * same level"). Voca (English) and Buda (Hungarian) get their library here,
+ * under their own page path, so every nav item stays the door's own content and never links out to
  * the Korean blog (see the header notes in LearnEnglishPage / LearnHungarianPage).
  *
  * 10 Dec 2026 (Re: "all must be English or Arabic depending on the language
  * the person chooses"): every article now has an English edition
  * (vocaArticlesEn.ts / budaArticlesEn.ts). The page follows the site language:
  * Arabic text right-to-left, English text left-to-right, never a mix.
+ *
+ * 10 Dec 2026 (Re: "maktub must be in klovers"): maktub's 18 articles moved in
+ * from mkatub.kloversegy.com and live at /learn-arabic/articles; the old site
+ * redirects here.
  */
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -21,10 +24,12 @@ import { VOCA_ARTICLES, type LangArticle, type LangArticleText } from "@/content
 import { BUDA_ARTICLES } from "@/content/budaArticles";
 import { VOCA_ARTICLES_EN } from "@/content/vocaArticlesEn";
 import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
+import { MAKTUB_ARTICLES } from "@/content/maktubArticles";
+import { MAKTUB_ARTICLES_EN } from "@/content/maktubArticlesEn";
 import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
 interface Brand {
-  key: "voca" | "buda";
+  key: "voca" | "buda" | "maktub";
   name: string;
   langAr: string;
   langEn: string;
@@ -35,6 +40,10 @@ interface Brand {
   signalText: string;
   articles: LangArticle[];
   articlesEn: Record<string, LangArticleText>;
+  /** Booking anchor on the landing page (default "#trial"). */
+  trial?: string;
+  /** The readers are learning Arabic, so the Arabic copy never says "explained in Arabic". */
+  forArabicLearners?: boolean;
 }
 
 export const VOCA_BRAND: Brand = {
@@ -64,6 +73,26 @@ export const BUDA_BRAND: Brand = {
   articles: BUDA_ARTICLES,
   articlesEn: BUDA_ARTICLES_EN,
 };
+
+/** maktub keeps its official forest green and lime (same colours as LearnArabicPage). */
+export const MAKTUB_BRAND: Brand = {
+  key: "maktub",
+  name: "maktub",
+  langAr: "العربية",
+  langEn: "Arabic",
+  path: "/learn-arabic",
+  ink: "#0b2d1f",
+  paper: "#eadfcb",
+  signal: "#39FF14",
+  signalText: "#1A1A1A",
+  articles: MAKTUB_ARTICLES,
+  articlesEn: MAKTUB_ARTICLES_EN,
+  trial: "#trial-booking",
+  forArabicLearners: true,
+};
+
+/** "دقيقتان للقراءة" for 2, "3 دقائق قراءة" otherwise. */
+const readAr = (n: number) => (n === 2 ? "دقيقتان للقراءة" : `${n} دقائق قراءة`);
 
 const BASE = "https://kloversegy.com";
 
@@ -110,7 +139,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
           {tr("Articles", "المقالات")}
         </Link>
         <Button size="sm" asChild className="rounded-full font-semibold" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
-          <Link to={p(`${brand.path}#trial`)}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
+          <Link to={p(`${brand.path}${brand.trial ?? "#trial"}`)}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
         </Button>
       </nav>
     </div>
@@ -122,11 +151,15 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
   useSEO({
     title: isAr
-      ? `مقالات لتعلّم ${brand.langAr} بشرح بالعربية | ${brand.name}`
+      ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${brand.name}`
       : `Articles on learning ${brand.langEn} | ${brand.name}`,
     description: isAr
-      ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`
-      : `${brand.articles.length} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
+      ? brand.forArabicLearners
+        ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
+        : `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`
+      : brand.forArabicLearners
+        ? `${brand.articles.length} practical articles on learning ${brand.langEn}: Fusha or Egyptian dialect, starting from zero, pronunciation, and learning with a tutor.`
+        : `${brand.articles.length} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
     canonical: `${BASE}${p(`${brand.path}/articles`)}`,
   });
   return (
@@ -142,7 +175,9 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
             <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">
               {tr(
                 `${brand.articles.length} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
-                `${brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
+                brand.forArabicLearners
+                  ? `${brand.articles.length} مقالًا عمليًا لمن يتعلّم العربية: الفصحى أم العامية، من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`
+                  : `${brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
               )}
             </p>
           </div>
@@ -164,13 +199,13 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                     height={427}
                     loading="lazy"
                     decoding="async"
-                    className="-mx-5 -mt-5 mb-4 h-auto w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover"
+                    className="-mx-5 -mt-5 mb-4 aspect-[3/2] h-auto w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover"
                   />
                 )}
                 <h2 className="text-lg font-bold leading-snug" style={{ color: brand.ink }}>{text(a).title}</h2>
                 <p className="mt-2 flex-1 text-sm text-foreground/70 leading-relaxed">{text(a).description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground/60">
-                  <Clock className="h-3.5 w-3.5" /> {tr(`${a.minutes} min read`, `${a.minutes} دقائق قراءة`)}
+                  <Clock className="h-3.5 w-3.5" /> {tr(`${a.minutes} min read`, readAr(a.minutes))}
                 </span>
               </Link>
             ))}
@@ -227,7 +262,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
               <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">{t.title}</h1>
               <p className="mt-4 text-white/80 leading-relaxed">{t.description}</p>
               <p className="mt-4 inline-flex items-center gap-1 text-sm" style={{ color: brand.signal }}>
-                <Clock className="h-4 w-4" /> {tr(`${a.minutes} min read · Reham Elshrkawy`, `${a.minutes} دقائق قراءة · ريهام الشرقاوي`)}
+                <Clock className="h-4 w-4" /> {tr(`${a.minutes} min read · Reham Elshrkawy`, `${readAr(a.minutes)} · ريهام الشرقاوي`)}
               </p>
             </div>
           </header>
@@ -235,7 +270,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
             {pics?.hero && <Picture pic={pics.hero} isAr={isAr} eager />}
             {t.sections.map((s, k) => (
               <section key={k} className="mb-10">
-                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{s.heading}</h2>
+                {s.heading && <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{s.heading}</h2>}
                 {s.paragraphs.map((para, j) => (
                   <p key={j} className="mt-4 text-lg leading-loose text-foreground/85">{para}</p>
                 ))}
@@ -248,7 +283,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
                 {tr("A short trial lesson to find your level and what you really need.", "حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا.")}
               </p>
               <Button asChild className="mt-4 rounded-full font-semibold" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
-                <Link to={p(`${brand.path}#trial`)}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
+                <Link to={p(`${brand.path}${brand.trial ?? "#trial"}`)}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
               </Button>
             </div>
             <Link
@@ -286,3 +321,5 @@ export const VocaArticlesIndexPage = () => <ArticlesIndex brand={VOCA_BRAND} />;
 export const VocaArticlePage = () => <ArticleView brand={VOCA_BRAND} />;
 export const BudaArticlesIndexPage = () => <ArticlesIndex brand={BUDA_BRAND} />;
 export const BudaArticlePage = () => <ArticleView brand={BUDA_BRAND} />;
+export const MaktubArticlesIndexPage = () => <ArticlesIndex brand={MAKTUB_BRAND} />;
+export const MaktubArticlePage = () => <ArticleView brand={MAKTUB_BRAND} />;

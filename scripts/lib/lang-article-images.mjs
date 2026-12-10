@@ -1,6 +1,7 @@
 /**
- * lang-article-images.mjs: the pictures of the Voca and Buda articles
- * (10 Dec 2026), made in the admin AI Room Lab ("Real places" photo tool).
+ * lang-article-images.mjs: the pictures of the Voca, Buda and maktub articles
+ * (10 Dec 2026). Voca and Buda were made in the admin AI Room Lab ("Real places"
+ * photo tool); maktub's hero photos came over from mkatub.kloversegy.com (no inline picture).
  *
  * LANG_ARTICLE_IMAGES[brandKey][slug] = { hero, inline, thumb }. hero and
  * inline are { src, altEn, altAr, width, height }; thumb is the small card
@@ -624,6 +625,188 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       }
+    }
+  },
+  "maktub": {
+    "fusha-vs-egyptian-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/fusha-vs-egyptian-arabic.jpg",
+        "altEn": "Two people talking over notebooks and tea on a Cairo balcony at golden hour",
+        "altAr": "شخصان يتحدثان أمام دفاتر وشاي في شرفة بالقاهرة وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/fusha-vs-egyptian-arabic-sm.jpg"
+    },
+    "starting-arabic-from-zero": {
+      "hero": {
+        "src": "/images/articles/maktub/starting-arabic-from-zero.jpg",
+        "altEn": "An open notebook, pen and tea on a quiet Cairo terrace at sunset, mosque skyline in the distance",
+        "altAr": "دفتر مفتوح وقلم وشاي على سطح هادئ في القاهرة وقت الغروب ومآذن في الأفق",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/starting-arabic-from-zero-sm.jpg"
+    },
+    "why-egyptian-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/why-egyptian-arabic.jpg",
+        "altEn": "Friends on a Cairo rooftop at sunset with the Nile and pyramids on the skyline",
+        "altAr": "أصدقاء على سطح في القاهرة وقت الغروب والنيل والأهرامات في الأفق",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/why-egyptian-arabic-sm.jpg"
+    },
+    "how-long-to-learn-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/how-long-to-learn-arabic.jpg",
+        "altEn": "A group chatting and studying together on a Red Sea beach terrace at sunset",
+        "altAr": "مجموعة تتحدث وتذاكر معًا على شرفة على شاطئ البحر الأحمر وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/how-long-to-learn-arabic-sm.jpg"
+    },
+    "arabic-for-english-speakers-challenges": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-for-english-speakers-challenges.jpg",
+        "altEn": "A man on a video call with a laptop on a Cairo terrace, mosque skyline at sunset",
+        "altAr": "رجل في مكالمة فيديو على لابتوب في شرفة بالقاهرة ومآذن في الأفق وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-for-english-speakers-challenges-sm.jpg"
+    },
+    "best-way-to-learn-arabic-alphabet": {
+      "hero": {
+        "src": "/images/articles/maktub/best-way-to-learn-arabic-alphabet.jpg",
+        "altEn": "An open notebook and pen on a Cairo terrace table at sunset, ready for writing practice",
+        "altAr": "دفتر مفتوح وقلم على طاولة في شرفة بالقاهرة وقت الغروب جاهزان لتمرين الكتابة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/best-way-to-learn-arabic-alphabet-sm.jpg"
+    },
+    "online-tutor-vs-language-app": {
+      "hero": {
+        "src": "/images/articles/maktub/online-tutor-vs-language-app.jpg",
+        "altEn": "Two people in conversation over a laptop on a Marrakech rooftop at sunset",
+        "altAr": "شخصان يتحدثان أمام لابتوب على سطح في مراكش وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/online-tutor-vs-language-app-sm.jpg"
+    },
+    "business-arabic-what-you-actually-need": {
+      "hero": {
+        "src": "/images/articles/maktub/business-arabic-what-you-actually-need.jpg",
+        "altEn": "Two people in conversation over a laptop with the Dubai skyline in the background",
+        "altAr": "شخصان يتحدثان أمام لابتوب وأبراج دبي في الخلفية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/business-arabic-what-you-actually-need-sm.jpg"
+    },
+    "arabic-greetings-and-etiquette": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-greetings-and-etiquette.jpg",
+        "altEn": "Two people greeting each other warmly on an Amman terrace at sunset",
+        "altAr": "شخصان يتبادلان التحية بحرارة على شرفة في عمّان وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-greetings-and-etiquette-sm.jpg"
+    },
+    "egyptian-vs-levantine-vs-gulf-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-vs-levantine-vs-gulf-arabic.jpg",
+        "altEn": "A mixed group in Egyptian, Levantine and Gulf dress chatting together on a Cairo rooftop at sunset",
+        "altAr": "مجموعة بأزياء مصرية وشامية وخليجية تتحدث معًا على سطح في القاهرة وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-vs-levantine-vs-gulf-arabic-sm.jpg"
+    },
+    "traveling-to-egypt-how-much-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/traveling-to-egypt-how-much-arabic.jpg",
+        "altEn": "Friends laughing together closely on a Cairo terrace at sunset",
+        "altAr": "أصدقاء يضحكون معًا على شرفة في القاهرة وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/traveling-to-egypt-how-much-arabic-sm.jpg"
+    },
+    "fusha-quranic-arabic-religious-study": {
+      "hero": {
+        "src": "/images/articles/maktub/fusha-quranic-arabic-religious-study.jpg",
+        "altEn": "A group talking together on a terrace overlooking Petra's ancient Treasury at sunset",
+        "altAr": "مجموعة تتحدث على شرفة تطل على الخزنة في البتراء وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/fusha-quranic-arabic-religious-study-sm.jpg"
+    },
+    "one-on-one-tutoring-vs-classroom-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/one-on-one-tutoring-vs-classroom-arabic.jpg",
+        "altEn": "A group of five talking together on an Amman rooftop overlooking the old city at sunset",
+        "altAr": "خمسة أشخاص يتحدثون على سطح في عمّان يطل على المدينة القديمة وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/one-on-one-tutoring-vs-classroom-arabic-sm.jpg"
+    },
+    "egyptian-arabic-phrases-for-beginners": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-arabic-phrases-for-beginners.jpg",
+        "altEn": "Three friends with open notebooks and tea on a Red Sea beach terrace at sunset",
+        "altAr": "ثلاثة أصدقاء مع دفاتر مفتوحة وشاي على شرفة على شاطئ البحر الأحمر وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-arabic-phrases-for-beginners-sm.jpg"
+    },
+    "arabic-for-korean-speakers": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-for-korean-speakers.jpg",
+        "altEn": "Two men talking over a laptop and tea on a Red Sea beach terrace at sunset",
+        "altAr": "رجلان يتحدثان أمام لابتوب وشاي على شرفة على شاطئ البحر الأحمر وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-for-korean-speakers-sm.jpg"
+    },
+    "how-much-does-learning-arabic-cost": {
+      "hero": {
+        "src": "/images/articles/maktub/how-much-does-learning-arabic-cost.jpg",
+        "altEn": "A group chatting and studying together on a Red Sea beach terrace at sunset",
+        "altAr": "مجموعة تتحدث وتذاكر معًا على شرفة على شاطئ البحر الأحمر وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/how-much-does-learning-arabic-cost-sm.jpg"
+    },
+    "learning-arabic-from-egyptian-movies-and-tv": {
+      "hero": {
+        "src": "/images/articles/maktub/learning-arabic-from-egyptian-movies-and-tv.jpg",
+        "altEn": "Two women talking over tea on a Red Sea beach terrace at sunset",
+        "altAr": "امرأتان تتحدثان مع الشاي على شرفة على شاطئ البحر الأحمر وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/learning-arabic-from-egyptian-movies-and-tv-sm.jpg"
+    },
+    "common-beginner-mistakes-learning-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/common-beginner-mistakes-learning-arabic.jpg",
+        "altEn": "A group talking together on a Marrakech rooftop at sunset",
+        "altAr": "مجموعة تتحدث معًا على سطح في مراكش وقت الغروب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/common-beginner-mistakes-learning-arabic-sm.jpg"
     }
   }
 };

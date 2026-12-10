@@ -671,9 +671,9 @@ const LearnHungarianPage = () => {
             <Link to="/" className="text-white/70 hover:text-white">
               {tr("◂ Klovers — Learn Korean", "◂ كلوفرز — تعلّم الكورية")}
             </Link>
-            <a href="https://mkatub.kloversegy.com" className="text-white/70 hover:text-white">
+            <Link to="/learn-arabic" className="text-white/70 hover:text-white">
               {tr("Mkatub — Learn Arabic", "مكتوب — تعلّم العربية")}
-            </a>
+            </Link>
             <Link to="/learn-english" className="text-white/70 hover:text-white">
               {tr("Voca — Learn English", "فوكا — تعلّم الإنجليزية")}
             </Link>
