@@ -1185,5 +1185,546 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "modal-verbs-can-could-should-must": {
+  "title": "Modal verbs in English: can, could, should and must and what they really mean",
+  "description": "A clear guide to the most common English modal verbs, the difference between advice, obligation and polite requests, and the mistakes Arabic speakers often make.",
+  "sections": [
+   {
+    "heading": "Why do these small verbs cause so much trouble?",
+    "paragraphs": [
+     "Modal verbs are tiny words, but they carry a big part of the meaning and the tone. The difference between You should call him and You must call him isn't only grammar, it's how much pressure you put on the listener. That's why a grammatically correct sentence can sound harsh or odd if you pick the wrong modal.",
+     "In Arabic we express these ideas with words like yumkin, yajib, yanbaghi and, in Egyptian Arabic, lazem. But the use doesn't match one to one. Lazem is used all the time with a light tone, while must in English is much heavier, and people don't say it in every situation."
+    ]
+   },
+   {
+    "heading": "The fixed rules that apply to every modal",
+    "paragraphs": [
+     "The good news is that modals follow simple, fixed rules. The verb after them is in its base form, with no to and no s: She can swim, not She cans swim or She can to swim. For the negative, add not directly: can't, shouldn't, mustn't. For questions, put the modal first: Can you help me? Should I wait?",
+     "The mistake we hear most from Arabic speakers is adding to after a modal, as in I must to go or You should to try. It happens because learners have memorised want to and need to and then apply the same pattern. Remember: want and need are ordinary verbs, while can, should and must never take to."
+    ]
+   },
+   {
+    "heading": "What they really mean in everyday life",
+    "paragraphs": [
+     "Can is for ability and informal permission: I can drive, Can I sit here? Could is more polite for requests: Could you send me the file? It's also the past of ability: When I was ten, I could swim. At work and in formal situations, saying Could you instead of Can you makes your request softer at no extra cost.",
+     "Should is for advice: You should drink more water. Must shows strong obligation, usually from the speaker or from a written rule: Passengers must wear seatbelts. In everyday speech people prefer have to: I have to finish this report today. Notice that mustn't means it's not allowed, while don't have to means it isn't necessary. They are completely different.",
+     "There's a second use many learners miss: guessing. He must be tired means you're almost sure he's tired, and It could be true means it's possible. You'll hear this all the time in conversation and in films."
+    ]
+   },
+   {
+    "heading": "A small exercise and a next step",
+    "paragraphs": [
+     "Write three pieces of advice for a friend who is starting English, using should. Then write three things that aren't allowed at your workplace, using mustn't, and two sentences with don't have to about things you don't need to do at the weekend. Read them aloud and notice how the tone changes.",
+     "Next, rewrite three requests you usually send at work, replacing Can you with Could you. You'll see the message becomes more polite without getting longer.",
+     "If you'd like to practise these verbs in real situations with a teacher who corrects your tone as well as your grammar, book a free trial lesson with Voca. We'll start from the sentences you actually use in your day."
+    ]
+   }
+  ]
+ },
+ "if-conditionals-english": {
+  "title": "If sentences in English: first, second and third conditionals without fear",
+  "description": "A simple guide to English conditionals, when to use each type, why Arabic speakers mix them up, with everyday examples and a short exercise.",
+  "sections": [
+   {
+    "heading": "The idea before the names",
+    "paragraphs": [
+     "Many students are scared of conditionals because they learnt them as a table of names and numbers: zero, first, second and third. The idea is simpler than that. The only question to ask yourself is this: am I talking about something that can really happen, something imaginary or unlikely, or a past that is finished and can't be changed?",
+     "Once you know the answer, you know the tense. Arabic also separates idha and law, and that helps a lot: idha is usually for what is possible, and law is usually for what is imaginary or already gone."
+    ]
+   },
+   {
+    "heading": "The first conditional: real possibilities",
+    "paragraphs": [
+     "We use it for something that might actually happen: If it rains tomorrow, we will stay at home. The structure is if with the present simple, then will with the verb. The most common mistake is putting will after if, as in If it will rain. In these sentences English doesn't use will in the if part, even when the meaning is about the future.",
+     "Close to it is the zero conditional for general facts: If you heat water to 100 degrees, it boils. Here both halves use the present, because the result always happens."
+    ]
+   },
+   {
+    "heading": "The second and third conditionals: imagination and regret",
+    "paragraphs": [
+     "The second conditional is for imaginary or unlikely situations now: If I had more time, I would travel more. Notice that had is in the past form, but the meaning is about the present. That's what confuses learners: the past here doesn't mean past time, it means far from reality. A very common phrase is If I were you, I would... for giving advice, and careful English uses were with I.",
+     "The third conditional is for a past that can't be changed, often for regret or blame: If I had studied harder, I would have passed the exam. The structure is longer: had plus the past participle, then would have plus the past participle. In fast speech you'll hear I would've passed, sometimes close to woulda.",
+     "A common mistake for Arabic speakers is mixing the second and third, as in If I studied, I would have passed. Always ask yourself: am I talking about now, or about something that is over?"
+    ]
+   },
+   {
+    "heading": "An exercise and a practice plan",
+    "paragraphs": [
+     "Write three sentences about your plans for next week using the first conditional, like If I finish work early, I will go to the gym. Then write three about an imaginary life using the second conditional, starting with If I lived in London. Then two about a past decision you wish had been different, using the third.",
+     "After that, watch a short clip from a series you like and listen for the word if. You'll be surprised how often it appears, especially If I were you and If I had known.",
+     "If you want to use these sentences confidently when you speak, not only in exams, book a free trial lesson with Voca. We'll practise together in real situations where you need conditionals."
+    ]
+   }
+  ]
+ },
+ "passive-voice-english": {
+  "title": "The passive voice in English: when and why to use it",
+  "description": "A practical guide to the English passive, how to form it in different tenses, and when it works better than the active voice at work and in academic writing.",
+  "sections": [
+   {
+    "heading": "What is the passive, simply put?",
+    "paragraphs": [
+     "In a normal sentence the doer is the focus: The company hired fifty new employees. In the passive voice we move the focus to the thing that the action happened to: Fifty new employees were hired. The meaning is almost the same, but what matters in the sentence has changed.",
+     "Arabic knows this idea well, with forms like kutiba ad-dars and expressions with tamma. But English uses the passive in particular situations, and sometimes more than we expect, especially in news, reports and scientific writing."
+    ]
+   },
+   {
+    "heading": "How to form it",
+    "paragraphs": [
+     "There is one rule for every tense: the verb be in the tense you need, then the past participle. Present: The office is cleaned every day. Past: The car was repaired last week. Present perfect: The report has been sent. With modals: The form must be signed.",
+     "Common mistakes for Arabic speakers: forgetting be, writing The report sent yesterday when you mean was sent, or using the past simple instead of the past participle, as in The window was broke instead of was broken. It's worth reviewing the most common irregular verbs, because mistakes with them really stand out in the passive."
+    ]
+   },
+   {
+    "heading": "When is it the better choice?",
+    "paragraphs": [
+     "We use it when the doer is unknown: My phone was stolen. Or unimportant: The museum was built in 1902. Or obvious from context: He was arrested, because of course the police arrested him. At work it's sometimes used to soften blame: Mistakes were made sounds less direct than You made mistakes.",
+     "In academic and scientific writing you'll see it a lot: The samples were collected and analysed. But be careful: too much passive makes writing heavy and vague. In emails and everyday speech the active is usually clearer and shorter. We sent the invoice is better than The invoice was sent by us.",
+     "If you want to mention the doer in a passive sentence, use by: The book was written by a Korean author. But don't add by when the doer doesn't matter."
+    ]
+   },
+   {
+    "heading": "A short exercise",
+    "paragraphs": [
+     "Read a short English news story from any news site and underline every passive sentence. Each time, ask yourself: why did the writer choose this form? Is the doer unknown, unimportant or obvious?",
+     "Then take five sentences from your work emails and change them to passive, and five passive sentences and change them to active. Notice which one is clearer each time. This exercise teaches you to choose, not just to apply a rule.",
+     "If you write reports or research in English and want your style to be clear and professional, book a free trial lesson with Voca and bring a piece of your own writing to work on together."
+    ]
+   }
+  ]
+ },
+ "english-question-forms": {
+  "title": "How to make questions in English correctly",
+  "description": "A simple guide to forming English questions with do, does and did, wh- words and word order, plus the most common mistakes Arabic speakers make.",
+  "sections": [
+   {
+    "heading": "Why questions are different from Arabic",
+    "paragraphs": [
+     "In Arabic we can turn a sentence into a question just by changing our tone or adding hal. English usually needs a change in word order or an extra helping verb. That's why many learners say You work here? It's understood in fast speech, but it isn't the right form in most situations.",
+     "The basic rule is easy: in a question, the helping verb comes before the subject. If the sentence already has a helping verb like is, can or have, move it to the front. If it doesn't, borrow do, does or did."
+    ]
+   },
+   {
+    "heading": "Do, does and did",
+    "paragraphs": [
+     "With the present simple: Do you work here? Does she speak French? With the past simple: Did you see the match? Notice one important thing: after does and did the main verb goes back to its base form. We say Does he live in Dubai? not Does he lives. And Did you went? is wrong. The correct form is Did you go?",
+     "This is one of the most widespread mistakes, even at intermediate level, because learners mark the tense twice: once in does or did and once in the verb. Remember, the mark appears only once."
+    ]
+   },
+   {
+    "heading": "Wh- questions and word order",
+    "paragraphs": [
+     "Question words like what, where, when, why and how come first, followed by the same order: Where do you live? What did she say? How long have you been here? The common mistake is dropping the helping verb: Where you live? or What you want?",
+     "There's one important exception. When you ask about the subject itself, you don't use do. We say Who called you? not Who did call you, and What happened? not What did happen. Here the question word is the subject, so no helping verb is needed.",
+     "In indirect questions the normal order comes back: Can you tell me where the station is? not where is the station. This form is very useful because it sounds more polite with strangers and at work."
+    ]
+   },
+   {
+    "heading": "A quick exercise",
+    "paragraphs": [
+     "Write ten questions you'd ask someone you've just met: about their job, their city, their hobbies and their last holiday. Use do, does and did, and use who or what as the subject at least once. Then turn three of them into indirect questions starting with Could you tell me.",
+     "Read them aloud with the right intonation: yes/no questions usually rise at the end, and wh- questions usually fall.",
+     "If you want questions to come out automatically in conversation, book a free trial lesson with Voca. We'll practise asking and answering questions in a real conversation."
+    ]
+   }
+  ]
+ },
+ "gerund-or-infinitive": {
+  "title": "Enjoy doing or want to do? When to use -ing and when to use to",
+  "description": "When to use -ing and when to use to after English verbs, with the most common verbs in each group and an easy way to remember them.",
+  "sections": [
+   {
+    "heading": "The problem everyone faces",
+    "paragraphs": [
+     "I enjoy to swim or I enjoy swimming? I want going or I want to go? Almost every English learner faces this question, and sadly the answer isn't one logical rule. Some verbs are followed by the -ing form, called the gerund. Some are followed by to plus the verb, called the infinitive. And some accept both.",
+     "But don't worry. The number of common verbs in each group is limited, and if you learn them inside sentences rather than in lists, they'll feel natural before long."
+    ]
+   },
+   {
+    "heading": "Verbs that take -ing",
+    "paragraphs": [
+     "The most common ones are enjoy, finish, avoid, mind, suggest, keep, consider and practise. For example: I enjoy reading before bed. Have you finished eating? Would you mind closing the door? She suggested going to the beach.",
+     "There's also one useful, reliable rule: after any preposition, the verb takes -ing. We say I'm interested in learning Korean, Thanks for helping me and I'm good at cooking. A very widespread mistake is I'm looking forward to see you. The correct form is to seeing, because to here is a preposition, not part of the infinitive."
+    ]
+   },
+   {
+    "heading": "Verbs that take to, and verbs that take both",
+    "paragraphs": [
+     "The most common verbs that take to are want, need, decide, hope, plan, learn, agree, promise and would like. For example: I want to travel next year. We decided to stay. I'd like to book a table. Many of them talk about the future or an intention that hasn't happened yet. That's a memory aid, not an absolute rule.",
+     "Some verbs take both with almost the same meaning, like like, love, start and begin: I like swimming and I like to swim are both correct. With other verbs the meaning changes. I stopped smoking means I quit, and I stopped to smoke means I stopped what I was doing in order to smoke. The same with remember: I remember meeting him is a memory of the past, and Remember to call him is something you need to do.",
+     "The common mistake here is translating from Arabic, because uhibbu an asbah pushes us towards to every time. The fix is listening and repetition until your ear gets used to the right form."
+    ]
+   },
+   {
+    "heading": "A practical way to remember",
+    "paragraphs": [
+     "Choose six verbs from each group and write one true sentence about your life for each: I enjoy walking by the Nile, I need to renew my passport. Record the sentences in your own voice and listen once a day for a week. A personal sentence is easier to remember than any rule.",
+     "When you read, each time you meet one of these verbs, stop and notice what comes after it. That small habit builds your feel for the language quickly.",
+     "If you'd like someone to correct these details while you speak, not afterwards, book a free trial lesson with Voca and we'll practise with sentences from your real life."
+    ]
+   }
+  ]
+ },
+ "english-idioms-everyday": {
+  "title": "Everyday English idioms worth knowing, and how to use them safely",
+  "description": "A set of English idioms people really use in conversation and at work, what they mean, and when they sound natural or when they sound odd and overdone.",
+  "sections": [
+   {
+    "heading": "Why idioms matter, and why they're risky too",
+    "paragraphs": [
+     "Idioms are phrases whose meaning doesn't come from their words, like It's a piece of cake, which means it's very easy and has nothing to do with cake. You'll hear them in films, meetings and everyday chats, and if you don't know them you'll miss whole sentences even though you know every word in them.",
+     "There's another side though. Many books and websites teach old idioms nobody uses today, like It's raining cats and dogs. Use them a lot and your English will sound artificial. The aim is to understand many of them and to use a few common ones with confidence."
+    ]
+   },
+   {
+    "heading": "Idioms for work and study",
+    "paragraphs": [
+     "To be on the same page means to share the same understanding: Let's have a quick call to make sure we're on the same page. To get the ball rolling means to start: I'll send the first draft to get the ball rolling. Back to square one means starting again after a plan fails: The client rejected the design, so we're back to square one.",
+     "Other useful ones: to keep someone in the loop, meaning to keep them informed: Please keep me in the loop. And a learning curve for the time it takes to learn something new: The new system has a steep learning curve. These come up a lot in professional emails, and knowing them makes messages much clearer."
+    ]
+   },
+   {
+    "heading": "Idioms for everyday life",
+    "paragraphs": [
+     "To break the ice: to make people feel relaxed at the start of a meeting. He told a joke to break the ice. Under the weather: slightly ill. I'm feeling a bit under the weather today. To call it a day: to stop working for the day. We're all tired, let's call it a day. Once in a blue moon: very rarely. I eat fast food once in a blue moon.",
+     "Some idioms are close to Arabic and are easy for you, like to kill two birds with one stone, which matches the Arabic saying about the same birds and stone. But be careful about translating Arabic proverbs word for word, because the listener may not understand them at all. Another common mistake is changing a word in the idiom, as in a piece of a cake or break the ices. Idioms are fixed and usually don't allow changes."
+    ]
+   },
+   {
+    "heading": "How to learn them smartly",
+    "paragraphs": [
+     "Don't memorise lists of a hundred idioms. Instead, whenever you hear one in a series or a podcast, write it down with the whole sentence and the situation it was said in. The situation is what teaches you when it fits and when it doesn't.",
+     "Exercise: choose three idioms from this article and write one sentence for each about your real week. Then try to use just one of them in a conversation or a message this week. One idiom used correctly is worth more than ten memorised.",
+     "If you want your English to sound natural rather than memorised, book a free trial lesson with Voca and we'll practise the idioms people actually use in your field."
+    ]
+   }
+  ]
+ },
+ "word-stress-and-intonation": {
+  "title": "Word stress and intonation: why people sometimes don't understand you even when your words are right",
+  "description": "A practical guide to word stress and sentence intonation in English for Arabic speakers, how stress changes meaning and clarity, with simple exercises.",
+  "sections": [
+   {
+    "heading": "The problem isn't always the sounds",
+    "paragraphs": [
+     "Many learners focus on difficult sounds like p and v, and that matters. But the reason a listener doesn't understand you is sometimes somewhere else: stress, the syllable you push in a word. Native speakers recognise a word by its rhythm first, so if the stress lands in the wrong place they may not recognise it even when every sound is right.",
+     "A famous example: photograph is stressed at the start, PHO-to-graph, but photographer is stressed in the middle, pho-TO-gra-pher. Say pho-to-GRAPH-er and the listener may need a moment to work out what you mean."
+    ]
+   },
+   {
+    "heading": "Word stress: patterns that help, not laws",
+    "paragraphs": [
+     "No single rule covers every word, but some patterns are useful. Most two-syllable nouns and adjectives are stressed on the first syllable: TA-ble, HAP-py, WA-ter. Many two-syllable verbs are stressed on the second: be-GIN, re-LAX, de-CIDE. That's why some words change with their use: a REC-ord as a noun, to re-CORD as a verb.",
+     "Words ending in -tion and -sion are usually stressed just before the ending: in-for-MA-tion, de-CI-sion. A common habit among Arabic speakers is giving every syllable the same force, or pushing the last syllable because of some dialects. The word then sounds heavy and unfamiliar to an English ear."
+    ]
+   },
+   {
+    "heading": "Sentence intonation: the music that carries meaning",
+    "paragraphs": [
+     "In an English sentence not every word gets the same weight. The words that carry meaning, the nouns, main verbs and adjectives, are clearer and longer. Small words like a, the, to and of are said quickly and lightly. In I want to GO to the BEACH you hear go and beach clearly, and the rest almost disappears.",
+     "Intonation changes meaning too. You're coming can be a statement if your voice falls at the end, or a surprised question if it rises. Moving the focus inside a sentence changes the message: I didn't TAKE your phone is different from I didn't take YOUR phone. A completely flat tone can sound bored or uninterested to an English listener, even if you don't mean it that way."
+    ]
+   },
+   {
+    "heading": "Simple ten-minute exercises",
+    "paragraphs": [
+     "When you learn a new word, open an online dictionary, listen to it and notice the stress mark. Then write the word with the stressed syllable in capitals, like COMfortable, not comFORTable. Repeat it while clapping on the strong syllable.",
+     "For intonation, try shadowing. Pick a one-minute clip of a native speaker and repeat after them sentence by sentence, copying the rhythm, the rises and the falls, not just the words. Record yourself and compare.",
+     "Pronunciation improves much faster when someone listens and corrects you on the spot. Book a free trial lesson with Voca and we'll listen to your pronunciation together and decide what needs work first."
+    ]
+   }
+  ]
+ },
+ "silent-letters-and-spelling": {
+  "title": "Why English spelling looks so strange: silent letters and habits that help",
+  "description": "Why English words are not spelt the way they sound, the most common silent letters, and simple habits that improve your spelling.",
+  "sections": [
+   {
+    "heading": "A language that isn't written the way it sounds",
+    "paragraphs": [
+     "In Arabic we mostly write what we say, and with vowel marks the pronunciation is clear. English is different. Knife starts with a k you don't say, and though, through and tough end with the same letters but sound completely different. This confuses learners and makes spelling feel random.",
+     "The reason is mostly historical. English borrowed words from French, Latin, Greek and other languages, and its pronunciation changed over the centuries while the spelling stayed almost the same. Silent letters were once pronounced, then went quiet and stayed on the page."
+    ]
+   },
+   {
+    "heading": "The most common silent letters",
+    "paragraphs": [
+     "K is silent before n at the start of a word: know, knee, knock. W is silent before r: write, wrong, wrap. B is silent after m at the end of a word: climb, thumb, comb, and before t in doubt and debt. Gh is silent in many words: night, daughter, weight. H is silent at the start of some words: hour, honest, which is why we say an hour, not a hour.",
+     "A common mistake for Arabic speakers is pronouncing these letters because they're written, saying k-nife or clim-b. The opposite happens too: forgetting them in writing, so words like rong or nee appear in students' messages."
+    ]
+   },
+   {
+    "heading": "Spelling habits that really help",
+    "paragraphs": [
+     "Learn words in families. If you know sign has a silent g, you'll see why the g appears in signature, where you do pronounce it. The same goes for bomb and bombard. The family explains the silent letter and makes it easier to remember.",
+     "Watch out for words that sound the same but are spelt differently, like their, there and they're, your and you're, its and it's. Even native speakers get these wrong, but they leave a bad impression in a work email. And read a lot, because your eyes get used to the correct shape of a word, and when you write it wrongly it will look odd to you.",
+     "Turn on the English spell checker on your phone and computer, but don't accept its corrections without looking. Every correction is a small chance to learn."
+    ]
+   },
+   {
+    "heading": "A weekly exercise",
+    "paragraphs": [
+     "Keep a small notebook for the words you really get wrong, not lists from the internet. Every week, ask someone to dictate them, or use an app that reads them aloud, and write them without looking. A word you spell correctly three weeks in a row leaves the notebook.",
+     "Another enjoyable exercise: copy a short paragraph from a book or article by hand. Slow copying fixes spelling in your memory more than you'd expect.",
+     "If writing is your weak point and you want regular correction, book a free trial lesson with Voca and we'll make a plan together that suits your level."
+    ]
+   }
+  ]
+ },
+ "english-numbers-dates-prices": {
+  "title": "Numbers, dates, years and prices in English: how to say them correctly",
+  "description": "A practical guide to saying large numbers, dates, years, prices and decimals in English, and the mistakes Arabic speakers often make with them.",
+  "sections": [
+   {
+    "heading": "Why numbers deserve special attention",
+    "paragraphs": [
+     "Numbers look easy because we learnt them at school, but they cause a lot of trouble in real life: on the phone with the bank, in meetings when figures come up, and when booking or shopping. A small mistake with a number can cost you an appointment or money.",
+     "Part of the reason is that Arabic reads some numbers in a different order. In khamsa wa ishrun the units come before the tens, while English says twenty-five. That difference slows many learners down when they listen."
+    ]
+   },
+   {
+    "heading": "Big numbers and numbers that sound alike",
+    "paragraphs": [
+     "Pay close attention to thirteen and thirty, fifteen and fifty. The difference is stress: thir-TEEN is stressed at the end, THIR-ty at the start. On the phone, if you're not sure, ask: Sorry, is that one-five or five-zero?",
+     "With big numbers, British speakers add and after the hundreds, three hundred and forty, while Americans usually drop it. We don't add s to hundred, thousand and million after a number: two thousand people, not two thousands. We only use hundreds of and thousands of when there is no exact number: thousands of fans."
+    ]
+   },
+   {
+    "heading": "Dates, years and prices",
+    "paragraphs": [
+     "Dates are read with ordinal numbers: the fifth of March, or March fifth in American English. Remember that Americans write the month before the day, so 03/05 can mean May in Britain and March in the US. For important appointments, write the month as a word to avoid any confusion.",
+     "Years are usually read in two halves: 1998 is nineteen ninety-eight. From 2000 to 2009 we say two thousand and five. After that people say twenty twenty-six or two thousand and twenty-six, and both are fine.",
+     "For prices, we say ten pounds fifty for 10.50, and with dollars ten dollars and fifty cents, or simply ten fifty. Decimals use the word point: 2.5 is two point five. English doesn't use a comma here as some Arab and European countries do."
+    ]
+   },
+   {
+    "heading": "A quick daily exercise",
+    "paragraphs": [
+     "During your day, whenever you see a number, a price in a shop, a car number plate or a date on a bill, say it in English in your head or quietly. This small habit makes numbers automatic within a few weeks.",
+     "For listening, ask a friend or an app to read random phone numbers and dates, and write them down. Focus on teen and ty until telling them apart feels easy.",
+     "If your job involves a lot of numbers in meetings or calls, book a free trial lesson with Voca and we'll practise the situations you really face."
+    ]
+   }
+  ]
+ },
+ "english-presentation-skills": {
+  "title": "How to give a presentation in English with confidence",
+  "description": "Practical steps to prepare and deliver a presentation in English, with ready phrases for opening, moving between points, closing and handling questions.",
+  "sections": [
+   {
+    "heading": "Nerves are normal, and preparation is the cure",
+    "paragraphs": [
+     "Presenting in front of people is hard even in your first language, let alone a second one. Worrying about forgetting a word or getting an unexpected question is something almost everyone shares. The good news is that a presentation is one of the easiest situations to prepare for, because you know the topic in advance and you choose your own words.",
+     "Your audience isn't expecting perfect English. They want a clear idea, a logical order and a voice they can hear. Your accent is not a problem as long as what you say is clear."
+    ]
+   },
+   {
+    "heading": "Structure and signposting phrases",
+    "paragraphs": [
+     "Split your presentation into three parts: a short introduction, a body with two to four points, and a conclusion. In the introduction, tell the audience what you'll talk about: Today I'd like to talk about our sales results. I'll cover three points. That simple sentence relaxes you and them.",
+     "Signposting phrases make a talk easy to follow: Let's move on to..., That brings me to my next point, As you can see on this slide..., To sum up... Prepare these phrases and put them in your notes, because these are the moments when many people stop to search for a word.",
+     "A common mistake is writing a full script on the slides and reading it. Put a few words on each slide and keep the detail for what you say. Reading from the screen makes your voice flat and cuts you off from the audience."
+    ]
+   },
+   {
+    "heading": "Pronunciation, pace and questions",
+    "paragraphs": [
+     "When we're nervous, we speak fast. Slow down on purpose and pause for a moment after each important point. Practise the hard technical terms in your topic beforehand, along with names of people and companies, and numbers, because these are the words that keep coming back and can't be avoided.",
+     "Questions are what worry most people. Prepare phrases that give you time to think: That's a good question, or Let me make sure I understand: are you asking about...? If you don't know the answer, there's nothing wrong with saying I don't have that figure with me, but I'll send it to you after the meeting. That's more professional than guessing.",
+     "If you didn't understand the question, ask politely: Sorry, could you repeat the question? Nobody will judge you for that."
+    ]
+   },
+   {
+    "heading": "A practice plan before the day",
+    "paragraphs": [
+     "Run through the whole presentation aloud at least three times, with a timer. The first time you'll stumble, and by the third you'll notice the words come more easily. Record yourself once on video and listen for your pace and clarity, not your accent.",
+     "Write down three questions you expect from the audience and prepare a short answer for each. That alone takes away a lot of stress.",
+     "If you have a presentation coming up at work or university, book a free trial lesson with Voca and bring your slides. We'll practise the opening, the transitions and the questions together."
+    ]
+   }
+  ]
+ },
+ "graded-readers-reading-english": {
+  "title": "Reading in English with graded readers: what to read at each level",
+  "description": "What graded readers are, why they're one of the best ways to build vocabulary and understanding, and how to choose the right level and read effectively.",
+  "sections": [
+   {
+    "heading": "Why do so many people give up on reading?",
+    "paragraphs": [
+     "Many learners start a famous English novel with great enthusiasm, then stop after ten pages because they're opening the dictionary on every line. The result is frustration and the wrong belief that reading in English isn't for them. The problem isn't them, it's choosing a text far above their level.",
+     "Useful reading is reading where you understand most of the words, with a few new ones on each page that you can guess from context. Then you enjoy the story and learn at the same time without noticing."
+    ]
+   },
+   {
+    "heading": "What are graded readers?",
+    "paragraphs": [
+     "Graded readers are books written or simplified for learners, divided into levels by the number of words used and the difficulty of the grammar. Some are original stories, and some are simplified versions of well-known books like Sherlock Holmes or classic novels. Major educational publishers produce them, and many come with an audio recording.",
+     "You'll usually find the level on the cover, sometimes using the European framework from A1 to C1, or as a word count like 400 or 1000 headwords. That makes choosing easy: start one level below where you think you are, then move up."
+    ]
+   },
+   {
+    "heading": "What to read at each level",
+    "paragraphs": [
+     "Beginners: very short books from the first level, with simple sentences and lots of pictures. The goal is to finish a whole book in English for the first time, and that feeling alone gives a big boost. It helps to read along with the audio so you connect each word with its sound.",
+     "Intermediate: pick stories from the middle levels in a genre you like, crime, adventure or true stories. Interest in the topic is what keeps you going. At this stage, read several books at the same level before moving up, because repetition fixes the words in your memory.",
+     "Advanced: the top levels of graded readers, then a gradual move to easy original texts, like young adult novels or short articles on topics you know. The common mistake here is jumping straight to the hardest literature."
+    ]
+   },
+   {
+    "heading": "An effective way to read",
+    "paragraphs": [
+     "Don't stop at every new word. Read the whole chapter once, underline words that keep coming back and that you don't understand, then look up only three or four of them when you finish. That keeps the story enjoyable and teaches you the words that matter most.",
+     "Read for fifteen minutes a day, on your commute or before bed. At the end of each book, write five sentences in English about the story: what happened, which character you liked, and why. That turns reading into writing and speaking practice too.",
+     "If you're not sure about your level or which books suit you, book a free trial lesson with Voca. We'll find your level and suggest where to start."
+    ]
+   }
+  ]
+ },
+ "duolingo-english-test-guide": {
+  "title": "The Duolingo English Test: what it is and how to prepare",
+  "description": "A clear guide to the Duolingo English Test: its format, length and scoring, who it suits, how to prepare, and why to check first that your university accepts it.",
+  "sections": [
+   {
+    "heading": "What is this test?",
+    "paragraphs": [
+     "The Duolingo English Test is an English proficiency test you take online from home on a computer with a camera and microphone, without going to a test centre. It takes about an hour, and the overall score is on a scale from 10 to 160. It has nothing to do with the well-known Duolingo language app beyond the company name, and the app on its own won't prepare you for the test.",
+     "The test has spread in recent years because it's easier to access and shorter than traditional exams, and many universities now accept it. But first of all, check on the website of the university or programme you're applying to that it accepts this test and what score it requires. Some universities and organisations, especially for immigration and visas, don't accept it and ask for IELTS or TOEFL instead."
+    ]
+   },
+   {
+    "heading": "What the test looks like",
+    "paragraphs": [
+     "The test is adaptive, which means the difficulty changes with your answers. If you answer well, the questions get harder, and if you make mistakes, they get easier. So don't panic if some questions feel very hard. It's often a good sign.",
+     "The questions are short, varied and come quickly: picking real English words from made-up ones, filling in missing letters in a text, listening and typing what you hear, reading a sentence aloud, describing a picture in writing and speech, and answering questions by speaking for a set time. At the end there's a writing sample and a speaking sample that aren't part of the score itself but are sent to universities with your result.",
+     "There are strict rules during the test: a quiet room, nobody else with you, your eyes on the screen, and your face and ears visible. Read the requirements on the official website carefully before test day, because breaking them can get your result cancelled."
+    ]
+   },
+   {
+    "heading": "How to prepare",
+    "paragraphs": [
+     "Start with the free practice tests on the official website so you get used to the question types and the speed. What costs students most points is being surprised by a question type or running out of time, not weak English itself.",
+     "Then work on the core skills: accurate spelling, because many questions depend on precise typing; speaking continuously for a minute or more without long pauses; and general academic vocabulary. A common mistake for Arabic speakers when speaking is long silences while searching for the perfect word. In this test it's better to keep going with simple, correct words.",
+     "Practise typing quickly in English too, because slow typing wastes precious time in the timed sections."
+    ]
+   },
+   {
+    "heading": "A simple plan and a next step",
+    "paragraphs": [
+     "If you have a month: one week for a practice test and finding your weak points, two weeks of daily work on your weakest question types, then a final week of full practice tests in conditions close to the real thing. Before booking, check the current price and the technical requirements on the official website, because they can change.",
+     "And remember once more: the first step is always to confirm that the place you're applying to accepts this test and which score it needs.",
+     "If you want to improve your speaking and writing before the test with someone who corrects you, book a free trial lesson with Voca and we'll work out together which skills need the most work."
+    ]
+   }
+  ]
+ },
+ "english-for-freelancers": {
+  "title": "English for freelancers: proposals, messages and calls with foreign clients",
+  "description": "How to write a convincing proposal in English and handle messages and calls with foreign clients clearly and professionally, with ready phrases.",
+  "sections": [
+   {
+    "heading": "Your English is part of the service",
+    "paragraphs": [
+     "When you freelance for clients abroad, they don't see your skill first, they see your message. Before they look at your portfolio, they read your proposal and judge from it: does this person understand what I want? Will communicating with them be easy? So clear English isn't a luxury, it's part of the value you offer.",
+     "The good news is that you don't need literary English. Clients want short, clear, specific sentences, and that can be learnt quickly."
+    ]
+   },
+   {
+    "heading": "Writing the proposal",
+    "paragraphs": [
+     "The most common mistake is sending a generic proposal that opens with a long introduction about yourself: Dear Sir, I am a professional designer with many years of experience... Clients read dozens of proposals like that. Start with their problem instead: I read your brief. You need a logo that works well on both your website and your delivery boxes. Then explain in two sentences how you'll solve it, and give one example from your work that's similar to their request.",
+     "End with a question that opens a conversation: Do you already have brand colours, or should I suggest some? A question shows you actually read the brief and makes a reply more likely. Avoid exaggerations like I am the best designer and word-for-word translations like I will do my best to satisfy you 100%."
+    ]
+   },
+   {
+    "heading": "Everyday messages and calls",
+    "paragraphs": [
+     "In messages during a project, clarity matters most. Useful phrases: Just a quick update: the first draft is ready. Could you confirm the deadline? I've attached the revised version based on your feedback. When something is running late, tell the client early and honestly: I need one more day to finish the testing properly. I'll send it by Thursday. Clients accept a delay you announce much more easily than silence.",
+     "Before a call, prepare three points you want to discuss, and at the end summarise what you agreed: So, to confirm, you'll send the content by Monday and I'll deliver the first version on Friday. Then send that summary in writing after the call. This habit alone protects you from misunderstandings.",
+     "Some of the hardest moments involve money and extra changes. Learn polite but firm sentences: That's outside the original scope, but I'm happy to do it. It would take about two extra days, and I'll send you a quote."
+    ]
+   },
+   {
+    "heading": "A practical exercise",
+    "paragraphs": [
+     "Pick a real job post in your field from one of the platforms and write a proposal of five to seven sentences that starts with the client's problem and ends with a question. Then write a short update message as if the project were halfway through. Read both aloud and delete every word that doesn't add information.",
+     "Keep a file of the sentences that work for you, so over time you build your own personal guide to talking with clients.",
+     "If you work with foreign clients or want to, book a free trial lesson with Voca and bring a real proposal or message so we can improve it together."
+    ]
+   }
+  ]
+ },
+ "english-for-customer-service": {
+  "title": "English for customer service and call centre jobs",
+  "description": "The phrases and skills you need for customer service and call centre jobs in English, from greeting a caller to calming an angry customer.",
+  "sections": [
+   {
+    "heading": "What employers are looking for",
+    "paragraphs": [
+     "English-speaking customer service and call centre jobs are some of the most available roles for young people in Egypt and the region, and many of them start with a language test or an interview in English. What's needed is usually not perfect grammar, but the ability to understand quickly on the phone, reply clearly and politely, and stay calm.",
+     "That means listening, clear pronunciation and polite ready-made phrases matter more in this field than rare vocabulary. And all of them can be trained directly."
+    ]
+   },
+   {
+    "heading": "Core phrases for every call",
+    "paragraphs": [
+     "Opening: Thank you for calling. My name is Sara. How can I help you today? Then checking details: Could I have your account number, please? Could you spell your last name for me? For spelling names and emails, learn the letter names well, and the phonetic alphabet like A for Alpha and B for Bravo. It solves the problem of similar-sounding letters such as m and n.",
+     "While you look something up, don't leave the customer in silence: Bear with me a moment while I check that for you. At the end: Is there anything else I can help you with? and Thank you for your patience. These phrases look simple, but saying them in a warm, natural tone takes practice.",
+     "A common mistake for Arabic speakers is translating Arabic politeness word for word, as in Wait me please or Give me your number. The right forms are Could you hold for a moment, please? and Could I have your number, please? In English, politeness comes from the question form, not from the word please alone."
+    ]
+   },
+   {
+    "heading": "Handling an angry customer",
+    "paragraphs": [
+     "An angry customer doesn't want an explanation at first. They want to feel heard. Listen without interrupting, then show understanding: I understand how frustrating that must be, and I'm sorry for the inconvenience. Then move to the solution: Let me see what I can do, or Here's what I can do for you.",
+     "Avoid phrases that make things worse, like That's not my problem, You're wrong or Calm down. If the solution isn't in your hands, say so clearly and give a next step: I'm not able to change that myself, but I'll pass it to my supervisor and you'll hear from us within 24 hours. Never promise something you can't deliver.",
+     "If you didn't understand the customer because of their accent or speed, don't guess: I'm sorry, I didn't quite catch that. Could you say it again, please? That's far better than a wrong answer."
+    ]
+   },
+   {
+    "heading": "Getting ready for the hiring test",
+    "paragraphs": [
+     "Many companies start with a language test covering listening, speaking and sometimes writing, followed by a role-play call with a pretend customer. Practise listening to different accents, American, British, Indian and others, because customers come from everywhere. And practise introducing yourself confidently in one minute.",
+     "Exercise: write a short call script about a customer complaining that their parcel is late, and act it out with a friend twice, once as the agent and once as the customer. Record the call and listen to your tone.",
+     "If you're getting ready for a customer service interview or test, book a free trial lesson with Voca and we'll practise role-play calls and the questions you can expect."
+    ]
+   }
+  ]
+ },
+ "english-for-medical-students": {
+  "title": "English for medical and nursing students: terminology, case presentations and reading papers",
+  "description": "How medical and nursing students can build their medical English: terms from their roots, clear case presentations, talking to patients and reading papers.",
+  "sections": [
+   {
+    "heading": "Medical English is more than memorising terms",
+    "paragraphs": [
+     "Many medical and nursing students in Egypt and the Arab world study in English, so they memorise thousands of terms for exams. But at their first case presentation in front of a professor, or their first attempt to read a full paper, they discover that knowing a term doesn't mean being able to use it in a clear sentence or pronounce it correctly.",
+     "Medical English is really three skills: the language of textbooks and papers, the language of talking with colleagues and presenting cases, and a simple, quite different language for talking to patients. Students need all three."
+    ]
+   },
+   {
+    "heading": "Terminology from its roots",
+    "paragraphs": [
+     "Most medical terms are built from repeating Greek and Latin parts. If you know that cardio means heart, -itis means inflammation, -ectomy means removal and hepat means liver, you can understand words like hepatitis, carditis and appendectomy without memorising each one separately. This saves a lot of time.",
+     "Pay attention to pronunciation, because it's a common weak point. Words like diabetes, diagnosis, anaesthesia and pneumonia have a particular pronunciation and stress, and the p in pneumonia is silent. Listen to each new term in a medical or general dictionary before you memorise it, so a wrong pronunciation doesn't settle in for years."
+    ]
+   },
+   {
+    "heading": "Presenting cases and talking to patients",
+    "paragraphs": [
+     "A case presentation follows a fairly standard order: basic details and the presenting complaint, the history of the present illness, past medical history and medications, then examination and findings, then the likely diagnosis and plan. A typical opening: Mr. Ahmed is a 58-year-old man who presented with chest pain that started two hours before admission. The past simple is usually used for what happened, and the present for his condition now.",
+     "With patients, the language is completely different. A patient doesn't understand myocardial infarction, but they understand heart attack. They're less likely to follow hypertension than high blood pressure. Questions should be simple and clear: Where does it hurt? Can you describe the pain? Is it sharp or dull? A common mistake for students is using scientific terms with patients because those are the words they studied, and communication breaks down.",
+     "Replace direct orders with polite forms: Could you lie down for me, please? and I'm just going to listen to your chest. These phrases make patients more comfortable and more cooperative."
+    ]
+   },
+   {
+    "heading": "Reading papers, and a practical plan",
+    "paragraphs": [
+     "A research paper has a fixed structure: abstract, introduction, methods, results and discussion. Don't read it from start to finish like a novel. Start with the abstract, look at the tables and figures, then read the discussion. Learn the phrases that keep coming back, like was associated with, there was no significant difference and further studies are needed, because they appear in most papers.",
+     "A simple weekly plan: ten new term roots with examples, one case presented aloud and recorded, and one abstract read in a specialty that interests you. Over time you'll notice that presenting cases gets easier and papers feel less intimidating.",
+     "If you're studying medicine or nursing and want to practise case presentations and talking to patients in English, book a free trial lesson with Voca and we'll build a plan together that fits your stage of study."
+    ]
+   }
+  ]
  }
 };

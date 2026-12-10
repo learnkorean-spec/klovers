@@ -1236,5 +1236,549 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "hungarian-future-tense-fog": {
+  "title": "The future in Hungarian: present tense, fog and lesz",
+  "description": "How to talk about the future in Hungarian: when the present tense is enough, when to use fog with an infinitive, and why leszek beats fogok lenni.",
+  "sections": [
+   {
+    "heading": "The present tense usually does the job",
+    "paragraphs": [
+     "When learners start talking about tomorrow in Hungarian, they usually look for a special future tense, something like English will. The pleasant surprise is that Hungarians use the ordinary present tense for the future in most everyday speech, and let a time word do the work: Holnap moziba megyek (I'm going to the cinema tomorrow), Jövő héten vizsgám van (I have an exam next week).",
+     "Verbs with a prefix like meg- or el- often carry a future meaning even in the present, because the prefix shows that the action gets completed: Megcsinálom (I'll get it done), Elolvasom a könyvet (I'll read the book to the end), Megírom a házit este (I'll write my homework this evening). The word majd adds a sense of an unspecified later: Majd meglátjuk (we'll see)."
+    ]
+   },
+   {
+    "heading": "fog with an infinitive",
+    "paragraphs": [
+     "When you want to stress that something will happen, or when there's no time word in the sentence, use the helper verb fog with an infinitive ending in -ni: Tanulni fogok (I will study), Esni fog az eső (it's going to rain). The indefinite forms of fog are: fogok, fogsz, fog, fogunk, fogtok, fognak.",
+     "If the object is definite, use the definite conjugation, as with any other verb: fogom, fogod, fogja, fogjuk, fogjátok, fogják. Example: Meg fogom nézni a filmet (I'll watch the film). Notice that the prefix meg has split off and moved in front of fog. That's the natural order in a neutral sentence.",
+     "In the negative, nem goes before fog and the prefix moves after the infinitive: Nem fogom megnézni (I won't watch it), Nem fogok késni (I won't be late). You'll hear this a lot in promises and reassurances."
+    ]
+   },
+   {
+    "heading": "lesz: the future of van",
+    "paragraphs": [
+     "The verb van (to be) has its own future, lesz, and you use it instead of fog: leszek, leszel, lesz, leszünk, lesztek, lesznek. Examples: Holnap otthon leszek (I'll be at home tomorrow), A vizsga pénteken lesz (the exam will be on Friday), Jó lesz! (It'll be great!).",
+     "Possession works with lesz too: Holnap lesz időm (I'll have time tomorrow), Jövőre lesz munkám (I'll have a job next year). Learners sometimes hear fogok lenni, but Hungarians find it heavy and frown on it. The right form is simply leszek."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake Arabic speakers make is using fog in every sentence about the future, which makes speech heavy and odd. A practical rule: if there's a word like holnap or jövő héten, the present tense is enough. The second is forgetting the definite conjugation with a definite object, saying fogok látni a filmet instead of fogom látni a filmet. The third is putting the prefix in the wrong place, like megfogom csinálni. That's wrong in spelling and in meaning, because megfog is a different verb that means to grab.",
+     "Exercise: write your plan for the weekend in five sentences. Three in the present with a time word, like Szombaton bevásárolok (I'm doing the shopping on Saturday), one with fog and one with lesz. Then read them aloud and ask yourself: did I really need fog?",
+     "Talking about plans is one of the most frequent situations in daily life. In a free trial lesson with Buda we practise the future with conversations about your real plans, with gentle correction of your word order."
+    ]
+   }
+  ]
+ },
+ "hungarian-conditional-mood": {
+  "title": "The Hungarian conditional: -na, -ne and the polite Szeretnék",
+  "description": "How to form the Hungarian conditional with -na, -ne and -nék, and why it is the secret behind polite requests like Szeretnék and Tudna segíteni.",
+  "sections": [
+   {
+    "heading": "Why you need the conditional early",
+    "paragraphs": [
+     "The Hungarian conditional isn't the advanced topic many people think it is. You need it in your first week, because it's the natural way to ask for something politely. There's a big difference between Akarok egy kávét (I want a coffee), which sounds blunt, and Szeretnék egy kávét (I'd like a coffee), which everyone says in cafés and shops.",
+     "It has two main uses: polite requests, and talking about something unreal or hypothetical, as in Ha lenne időm, többet tanulnék (If I had time, I'd study more). In both cases the marker is the same: -na or -ne, depending on vowel harmony."
+    ]
+   },
+   {
+    "heading": "How to form it",
+    "paragraphs": [
+     "Add -na to back vowel verbs and -ne to front vowel verbs, then the person ending. The indefinite forms of vár (to wait): várnék, várnál, várna, várnánk, várnátok, várnának. And kér (to ask for): kérnék, kérnél, kérne, kérnénk, kérnétek, kérnének.",
+     "Notice that the I form ends in -nék in both groups: várnék and kérnék. You might hear várnák for I would wait on the street, but standard Hungarian treats it as a mistake, so learn the correct form from the start.",
+     "The definite forms, used with a definite object: várnám, várnád, várná, várnánk, várnátok, várnák. Example: Kérném a számlát (I'd like the bill, please). The conditional of van is lennék, lennél, lenne, lennénk, lennétek, lennének."
+    ]
+   },
+   {
+    "heading": "Ready phrases for polite requests",
+    "paragraphs": [
+     "You'll use these almost every day: Szeretnék egy jegyet Bécsbe (I'd like a ticket to Vienna), Tudna segíteni? (Could you help me? in the formal Ön form), Tudnál segíteni? (the te form, with friends), Lenne szíves megismételni? (Would you be so kind as to repeat that?).",
+     "Add -hat or -het, the ending for possibility, and you get a very polite question: Kérhetnék egy pohár vizet? (Could I have a glass of water?), Bejöhetnék? (May I come in?). These are useful at the doctor's, at university offices and in restaurants.",
+     "For the hypothetical past, add volna after the past tense verb: Ha tudtam volna, szóltam volna (If I had known, I would have told you). This comes later, but it's good to recognise it when you hear it."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The best known mistake among Arabic speakers is using akarok in shops and offices, because I want is perfectly acceptable in Arabic. In Hungarian akarok sounds like a demand, so always swap it for szeretnék. The second mistake is ignoring vowel harmony and saying kérnák or várne. The third is mixing up the two halves of an if sentence. The simple rule is that the conditional appears in both parts: Ha lenne pénzem, vennék egy biciklit (If I had money, I'd buy a bike).",
+     "Exercise: turn these blunt sentences into polite ones: Akarok egy kávét. Segíts! Ismételd meg! Answers: Szeretnék egy kávét. Tudnál segíteni? Megismételnéd? Then write three sentences starting with Ha lenne... about your dreams in Hungary.",
+     "Politeness opens a lot of doors in Hungary. In a free trial lesson with Buda we practise these forms in real situations, the café, the office and the doctor's, until they come out naturally."
+    ]
+   }
+  ]
+ },
+ "hungarian-imperative-mood": {
+  "title": "The Hungarian imperative: Menj!, Gyere! and hogy sentences",
+  "description": "The Hungarian imperative with its -j marker, common forms like menj and gyere, negation with ne, and how it works after hogy for requests and advice.",
+  "sections": [
+   {
+    "heading": "One marker: -j",
+    "paragraphs": [
+     "You hear the Hungarian imperative everywhere: at home, in the street, on public transport and in class. Its basic marker is the letter j added to the verb stem: vár (to wait) becomes Várj! (Wait!), figyel (to pay attention) becomes Figyelj! (Listen!), ül (to sit) becomes Ülj le! (Sit down!).",
+     "For the plural, add -atok or -etek: Várjatok! (Wait, all of you!), Figyeljetek! (Pay attention!). For let's, use -unk or -ünk: Menjünk! (Let's go!), Nézzük meg! (Let's see!). In the formal Ön form, use the third person ending: Várjon! (Please wait), Üljön le! (Please take a seat)."
+    ]
+   },
+   {
+    "heading": "Everyday verbs with special forms",
+    "paragraphs": [
+     "Some of the most common verbs have irregular imperatives that you simply learn: megy (to go) becomes Menj!, jön (to come) becomes Gyere! and in the plural Gyertek!, van becomes Légy! or Legyél!, eszik (to eat) becomes Egyél!, iszik (to drink) becomes Igyál!. In the formal form: Menjen, Jöjjön, Egyen, Igyon.",
+     "With verbs ending in t or s, the j turns into another sound: lát (to see) becomes láss, fizet (to pay) becomes fizess, olvas (to read) becomes olvass. With a definite object, use the short definite form: Nézd! (Look at it!), Olvasd el! (Read it!), Vidd! (Take it!).",
+     "Notice that the prefix moves after the verb in a positive command: Gyere be! (Come in!), Nézd meg! (Have a look!), Ülj le!. In the negative, use ne, not nem: Ne menj! (Don't go!), Ne félj! (Don't be afraid!), Ne nézd meg! (Don't look at it!)."
+    ]
+   },
+   {
+    "heading": "The imperative after hogy",
+    "paragraphs": [
+     "The same form is used after hogy to express a request, a wish or advice. It works a lot like the Arabic subjunctive after an: Azt akarom, hogy gyere (I want you to come), Mondta, hogy várjak (He told me to wait), Fontos, hogy tanulj minden nap (It's important that you study every day).",
+     "This use comes up all the time in letters and offices: Kérem, hogy töltse ki az űrlapot (Please fill in the form). So you learn the imperative not only to give orders, but to understand what's being asked of you in Hungary.",
+     "For a friendly request, add légy szíves among friends and legyen szíves in the formal form: Légy szíves, nyisd ki az ablakot (Open the window, please)."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake is using nem instead of ne in the negative, as in nem menj. The second is leaving the prefix before the verb in a command, saying Begyere or Leülj instead of Gyere be and Ülj le. The third is using a bare imperative with strangers, when the formal Ön form or a conditional question like Tudna segíteni? fits better.",
+     "Exercise: write five commands you hear at home or in class, turn each into the formal form, then make it negative. For example: Gyere ide!, then Jöjjön ide!, then Ne gyere ide!. After that, write two hogy sentences with advice for a friend who has just arrived in Hungary.",
+     "The imperative is a small form, but it takes ear training. In a free trial lesson with Buda we practise it with games and real instructions from daily life, with gentle correction of your pronunciation."
+    ]
+   }
+  ]
+ },
+ "hungarian-question-words": {
+  "title": "Hungarian question words: ki, mi, hol, hova, honnan and more",
+  "description": "The key Hungarian question words with everyday examples: who, what, where, where to, where from, when, why and how many, and their place before the verb.",
+  "sections": [
+   {
+    "heading": "The questions you need from day one",
+    "paragraphs": [
+     "In your first days in Hungary you ask more than you talk: Where's the station? When does class start? How much is it? So question words are among the most useful things to learn early. The main ones are: ki (who), mi (what), hol (where), mikor (when), miért (why), hogyan or hogy (how), melyik (which) and milyen (what kind, what is it like).",
+     "Examples: Ki ez? (Who is this?), Mi ez? (What is this?), Hol van a mosdó? (Where's the toilet?), Mikor kezdődik az óra? (When does class start?), Miért késtél? (Why were you late?), Milyen az új lakásod? (What's your new flat like?), Melyik busz megy a Keletibe? (Which bus goes to Keleti station?)."
+    ]
+   },
+   {
+    "heading": "hol, hova and honnan",
+    "paragraphs": [
+     "Hungarian clearly separates location and direction, and you can see it in three question words: hol (where, a fixed place), hova or hová (where to) and honnan (where from). Hol laksz? (Where do you live?), Hova mész? (Where are you going?), Honnan jöttél? (Where did you come from?) or Honnan jössz?, which is a common way to ask someone's home country.",
+     "These three match the place endings you learn: hol goes with -ban and -on, hova with -ba and -ra, honnan with -ból and -ról. So the answer to Hova mész? is Az egyetemre megyek (I'm going to the university), and to Honnan jössz? it's Egyiptomból jövök (I'm from Egypt)."
+    ]
+   },
+   {
+    "heading": "hány and mennyi",
+    "paragraphs": [
+     "Hungarian has two words for how many or how much: hány for countable things, and mennyi for amounts, though in everyday speech it's also used for countable things. The important detail is that the noun after hány stays singular, just as after numbers: Hány testvéred van? (How many brothers and sisters do you have?), Hány éves vagy? (How old are you?), Hány óra van? (What time is it?).",
+     "With mennyi: Mennyi az idő? (What's the time?), Mennyi cukrot kérsz? (How much sugar would you like?). For prices there's a ready phrase: Mennyibe kerül? (How much is it?), Mennyibe kerül ez a kabát? (How much is this coat?).",
+     "Question words take endings just like nouns: kit (whom), mit (what, as an object), kinek (to whom), kivel (with whom), mivel (with what). Examples: Kivel beszéltél? (Who did you talk to?), Mit eszel? (What are you eating?)."
+    ]
+   },
+   {
+    "heading": "Where the question word goes, and common mistakes",
+    "paragraphs": [
+     "The golden rule is that the question word stands directly before the verb, because it's the focus of the sentence: Mikor jön a busz?, not Mikor a busz jön?. If the verb has a prefix, the prefix moves after it: Mikor érkezik meg a vonat? (When does the train arrive?).",
+     "Common mistakes among Arabic speakers: using hol instead of hova with verbs of movement, as in Hol mész?, and putting a plural noun after hány, as in hány könyvek. Yes or no questions have no special word: intonation does the job, as in Beszélsz angolul? (Do you speak English?). In indirect questions, add -e: Nem tudom, jön-e (I don't know if he's coming).",
+     "Exercise: write ten questions you'd like to ask a new Hungarian neighbour, using a different question word each time. In a free trial lesson with Buda we use these questions in a real conversation, and practise understanding the quick answers too."
+    ]
+   }
+  ]
+ },
+ "hungarian-postpositions": {
+  "title": "Hungarian postpositions: alatt, mellett, előtt, után, között",
+  "description": "How to say under, next to, in front of, after and between in Hungarian: postpositions that follow the noun, with pronouns and the three direction forms.",
+  "sections": [
+   {
+    "heading": "The word comes after the noun",
+    "paragraphs": [
+     "In English and Arabic you say under the table and in front of the house, with the little word before the noun. Hungarian does the opposite: az asztal alatt (under the table), a ház előtt (in front of the house). These words are called postpozíciók, postpositions, and the noun before them usually has no ending.",
+     "The most important ones to start with: alatt (under), fölött (above), mellett (next to), előtt (in front of, before), mögött (behind), után (after) and között (between). Examples: A macska az ágy alatt alszik (The cat is sleeping under the bed), A bolt a posta mellett van (The shop is next to the post office), A két épület között van egy park (There's a park between the two buildings)."
+    ]
+   },
+   {
+    "heading": "Place and time",
+    "paragraphs": [
+     "Some of these words work for both place and time, just as in English: előtt means in front of and before, után means after. A vizsga előtt ideges vagyok (I'm nervous before the exam), Az óra után kávézunk (We have coffee after class), Vacsora előtt (before dinner).",
+     "In time expressions alatt means within or during: egy hét alatt (within a week), A szünet alatt telefonáltam (I made a call during the break). For the future use múlva (in, after a period): Öt perc múlva ott vagyok (I'll be there in five minutes). You'll hear that last sentence constantly when people arrange to meet."
+    ]
+   },
+   {
+    "heading": "Three forms: where, where to, where from",
+    "paragraphs": [
+     "Like the place endings, many postpositions have three forms: location, movement towards and movement away. For example: alatt (under), alá (to under) and alól (from under). Likewise mellett, mellé and mellől, mögött, mögé and mögül, előtt, elé and elől.",
+     "Examples: Az asztal alatt van a táska (The bag is under the table), Tedd az asztal alá! (Put it under the table!), Kivettem az asztal alól (I took it out from under the table). In daily life you'll hear: Állj a sor végére (Go to the end of the queue) and Ülj mellém! (Sit next to me!).",
+     "With pronouns you don't say alatt én. Instead you add a possessive ending: mellettem (next to me), melletted (next to you), mellette (next to him or her), előttem (in front of me), utánam (after me), mögöttünk (behind us). Example: Utánad! (After you!)."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake Arabic speakers make is putting the word before the noun, under the influence of Arabic, and saying alatt az asztal. The second is adding a place ending before the postposition, as in az asztalon alatt. The third is using the same form for location and direction, saying Tedd az asztal alatt instead of alá.",
+     "Exercise: look around your room and write five sentences about where things are, like A telefon a könyv mellett van (The phone is next to the book). Then move one object and describe the movement with the direction form: A telefont a könyv alá tettem (I put the phone under the book).",
+     "These small words make describing directions and places much easier. In a free trial lesson with Buda we practise them with maps and real photos of Hungarian towns, step by step."
+    ]
+   }
+  ]
+ },
+ "hungarian-diminutives-nicknames": {
+  "title": "Hungarian diminutives and nicknames: from Zsuzsanna to Zsuzsi",
+  "description": "Why does Zsuzsanna become Zsuzsi and László become Laci? A short guide to Hungarian diminutives, nicknames and everyday words like fagyi and csoki.",
+  "sections": [
+   {
+    "heading": "Your official name and your everyday name",
+    "paragraphs": [
+     "In your first week at a Hungarian university or company, a colleague might introduce himself as Laci, and then you see László on his official emails. A classmate listed as Zsuzsanna is called Zsuzsi by everyone. That isn't a different name. It's the nickname Hungarians use a lot with friends and colleagues, especially once they're on te terms.",
+     "The idea is very familiar to Arabic speakers: Mohamed becomes Hamada, Fatma becomes Fattoum, Abdelrahman becomes Abboudi. The difference is that Hungarian has fairly fixed patterns, and once you know them, remembering names gets much easier."
+    ]
+   },
+   {
+    "heading": "The common endings: -i, -ka and -ke",
+    "paragraphs": [
+     "The most common ending is -i, added to a shortened part of the name: Péter becomes Peti, Katalin becomes Kati, Gábor becomes Gabi, Éva becomes Évi, Zsuzsanna becomes Zsuzsi. Some names have a special form you just have to learn: László becomes Laci, Sándor becomes Sanyi, István becomes Pisti, Mihály becomes Misi, Ferenc becomes Feri.",
+     "The ending -ka or -ke adds extra warmth and is used a lot with children or tenderly: Katika, Évike, Zsuzsika, and Annuska from Anna. Sometimes both endings combine, as in Zsuzsika. So if you hear Évike, you're probably dealing with someone very close to the speaker, or a little girl.",
+     "Family members have warm forms too: anyu or anyuka (mum), apu or apuka (dad), nagyi (grandma). And you'll hear parents calling their children kicsim (my little one) and drágám (my dear)."
+    ]
+   },
+   {
+    "heading": "Shortened everyday words",
+    "paragraphs": [
+     "Hungarians love shortening everyday words with -i, and you'll hear many of them more often than the full word: fagyi from fagylalt (ice cream), csoki from csokoládé (chocolate), suli from iskola (school), uszi from uszoda (swimming pool), bocsi from bocsánat (sorry). These words are friendly and informal.",
+     "There are other diminutive endings for things: -cska and -cske as in könyvecske (little book), and -ó or -kó as in házikó (little house). They're less common in everyday talk, but they show up a lot in children's stories and songs."
+    ]
+   },
+   {
+    "heading": "When to use them, and an exercise",
+    "paragraphs": [
+     "A practical rule: if someone introduces themselves with their nickname, use it with them. If they introduce themselves with their full name or a title, stay formal. Don't invent a nickname for someone you don't know well. On official documents and in emails to professors, always use the full name. A common mistake is thinking Laci and László are two different people on the same list.",
+     "Exercise: write down five Hungarian names you've heard, try to guess each nickname, then check with a Hungarian friend or online. And ask your classmates: Hogy szólíthatlak? (What should I call you?). That question alone opens a friendly conversation.",
+     "Names are part of the culture, not just the grammar. In a free trial lesson with Buda we cover these small details that make your Hungarian sound closer to the way Hungarians really talk."
+    ]
+   }
+  ]
+ },
+ "hungarian-family-words": {
+  "title": "Hungarian family words: anya, apa, báty, öcs, nővér, húg",
+  "description": "The basic family words in Hungarian, with the difference between older and younger brothers and sisters, and how to say my mother and I have a brother.",
+  "sections": [
+   {
+    "heading": "The close family",
+    "paragraphs": [
+     "Family is one of the first topics you talk about with new colleagues, and one of the first questions you'll hear is Hány testvéred van? (How many brothers and sisters do you have?). The basic words: anya (mother), apa (father), szülők (parents), gyerek (child), fiú (son, boy), lány (daughter, girl) and testvér (sibling, brother or sister without saying which).",
+     "At home you'll hear the warm forms: anyu or anyuka (mum) and apu or apuka (dad). For grandparents: nagymama (grandmother), nagypapa (grandfather), nagyszülők (grandparents), and little children say nagyi and papa. For marriage: férj (husband), feleség (wife)."
+    ]
+   },
+   {
+    "heading": "Four words for siblings",
+    "paragraphs": [
+     "Here Hungarian differs from both Arabic and English: it has a separate word for each kind of sibling depending on age. Báty (older brother), öcs (younger brother), nővér (older sister), húg (younger sister). You don't need a word for older or younger, because it's built into the word itself.",
+     "With possessive endings some of these words change a little, so learn them ready made: bátyám (my older brother), öcsém (my younger brother), nővérem (my older sister), húgom (my younger sister). Likewise anyám (my mother), apám (my father), and in affectionate speech anyukám and apukám.",
+     "A fun fact: nővér also means nurse in a hospital. So if you hear it at the doctor's, it most likely means the nurse, not someone's sister."
+    ]
+   },
+   {
+    "heading": "The wider family and saying I have",
+    "paragraphs": [
+     "For the wider family: nagybácsi (uncle), nagynéni (aunt), unokatestvér (cousin), unoka (grandchild). Note that Hungarian doesn't separate paternal and maternal uncles the way Arabic does with amm and khal. One word covers both, and if you want to be precise you say apám bátyja (my father's older brother), for example. For in-laws: anyós (mother-in-law), após (father-in-law), sógor (brother-in-law).",
+     "To say I have, use van with a possessive ending: Van egy bátyám és két húgom (I have an older brother and two younger sisters). Notice that the noun after a number stays singular: két húgom, not két húgaim. In the negative: Nincs testvérem (I don't have any brothers or sisters)."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake is saying testvér every time because you can't remember the four words. It isn't wrong, but it makes the conversation less precise. The second is mixing up báty and öcs. A simple memory trick is to link each word to a real person in your family. The third is using the plural after numbers, saying három testvéreim instead of három testvérem.",
+     "Exercise: draw your small family tree and write each person's Hungarian word with the my ending underneath: anyám, apám, bátyám, húgom. Then write four sentences about them, like A húgom Kairóban él, és orvos (My younger sister lives in Cairo and she's a doctor).",
+     "Talking about family brings you closer to people quickly. In a free trial lesson with Buda we often start with this topic, and practise questions and answers in a natural way."
+    ]
+   }
+  ]
+ },
+ "hungarian-weather-seasons": {
+  "title": "Weather and seasons in Hungarian: the easiest small talk opener",
+  "description": "Hungarian words for weather and seasons and the small talk phrases that go with them, with the key difference between Hideg van and Fázom.",
+  "sections": [
+   {
+    "heading": "Why the weather?",
+    "paragraphs": [
+     "In Hungary the weather is a real topic of conversation, not just politeness. The climate is continental: winters are cold and temperatures can drop below zero, summers are hot and can go above thirty degrees, and the change between seasons is very clear. So a lot of small talk in the lift or at the bus stop starts with a sentence about the weather.",
+     "The basic question: Milyen az idő? (What's the weather like?). Simple answers: Szép idő van (It's lovely weather), Rossz idő van (The weather's bad), Hideg van (It's cold), Meleg van (It's warm or hot), Hűvös van (It's cool, a bit chilly). Notice that Hungarian uses van in these sentences the way English uses it is."
+    ]
+   },
+   {
+    "heading": "Weather words",
+    "paragraphs": [
+     "Hungarian describes the weather with lively verbs: Süt a nap (The sun is shining, literally the sun bakes), Esik az eső (It's raining, literally the rain falls), Esik a hó (It's snowing), Fúj a szél (The wind is blowing). In everyday speech Esik on its own often just means it's raining.",
+     "Other useful words: felhős or borús (cloudy, overcast), köd (fog), vihar (storm), jég (ice), csúszik az út (the road is slippery). Temperatures are in degrees: Ma huszonöt fok van (It's twenty five degrees today), Mínusz öt fok van (It's minus five). For winter clothes: kabát (coat), sál (scarf), sapka (hat), kesztyű (gloves), esernyő (umbrella).",
+     "The seasons: tavasz (spring), nyár (summer), ősz (autumn), tél (winter). With in: tavasszal, nyáron, ősszel, télen. Learn these as they are, because they don't follow one pattern."
+    ]
+   },
+   {
+    "heading": "You and the weather: Fázom, not Hideg vagyok",
+    "paragraphs": [
+     "This is the most important part. When the weather is cold, say Hideg van. When you feel cold, say Fázom (I'm cold). If you say Hideg vagyok, the listener will understand I'm a cold person, which describes your character, not your body.",
+     "In the same way, when you feel hot say Melegem van (I'm hot), not Meleg vagyok, because meleg vagyok has a completely different slang meaning that can cause an awkward moment. So learn Fázom and Melegem van right from the start."
+    ]
+   },
+   {
+    "heading": "Small talk phrases and an exercise",
+    "paragraphs": [
+     "Ready phrases: Milyen jó idő van ma! (What lovely weather today!), Szörnyű ez a hideg (This cold is terrible), Remélem, holnap nem esik (I hope it won't rain tomorrow), Nálunk most negyven fok van (It's forty degrees back home right now), which opens a conversation about your country. Besides Hideg vagyok, a common mistake is dropping the az in Esik az eső.",
+     "Exercise: every morning for a week, look out of the window and say two sentences about the weather aloud, then read the forecast on a Hungarian website and try to understand one new word. After a week this topic will be your easiest way into any conversation.",
+     "Talking about the weather is excellent practice for short sentences and pronunciation. In a free trial lesson with Buda we often start with it, because it builds speaking confidence quickly."
+    ]
+   }
+  ]
+ },
+ "hungarian-adjectives-colors": {
+  "title": "Hungarian adjectives and colours: piros or vörös, and when adjectives go plural",
+  "description": "Basic colours and adjectives in Hungarian, and why an adjective never changes before a noun but takes the plural in a sentence like Az autók pirosak.",
+  "sections": [
+   {
+    "heading": "The basic colours",
+    "paragraphs": [
+     "Colours are among the easiest words to learn, because you see them everywhere: piros (red), fehér (white), fekete (black), kék (blue), zöld (green), sárga (yellow), barna (brown), szürke (grey), lila (purple), rózsaszín (pink) and narancssárga (orange, literally orange yellow).",
+     "Hungarian has a special feature: two words for red. Piros is the everyday bright red, as in piros alma (a red apple) and piros lámpa (a red traffic light). Vörös is a deeper red or used in fixed expressions, as in vörös haj (red hair) and vörösbor (red wine). The Hungarian flag is described as piros, fehér, zöld."
+    ]
+   },
+   {
+    "heading": "Before a noun, the adjective never changes",
+    "paragraphs": [
+     "In Arabic the adjective comes after the noun and agrees with it in gender, number and definiteness. In Hungarian the adjective comes before the noun and never changes: egy piros autó (a red car), a piros autók (the red cars), piros autót veszek (I'm buying a red car). The adjective stays piros no matter what happens to the noun.",
+     "Hungarian has no grammatical gender at all, so you say kedves tanár (a kind male teacher) and kedves tanárnő (a kind female teacher) with the same adjective. That's a big relief for Arabic speakers after all the agreement rules in Arabic."
+    ]
+   },
+   {
+    "heading": "At the end of a sentence, the adjective goes plural",
+    "paragraphs": [
+     "When the adjective is the predicate at the end of the sentence, it takes the plural -k if the subject is plural: Az autó piros (The car is red), but Az autók pirosak (The cars are red). Notice that there's no van in the third person in these sentences: A ház nagy (The house is big), with no van.",
+     "The plural sometimes needs a linking vowel: nagy becomes nagyok, piros becomes pirosak, szép becomes szépek, zöld becomes zöldek, kék becomes kékek. Adjectives ending in a vowel take -k directly, with a becoming á and e becoming é: fekete becomes feketék, sárga becomes sárgák, kicsi becomes kicsik.",
+     "When the adjective stands alone in place of a noun, it takes endings: A pirosat kérem (I'd like the red one), A kéket választottam (I chose the blue one). For comparisons add -bb: nagyobb (bigger), szebb (more beautiful), jobb (better), from jó."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake Arabic speakers make is putting the adjective after the noun, saying autó piros for a red car. The second is making the adjective plural before the noun, as in pirosak autók. The third is forgetting the plural at the end of the sentence, as in Az autók piros. The fourth is adding van: A ház van nagy.",
+     "Exercise: look at five things around you and describe each one in two sentences: first with the adjective before the noun, then with the adjective at the end. For example: Ez egy fekete táska. A táska fekete. Then make the noun plural: Ezek fekete táskák. A táskák feketék.",
+     "Adjectives and colours bring descriptions to life, and you need them for shopping every day. In a free trial lesson with Buda we practise them with pictures, clothes and real objects, with gentle correction of the plural."
+    ]
+   }
+  ]
+ },
+ "hungarian-school-kindergarten": {
+  "title": "Hungarian for parents: kindergarten, school and talking with teachers",
+  "description": "Words and phrases parents need in Hungary: óvoda, iskola, parents' evenings, and talking with the óvó néni and teachers about your children.",
+  "sections": [
+   {
+    "heading": "From nursery to school",
+    "paragraphs": [
+     "When a family moves to Hungary, the children usually pick up Hungarian fastest, and the parents still need enough words to deal with kindergarten and school. This article is about language only. Rules on enrolment, ages and paperwork change, so always check them with the school or the official authorities in your area.",
+     "The basic words: bölcsőde (nursery for very young children), óvoda (kindergarten), iskola (school), általános iskola (primary school, which usually covers eight grades), osztály (class or grade), tanév (school year) and szünet (holidays or break)."
+    ]
+   },
+   {
+    "heading": "The people and how to address them",
+    "paragraphs": [
+     "In kindergarten the children call their teacher óvó néni, a friendly word that parents use too. At school you'll hear tanító néni or tanító bácsi for teachers in the lower grades, and tanár néni or tanár úr for subject teachers. Néni literally means auntie and bácsi uncle, and children use them to address adults respectfully.",
+     "It's important to know: osztályfőnök (form teacher, the teacher in charge of the class), igazgató (head teacher) and iskolatitkár (school secretary). Most official communication goes through the osztályfőnök, and in many schools through an electronic system for messages and grades called KRÉTA, so ask the school how to log in."
+    ]
+   },
+   {
+    "heading": "Daily details and ready phrases",
+    "paragraphs": [
+     "In a Hungarian kindergarten every child has a jel, a small symbol like an apple or a car that goes on their locker, towel and belongings. So if the teacher asks Mi lesz a jele?, she's asking about this symbol. You'll also hear váltócipő (indoor shoes the child changes into), tornacucc (PE kit), uzsonna (snack) and ebéd (lunch).",
+     "Useful phrases: A fiam beteg, ma nem tud jönni (My son is ill and can't come today), Mit kell hozni holnapra? (What do we need to bring tomorrow?), Hogy van a lányom a csoportban? (How is my daughter doing in the group?), Ki viheti haza a gyereket? (Who is allowed to take the child home?), Bocsánat, nem értettem. Le tudná írni? (Sorry, I didn't understand. Could you write it down?).",
+     "At school: szülői értekezlet (parents' meeting), fogadóóra (teacher's consultation hour for parents), bizonyítvány (school report). Grades go from 1 to 5, and five is the best: ötös is excellent and egyes is a fail. That's the opposite of what many of us are used to, so keep it in mind."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "A common mistake among Arab parents is reading egyes as first place and celebrating, when it's actually the lowest grade. The second is relying entirely on the children to translate, which can put a child in a difficult position. The third is skipping parents' meetings because of the language, when turning up with two simple sentences makes a very good impression.",
+     "Exercise: write down five sentences you'll need this week with the kindergarten or school, read them aloud several times and keep them on your phone. And learn your children's teachers' names and the right way to address them.",
+     "Hungarian helps parents be part of their children's school life. In a free trial lesson with Buda we practise these situations with real conversations that fit your children's ages."
+    ]
+   }
+  ]
+ },
+ "hungarian-texting-slang": {
+  "title": "Hungarian texting and everyday slang: szia, puszi, köszi, naon",
+  "description": "Hungarian texting abbreviations and everyday slang: szia, puszi, köszi, naon and mizu, plus when to use them and when to steer clear.",
+  "sections": [
+   {
+    "heading": "Text language isn't textbook language",
+    "paragraphs": [
+     "The first message you get in a group of Hungarian classmates can look like a different language: kösz, naon jó volt, puszi. None of it is in the grammar books, but it's on every phone. Knowing these words helps you follow group chats and reply naturally, instead of writing as if you were sending an official letter.",
+     "Greetings first: szia (hi and bye to one person), sziasztok (to a group), helló (hello) and csá (a very casual greeting between friends). Szia works for both hello and goodbye, which confuses learners at first."
+    ]
+   },
+   {
+    "heading": "Common abbreviations",
+    "paragraphs": [
+     "Hungarians shorten long words in messages: naon instead of nagyon (very), vok instead of vagyok (I am), h instead of hogy (that, how), vmi instead of valami (something), vki instead of valaki (someone), sztem instead of szerintem (I think, in my opinion), nemtom instead of nem tudom (I don't know), asszem instead of azt hiszem (I guess).",
+     "For thanks: köszi or kösz (thanks), and köszike, which is cuter. For yes: oké or oks. For sorry: bocsi instead of bocsánat. Many people sometimes type without accents, so you'll see koszi instead of köszi and work it out from context.",
+     "Mizu is short for mi újság (what's new?) and is one of the most common ways to start a message between friends. A simple reply: Semmi különös (nothing special) or Minden oké (all good)."
+    ]
+   },
+   {
+    "heading": "Puszi and everyday words",
+    "paragraphs": [
+     "Puszi means a light kiss on the cheek, and in messages it's a friendly sign off at the end, like xx in English. Women use it a lot with friends and family. Men use it with family and close female friends more than with male colleagues, and between men szia or csá is enough.",
+     "Slang words you'll hear every day: király (cool, literally king), szuper (great), kaja (food), srác (guy), srácok (guys), haver (mate), semmi gond (no problem) and nem para (no worries). The word na comes up constantly to soften a sentence: Na, mi van? (So, what's up?)."
+    ]
+   },
+   {
+    "heading": "When to avoid them, and an exercise",
+    "paragraphs": [
+     "A common mistake is getting excited about these words and using them everywhere. Don't write naon or puszi in a message to a professor, a manager or an official office, and don't start a formal message with szia. The second mistake is using puszi with a work colleague you don't know well, which can feel odd. The simple rule: reply in the same style the message was written to you.",
+     "Exercise: read the last ten messages in a Hungarian group you're in, note every abbreviation you don't know and look it up. Then write a short reply using at least three slang words, like Köszi, naon király volt! (Thanks, that was really cool!).",
+     "Everyday language brings you closer to people than any book. In a free trial lesson with Buda we practise the difference between friendly and formal Hungarian, so you know which style fits each situation."
+    ]
+   }
+  ]
+ },
+ "hungarian-reading-practice": {
+  "title": "Reading practice in Hungarian by level: from children's books to the news",
+  "description": "What to read in Hungarian at each level: children's books, learner texts, signs, news and short stories, plus a practical way to read for progress.",
+  "sections": [
+   {
+    "heading": "Why reading matters so much in Hungarian",
+    "paragraphs": [
+     "Hungarian is written almost exactly as it's pronounced, which is great news if you learn by reading: every word you read, you know how to say. Reading is also the best way to see endings and prefixes in real sentences instead of memorising them from tables. The golden rule: choose a text you mostly understand, with only a few new words per page.",
+     "Before you start, get one tool ready: a good dictionary. Many learners use the SZTAKI online dictionary, which is handy because it gives examples. It's better not to look up every word, only the ones that keep coming back or that stop you understanding the idea."
+    ]
+   },
+   {
+    "heading": "Beginners: A1 and A2",
+    "paragraphs": [
+     "At the start, read what's around you: signs, menus, product labels in the supermarket and bus timetables. They're short, real texts, and you actually need them. Then move on to short dialogues in books for learners of Hungarian. Look for the phrase magyar mint idegen nyelv (Hungarian as a foreign language) on books and websites.",
+     "Picture books for children are excellent at this stage, because the picture explains the word. One of the best loved series in Hungary is Bogyó és Babóca, with short, clear sentences. Hungarian folk tales, magyar népmesék, are useful too, though some of their words are a little old fashioned, so don't worry if you don't understand everything."
+    ]
+   },
+   {
+    "heading": "Intermediate: B1 and beyond",
+    "paragraphs": [
+     "Once you reach intermediate level, try news headlines and the first paragraphs of news stories, because the first paragraph usually sums up the story. Choose news on a topic you already know about from your own language, and understanding gets much easier. Hungarian Wikipedia articles about your city or your hobby are good too.",
+     "One of the nicest things to read at this stage is Egyperces novellák (One Minute Stories) by Örkény István. The stories are very short, some a page or less, full of gentle Hungarian irony, and part of the culture people know. You may need the dictionary more, but they're worth it.",
+     "Subtitles are reading practice too: watch a series you know with Hungarian subtitles, and you'll read short sentences at natural speed."
+    ]
+   },
+   {
+    "heading": "A practical method and common mistakes",
+    "paragraphs": [
+     "Try the three readings method: the first quick, for the main idea, without a dictionary. The second slow, looking up only five words. The third aloud, for pronunciation. Then write the five words in a notebook together with the sentence they came from, not on their own.",
+     "Common mistakes: choosing something far too hard, like a full novel in your second month, and giving up after two pages. Looking up every single word until the joy of understanding is gone. And always reading silently, without ever saying the words. Ten minutes a day beats two hours once a week.",
+     "Exercise for this week: pick one text at your level and apply the three readings to it. In a free trial lesson with Buda we suggest texts that match your exact level and read them together, explaining the tricky sentences."
+    ]
+   }
+  ]
+ },
+ "emails-to-hungarian-professors": {
+  "title": "How to email a Hungarian professor or university office in Hungarian",
+  "description": "Greeting, introduction, request and closing in a formal Hungarian email to a professor or the study office, with a short template and common mistakes.",
+  "sections": [
+   {
+    "heading": "Why write in Hungarian at all?",
+    "paragraphs": [
+     "Many scholarship students study in English and can email their professors in English. But some administrative offices prefer Hungarian, and some professors really appreciate a short message in Hungarian from a foreign student, even a simple one. Either way, it helps to know what a formal Hungarian email looks like, because it's a little different from what you're used to.",
+     "The offices you'll write to most: Tanulmányi Osztály (the study office or registrar), Nemzetközi Iroda (the international office) and Kollégium (the student residence). At Hungarian universities every student has a Neptun kód, the student code in the Neptun study system, and you should always include it."
+    ]
+   },
+   {
+    "heading": "Greeting and introduction",
+    "paragraphs": [
+     "The formal greeting starts with Tisztelt, meaning respected, and ends with an exclamation mark, not a comma: Tisztelt Professzor Úr! (Dear Professor, to a man), Tisztelt Professzor Asszony! (to a woman), or Tisztelt Tanár Úr! and Tisztelt Tanárnő!. You can add the surname: Tisztelt Kovács Tanár Úr!. For an office: Tisztelt Hölgyem/Uram! (Dear Madam or Sir).",
+     "Then introduce yourself in one line: Ahmed Hassan vagyok, a gépészmérnöki szak másodéves hallgatója (I'm Ahmed Hassan, a second year mechanical engineering student). Add: Neptun kódom: ABC123. Notice that the whole email uses the formal Ön form, so never use te."
+    ]
+   },
+   {
+    "heading": "The request and the closing",
+    "paragraphs": [
+     "Ready phrases for the request: Szeretném megkérdezni, hogy... (I'd like to ask whether...), Azzal a kéréssel fordulok Önhöz, hogy... (I'm writing to ask you to...), Lehetséges lenne...? (Would it be possible to...?), Szeretnék időpontot kérni a fogadóórájára (I'd like to book a slot in your office hours). Example: Sajnos betegség miatt nem tudok részt venni a csütörtöki vizsgán (Unfortunately I can't attend Thursday's exam because of illness).",
+     "The closing: Válaszát előre is köszönöm (Thank you in advance for your reply), then Tisztelettel: (Respectfully) or Üdvözlettel: (Kind regards), then your full name, your programme and your Neptun kód. In the subject line, Tárgy, keep it short: Tárgy: Vizsgaidőpont módosítása (Change of exam date).",
+     "A short complete template: Tisztelt Tanár Úr! Ahmed Hassan vagyok, a kurzusának hallgatója. Szeretném megkérdezni, hogy mikor lesz a pótvizsga. Válaszát előre is köszönöm. Tisztelettel: Ahmed Hassan, Neptun kód: ABC123."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The first mistake is opening with Szia or Helló because you hear them so often. They don't fit here at all. The second is forgetting your full name and Neptun kód, so the office doesn't know who you are. The third is writing a very long email that tells the whole story, when three clear sentences are better. The fourth is mixing Ön and te in the same email, writing Köszönöm a válaszodat instead of Köszönöm a válaszát.",
+     "Exercise: write a five line email to the Tanulmányi Osztály asking for a certificate of enrolment, an igazolás, using the greeting, introduction, request and closing in that order. Then read it aloud and check that every verb is in the formal form.",
+     "A polite, clear email makes student life in Hungary much easier. In a free trial lesson with Buda we write a real email you need this semester together, and correct it step by step."
+    ]
+   }
+  ]
+ },
+ "hungarian-feelings-emotions": {
+  "title": "Feelings in Hungarian: how to say you're happy, tired or homesick",
+  "description": "The basic words for feelings in Hungarian, with ready phrases like Hiányzik a családom and Örülök, and mistakes that change the meaning, like Unalmas vagyok.",
+  "sections": [
+   {
+    "heading": "More than Jól vagyok",
+    "paragraphs": [
+     "You hear Hogy vagy? (How are you?) every day, and most of us always answer Jól vagyok, köszönöm (I'm fine, thanks). But life in a new country holds more feelings than fine: tiredness, homesickness, nerves before an exam and the joy of the first sentence you understand. Once you know the words for feelings, your conversations become more honest and closer.",
+     "The basic words: boldog (happy), szomorú (sad), fáradt (tired), ideges (nervous, stressed, irritated), dühös or mérges (angry), izgatott (excited), nyugodt (calm), csalódott (disappointed) and büszke (proud). Use them with van: Fáradt vagyok (I'm tired), Szomorú vagy? (Are you sad?)."
+    ]
+   },
+   {
+    "heading": "Feelings expressed with verbs",
+    "paragraphs": [
+     "Some feelings are expressed with a verb rather than an adjective, which is one of the nice things about Hungarian: Örülök (I'm glad), Örülök, hogy itt vagy (I'm glad you're here), Félek (I'm afraid), Aggódom (I'm worried), Unatkozom (I'm bored), Sajnálom (I'm sorry). When meeting someone new you'll often hear Örülök, hogy megismerhetlek (Nice to meet you).",
+     "The most important sentence for anyone living far from home: Hiányzik a családom (I miss my family). The structure is the reverse of English and Arabic: the thing you miss is the subject, literally my family is missing. So Hiányzol means I miss you (literally you are missing), and Hiányoztok means I miss you all. For homesickness: Honvágyam van (I'm homesick).",
+     "Everyday phrases: Elegem van (I've had enough), Zavarban vagyok (I'm embarrassed), Megkönnyebbültem (I'm relieved), Büszke vagyok rád (I'm proud of you)."
+    ]
+   },
+   {
+    "heading": "Mistakes that change the meaning",
+    "paragraphs": [
+     "The best known one: Unalmas vagyok. It means I'm a boring person, not I'm bored. The correct form is Unatkozom. Ideges vagyok usually means I'm stressed or irritated, not nervous in a medical sense. And with cold: say Fázom, not Hideg vagyok.",
+     "The difference between Jól vagyok and Jó vagyok matters too: the first is I'm well, the second is I'm good, or good at something, as in Jó vagyok matekból (I'm good at maths). Hungarians use ideges a lot before exams, so if a classmate says Ideges vagyok a vizsga miatt, they mean they're stressed about it.",
+     "Finally, Szeretlek means I love you, and people say it to family and partners. With friends you'd usually say Kedvellek (I like you) or simply Jó veled lenni (It's good to be with you)."
+    ]
+   },
+   {
+    "heading": "An exercise for the week",
+    "paragraphs": [
+     "Exercise: every evening, write one sentence about how you feel today and why, using miatt (because of) or mert (because): Fáradt vagyok, mert sokat tanultam (I'm tired because I studied a lot), Örülök, mert jó jegyet kaptam (I'm happy because I got a good grade). After a week you'll have seven real sentences about your own life.",
+     "Also practise answering Hogy vagy? differently each day: Egy kicsit fáradt vagyok, or Nagyon jól, köszi!, or Megvagyok (I'm getting by). These simple answers make small talk much more alive.",
+     "Expressing feelings in a new language needs a safe space. In a free trial lesson with Buda we talk calmly about your daily life in Hungary and learn the words you really need."
+    ]
+   }
+  ]
+ },
+ "hungarian-van-and-nincs": {
+  "title": "van and nincs in Hungarian: existence, location and having",
+  "description": "When to say van and when nincs or nincsen, why nem van doesn't exist, and how to say I have with Nekem van, with everyday examples.",
+  "sections": [
+   {
+    "heading": "One verb, many jobs",
+    "paragraphs": [
+     "The verb van means to be or there is, and it's one of the most used words in Hungarian. You use it for location: A könyv az asztalon van (The book is on the table), for existence: Van egy bolt a közelben (There's a shop nearby), and for possession, as you'll see in a moment.",
+     "But it has one important feature: in third person sentences that say what someone or something is, it's left out. You say Ő tanár (He is a teacher) and A ház nagy (The house is big), with no van. This is very close to Arabic, where you say huwa muallim with no verb. With I and you, the verb stays: Tanár vagyok (I'm a teacher), Fáradt vagy? (Are you tired?)."
+    ]
+   },
+   {
+    "heading": "nincs instead of nem van",
+    "paragraphs": [
+     "When you deny location or existence, you never say nem van. You use a special word: nincs. Péter nincs otthon (Péter isn't at home), Nincs kenyér (There's no bread), Ma nincs óra (There's no class today). In the plural: vannak and nincsenek: Vannak itt diákok (There are students here), Nincsenek itt (They aren't here).",
+     "Nincsen is another form of nincs that you'll hear for emphasis or as a speaker's habit, and it means the same: Nincsen pénzem (I have no money). Sincs means there isn't either: Nekem sincs (I don't have one either).",
+     "In sentences that describe or identify, you negate with nem: Ő nem tanár (He isn't a teacher), A kávé nem forró (The coffee isn't hot). So the rule is: if you mean isn't there or doesn't exist, use nincs; if you mean isn't like that, use nem."
+    ]
+   },
+   {
+    "heading": "Having: Nekem van",
+    "paragraphs": [
+     "Everyday Hungarian has no verb like to have. Instead it says, literally, to me there is. The pattern is van plus a possessive ending on the thing you have, and you can add nekem (to me) for emphasis: Van egy autóm (I have a car), Nekem van egy autóm (I have a car, as for me). Likewise neked (to you), neki (to him or her), nekünk (to us).",
+     "Everyday examples: Van kérdésed? (Do you have a question?), Nincs időm (I don't have time), Van nálad toll? (Have you got a pen on you?), Neki két gyereke van (She has two children). In the past and the future you use volt and lesz for both positive and negative: Nem volt időm (I didn't have time), Holnap lesz időm (I'll have time tomorrow).",
+     "And a lovely phrase you'll hear every day: Nincs mit (You're welcome, literally there's nothing), as a reply to Köszönöm."
+    ]
+   },
+   {
+    "heading": "Common mistakes and an exercise",
+    "paragraphs": [
+     "The best known mistake is saying nem van, which simply doesn't exist in Hungarian. The second is adding van to third person descriptions: A ház van nagy. The third is using nincs in the past, saying nincs volt instead of nem volt. The fourth is forgetting the possessive ending and saying Van autó when you mean I have a car. That actually means there's a car.",
+     "Exercise: write five sentences about what's in your room and five about what isn't: Van egy ágy. Nincs televízió. Then five about what you have and don't have: Van biciklim. Nincs autóm. Read them aloud, paying attention to nincs.",
+     "This small topic fixes a lot of everyday sentences in one go. In a free trial lesson with Buda we practise van and nincs in real situations, with gentle correction of every sentence."
+    ]
+   }
+  ]
  }
 };

@@ -1257,5 +1257,617 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "arabic-colors-and-adjectives": {
+  "title": "Arabic colours and adjectives: word order, gender agreement and the red/red pattern",
+  "description": "How Arabic adjectives work: they follow the noun, agree in gender and definiteness, and colours have their own special pattern like أحمر and حمراء.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Adjectives are where many learners first notice that Arabic is not just English with different words. The adjective comes after the noun, it changes for gender, it takes the article when the noun does, and colours follow a pattern of their own. That sounds like a lot, but it is a small set of rules that repeats everywhere. Once you have them, you can describe almost anything: a big house, a new car, a red dress."
+    ]
+   },
+   {
+    "heading": "Adjectives come after the noun",
+    "paragraphs": [
+     "In Arabic the noun comes first and the adjective follows it: بيت كبير (bayt kabiir), a big house, literally house big. كتاب جديد (kitaab jadiid), a new book. قهوة ساخنة (qahwa saakhina), hot coffee. If you put the adjective first, as you would in English, the phrase will sound wrong straight away, so this is the first habit to build.",
+     "The adjective also copies the definiteness of the noun. If the noun has ال (al), the adjective takes it too: البيت الكبير (al-bayt al-kabiir), the big house. If only the noun has the article, you have made a sentence instead: البيت كبير (al-bayt kabiir), the house is big. That tiny difference is one of the most useful things you can learn in your first month, because it is how Arabic says is without a verb."
+    ]
+   },
+   {
+    "heading": "Gender agreement",
+    "paragraphs": [
+     "Most adjectives add ة (taa marbuuta) to become feminine. كبير (kabiir) becomes كبيرة (kabiira), and جميل (jamiil) becomes جميلة (jamiila). So you say ولد صغير (walad saghiir), a small boy, but بنت صغيرة (bint saghiira), a small girl. The ending usually sounds like a short a in speech, so listen for it.",
+     "There is one rule that surprises everyone: plurals of things, not people, take a feminine singular adjective. Cars are سيارات (sayyaaraat), and new cars are سيارات جديدة (sayyaaraat jadiida), not a plural adjective. For people you use the plural: طلاب جدد (tullaab judud), new students. It feels strange at first and then becomes automatic."
+    ]
+   },
+   {
+    "heading": "Colours have their own pattern",
+    "paragraphs": [
+     "The basic colours follow a special shape. The masculine is on the pattern أفعل (af'al) and the feminine on فعلاء (fa'laa'). So red is أحمر (ahmar) and حمراء (hamraa'). Blue is أزرق (azraq) and زرقاء (zarqaa'). Green is أخضر (akhdar) and خضراء (khadraa'). Yellow is أصفر (asfar) and صفراء (safraa'). White is أبيض (abyad) and بيضاء (baydaa'). Black is أسود (aswad) and سوداء (sawdaa'). A red pen is قلم أحمر (qalam ahmar), and a red bag is حقيبة حمراء (haqiiba hamraa').",
+     "Other colours are simpler and just add ـي (-ii) to a noun, then ة for the feminine: بني (bunnii), brown, from coffee beans; برتقالي (burtuqaalii), orange, from the fruit; رمادي (ramaadii), grey, from ash; وردي (wardii), pink, from rose. These behave like normal adjectives: فستان وردي (fustaan wardii), a pink dress.",
+     "In Egyptian Arabic the colour pattern is the same but the feminine drops the final hamza: حمرا (hamra), زرقا (zar'a), with the Cairo glottal stop for q. You will also hear بمبي (bambi) for pink, لبني (labani) for light blue and رصاصي (rusaasi) for grey."
+    ]
+   },
+   {
+    "heading": "Practise describing",
+    "paragraphs": [
+     "Translate these into Arabic, then check the rules above: a black car; the white house; the coffee is hot; a green bag; new books. Answers: سيارة سوداء، البيت الأبيض، القهوة ساخنة، حقيبة خضراء، كتب جديدة. Did you remember that books, being things, take a feminine singular adjective?",
+     "Then look around the room and describe five objects out loud with a colour and one more adjective. Describing what you see is a simple daily habit that makes agreement feel natural. If you would like a teacher to correct you as you go, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-days-months-hijri-calendar": {
+  "title": "Days of the week, months and the Hijri calendar in Arabic",
+  "description": "The Arabic days of the week, the two sets of Gregorian month names, and how the Hijri calendar works, so you can read dates and make plans with confidence.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Dates in Arabic look simple until you meet your first calendar in Cairo, Amman and Riyadh and realise they do not use the same month names. Add the Islamic Hijri calendar, which runs alongside the Gregorian one, and many learners give up and point at their phone. It is easier than it looks. Here is everything you need to say the day, read a date and understand why Ramadan moves every year."
+    ]
+   },
+   {
+    "heading": "The days of the week",
+    "paragraphs": [
+     "Most Arabic day names are built on numbers, which makes them easy to remember once you see the logic. Sunday is الأحد (al-ahad), from one. Monday is الاثنين (al-ithnayn), from two. Tuesday is الثلاثاء (ath-thulaathaa'), from three. Wednesday is الأربعاء (al-arbi'aa'), from four. Thursday is الخميس (al-khamiis), from five. Then the pattern breaks: Friday is الجمعة (al-jum'a), the day of gathering for the congregational prayer, and Saturday is السبت (as-sabt).",
+     "To say on a day, use يوم (yawm): يوم الجمعة (yawm al-jum'a), on Friday. In Egyptian Arabic the names are the same with local sounds: الحد (il-hadd), الاتنين (il-itneen), التلات (it-talaat), الأربع (il-arba'), الخميس (il-khamiis), الجمعة (il-gum'a), السبت (is-sabt). Remember that in Egypt and much of the Gulf the weekend is Friday and Saturday, so plans for the weekend mean those two days."
+    ]
+   },
+   {
+    "heading": "Two sets of Gregorian months",
+    "paragraphs": [
+     "Here is the surprise. Egypt and North Africa use month names borrowed from European languages: يناير (yanaayir), فبراير (fibraayir), مارس (maaris), أبريل (abriil), مايو (maayu), يونيو (yunyu), يوليو (yulyu), أغسطس (aghustus), سبتمبر (sibtambar), أكتوبر (uktuubar), نوفمبر (nuufambar), ديسمبر (diisambar). If you learn Egyptian Arabic, these are the ones you will use every day.",
+     "The Levant and Iraq use old Syriac names instead: كانون الثاني (kaanuun ath-thaanii) for January, شباط (shubaat) for February, آذار (aadhaar) for March, نيسان (niisaan) for April, and so on. The Gulf uses mostly the European style, often with the number too. Newspapers sometimes print both: آذار/مارس. You do not need to learn both sets at once. Learn the one for the country you care about and recognise the other when you see it."
+    ]
+   },
+   {
+    "heading": "The Hijri calendar",
+    "paragraphs": [
+     "The Hijri calendar is lunar. It counts from the Hijra, the Prophet's migration from Mecca to Medina in 622 CE, and each month begins with the new crescent moon. A lunar year is about eleven days shorter than a solar year, which is why Ramadan arrives about eleven days earlier every year and slowly moves through all the seasons.",
+     "The twelve months are محرم (muharram), صفر (safar), ربيع الأول (rabii' al-awwal), ربيع الآخر (rabii' al-aakhir), جمادى الأولى (jumaadaa al-uulaa), جمادى الآخرة (jumaadaa al-aakhira), رجب (rajab), شعبان (sha'baan), رمضان (ramadaan), شوال (shawwaal), ذو القعدة (dhuu al-qa'da) and ذو الحجة (dhuu al-hijja). Eid al-Fitr falls on the first of Shawwal and Eid al-Adha on the tenth of Dhu al-Hijja, during the Hajj season. Hijri dates are marked هـ, and Gregorian ones م, for ميلادي (miilaadii)."
+    ]
+   },
+   {
+    "heading": "Reading and saying a date",
+    "paragraphs": [
+     "A date is usually day, month, year: الخميس ١٥ يناير ٢٠٢٦ (al-khamiis khamsata 'ashar yanaayir alfayn wa sitta wa 'ishriin). In speech Egyptians say خمستاشر يناير (khamastaashar yanaayir). To ask the date: النهارده كام؟ (in-naharda kaam?) in Egyptian, or ما تاريخ اليوم؟ (maa taariikh al-yawm?) in Fusha. To ask the day: النهارده إيه؟ (in-naharda eeh?).",
+     "Small exercise: write today's date in Arabic in full, then say your birthday out loud, then find this year's Ramadan on a Hijri calendar and say its first day in Arabic. If you want to practise dates, times and plans in real conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "egyptian-arabic-present-tense": {
+  "title": "The Egyptian Arabic present tense: the b- prefix and the ha- future",
+  "description": "How Egyptians talk about now, habits and the future: the b- prefix in باكتب and بتكتب, the bare form after verbs like عايز, and ha- for the future.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "If you learned some Fusha first, Egyptian verbs can sound oddly familiar and oddly different at the same time. يكتب (yaktub) becomes بيكتب (biyiktib), and suddenly there is a b in front of everything. That little b is the key to the Egyptian present tense, and alongside it comes ha for the future. Learn these two prefixes and you can talk about your day, your habits and your plans in Cairo Arabic."
+    ]
+   },
+   {
+    "heading": "The basic form",
+    "paragraphs": [
+     "Egyptian verbs start from a basic present form without any prefix, very close to Fusha. For كتب (katab), to write, it goes: أكتب (aktib), I; تكتب (tiktib), you to a man; تكتبي (tiktibi), you to a woman; يكتب (yiktib), he; تكتب (tiktib), she; نكتب (niktib), we; تكتبوا (tiktibu), you plural; يكتبوا (yiktibu), they. Notice the plural endings in -u with no n, which is one of the clearest differences from Fusha.",
+     "This bare form is used after words of wanting, needing and being able: عايز أكتب ('aayiz aktib), I want to write; لازم أمشي (laazim amshi), I have to go; ممكن أسأل؟ (mumkin as'al?), may I ask? It is also used for suggestions: نروح؟ (nruuh?), shall we go?"
+    ]
+   },
+   {
+    "heading": "The b- prefix: now and always",
+    "paragraphs": [
+     "Add b- to the basic form and you get the everyday present: باكتب (baktib), I write or I am writing; بتكتب (bitiktib), you write; بيكتب (biyiktib), he writes; بنكتب (biniktib), we write; بيكتبوا (biyiktibu), they write. With I, the a of the verb joins the b, so it is baktib, not bi-aktib.",
+     "The b- form covers both habits and things happening now. باشرب قهوة كل يوم (bashrab ahwa kull yoom) is I drink coffee every day, and باشرب قهوة دلوقتي (bashrab ahwa dilwa'ti) is I am drinking coffee now. Context does the work. For a stronger right now, Egyptians often add the participle instead: أنا رايح الشغل (ana raayih ish-shughl), I am on my way to work.",
+     "One more spelling note: Egyptians write these forms in many ways online, such as باكتب or بكتب for I write, and you will see both in chats and on social media. There is no official spelling for the dialect, so do not worry about it. What matters is hearing the b clearly, because it tells you straight away that the speaker is talking about now or about a habit, not about the past."
+    ]
+   },
+   {
+    "heading": "The ha- prefix: the future",
+    "paragraphs": [
+     "For the future, replace b- with ha-: هاكتب (haktib), I will write; هتكتب (hatiktib), you will write; هيكتب (hayiktib), he will write; هنكتب (haniktib), we will write; هيكتبوا (hayiktibu), they will write. It does the same job as Fusha سـ (sa-) or سوف (sawfa), and it is used for plans, promises and predictions: هاكلمك بكرة (hakallimak bukra), I will call you tomorrow.",
+     "Negation is easy with both: put مش (mish) before the ha- form, مش هاروح (mish haruuh), I am not going to go, and wrap the b- form in ما...ش (ma...sh): مابكتبش (mabaktibsh), I do not write. Many speakers also say مش باكتب, especially for emphasis, and you will hear both."
+    ]
+   },
+   {
+    "heading": "Practise with your own day",
+    "paragraphs": [
+     "Fill the gaps with the right form of the verb in brackets: أنا ___ شاي كل صباح (شرب). بكرة ___ السوق (راح، أنا). هي ___ عربي كويس (تكلم). Answers: باشرب، هاروح، بتتكلم. Then say three things you do every day with b-, and three things you will do this weekend with ha-.",
+     "The Egyptian verb system becomes natural surprisingly fast when you use it about your own life. If you would like to practise talking about your routine and plans with an Egyptian teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-past-tense-verbs": {
+  "title": "The Arabic past tense: how verb endings tell you who did it",
+  "description": "A clear guide to the Arabic past tense: the endings in كتبتُ, كتبتَ and كتبوا, how they compare in Egyptian Arabic, and how to practise them.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The past tense is usually the first verb form learners meet in Arabic grammar books, and for good reason. It is the most regular part of the system and it is the form dictionaries list. The base form كتب (kataba) means he wrote, and everything else is made by adding endings. Learn those endings once and you can tell a story, describe your weekend and understand the news."
+    ]
+   },
+   {
+    "heading": "He wrote: the base form",
+    "paragraphs": [
+     "In Arabic the simplest verb form is not the infinitive, as in English, but he did. كتب (kataba) is he wrote, ذهب (dhahaba) is he went, شرب (shariba) is he drank. That is why dictionaries list verbs this way, and why teachers say the verb كتب when they mean to write. Most verbs have three root letters, and the past tense shows them very clearly.",
+     "The subject is built into the verb, so you do not need a separate pronoun. كتبتُ (katabtu) alone already means I wrote. Adding أنا (anaa) is possible, but it adds emphasis, like saying it was me who wrote."
+    ]
+   },
+   {
+    "heading": "The endings",
+    "paragraphs": [
+     "Here is the full pattern for كتب: كتبتُ (katabtu), I wrote; كتبتَ (katabta), you wrote, to a man; كتبتِ (katabti), you wrote, to a woman; كتب (kataba), he wrote; كتبتْ (katabat), she wrote; كتبنا (katabnaa), we wrote; كتبتم (katabtum), you wrote, plural; كتبوا (katabuu), they wrote. There are also dual and feminine plural forms, which you will meet in texts, but these eight carry most of everyday Arabic.",
+     "Notice that I, you and she all contain a t, and only the short vowel changes. In unvowelled writing كتبت can be any of four forms, so you read the context. The silent alif at the end of كتبوا is just a spelling convention and is not pronounced.",
+     "A good way to learn the endings is to say them with a verb you use every day, not only with كتب. Try شرب (shariba), to drink: شربتُ، شربتَ، شربتِ، شرب، شربتْ، شربنا، شربتم، شربوا. Then do the same with فتح (fataha), to open, and درس (darasa), to study. After three or four verbs, the endings stop feeling like a table and start sounding like a rhythm."
+    ]
+   },
+   {
+    "heading": "The same tense in Egyptian Arabic",
+    "paragraphs": [
+     "Egyptian Arabic uses the same idea with lighter endings: كتبت (katabt), I or you to a man wrote; كتبتي (katabti), you to a woman; كتب (katab), he; كتبت (katabit), she; كتبنا (katabna), we; كتبتوا (katabtu), you plural; كتبوا (katabu), they. The final short vowels of Fusha disappear, so I wrote and you wrote sound the same, and context tells you which.",
+     "Some very common verbs change shape. Hollow verbs with a long a in the middle shorten it with I and you: قال (aal), he said, but قلت (ult), I said; راح (raah), he went, but رحت (ruht), I went. Learn these few as you meet them rather than as a list."
+    ]
+   },
+   {
+    "heading": "Tell a short story",
+    "paragraphs": [
+     "Write five sentences about yesterday using the past tense: where you went, what you ate, who you saw, what you watched, when you slept. For example: ذهبتُ إلى السوق، اشتريتُ خبزًا، شربتُ قهوة مع صديقي (dhahabtu ilaa as-suuq, ishtaraytu khubzan, sharibtu qahwa ma'a sadiiqii), I went to the market, I bought bread, I drank coffee with my friend. Then rewrite the same story about a friend, with he or she.",
+     "Telling small stories is the fastest way to make the endings automatic. If you would like to practise past tense stories in Fusha or Egyptian Arabic with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-idafa-possession": {
+  "title": "Idafa and possessive endings: how to say my, your and the student's book in Arabic",
+  "description": "How Arabic shows possession: the idafa construction in كتاب الطالب, possessive suffixes like كتابي, and the Egyptian بتاع, with clear examples.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "English has several ways to show possession: my book, the student's book, the book of the student. Arabic mostly uses two, and both are elegant once you see how they work. One is the idafa, where two nouns are simply placed side by side. The other is a set of small endings attached to the noun. Together they let you say anything from my phone to the door of the house of the teacher."
+    ]
+   },
+   {
+    "heading": "The idafa: two nouns side by side",
+    "paragraphs": [
+     "Idafa, إضافة (idaafa), literally means addition. You put the thing owned first and the owner second: كتاب الطالب (kitaab at-taalib), the student's book, literally book the student. باب البيت (baab al-bayt), the door of the house. مدينة القاهرة (madiinat al-qaahira), the city of Cairo.",
+     "The key rule is that the first noun never takes ال (al). It becomes definite through the second noun. So كتاب الطالب already means the book of the student. If the second noun is indefinite, the whole phrase is indefinite: كتاب طالب (kitaab taalib), a student's book. You can also chain nouns: باب بيت المعلم (baab bayt al-mu'allim), the door of the teacher's house.",
+     "Idafa is everywhere in names and places, which makes it easy to practise. جامعة القاهرة (jaami'at al-qaahira), Cairo University; شارع الهرم (shaari' al-haram), Pyramids Street; وزارة الصحة (wizaarat as-sihha), the Ministry of Health. Next time you read a sign, look for two nouns side by side with ال only on the second one. You have just found an idafa."
+    ]
+   },
+   {
+    "heading": "The taa marbuuta wakes up",
+    "paragraphs": [
+     "When the first noun ends in ة, that ending is pronounced as t in an idafa. مدرسة (madrasa), a school, becomes مدرسة البنات (madrasat al-banaat), the girls' school. سيارة (sayyaara) becomes سيارة أبي (sayyaarat abii), my father's car. This small t is one of the clearest signals that you are hearing an idafa, so listen for it.",
+     "If you want an adjective, it goes after the whole idafa and agrees with the noun it describes: كتاب الطالب الجديد (kitaab at-taalib al-jadiid) can mean the new book of the student or the book of the new student. Context decides, and native speakers sometimes rephrase to avoid ambiguity."
+    ]
+   },
+   {
+    "heading": "Possessive suffixes",
+    "paragraphs": [
+     "For my, your, his and so on, Arabic attaches an ending to the noun: كتابي (kitaabii), my book; كتابك (kitaabuka), your book, to a man; كتابكِ (kitaabuki), your book, to a woman; كتابه (kitaabuhu), his book; كتابها (kitaabuhaa), her book; كتابنا (kitaabunaa), our book; كتابكم (kitaabukum), your book, plural; كتابهم (kitaabuhum), their book. Again ة becomes t: سيارتي (sayyaaratii), my car.",
+     "In Egyptian Arabic the endings are shorter: كتابي (kitaabi), كتابك (kitaabak) to a man, كتابك (kitaabik) to a woman, كتابه (kitaabu), كتابها (kitabha), كتابنا (kitabna), كتابكم (kitabkum), كتابهم (kitabhum). Egyptians also love the word بتاع (bitaa'), belonging to, which avoids the idafa altogether: الكتاب بتاعي (il-kitaab bitaa'i), my book, or العربية بتاعة أحمد (il-'arabiyya bitaa'it ahmad), Ahmed's car. It agrees with the noun: بتاع، بتاعة، بتوع."
+    ]
+   },
+   {
+    "heading": "Practise possession",
+    "paragraphs": [
+     "Translate into Fusha: the teacher's house; my mother's car; our school; the door of the room; her phone. Answers: بيت المعلم، سيارة أمي، مدرستنا، باب الغرفة، هاتفها. Then say the same five in Egyptian, using بتاع for at least two of them.",
+     "Possession appears in nearly every sentence you will ever say, so it pays to make it automatic early. If you would like to drill idafa and suffixes in conversation with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-family-words": {
+  "title": "Arabic family words: the two uncles, the two aunts and everyone else",
+  "description": "Family vocabulary in Fusha and Egyptian Arabic, including why Arabic has two words for uncle and aunt (عم and خال, عمة and خالة) and how to use them.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Family is at the heart of daily life in the Arab world, and it is one of the first things people will ask you about. Are you married? Do you have children? How many brothers do you have? Arabic family words are also more precise than English ones. There is no single word for uncle or aunt: it depends on which side of the family they come from. Here are the words you need, in Fusha and in Egyptian Arabic."
+    ]
+   },
+   {
+    "heading": "The close family",
+    "paragraphs": [
+     "Start with the core: أب (ab), father, and أم (umm), mother; together الوالدان (al-waalidaan), the parents. أخ (akh), brother, and أخت (ukht), sister. ابن (ibn), son, and بنت (bint), daughter; children in general are أولاد (awlaad) or أطفال (atfaal). Husband is زوج (zawj) and wife is زوجة (zawja).",
+     "In Egyptian Arabic you will hear بابا (baaba) and ماما (maama) for dad and mum, used by adults too, and أبويا (abuuya), my father, and أمي (ummi), my mother. Husband and wife are جوز (gooz) and مراة (mraat), or more politely زوجي (zoogi) and مراتي (mraati). Brothers are إخوات (ikhwaat), a word Egyptians often use for brothers and sisters together."
+    ]
+   },
+   {
+    "heading": "Two uncles and two aunts",
+    "paragraphs": [
+     "Here is the part every learner remembers. Your father's brother is عم ('amm), and your father's sister is عمة ('amma). Your mother's brother is خال (khaal), and your mother's sister is خالة (khaala). So my uncle can be عمي ('ammii) or خالي (khaalii), and Arabs will often ask which one you mean if you speak English.",
+     "Cousins follow the same logic and are described, not named with one word: ابن عمي (ibn 'ammii), my cousin, the son of my paternal uncle; بنت خالتي (bint khaaltii), my cousin, the daughter of my maternal aunt. It sounds long, but it tells the listener exactly who the person is, which matters in a culture where extended family is close.",
+     "Egyptians also use these words for people who are not relatives at all. An older man might be called عمو ('amu) by children, and an older woman طنط (tant) or خالتي (khalti). Calling a respected older man يا عم (ya 'amm) is also common among friends, a little like mate."
+    ]
+   },
+   {
+    "heading": "Grandparents, in-laws and beyond",
+    "paragraphs": [
+     "Grandfather is جد (jadd) and grandmother is جدة (jadda); in Egypt جدو (gidu) and تيتة (teeta) are the warm everyday forms. Grandson is حفيد (hafiid) and granddaughter حفيدة (hafiida). Father-in-law is حمو (hamuu) in Fusha but حما (hama) in Egypt, and mother-in-law is حماة (hamaat) or حماتي (hamaati), my mother-in-law, a word that appears in many Egyptian jokes and comedies.",
+     "One more useful word is عيلة ('eela) in Egyptian, or عائلة ('aa'ila) in Fusha, family. When someone asks عيلتك كبيرة؟ ('eeltak kbiira?), is your family big?, they are not being nosy. It is a normal and friendly way to get to know you."
+    ]
+   },
+   {
+    "heading": "Draw your family tree",
+    "paragraphs": [
+     "Draw a small family tree and label everyone in Arabic, using the possessive endings: أبي، أمي، أخي، عمتي، خالي, and so on. Then answer these questions out loud: عندك كام أخ وأخت؟ ('andak kaam akh w ukht?), how many brothers and sisters do you have?; ساكن مع عيلتك؟ (saakin ma' 'eeltak?), do you live with your family?",
+     "Talking about family is one of the warmest ways to make friends in Arabic. If you would like to practise these conversations with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-question-words": {
+  "title": "Arabic question words in Fusha and Egyptian: what, where, when, why and how",
+  "description": "The Arabic question words side by side in Fusha and Egyptian Arabic, such as ماذا and إيه, أين and فين, متى and إمتى, with word order tips and examples.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Questions are the tool that keeps a conversation going, and they are also where Fusha and Egyptian Arabic look most different. A learner who asks ماذا تريد؟ in a Cairo shop will be understood but will sound like a news presenter. The Egyptian version is عايز إيه؟ This guide puts the two systems side by side so you can recognise both and use the right one."
+    ]
+   },
+   {
+    "heading": "The main question words",
+    "paragraphs": [
+     "What: ماذا (maadhaa) before verbs and ما (maa) before nouns in Fusha; إيه (eeh) in Egyptian. Where: أين (ayna) in Fusha; فين (feen) in Egyptian. When: متى (mataa) in Fusha; إمتى (imta) in Egyptian. Who: من (man) in Fusha; مين (miin) in Egyptian. Why: لماذا (limaadhaa) in Fusha; ليه (leeh) in Egyptian. How: كيف (kayfa) in Fusha; إزاي (izzaay) in Egyptian. How much or how many: كم (kam) in Fusha; كام (kaam) in Egyptian, and بكام (bikaam) for prices. Which: أي (ayy) in Fusha; أنهي (anhi) in Egyptian.",
+     "Some pairs are easy because they are close, like كم and كام or من and مين. Others, like إزاي and كيف, look unrelated, so learn them as a pair from the start.",
+     "Two Egyptian words deserve special attention because they appear in every conversation. إيه (eeh) is not only what, it also shows surprise: إيه ده؟ (eeh da?), what is this? or what on earth? And فين (feen) combines with other words: لفين؟ (li-feen?), to where?, is the question a taxi driver asks you, and منين؟ (mineen?), from where?, is how people ask where you are from: إنت منين؟ (inta mineen?)."
+    ]
+   },
+   {
+    "heading": "Word order: first or last",
+    "paragraphs": [
+     "In Fusha the question word comes first: أين تسكن؟ (ayna taskun?), where do you live?; متى يبدأ الدرس؟ (mataa yabda' ad-dars?), when does the lesson start? This feels natural for English speakers.",
+     "In Egyptian Arabic the question word usually stays where the answer would be, often at the end: ساكن فين؟ (saakin feen?), where do you live?, literally living where?; الدرس هيبدأ إمتى؟ (id-dars hayibda' imta?), the lesson will start when? and اسمك إيه؟ (ismak eeh?), what is your name?, literally your name what? Once you notice this, Egyptian questions become much easier to understand, because the sentence keeps the shape of the answer: اسمي سارة (ismi saara)."
+    ]
+   },
+   {
+    "heading": "Yes or no questions",
+    "paragraphs": [
+     "Fusha marks yes or no questions with هل (hal) at the start: هل أنت مصري؟ (hal anta misrii?), are you Egyptian? You will also see أ (a) attached to the first word in more literary texts. Egyptian Arabic does not use هل in speech. You simply raise your voice at the end: إنت مصري؟ (inta masri?).",
+     "For answers: نعم (na'am) and لا (laa) in Fusha; أيوه (aywa) and لأ (la') in Egyptian. And a polite way to soften a question in both is to start with لو سمحت (law samaht), excuse me, or ممكن أسأل؟ (mumkin as'al?), may I ask?"
+    ]
+   },
+   {
+    "heading": "Practise with questions about you",
+    "paragraphs": [
+     "Turn these Fusha questions into Egyptian: ما اسمك؟ أين تعمل؟ لماذا تتعلم العربية؟ كيف حالك؟ كم عمرك؟ Answers: اسمك إيه؟ بتشتغل فين؟ بتتعلم عربي ليه؟ إزيك؟ عندك كام سنة؟ Then answer each one about yourself in full sentences.",
+     "Being able to ask is what turns you from a listener into a speaker. If you would like to practise real conversations in Fusha, Egyptian or both, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-negation": {
+  "title": "Negation in Arabic: لا, ما, لم, لن, ليس and the Egyptian مش",
+  "description": "How to say no and not in Arabic: when to use لا, ما, لم, لن and ليس in Fusha, and how Egyptians negate with مش and the ما...ش wrap.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "English has one main word for negation: not. Fusha Arabic has five, and each one belongs to a different tense or sentence type. Egyptian Arabic then does something completely different with مش and a little ش at the end of the verb. It sounds complicated, but the choice is logical, and after a few weeks of practice you will pick the right word without thinking."
+    ]
+   },
+   {
+    "heading": "لا for the present, ليس for is not",
+    "paragraphs": [
+     "لا (laa) is the simplest. As an answer it means no, and before a present tense verb it means not: لا أفهم (laa afham), I do not understand; لا يسكن هنا (laa yaskun hunaa), he does not live here. It is also used for negative commands: لا تتأخر (laa tata'akhkhar), do not be late.",
+     "ليس (laysa) negates sentences without a verb, the ones where English uses is or are: الجو ليس حارًا (al-jaww laysa haarran), the weather is not hot. ليس changes with the subject: لستُ (lastu), I am not; لستَ (lasta), you are not; ليست (laysat), she is not; ليسوا (laysuu), they are not. Notice the adjective after it takes the -an ending in careful Fusha."
+    ]
+   },
+   {
+    "heading": "لم and ما for the past, لن for the future",
+    "paragraphs": [
+     "For the past, Fusha uses لم (lam) with the present form of the verb, in a special shortened mood: لم أذهب (lam adhhab), I did not go; لم يكتبوا (lam yaktubuu), they did not write. It looks strange to use a present form for the past, but it is one of the most common patterns in written Arabic. You can also say ما ذهبتُ (maa dhahabtu) with the past form, which is slightly more conversational.",
+     "For the future, use لن (lan) with the present form: لن أنسى (lan ansaa), I will not forget; لن يحضر (lan yahdur), he will not come. لن replaces سـ and سوف, so you never say لن سأذهب.",
+     "In everyday reading you will meet لم far more often than ما with the past tense, so it is worth getting used to its shortened verb forms. For most verbs only the last vowel changes, but with verbs ending in a long vowel, the vowel disappears: يمشي (yamshii) becomes لم يمشِ (lam yamshi), he did not walk, and يكون (yakuun) becomes لم يكن (lam yakun), he was not. That last one is very common, so learn it as a phrase."
+    ]
+   },
+   {
+    "heading": "Egyptian Arabic: مش and ما...ش",
+    "paragraphs": [
+     "Egyptian Arabic uses two tools. The first is مش (mish), which negates anything that is not a verb: أنا مش تعبان (ana mish ta'baan), I am not tired; ده مش كويس (da mish kwayyis), this is not good. It also negates the future and many participles: مش هاروح (mish haruuh), I am not going to go; مش عارف (mish 'aarif), I do not know.",
+     "The second is the wrap ما...ش (ma...sh) around a verb: ماكتبتش (makatabtish), I did not write; مابيفهمش (mabyifhamsh), he does not understand; ماتنساش (matinsaash), do not forget. The ش is the part you will hear most clearly, so if a verb ends in sh, think negative. A few words take ش directly: معنديش (ma'andiish), I do not have; مفيش (mafiish), there is not. مفيش مشكلة (mafiish mushkila), no problem, is one of the most useful phrases in Egypt."
+    ]
+   },
+   {
+    "heading": "Practise saying no",
+    "paragraphs": [
+     "Make these Fusha sentences negative: أفهم السؤال. ذهبتُ إلى العمل. سأسافر غدًا. الدرس صعب. Answers: لا أفهم السؤال. لم أذهب إلى العمل. لن أسافر غدًا. الدرس ليس صعبًا. Now say each one in Egyptian: مش فاهم السؤال، مارحتش الشغل، مش هاسافر بكرة، الدرس مش صعب.",
+     "Negation is something you use constantly, so it is worth practising until it is quick. If you would like a teacher to drill these with you in real conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "egyptian-arabic-slang-expressions": {
+  "title": "Everyday Egyptian expressions: ماشي, خلاص, يلا, معلش, أيوه and how to use them",
+  "description": "The small Egyptian words you hear in every conversation, like ماشي, خلاص, يلا, معلش and أيوه, what they really mean and how to use them naturally.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Spend an hour in a Cairo cafe and you will hear the same handful of words again and again. They are short, they change meaning with tone, and no textbook dialogue quite prepares you for them. These are the words that make Egyptian Arabic sound Egyptian. Learn them well and your Arabic will instantly feel warmer and more natural, even if your grammar is still basic."
+    ]
+   },
+   {
+    "heading": "ماشي and أيوه: agreeing",
+    "paragraphs": [
+     "ماشي (maashi) literally means walking, but in conversation it means OK, fine, agreed. نتقابل الساعة خمسة؟ ماشي (nit'aabil is-saa'a khamsa? maashi), shall we meet at five? OK. Said slowly with a falling tone, ماشي can also mean fine, whatever, so listen to the voice as well as the word.",
+     "أيوه (aywa) is yes, the everyday Egyptian version of نعم (na'am). You will also hear آه (aah) for a quick yes, and طبعًا (tab'an), of course. For no, Egyptians say لأ (la'), with a short catch at the end."
+    ]
+   },
+   {
+    "heading": "خلاص and يلا: finishing and starting",
+    "paragraphs": [
+     "خلاص (khalaas) is one of the most flexible words in the dialect. It means finished, that is it, enough, or settled. خلاص، اتفقنا (khalaas, ittafa'na), OK, we agreed. خلاص، كفاية (khalaas, kifaaya), that is enough. If someone keeps apologising, a gentle خلاص خلاص means it is fine, forget it.",
+     "يلا (yalla) means come on, let us go, or hurry up. يلا بينا (yalla biina), let us go. يلا نتغدى (yalla nitghadda), come on, let us have lunch. Parents say it to children, friends say it to each other, and you will say it ten times a day once you live in Egypt. يلا بقى (yalla ba'a) adds impatience: come on, already."
+    ]
+   },
+   {
+    "heading": "معلش and other small helpers",
+    "paragraphs": [
+     "معلش (ma'lesh) means sorry, never mind or it is OK, depending on who says it. If you bump into someone, معلش is a light sorry. If someone else makes a small mistake, معلش from you means do not worry about it. It is also used to soften a request: معلش، ممكن تستناني دقيقة؟ (ma'lesh, mumkin tistannaani di'ii'a?), sorry, could you wait for me a minute?",
+     "A few more you will hear constantly: بقى (ba'a), a filler that adds emphasis, a bit like so or then; يعني (ya'ni), I mean or kind of, the Egyptian um; طب (tab), OK so, used to change topic; أوي (awi), very, after an adjective: حلو أوي (hilw awi), really nice. And تمام (tamaam), perfect or all good, which also works as an answer to how are you.",
+     "A word about tone. Many of these expressions can sound kind or rude depending on how they are said, so copy the people you hear rather than a dictionary. A soft معلش with a smile is gentle; a sharp one can sound dismissive. When in doubt, add a polite word around it, such as لو سمحت (law samaht) or شكرًا (shukran), and people will read your intention correctly."
+    ]
+   },
+   {
+    "heading": "Use them in a mini dialogue",
+    "paragraphs": [
+     "Read this out loud and notice how much is carried by the small words: يلا نروح؟ / استنى شوية، معلش. / ماشي، بس بسرعة. / خلاص، أنا جاهز. / تمام، يلا بينا. (Shall we go? / Wait a bit, sorry. / OK, but quickly. / There, I am ready. / Great, let us go.) Then write your own five line dialogue using at least four of these words.",
+     "These words are much easier to pick up when you hear them in real speech with the right tone. If you would like to practise natural Egyptian conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-at-the-doctor-in-egypt": {
+  "title": "Arabic at the doctor and the pharmacy in Egypt: phrases that help when you are unwell",
+  "description": "Egyptian Arabic for describing symptoms, seeing a doctor and buying medicine at the pharmacy, with the body words and questions you will actually hear.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Nobody plans to get sick on a trip or in their first months living in Egypt, but almost everyone does at some point. A stomach bug, a cold, a twisted ankle. Many doctors in Egypt speak English, but receptionists, pharmacists and nurses often do not, and explaining how you feel in Arabic makes everything calmer and faster. This guide is not medical advice: in an emergency, call 123 for an ambulance in Egypt."
+    ]
+   },
+   {
+    "heading": "Saying how you feel",
+    "paragraphs": [
+     "The key word is تعبان (ta'baan), tired or unwell, or تعبانة (ta'baana) for a woman. أنا تعبان شوية (ana ta'baan shwayya), I am a bit unwell. To say something hurts, Egyptians use وجع (waga'), pain, or the verb بيوجعني (biywga'ni), it hurts me: راسي بتوجعني (raasi bitwga'ni), my head hurts; بطني بتوجعني (batni bitwga'ni), my stomach hurts.",
+     "Useful symptoms: عندي سخونية ('andi sukhuuniyya), I have a fever; عندي برد ('andi bard), I have a cold; عندي كحة ('andi kohha), I have a cough; عندي إسهال ('andi is-haal), I have diarrhoea; عندي ترجيع ('andi targii'), I am vomiting; دايخ (daayikh), dizzy. To say since when: من امبارح (min imbaarih), since yesterday; من تلات أيام (min talat iyyaam), for three days."
+    ]
+   },
+   {
+    "heading": "Body words",
+    "paragraphs": [
+     "Learn these with your hand on each part: راس (raas), head; عين ('een), eye; ودن (widn), ear; سنان (sinaan), teeth; زور (zoor), throat; صدر (sidr), chest; بطن (batn), stomach; ضهر (dahr), back; إيد (iid), hand or arm; رجل (rigl), leg or foot. Many are slightly different from Fusha, where throat is حلق (halq) and back is ظهر (zahr), but doctors understand both.",
+     "If you are injured, اتعورت (it'awwart) means I got hurt, and رجلي اتلوت (rigli itlawit) means I twisted my ankle. For allergies, say عندي حساسية من ... ('andi hasasiyya min ...), I am allergic to ..., a sentence worth memorising if it applies to you."
+    ]
+   },
+   {
+    "heading": "At the doctor and at the pharmacy",
+    "paragraphs": [
+     "At a clinic you might hear: عندك إيه؟ ('andak eeh?), what is the matter?; بتاخد أدوية؟ (bitaakhud adwiya?), are you taking any medicine?; افتح بقك (iftah bu''ak), open your mouth; خد نفس (khud nafas), take a breath. The doctor will write a روشتة (roshetta), a prescription, a word borrowed from Italian.",
+     "Pharmacies, صيدلية (saydaliyya), are everywhere in Egypt, often open late, and pharmacists are very used to giving advice. Ask: عندك حاجة للصداع؟ ('andak haaga lis-sudaa'?), do you have something for a headache? Then: آخده إزاي؟ (aakhdu izzaay?), how do I take it?; كام مرة في اليوم؟ (kaam marra fil-yoom?), how many times a day?; قبل الأكل ولا بعده؟ ('abl il-akl walla ba'du?), before or after food? Many pharmacies also deliver, دليفري (delivery), which is very helpful when you cannot go out.",
+     "If you have to go to a hospital, مستشفى (mustashfa), the emergency department is الطوارئ (it-tawaari'), and many people still call it الاستقبال (il-isti'baal). It also helps to carry a short note in Arabic with your blood type, any allergies and any medicines you take regularly. Writing it while you are well, with a teacher or an Arabic speaking friend, can save a lot of stress later."
+    ]
+   },
+   {
+    "heading": "Prepare before you need it",
+    "paragraphs": [
+     "Write three sentences about a time you were ill, using عندي, بيوجعني and من. For example: عندي سخونية من امبارح، وزوري بيوجعني (I have had a fever since yesterday, and my throat hurts). Then role play the pharmacy questions out loud, asking and answering.",
+     "It is much easier to learn these phrases when you are well than when you need them. If you are moving to Egypt or travelling soon, book a free trial lesson with maktub and we will practise real situations like this one with you."
+    ]
+   }
+  ]
+ },
+ "arabic-calligraphy-styles": {
+  "title": "Arabic calligraphy styles for learners: Naskh, Ruq'a, Thuluth, Diwani and Kufi",
+  "description": "A learner's guide to the main Arabic calligraphy styles, where you will see each one in daily life, and how knowing them helps you read real Arabic.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Many people come to Arabic because of its writing. A line of calligraphy on a mosque wall or a book cover can be breathtaking even before you can read a word. For learners, though, the different styles are also practical. The Arabic you see on shop signs, handwritten notes and official certificates is not always the neat print from your textbook. Knowing the five main styles helps you recognise letters wherever they appear."
+    ]
+   },
+   {
+    "heading": "Naskh and Ruq'a: the everyday pair",
+    "paragraphs": [
+     "Naskh, نسخ (naskh), is the style you already know. It is clear, rounded and balanced, and it is the basis of most printed books, newspapers and screen fonts. Most printed copies of the Quran use a refined form of Naskh too. If you learn to read from a textbook, you are learning Naskh.",
+     "Ruq'a, رقعة (ruq'a), is the style of everyday handwriting in much of the Arab world, especially Egypt and the Levant. It is fast and compact, many letters sit on the line, and dots are often joined into small strokes, so two dots can become a dash and three a little caret. Your teacher's notes, a shop's handwritten price list and a friend's birthday card are likely to be in something close to Ruq'a. Learning to read it is one of the most useful steps after the alphabet.",
+     "A practical tip for Ruq'a: the letters س (siin) and ش (shiin) usually lose their teeth and become a smooth line, and the dots of ت (taa) and ق (qaaf) are often written as a single short stroke. Once you know these few habits, most Egyptian handwriting becomes readable, even if it never looks quite like your textbook."
+    ]
+   },
+   {
+    "heading": "Thuluth: the monumental style",
+    "paragraphs": [
+     "Thuluth, ثلث (thuluth), is the grand style you see on mosque walls, domes, gates and the titles of important books. Its letters are tall and curved, words often overlap and stack, and it is written with great attention to proportion. A single phrase in Thuluth can fill an entire panel.",
+     "For learners, Thuluth is beautiful but hard to read, even for many native speakers, because letters are placed for beauty rather than in a simple line. When you see it, try to find one familiar word first, such as الله (allaah) or بسم (bismi), and work outwards from there."
+    ]
+   },
+   {
+    "heading": "Diwani and Kufi",
+    "paragraphs": [
+     "Diwani, ديواني (diiwaanii), was developed in the Ottoman court for official decrees. It flows in long, connected curves and is often tilted, which made it hard to forge. Today you will see it on wedding invitations, certificates and elegant logos. It is decorative, so do not worry if it takes you a long time to read.",
+     "Kufi, كوفي (kuufii), named after the city of Kufa in Iraq, is one of the oldest styles. It is angular and geometric, and it was used in early Quran manuscripts and in architecture. A square form of Kufi is still used in modern logos and tile designs, where words become patterns. Seeing how far Kufi is from Naskh helps you understand that the letter shapes, not the style, are what you are really learning."
+    ]
+   },
+   {
+    "heading": "Try it yourself",
+    "paragraphs": [
+     "Write your name in Arabic in normal Naskh print. Then look up the same name in Ruq'a and copy it three times, noticing how the dots change. Finally, next time you pass a mosque, a restaurant sign or a wedding invitation, try to name the style before you try to read the words.",
+     "Reading real handwriting and signs is a big step in confidence. If you would like help reading Ruq'a, signs and handwritten notes alongside your grammar, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "learn-arabic-with-songs": {
+  "title": "Learning Arabic with songs: Fairuz, Umm Kulthum, Amr Diab and how to use them",
+  "description": "How to use Arabic songs to learn vocabulary, pronunciation and dialect, which singers suit which goals, and a simple routine that actually works.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Songs are one of the most enjoyable ways to learn Arabic, and one of the most misused. Many learners put on a playlist, enjoy the melody and remember almost nothing. Used with a little method, though, a song gives you rhythm, pronunciation and phrases that stick for years, because music is very good at carrying language into long term memory. Here is how to choose songs and how to study them."
+    ]
+   },
+   {
+    "heading": "Choose the right singer for your goal",
+    "paragraphs": [
+     "Different singers teach different Arabic. Amr Diab and most modern Egyptian pop use Egyptian Arabic, so they are ideal if you are learning the Cairo dialect. Songs like Tamally Maak and Nour El Ein are slow enough, clear and full of everyday love vocabulary such as حبيبي (habiibi), my love, and قلبي (albi), my heart.",
+     "Umm Kulthum is the great voice of Egypt in the twentieth century. Some of her songs, such as Enta Omri, are in Egyptian Arabic, while others, like Al Atlal, are classical poems in Fusha. They are long and slow, which is helpful for listening, but the vocabulary is often poetic, so treat them as a treat at intermediate level.",
+     "Fairuz, from Lebanon, sings mostly in Levantine Arabic, with some songs set to Fusha poems, such as Sakan al Layl, written by Gibran Khalil Gibran. Her diction is famously clear, so she is a favourite with learners of all dialects, and her songs are part of the morning routine in many Arab homes."
+    ]
+   },
+   {
+    "heading": "A routine that works",
+    "paragraphs": [
+     "Pick one song and stay with it for a week. On day one, just listen and enjoy. On day two, find the lyrics in Arabic on a lyrics site and read along while listening, marking words you recognise. On day three, look up the chorus line by line and write its meaning in your notebook. On days four and five, sing the chorus with the recording, then without it. By the end of the week you will own a few lines completely.",
+     "Focus on the chorus, not the whole song. Choruses repeat, so they give you the most practice for the least effort. And keep a small list of phrases from songs, not single words. يا ريت (ya reet), I wish, or على طول ('ala tuul), always, will appear again in films and conversation."
+    ]
+   },
+   {
+    "heading": "What songs can and cannot do",
+    "paragraphs": [
+     "Songs are excellent for pronunciation, especially for long vowels, the letter ع ('ayn) and the rhythm of phrases. They build listening confidence and give you emotional vocabulary that textbooks often skip. They also connect you to the culture: Egyptians will light up if you mention a favourite Amr Diab song.",
+     "But songs are not a full course. Lyrics bend grammar for rhythm, repeat a narrow set of themes, and often mix dialect and Fusha. Use them alongside structured lessons, not instead of them, and do not be surprised if a word means something slightly different in a song than in daily speech."
+    ]
+   },
+   {
+    "heading": "Start with one chorus",
+    "paragraphs": [
+     "Choose one song from this article, find the official audio and the Arabic lyrics, and learn the chorus this week using the routine above. Then write down three phrases from it with their meanings, and try to use one of them in a sentence of your own.",
+     "A teacher can explain the dialect, the poetry and the cultural background behind a song in minutes. If you would like to bring your favourite songs into your lessons, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "learning-arabic-in-the-gulf": {
+  "title": "Learning Arabic as an expat in Dubai, Abu Dhabi or Riyadh: which Arabic actually helps",
+  "description": "Living in the Gulf and want to learn Arabic? Which Arabic to choose in Dubai, Abu Dhabi or Riyadh, what to expect, and how to get real practice.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Many expats in the Gulf say the same thing: I have lived here for years and I still do not speak Arabic. It is not laziness. In Dubai or Riyadh you can work, shop and socialise entirely in English, and people often switch to English as soon as they hear an accent. Yet learning Arabic changes how you experience the region. The question is which Arabic to learn, and how to practise in a city where everyone wants to speak English with you."
+    ]
+   },
+   {
+    "heading": "The language situation in the Gulf",
+    "paragraphs": [
+     "In the UAE, Qatar and Kuwait, most residents are expats, so English and other languages are everywhere. In Saudi Arabia, Arabic is more present in daily life, especially outside the business districts. In all of these countries, Modern Standard Arabic is the language of official documents, signs, contracts and news, while people speak their local Gulf dialects at home and with friends.",
+     "There is also a third Arabic you will hear constantly: Egyptian, Levantine and Sudanese Arabic from the many Arab expats who work in hospitals, schools, offices and shops. In practice, a lot of the Arabic spoken to you in a Dubai pharmacy or a Riyadh office may not be Gulf Arabic at all."
+    ]
+   },
+   {
+    "heading": "Which Arabic should you learn?",
+    "paragraphs": [
+     "If you need to read documents, follow the news or work in government, start with Modern Standard Arabic. It is understood everywhere and it is the base for reading every sign and form you will see. If your goal is to talk with Emirati or Saudi colleagues and neighbours, add Gulf Arabic, often called خليجي (khaliijii). Some useful words: شلونك؟ (shloonak?), how are you?; زين (zeen), good; وايد (waayid), very or a lot, common in the UAE and Kuwait; أبغى (abgha), I want, in Saudi Arabia; وش (wesh), what, in much of Saudi Arabia.",
+     "Egyptian Arabic is a strong practical choice too. Thanks to decades of Egyptian films, series and music, it is understood across the Gulf, and many of the Arabic speakers you meet every day are Egyptian. A learner who speaks clear Egyptian or Fusha will be understood by Emiratis and Saudis, even if they answer in their own dialect."
+    ]
+   },
+   {
+    "heading": "How to get real practice",
+    "paragraphs": [
+     "The biggest challenge is that people switch to English. A friendly sentence helps: ممكن نتكلم عربي؟ أنا بتعلم (mumkin nitkallam 'arabi? ana bat'allim), can we speak Arabic? I am learning. Most people are delighted and will slow down for you. Taxi drivers, shop staff and colleagues from other Arab countries are often the most patient partners.",
+     "Use what the city gives you. Read bilingual road signs and menus and cover the English. Listen to Arabic radio in the car. Learn the greetings and courtesies of the place, such as السلام عليكم (as-salaamu 'alaykum) and its reply, which go a long way in the Gulf. And be consistent: twenty minutes of Arabic every day beats a long class once a month."
+    ]
+   },
+   {
+    "heading": "Start this week",
+    "paragraphs": [
+     "Pick three situations from your daily life, such as ordering coffee, a taxi ride and greeting a colleague, and learn five Arabic sentences for each. Use one situation every day this week, even if the conversation switches to English after the first line.",
+     "Living in the Gulf gives you more Arabic around you than you might think. If you would like a plan that fits your goals and your schedule as an expat, in Fusha, Egyptian or both, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "nominal-and-verbal-sentences": {
+  "title": "Nominal and verbal sentences in Arabic: the two basic sentence types of Fusha",
+  "description": "Fusha has two kinds of sentence: one that starts with a noun and one that starts with a verb. How each works, how verbs agree, and when to use which.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Arabic grammar books divide every sentence into two types: the nominal sentence, الجملة الاسمية (al-jumla al-ismiyya), which starts with a noun, and the verbal sentence, الجملة الفعلية (al-jumla al-fi'liyya), which starts with a verb. This is not just a label. It changes word order, verb agreement and even the feel of a sentence. Understanding the two types makes reading Fusha, especially news and literature, much easier."
+    ]
+   },
+   {
+    "heading": "The nominal sentence",
+    "paragraphs": [
+     "A nominal sentence has two parts: the subject, المبتدأ (al-mubtada'), and the predicate, الخبر (al-khabar). The simplest kind has no verb at all: البيت كبير (al-bayt kabiir), the house is big; أنا طالب (anaa taalib), I am a student; الكتاب على الطاولة (al-kitaab 'alaa at-taawila), the book is on the table. In the present tense Arabic does not need a word for is, so the subject and predicate simply sit next to each other.",
+     "The subject is usually definite and the predicate usually indefinite, which is how the reader knows it is a sentence and not a phrase like the big house. A nominal sentence can also contain a verb, as long as the noun comes first: الطلاب درسوا (at-tullaab darasuu), the students studied. Here the verb agrees fully with the subject, including the plural.",
+     "In the past or future, the nominal sentence needs the verb كان (kaana), to be: كان البيت كبيرًا (kaana al-bayt kabiiran), the house was big; سيكون الجو جميلًا (sa-yakuunu al-jaww jamiilan), the weather will be nice. Notice that the predicate now takes the -an ending. This small change is one of the first case endings learners meet, and it appears constantly in written Arabic."
+    ]
+   },
+   {
+    "heading": "The verbal sentence",
+    "paragraphs": [
+     "A verbal sentence starts with the verb, followed by the subject, الفاعل (al-faa'il), and then any object: كتب الطالب الدرس (kataba at-taalib ad-dars), the student wrote the lesson. This verb first order is very common in formal Arabic, in the Quran, in classical texts and in news reports: قال الوزير (qaala al-waziir), the minister said.",
+     "Here is the rule that surprises learners: when the verb comes first, it agrees with the subject in gender but stays singular. So you write درس الطلاب (darasa at-tullaab), the students studied, with a singular verb, but الطلاب درسوا (at-tullaab darasuu) with a plural verb once the subject comes first. With a feminine subject the verb is feminine singular: حضرت الطالبات (hadarat at-taalibaat), the female students attended."
+    ]
+   },
+   {
+    "heading": "When to use which",
+    "paragraphs": [
+     "Both are correct, but they feel different. A verbal sentence focuses on the action and is the default in narrative and news: what happened. A nominal sentence focuses on the topic: who or what we are talking about. Compare وصل الضيوف (wasala ad-duyuuf), the guests arrived, a simple report, with الضيوف وصلوا (ad-duyuuf wasaluu), as for the guests, they have arrived, which puts the guests in the spotlight.",
+     "Spoken dialects, including Egyptian Arabic, mostly prefer subject first order and full agreement: الولاد راحوا (il-wilaad raahu), the boys went. So if you learned Egyptian first, the singular verb before a plural subject in Fusha may feel wrong at first. It is one of the clearest markers of formal style, and noticing it will help you read headlines quickly."
+    ]
+   },
+   {
+    "heading": "Practise both orders",
+    "paragraphs": [
+     "Rewrite these nominal sentences as verbal sentences: المعلمون حضروا. البنت قرأت القصة. الأولاد لعبوا في الحديقة. Answers: حضر المعلمون. قرأت البنت القصة. لعب الأولاد في الحديقة. Check the verbs: singular in the verbal sentences, plural in the nominal ones. Then find one news headline and decide which type it is.",
+     "Sentence structure is where Fusha really starts to click. If you would like a teacher to guide you through real texts and explain the grammar as you read, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "inshallah-mashallah-everyday-expressions": {
+  "title": "Inshallah, Mashallah, Alhamdulillah, Bismillah: what they mean and how people use them every day",
+  "description": "A respectful guide to Inshallah, Mashallah, Alhamdulillah and Bismillah: their meaning, when Arabs say them in daily life, and how learners can use them well.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "If you spend a day with Arabic speakers, you will hear the name of God many times, in greetings, at meals, about the weather and about next week's meeting. These expressions come from Islamic tradition, and they are also part of the everyday language of Arab Christians and of people who are not very religious at all. Understanding them, and using them respectfully, is one of the quickest ways to sound and feel at home in Arabic."
+    ]
+   },
+   {
+    "heading": "Inshallah: if God wills",
+    "paragraphs": [
+     "إن شاء الله (in shaa' allaah) means if God wills. Muslims say it when speaking about the future, following the Quranic teaching that a believer should not say I will do something tomorrow without adding if God wills. So it naturally attaches to plans: أشوفك بكرة إن شاء الله (ashuufak bukra inshallah), see you tomorrow, God willing.",
+     "In daily life it has a range of tones. Said warmly, it is a sincere yes, with humility about the future. In some contexts, said vaguely, it can also be a polite way of not committing, a bit like we will see. Learners sometimes joke about this, but most of the time inshallah is meant sincerely, and it is respectful to treat it that way. Notice the spelling too: إن شاء الله is written as three words."
+    ]
+   },
+   {
+    "heading": "Mashallah: admiring with blessing",
+    "paragraphs": [
+     "ما شاء الله (maa shaa' allaah) means what God has willed. People say it when they admire something good: a new baby, a beautiful house, a child's good grades, someone's progress in Arabic. It expresses appreciation and recognises that the good thing comes from God. Many people also say it to protect what they praise from envy, the evil eye, which is a common concern in the region.",
+     "So if a friend shows you photos of their children, ما شاء الله، ربنا يخليهم (mashallah, rabbina yikhalliihum), mashallah, may God keep them, is a perfect Egyptian response. It is much warmer than just saying they are cute."
+    ]
+   },
+   {
+    "heading": "Alhamdulillah and Bismillah",
+    "paragraphs": [
+     "الحمد لله (al-hamdu lillaah) means praise be to God. It is the standard answer to how are you: إزيك؟ الحمد لله (izzayyak? il-hamdu lillaah), how are you? Thank God, fine. People also say it after finishing a meal, after sneezing, when good news arrives and, importantly, in difficult times, as an expression of patience and gratitude whatever happens. When someone sneezes and says الحمد لله, others reply يرحمك الله (yarhamuka allaah), may God have mercy on you.",
+     "بسم الله (bismillaah) means in the name of God. It is said before starting something: eating, drinking, travelling, beginning work or even lifting something heavy. In its full form, بسم الله الرحمن الرحيم (bismillaah ar-rahmaan ar-rahiim), in the name of God, the Most Gracious, the Most Merciful, it opens every chapter of the Quran but one, and it is written at the top of many letters and documents."
+    ]
+   },
+   {
+    "heading": "Using them as a learner",
+    "paragraphs": [
+     "Non-Muslim learners often ask if it is appropriate for them to use these phrases. In general, yes: they are part of the language, and using them sincerely and correctly is usually received warmly. The key is respect. Avoid using them as jokes, and listen to how the people around you use them. Practise these replies: إزيك؟ / الحمد لله. هنتقابل بكرة؟ / إن شاء الله. دي بنتي. / ما شاء الله!",
+     "These expressions carry a lot of culture in a few words, and a teacher can show you the nuances that a list cannot. If you would like to learn them in real conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
  }
 };
