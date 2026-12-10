@@ -60,6 +60,8 @@ export const HTML_TAG_PATTERN = /<html\b[^>]*>/i;
  */
 export function languageOf(route) {
   if (route?.lang === "ar") return "ar";
+  // 10 Dec 2026: Bahasa Indonesia posts (lang "id") declare themselves "id".
+  if (route?.post?.lang === "id") return "id";
   return route?.post?.lang === "ar" ? "ar" : "en";
 }
 
@@ -78,6 +80,7 @@ export function directionOf(lang) {
  * locale Facebook accepts.
  */
 export function ogLocaleOf(lang) {
+  if (lang === "id") return "id_ID";
   return lang === "ar" ? "ar_AR" : "en_US";
 }
 

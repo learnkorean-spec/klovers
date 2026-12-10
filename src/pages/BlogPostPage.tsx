@@ -321,7 +321,7 @@ const BlogPostPage = () => {
       el.content = content;
     };
 
-    const locale = post.lang === "ar" ? "ar_EG" : "en_US";
+    const locale = post.lang === "ar" ? "ar_EG" : post.lang === "id" ? "id_ID" : "en_US";
     const wordCount = post.content ? post.content.split(/\s+/).length : 0;
 
     const fallbackImage = "https://kloversegy.com/klovers-logo.jpg";

@@ -63,6 +63,7 @@ import {
 import {
   HTML_TAG_PATTERN,
   languageOf,
+  directionOf,
   ogLocaleOf,
   otherLanguage,
   htmlTagFor,
@@ -1424,7 +1425,7 @@ function stripRelatedBlock(markdown) {
  * unchanged; this is purely additive.
  */
 function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
-  const isAr = route.post.lang === "ar";
+  const lang = languageOf(route);
   const items = relatedSlugs
     .map((s) => bySlug.get(s))
     .filter(Boolean)
@@ -1438,12 +1439,12 @@ function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
     headingFloor: 2,
   });
 
-  return `<div id="article-prerendered" lang="${isAr ? "ar" : "en"}" dir="${isAr ? "rtl" : "ltr"}">
+  return `<div id="article-prerendered" lang="${lang}" dir="${directionOf(lang)}">
       <h1>${text(route.title)}</h1>
       <p>${text(route.description)}</p>
 ${article}
       <nav aria-labelledby="related-articles">
-        <h2 id="related-articles">${isAr ? "مقالات ذات صلة" : "Related articles"}</h2>
+        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : "Related articles"}</h2>
         <ul>
 ${items}
         </ul>
@@ -1645,7 +1646,7 @@ function buildHeadTags(route) {
         headline: route.title,
         description,
         image: [image],
-        inLanguage: p.lang === "ar" ? "ar" : "en",
+        inLanguage: p.lang === "ar" || p.lang === "id" ? p.lang : "en",
         ...(p.articleType ? { articleSection: p.articleType } : {}),
         ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
         ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),

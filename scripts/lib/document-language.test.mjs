@@ -168,3 +168,12 @@ describe("rewriting a document, end to end", () => {
     expect(rewrite(arabicRoute)).toContain(`lang="${lang}" dir="${directionOf(lang)}"`);
   });
 });
+
+describe("Bahasa Indonesia posts", () => {
+  it("declare lang id, ltr, id_ID", () => {
+    const route = { post: { lang: "id" } };
+    expect(languageOf(route)).toBe("id");
+    expect(htmlTagFor(languageOf(route))).toBe('<html lang="id" dir="ltr">');
+    expect(ogLocaleOf("id")).toBe("id_ID");
+  });
+});
