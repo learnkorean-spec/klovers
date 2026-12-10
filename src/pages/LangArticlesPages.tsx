@@ -21,6 +21,7 @@ import { VOCA_ARTICLES, type LangArticle, type LangArticleText } from "@/content
 import { BUDA_ARTICLES } from "@/content/budaArticles";
 import { VOCA_ARTICLES_EN } from "@/content/vocaArticlesEn";
 import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
+import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
 interface Brand {
   key: "voca" | "buda";
@@ -65,6 +66,25 @@ export const BUDA_BRAND: Brand = {
 };
 
 const BASE = "https://kloversegy.com";
+
+/** The article's pictures (10 Dec 2026), same files the prerender uses. */
+const picturesOf = (brand: Brand, slug: string) =>
+  LANG_ARTICLE_IMAGES[brand.key]?.[slug];
+
+const Picture = ({ pic, isAr, eager }: { pic: ArticlePicture; isAr: boolean; eager?: boolean }) => (
+  <figure className="my-8 overflow-hidden rounded-2xl">
+    <img
+      src={pic.src}
+      alt={isAr ? pic.altAr : pic.altEn}
+      width={pic.width}
+      height={pic.height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      {...(eager ? { fetchpriority: "high" } : {})}
+      className="h-auto w-full object-cover"
+    />
+  </figure>
+);
 
 /** The visitor's language: Arabic text for "ar", English for everything else. */
 const useArticleLang = (brand: Brand) => {
@@ -136,6 +156,17 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                 className="flex flex-col rounded-2xl border-2 bg-white p-5 transition hover:-translate-y-0.5"
                 style={{ borderColor: brand.ink }}
               >
+                {picturesOf(brand, a.slug)?.thumb && (
+                  <img
+                    src={picturesOf(brand, a.slug)!.thumb}
+                    alt=""
+                    width={640}
+                    height={427}
+                    loading="lazy"
+                    decoding="async"
+                    className="-mx-5 -mt-5 mb-4 h-auto w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover"
+                  />
+                )}
                 <h2 className="text-lg font-bold leading-snug" style={{ color: brand.ink }}>{text(a).title}</h2>
                 <p className="mt-2 flex-1 text-sm text-foreground/70 leading-relaxed">{text(a).description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground/60">
@@ -155,14 +186,16 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   const { slug } = useParams();
   const i = brand.articles.findIndex((a) => a.slug === slug);
   const a = i >= 0 ? brand.articles[i] : undefined;
-  const { tr, text, p, dir, lang } = useArticleLang(brand);
+  const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
   const t = a ? text(a) : undefined;
+  const pics = a ? picturesOf(brand, a.slug) : undefined;
   useSEO({
     title: t ? `${t.title} | ${brand.name}` : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
     canonical: `${BASE}${p(`${brand.path}/articles${a ? `/${a.slug}` : ""}`)}`,
     type: "article",
     noindex: !a,
+    ...(pics?.hero ? { ogImage: `${BASE}${pics.hero.src}` } : {}),
   });
   if (!a || !t) {
     return (
@@ -199,12 +232,14 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
             </div>
           </header>
           <div className="container mx-auto max-w-3xl px-4 py-12">
+            {pics?.hero && <Picture pic={pics.hero} isAr={isAr} eager />}
             {t.sections.map((s, k) => (
               <section key={k} className="mb-10">
                 <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{s.heading}</h2>
-                {s.paragraphs.map((p, j) => (
-                  <p key={j} className="mt-4 text-lg leading-loose text-foreground/85">{p}</p>
+                {s.paragraphs.map((para, j) => (
+                  <p key={j} className="mt-4 text-lg leading-loose text-foreground/85">{para}</p>
                 ))}
+                {k === 0 && pics?.inline && <Picture pic={pics.inline} isAr={isAr} />}
               </section>
             ))}
             <div className="mt-12 rounded-2xl p-6 text-white" style={{ backgroundColor: brand.ink }}>

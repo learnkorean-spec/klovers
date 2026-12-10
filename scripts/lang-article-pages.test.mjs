@@ -130,3 +130,20 @@ describe("buildLangArticleRoutes", () => {
     expect(() => buildLangArticleRoutes(BASE, [{ ...LANG_BRANDS[0], articles: [] }])).toThrow();
   });
 });
+
+describe("LANG_ARTICLE_IMAGES", async () => {
+  const { existsSync } = await import("fs");
+  const { LANG_ARTICLE_IMAGES } = await import("./lib/lang-article-images.mjs");
+  it("points only at files that ship, with alt text in both languages", () => {
+    for (const brand of Object.values(LANG_ARTICLE_IMAGES)) {
+      for (const pics of Object.values(brand)) {
+        for (const pic of [pics.hero, pics.inline].filter(Boolean)) {
+          expect(existsSync(`public${pic.src}`)).toBe(true);
+          expect(pic.altEn.length).toBeGreaterThan(5);
+          expect(pic.altAr).toMatch(/[؀-ۿ]/);
+        }
+        if (pics.thumb) expect(existsSync(`public${pics.thumb}`)).toBe(true);
+      }
+    }
+  });
+});
