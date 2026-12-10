@@ -56,9 +56,15 @@ function formatTime12h(time: string): string {
 
 // Every personal trial page shows exactly this many days to choose from.
 const MIN_OPEN_DAYS = 2;
-// Times (Cairo) used when a day is filled in automatically: one morning and
-// one evening trial each day (Re's rule, 10 Dec 2026).
-const DEFAULT_TIMES = ["10:00", "20:00"];
+// Re lives in Malaysia, so auto-filled slots are stored in her own time:
+// 2 PM and 9 PM Malaysia time (Re's rule, 10 Dec 2026). The site shows each
+// visitor the slot converted to their own time zone.
+const TEACHER_TZ = "Asia/Kuala_Lumpur";
+const DEFAULT_TIMES = ["14:00", "21:00"];
+// Re's free days (0 = Sunday): Sunday, Wednesday, Saturday. Tuesday, Thursday
+// and Friday have the Hangul groups at 9 PM Malaysia time; Monday has a
+// private class ending at 9 PM.
+const FREE_WEEKDAYS = new Set([0, 3, 6]);
 // How far ahead to look for a free day before giving up.
 const TOP_UP_HORIZON_DAYS = 21;
 // A slot starting sooner than this is no longer offered.
@@ -73,9 +79,9 @@ type OpenSlot = {
   timezone: string;
 };
 
-function cairoNow(): { date: string; minutes: number } {
+function teacherNow(): { date: string; minutes: number } {
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Cairo",
+    timeZone: TEACHER_TZ,
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hour12: false,
   }).formatToParts(new Date());
@@ -96,7 +102,7 @@ function toMinutes(time: string): number {
 }
 
 async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
-  const now = cairoNow();
+  const now = teacherNow();
 
   const { data: slots, error: slotsError } = await supabase
     .from("personal_trial_slots")
@@ -145,7 +151,7 @@ async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
  * admin never gets reopened behind her back.
  */
 async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
-  const now = cairoNow();
+  const now = teacherNow();
   const openDays = new Set(openSlots.map((s) => s.date));
   const tomorrow = addDays(now.date, 1);
   const horizon = addDays(now.date, TOP_UP_HORIZON_DAYS);
@@ -163,8 +169,9 @@ async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
   for (let i = 1; i <= TOP_UP_HORIZON_DAYS && needed > 0; i++) {
     const day = addDays(now.date, i);
     if (takenDays.has(day) || openDays.has(day)) continue;
+    if (!FREE_WEEKDAYS.has(new Date(`${day}T00:00:00Z`).getUTCDay())) continue;
     for (const t of DEFAULT_TIMES) {
-      rows.push({ slot_date: day, start_time: t, duration_min: 30, timezone: "Africa/Cairo", capacity: 1 });
+      rows.push({ slot_date: day, start_time: t, duration_min: 30, timezone: TEACHER_TZ, capacity: 1 });
     }
     needed--;
   }
@@ -304,11 +311,11 @@ Deno.serve(async (req) => {
       try {
         const { data: slotRow } = await supabase
           .from("personal_trial_slots")
-          .select("slot_date, start_time")
+          .select("slot_date, start_time, timezone")
           .eq("id", slot_id)
           .maybeSingle();
         await supabase.from("admin_notifications").insert({
-          message: `New personal trial booking (${language}): ${trimmedName} — ${slotRow?.slot_date ?? ""} ${slotRow?.start_time ?? ""}${trimmedEmail ? ` — ${trimmedEmail}` : ""}${trimmedWhatsapp ? ` — WhatsApp: ${trimmedWhatsapp}` : ""}`,
+          message: `New personal trial booking (${language}): ${trimmedName} — ${slotRow?.slot_date ?? ""} ${slotRow?.start_time ?? ""} ${slotRow?.timezone ?? ""}${trimmedEmail ? ` — ${trimmedEmail}` : ""}${trimmedWhatsapp ? ` — WhatsApp: ${trimmedWhatsapp}` : ""}`,
           type: "personal_trial_booking",
         });
       } catch (e) {

@@ -125,6 +125,8 @@ const PersonalTrialManager = () => {
         start_time: newTime.length === 4 ? `0${newTime}` : newTime,
         duration_min: Number(newDuration) || 30,
         capacity: Number(newCapacity) || 1,
+        // Re teaches from Malaysia; the trial widget converts to each visitor's zone.
+        timezone: "Asia/Kuala_Lumpur",
       });
       if (error) throw error;
       toast({ title: "Slot added", description: `${newDate} at ${newTime}` });
@@ -204,7 +206,7 @@ const PersonalTrialManager = () => {
               </div>
               <div>
                 <Label htmlFor="pts-time" className="mb-1 block text-[11px] text-muted-foreground">
-                  Start time
+                  Start time (Malaysia)
                 </Label>
                 <Input id="pts-time" className="h-9 w-28" placeholder="17:00" value={newTime} onChange={(e) => setNewTime(e.target.value)} />
               </div>

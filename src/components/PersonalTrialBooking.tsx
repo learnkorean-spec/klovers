@@ -44,29 +44,41 @@ interface PersonalTrialBookingProps {
   whatsappMessage?: { en: string; ar: string };
 }
 
-function formatSlotDate(dateStr: string, isAr: boolean): string {
-  const d = new Date(`${dateStr}T00:00:00`);
-  return d.toLocaleDateString(isAr ? "ar-EG" : "en-US", {
+/** The instant a slot starts: its wall-clock date/time read in its own zone. */
+function slotInstant(date: string, time: string, tz: string): Date {
+  const [h, m] = time.split(":");
+  const asUTC = new Date(`${date}T${(h ?? "00").padStart(2, "0")}:${(m ?? "00").padStart(2, "0")}:00Z`);
+  try {
+    const seen = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hour12: false,
+    }).format(asUTC).replace(", ", "T").replace("T24:", "T00:");
+    return new Date(asUTC.getTime() - (new Date(`${seen}Z`).getTime() - asUTC.getTime()));
+  } catch {
+    return asUTC;
+  }
+}
+
+/** Day of the slot in the visitor's own time zone. */
+function formatSlotDate(slot: { date: string; start_time: string; timezone: string }, isAr: boolean): string {
+  return slotInstant(slot.date, slot.start_time, slot.timezone).toLocaleDateString(isAr ? "ar-EG" : "en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
 }
 
-/** "18:00" → "6:00 PM" or, on the Arabic site, "6:00 م" (no mixed languages). */
-function formatSlotTime(time: string, isAr: boolean): string {
-  const [h, m] = time.split(":").map(Number);
-  const h12 = h % 12 || 12;
-  const mm = String(m || 0).padStart(2, "0");
-  if (isAr) return `${h12}:${mm} ${h >= 12 ? "م" : "ص"}`;
-  return `${h12}:${mm} ${h >= 12 ? "PM" : "AM"}`;
+/** Time of the slot in the visitor's own time zone, in the site's language only. */
+function formatSlotTime(slot: { date: string; start_time: string; timezone: string }, isAr: boolean): string {
+  return slotInstant(slot.date, slot.start_time, slot.timezone).toLocaleTimeString(isAr ? "ar-EG" : "en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 
-/** Cairo is the only zone slots are stored in; name it in the visitor's language. */
-function formatZone(tz: string, isAr: boolean): string {
-  if (tz === "Africa/Cairo") return isAr ? "بتوقيت القاهرة" : "Cairo time";
-  return tz;
-}
+const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : "your time");
 
 const PersonalTrialBooking = ({
   language,
@@ -169,8 +181,8 @@ const PersonalTrialBooking = ({
           </h3>
           <p className="text-foreground/70">
             {tr(
-              `${formatSlotDate(booked.date, false)} at ${formatSlotTime(booked.start_time, false)} (${formatZone(booked.timezone, false)})`,
-              `${formatSlotDate(booked.date, true)} الساعة ${formatSlotTime(booked.start_time, true)} (${formatZone(booked.timezone, true)})`,
+              `${formatSlotDate(booked, false)} at ${formatSlotTime(booked, false)} (${yourTime(false)})`,
+              `${formatSlotDate(booked, true)} الساعة ${formatSlotTime(booked, true)} (${yourTime(true)})`,
             )}
           </p>
           <p className="mt-3 text-sm text-foreground/60">
@@ -216,9 +228,9 @@ const PersonalTrialBooking = ({
                           : undefined
                       }
                     >
-                      <div className="font-semibold text-foreground">{formatSlotDate(slot.date, isAr)}</div>
+                      <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>
                       <div className="text-sm text-foreground/70">
-                        {formatSlotTime(slot.start_time, isAr)} {formatZone(slot.timezone, isAr)}
+                        {formatSlotTime(slot, isAr)} {yourTime(isAr)}
                       </div>
                     </button>
                   );
