@@ -30,6 +30,21 @@ export const ENGLISH_ARTICLE_SLUGS = [
   "how-to-study-essential-grammar-in-use",
   "twenty-minutes-a-day-routine",
   "what-you-pay-for-online-english",
+  "present-perfect-or-past-simple",
+  "prepositions-in-on-at",
+  "phrasal-verbs-everyday",
+  "articles-a-an-the",
+  "ielts-speaking-tips",
+  "ielts-writing-task-2",
+  "small-talk-in-english",
+  "phone-calls-in-english",
+  "english-tenses-map",
+  "how-to-think-in-english",
+  "remember-new-english-words",
+  "english-podcasts-listening",
+  "help-your-child-learn-english",
+  "english-cv-and-cover-letter",
+  "english-at-the-doctor",
 ];
 
 export const HUNGARIAN_ARTICLE_SLUGS = [
@@ -51,6 +66,21 @@ export const HUNGARIAN_ARTICLE_SLUGS = [
   "learn-hungarian-songs-series",
   "official-hungarian-language-exams",
   "what-you-pay-for-online-hungarian",
+  "hungarian-vowel-harmony",
+  "definite-indefinite-conjugation",
+  "hungarian-verb-prefixes",
+  "hungarian-restaurant-food-words",
+  "hungarian-doctor-pharmacy",
+  "renting-a-flat-in-hungary",
+  "hungarian-university-phrases",
+  "hungarian-possessive-endings",
+  "hungarian-past-tense",
+  "hungarian-days-months-dates",
+  "small-talk-with-hungarians",
+  "hungarian-listening-practice",
+  "remember-hungarian-words",
+  "hungarian-holidays-traditions",
+  "hungarian-at-government-offices",
 ];
 
 /** maktub (Arabic), moved in from mkatub.kloversegy.com on 10 Dec 2026. */
@@ -72,7 +102,22 @@ export const ARABIC_ARTICLE_SLUGS = [
   "arabic-for-korean-speakers",
   "how-much-does-learning-arabic-cost",
   "learning-arabic-from-egyptian-movies-and-tv",
-  "common-beginner-mistakes-learning-arabic"
+  "common-beginner-mistakes-learning-arabic",
+  "arabic-root-system-explained",
+  "arabic-numbers-and-counting",
+  "arabic-verb-patterns-awzan",
+  "sun-and-moon-letters",
+  "arabic-pronouns-and-gender",
+  "egyptian-arabic-restaurant-phrases",
+  "arabic-for-heritage-learners",
+  "arabic-diacritics-harakat",
+  "how-to-use-an-arabic-dictionary",
+  "ramadan-arabic-phrases",
+  "remember-arabic-vocabulary",
+  "arabic-broken-plurals",
+  "shopping-and-bargaining-in-egyptian-arabic",
+  "learn-arabic-with-news",
+  "directions-and-taxis-in-cairo",
 ];
 
 /** Index page first, then one path per article, for each door. */

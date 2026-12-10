@@ -647,5 +647,543 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "present-perfect-or-past-simple": {
+  "title": "Present perfect or past simple: why we mix them up and how to tell them apart",
+  "description": "When to say I have seen and when to say I saw, why Arabic speakers mix these two tenses up, and a simple exercise to fix it.",
+  "sections": [
+   {
+    "heading": "Why this tense is confusing",
+    "paragraphs": [
+     "In Arabic we say ra'aytu al-film whether we watched it yesterday or at some unknown time, and the past form is the same either way. English separates I saw the film from I have seen the film, and the difference isn't really about when it happened but about how it connects to now. That's why many learners feel the two tenses are identical and end up choosing one at random.",
+     "The short rule: the past simple is for a finished event at a specific, known time. The present perfect is for an event connected to the present moment, where the time doesn't matter, or that is still going on. I lost my keys tells a story. I have lost my keys usually means the keys are still missing right now."
+    ]
+   },
+   {
+    "heading": "The time word usually decides",
+    "paragraphs": [
+     "The easiest practical trick is to look at the time word in the sentence. If you see yesterday, last week, in 2020 or ago, the past simple is right: I visited London last year. One of the most common learner mistakes is I have visited London last year, and any teacher will stop you on that sentence straight away.",
+     "Words like ever, never, already, yet, just, since and for usually go with the present perfect: Have you ever tried sushi? I've just finished. She has lived in Dubai since 2019. Notice that since goes with a starting point and for goes with a length of time: for three years.",
+     "Some words accept both depending on the meaning, like today and this week. If the day is still going, you say I have drunk three cups of coffee today. If you mean a morning that's over, you say I drank coffee this morning."
+    ]
+   },
+   {
+    "heading": "Talking about experience and work",
+    "paragraphs": [
+     "This difference shows up clearly in job interviews and CVs. When you say I have worked as a teacher for six years, the listener understands you're still doing it, or that the experience is still part of who you are. When you say I worked as a teacher for six years, they understand that chapter is over.",
+     "In everyday conversation, people often open with the present perfect and switch to the past simple for details: Have you been to Alexandria? Yes, I went there last summer. We stayed near the sea. That switch is completely natural, and once you notice it in series you'll hear it in almost every episode."
+    ]
+   },
+   {
+    "heading": "A small exercise and what comes next",
+    "paragraphs": [
+     "Write five sentences about things you've done in your life without mentioning when, like I have read this book and I have never seen snow. Then add a second sentence to each one in the past simple with the details: I read it in high school. Say the pairs out loud, because your ear learns the rhythm faster than it learns the written rule.",
+     "Don't expect the choice to become automatic in a week. Even intermediate learners still slip sometimes, and what matters is noticing the mistake when it happens. With repetition in real situations, the difference turns into a feeling rather than a rule you have to think about.",
+     "If you'd like to practise tenses in real conversation with a teacher who corrects you calmly and explains in Arabic when needed, you can book a free trial lesson with Voca and we'll see together where you stand."
+    ]
+   }
+  ]
+ },
+ "prepositions-in-on-at": {
+  "title": "In, on or at: which preposition for time and place?",
+  "description": "A simple guide to in, on and at with time and place, the mistakes Arabic speakers make most often, and an easy way to remember them.",
+  "sections": [
+   {
+    "heading": "Why translation doesn't work here",
+    "paragraphs": [
+     "In Arabic we use fi for most cases: in the house, in the morning, on Friday, at five o'clock. English spreads that one meaning across three words: in, on and at. That's why learners say in Friday or in 5 o'clock, because they translate fi directly. The fix isn't translation. It's a simple idea about size, from biggest to smallest.",
+     "Picture an upside-down pyramid. At the top is in, for big spaces and long periods. In the middle is on, for days and surfaces. At the bottom is at, for exact points. This picture doesn't cover every case, but it solves most of what you'll meet day to day."
+    ]
+   },
+   {
+    "heading": "Prepositions of time",
+    "paragraphs": [
+     "Use in with months, years, seasons and long parts of the day: in March, in 2025, in summer, in the morning. Use on with days and dates: on Sunday, on 15 May, on my birthday. Use at with clock times and exact moments: at 7 o'clock, at noon, at night, and at the weekend in British English.",
+     "Watch out for one exception that trips people up: we say in the morning but at night. We also say on Friday morning, because the specific day wins over the part of the day. And with next, last, every or this, don't use a preposition at all: next week, last Monday, every day, not in next week."
+    ]
+   },
+   {
+    "heading": "Prepositions of place",
+    "paragraphs": [
+     "Use in for closed spaces or areas with borders: in the room, in Cairo, in a car. Use on for surfaces and lines: on the table, on the wall, on the second floor, on the bus. Use at for a point, or a place you go to for a purpose: at the door, at the bank, at work, at school.",
+     "Notice the difference between in the car and on the bus. A car is small and you sit inside it, but buses, trains and planes are things you can stand and walk on, so we say on. Common mistakes include in the work instead of at work and in the home instead of at home. These are fixed expressions, and it's best to learn them as they are."
+    ]
+   },
+   {
+    "heading": "A short daily exercise",
+    "paragraphs": [
+     "Every evening, write three sentences about your day, each with a different preposition: I woke up at 7. I was at work in the morning. On Thursday I have a meeting. After a week you'll notice the right word comes out without thinking in the sentences you repeat most.",
+     "When you watch a series or read a post in English, pause at in, on and at and notice what follows them. Don't try to memorise a long list of rules in one go. Repeated noticing is stronger than memorising.",
+     "If prepositions are one of the things slowing your speaking down, you can book a free trial lesson with Voca, and we'll practise with examples from your own life, not just from the book."
+    ]
+   }
+  ]
+ },
+ "phrasal-verbs-everyday": {
+  "title": "Phrasal verbs: which ones to learn first, and how",
+  "description": "The everyday phrasal verbs worth learning first, why they feel hard for Arabic speakers, and a practical way to learn them without long lists.",
+  "sections": [
+   {
+    "heading": "What phrasal verbs are and why they matter",
+    "paragraphs": [
+     "A phrasal verb is a verb followed by a small word like up, off or out that changes the whole meaning. Get means to receive, but get up means to rise from bed, and get on means to board something or to have a good relationship with someone. Native speakers use these verbs all the time, while Arabic-speaking learners tend to reach for formal words like postpone instead of put off, or continue instead of go on.",
+     "Formal words aren't wrong, but relying only on them makes you sound like you're reading a speech, and it makes series and fast conversation harder to follow. So you can't ignore phrasal verbs, but you can learn them smartly."
+    ]
+   },
+   {
+    "heading": "Start with the ones you hear every day",
+    "paragraphs": [
+     "Don't begin with a list of two hundred verbs. Start with the ones tied to your day: wake up and get up for the morning, put on and take off for clothes, turn on and turn off for devices, pick up for lifting something or collecting someone by car, look for when you're searching, and find out when you learn a piece of information.",
+     "Then add verbs for conversation and work: call back, set up, fill in or fill out a form, give up a habit or an attempt, and run out of when something is finished: We ran out of milk. These verbs alone cover a large part of everyday speech.",
+     "A common mistake is thinking you can guess the meaning from the small word. Sometimes it helps, since up suggests completion in eat up and clean up. Often it doesn't, since make up can mean to reconcile or to invent a story. That's why you should learn every verb inside a sentence."
+    ]
+   },
+   {
+    "heading": "How to make them stick",
+    "paragraphs": [
+     "Group verbs by situation, not by particle. A list of up verbs confuses your memory, while a group called the morning or at the office links the verbs to a clear picture. Write each verb in a sentence about yourself: I usually get up at 6 but I don't wake up properly until I drink coffee.",
+     "Pay attention to where the object goes. With some verbs it can sit in the middle or at the end: Turn off the light or Turn the light off. But if the object is a pronoun, it must go in the middle: Turn it off, not Turn off it. It's a small point, but it shows your level quickly.",
+     "When you hear a phrasal verb in a series, write down the whole sentence as it was said. A real line from a scene you remember is stronger than any dictionary definition."
+    ]
+   },
+   {
+    "heading": "An exercise for next week",
+    "paragraphs": [
+     "Pick just five verbs from this article and use each one in your speaking or messages at least once a day. At the end of the week, try describing your day out loud in one minute using all five. Then add five more the following week.",
+     "That way you'll reach more than forty phrasal verbs in two months, and they'll be verbs you actually use, not verbs you memorised and forgot.",
+     "If you'd like help choosing the right verbs for your goal, whether that's work, travel or study, book a free trial lesson with Voca and we'll build your own list together."
+    ]
+   }
+  ]
+ },
+ "articles-a-an-the": {
+  "title": "A, an and the: English articles for Arabic speakers",
+  "description": "When to use a, an and the, when to use no article at all, and why the doesn't always equal the Arabic al, with everyday examples.",
+  "sections": [
+   {
+    "heading": "Al isn't always the",
+    "paragraphs": [
+     "It looks easy at first: al equals the, and an indefinite noun takes a. But Arabic uses al in places where English doesn't use the. We say al-hayah jameelah, uhibbu al-qahwa and al-ta'leem muhim, while English says Life is beautiful, I love coffee and Education is important with no article. That's why Arabic-speaking learners so often say The life is beautiful.",
+     "The rule that fixes this: when you talk about something in general, meaning all coffee or life as a whole, don't use the with uncountable and plural nouns. When you mean something specific that the listener knows, use the: The coffee in this café is great."
+    ]
+   },
+   {
+    "heading": "A and an: first mention and one thing",
+    "paragraphs": [
+     "Use a or an with a singular countable noun when you mention it for the first time or it doesn't matter which one: I bought a phone. When you mention it again it's known, so you say the: The phone is really fast. This move from a to the happens in almost every story.",
+     "Choosing between a and an depends on sound, not spelling. We say an apple because it starts with a vowel sound, a university because the first sound is you, not a vowel, and an hour because the h is silent. A common mistake is dropping the article with jobs: say She is a doctor, not She is doctor, because Arabic says hiya tabeebah with no article."
+    ]
+   },
+   {
+    "heading": "When there's no article at all",
+    "paragraphs": [
+     "Don't use an article with most country and city names: Egypt, Dubai. The exceptions contain words like States or Kingdom: the United States, the United Kingdom. Don't use one with meals in general talk: I had breakfast, or with expressions like go to school, go to bed and at work.",
+     "On the other hand, use the with unique things: the sun, the internet, with rivers and seas: the Nile, the Red Sea, and with superlatives: the best restaurant. These are short lists you can learn, and most of what's left is solved by one question: does the listener know which one I mean?"
+    ]
+   },
+   {
+    "heading": "How to practise",
+    "paragraphs": [
+     "Take a short paragraph from a news story or a book in English and circle every a, an and the. At each one, ask yourself why it's there, and notice the nouns that have no article in front of them. This exercise is slow at first, but it trains your eye on something you used to skip over when reading.",
+     "When you write, check articles at the end as a separate step. Don't try to watch everything while you're getting the idea down. Over time the mistakes drop, even if they never disappear completely, because articles are among the last things even advanced learners master.",
+     "If you'd like someone to go over your writing with you and explain your repeated mistakes in Arabic, book a free trial lesson with Voca and we'll start from a text you wrote yourself."
+    ]
+   }
+  ]
+ },
+ "ielts-speaking-tips": {
+  "title": "IELTS Speaking: the three parts and how to prepare",
+  "description": "How the IELTS Speaking test runs step by step, what the examiner is really listening for, and a practical way to train before test day.",
+  "sections": [
+   {
+    "heading": "The test in brief",
+    "paragraphs": [
+     "IELTS Speaking is a face-to-face interview with an examiner. It lasts 11 to 14 minutes and has three parts. It's essentially the same in the Academic and General Training versions, and it's recorded. Many people fear it more than the other papers, even though it's the part you can train for most directly.",
+     "The examiner scores four things: fluency and coherence, vocabulary, grammatical range and accuracy, and pronunciation. Notice that a British accent isn't one of them. What's required is speech that is clear and easy to follow, not speech that sounds like a newsreader."
+    ]
+   },
+   {
+    "heading": "Parts one and two",
+    "paragraphs": [
+     "In part one, which lasts about four to five minutes, the examiner asks about your life: work or study, your home town, hobbies and daily habits. The common mistake here is answering with one word: Yes, or I like football. Add a sentence or two with a reason or an example: No, not really. I prefer staying in at weekends because my week is busy.",
+     "In part two you get a card with a topic and some prompts. You have one minute to prepare, then you speak for one to two minutes. Use the minute to jot down key words, not full sentences. Card topics are usually about a person, a place, an event or something you own. Prepare a few stories from your life that you can adapt to fit more than one topic."
+    ]
+   },
+   {
+    "heading": "Part three: the discussion",
+    "paragraphs": [
+     "Part three lasts about four to five minutes. The questions are deeper and more general, and linked to the card topic. If you talked about a library in part two, you might hear: Do you think people will still read printed books in the future? Here you're expected to give an opinion, explain it and compare.",
+     "Useful phrases for this part: It depends on..., On the one hand... but on the other hand..., I'd say that..., A good example of this is.... If you don't know the answer, it's fine to say That's an interesting question, I haven't thought about it much, but I think... and carry on. Long silence hurts you more than a simple idea."
+    ]
+   },
+   {
+    "heading": "How to practise at home",
+    "paragraphs": [
+     "Record yourself on your phone answering part one questions, then listen back. Notice the words you repeat too often, like very and good, and look for natural alternatives. Practise part two with a real timer, one minute to prepare then two minutes of talking, so you get used to the timing.",
+     "Don't memorise ready-made answers from the internet. Examiners spot memorised speech easily, and it sounds different from natural talk. It's better to know what you want to say about yourself and say it in different words each time.",
+     "The best practice is with someone who asks you questions and sometimes interrupts, as the examiner will. You can book a free trial lesson with Voca where we run a short mock test and tell you honestly where you need more work."
+    ]
+   }
+  ]
+ },
+ "ielts-writing-task-2": {
+  "title": "IELTS Writing Task 2: how to build the essay step by step",
+  "description": "A clear, simple structure for the IELTS Writing Task 2 essay, how to split your 40 minutes, and common mistakes that lower Arabic speakers' scores.",
+  "sections": [
+   {
+    "heading": "What Task 2 asks for",
+    "paragraphs": [
+     "In the second part of the Writing test you write an essay of at least 250 words in response to a question on a general issue like education, technology, the environment or work. The suggested time is about 40 minutes, and it carries more weight than Task 1 in your Writing score, so don't leave it until the end.",
+     "The most common question types are agree or disagree, discuss both views and give your opinion, advantages and disadvantages, and problem and solution. The most important step before writing is to read the question twice and identify its type exactly, because answering a different question from the one asked is one of the top reasons for low scores."
+    ]
+   },
+   {
+    "heading": "A four-paragraph structure",
+    "paragraphs": [
+     "Introduction: two or three sentences. Paraphrase the question in your own words, then state your opinion or what the essay will discuss clearly. Don't open with long general lines like Nowadays, technology is very important in our lives, because they add nothing.",
+     "Two body paragraphs: one main idea each. Start with a sentence that states the idea directly, then explain it, then give a specific example, then link it back to the question. For example: Firstly, working from home saves time. Many employees in big cities spend two hours a day commuting... Two strong paragraphs beat four shallow ones.",
+     "Conclusion: two sentences summing up your view, with no new ideas. If you gave your opinion in the introduction, it must be the same in the conclusion. A contradiction between the start and the end is something the examiner notices immediately."
+    ]
+   },
+   {
+    "heading": "How to split the 40 minutes",
+    "paragraphs": [
+     "Five minutes to plan: identify the type, write down your opinion, and note two ideas with an example for each. Thirty minutes to write. Five minutes to check. Many people skip planning because time feels tight, and then lose even more time hunting for ideas halfway through.",
+     "When you check, look for your own repeated mistakes specifically. Arabic-speaking learners often write very long sentences joined by and, then and, then and, because Arabic is comfortable with that. Split them into two sentences. Watch plural s and verb endings too, and articles like the society instead of society."
+    ]
+   },
+   {
+    "heading": "The practice that actually raises your score",
+    "paragraphs": [
+     "Write one full essay a week under real timing rather than five essays with no time limit. Keep a short list of your personal mistakes and read it before every new essay. And don't memorise long ready-made phrases like In this day and age, it is an undeniable fact that, because they sound memorised and don't lift your vocabulary score.",
+     "Read model essays with a critical eye too: how does the writer open each paragraph? How do they move from the idea to the example? That teaches you structure better than memorising words.",
+     "The hardest thing in writing is seeing your own mistakes. At Voca you can book a free trial lesson, bring an essay you've written, and we'll go through it together and decide what to improve first."
+    ]
+   }
+  ]
+ },
+ "small-talk-in-english": {
+  "title": "Small talk in English: how to start a chat and keep it going",
+  "description": "Small talk phrases that open a conversation with colleagues or new people, how to avoid awkward silence, and which topics are safe or best avoided.",
+  "sections": [
+   {
+    "heading": "What small talk is and why it matters",
+    "paragraphs": [
+     "Small talk is the short, seemingly unimportant chat about the weather, the traffic or the weekend. It can look pointless, but in English-speaking work culture it's how people build a bit of warmth before a meeting, during a coffee break and at the start of a video call. People who don't do it can come across as cold or nervous, even when their English is good.",
+     "The problem for many learners isn't vocabulary. It's fear of the silence after the first line. Someone says How are you?, you say Fine, thanks, and then everything stops. The secret is knowing how to pass the ball back."
+    ]
+   },
+   {
+    "heading": "Phrases that open a conversation",
+    "paragraphs": [
+     "Simple lines that work in most situations: How's your week going? Did you do anything nice at the weekend? Have you been working here long? Is this your first time at this event? In colder countries people love talking about the weather: Lovely weather today, isn't it?",
+     "When someone asks How are you?, don't stop at Fine. Add a small piece of information and then a question: Pretty good, thanks. It's been a busy week, actually. How about you? The small detail gives the other person something to build on, and the question hands the turn back to them."
+    ]
+   },
+   {
+    "heading": "How to keep it going",
+    "paragraphs": [
+     "Use open questions starting with What, How and Why instead of yes or no questions. Instead of Do you like your job? try What do you like most about your job? Show you're listening with short responses: Oh really? That sounds fun. I didn't know that.",
+     "Safe topics: work in general, travel, food, films, sport and the city. Topics best avoided with people you don't know well: salary, religion, politics, age, weight, and the question why aren't you married yet, which may be normal in some of our communities but is seen as intrusive in other cultures.",
+     "When you want to end the chat politely: Anyway, it was nice talking to you, or I'll let you get back to work. These close the conversation without any awkwardness."
+    ]
+   },
+   {
+    "heading": "An exercise for this week",
+    "paragraphs": [
+     "Pick three opening questions from this article. For each one, prepare a short answer about yourself plus a question back. Then say them out loud until they come out naturally. The goal isn't memorising. It's having something ready for the first few seconds, when nerves are at their highest.",
+     "With every real conversation, even with a hotel receptionist or a colleague in an online meeting, the fear drops a little. Confidence in small talk comes from repetition more than anything else.",
+     "If you'd like a safe place to practise this kind of conversation, book a free trial lesson with Voca. We'll start with some real small talk and then fix together whatever needs fixing."
+    ]
+   }
+  ]
+ },
+ "phone-calls-in-english": {
+  "title": "Phone and video calls in English, with confidence",
+  "description": "Why calls feel harder than face-to-face talk, ready phrases for starting a call, asking someone to repeat and ending politely, plus tips for video meetings.",
+  "sections": [
+   {
+    "heading": "Why the phone feels harder",
+    "paragraphs": [
+     "Many learners speak confidently in class and then freeze when the phone rings with an English call. The reason makes sense: on a call you lose facial expressions and lip movement, the sound is less clear, and there's no time to think. You haven't lost your English. You've lost half the tools that were helping you understand.",
+     "The good news is that calls usually follow a repeated pattern. If you know the basic phrases for each stage, a large part of the call becomes predictable, and you can save your focus for the new information."
+    ]
+   },
+   {
+    "heading": "Phrases for each stage",
+    "paragraphs": [
+     "To open when you're calling: Hi, this is Ahmed from... I'm calling about... When you answer a work call: Hello, Sara speaking. How can I help? To ask for someone: Could I speak to Mr Ali, please? If they're not there: Could I leave a message? or Could you ask him to call me back?",
+     "The most important phrases of all are the ones for asking someone to repeat, because they save you: Sorry, could you say that again? Could you speak a bit more slowly, please? Sorry, the line isn't very clear. For names and numbers: Could you spell that for me? Then repeat the information to check: So that's Tuesday at 3 pm, right?",
+     "To close: Thanks for your help. Have a good day. Or: Great, I'll send you an email to confirm. Ending with a clear sentence leaves a professional impression, even if the call itself was a little bumpy."
+    ]
+   },
+   {
+    "heading": "Video meetings",
+    "paragraphs": [
+     "On Zoom and Teams you get different problems: audio delay, people talking over each other, and questions where you're not sure if they're meant for you. Useful phrases: Sorry, you're on mute. I think you froze for a second. Sorry, go ahead, when you start talking at the same time as someone else.",
+     "Don't be shy about checking: Just to check, are you asking me? or Could you share your screen? A common habit is saying Can you hear me? again and again in a worried voice. Say it once, calmly, at the start and then begin."
+    ]
+   },
+   {
+    "heading": "How to practise",
+    "paragraphs": [
+     "Before any important call, write three points: why you're calling, what information you need, and the sentence you'll close with. Train your ear for phone sound specifically: listen to a podcast or video through your phone speaker rather than good headphones, because the less clear sound is useful practice.",
+     "Try short, low-pressure calls: asking a restaurant or hotel about opening times, or contacting customer service in English. Every small call that goes well makes the big one easier.",
+     "Voca lessons happen online by video anyway, which is practice in this kind of communication on its own. Book a free trial lesson and we'll try a short work call together as a role play."
+    ]
+   }
+  ]
+ },
+ "english-tenses-map": {
+  "title": "The English tenses map: all 12 tenses made simple",
+  "description": "The twelve English tenses on one easy map, which ones you really need for everyday speaking, and which ones you can safely leave for later.",
+  "sections": [
+   {
+    "heading": "The number 12 is less scary than it sounds",
+    "paragraphs": [
+     "When learners hear that English has twelve tenses, it feels like a mountain they can't climb. In fact, these tenses are built from just two ideas: time, which is past, present or future, and aspect, which is simple, continuous, perfect or perfect continuous. Three times in four aspects makes twelve. Understand the two ideas and you understand the whole map.",
+     "Simple is for facts, habits and complete events: I work, I worked, I will work. Continuous is for something in the middle of happening: I am working, I was working. Perfect is for something before a point in time: I have worked, I had worked. Perfect continuous is for a duration up to a certain point: I have been working for two hours."
+    ]
+   },
+   {
+    "heading": "The tenses you actually need",
+    "paragraphs": [
+     "In everyday speech, about six tenses cover most of what you'll say: present simple for habits (I drink tea every morning), present continuous for now and near plans (I'm meeting Sara tonight), past simple for stories (We went to Aswan), past continuous for background (It was raining when I left), present perfect for experiences and results (I've finished), and the future with will or going to.",
+     "Start with these six and master them in speaking, not just in exercises. If you can talk correctly about your day, an old memory and an upcoming plan, you're already using the tenses that matter."
+    ]
+   },
+   {
+    "heading": "The tenses you can leave for later",
+    "paragraphs": [
+     "Tenses like the future perfect continuous (By June, I will have been working here for ten years) are rare in daily conversation, and you can leave them for later without worrying. The past perfect (I had already eaten when they arrived) is useful in stories and writing, but it comes after you've mastered the past simple, not before.",
+     "The common mistake is trying to learn all twelve in the same month with colourful charts and then feeling lost when you speak. The chart is useful as a map to come back to, but you travel the road one tense at a time, and each tense has its own real situations that make it stick."
+    ]
+   },
+   {
+    "heading": "The map exercise",
+    "paragraphs": [
+     "Draw a table with three columns (past, present, future) and four rows (simple, continuous, perfect, perfect continuous). Fill every box with a sentence about yourself using the same verb, for example study. Then shade the boxes you use confidently when speaking. The unshaded boxes among the six core tenses are next month's plan.",
+     "This shows you exactly where you stand, instead of a vague feeling that tenses are hard. It also helps you see that most of the map is more familiar than you thought.",
+     "At Voca we order the tenses around what you need: someone preparing for a job interview needs a different order from someone preparing to travel. Book a free trial lesson and we'll draw your own map together."
+    ]
+   }
+  ]
+ },
+ "how-to-think-in-english": {
+  "title": "How to think in English and stop translating in your head",
+  "description": "Why translating from Arabic in your head slows you down, and small practical steps that help you think directly in English in everyday life.",
+  "sections": [
+   {
+    "heading": "Translating in your head is a stage, not a flaw",
+    "paragraphs": [
+     "At the start, every learner translates. They think of the sentence in Arabic, look for the English words, then arrange them. That's normal and nothing to be embarrassed about. The trouble is that it's slow, and it produces Arabic sentences made of English words, like I have 25 years instead of I am 25, or Open the light instead of Turn on the light.",
+     "Thinking in English doesn't mean you'll suddenly stop translating one day. It means gradually growing the space where you go from the idea straight to the English sentence, starting with small, repeated things."
+    ]
+   },
+   {
+    "heading": "Start with words, not sentences",
+    "paragraphs": [
+     "The first step is naming things around you in English in your head: cup, keys, charger, traffic light. When you see the object, the English word appears directly without passing through Arabic. Learn new words with pictures or situations rather than only their translation, so the word links to the thing itself and not to an Arabic word.",
+     "Then move to describing what you're doing in very short sentences: I'm making tea. The water is boiling. I need sugar. Don't try complicated sentences. Short sentences that come out quickly are far better than a long one that takes a minute of thinking."
+    ]
+   },
+   {
+    "heading": "Small daily habits",
+    "paragraphs": [
+     "Try inner talk: on the bus or while cooking, tell yourself in English what you plan to do today. When you don't know a word, don't stop. Describe it with simpler words: the thing you use to open a bottle. That skill of talking around a missing word is what fluent speakers do all the time.",
+     "Switch your phone language to English, and write your shopping list or to-do list in it. These are small things, but they create many minutes a day where your brain works in English without much effort.",
+     "Learn phrases as whole chunks: How's it going? I'm not sure yet. That makes sense. A ready-made phrase needs no translation and no arranging, so it comes out as it is."
+    ]
+   },
+   {
+    "heading": "What to expect",
+    "paragraphs": [
+     "In easy, repeated situations you'll notice within weeks that you're speaking without translating. In new or complex situations you'll go back to translating, and that's normal even at advanced levels. The goal isn't zero translation. It's making translation the exception, not the rule.",
+     "Regular conversation with another person speeds this up a lot, because real conversation leaves no time for long translations, so your brain learns faster routes.",
+     "If you'd like to practise this in real conversation with a teacher who helps when you get stuck, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "remember-new-english-words": {
+  "title": "How to remember new English words so they stick",
+  "description": "Why words disappear days after you learn them, and how spaced review and personal sentences make vocabulary actually stay in your memory.",
+  "sections": [
+   {
+    "heading": "Why we forget so fast",
+    "paragraphs": [
+     "You learn twenty words on Sunday and feel you know them well. By Thursday you remember three. That isn't a weak memory. It's how the brain normally works: anything that isn't used or reviewed gets treated as unimportant. The problem isn't learning. It's the missing review at the right moment.",
+     "There's a second reason: many people learn a word with its translation only, like improve = yuhassin. That's a weak link, because the word stays isolated with no situation, no sound and no use. A word sticks when it connects to many things: a sentence, a picture, a moment you lived."
+    ]
+   },
+   {
+    "heading": "Spaced review",
+    "paragraphs": [
+     "The idea is simple: review a word just before you would forget it, then increase the gap before the next review. For example: the same day, then after one day, then three days, then a week, then two weeks. With each successful review, the word stays in memory longer.",
+     "You can do this with flashcard apps like Anki, or with paper cards in three boxes: one box for new words you review daily, one for medium words every three days, and one for known words every week. A word you forget goes back to the first box, with no blaming yourself."
+    ]
+   },
+   {
+    "heading": "A personal sentence beats a definition",
+    "paragraphs": [
+     "On the front of the card, don't write the word alone. Write a sentence about you with a gap: I want to ______ my English before the interview. On the back: improve. A personal sentence makes your brain link the word to your life, and it teaches you how the word is used and what words go with it.",
+     "Pay attention to collocations, the words that usually go together. We say make a decision, not do a decision, and heavy traffic, not strong traffic. These are among the clearest signs that a sentence was translated from Arabic, and learning a word together with its partner solves the problem from the start.",
+     "Don't learn more than you can review. Ten words a day with regular review means about three hundred words a month, and that's a lot if they're words you actually use."
+    ]
+   },
+   {
+    "heading": "From memorising to using",
+    "paragraphs": [
+     "A word isn't yours until you use it. After learning a word, try to say or write it in a real situation within two days: in a message, in a lesson, or even talking to yourself. The first time you use a word without searching for it, it has moved from short-term to long-term memory.",
+     "An exercise for this week: choose ten words from an area you care about, like work or travel. Write a personal sentence for each, review them on the schedule above, and use at least three of them in real conversation.",
+     "At Voca we link vocabulary to what you really need, not to general lists. Book a free trial lesson and we'll pick your first words together, based on your goal."
+    ]
+   }
+  ]
+ },
+ "english-podcasts-listening": {
+  "title": "Improve your English listening with podcasts and YouTube, by level",
+  "description": "How to choose the right podcast or YouTube channel for your level, and an active listening method that turns watching into real learning instead of background noise.",
+  "sections": [
+   {
+    "heading": "Lots of listening isn't enough on its own",
+    "paragraphs": [
+     "Many people play an English podcast in the background while driving or cooking and wait for their English to improve by itself. It helps a little with getting used to the rhythm, but if you understand only twenty percent of what you hear, most of it is noise, not learning.",
+     "The practical rule: choose content you understand most of, with a few new words every minute. If you follow the general idea and pick up new words from context, that's the right level. If you're lost after thirty seconds, the content is harder than your level right now."
+    ]
+   },
+   {
+    "heading": "What to listen to at each level",
+    "paragraphs": [
+     "Beginners: content made for learners, with slower speech and simpler words. Search YouTube or podcast apps for phrases like English for beginners or slow English. Audio stories for children are very useful at this stage, because their language is clear and repetitive.",
+     "Intermediate: learner podcasts at a natural pace, and short YouTube videos about topics you enjoy, like cooking, tech or football. Interest in the topic keeps you going even when you miss a bit.",
+     "Advanced: real podcasts made for native speakers, plus interviews and discussions with several people, because fast, overlapping speech is the real challenge you'll meet at work and in life."
+    ]
+   },
+   {
+    "heading": "The active listening method",
+    "paragraphs": [
+     "Pick a short clip of two to five minutes. Listen once without stopping to get the general idea. Listen a second time, pausing at the unclear parts. Then open the transcript or English subtitles and notice what you missed. Often you'll find words you know but didn't recognise because of connected speech.",
+     "For example, What do you want to do? in fast speech sounds close to Whaddaya wanna do? That's why learners say I know all the words but I don't understand. The fix is listening to the same clip repeatedly until your ear recognises the reduced form.",
+     "On the last listen, try shadowing: repeat the sentences right after the speaker with the same rhythm. This improves your pronunciation and listening together."
+    ]
+   },
+   {
+    "heading": "A simple weekly plan",
+    "paragraphs": [
+     "Five days a week: ten minutes of active listening to a short clip, then twenty minutes of light listening to something you enjoy, without pressure. Active listening teaches you, and light listening keeps the habit and the fun going. Change speakers from time to time, between British, American, Australian and other accents.",
+     "Track your progress: every month, go back to a clip that was hard at the start. You'll clearly notice the difference, and that gives you a reason to keep going.",
+     "If listening is your biggest weak point, book a free trial lesson with Voca. We'll work out the right level for you together and suggest content that fits your interests."
+    ]
+   }
+  ]
+ },
+ "help-your-child-learn-english": {
+  "title": "How to help your child learn English at home",
+  "description": "Realistic steps for parents to support their children's English at home, even if your own English isn't strong, without pressure or turning home into school.",
+  "sections": [
+   {
+    "heading": "You don't have to be a teacher",
+    "paragraphs": [
+     "Many parents say: my English is weak, so how can I help my son? The truth is that your role at home isn't teaching grammar. It's creating an environment where your child hears English and enjoys it. Children learn from repetition, fun and feeling safe more than from explanations, and that's something any family can provide.",
+     "Learning alongside your children can even be an advantage. When a child sees their mother or father look for a word, make a mistake, laugh and try again, they learn that mistakes are a normal part of learning, and that lesson matters more than any single word."
+    ]
+   },
+   {
+    "heading": "Listening comes first",
+    "paragraphs": [
+     "Make English part of the everyday background: children's songs in the car, audio stories before bed, and cartoons suited to their age. Don't worry if they don't understand everything. Children pick up sounds and rhythm before meaning. Choose content with a calm pace and clear language, and avoid very fast videos packed with effects.",
+     "Watch with them sometimes instead of leaving them alone with the screen. Pause on a scene and ask, in Arabic or simple English: What's that? What color is the car? These small questions turn watching into a conversation."
+    ]
+   },
+   {
+    "heading": "Games and situations at home",
+    "paragraphs": [
+     "Set aside a short, fixed time, say ten minutes, when English becomes a game: name the fruit in the kitchen, play I spy with my little eye... with colours, or ask them to tidy their toys while counting in English. Consistency matters more than length, and ten minutes a day beats an hour every two weeks.",
+     "Put small labels on things around the house like door, window and fridge. When your child says a word wrongly, don't correct them by saying wrong. Repeat the word correctly in a natural way. If they say I goed to the park, answer: Oh, you went to the park? That's nice. This corrects without breaking their enthusiasm."
+    ]
+   },
+   {
+    "heading": "Mistakes parents often make",
+    "paragraphs": [
+     "Comparing your child with cousins or school friends kills motivation fast. So does turning every moment into a test: tell me what this means. The third mistake is expecting quick results. A child may go through a long silent period of listening and storing before suddenly starting to speak.",
+     "An exercise for this week: choose a short picture book in English and read it with your child three nights in a row. On the third night, pause before a word they know and let them finish it. You'll be surprised by what they've picked up.",
+     "And if you'd like to learn too, so you can join your children with more confidence, you can book a free trial lesson for adults with Voca and we'll see together where to start."
+    ]
+   }
+  ]
+ },
+ "english-cv-and-cover-letter": {
+  "title": "Writing your CV and cover letter in English",
+  "description": "How to write a clear, professional CV and cover letter in English, the common mistakes that come from translating Arabic, and examples of strong lines.",
+  "sections": [
+   {
+    "heading": "A CV is not a translation",
+    "paragraphs": [
+     "The most common mistake we see is taking an Arabic CV and translating it word for word. An English CV has its own style: short lines, usually starting with a verb, with no I, focused on results and not only duties. Instead of I was responsible for the sales team, write Led a sales team of six and increased monthly sales.",
+     "Also note that some information that's usual on our CVs isn't normally included on English CVs in many countries, such as marital status, religion and sometimes a photo. Check the norms of the country or company you're applying to, because the rules differ between the Gulf, Europe and North America."
+    ]
+   },
+   {
+    "heading": "Strong verbs and real numbers",
+    "paragraphs": [
+     "Start every point in your work experience with a clear verb in the past simple for previous jobs: managed, organised, trained, reduced, designed, handled. For your current job you can use the present: Manage, Train. Don't mix the two tenses within the same job.",
+     "Add real numbers when you have them: number of people, length of time, how much something improved. Handled around 40 customer requests a day is much stronger than Handled customer requests. But don't invent numbers, because the interviewer may ask about them in detail.",
+     "Common language mistakes include Responsible of instead of Responsible for, Experience in work instead of Work experience, and capitalising words in the middle of a sentence for no reason. Keep the CV to one or two pages at most."
+    ]
+   },
+   {
+    "heading": "The cover letter: short and targeted",
+    "paragraphs": [
+     "A cover letter isn't a repeat of your CV. It's a short letter explaining why you're right for this particular job. Three paragraphs are enough: the first names the job and why you're interested, the second links two or three of your experiences to what the advert asks for, and the third closes by politely asking for an interview.",
+     "A good opening: I am writing to apply for the position of Customer Service Supervisor at your Dubai branch. Avoid old-fashioned, over-the-top openings like I am honored to present to your esteemed company my humble CV. That's a literal translation of a formal Arabic style and it sounds strange in English.",
+     "Change the letter for every job. A generic letter sent to everyone gets spotted quickly, while mentioning something specific about the company or the role shows you read the advert seriously."
+    ]
+   },
+   {
+    "heading": "The final check",
+    "paragraphs": [
+     "Read your CV and letter out loud. A sentence you stumble over usually needs simplifying. Make the formatting consistent: dates in the same style, the same font, the same spacing. Check the spelling, especially company names and job titles.",
+     "The best thing you can do is have someone with strong English read them before you send them, because small mistakes on a CV leave a bigger impression than their size.",
+     "At Voca we help learners prepare their CV and cover letter and then practise the interview itself. Book a free trial lesson and bring your current CV so we can start from there."
+    ]
+   }
+  ]
+ },
+ "english-at-the-doctor": {
+  "title": "English at the doctor, the pharmacy and the hospital",
+  "description": "The phrases you need to describe symptoms and understand a doctor's or pharmacist's instructions in English, whether you're travelling or living abroad.",
+  "sections": [
+   {
+    "heading": "Why these phrases are worth learning in advance",
+    "paragraphs": [
+     "When you or your child get ill in a foreign country, it's not the moment to look for words. Stress makes even good English disappear. That's why it helps to prepare a small set of basic medical phrases before you travel or move, just as you prepare your passport and insurance.",
+     "You don't need complicated medical terms. The doctor needs you to describe clearly what you feel: where it hurts, when it started and what it's like. They'll ask about the rest."
+    ]
+   },
+   {
+    "heading": "Describing symptoms",
+    "paragraphs": [
+     "Basic phrases: I have a headache. I have a sore throat. I have a fever. I feel dizzy. I've been coughing for three days. Notice the difference: we say I have a pain in my back or My back hurts, not My back is paining me, which can come from translating.",
+     "The doctor will usually ask: When did it start? How bad is the pain, from one to ten? Are you taking any medication? Do you have any allergies? Prepare answers to these, especially a list of the medicines you take with their generic names, and any allergies, written on your phone.",
+     "A common mix-up is I'm sick, meaning ill, versus I feel sick, which in British English usually means you feel like vomiting. A small difference that can change how the doctor understands your situation."
+    ]
+   },
+   {
+    "heading": "At the pharmacy and the hospital",
+    "paragraphs": [
+     "At the pharmacy: Do I need a prescription for this? How many times a day should I take it? Should I take it before or after meals? Is it safe for children? Be aware that some medicines sold easily back home need a prescription in other countries, so don't be surprised if the pharmacist says no.",
+     "At the hospital you'll hear words like appointment, A&E in the UK or ER in the US for emergencies, and GP for the family doctor in the UK. Don't hesitate to say Could you write that down for me, please? if the instructions are long. Asking isn't weakness. It's looking after your safety."
+    ]
+   },
+   {
+    "heading": "An exercise before you travel",
+    "paragraphs": [
+     "Write a short card on your phone in English: your name, your blood type if you know it, any chronic conditions, your medicines and your allergies. Then practise reading it out loud. Role-playing a short scene with a friend, one as the doctor and one as the patient, makes the phrases easier when you need them.",
+     "We hope you never need them, but knowing them gives you a sense of security when you travel or live abroad.",
+     "If you're getting ready to travel or live abroad and want to practise these situations and others, book a free trial lesson with Voca and we'll build the list of phrases you need together."
+    ]
+   }
+  ]
  }
 };

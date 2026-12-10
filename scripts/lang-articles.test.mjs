@@ -26,7 +26,7 @@ describe("lang-articles", () => {
 
   it("matches the Arabic (maktub) articles in maktubArticles.ts", () => {
     expect(ARABIC_ARTICLE_SLUGS).toEqual(slugsIn("src/content/maktubArticles.ts"));
-    expect(ARABIC_ARTICLE_SLUGS).toHaveLength(18);
+    expect(ARABIC_ARTICLE_SLUGS.length).toBeGreaterThanOrEqual(18);
   });
 
   it("puts both index pages and every article in the sitemap", () => {
