@@ -56,15 +56,19 @@ function formatTime12h(time: string): string {
 
 // Every personal trial page shows exactly this many days to choose from.
 const MIN_OPEN_DAYS = 2;
-// Re lives in Malaysia, so auto-filled slots are stored in her own time:
-// 2 PM and 9 PM Malaysia time (Re's rule, 10 Dec 2026). The site shows each
-// visitor the slot converted to their own time zone.
+// Re lives in Malaysia. Auto-filled trial times (Re's rule, 10 Dec 2026):
+// 5 PM Malaysia time (late morning in Egypt) and 6 PM Egypt time (midnight
+// in Malaysia). Each is stored in the zone Re named it in; the site shows
+// every visitor the slot converted to their own time zone.
 const TEACHER_TZ = "Asia/Kuala_Lumpur";
-const DEFAULT_TIMES = ["14:00", "21:00"];
-// Re's free days (0 = Sunday): Sunday, Wednesday, Saturday. Tuesday, Thursday
-// and Friday have the Hangul groups at 9 PM Malaysia time; Monday has a
-// private class ending at 9 PM.
-const FREE_WEEKDAYS = new Set([0, 3, 6]);
+const DEFAULT_SLOTS = [
+  { time: "17:00", tz: "Asia/Kuala_Lumpur" },
+  { time: "18:00", tz: "Africa/Cairo" },
+];
+// Days that are free at both times (0 = Sunday): Friday and Sunday.
+// Saturday has a private class at 5 PM Malaysia; Monday to Thursday have a
+// 10:30 PM Malaysia class that ends exactly at the midnight trial.
+const FREE_WEEKDAYS = new Set([0, 5]);
 // How far ahead to look for a free day before giving up.
 const TOP_UP_HORIZON_DAYS = 21;
 // A slot starting sooner than this is no longer offered.
@@ -96,9 +100,17 @@ function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-function toMinutes(time: string): number {
-  const [h, m] = time.split(":").map(Number);
-  return h * 60 + (m || 0);
+/** The instant a slot starts: its wall-clock date/time read in its own zone. */
+function slotInstant(date: string, time: string, tz: string): number {
+  const [h, m] = time.split(":");
+  const asUTC = new Date(`${date}T${(h ?? "00").padStart(2, "0")}:${(m ?? "00").padStart(2, "0")}:00Z`);
+  const seen = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour12: false,
+  }).format(asUTC).replace(", ", "T").replace("T24:", "T00:");
+  return asUTC.getTime() - (new Date(`${seen}Z`).getTime() - asUTC.getTime());
 }
 
 async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
@@ -108,7 +120,7 @@ async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
     .from("personal_trial_slots")
     .select("id, slot_date, start_time, duration_min, timezone, capacity")
     .eq("is_active", true)
-    .gte("slot_date", now.date)
+    .gte("slot_date", addDays(now.date, -1))
     .order("slot_date", { ascending: true })
     .order("start_time", { ascending: true })
     .limit(60);
@@ -132,8 +144,8 @@ async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
   return (slots ?? [])
     .filter((s: { id: string; capacity: number }) => (bookedCounts[s.id] ?? 0) < s.capacity)
     // A time later today that is too close (or already gone) is not a real option.
-    .filter((s: { slot_date: string; start_time: string }) =>
-      s.slot_date !== now.date || toMinutes(s.start_time) >= now.minutes + MIN_LEAD_MINUTES)
+    .filter((s: { slot_date: string; start_time: string; timezone: string }) =>
+      slotInstant(s.slot_date, s.start_time, s.timezone) >= Date.now() + MIN_LEAD_MINUTES * 60_000)
     .map((s: { id: string; slot_date: string; start_time: string; duration_min: number; timezone: string }) => ({
       id: s.id,
       date: s.slot_date,
@@ -170,8 +182,8 @@ async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
     const day = addDays(now.date, i);
     if (takenDays.has(day) || openDays.has(day)) continue;
     if (!FREE_WEEKDAYS.has(new Date(`${day}T00:00:00Z`).getUTCDay())) continue;
-    for (const t of DEFAULT_TIMES) {
-      rows.push({ slot_date: day, start_time: t, duration_min: 30, timezone: TEACHER_TZ, capacity: 1 });
+    for (const { time, tz } of DEFAULT_SLOTS) {
+      rows.push({ slot_date: day, start_time: time, duration_min: 30, timezone: tz, capacity: 1 });
     }
     needed--;
   }
