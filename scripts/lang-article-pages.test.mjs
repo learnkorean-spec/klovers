@@ -20,29 +20,76 @@ const article = (n) => ({
   sections: [{ heading: `قسم ${n}`, paragraphs: [`فقرة <b>${n}</b> & اختبار`] }],
 });
 
-const brands = LANG_BRANDS.map((b) => ({ ...b, articles: [article(1), article(2), article(3)] }));
+const english = (n) => ({
+  title: `Title ${n}`,
+  description: `Description ${n}`,
+  sections: [{ heading: `Section ${n}`, paragraphs: [`Paragraph ${n}`] }],
+});
+
+const pic = (slug) => ({
+  hero: { src: `/images/articles/x/${slug}.jpg`, altEn: `Hero ${slug}`, altAr: `صورة ${slug}` },
+  inline: { src: `/images/articles/x/${slug}-2.jpg`, altEn: `Inline ${slug}`, altAr: `صورة ثانية ${slug}` },
+});
+
+const brands = LANG_BRANDS.map((b) => ({
+  ...b,
+  articles: [article(1), article(2), article(3)],
+  articlesEn: { "slug-1": english(1), "slug-2": english(2), "slug-3": english(3) },
+  images: { "slug-1": pic("slug-1") },
+}));
 
 describe("buildLangArticleRoutes", () => {
   const routes = buildLangArticleRoutes(BASE, brands);
 
-  it("makes one index plus one route per article, per brand", () => {
-    expect(routes).toHaveLength(2 * (1 + 3));
+  it("makes one index plus one route per article, per brand, in both languages", () => {
+    expect(routes).toHaveLength(2 * 2 * (1 + 3));
   });
 
-  it("gives every route its own Arabic head, never the generic one", () => {
+  it("gives every route its own head in its own language, never the generic one", () => {
     for (const r of routes) {
-      expect(r.lang).toBe("ar");
+      expect(r.lang).toBe(r.path.startsWith("/ar/") ? "ar" : "en");
       expect(r.title).not.toBe("Klovers");
       expect(r.description.length).toBeGreaterThanOrEqual(5);
     }
+    const en = routes.find((r) => r.path === "/learn-english/articles/slug-2");
+    expect(en.title).toBe("Title 2 | Voca");
+    expect(en.body).toContain('lang="en" dir="ltr"');
+    expect(en.body).toContain("Paragraph 2");
+    expect(en.body).not.toMatch(/[\u0600-\u06FF]/);
+    const ar = routes.find((r) => r.path === "/ar/learn-english/articles/slug-2");
+    expect(ar.title).toBe("عنوان 2 | Voca");
+    expect(ar.body).toContain('lang="ar" dir="rtl"');
   });
 
-  it("uses the paths the app and the sitemap use", () => {
+  it("uses the paths the app and the sitemap use, each with the en/ar pair", () => {
     const paths = routes.map((r) => r.path);
-    expect(paths).toContain("/learn-english/articles");
-    expect(paths).toContain("/learn-english/articles/slug-2");
-    expect(paths).toContain("/learn-hungarian/articles/slug-3");
+    for (const p of ["/learn-english/articles", "/learn-english/articles/slug-2", "/learn-hungarian/articles/slug-3"]) {
+      expect(paths).toContain(p);
+      expect(paths).toContain(`/ar${p}`);
+      for (const r of routes.filter((x) => x.path === p || x.path === `/ar${p}`)) {
+        expect(r.alternates).toEqual({ en: p, ar: `/ar${p}` });
+      }
+    }
     expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it("carries the article's picture into og:image, the JSON-LD and the body", () => {
+    const en = routes.find((r) => r.path === "/learn-english/articles/slug-1");
+    expect(en.image).toBe("/images/articles/x/slug-1.jpg");
+    expect(en.imageAlt).toBe("Hero slug-1");
+    expect(en.body).toContain('src="/images/articles/x/slug-1.jpg"');
+    expect(en.body).toContain('src="/images/articles/x/slug-1-2.jpg"');
+    const ar = routes.find((r) => r.path === "/ar/learn-english/articles/slug-1");
+    expect(ar.imageAlt).toBe("صورة slug-1");
+    expect(routes.find((r) => r.path === "/learn-english/articles/slug-2").image).toBeUndefined();
+  });
+
+  it("names Reham as the author", () => {
+    expect(routes.find((r) => r.path === "/learn-english/articles/slug-1").author.name).toBe("Reham Elshrkawy");
+  });
+
+  it("refuses an article with no English edition", () => {
+    expect(() => buildLangArticleRoutes(BASE, [{ ...brands[0], articlesEn: {} }])).toThrow(/English edition/);
   });
 
   it("writes exactly one h1 per body (prerender-meta fails the build otherwise)", () => {
@@ -63,7 +110,9 @@ describe("buildLangArticleRoutes", () => {
     const body = buildArticleBody(brands[0], brands[0].articles[2], brands[0].articles[0]);
     expect(body).toContain("&lt;b&gt;3&lt;/b&gt; &amp; اختبار");
     expect(body).not.toContain("<b>3</b>");
-    expect(body).toContain('href="/learn-english/articles/slug-1"');
+    expect(body).toContain('href="/ar/learn-english/articles/slug-1"');
+    const en = buildArticleBody(brands[0], brands[0].articles[2], brands[0].articles[0], [], "en");
+    expect(en).toContain('href="/learn-english/articles/slug-1"');
   });
 
   it("adds related-article links beyond the next one, never to itself", () => {
@@ -73,7 +122,7 @@ describe("buildLangArticleRoutes", () => {
     expect(more).not.toContain(list[0]);
     const body = buildArticleBody(brands[0], list[0], list[1], more);
     expect(body).toContain("مقالات ذات صلة");
-    for (const m of more) expect(body).toContain(`href="/learn-english/articles/${m.slug}"`);
+    for (const m of more) expect(body).toContain(`href="/ar/learn-english/articles/${m.slug}"`);
     expect(buildArticleBody(brands[0], list[0], list[1])).not.toContain("مقالات ذات صلة");
   });
 

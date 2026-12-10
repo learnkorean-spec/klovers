@@ -12,6 +12,16 @@ describe("arabicRoutes", () => {
     }
   });
 
+  it("pairs the Voca and Buda article libraries", () => {
+    for (const p of ["/learn-english/articles", "/learn-hungarian/articles/hungarian-cases-made-simple"]) {
+      expect(arabicTwinOf(p)).toBe(`/ar${p}`);
+      expect(englishTwinOf(`/ar${p}`)).toBe(p);
+      expect(isArabicUrl(`/ar${p}`)).toBe(true);
+      expect(arabicMetaFor(`/ar${p}`)).toBeNull();
+    }
+    expect(arabicTwinOf("/learn-english/articles/Bad_Slug")).toBeNull();
+  });
+
   it("does not invent twins", () => {
     expect(arabicTwinOf("/world")).toBeNull();
     // Articles keep their own URLs; only the blog index is paired.

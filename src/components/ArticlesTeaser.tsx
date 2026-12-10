@@ -26,7 +26,7 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
           <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: ink }}>
             {isAr ? `مقالات لتعلّم ${langAr}` : `Articles on learning ${langEn}`}
           </h2>
-          <Link to={`${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
+          <Link to={`${isAr ? "/ar" : ""}${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
             {isAr ? `كل المقالات (${list.length})` : `All ${list.length} articles`}
           </Link>
         </div>
@@ -34,7 +34,7 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
           {list.slice(0, 3).map((a) => (
             <Link
               key={a.slug}
-              to={`${path}/articles/${a.slug}`}
+              to={`${isAr ? "/ar" : ""}${path}/articles/${a.slug}`}
               className="rounded-2xl border-2 bg-white p-5 transition hover:-translate-y-0.5"
               style={{ borderColor: ink }}
             >

@@ -60,5 +60,14 @@ export const ARABIC_PAGE_META = [
 export const ARABIC_TWIN_PATHS = ARABIC_PAGE_META.map((p) => p.path);
 
 /** "/pricing" -> "/ar/pricing"; null when the page has no Arabic twin. */
+/**
+ * The Voca and Buda article libraries (10 Dec 2026): every index and article
+ * exists in English at the plain URL and in Arabic under /ar. A pattern, not a
+ * list, so a new article is paired the day it ships. Kept out of
+ * ARABIC_TWIN_PATHS on purpose: the sitemap and prerender add these pages
+ * themselves (scripts/lib/lang-articles.mjs, lang-article-pages.mjs).
+ */
+export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian)\/articles(\/[a-z0-9-]+)?$/;
+
 export const arabicTwinOf = (path) =>
-  ARABIC_TWIN_PATHS.includes(path) ? "/ar" + path : null;
+  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) ? "/ar" + path : null;

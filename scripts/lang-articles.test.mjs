@@ -34,7 +34,11 @@ describe("lang-articles", () => {
     ];
     for (const path of expected) {
       expect(locs).toContain(`https://kloversegy.com${path}`);
+      expect(locs).toContain(`https://kloversegy.com/ar${path}`);
     }
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="ar" href="https://kloversegy.com/ar/learn-hungarian/articles/${HUNGARIAN_ARTICLE_SLUGS[0]}" />`
+    );
     expect(new Set(locs).size).toBe(locs.length);
   });
 });

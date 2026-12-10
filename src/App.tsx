@@ -247,6 +247,10 @@ const App = () => (
                 <Route path="/ar/learn-hungarian" element={<LearnHungarianPage />} />
                 <Route path="/ar/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/ar/learn-english" element={<LearnEnglishPage />} />
+                <Route path="/ar/learn-english/articles" element={<VocaArticlesIndexPage />} />
+                <Route path="/ar/learn-english/articles/:slug" element={<VocaArticlePage />} />
+                <Route path="/ar/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />
+                <Route path="/ar/learn-hungarian/articles/:slug" element={<BudaArticlePage />} />
                 {/* Klovers Supply index (6 Oct 2026). Category pages stay English-URL only. */}
                 <Route path="/ar/shop" element={<ShopPage />} />
                 <Route path="/ar/hangul-starter" element={<HangulStarterPage />} />

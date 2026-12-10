@@ -34,6 +34,7 @@ import { markdownToHtml } from "./lib/markdown-to-html.mjs";
 import { MARKER_START, MARKER_END } from "./lib/related-links.mjs";
 import { replaceLiteral } from "./lib/replace-literal.mjs";
 import { LANG_BRANDS, buildLangArticleRoutes } from "./lib/lang-article-pages.mjs";
+import { LANG_ARTICLE_IMAGES } from "./lib/lang-article-images.mjs";
 import {
   ABOUT_BODY_HTML,
   AFFILIATE_BODY_HTML,
@@ -1283,7 +1284,7 @@ for (const page of ARABIC_PAGES) {
 // content files, which this plain Node script cannot import, so each file is
 // transpiled with esbuild (already a Vite dependency) into a temp module and
 // imported. Entry shape and the visible copy live in lib/lang-article-pages.mjs.
-async function loadLangArticles(file, exportName) {
+async function loadLangArticles(file, exportName, kind = "list") {
   const src = readFileSync(join(process.cwd(), "src", "content", file), "utf-8");
   const { code } = await transform(src, { loader: "ts", format: "esm" });
   const dir = mkdtempSync(join(tmpdir(), "lang-articles-"));
@@ -1291,18 +1292,27 @@ async function loadLangArticles(file, exportName) {
   writeFileSync(out, code, "utf-8");
   const mod = await import(pathToFileURL(out).href);
   const list = mod[exportName];
-  if (!Array.isArray(list) || list.length === 0) {
+  const ok = kind === "map" ? list && typeof list === "object" && Object.keys(list).length > 0 : Array.isArray(list) && list.length > 0;
+  if (!ok) {
     throw new Error(`${file} did not export a non-empty ${exportName}`);
   }
   return list;
 }
 
 {
-  const sources = { voca: ["vocaArticles.ts", "VOCA_ARTICLES"], buda: ["budaArticles.ts", "BUDA_ARTICLES"] };
+  const sources = {
+    voca: ["vocaArticles.ts", "VOCA_ARTICLES", "vocaArticlesEn.ts", "VOCA_ARTICLES_EN"],
+    buda: ["budaArticles.ts", "BUDA_ARTICLES", "budaArticlesEn.ts", "BUDA_ARTICLES_EN"],
+  };
   const brands = [];
   for (const brand of LANG_BRANDS) {
-    const [file, exportName] = sources[brand.key];
-    brands.push({ ...brand, articles: await loadLangArticles(file, exportName) });
+    const [file, exportName, fileEn, exportEn] = sources[brand.key];
+    brands.push({
+      ...brand,
+      articles: await loadLangArticles(file, exportName),
+      articlesEn: await loadLangArticles(fileEn, exportEn, "map"),
+      images: LANG_ARTICLE_IMAGES[brand.key] || {},
+    });
   }
   const langRoutes = buildLangArticleRoutes(BASE_URL, brands);
   for (const r of langRoutes) {
@@ -1477,7 +1487,7 @@ function imageMetaFor(route) {
       ? [
           `  <meta property="og:image:width" content="${attr(route.imageWidth)}" />`,
           `  <meta property="og:image:height" content="${attr(route.imageHeight)}" />`,
-          `  <meta property="og:image:type" content="image/jpeg" />`,
+          `  <meta property="og:image:type" content="${/\.webp$/i.test(route.image || "") ? "image/webp" : /\.png$/i.test(route.image || "") ? "image/png" : "image/jpeg"}" />`,
         ]
       : [];
   return { image, imageAlt, imageDims };
@@ -1683,7 +1693,7 @@ function buildHeadTags(route) {
         ...(route.modified || route.published
           ? { dateModified: route.modified || route.published }
           : {}),
-        author: { "@type": "Organization", name: SITE_NAME, url: BASE_URL },
+        author: route.author || { "@type": "Organization", name: SITE_NAME, url: BASE_URL },
         publisher: {
           "@type": "Organization",
           name: SITE_NAME,

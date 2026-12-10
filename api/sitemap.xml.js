@@ -90,14 +90,21 @@ const STATIC_PAGES = [
   // prerendered head of their own.
   { loc: "/shop", priority: "0.6", changefreq: "weekly" },
   // English (Voca) and Hungarian (Buda) articles (18 Nov 2026): each door's
-  // /articles index and its 18 articles. Arabic-only pages, so no alternates.
-  // The list lives in scripts/lib/lang-articles.mjs, checked against
-  // src/content/*Articles.ts by scripts/lang-articles.test.mjs.
-  ...LANG_ARTICLE_PATHS.map((loc) => ({
-    loc,
-    priority: loc.endsWith("/articles") ? "0.6" : "0.5",
-    changefreq: "monthly",
-  })),
+  // /articles index and its 18 articles. The list lives in
+  // scripts/lib/lang-articles.mjs, checked against src/content/*Articles.ts by
+  // scripts/lang-articles.test.mjs. 10 Dec 2026: English at the plain URL,
+  // Arabic under /ar, each listed with the en/ar pair.
+  ...LANG_ARTICLE_PATHS.flatMap((path) => {
+    const page = {
+      priority: path.endsWith("/articles") ? "0.6" : "0.5",
+      changefreq: "monthly",
+      alternates: { en: path, ar: `/ar${path}` },
+    };
+    return [
+      { ...page, loc: path },
+      { ...page, loc: `/ar${path}` },
+    ];
+  }),
 ];
 
 // Arabic twins (GEO-03, 27 Sep 2026): each English page in

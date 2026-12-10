@@ -19,18 +19,29 @@
  * hand-written pages. The copy is the article's own text, so the raw HTML and
  * what the app renders say the same thing.
  *
+ * 10 Dec 2026: two languages. English lives at the plain URL
+ * (/learn-english/articles/<slug>) and Arabic under /ar, each with its own
+ * prerendered body, title, canonical and hreflang pair, same convention as the
+ * rest of the site. The English text comes from src/content/*ArticlesEn.ts.
+ * Each route can carry a picture (`images`), used for og:image, the Article
+ * JSON-LD and a visible <img> in the body.
+ *
  * Pure functions, no I/O: prerender-meta.mjs runs top to bottom on import and
  * cannot be imported from a test, so the logic lives here (same reason as
  * related-posts.mjs).
  */
 
 export const LANG_BRANDS = [
-  { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية" },
-  { key: "buda", name: "Buda", path: "/learn-hungarian", langAr: "المجرية" },
+  { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
+  { key: "buda", name: "Buda", path: "/learn-hungarian", langAr: "المجرية", langEn: "Hungarian" },
 ];
 
 /** Published and modified date of the 18 + 18 articles (the day they shipped). */
 export const LANG_ARTICLES_DATE = "2026-11-18";
+/** The day the English editions and the /ar URLs shipped. */
+export const LANG_ARTICLES_MODIFIED = "2026-12-10";
+
+export const AUTHOR = { "@type": "Person", name: "Reham Elshrkawy", url: "https://kloversegy.com/about" };
 
 const esc = (s) =>
   String(s ?? "")
@@ -40,55 +51,113 @@ const esc = (s) =>
 
 const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
 
+/** UI copy, the same strings LangArticlesPages.tsx shows. */
+const COPY = {
+  ar: {
+    allArticles: "كل المقالات",
+    book: "احجز حصة تجريبية",
+    minutes: (n) => `${n} دقائق قراءة · ريهام الشرقاوي`,
+    tryTitle: "جرّب حصة مع ريهام",
+    tryText: "حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا.",
+    next: "المقال التالي",
+    related: "مقالات ذات صلة",
+    indexH1: (b) => `مقالات لتعلّم ${b.langAr}`,
+    indexIntro: (n) => `${n} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
+    crumbHome: "الرئيسية",
+    crumbArticles: (b) => `مقالات ${b.name}`,
+  },
+  en: {
+    allArticles: "All articles",
+    book: "Book a trial",
+    minutes: (n) => `${n} min read · Reham Elshrkawy`,
+    tryTitle: "Try a lesson with Reham",
+    tryText: "A short trial lesson to find your level and what you really need.",
+    next: "Next article",
+    related: "Related articles",
+    indexH1: (b) => `Articles on learning ${b.langEn}`,
+    indexIntro: (n) => `${n} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
+    crumbHome: "Home",
+    crumbArticles: (b) => `${b.name} articles`,
+  },
+};
+
+/** "/learn-english/articles" in English, "/ar/learn-english/articles" in Arabic. */
+export const localPath = (lang, path) => (lang === "ar" ? `/ar${path}` : path);
+
 /** Same title and description the app sets with useSEO() for the index page. */
-export function indexMeta(brand, count) {
+export function indexMeta(brand, count, lang = "ar") {
+  if (lang === "en") {
+    return {
+      title: `Articles on learning ${brand.langEn} | ${brand.name}`,
+      description: `${count} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
+    };
+  }
   return {
     title: `مقالات لتعلّم ${brand.langAr} بشرح بالعربية | ${brand.name}`,
     description: `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
   };
 }
 
-export function buildIndexBody(brand, articles) {
+const wrapAttrs = (lang) => (lang === "ar" ? `lang="ar" dir="rtl"` : `lang="en" dir="ltr"`);
+
+const imgTag = (img, lang) =>
+  img
+    ? `<img src="${escAttr(img.src)}" alt="${escAttr(lang === "ar" ? img.altAr : img.altEn)}" width="${img.width || 1536}" height="${img.height || 1024}" loading="lazy" decoding="async" />`
+    : "";
+
+export function buildIndexBody(brand, articles, lang = "ar") {
+  const c = COPY[lang];
+  const L = (path) => localPath(lang, path);
   const items = articles
     .map(
       (a) =>
-        `<li><a href="${escAttr(`${brand.path}/articles/${a.slug}`)}"><h2>${esc(a.title)}</h2></a>` +
+        `<li><a href="${escAttr(L(`${brand.path}/articles/${a.slug}`))}"><h2>${esc(a.title)}</h2></a>` +
         `<p>${esc(a.description)}</p></li>`
     )
     .join("");
   return (
-    `<div id="lang-articles-prerendered" lang="ar" dir="rtl"><main>` +
-    `<h1>مقالات لتعلّم ${esc(brand.langAr)}</h1>` +
-    `<p>${articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.</p>` +
+    `<div id="lang-articles-prerendered" ${wrapAttrs(lang)}><main>` +
+    `<h1>${esc(c.indexH1(brand))}</h1>` +
+    `<p>${esc(c.indexIntro(articles.length))}</p>` +
     `<ul>${items}</ul>` +
-    `<p><a href="${escAttr(`${brand.path}#trial`)}">احجز حصة تجريبية</a></p>` +
+    `<p><a href="${escAttr(L(`${brand.path}#trial`))}">${esc(c.book)}</a></p>` +
     `</main></div>`
   );
 }
 
-export function buildArticleBody(brand, article, next, more = []) {
+/**
+ * `article`, `next` and `more` are already in `lang` (title, description,
+ * sections). `images` maps slug to { hero, inline } pictures; the inline one
+ * goes after the first section.
+ */
+export function buildArticleBody(brand, article, next, more = [], lang = "ar", images = {}) {
+  const c = COPY[lang];
+  const L = (path) => localPath(lang, path);
+  const pics = images[article.slug] || {};
   const sections = article.sections
     .map(
-      (s) =>
+      (s, k) =>
         `<section><h2>${esc(s.heading)}</h2>` +
         s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("") +
+        (k === 0 && pics.inline ? `<figure>${imgTag(pics.inline, lang)}</figure>` : "") +
         `</section>`
     )
     .join("");
   return (
-    `<div id="lang-article-prerendered" lang="ar" dir="rtl"><main><article>` +
-    `<p><a href="${escAttr(`${brand.path}/articles`)}">كل المقالات</a></p>` +
+    `<div id="lang-article-prerendered" ${wrapAttrs(lang)}><main><article>` +
+    `<p><a href="${escAttr(L(`${brand.path}/articles`))}">${esc(c.allArticles)}</a></p>` +
     `<h1>${esc(article.title)}</h1>` +
     `<p>${esc(article.description)}</p>` +
-    `<p>${article.minutes} دقائق قراءة · ريهام الشرقاوي</p>` +
+    `<p>${esc(c.minutes(article.minutes))}</p>` +
+    (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
     sections +
-    `<p><strong>جرّب حصة مع ريهام</strong> حصة تجريبية قصيرة لنعرف مستواك وما تحتاجه فعلًا. ` +
-    `<a href="${escAttr(`${brand.path}#trial`)}">احجز حصة تجريبية</a></p>` +
-    `<p>المقال التالي: <a href="${escAttr(`${brand.path}/articles/${next.slug}`)}">${esc(next.title)}</a></p>` +
+    `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
+    `<a href="${escAttr(L(`${brand.path}#trial`))}">${esc(c.book)}</a></p>` +
+    `<p>${esc(c.next)}: <a href="${escAttr(L(`${brand.path}/articles/${next.slug}`))}">${esc(next.title)}</a></p>` +
     (more.length
-      ? `<nav><h2>مقالات ذات صلة</h2><ul>` +
+      ? `<nav><h2>${esc(c.related)}</h2><ul>` +
         more
-          .map((m) => `<li><a href="${escAttr(`${brand.path}/articles/${m.slug}`)}">${esc(m.title)}</a></li>`)
+          .map((m) => `<li><a href="${escAttr(L(`${brand.path}/articles/${m.slug}`))}">${esc(m.title)}</a></li>`)
           .join("") +
         `</ul></nav>`
       : "") +
@@ -101,9 +170,19 @@ export function moreArticles(articles, i) {
   return [2, 3].map((d) => articles[(i + d) % articles.length]).filter((a, k, arr) => a !== articles[i] && arr.indexOf(a) === k);
 }
 
+/** The article in `lang`: the Arabic original, or its English edition laid over it. */
+function inLang(brand, a, lang) {
+  if (lang === "ar") return a;
+  const en = brand.articlesEn?.[a.slug];
+  if (!en || !en.title || !en.description || !Array.isArray(en.sections) || en.sections.length === 0) {
+    throw new Error(`lang-article-pages: ${brand.key} article ${a.slug} has no English edition`);
+  }
+  return { ...a, ...en };
+}
+
 /**
- * Route entries in the shape MARKETING_ROUTES uses. `brands` is
- * [{ ...LANG_BRANDS entry, articles }].
+ * Route entries in the shape MARKETING_ROUTES uses, English then Arabic for
+ * every page. `brands` is [{ ...LANG_BRANDS entry, articles, articlesEn, images? }].
  */
 export function buildLangArticleRoutes(baseUrl, brands) {
   const routes = [];
@@ -112,44 +191,69 @@ export function buildLangArticleRoutes(baseUrl, brands) {
     if (!Array.isArray(articles) || articles.length === 0) {
       throw new Error(`lang-article-pages: ${brand.key} has no articles to prerender`);
     }
-    const meta = indexMeta(brand, articles.length);
-    routes.push({
-      path: `${brand.path}/articles`,
-      lang: "ar",
-      title: meta.title,
-      description: meta.description,
-      body: buildIndexBody(brand, articles),
-      pageLd: {
-        "@type": "CollectionPage",
-        inLanguage: "ar",
-        publisher: { "@id": `${baseUrl}/#organization` },
-      },
-      breadcrumb: [
-        { name: "Home", item: baseUrl },
-        { name: brand.name, item: `${baseUrl}${brand.path}` },
-      ],
-    });
-    articles.forEach((a, i) => {
-      for (const field of ["slug", "title", "description"]) {
-        if (!a[field]) throw new Error(`lang-article-pages: ${brand.key} article #${i} has no ${field}`);
-      }
-      const next = articles[(i + 1) % articles.length];
+    const images = brand.images || {};
+    const indexPath = `${brand.path}/articles`;
+    const indexAlternates = { en: indexPath, ar: `/ar${indexPath}` };
+    for (const lang of ["en", "ar"]) {
+      const c = COPY[lang];
+      const L = (path) => localPath(lang, path);
+      const list = articles.map((a) => inLang(brand, a, lang));
+      const meta = indexMeta(brand, list.length, lang);
+      const firstHero = images[list[0].slug]?.hero;
       routes.push({
-        path: `${brand.path}/articles/${a.slug}`,
-        lang: "ar",
-        title: `${a.title} | ${brand.name}`,
-        description: a.description,
-        body: buildArticleBody(brand, a, next, moreArticles(articles, i)),
-        articleLd: true,
-        published: LANG_ARTICLES_DATE,
-        modified: LANG_ARTICLES_DATE,
+        path: L(indexPath),
+        lang,
+        title: meta.title,
+        description: meta.description,
+        body: buildIndexBody(brand, list, lang),
+        alternates: indexAlternates,
+        ...(firstHero ? imageFields(firstHero, lang) : {}),
+        pageLd: {
+          "@type": "CollectionPage",
+          inLanguage: lang,
+          publisher: { "@id": `${baseUrl}/#organization` },
+        },
         breadcrumb: [
-          { name: "Home", item: baseUrl },
-          { name: brand.name, item: `${baseUrl}${brand.path}` },
-          { name: `مقالات ${brand.name}`, item: `${baseUrl}${brand.path}/articles` },
+          { name: c.crumbHome, item: `${baseUrl}${lang === "ar" ? "/ar" : ""}` },
+          { name: brand.name, item: `${baseUrl}${L(brand.path)}` },
         ],
       });
-    });
+      list.forEach((a, i) => {
+        for (const field of ["slug", "title", "description"]) {
+          if (!a[field]) throw new Error(`lang-article-pages: ${brand.key} article #${i} has no ${field}`);
+        }
+        const next = list[(i + 1) % list.length];
+        const path = `${brand.path}/articles/${a.slug}`;
+        const hero = images[a.slug]?.hero;
+        routes.push({
+          path: L(path),
+          lang,
+          title: `${a.title} | ${brand.name}`,
+          description: a.description,
+          body: buildArticleBody(brand, a, next, moreArticles(list, i), lang, images),
+          alternates: { en: path, ar: `/ar${path}` },
+          ...(hero ? imageFields(hero, lang) : {}),
+          articleLd: true,
+          author: AUTHOR,
+          published: LANG_ARTICLES_DATE,
+          modified: LANG_ARTICLES_MODIFIED,
+          breadcrumb: [
+            { name: c.crumbHome, item: `${baseUrl}${lang === "ar" ? "/ar" : ""}` },
+            { name: brand.name, item: `${baseUrl}${L(brand.path)}` },
+            { name: c.crumbArticles(brand), item: `${baseUrl}${L(indexPath)}` },
+          ],
+        });
+      });
+    }
   }
   return routes;
+}
+
+function imageFields(img, lang) {
+  return {
+    image: img.src,
+    imageAlt: lang === "ar" ? img.altAr : img.altEn,
+    imageWidth: img.width || 1536,
+    imageHeight: img.height || 1024,
+  };
 }
