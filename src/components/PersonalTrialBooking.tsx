@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { CalendarDays, CheckCircle2, Download, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,6 +35,18 @@ type Slot = {
 };
 
 export type PersonalTrialLanguage = "hungarian" | "arabic" | "english";
+
+/**
+ * Trial guide shown on the "booked" screen (10 Dec 2026). Personal-trial
+ * bookings get no confirmation email, so the success screen is the one place
+ * every new trial student is sure to see. Built by books/trial-guide-hu/build.py.
+ */
+const TRIAL_GUIDES: Partial<Record<PersonalTrialLanguage, { en: string; ar: string }>> = {
+  hungarian: {
+    en: "/books/Klovers-Hungarian-Trial-Guide-EN.pdf",
+    ar: "/books/Klovers-Hungarian-Trial-Guide-AR.pdf",
+  },
+};
 
 interface PersonalTrialBookingProps {
   language: PersonalTrialLanguage;
@@ -191,6 +203,22 @@ const PersonalTrialBooking = ({
               "سنتواصل معك عبر البريد الإلكتروني أو واتساب للتأكيد وإرسال رابط الحصة.",
             )}
           </p>
+          {TRIAL_GUIDES[language] && (
+            <div className="mt-6">
+              <Button asChild className="rounded-full font-semibold hover:brightness-95" style={{ backgroundColor: "#FFFF00", color: "#111111" }}>
+                <a href={isAr ? TRIAL_GUIDES[language]!.ar : TRIAL_GUIDES[language]!.en} download target="_blank" rel="noopener">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  {tr("Download your trial guide (PDF)", "حمّل دليل حصتك التجريبية (PDF)")}
+                </a>
+              </Button>
+              <p className="mt-2 text-xs text-foreground/60">
+                {tr(
+                  "What happens in your 30 minutes, your first sounds and words, and how to get ready.",
+                  "ماذا يحدث في الثلاثين دقيقة، وأول أصواتك وكلماتك، وكيف تستعد للحصة.",
+                )}
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     );
