@@ -185,7 +185,7 @@ const PersonalTrialBooking = ({
         ) : slots && slots.length > 0 ? (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <Label className="mb-2 block">{tr("Pick a time", "اختر موعدًا")}</Label>
+              <Label className="mb-2 block">{tr("Pick one of two days and a time", "اختر أحد اليومين والوقت المناسب")}</Label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {slots.map((slot) => {
                   const isSelected = selectedSlotId === slot.id;

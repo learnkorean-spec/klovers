@@ -54,6 +54,125 @@ function formatTime12h(time: string): string {
   return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
 }
 
+// Every personal trial page shows exactly this many days to choose from.
+const MIN_OPEN_DAYS = 2;
+// Times (Cairo) used when a day is filled in automatically.
+const DEFAULT_TIMES = ["18:00", "20:00"];
+// How far ahead to look for a free day before giving up.
+const TOP_UP_HORIZON_DAYS = 21;
+// A slot starting sooner than this is no longer offered.
+const MIN_LEAD_MINUTES = 120;
+
+type OpenSlot = {
+  id: string;
+  date: string;
+  start_time: string;
+  start_time_12h: string;
+  duration_min: number;
+  timezone: string;
+};
+
+function cairoNow(): { date: string; minutes: number } {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "00";
+  const hour = Number(get("hour")) % 24;
+  return { date: `${get("year")}-${get("month")}-${get("day")}`, minutes: hour * 60 + Number(get("minute")) };
+}
+
+function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function toMinutes(time: string): number {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + (m || 0);
+}
+
+async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
+  const now = cairoNow();
+
+  const { data: slots, error: slotsError } = await supabase
+    .from("personal_trial_slots")
+    .select("id, slot_date, start_time, duration_min, timezone, capacity")
+    .eq("is_active", true)
+    .gte("slot_date", now.date)
+    .order("slot_date", { ascending: true })
+    .order("start_time", { ascending: true })
+    .limit(60);
+  if (slotsError) throw slotsError;
+
+  const slotIds = (slots ?? []).map((s: { id: string }) => s.id);
+  let bookedCounts: Record<string, number> = {};
+  if (slotIds.length > 0) {
+    const { data: bookings, error: bookingsError } = await supabase
+      .from("personal_trial_bookings")
+      .select("slot_id")
+      .eq("status", "confirmed")
+      .in("slot_id", slotIds);
+    if (bookingsError) throw bookingsError;
+    bookedCounts = (bookings ?? []).reduce((acc: Record<string, number>, row: { slot_id: string }) => {
+      acc[row.slot_id] = (acc[row.slot_id] ?? 0) + 1;
+      return acc;
+    }, {});
+  }
+
+  return (slots ?? [])
+    .filter((s: { id: string; capacity: number }) => (bookedCounts[s.id] ?? 0) < s.capacity)
+    // A time later today that is too close (or already gone) is not a real option.
+    .filter((s: { slot_date: string; start_time: string }) =>
+      s.slot_date !== now.date || toMinutes(s.start_time) >= now.minutes + MIN_LEAD_MINUTES)
+    .map((s: { id: string; slot_date: string; start_time: string; duration_min: number; timezone: string }) => ({
+      id: s.id,
+      date: s.slot_date,
+      start_time: s.start_time,
+      start_time_12h: formatTime12h(s.start_time),
+      duration_min: s.duration_min,
+      timezone: s.timezone,
+    }));
+}
+
+/**
+ * Add default-time slots on the next free days until there are
+ * MIN_OPEN_DAYS open days. A day that already has any slot row (active,
+ * switched off, or fully booked) is left alone, so a day Re closed in the
+ * admin never gets reopened behind her back.
+ */
+async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
+  const now = cairoNow();
+  const openDays = new Set(openSlots.map((s) => s.date));
+  const tomorrow = addDays(now.date, 1);
+  const horizon = addDays(now.date, TOP_UP_HORIZON_DAYS);
+
+  const { data: existing, error } = await supabase
+    .from("personal_trial_slots")
+    .select("slot_date")
+    .gte("slot_date", tomorrow)
+    .lte("slot_date", horizon);
+  if (error) throw error;
+  const takenDays = new Set((existing ?? []).map((r: { slot_date: string }) => r.slot_date));
+
+  const rows: { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number }[] = [];
+  let needed = MIN_OPEN_DAYS - openDays.size;
+  for (let i = 1; i <= TOP_UP_HORIZON_DAYS && needed > 0; i++) {
+    const day = addDays(now.date, i);
+    if (takenDays.has(day) || openDays.has(day)) continue;
+    for (const t of DEFAULT_TIMES) {
+      rows.push({ slot_date: day, start_time: t, duration_min: 30, timezone: "Africa/Cairo", capacity: 1 });
+    }
+    needed--;
+  }
+  if (rows.length === 0) return;
+
+  const { error: insertError } = await supabase.from("personal_trial_slots").insert(rows);
+  if (insertError) console.warn("[book-personal-trial] top-up insert failed:", insertError.message);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -88,47 +207,20 @@ Deno.serve(async (req) => {
         });
       }
 
-      const todayCairo = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+      const openSlots = await listOpenSlots(supabase);
 
-      const { data: slots, error: slotsError } = await supabase
-        .from("personal_trial_slots")
-        .select("id, slot_date, start_time, duration_min, timezone, capacity")
-        .eq("is_active", true)
-        .gte("slot_date", todayCairo)
-        .order("slot_date", { ascending: true })
-        .order("start_time", { ascending: true })
-        .limit(60);
-
-      if (slotsError) throw slotsError;
-
-      const slotIds = (slots ?? []).map((s) => s.id);
-      let bookedCounts: Record<string, number> = {};
-      if (slotIds.length > 0) {
-        const { data: bookings, error: bookingsError } = await supabase
-          .from("personal_trial_bookings")
-          .select("slot_id")
-          .eq("status", "confirmed")
-          .in("slot_id", slotIds);
-        if (bookingsError) throw bookingsError;
-        bookedCounts = (bookings ?? []).reduce((acc: Record<string, number>, row: { slot_id: string }) => {
-          acc[row.slot_id] = (acc[row.slot_id] ?? 0) + 1;
-          return acc;
-        }, {});
+      // Re's rule (10 Dec 2026): every trial must always offer 2 days to
+      // choose from. If the calendar has fewer than 2 open days, fill the
+      // next free days with the default times and read the list again.
+      if (new Set(openSlots.map((s) => s.date)).size < MIN_OPEN_DAYS) {
+        await topUpSlots(supabase, openSlots);
+        openSlots.splice(0, openSlots.length, ...(await listOpenSlots(supabase)));
       }
 
-      const openSlots = (slots ?? [])
-        .filter((s) => (bookedCounts[s.id] ?? 0) < s.capacity)
-        .slice(0, 12) // a couple of days' worth is plenty to choose from
-        .map((s) => ({
-          id: s.id,
-          date: s.slot_date,
-          start_time: s.start_time,
-          start_time_12h: formatTime12h(s.start_time),
-          duration_min: s.duration_min,
-          timezone: s.timezone,
-        }));
+      const firstDays = [...new Set(openSlots.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
+      const shownSlots = openSlots.filter((s) => firstDays.includes(s.date));
 
-      return new Response(JSON.stringify({ slots: openSlots }), {
+      return new Response(JSON.stringify({ slots: shownSlots }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
