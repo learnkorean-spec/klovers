@@ -573,6 +573,481 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       }
+    },
+    "cefr-levels-explained": {
+      "hero": {
+        "src": "/images/articles/voca/cefr-levels-explained.jpg",
+        "altEn": "A winding set of stone steps in a sunlit garden, a person climbing, sense of progress",
+        "altAr": "صورة توضيحية لمقال: مستويات CEFR من A1 إلى C2: أين أنتم وماذا يعني ذلك",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/cefr-levels-explained-sm.jpg"
+    },
+    "collocations-natural-english": {
+      "hero": {
+        "src": "/images/articles/voca/collocations-natural-english.jpg",
+        "altEn": "A tray with a cup of tea and a plate of toast on a breakfast table, window light, close-up",
+        "altAr": "صورة توضيحية لمقال: الكلمات التي تأتي معًا Collocations: سر الإنجليزية الطبيعية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/collocations-natural-english-sm.jpg"
+    },
+    "common-grammar-mistakes-arabic-speakers": {
+      "hero": {
+        "src": "/images/articles/voca/common-grammar-mistakes-arabic-speakers.jpg",
+        "altEn": "A teacher gently correcting a student notebook with a pencil at a desk, supportive mood",
+        "altAr": "صورة توضيحية لمقال: أخطاء القواعد الشائعة عند المتعلمين العرب وكيف تتخلصون منها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/common-grammar-mistakes-arabic-speakers-sm.jpg"
+    },
+    "comparatives-and-superlatives": {
+      "hero": {
+        "src": "/images/articles/voca/comparatives-and-superlatives.jpg",
+        "altEn": "Three differently sized coffee cups lined up on a cafe counter, a hand reaching for the biggest",
+        "altAr": "صورة توضيحية لمقال: المقارنة في الإنجليزية: bigger وmore expensive وthe best",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/comparatives-and-superlatives-sm.jpg"
+    },
+    "countable-and-uncountable-nouns": {
+      "hero": {
+        "src": "/images/articles/voca/countable-and-uncountable-nouns.jpg",
+        "altEn": "A grocery shopper choosing apples and rice at a bright supermarket aisle",
+        "altAr": "صورة توضيحية لمقال: الأسماء المعدودة وغير المعدودة: لماذا لا نقول informations",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/countable-and-uncountable-nouns-sm.jpg"
+    },
+    "duolingo-english-test-guide": {
+      "hero": {
+        "src": "/images/articles/voca/duolingo-english-test-guide.jpg",
+        "altEn": "A student taking an online test on a laptop at home with a webcam, calm focus, desk lamp",
+        "altAr": "صورة توضيحية لمقال: اختبار Duolingo English Test: ما هو وكيف تستعدون له؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/duolingo-english-test-guide-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/duolingo-english-test-guide-2.jpg",
+        "altEn": "A phone and laptop side by side on a desk with a timer, headphones, pen, soft light",
+        "altAr": "صورة توضيحية لمقال: اختبار Duolingo English Test: ما هو وكيف تستعدون له؟",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-at-the-airport": {
+      "hero": {
+        "src": "/images/articles/voca/english-at-the-airport.jpg",
+        "altEn": "A traveller at an airport check-in desk handing a passport to a smiling agent, bright terminal",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية في المطار: من الحجز حتى الخروج بعد الجمارك",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-at-the-airport-sm.jpg"
+    },
+    "english-for-customer-service": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-customer-service.jpg",
+        "altEn": "A customer service agent with a headset speaking calmly at a modern call centre desk",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية لخدمة العملاء ووظائف الكول سنتر",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-customer-service-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-for-customer-service-2.jpg",
+        "altEn": "Close-up of a headset on a desk beside a notepad with hand-written phrases",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية لخدمة العملاء ووظائف الكول سنتر",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-for-freelancers": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-freelancers.jpg",
+        "altEn": "A freelancer working from a cafe in Cairo with a laptop on a video call, headset on, smiling",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية للعمل الحر: العروض والرسائل والمكالمات مع العملاء الأجانب",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-freelancers-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-for-freelancers-2.jpg",
+        "altEn": "A tidy home desk with a laptop, notebook and plant, morning light",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية للعمل الحر: العروض والرسائل والمكالمات مع العملاء الأجانب",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-for-hotels-and-hospitality": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-hotels-and-hospitality.jpg",
+        "altEn": "A hotel receptionist welcoming a guest at a bright hotel lobby desk, smiling",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية للعاملين في الفنادق والضيافة: عبارات الاستقبال والخدمة",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-hotels-and-hospitality-sm.jpg"
+    },
+    "english-for-it-and-programmers": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-it-and-programmers.jpg",
+        "altEn": "Two software developers discussing code on a monitor in a modern Cairo office, relaxed",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية للمبرمجين وأصحاب مجال التقنية: ما تحتاجونه فعلًا",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-it-and-programmers-sm.jpg"
+    },
+    "english-for-medical-students": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-medical-students.jpg",
+        "altEn": "Medical students in white coats discussing a case on a hospital corridor, textbooks in hand",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية لطلاب الطب والتمريض: المصطلحات وعرض الحالات وقراءة الأبحاث",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-medical-students-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-for-medical-students-2.jpg",
+        "altEn": "A stethoscope resting on an open textbook with a pen, soft light",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية لطلاب الطب والتمريض: المصطلحات وعرض الحالات وقراءة الأبحاث",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-for-university-study-abroad": {
+      "hero": {
+        "src": "/images/articles/voca/english-for-university-study-abroad.jpg",
+        "altEn": "International students walking across a leafy British university campus with backpacks, chatting",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية للدراسة في الخارج: ما تحتاجونه قبل أن تسافروا",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-for-university-study-abroad-sm.jpg"
+    },
+    "english-idioms-everyday": {
+      "hero": {
+        "src": "/images/articles/voca/english-idioms-everyday.jpg",
+        "altEn": "Colleagues laughing together over coffee in a modern office kitchen, relaxed conversation",
+        "altAr": "صورة توضيحية لمقال: تعابير إنجليزية يومية تستحق أن تعرفوها، وكيف تستخدمونها بأمان",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-idioms-everyday-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-idioms-everyday-2.jpg",
+        "altEn": "A notebook with colourful hand-drawn doodles next to a coffee mug, top-down view",
+        "altAr": "صورة توضيحية لمقال: تعابير إنجليزية يومية تستحق أن تعرفوها، وكيف تستخدمونها بأمان",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-in-restaurants-and-shopping": {
+      "hero": {
+        "src": "/images/articles/voca/english-in-restaurants-and-shopping.jpg",
+        "altEn": "A waiter taking an order from a couple at a cosy London restaurant table",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية في المطاعم والتسوق: عبارات تحتاجونها في السفر",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-in-restaurants-and-shopping-sm.jpg"
+    },
+    "english-numbers-dates-prices": {
+      "hero": {
+        "src": "/images/articles/voca/english-numbers-dates-prices.jpg",
+        "altEn": "A shopper paying at a market stall in London, handing over cash, stallholder smiling, colourful fruit",
+        "altAr": "صورة توضيحية لمقال: الأرقام والتواريخ والسنوات والأسعار بالإنجليزية: كيف تقولونها بشكل صحيح",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-numbers-dates-prices-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-numbers-dates-prices-2.jpg",
+        "altEn": "Close-up of a wall calendar and a receipt on a desk with a pen, daylight",
+        "altAr": "صورة توضيحية لمقال: الأرقام والتواريخ والسنوات والأسعار بالإنجليزية: كيف تقولونها بشكل صحيح",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-presentation-skills": {
+      "hero": {
+        "src": "/images/articles/voca/english-presentation-skills.jpg",
+        "altEn": "A confident speaker presenting to a small audience in a bright conference room, gesturing at a screen",
+        "altAr": "صورة توضيحية لمقال: كيف تقدّمون عرضًا تقديميًا بالإنجليزية بثقة",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-presentation-skills-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-presentation-skills-2.jpg",
+        "altEn": "A laptop on a podium with a clicker and a glass of water, empty seats behind, soft light",
+        "altAr": "صورة توضيحية لمقال: كيف تقدّمون عرضًا تقديميًا بالإنجليزية بثقة",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "english-question-forms": {
+      "hero": {
+        "src": "/images/articles/voca/english-question-forms.jpg",
+        "altEn": "A traveller asking a station employee for help at a bright London train station, friendly exchange",
+        "altAr": "صورة توضيحية لمقال: كيف تكوّنون الأسئلة بالإنجليزية بشكل صحيح",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/english-question-forms-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/english-question-forms-2.jpg",
+        "altEn": "A student holding a small stack of index cards with question prompts, hand-written, shallow depth of field",
+        "altAr": "صورة توضيحية لمقال: كيف تكوّنون الأسئلة بالإنجليزية بشكل صحيح",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "formal-or-informal-english": {
+      "hero": {
+        "src": "/images/articles/voca/formal-or-informal-english.jpg",
+        "altEn": "A man in a suit and a man in casual clothes shaking hands outside an office building",
+        "altAr": "صورة توضيحية لمقال: الإنجليزية الرسمية وغير الرسمية: كيف تختارون النبرة المناسبة",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/formal-or-informal-english-sm.jpg"
+    },
+    "gerund-or-infinitive": {
+      "hero": {
+        "src": "/images/articles/voca/gerund-or-infinitive.jpg",
+        "altEn": "A young man studying English on a balcony in Alexandria with the sea behind him, notebook and headphones",
+        "altAr": "صورة توضيحية لمقال: enjoy doing أم want to do؟ متى نستخدم ing ومتى نستخدم to",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/gerund-or-infinitive-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/gerund-or-infinitive-2.jpg",
+        "altEn": "Open grammar book with coloured sticky tabs and a highlighter on a desk, soft daylight",
+        "altAr": "صورة توضيحية لمقال: enjoy doing أم want to do؟ متى نستخدم ing ومتى نستخدم to",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "graded-readers-reading-english": {
+      "hero": {
+        "src": "/images/articles/voca/graded-readers-reading-english.jpg",
+        "altEn": "A young woman reading a paperback on a sofa in a sunlit Cairo living room, relaxed",
+        "altAr": "صورة توضيحية لمقال: القراءة بالإنجليزية مع القصص المتدرجة: ماذا تقرؤون في كل مستوى؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/graded-readers-reading-english-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/graded-readers-reading-english-2.jpg",
+        "altEn": "A neat stack of small paperback books with a pair of glasses on top, wooden shelf",
+        "altAr": "صورة توضيحية لمقال: القراءة بالإنجليزية مع القصص المتدرجة: ماذا تقرؤون في كل مستوى؟",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "if-conditionals-english": {
+      "hero": {
+        "src": "/images/articles/voca/if-conditionals-english.jpg",
+        "altEn": "A young woman by a rainy window with a notebook, thoughtful, umbrella leaning on the wall, cosy flat in Manchester",
+        "altAr": "صورة توضيحية لمقال: جمل الشرط في الإنجليزية: الأولى والثانية والثالثة بدون خوف",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/if-conditionals-english-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/if-conditionals-english-2.jpg",
+        "altEn": "A notebook page with arrows and diagrams drawn in pencil next to a cup of tea, top-down view",
+        "altAr": "صورة توضيحية لمقال: جمل الشرط في الإنجليزية: الأولى والثانية والثالثة بدون خوف",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "intermediate-plateau-english": {
+      "hero": {
+        "src": "/images/articles/voca/intermediate-plateau-english.jpg",
+        "altEn": "A hiker pausing on a long flat trail in the Lake District with a mountain ahead, determined",
+        "altAr": "صورة توضيحية لمقال: لماذا توقف تقدمي في الإنجليزية؟ وكيف تتجاوزون مرحلة الجمود",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/intermediate-plateau-english-sm.jpg"
+    },
+    "linking-words-and-connectors": {
+      "hero": {
+        "src": "/images/articles/voca/linking-words-and-connectors.jpg",
+        "altEn": "A pedestrian bridge connecting two riverbanks in London at sunset, a few walkers",
+        "altAr": "صورة توضيحية لمقال: كلمات الربط في الإنجليزية: however وbecause وalthough وكيف تستخدمونها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/linking-words-and-connectors-sm.jpg"
+    },
+    "mistake-notebook-english": {
+      "hero": {
+        "src": "/images/articles/voca/mistake-notebook-english.jpg",
+        "altEn": "A student writing in a notebook with corrected sentences, a red pen and a cup of tea, desk at home",
+        "altAr": "صورة توضيحية لمقال: دفتر الأخطاء: أسرع طريقة لتتعلموا من أخطائكم في الإنجليزية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/mistake-notebook-english-sm.jpg"
+    },
+    "modal-verbs-can-could-should-must": {
+      "hero": {
+        "src": "/images/articles/voca/modal-verbs-can-could-should-must.jpg",
+        "altEn": "Two friends at a London cafe table, one politely asking a question while the other nods, laptop and notebook between them",
+        "altAr": "صورة توضيحية لمقال: الأفعال الناقصة في الإنجليزية: can وcould وshould وmust ومعانيها الحقيقية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/modal-verbs-can-could-should-must-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/modal-verbs-can-could-should-must-2.jpg",
+        "altEn": "Hands arranging small wooden blocks on a desk next to an open grammar notebook, soft window light",
+        "altAr": "صورة توضيحية لمقال: الأفعال الناقصة في الإنجليزية: can وcould وshould وmust ومعانيها الحقيقية",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "oet-english-for-healthcare-professionals": {
+      "hero": {
+        "src": "/images/articles/voca/oet-english-for-healthcare-professionals.jpg",
+        "altEn": "A nurse talking kindly with an elderly patient at a hospital bedside, bright ward",
+        "altAr": "صورة توضيحية لمقال: اختبار OET للأطباء والممرضين: ما هو وكيف تستعدون",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/oet-english-for-healthcare-professionals-sm.jpg"
+    },
+    "overcome-fear-of-speaking-english": {
+      "hero": {
+        "src": "/images/articles/voca/overcome-fear-of-speaking-english.jpg",
+        "altEn": "A shy student taking a breath before speaking in a small friendly class, encouraging classmates",
+        "altAr": "صورة توضيحية لمقال: الخوف من الكلام بالإنجليزية: لماذا يحدث وكيف تتغلبون عليه",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/overcome-fear-of-speaking-english-sm.jpg"
+    },
+    "passive-voice-english": {
+      "hero": {
+        "src": "/images/articles/voca/passive-voice-english.jpg",
+        "altEn": "A tour guide showing a group of visitors a historic stone building in Edinburgh, people looking up",
+        "altAr": "صورة توضيحية لمقال: المبني للمجهول في الإنجليزية: متى ولماذا نستخدمه؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/passive-voice-english-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/passive-voice-english-2.jpg",
+        "altEn": "Close-up of a pencil underlining sentences in a printed English article on a wooden table",
+        "altAr": "صورة توضيحية لمقال: المبني للمجهول في الإنجليزية: متى ولماذا نستخدمه؟",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "present-simple-or-present-continuous": {
+      "hero": {
+        "src": "/images/articles/voca/present-simple-or-present-continuous.jpg",
+        "altEn": "A busy morning street scene with commuters walking, a cyclist and a coffee kiosk, London",
+        "altAr": "صورة توضيحية لمقال: المضارع البسيط أم المستمر: متى نستخدم كل واحد؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/present-simple-or-present-continuous-sm.jpg"
+    },
+    "pte-academic-guide": {
+      "hero": {
+        "src": "/images/articles/voca/pte-academic-guide.jpg",
+        "altEn": "A student wearing headphones taking a computer-based test in a quiet exam centre, focused",
+        "altAr": "صورة توضيحية لمقال: اختبار PTE Academic: ما هو وكيف تستعدون له",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/pte-academic-guide-sm.jpg"
+    },
+    "relative-clauses-who-which-that": {
+      "hero": {
+        "src": "/images/articles/voca/relative-clauses-who-which-that.jpg",
+        "altEn": "A teacher at a whiteboard explaining to a small adult class, hands gesturing, no readable writing",
+        "altAr": "صورة توضيحية لمقال: جمل الوصل who وwhich وthat: كيف تربطون الجمل مثل الناطقين",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/relative-clauses-who-which-that-sm.jpg"
+    },
+    "reported-speech-english": {
+      "hero": {
+        "src": "/images/articles/voca/reported-speech-english.jpg",
+        "altEn": "Two friends chatting on a park bench, one retelling a story with animated gestures, autumn day",
+        "altAr": "صورة توضيحية لمقال: الكلام المنقول Reported Speech: كيف تنقلون ما قاله الآخرون",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/reported-speech-english-sm.jpg"
+    },
+    "shadowing-technique-speaking": {
+      "hero": {
+        "src": "/images/articles/voca/shadowing-technique-speaking.jpg",
+        "altEn": "A young woman walking outdoors with earbuds, speaking softly, practising, Alexandria seafront",
+        "altAr": "صورة توضيحية لمقال: تقنية Shadowing: تحدثوا الإنجليزية بتقليد الناطقين خطوة بخطوة",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/shadowing-technique-speaking-sm.jpg"
+    },
+    "silent-letters-and-spelling": {
+      "hero": {
+        "src": "/images/articles/voca/silent-letters-and-spelling.jpg",
+        "altEn": "A child and a parent reading a picture book together at a kitchen table, curious faces",
+        "altAr": "صورة توضيحية لمقال: لماذا يبدو الإملاء الإنجليزي غريبًا؟ الحروف الصامتة وعادات تساعدكم",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/silent-letters-and-spelling-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/silent-letters-and-spelling-2.jpg",
+        "altEn": "Scrabble-like wooden letter tiles spread on a table, some forming a word, shallow depth of field",
+        "altAr": "صورة توضيحية لمقال: لماذا يبدو الإملاء الإنجليزي غريبًا؟ الحروف الصامتة وعادات تساعدكم",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "toefl-ibt-preparation-plan": {
+      "hero": {
+        "src": "/images/articles/voca/toefl-ibt-preparation-plan.jpg",
+        "altEn": "A student studying at a library desk with a laptop and a planner, late afternoon light",
+        "altAr": "صورة توضيحية لمقال: التحضير لاختبار TOEFL iBT: خطة تناسب المتعلم العربي",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/toefl-ibt-preparation-plan-sm.jpg"
+    },
+    "word-stress-and-intonation": {
+      "hero": {
+        "src": "/images/articles/voca/word-stress-and-intonation.jpg",
+        "altEn": "A teacher and an adult learner practising speaking face to face in a bright classroom, expressive gestures",
+        "altAr": "صورة توضيحية لمقال: النبر والتنغيم في الإنجليزية: لماذا لا يفهمنا الناس أحيانًا رغم صحة الكلمات؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/word-stress-and-intonation-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/word-stress-and-intonation-2.jpg",
+        "altEn": "Headphones resting on an open notebook beside a laptop showing an audio waveform",
+        "altAr": "صورة توضيحية لمقال: النبر والتنغيم في الإنجليزية: لماذا لا يفهمنا الناس أحيانًا رغم صحة الكلمات؟",
+        "width": 1440,
+        "height": 960
+      }
     }
   },
   "buda": {
@@ -924,7 +1399,14 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       },
-      "thumb": "/images/articles/buda/hungarian-verb-prefixes-sm.jpg"
+      "thumb": "/images/articles/buda/hungarian-verb-prefixes-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-verb-prefixes-2.jpg",
+        "altEn": "A set of small keys and a hand-written list on a desk, shallow depth of field",
+        "altAr": "صورة توضيحية لمقال: السوابق الفعلية في الهنغارية: meg- وel- وki- وbe- وfel- ولماذا تتحرك",
+        "width": 1440,
+        "height": 960
+      }
     },
     "renting-a-flat-in-hungary": {
       "hero": {
@@ -934,7 +1416,14 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       },
-      "thumb": "/images/articles/buda/renting-a-flat-in-hungary-sm.jpg"
+      "thumb": "/images/articles/buda/renting-a-flat-in-hungary-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/renting-a-flat-in-hungary-2.jpg",
+        "altEn": "A person holding keys in front of a bright Budapest apartment door",
+        "altAr": "صورة توضيحية لمقال: استئجار شقة في المجر: الهنغارية التي نحتاجها (albérlet وkaució وrezsi)",
+        "width": 1440,
+        "height": 960
+      }
     },
     "hungarian-university-phrases": {
       "hero": {
@@ -1012,7 +1501,14 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       },
-      "thumb": "/images/articles/buda/small-talk-with-hungarians-sm.jpg"
+      "thumb": "/images/articles/buda/small-talk-with-hungarians-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/small-talk-with-hungarians-2.jpg",
+        "altEn": "Two cups of coffee on a Budapest cafe table, hands mid-conversation",
+        "altAr": "صورة توضيحية لمقال: الحديث العابر مع الهنغاريين: الجيران والزملاء وما يتحدثون عنه",
+        "width": 1440,
+        "height": 960
+      }
     },
     "hungarian-listening-practice": {
       "hero": {
@@ -1078,6 +1574,515 @@ export const LANG_ARTICLE_IMAGES = {
         "src": "/images/articles/buda/hungarian-at-government-offices-2.jpg",
         "altEn": "A customer talking with a bank advisor in Budapest",
         "altAr": "زبون يتحدث مع موظف بنك في بودابست",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "emails-to-hungarian-professors": {
+      "hero": {
+        "src": "/images/articles/buda/emails-to-hungarian-professors.jpg",
+        "altEn": "A student at a laptop in a Budapest university library writing an email, concentrating",
+        "altAr": "صورة توضيحية لمقال: كيف نكتب إيميلًا لأستاذ جامعي أو مكتب جامعي بالهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/emails-to-hungarian-professors-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/emails-to-hungarian-professors-2.jpg",
+        "altEn": "A neat desk with laptop, notebook and a coffee, university windows behind",
+        "altAr": "صورة توضيحية لمقال: كيف نكتب إيميلًا لأستاذ جامعي أو مكتب جامعي بالهنغارية",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-accusative-t-ending": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-accusative-t-ending.jpg",
+        "altEn": "A shopper handing over fruit at a Budapest market stall, the vendor weighing apples",
+        "altAr": "صورة توضيحية لمقال: حالة المفعول به في الهنغارية: لاحقة t وكيف نستعملها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-accusative-t-ending-sm.jpg"
+    },
+    "hungarian-adjectives-colors": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-adjectives-colors.jpg",
+        "altEn": "A colourful Budapest market hall stall with peppers and paprika, vendor smiling",
+        "altAr": "صورة توضيحية لمقال: الصفات والألوان في الهنغارية: piros أم vörös؟ ومتى تأخذ الصفة الجمع؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-adjectives-colors-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-adjectives-colors-2.jpg",
+        "altEn": "A palette of paint swatches and a brush on a table, bright colours",
+        "altAr": "صورة توضيحية لمقال: الصفات والألوان في الهنغارية: piros أم vörös؟ ومتى تأخذ الصفة الجمع؟",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-articles-a-az": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-articles-a-az.jpg",
+        "altEn": "Two friends at a Budapest cafe table pointing at a cake display, cheerful",
+        "altAr": "صورة توضيحية لمقال: أداة التعريف a وaz وegy في الهنغارية: متى نستعملها ومتى نحذفها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-articles-a-az-sm.jpg"
+    },
+    "hungarian-asking-directions": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-asking-directions.jpg",
+        "altEn": "A person holding a paper map asking an older local for directions on a Budapest street",
+        "altAr": "صورة توضيحية لمقال: السؤال عن الطريق بالهنغارية: balra وjobbra وegyenesen",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-asking-directions-sm.jpg"
+    },
+    "hungarian-clothes-shopping-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-clothes-shopping-words.jpg",
+        "altEn": "A shopper trying on a jacket in front of a mirror in a Budapest clothing shop",
+        "altAr": "صورة توضيحية لمقال: شراء الملابس بالهنغارية: méret وpróba وkabát وakció",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-clothes-shopping-words-sm.jpg"
+    },
+    "hungarian-comparatives-superlatives": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-comparatives-superlatives.jpg",
+        "altEn": "A view over Budapest rooftops with the Parliament building and the Danube bridges, golden hour",
+        "altAr": "صورة توضيحية لمقال: المقارنة في الهنغارية: nagyobb وlegnagyobb وmint",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-comparatives-superlatives-sm.jpg"
+    },
+    "hungarian-conditional-mood": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-conditional-mood.jpg",
+        "altEn": "A friendly conversation at a Budapest cafe, one person politely ordering from a waiter, warm light",
+        "altAr": "صورة توضيحية لمقال: صيغة الشرط في الهنغارية: -na و-ne وكلمة Szeretnék المهذبة",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-conditional-mood-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-conditional-mood-2.jpg",
+        "altEn": "Open notebook with handwritten verb endings beside a cup of coffee, top-down",
+        "altAr": "صورة توضيحية لمقال: صيغة الشرط في الهنغارية: -na و-ne وكلمة Szeretnék المهذبة",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-diminutives-nicknames": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-diminutives-nicknames.jpg",
+        "altEn": "A grandmother and grandchild baking together in a warm Hungarian kitchen, laughing",
+        "altAr": "صورة توضيحية لمقال: التصغير وأسماء الدلع في الهنغارية: من Zsuzsanna إلى Zsuzsi",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-diminutives-nicknames-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-diminutives-nicknames-2.jpg",
+        "altEn": "A plate of small pastries on a cloth-covered table, soft window light",
+        "altAr": "صورة توضيحية لمقال: التصغير وأسماء الدلع في الهنغارية: من Zsuzsanna إلى Zsuzsi",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-doctor-pharmacy": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-doctor-pharmacy.jpg",
+        "altEn": "A friendly pharmacist helping a customer at a Budapest pharmacy counter, bright interior",
+        "altAr": "صورة توضيحية لمقال: عند الطبيب وفي الصيدلية بالهنغارية: الكلمات التي نحتاجها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-doctor-pharmacy-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-doctor-pharmacy-2.jpg",
+        "altEn": "A pharmacy shelf with neutral unlabeled boxes, soft light",
+        "altAr": "صورة توضيحية لمقال: عند الطبيب وفي الصيدلية بالهنغارية: الكلمات التي نحتاجها",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-dorm-roommates-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-dorm-roommates-words.jpg",
+        "altEn": "Two university roommates studying together in a student dorm room in Budapest",
+        "altAr": "صورة توضيحية لمقال: السكن الجامعي والزملاء بالهنغارية: kollégium وszobatárs",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-dorm-roommates-words-sm.jpg"
+    },
+    "hungarian-etiquette-customs-dos-donts": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-etiquette-customs-dos-donts.jpg",
+        "altEn": "Guests arriving at a Hungarian home with flowers, the host greeting them at the door",
+        "altAr": "صورة توضيحية لمقال: آداب التعامل مع الهنغاريين: عادات يومية ينبغي معرفتها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-etiquette-customs-dos-donts-sm.jpg"
+    },
+    "hungarian-family-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-family-words.jpg",
+        "altEn": "A three-generation family having lunch around a table in a Hungarian home, warm mood",
+        "altAr": "صورة توضيحية لمقال: كلمات العائلة بالهنغارية: anya وapa وbáty وöcs وnővér وhúg",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-family-words-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-family-words-2.jpg",
+        "altEn": "A framed family photo on a shelf next to a plant, soft light",
+        "altAr": "صورة توضيحية لمقال: كلمات العائلة بالهنغارية: anya وapa وbáty وöcs وnővér وhúg",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-feelings-emotions": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-feelings-emotions.jpg",
+        "altEn": "Two friends talking seriously and warmly on a bench by the Danube, gentle sunset",
+        "altAr": "صورة توضيحية لمقال: المشاعر بالهنغارية: كيف نقول إننا سعداء أو متعبون أو مشتاقون",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-feelings-emotions-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-feelings-emotions-2.jpg",
+        "altEn": "Close-up of a hand holding a cup of tea by a window, reflective mood",
+        "altAr": "صورة توضيحية لمقال: المشاعر بالهنغارية: كيف نقول إننا سعداء أو متعبون أو مشتاقون",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-future-tense-fog": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-future-tense-fog.jpg",
+        "altEn": "A traveller looking at a Budapest tram timetable board planning the day, Danube bridge in the background",
+        "altAr": "صورة توضيحية لمقال: المستقبل في الهنغارية: المضارع وfog والفعل lesz",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-future-tense-fog-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-future-tense-fog-2.jpg",
+        "altEn": "A paper calendar and a pen on a cafe table in Budapest, morning light",
+        "altAr": "صورة توضيحية لمقال: المستقبل في الهنغارية: المضارع وfog والفعل lesz",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-gy-ty-ny-ly-sounds": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-gy-ty-ny-ly-sounds.jpg",
+        "altEn": "A close-up of a teacher and student facing each other practising sounds, bright classroom",
+        "altAr": "صورة توضيحية لمقال: أصوات gy وty وny وly في الهنغارية: كيف تُنطق؟",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-gy-ty-ny-ly-sounds-sm.jpg"
+    },
+    "hungarian-ik-verbs": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-ik-verbs.jpg",
+        "altEn": "A family eating breakfast together in a Hungarian kitchen, bread and jam, morning light",
+        "altAr": "صورة توضيحية لمقال: أفعال ik في الهنغارية: lakik وdolgozik وeszik",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-ik-verbs-sm.jpg"
+    },
+    "hungarian-imperative-mood": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-imperative-mood.jpg",
+        "altEn": "A teacher gesturing instructions to adult learners in a bright Budapest classroom",
+        "altAr": "صورة توضيحية لمقال: الأمر في الهنغارية: Menj! وGyere! وجمل hogy",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-imperative-mood-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-imperative-mood-2.jpg",
+        "altEn": "A hand pointing at items on a list pinned to a corkboard, shallow depth of field",
+        "altAr": "صورة توضيحية لمقال: الأمر في الهنغارية: Menj! وGyere! وجمل hogy",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-job-interview-cv-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-job-interview-cv-words.jpg",
+        "altEn": "A candidate shaking hands with an interviewer in a bright Budapest office",
+        "altAr": "صورة توضيحية لمقال: المقابلة الوظيفية والسيرة الذاتية بالهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-job-interview-cv-words-sm.jpg"
+    },
+    "hungarian-location-cases-ban-ba-bol": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-location-cases-ban-ba-bol.jpg",
+        "altEn": "A tram crossing a Budapest square with people getting on and off, golden light",
+        "altAr": "صورة توضيحية لمقال: أين وإلى أين ومن أين: ban وba وból في الهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-location-cases-ban-ba-bol-sm.jpg"
+    },
+    "hungarian-long-short-vowels": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-long-short-vowels.jpg",
+        "altEn": "A sound engineer style close-up of hands on a mixing desk with headphones nearby, soft light",
+        "altAr": "صورة توضيحية لمقال: الحروف الطويلة والقصيرة في الهنغارية: a وá وe وé وo وó",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-long-short-vowels-sm.jpg"
+    },
+    "hungarian-mobile-sim-internet-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-mobile-sim-internet-words.jpg",
+        "altEn": "A phone shop in Budapest with a shop assistant helping a young customer choose a SIM card",
+        "altAr": "صورة توضيحية لمقال: الهاتف وشريحة SIM والإنترنت بالهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-mobile-sim-internet-words-sm.jpg"
+    },
+    "hungarian-modal-verbs-akar-tud-kell": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-modal-verbs-akar-tud-kell.jpg",
+        "altEn": "A young person at a desk with a to-do list and a laptop in a Budapest flat, determined",
+        "altAr": "صورة توضيحية لمقال: akarok وtudok وkell: الأفعال المساعدة في الهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-modal-verbs-akar-tud-kell-sm.jpg"
+    },
+    "hungarian-negation-nem-sem-semmi": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-negation-nem-sem-semmi.jpg",
+        "altEn": "A person shaking their head politely at a market stall offering a sample, Budapest",
+        "altAr": "صورة توضيحية لمقال: النفي في الهنغارية: nem وsem وsemmi والنفي المزدوج",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-negation-nem-sem-semmi-sm.jpg"
+    },
+    "hungarian-paying-cash-card-receipts": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-paying-cash-card-receipts.jpg",
+        "altEn": "A customer paying by contactless card at a Budapest bakery counter, smiling cashier",
+        "altAr": "صورة توضيحية لمقال: الدفع في المجر: készpénz وkártya وnyugta وvisszajáró",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-paying-cash-card-receipts-sm.jpg"
+    },
+    "hungarian-post-office-parcels-addresses": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-post-office-parcels-addresses.jpg",
+        "altEn": "A person sending a parcel at a Hungarian post office counter, clerk helping",
+        "altAr": "صورة توضيحية لمقال: البريد والطرود وكتابة العنوان بالهنغارية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-post-office-parcels-addresses-sm.jpg"
+    },
+    "hungarian-postpositions": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-postpositions.jpg",
+        "altEn": "A person walking across Margaret Bridge in Budapest with trams passing, golden afternoon",
+        "altAr": "صورة توضيحية لمقال: الظروف اللاحقة في الهنغارية: alatt وmellett وelőtt وután وközött",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-postpositions-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-postpositions-2.jpg",
+        "altEn": "A small model of a house with a toy cat beside, on a desk, playful shallow focus",
+        "altAr": "صورة توضيحية لمقال: الظروف اللاحقة في الهنغارية: alatt وmellett وelőtt وután وközött",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-question-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-question-words.jpg",
+        "altEn": "A tourist asking a local for directions on a Budapest street near the Chain Bridge, friendly",
+        "altAr": "صورة توضيحية لمقال: أدوات السؤال في الهنغارية: ki وmi وhol وhova وhonnan وغيرها",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-question-words-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-question-words-2.jpg",
+        "altEn": "A notebook with hand-written question cards fanned out on a wooden table",
+        "altAr": "صورة توضيحية لمقال: أدوات السؤال في الهنغارية: ki وmi وhol وhova وhonnan وغيرها",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-reading-practice": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-reading-practice.jpg",
+        "altEn": "A person reading a book in a Budapest cafe by the window, cup of coffee, quiet mood",
+        "altAr": "صورة توضيحية لمقال: القراءة بالهنغارية حسب المستوى: من قصص الأطفال إلى الأخبار",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-reading-practice-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-reading-practice-2.jpg",
+        "altEn": "A stack of Hungarian paperback books on a wooden desk with reading glasses",
+        "altAr": "صورة توضيحية لمقال: القراءة بالهنغارية حسب المستوى: من قصص الأطفال إلى الأخبار",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-restaurant-food-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-restaurant-food-words.jpg",
+        "altEn": "A traditional Hungarian restaurant table with goulash and langos, a waiter serving, warm light",
+        "altAr": "صورة توضيحية لمقال: في المطعم بالهنغارية: الطلب وقراءة قائمة الطعام والدفع",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-restaurant-food-words-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-restaurant-food-words-2.jpg",
+        "altEn": "A menu held open in a Budapest restaurant, hands visible",
+        "altAr": "صورة توضيحية لمقال: في المطعم بالهنغارية: الطلب وقراءة قائمة الطعام والدفع",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-school-kindergarten": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-school-kindergarten.jpg",
+        "altEn": "A parent dropping a child at a Hungarian school gate, morning, friendly teacher",
+        "altAr": "صورة توضيحية لمقال: الهنغارية للآباء والأمهات: الروضة والمدرسة والحديث مع المعلمين",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-school-kindergarten-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-school-kindergarten-2.jpg",
+        "altEn": "A child backpack hanging on a hook in a school corridor, soft light",
+        "altAr": "صورة توضيحية لمقال: الهنغارية للآباء والأمهات: الروضة والمدرسة والحديث مع المعلمين",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-sentence-connectors-mert-de": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-sentence-connectors-mert-de.jpg",
+        "altEn": "Two friends debating gently over coffee in a Budapest ruin bar courtyard",
+        "altAr": "صورة توضيحية لمقال: أدوات الربط في الهنغارية: és وde وmert وhogy وha",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-sentence-connectors-mert-de-sm.jpg"
+    },
+    "hungarian-speaking-practice-alone": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-speaking-practice-alone.jpg",
+        "altEn": "A young woman talking to herself softly while walking along Budapest riverside at dusk",
+        "altAr": "صورة توضيحية لمقال: كيف نتدرب على التحدث بالهنغارية وحدنا: shadowing وتسجيل الصوت",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-speaking-practice-alone-sm.jpg"
+    },
+    "hungarian-sports-gym-hobbies": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-sports-gym-hobbies.jpg",
+        "altEn": "Friends jogging along the Danube embankment in Budapest at morning",
+        "altAr": "صورة توضيحية لمقال: الرياضة والهوايات بالهنغارية: edzés وfoci وszabadidő",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-sports-gym-hobbies-sm.jpg"
+    },
+    "hungarian-texting-slang": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-texting-slang.jpg",
+        "altEn": "Two young friends laughing while looking at a phone on a Budapest ruin bar terrace",
+        "altAr": "صورة توضيحية لمقال: رسائل الهنغاريين وكلماتهم العامية: szia وpuszi وköszi وnaon",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-texting-slang-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-texting-slang-2.jpg",
+        "altEn": "A phone showing a messaging screen on a cafe table, shallow focus",
+        "altAr": "صورة توضيحية لمقال: رسائل الهنغاريين وكلماتهم العامية: szia وpuszi وköszi وnaon",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-this-that-ez-az": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-this-that-ez-az.jpg",
+        "altEn": "A tourist pointing at a building across the Danube, a local explaining, friendly",
+        "altAr": "صورة توضيحية لمقال: ez وaz في الهنغارية: هذا وذاك ومتى يتغيران",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-this-that-ez-az-sm.jpg"
+    },
+    "hungarian-train-travel-words": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-train-travel-words.jpg",
+        "altEn": "Passengers on a platform at Budapest Keleti station next to a train, bright morning",
+        "altAr": "صورة توضيحية لمقال: السفر بالقطار في المجر: vonat وjegy وvágány وkésik",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-train-travel-words-sm.jpg"
+    },
+    "hungarian-van-and-nincs": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-van-and-nincs.jpg",
+        "altEn": "A person looking into an empty fridge and then a shopping list in a small Budapest kitchen, humorous mood",
+        "altAr": "صورة توضيحية لمقال: van وnincs في الهنغارية: الوجود والمكان والتملك",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-van-and-nincs-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-van-and-nincs-2.jpg",
+        "altEn": "A shopping basket with a few items on a table beside a hand-written list",
+        "altAr": "صورة توضيحية لمقال: van وnincs في الهنغارية: الوجود والمكان والتملك",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "hungarian-weather-seasons": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-weather-seasons.jpg",
+        "altEn": "People walking in Margaret Island park in autumn leaves in Budapest, golden light",
+        "altAr": "صورة توضيحية لمقال: الطقس والفصول بالهنغارية: أسهل بداية لحديث قصير",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-weather-seasons-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-weather-seasons-2.jpg",
+        "altEn": "A rainy tram window with blurred Budapest street lights outside",
+        "altAr": "صورة توضيحية لمقال: الطقس والفصول بالهنغارية: أسهل بداية لحديث قصير",
         "width": 1440,
         "height": 960
       }
@@ -1644,6 +2649,481 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1600,
         "height": 900
       }
+    },
+    "al-kitaab-textbook-guide": {
+      "hero": {
+        "src": "/images/articles/maktub/al-kitaab-textbook-guide.jpg",
+        "altEn": "An open textbook with notes and a highlighter on a cafe table in Cairo",
+        "altAr": "صورة توضيحية لمقال: الكتاب: كيف تستفيد من أشهر سلسلة كتب لتعليم العربية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/al-kitaab-textbook-guide-sm.jpg"
+    },
+    "arabic-adjective-agreement": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-adjective-agreement.jpg",
+        "altEn": "A vendor displaying colourful scarves of different sizes at a Cairo market",
+        "altAr": "صورة توضيحية لمقال: الصفات في العربية: الموضع والمطابقة بكل بساطة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-adjective-agreement-sm.jpg"
+    },
+    "arabic-at-the-doctor-in-egypt": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-at-the-doctor-in-egypt.jpg",
+        "altEn": "A friendly doctor talking with a patient in a bright clinic in Cairo",
+        "altAr": "صورة توضيحية لمقال: العربية عند الطبيب وفي الصيدلية في مصر: عبارات تساعدك حين تمرض",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-at-the-doctor-in-egypt-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-at-the-doctor-in-egypt-2.jpg",
+        "altEn": "A stethoscope and a clipboard on a clean desk, soft light",
+        "altAr": "صورة توضيحية لمقال: العربية عند الطبيب وفي الصيدلية في مصر: عبارات تساعدك حين تمرض",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-calligraphy-styles": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-calligraphy-styles.jpg",
+        "altEn": "A calligrapher at work with a reed pen in a quiet Cairo studio, concentrated",
+        "altAr": "صورة توضيحية لمقال: أنواع الخط العربي للمتعلمين: النسخ والرقعة والثلث والديواني والكوفي",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-calligraphy-styles-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-calligraphy-styles-2.jpg",
+        "altEn": "Close-up of ink, a reed pen and handmade paper on a wooden table",
+        "altAr": "صورة توضيحية لمقال: أنواع الخط العربي للمتعلمين: النسخ والرقعة والثلث والديواني والكوفي",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-colors-and-adjectives": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-colors-and-adjectives.jpg",
+        "altEn": "A vivid spice and colour stall in Khan el-Khalili, Cairo, vendor arranging goods",
+        "altAr": "صورة توضيحية لمقال: الألوان والصفات في العربية: ترتيب الكلمات والتذكير والتأنيث ونمط أحمر وحمراء",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-colors-and-adjectives-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-colors-and-adjectives-2.jpg",
+        "altEn": "A fan of colourful fabric swatches on a wooden table, daylight",
+        "altAr": "صورة توضيحية لمقال: الألوان والصفات في العربية: ترتيب الكلمات والتذكير والتأنيث ونمط أحمر وحمراء",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-days-months-hijri-calendar": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-days-months-hijri-calendar.jpg",
+        "altEn": "Cairo skyline at dusk with a thin crescent moon above minarets",
+        "altAr": "صورة توضيحية لمقال: أيام الأسبوع والشهور والتقويم الهجري في العربية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-days-months-hijri-calendar-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-days-months-hijri-calendar-2.jpg",
+        "altEn": "A wall calendar and a small lantern on a desk, warm light",
+        "altAr": "صورة توضيحية لمقال: أيام الأسبوع والشهور والتقويم الهجري في العربية",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-dual-form": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-dual-form.jpg",
+        "altEn": "Two friends sharing tea glasses at a Cairo street cafe, warm evening light",
+        "altAr": "صورة توضيحية لمقال: المثنى في العربية: كيف تقول اثنين من أي شيء",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-dual-form-sm.jpg"
+    },
+    "arabic-family-words": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-family-words.jpg",
+        "altEn": "An Egyptian family sharing a meal around a low table, warm and joyful",
+        "altAr": "صورة توضيحية لمقال: كلمات العائلة في العربية: العم والخال والعمة والخالة وكل الباقين",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-family-words-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-family-words-2.jpg",
+        "altEn": "A framed family photo on a sideboard beside a vase of flowers",
+        "altAr": "صورة توضيحية لمقال: كلمات العائلة في العربية: العم والخال والعمة والخالة وكل الباقين",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-for-travel-in-jordan": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-for-travel-in-jordan.jpg",
+        "altEn": "A traveller in front of the Treasury at Petra in the morning light",
+        "altAr": "صورة توضيحية لمقال: العربية للسفر في الأردن: عمّان وبترا ووادي رم",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-for-travel-in-jordan-sm.jpg"
+    },
+    "arabic-for-travel-in-morocco": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-for-travel-in-morocco.jpg",
+        "altEn": "A traveller walking through the blue streets of Chefchaouen",
+        "altAr": "صورة توضيحية لمقال: العربية للسفر في المغرب: الأسواق والرياضات وشاي النعناع",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-for-travel-in-morocco-sm.jpg"
+    },
+    "arabic-hamza-spelling-basics": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-hamza-spelling-basics.jpg",
+        "altEn": "A teacher and student bent over a desk checking a notebook, soft window light, Cairo",
+        "altAr": "صورة توضيحية لمقال: الهمزة في الإملاء العربي: أين تُكتب ولماذا",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-hamza-spelling-basics-sm.jpg"
+    },
+    "arabic-idafa-possession": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-idafa-possession.jpg",
+        "altEn": "A neat row of shopfronts in an old Cairo street, warm light",
+        "altAr": "صورة توضيحية لمقال: الإضافة وضمائر الملكية: كيف تقول كتابي وكتابك وكتاب الطالب",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-idafa-possession-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-idafa-possession-2.jpg",
+        "altEn": "A set of keys and a notebook on a table, shallow focus",
+        "altAr": "صورة توضيحية لمقال: الإضافة وضمائر الملكية: كيف تقول كتابي وكتابك وكتاب الطالب",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-letters-that-do-not-connect": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-letters-that-do-not-connect.jpg",
+        "altEn": "A close-up of a calligraphy pen tracing a stroke on handmade paper, no readable writing",
+        "altAr": "صورة توضيحية لمقال: الحروف الستة التي لا تتصل بما بعدها في العربية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-letters-that-do-not-connect-sm.jpg"
+    },
+    "arabic-negation": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-negation.jpg",
+        "altEn": "A traveller shaking his head politely at a market vendor offering goods in Cairo",
+        "altAr": "صورة توضيحية لمقال: النفي في العربية: لا وما ولم ولن وليس، و«مش» المصرية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-negation-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-negation-2.jpg",
+        "altEn": "A hand holding up a stop-style palm gesture, neutral background, soft light",
+        "altAr": "صورة توضيحية لمقال: النفي في العربية: لا وما ولم ولن وليس، و«مش» المصرية",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-past-tense-verbs": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-past-tense-verbs.jpg",
+        "altEn": "An older man telling a story to young listeners on a Cairo rooftop at sunset",
+        "altAr": "صورة توضيحية لمقال: الفعل الماضي في العربية: كيف تخبرك نهاية الفعل بمن قام به",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-past-tense-verbs-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-past-tense-verbs-2.jpg",
+        "altEn": "An open old book and a fountain pen on a wooden desk, soft light",
+        "altAr": "صورة توضيحية لمقال: الفعل الماضي في العربية: كيف تخبرك نهاية الفعل بمن قام به",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-prepositions-basics": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-prepositions-basics.jpg",
+        "altEn": "A cat sitting on a wooden bench beside a Cairo cafe, in front of the door, golden light",
+        "altAr": "صورة توضيحية لمقال: حروف الجر في العربية: الكلمات الصغيرة التي تحتاجها في كل جملة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-prepositions-basics-sm.jpg"
+    },
+    "arabic-proficiency-tests-and-levels": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-proficiency-tests-and-levels.jpg",
+        "altEn": "A student sitting an exam in a quiet university hall in Cairo, focus",
+        "altAr": "صورة توضيحية لمقال: اختبارات الكفاءة في اللغة العربية ومستوياتها: كيف تقيس مستواك",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-proficiency-tests-and-levels-sm.jpg"
+    },
+    "arabic-question-words": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-question-words.jpg",
+        "altEn": "A tourist asking a friendly shopkeeper a question in a Cairo bazaar, helpful smiles",
+        "altAr": "صورة توضيحية لمقال: أدوات الاستفهام بالفصحى والعامية المصرية: ماذا وأين ومتى ولماذا وكيف",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-question-words-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/arabic-question-words-2.jpg",
+        "altEn": "A stack of question cards fanned out on a table, shallow depth of field",
+        "altAr": "صورة توضيحية لمقال: أدوات الاستفهام بالفصحى والعامية المصرية: ماذا وأين ومتى ولماذا وكيف",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-sound-plurals": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-sound-plurals.jpg",
+        "altEn": "A group of students walking together through an old Cairo gate, friendly",
+        "altAr": "صورة توضيحية لمقال: جمع المذكر السالم وجمع المؤنث السالم: الجموع السهلة التي تبنيها بنفسك",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-sound-plurals-sm.jpg"
+    },
+    "arabic-to-be-and-to-have": {
+      "hero": {
+        "src": "/images/articles/maktub/arabic-to-be-and-to-have.jpg",
+        "altEn": "A man and woman talking at a bakery counter in Cairo, bread on shelves, friendly",
+        "altAr": "صورة توضيحية لمقال: الكينونة والملكية في العربية: لا فعل لـ «يكون» في الحاضر وكيف تقول «عندي»",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabic-to-be-and-to-have-sm.jpg"
+    },
+    "arabizi-texting-in-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/arabizi-texting-in-arabic.jpg",
+        "altEn": "Two young Egyptians laughing at a phone screen at a Cairo cafe",
+        "altAr": "صورة توضيحية لمقال: الأرابيزي: كيف يكتب العرب بالحروف اللاتينية في الدردشة وماذا تفعل حياله",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/arabizi-texting-in-arabic-sm.jpg"
+    },
+    "egyptian-arabic-future-tense": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-arabic-future-tense.jpg",
+        "altEn": "A traveller looking at a planner and a map planning the next day in a Cairo cafe",
+        "altAr": "صورة توضيحية لمقال: المستقبل في العامية المصرية: كيف تقول ما ستفعله",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-arabic-future-tense-sm.jpg"
+    },
+    "egyptian-arabic-on-the-phone": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-arabic-on-the-phone.jpg",
+        "altEn": "A man taking a phone call on a Cairo balcony, gesturing, evening light",
+        "altAr": "صورة توضيحية لمقال: المكالمات الهاتفية بالعامية المصرية: عبارات الرد والسؤال وإنهاء المكالمة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-arabic-on-the-phone-sm.jpg"
+    },
+    "egyptian-arabic-present-tense": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-arabic-present-tense.jpg",
+        "altEn": "A busy morning street in Cairo with people walking and a vendor selling bread, lively",
+        "altAr": "صورة توضيحية لمقال: المضارع في العامية المصرية: باء الاستمرار وهاء المستقبل",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-arabic-present-tense-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/egyptian-arabic-present-tense-2.jpg",
+        "altEn": "A glass of tea and a notebook on a cafe table in Cairo, morning light",
+        "altAr": "صورة توضيحية لمقال: المضارع في العامية المصرية: باء الاستمرار وهاء المستقبل",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "egyptian-arabic-slang-expressions": {
+      "hero": {
+        "src": "/images/articles/maktub/egyptian-arabic-slang-expressions.jpg",
+        "altEn": "Young Egyptians laughing together at a street cafe in Cairo with shisha-free tea glasses",
+        "altAr": "صورة توضيحية لمقال: تعبيرات مصرية يومية: ماشي وخلاص ويلا ومعلش وأيوه وكيف تستخدمها",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/egyptian-arabic-slang-expressions-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/egyptian-arabic-slang-expressions-2.jpg",
+        "altEn": "Colourful street graffiti wall without legible text in Cairo, afternoon light",
+        "altAr": "صورة توضيحية لمقال: تعبيرات مصرية يومية: ماشي وخلاص ويلا ومعلش وأيوه وكيف تستخدمها",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "from-reciting-the-quran-to-understanding-arabic": {
+      "hero": {
+        "src": "/images/articles/maktub/from-reciting-the-quran-to-understanding-arabic.jpg",
+        "altEn": "A person reading a book on a prayer mat in a quiet mosque courtyard, soft light",
+        "altAr": "صورة توضيحية لمقال: من تلاوة القرآن إلى فهم العربية: طريق للمتعلمين",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/from-reciting-the-quran-to-understanding-arabic-sm.jpg"
+    },
+    "gulf-arabic-basics": {
+      "hero": {
+        "src": "/images/articles/maktub/gulf-arabic-basics.jpg",
+        "altEn": "A majlis style room with men and women having coffee and dates, hospitality, Dubai",
+        "altAr": "صورة توضيحية لمقال: أساسيات اللهجة الخليجية: قبل السفر إلى الإمارات أو قطر أو السعودية",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/gulf-arabic-basics-sm.jpg"
+    },
+    "hotel-and-apartment-arabic-egypt": {
+      "hero": {
+        "src": "/images/articles/maktub/hotel-and-apartment-arabic-egypt.jpg",
+        "altEn": "A hotel receptionist helping a guest at a lobby desk in Cairo, warm light",
+        "altAr": "صورة توضيحية لمقال: الفنادق والشقق بالعامية المصرية: الحجز والمشاكل والإيجار",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/hotel-and-apartment-arabic-egypt-sm.jpg"
+    },
+    "inshallah-mashallah-everyday-expressions": {
+      "hero": {
+        "src": "/images/articles/maktub/inshallah-mashallah-everyday-expressions.jpg",
+        "altEn": "Neighbours greeting each other warmly outside a building in an old Cairo street",
+        "altAr": "صورة توضيحية لمقال: إن شاء الله، ما شاء الله، الحمد لله، بسم الله: معناها وكيف يستخدمها الناس كل يوم",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/inshallah-mashallah-everyday-expressions-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/inshallah-mashallah-everyday-expressions-2.jpg",
+        "altEn": "A string of prayer beads resting on a wooden table in warm light",
+        "altAr": "صورة توضيحية لمقال: إن شاء الله، ما شاء الله، الحمد لله، بسم الله: معناها وكيف يستخدمها الناس كل يوم",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "learn-arabic-with-songs": {
+      "hero": {
+        "src": "/images/articles/maktub/learn-arabic-with-songs.jpg",
+        "altEn": "A musician playing an oud in a warm Cairo living room, people listening",
+        "altAr": "صورة توضيحية لمقال: تعلّم العربية بالأغاني: فيروز وأم كلثوم وعمرو دياب وكيف تستفيد منها",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/learn-arabic-with-songs-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/learn-arabic-with-songs-2.jpg",
+        "altEn": "Headphones and a phone on a table beside a small oud, soft light",
+        "altAr": "صورة توضيحية لمقال: تعلّم العربية بالأغاني: فيروز وأم كلثوم وعمرو دياب وكيف تستفيد منها",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "learning-arabic-in-the-gulf": {
+      "hero": {
+        "src": "/images/articles/maktub/learning-arabic-in-the-gulf.jpg",
+        "altEn": "A Dubai skyline at dusk seen from a creek abra boat, warm light, people on board",
+        "altAr": "صورة توضيحية لمقال: تعلّم العربية وأنت مقيم في دبي أو أبوظبي أو الرياض: أي عربية تفيدك فعلًا",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/learning-arabic-in-the-gulf-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/learning-arabic-in-the-gulf-2.jpg",
+        "altEn": "A cup of cardamom coffee and dates on a tray, close-up, soft light",
+        "altAr": "صورة توضيحية لمقال: تعلّم العربية وأنت مقيم في دبي أو أبوظبي أو الرياض: أي عربية تفيدك فعلًا",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "levantine-arabic-basics": {
+      "hero": {
+        "src": "/images/articles/maktub/levantine-arabic-basics.jpg",
+        "altEn": "A lively street in old Amman with shops and people, afternoon light",
+        "altAr": "صورة توضيحية لمقال: أساسيات اللهجة الشامية: لهجة لبنان وسوريا والأردن وفلسطين",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/levantine-arabic-basics-sm.jpg"
+    },
+    "moroccan-darija-for-beginners": {
+      "hero": {
+        "src": "/images/articles/maktub/moroccan-darija-for-beginners.jpg",
+        "altEn": "A colourful souk alley in Marrakech with lanterns and a vendor greeting a visitor",
+        "altAr": "صورة توضيحية لمقال: الدارجة المغربية للمبتدئين: ما الذي يجعلها مختلفة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/moroccan-darija-for-beginners-sm.jpg"
+    },
+    "nominal-and-verbal-sentences": {
+      "hero": {
+        "src": "/images/articles/maktub/nominal-and-verbal-sentences.jpg",
+        "altEn": "A teacher writing on a whiteboard in a bright classroom, adult learners watching",
+        "altAr": "صورة توضيحية لمقال: الجملة الاسمية والجملة الفعلية: نوعا الجملة الأساسيان في الفصحى",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/nominal-and-verbal-sentences-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/nominal-and-verbal-sentences-2.jpg",
+        "altEn": "Two wooden blocks placed in a line on a desk, shallow focus, soft light",
+        "altAr": "صورة توضيحية لمقال: الجملة الاسمية والجملة الفعلية: نوعا الجملة الأساسيان في الفصحى",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "study-arabic-abroad-programs": {
+      "hero": {
+        "src": "/images/articles/maktub/study-arabic-abroad-programs.jpg",
+        "altEn": "International students walking in a historic Cairo street with backpacks, curious",
+        "altAr": "صورة توضيحية لمقال: الدراسة في الخارج لتعلم العربية: مصر والأردن والمغرب والإمارات",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/study-arabic-abroad-programs-sm.jpg"
+    },
+    "teaching-children-arabic-at-home": {
+      "hero": {
+        "src": "/images/articles/maktub/teaching-children-arabic-at-home.jpg",
+        "altEn": "A mother and a child reading a picture book together on a living room rug, Cairo",
+        "altAr": "صورة توضيحية لمقال: تعليم الأطفال العربية في البيت: نهج هادئ وعملي",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/teaching-children-arabic-at-home-sm.jpg"
+    },
+    "visiting-an-arab-home-etiquette": {
+      "hero": {
+        "src": "/images/articles/maktub/visiting-an-arab-home-etiquette.jpg",
+        "altEn": "A host serving tea to guests in a Cairo living room, warm welcome",
+        "altAr": "صورة توضيحية لمقال: زيارة بيت عربي: الآداب والعبارات المهمة",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/visiting-an-arab-home-etiquette-sm.jpg"
     }
   }
 };

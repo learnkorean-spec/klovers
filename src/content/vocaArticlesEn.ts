@@ -1726,5 +1726,929 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "pte-academic-guide": {
+  "title": "PTE Academic: what the test is and how to prepare",
+  "description": "What the PTE Academic test is, its four skills, how it differs from other exams, and a practical preparation plan for Arabic-speaking learners.",
+  "sections": [
+   {
+    "heading": "What is PTE Academic?",
+    "paragraphs": [
+     "PTE Academic is an English test run by Pearson and taken on a computer at approved centres. Universities and institutions in several countries accept it for study and migration purposes, but acceptance rules differ from one organisation to another, so always check the score required by the place you are applying to before you book the test.",
+     "The test covers speaking, writing, reading and listening, and results are given on a scale from 10 to 90. It usually lasts around two hours. One of its distinctive features is that questions are integrated: you may listen to a short talk and then write a summary of it, so two skills are measured in a single question."
+    ]
+   },
+   {
+    "heading": "How is it different from other exams?",
+    "paragraphs": [
+     "The first difference is that you speak to a computer, not to a human examiner. You record your answers and an automated system scores them. Some people find that relaxing because nobody is watching their face, while others find it harder because clear pronunciation and fluency matter more than any particular accent.",
+     "The second difference is that questions are short and varied, such as reading a sentence aloud, retelling a short lecture, describing an image and writing a one-sentence summary. So you need to get used to the question types and their timing, not just know the language. A good learner can lose marks simply because they never practised the format."
+    ]
+   },
+   {
+    "heading": "Skills to build before practising test questions",
+    "paragraphs": [
+     "Before you work through practice tests, make sure your sentence foundations are solid: the basic tenses, word order and prepositions. Then work on clear pronunciation and sentence rhythm, because an automated system is affected by broken-up speech and long pauses. Speak at a moderate speed without rushing.",
+     "Also practise listening to different accents, and writing down everything you hear in a notebook. This exercise shows you words you can hear but cannot spell, which is a common weak point for Arabic speakers because English spelling and pronunciation don't match closely."
+    ]
+   },
+   {
+    "heading": "Common mistakes on test day",
+    "paragraphs": [
+     "One mistake we see is spending a long time thinking of a perfect sentence while the allowed time runs out. In the test it is better to say a simple, correct sentence in the time given than to stay silent. Likewise, don't stop to correct yourself in the middle of an answer; carry on calmly.",
+     "Check the booking rules in advance: the name on your booking must match your ID, and you need to arrive early. Try your headset and microphone in a quiet place during practice so background noise doesn't surprise you. And don't leave the last night for exhausting study, because good sleep helps you more than a stressed final review."
+    ]
+   },
+   {
+    "heading": "A simple preparation plan",
+    "paragraphs": [
+     "Start by trying a full test, or part of one, from an official source so you know your current level. Then divide your preparation by skill: some days for speaking and writing, other days for reading and listening. Always record your voice and listen back as if you were the examiner.",
+     "Don't rely on ready-made templates that you memorise and repeat in every answer, because the test may notice rigid repetition. It is better to learn the structure of an answer and choose your words each time.",
+     "If you'd like to find out your current level and how much time you need to reach your target score, book a free trial lesson with Voca and we'll build a realistic plan around your test date."
+    ]
+   }
+  ]
+ },
+ "oet-english-for-healthcare-professionals": {
+  "title": "OET for doctors and nurses: what it is and how to prepare",
+  "description": "What the OET test for healthcare professionals is, its four sub-tests, and how doctors and nurses can practise the referral letter and role-plays.",
+  "sections": [
+   {
+    "heading": "What is OET and who is it for?",
+    "paragraphs": [
+     "OET is an English test designed for people who work in healthcare, such as doctors, nurses, pharmacists, dentists, physiotherapists and others. You choose your profession when you register, so the materials and situations come from your own daily work rather than from general topics unrelated to it.",
+     "Some healthcare employers and professional regulators in different countries ask for this test or accept it instead of others, but the required scores differ, so check the requirements of the body responsible for your registration before you set your target."
+    ]
+   },
+   {
+    "heading": "The four sub-tests",
+    "paragraphs": [
+     "The test has listening, reading, writing and speaking. In listening you hear consultations between healthcare staff and patients, and short talks. In reading you work with a range of health-related texts. In writing you write a letter, usually a referral letter for a patient, based on case notes you are given.",
+     "Speaking is a role-play in which you are the doctor or nurse and the examiner plays the patient or a relative. This part tests real communication: do you explain clearly, do you reassure the patient, and do you ask questions politely?"
+    ]
+   },
+   {
+    "heading": "The referral letter: the hardest part for many",
+    "paragraphs": [
+     "In the referral letter you are not asked to copy all the information from the case notes, but to choose what matters to the reader. The reader is a busy colleague who wants to understand the reason for the referral quickly. Start with your purpose for writing, then give a summary of the case, then relevant medication and history, then what you are asking them to do.",
+     "A common mistake among Arabic-speaking candidates is to copy all the notes in the same order, so the letter becomes long and the point is lost. Keep a formal, clear tone, use the correct tenses, and write connected sentences rather than a list of bullet points."
+    ]
+   },
+   {
+    "heading": "Useful phrases for healthcare staff",
+    "paragraphs": [
+     "Learn phrases that keep coming up with patients: Could you tell me what brought you in today? How long have you had these symptoms? I'd like to examine you now, is that all right? When explaining: Let me explain what the test involves. When reassuring: There's no need to worry, but we do need to find out more.",
+     "Also practise summarising what the patient said so they can confirm you understood: So what you're saying is that the pain started last week. This shows you are listening and lets the patient correct any misunderstanding. For listening, train your ear on drug names, symptoms and dosage numbers, because a mistake with one number can change the whole meaning."
+    ]
+   },
+   {
+    "heading": "Role-play and talking to the patient",
+    "paragraphs": [
+     "In role-plays, use simple language the patient can follow, and ask about their feelings before you give information. Phrases like Can you tell me more about how you've been feeling? and I understand this must be worrying for you help build trust. Avoid heavy medical terms unless you explain them.",
+     "Practise with someone who plays the patient and asks unexpected questions, and record the session. Notice whether you are really listening or just waiting for your turn to speak.",
+     "If you're preparing for OET and want practice with the referral letter and role-plays, book a free trial lesson with Voca and we'll start by identifying your level and goals."
+    ]
+   }
+  ]
+ },
+ "toefl-ibt-preparation-plan": {
+  "title": "Preparing for the TOEFL iBT: a plan for Arabic-speaking learners",
+  "description": "How to prepare for the TOEFL iBT: its sections, what to check officially, and a weekly plan to develop all four skills.",
+  "sections": [
+   {
+    "heading": "What you need to know first",
+    "paragraphs": [
+     "The TOEFL iBT is a test run by ETS and used by many universities around the world to admit international students. ETS has updated the test format and the way scores are reported in recent times, so don't rely on old books or advice that is years old without checking the official website for the current format.",
+     "More importantly, ask the university you want to apply to which score it requires and which test dates it accepts, because every institution has its own rules. Once you know your target, preparation becomes much clearer."
+    ]
+   },
+   {
+    "heading": "What does the test actually measure?",
+    "paragraphs": [
+     "The test measures the language used in university study: reading academic texts, listening to lectures and discussions, speaking about study topics, and organised writing. The vocabulary is more academic than everyday, and speed of understanding matters.",
+     "So it isn't enough to be good at everyday conversation. You also need a habit of reading fairly long articles and picking out the main idea, and of writing an organised paragraph with a clear point and examples to support it."
+    ]
+   },
+   {
+    "heading": "A weekly plan for the four skills",
+    "paragraphs": [
+     "Reading: at least two academic texts a week, and after each one write a single sentence summing up the main idea, then record ten new words in sentences. Listening: one short lecture a day from a free source, taking notes in English while you listen, because note-taking is a skill the test requires.",
+     "Speaking: record one answer a day of about a minute on a topic from your field, then listen to it. Writing: a paragraph or short essay every few days, leaving a day between writing and reviewing so you see your mistakes with fresh eyes."
+    ]
+   },
+   {
+    "heading": "An example study week",
+    "paragraphs": [
+     "Suppose you have an hour a day. Saturday: an academic reading text with a summary. Sunday: a listening lecture with notes. Monday: record two spoken answers and review them. Tuesday: write a paragraph. Wednesday: review new vocabulary in sentences. Thursday: a mixed exercise. Friday: rest or light review.",
+     "This schedule isn't sacred, so adjust it to your weak points. The idea is that every skill gets time each week, and that there is a review day. Keep a notebook of what you learned, because reviewing your mistake notebook weekly gives better results than long hours with no follow-up."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A common mistake is practising test questions only, without improving the language itself, so the student reaches a ceiling. Another is relying on memorised written templates in writing and speaking, which makes the answer sound artificial and detached from the question.",
+     "A third is taking practice tests repeatedly without reviewing the mistakes. One test whose errors you go through in depth helps more than three you rush through.",
+     "If you'd like a preparation plan built around your current level and your test date, book a free trial lesson with Voca and we'll decide your starting point together."
+    ]
+   }
+  ]
+ },
+ "english-for-university-study-abroad": {
+  "title": "English for studying abroad: what you need before you travel",
+  "description": "The language skills an Arab student needs at university abroad: lectures, academic writing, discussion and daily life.",
+  "sections": [
+   {
+    "heading": "The required score isn't everything",
+    "paragraphs": [
+     "Universities usually ask for a score in an English test, but getting the score doesn't mean you will follow the first lecture easily. Many students arrive and find that the professor speaks faster than they are used to, and that local students use expressions they never met in the test.",
+     "This is normal, but it can be reduced a lot if you start practising before you travel, working on the skills of university life itself and not only on exam questions."
+    ]
+   },
+   {
+    "heading": "Understanding lectures and taking notes",
+    "paragraphs": [
+     "Practise listening to real lectures in your field from free learning platforms, and try to take notes in English directly instead of translating in your head. Use simple abbreviations, and learn the lecturer phrases that keep coming up, such as The key point is, To summarise and Let's move on to.",
+     "Also get used to the questions that come at the end of a lecture. Don't be shy about saying Could you repeat that, please? or Could you give an example? Professors expect this from international students."
+    ]
+   },
+   {
+    "heading": "Academic writing",
+    "paragraphs": [
+     "University writing has rules: a clear main idea in each paragraph, sources cited, and a formal register without contractions like don't and can't in formal academic texts. One of the most serious issues is using someone else's words without citing the source, because universities treat plagiarism seriously, even when it happens by accident.",
+     "Learn how to rephrase an idea in your own words while crediting its author, how to use linking words, and how to review your text before submitting. If your university has a writing centre, use it from the first week."
+    ]
+   },
+   {
+    "heading": "Phrases for communicating with professors",
+    "paragraphs": [
+     "You'll need to email professors. Start with Dear Professor Brown, and introduce yourself: I'm a student in your Tuesday seminar. Then state your request clearly: I was wondering if I could have an extension for the assignment. End with Thank you for your time and Kind regards.",
+     "In office hours, go with specific questions, because that shows you are serious. Say Could you explain what you mean by this comment? when you don't understand feedback on your work. And remember that asking for clarification in Western universities is seen as a sign of interest, not of weakness."
+    ]
+   },
+   {
+    "heading": "Discussion and daily life",
+    "paragraphs": [
+     "Studying abroad means seminars, discussions and group projects. Practise phrases for polite agreement and disagreement, such as I see your point, but and I'd like to add something. Learn how to interrupt politely and how to ask for clarification.",
+     "Outside the classroom you'll need the English of banks, housing, transport and clinics. Learn the basic phrases beforehand, and don't expect to understand every accent from day one. Your ear will improve quickly if you talk with people instead of staying silent.",
+     "If you'd like to prepare for study abroad with lessons that focus on lectures, writing and discussion, book a free trial lesson with Voca and tell us your field and destination."
+    ]
+   }
+  ]
+ },
+ "english-for-it-and-programmers": {
+  "title": "English for programmers and IT professionals: what you really need",
+  "description": "How programmers and IT professionals can improve their English: reading documentation, writing on GitHub, daily meetings and job interviews.",
+  "sections": [
+   {
+    "heading": "Why English is part of the job",
+    "paragraphs": [
+     "Most official documentation, forum questions and new tools in technology appear in English first. Many teams also work with colleagues from different countries, so English becomes the language of meetings and messages. A programmer who reads documentation easily solves problems faster.",
+     "The good news is that technical language is repetitive and relatively limited. Words like deploy, bug, feature, request and branch appear everywhere, and after a short time they feel familiar."
+    ]
+   },
+   {
+    "heading": "Reading documentation and error messages",
+    "paragraphs": [
+     "Learn to read an error message as an English sentence, not a mysterious code. For example, Cannot read property of undefined means you are trying to read from something that has no value. Understanding the sentence saves you long searches. When you read documentation, pay attention to words like must, should and may, because they separate what is required from what is recommended and what is optional.",
+     "Get used to reading the first page of documentation slowly, and keep a notebook of new words from your field, each with an example sentence from the same documentation."
+    ]
+   },
+   {
+    "heading": "Writing in teams: GitHub and messages",
+    "paragraphs": [
+     "Good technical writing is short and direct. When you write a pull request description, say what changed and why. When you report a bug, give the steps, the expected result and the actual result. Sentences like I'm getting an error when I run the build and This should fix the issue are enough, with no need for complexity.",
+     "When you comment on colleagues' work, use a polite form: Could we rename this variable? is better than Rename this. A polite tone matters a lot in writing because the reader can't hear your voice."
+    ]
+   },
+   {
+    "heading": "Explaining technical ideas simply",
+    "paragraphs": [
+     "An important skill is explaining a technical idea to a non-technical person. Try the pattern: It's like. This helps us to. For example. For instance: An API is like a waiter. It takes your request to the kitchen and brings back the answer. This kind of explanation helps in meetings with clients and managers.",
+     "Also practise describing a problem clearly: The page loads slowly when there are many users. I think the problem is in the database query. We could try adding an index. Notice the use of I think and we could to soften certainty when you aren't sure. That tone is respectful and welcome in teams."
+    ]
+   },
+   {
+    "heading": "Daily meetings and job interviews",
+    "paragraphs": [
+     "In a daily stand-up you are usually asked for three things: what you finished yesterday, what you are working on today, and what is blocking you. Prepare these sentences in advance: Yesterday I finished the login page. Today I'm working on the tests. I'm blocked by the API. In a job interview, practise explaining a project you built in clear steps: the problem, the solution and what you learned.",
+     "If you don't understand a question, calmly ask for it to be repeated: Sorry, could you say that again? That is much better than giving a wrong answer.",
+     "If you work in tech and want practice with meetings and technical writing, book a free trial lesson with Voca and we'll build a plan around your field."
+    ]
+   }
+  ]
+ },
+ "english-for-hotels-and-hospitality": {
+  "title": "English for hotel and hospitality staff: reception and service phrases",
+  "description": "Essential phrases for hotel and hospitality staff: welcoming guests, check-in, helping with questions, and handling a guest complaint.",
+  "sections": [
+   {
+    "heading": "Why English matters in hospitality",
+    "paragraphs": [
+     "Hotels, resorts and tourist restaurants receive guests from many countries, and English is the shared language between them and the staff. An employee who speaks clearly and politely leaves a good impression even if their English isn't perfect.",
+     "What's needed in this field isn't rare vocabulary but ready phrases said with confidence and a warm tone, and the ability to understand quickly when a guest speaks fast or with an unfamiliar accent."
+    ]
+   },
+   {
+    "heading": "Reception and check-in",
+    "paragraphs": [
+     "Begin with a polite greeting: Good evening, welcome to our hotel. How may I help you? Then ask about the booking: Do you have a reservation? Could I have your name, please? When you ask for a passport or card, say May I see your passport, please? When you hand over the key: Here is your key. Your room is on the fifth floor.",
+     "Learn to say Enjoy your stay and If you need anything, please call reception. Notice that May I is more formal than Can I, and it suits dealing with guests very well."
+    ]
+   },
+   {
+    "heading": "Helping and giving information",
+    "paragraphs": [
+     "Guests ask about breakfast times, the pool, transport and nearby places. Answer in short sentences: Breakfast is served from seven to ten. The pool is on the roof. The nearest restaurant is two minutes from here. If you don't know the answer, say: Let me check that for you.",
+     "For directions, learn turn left, turn right, go straight ahead, it's next to and it's opposite. And if a guest speaks quickly, it's fine to say Could you speak a little slower, please?"
+    ]
+   },
+   {
+    "heading": "Situations to practise",
+    "paragraphs": [
+     "Choose three situations and practise them aloud with a colleague: a guest arriving late with no booking, a guest asking for a quieter room, and a guest asking about a tour. In the first situation: I'm afraid we're fully booked tonight, but I can call another hotel for you.",
+     "Also learn to say no kindly. Instead of No, we don't have, you can say Unfortunately we don't offer that, but we can. The sentence ends with a solution, which is what the guest wants. Record the dialogue and listen to your tone, because a smile can be heard in the voice, even on phone calls."
+    ]
+   },
+   {
+    "heading": "Handling complaints",
+    "paragraphs": [
+     "When a guest complains about the room, noise or cleanliness, start with an apology and understanding: I'm very sorry about that. I understand. Then move to a solution: I'll send someone right away. or Let me move you to another room. Avoid defending yourself or blaming a colleague or other circumstances.",
+     "A common mistake is translating the Arabic style directly, such as Wait, wait or No problem in a serious situation. Better choices are Certainly, Of course and My pleasure.",
+     "If you work in hospitality or are preparing for a hotel interview, book a free trial lesson with Voca and we'll practise real situations together."
+    ]
+   }
+  ]
+ },
+ "english-at-the-airport": {
+  "title": "English at the airport: from check-in to leaving customs",
+  "description": "Phrases and questions you meet at the airport: checking in bags, security, the boarding gate, passport control and collecting luggage.",
+  "sections": [
+   {
+    "heading": "Why is the airport so stressful?",
+    "paragraphs": [
+     "The airport is one of the places where learners feel most nervous, because questions come fast, staff are busy and time is limited. But airport questions are very repetitive, and if you learn the main ones you'll find the situation easier than you imagine.",
+     "The plan is simple: learn the expected questions at each stage, prepare short answers, and don't be shy about asking people to repeat."
+    ]
+   },
+   {
+    "heading": "Checking in bags and security",
+    "paragraphs": [
+     "At the counter you'll hear: Can I see your passport and ticket, please? Do you have any bags to check in? Would you like a window or an aisle seat? And you answer: Yes, I have one suitcase. A window seat, please. You may be asked Did you pack your bags yourself? and you answer Yes.",
+     "At security you'll hear: Please take off your belt and put your laptop in the tray. You may be told Please step this way. Follow the instructions calmly, and if you don't understand say Sorry, could you repeat that?"
+    ]
+   },
+   {
+    "heading": "Passport control and customs",
+    "paragraphs": [
+     "The passport officer may ask: What is the purpose of your visit? How long are you staying? Where will you be staying? You answer with short, honest sentences: I'm here for tourism. For ten days. At a hotel in the city centre. If you have the hotel address written down, keep it on your phone.",
+     "At customs you may hear Do you have anything to declare? meaning anything you must tell the authorities about. If you have nothing, say No, nothing to declare."
+    ]
+   },
+   {
+    "heading": "Preparing before you travel",
+    "paragraphs": [
+     "Two days before you travel, prepare a paper or phone note with: your accommodation address, your hotel booking number, your return date and the name of the person you are visiting. The passport officer sometimes asks for these, and having them ready prevents stress. Practise saying them aloud.",
+     "If you have a connecting flight, learn phrases like Where is my connecting flight gate? and How long is the layover? Pay attention to airport announcements, which are fast and noisy. Listen to examples online, and notice words like boarding, delayed and gate change.",
+     "Also practise understanding numbers in announcements, such as the gate number and boarding time. Write down the numbers you hear for yourself, because numbers are what gets lost in the noise. If you don't catch an announcement, ask a staff member: Excuse me, which gate is the flight to Dubai? Staff are used to this question, and they usually help kindly."
+    ]
+   },
+   {
+    "heading": "Delays and lost luggage",
+    "paragraphs": [
+     "If your flight is delayed or cancelled, go to the airline desk and say: My flight has been delayed. What are my options? If your bag doesn't arrive: My suitcase hasn't arrived. Where can I report it? They'll ask for your flight number and a description of the bag, so learn the colours and sizes: a large black suitcase.",
+     "All these phrases can be learned in an hour and reviewed a few days before you travel. Book a free trial lesson with Voca if you'd like us to practise airport situations together in a live dialogue."
+    ]
+   }
+  ]
+ },
+ "english-in-restaurants-and-shopping": {
+  "title": "English in restaurants and shops: phrases you need when travelling",
+  "description": "Practical phrases for ordering in a restaurant, asking about prices and sizes in shops, paying, and being polite in English.",
+  "sections": [
+   {
+    "heading": "Politeness when asking for things",
+    "paragraphs": [
+     "In English we don't say I want a coffee because it sounds blunt. We say I'd like a coffee, please or Could I have a coffee, please? A polite request is built on would and could, not on the word please alone. Many Arabic speakers translate the Arabic word for \"I want\" directly, so their English sounds sharper than they mean.",
+     "Learn these forms once and use them everywhere: the restaurant, the shop, the hotel and the airport."
+    ]
+   },
+   {
+    "heading": "In the restaurant",
+    "paragraphs": [
+     "When you arrive: A table for two, please. When the waiter asks Are you ready to order? you can say: I'll have the chicken, please. To ask what's in a dish: What's in this dish? If you have an allergy: I'm allergic to nuts. Does this contain nuts?",
+     "At the end: Could we have the bill, please? If you want to send a dish back: Excuse me, this is cold. Could you heat it up, please? Avoid anger, because a calm request gets a better result. As for tipping, customs differ from country to country, so ask local people."
+    ]
+   },
+   {
+    "heading": "In shops",
+    "paragraphs": [
+     "Ask about price: How much is this? About size: Do you have this in a larger size? To try something: Can I try this on? If you only want to look: I'm just looking, thank you. If you don't like it: I'll think about it.",
+     "For prices and numbers, practise hearing large numbers quickly, because mixing up thirteen and thirty, or fifteen and fifty, is very common. Ask the seller to write the number down if you're not sure."
+    ]
+   },
+   {
+    "heading": "A model dialogue to practise",
+    "paragraphs": [
+     "Try this dialogue with a friend. Waiter: Hi, are you ready to order? You: Yes, I'd like the grilled fish, please. Waiter: Anything to drink? You: Just water, please. Waiter: Would you like anything else? You: No, thank you. That's all for now. Notice the use of please and thank you in every turn.",
+     "Then swap roles and change the order. Practise unexpected questions: Is it spicy? Can I have it without onions? How long will it take? In shops: Do you have a different colour? Is there a discount? These questions make the conversation real rather than memorised.",
+     "Another useful situation is a polite complaint in a restaurant or shop. If the order comes wrong, say: Excuse me, I think there's been a mistake. I ordered the chicken. If the price differs from the one displayed: Sorry, the sign says ten, but I was charged twelve. A calm tone and a clear sentence solve the problem faster than getting upset."
+    ]
+   },
+   {
+    "heading": "Paying and returns",
+    "paragraphs": [
+     "At the till they may ask: Cash or card? and you say Card, please. You ask Can I have a receipt, please? If you want to return an item: I'd like to return this. It doesn't fit. Do you accept returns? Always keep the receipt.",
+     "If you'd like us to practise restaurant and shop dialogues together before your trip, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "cefr-levels-explained": {
+  "title": "CEFR levels from A1 to C2: where you are and what it means",
+  "description": "A simple explanation of the six CEFR levels, what a learner can do at each one, and how to work out your own level.",
+  "sections": [
+   {
+    "heading": "What is the CEFR?",
+    "paragraphs": [
+     "The CEFR is the Common European Framework of Reference for Languages. It was created to describe a learner's level in one shared way that makes sense in any country. It divides levels into six: A1 and A2 for beginners, B1 and B2 for intermediate learners, and C1 and C2 for advanced learners. Many books, tests and universities use it to describe their own levels.",
+     "Its value is that it describes what you can do with the language, not how many words you have memorised. So instead of saying \"I'm intermediate\", you can find out whether you can actually book an appointment, talk about your experience and understand simple news."
+    ]
+   },
+   {
+    "heading": "The first three levels",
+    "paragraphs": [
+     "A1: you understand and use very simple everyday phrases, introduce yourself, and ask and answer simple personal questions, provided the other person speaks slowly. A2: you communicate in familiar situations such as shopping, basic work and family, and describe things in simple sentences. B1: you handle most travel situations, describe experiences, plans and opinions briefly, and understand the main points of clear speech on familiar topics.",
+     "The move from A2 to B1 is where a learner often feels they finally \"speak\", because they start linking sentences together rather than delivering ready-made phrases."
+    ]
+   },
+   {
+    "heading": "The next three levels",
+    "paragraphs": [
+     "B2: you understand fairly complex texts, speak fluently and spontaneously enough to talk with native speakers without strain, and write detailed texts. It is the level many universities and jobs ask for. C1: you speak smoothly without obvious searching for words, and use the language flexibly at work and in study. C2: very close to the level of an educated native speaker.",
+     "Remember that each organisation sets the level it requires, so don't assume B2, for example, is needed everywhere. Ask what is required first."
+    ]
+   },
+   {
+    "heading": "How do you move from one level to the next?",
+    "paragraphs": [
+     "Moving between levels takes a different amount of time for each person, depending on how intensively they study and their background, and nobody can promise a fixed duration. But one principle is constant: each level needs using the language, not only memorising lists. Someone who wants to go from A2 to B1 needs regular speaking, writing and reading.",
+     "For each level, make a list of what you want to be able to do, such as: I can tell what I did yesterday, I can ask for something politely, I can understand a short message. Then review the list every month. This is better than obsessing over the level label itself."
+    ]
+   },
+   {
+    "heading": "How do you find your level?",
+    "paragraphs": [
+     "Online placement tests give only a rough estimate, because they mostly test grammar and vocabulary and not speaking. The more accurate way is to talk with a teacher for a short time, who listens to you speak and asks you to write a paragraph.",
+     "Remember too that a learner can be at different levels in different skills: B1 in reading and A2 in speaking, for example, which is very common among Arabic speakers. Identify your weakest skill and start there.",
+     "If you want to know your real level instead of guessing, book a free trial lesson with Voca and a teacher will listen to you and set your starting point."
+    ]
+   }
+  ]
+ },
+ "present-simple-or-present-continuous": {
+  "title": "Present simple or present continuous: when to use each",
+  "description": "The difference between the present simple and present continuous with clear examples, the verbs that rarely take the continuous, and common mistakes by Arabic speakers.",
+  "sections": [
+   {
+    "heading": "A simple question that confuses many",
+    "paragraphs": [
+     "In Arabic, the present tense verb is enough to express both a habit and what is happening now, so we use the same form for \"I work in Cairo\" and \"I am working on the report now\". English separates the two, which is why learners make mistakes and say I work now on the report.",
+     "The general rule is easy once you grasp the idea: the present simple is for habits and facts, and the continuous is for what is happening now or around now."
+    ]
+   },
+   {
+    "heading": "Present simple: habits and facts",
+    "paragraphs": [
+     "We use it for routines: I wake up at six. She works in a bank. We use it for facts: Water boils at one hundred degrees. It goes with frequency words like always, usually, often, never and every day. Remember the s with he, she and it, and remember do and does in questions and negatives: Does he work here? He doesn't work here.",
+     "It is also used for fixed timetables in the future: The train leaves at nine."
+    ]
+   },
+   {
+    "heading": "Present continuous: now and this period",
+    "paragraphs": [
+     "We build it with am, is or are plus a verb ending in ing: I am studying English. They are waiting outside. We use it for what is happening at the moment of speaking, and for what is happening in this period even if not at this exact moment: I'm reading a good book at the moment. It goes with words like now, at the moment, these days and today.",
+     "It is also used for arranged plans in the near future: I'm meeting my teacher tomorrow."
+    ]
+   },
+   {
+    "heading": "Common mistakes and exercises",
+    "paragraphs": [
+     "Some mistakes: I am go to work every day, where the correct form is I go. Likewise He is work now, where the correct form is He is working. In questions: Do you studying now? is wrong, and the correct form is Are you studying now? Remember that am, is and are go with ing, and do and does go with the plain verb, without ing.",
+     "Exercise: complete the sentences by choosing the right form. 1) She (drink) tea every morning. 2) Look! It (rain). 3) I (not like) coffee. 4) They (study) at the library right now. Answers: drinks, is raining, don't like, are studying. Then make up five similar sentences from your own life."
+    ]
+   },
+   {
+    "heading": "Verbs that don't usually take the continuous",
+    "paragraphs": [
+     "Some verbs describe a state, not an action, so we don't normally use them in the continuous, such as know, like, want, need, believe and understand. We say I know the answer, not I am knowing the answer. And I want a coffee, not I am wanting a coffee.",
+     "The word have has two uses: I have a car for possession, which isn't continuous, and I'm having lunch for an action, which is. This point needs plenty of examples before it sticks.",
+     "Exercise: write three sentences about your habits and three about what you're doing this week. If you want someone to correct your sentences live, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "comparatives-and-superlatives": {
+  "title": "Comparing in English: bigger, more expensive, the best",
+  "description": "How to form comparatives and superlatives in English, the rules for short and long words, irregular forms, and common mistakes.",
+  "sections": [
+   {
+    "heading": "Two ideas, two forms",
+    "paragraphs": [
+     "A comparative compares two things: My phone is newer than yours. A superlative says something is the highest in a group: This is the newest phone in the shop. In Arabic we use the same pattern for both, more or less, but English has different rules depending on the length of the word.",
+     "Learn the general rule first, then the few exceptions that keep coming up."
+    ]
+   },
+   {
+    "heading": "Short and long words",
+    "paragraphs": [
+     "A short one-syllable word takes er in the comparative and est in the superlative: tall, taller, the tallest. If it ends in a single consonant after a vowel, double the letter: big, bigger, the biggest. If it ends in y, change it: easy, easier, the easiest.",
+     "A long word takes more and the most: expensive, more expensive, the most expensive. A common mistake is combining both methods, so a learner says more bigger. That is wrong; we simply say bigger."
+    ]
+   },
+   {
+    "heading": "Irregular forms",
+    "paragraphs": [
+     "Three groups have to be memorised: good, better, the best. Bad, worse, the worst. Far, further or farther, the furthest. They are among the most used words, so learn them from day one.",
+     "Don't forget than after a comparative: She is taller than me. And the is normally used with the superlative: the best restaurant."
+    ]
+   },
+   {
+    "heading": "Common mistakes and exercises",
+    "paragraphs": [
+     "Some mistakes: more cheaper instead of cheaper, the most best instead of the best, and more easy instead of easier. Another mistake is forgetting than: My car is faster my brother. The right form is My car is faster than my brother's. Sometimes we forget the with the superlative: She is best student. The right form is She is the best student.",
+     "Exercise: make sentences from these words: 1) hot, summer, winter. 2) interesting, book, film. 3) good, city, live. Examples: Summer is hotter than winter. This book is more interesting than that film. This is the best city to live in. Then write three sentences about things around you using as ... as.",
+     "Practise comparing in daily life: when shopping, compare two products: This one is cheaper, but that one is better quality. When choosing a restaurant: The first place is closer, but the second is cheaper. When talking about your work: My new job is more interesting than my old one. These sentences are very useful in conversation because we compare all the time in real life.",
+     "Finally, learn two common patterns: much better and a little bigger. Words like much, a lot, a bit and a little go before the comparative to show the size of the difference. For example: This flat is much bigger than my old one. And The test was a bit easier than I expected."
+    ]
+   },
+   {
+    "heading": "Useful expressions",
+    "paragraphs": [
+     "For equality: as tall as and not as expensive as: This laptop isn't as expensive as that one. For progression: The more you practise, the better you speak. That last pattern is nice to use in both writing and speech.",
+     "Exercise: compare two cities you know in five sentences, then write three superlative sentences about the best restaurant, the most expensive product and your closest friend. If you want a live review, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "countable-and-uncountable-nouns": {
+  "title": "Countable and uncountable nouns: why we don't say informations",
+  "description": "The difference between countable and uncountable nouns in English, much, many, some and any, and common mistakes by Arabic speakers such as advices and furnitures.",
+  "sections": [
+   {
+    "heading": "The basic problem",
+    "paragraphs": [
+     "In English, nouns divide into those we count and those we don't. We say one apple and two apples, but we don't say two waters or three informations with the same ease. This is where many Arabic-speaking learners slip, because some words in Arabic have easy plurals, like \"information\" and \"advice\", while their English equivalents don't.",
+     "The idea is that an uncountable noun is seen as one mass, not as separate units."
+    ]
+   },
+   {
+    "heading": "Words to memorise",
+    "paragraphs": [
+     "These words are uncountable in English: information, advice, furniture, luggage, news, money, work, traffic, homework and weather. We say: I need some advice. The news is good. Her luggage was heavy. And we don't say advices, informations or furnitures.",
+     "The verb is singular with them: The information is useful. If you want to count a part of them, use a unit word: a piece of advice, a piece of information, an item of furniture."
+    ]
+   },
+   {
+    "heading": "much, many, some and any",
+    "paragraphs": [
+     "We use many with countable nouns: many students, and much with uncountable ones: much time. In positive sentences we often use a lot of for both: I have a lot of friends. I have a lot of work. We use some in positive sentences and any in negatives and questions: I have some money. I don't have any money. Do you have any questions?",
+     "For small quantities: few and a few with countable nouns, little and a little with uncountable. A few friends means some friends, while few friends means hardly any, with a negative feeling."
+    ]
+   },
+   {
+    "heading": "Exercise with answers",
+    "paragraphs": [
+     "Correct the sentences: 1) She gave me many advices. 2) I need some informations. 3) The furnitures are new. 4) How many money do you have? 5) We have a lot of homeworks. Answers: 1) a lot of advice or much advice 2) some information 3) The furniture is new 4) How much money 5) a lot of homework.",
+     "Notice that some words count as countable in Arabic but uncountable in English, so keep a small list in your notebook and add every word that surprises you. In time you'll find the list is short, and that most mistakes come from only five or six words.",
+     "Useful everyday examples: How much does it cost? How many people are coming? The word people is always plural, so we say The people are friendly with a plural verb. The word police is also plural: The police are here. But news is singular: The news is bad. These details show up in conversation every day."
+    ]
+   },
+   {
+    "heading": "Exercise and a note",
+    "paragraphs": [
+     "Some words are countable and uncountable with different meanings: I like chicken (the meat) and I have two chickens (the birds). Hair is mostly uncountable, but a hair can mean a single strand.",
+     "Write five sentences using uncountable words, and check them against the rules above. If you'd like direct correction of your mistakes, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "relative-clauses-who-which-that": {
+  "title": "Relative clauses with who, which and that: join sentences naturally",
+  "description": "A simple explanation of relative clauses in English: when to use who, which, that and whose, how to omit the pronoun, and common mistakes by Arabic speakers.",
+  "sections": [
+   {
+    "heading": "What does a relative clause do?",
+    "paragraphs": [
+     "A relative clause gives information about a noun and joins two sentences into one. Instead of saying I have a friend. He lives in Dubai. we say I have a friend who lives in Dubai. It makes your speech smoother and closer to how native speakers talk, and it helps a great deal in both writing and conversation.",
+     "In Arabic we use words for \"who/which\" that agree with the noun's gender and number, while in English the word depends on whether the noun is a person or a thing."
+    ]
+   },
+   {
+    "heading": "who, which and that",
+    "paragraphs": [
+     "We use who for people: The teacher who helped me is kind. We use which for things: The book which I bought was expensive. And that works for both people and things in everyday use: The book that I bought was expensive. It is very common in speech.",
+     "A frequent mistake is adding an extra pronoun, because Arabic puts a returning pronoun in: The book which I bought it. That is wrong. We say The book which I bought, with no it."
+    ]
+   },
+   {
+    "heading": "Leaving out the pronoun",
+    "paragraphs": [
+     "When the pronoun is the object, it can be left out: The book I bought was expensive. The man I met yesterday is my new manager. It can't be left out if it is the subject: The woman who lives next door is a doctor. We don't say The woman lives next door is a doctor.",
+     "This rule makes your speech sound very natural, but don't rush to use it until the full form feels secure."
+    ]
+   },
+   {
+    "heading": "Exercise with answers",
+    "paragraphs": [
+     "Join each pair with a relative clause. 1) I met a girl. She speaks five languages. 2) This is the phone. I bought it yesterday. 3) The restaurant is closed. We wanted to eat there. 4) That is the man. His car was stolen. Answers: 1) I met a girl who speaks five languages. 2) This is the phone (that) I bought yesterday. 3) The restaurant where we wanted to eat is closed. 4) That is the man whose car was stolen.",
+     "Watch the position of the clause: it comes straight after the noun it describes. We don't say I met a girl yesterday who speaks five languages except in casual speech. Keep the clause short at first so you don't get lost in a long sentence."
+    ]
+   },
+   {
+    "heading": "whose and non-defining clauses",
+    "paragraphs": [
+     "We use whose for possession: I know a girl whose father is a pilot. And where for places: This is the café where we met. When we add extra, non-essential information we use commas: My sister, who lives in Jeddah, is visiting. In that case we don't use that.",
+     "Exercise: take ten short sentences you wrote before and join each pair with a relative clause. If you'd like someone to follow your exercises, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "reported-speech-english": {
+  "title": "Reported speech: how to pass on what others said",
+  "description": "How to report speech in English: changes in tense, pronouns and time words, the difference between say and tell, reported questions and common mistakes.",
+  "sections": [
+   {
+    "heading": "What is reported speech?",
+    "paragraphs": [
+     "We use it when we tell someone what a person said. Direct speech quotes the exact words: She said, \"I am tired\". Reported speech changes the sentence so it fits the speaker who is retelling it: She said she was tired. We need it in everyday stories, at work and in writing.",
+     "The main change is that the tense usually goes one step back, and the pronouns and some time and place words change too."
+    ]
+   },
+   {
+    "heading": "Tense changes",
+    "paragraphs": [
+     "The present simple becomes the past simple: I work here. He said he worked there. The present continuous becomes the past continuous: I am waiting. She said she was waiting. The past simple often becomes the past perfect: I finished. He said he had finished. Will becomes would, and can becomes could.",
+     "If the statement is a fact that is still true, or if the reporting verb is in the present, the tense may stay the same: He says he is busy. In everyday conversation native speakers are quite relaxed about this point."
+    ]
+   },
+   {
+    "heading": "say, tell and ask",
+    "paragraphs": [
+     "The difference between say and tell matters. After tell we name the person directly: She told me she was tired. After say we don't name them without to: She said she was tired. A common mistake is She said me or She told that.",
+     "For questions we use ask and put the sentence in statement order, without an auxiliary: She asked where I lived, not She asked where did I live. For yes and no questions we use if: He asked if I was ready."
+    ]
+   },
+   {
+    "heading": "Exercise with answers",
+    "paragraphs": [
+     "Change to reported speech. 1) \"I am tired,\" he said. 2) \"I will call you tomorrow,\" she said. 3) \"Where do you live?\" he asked me. 4) \"Did you finish the report?\" she asked. Answers: 1) He said he was tired. 2) She said she would call me the next day. 3) He asked me where I lived. 4) She asked if I had finished the report.",
+     "Notice that in daily life speakers use verbs other than say: explain, suggest, warn and promise. For example: He promised to help. She suggested going early. This gives you a shorter way than reporting every word, and it is natural in news and professional messages."
+    ]
+   },
+   {
+    "heading": "Pronouns, time and place",
+    "paragraphs": [
+     "Pronouns change according to the person retelling: Ali said, \"I like it\", so we say Ali said he liked it. Some words change: now becomes then, today becomes that day, tomorrow becomes the next day, and here becomes there. You don't need to change them if you are speaking on the same day and in the same place.",
+     "Exercise: pick a short conversation you heard today and write what was said in reported form. If you'd like someone to go over it with you, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "common-grammar-mistakes-arabic-speakers": {
+  "title": "Common grammar mistakes among Arabic-speaking learners and how to fix them",
+  "description": "The most frequent grammar mistakes Arabic speakers make in English: the verb to be, the s ending, word order, the extra pronoun, and how to correct them.",
+  "sections": [
+   {
+    "heading": "Why do these mistakes repeat?",
+    "paragraphs": [
+     "Most mistakes made by Arabic-speaking learners are not random. They come from carrying habits from Arabic into English without noticing. That is normal for learners of any language. The good news is that a known mistake is easier to treat than a mysterious one, so once you know your patterns, you can watch for them.",
+     "Here are the mistakes that come up most often in lessons, with a simple way to avoid each one."
+    ]
+   },
+   {
+    "heading": "A missing verb to be and a missing subject",
+    "paragraphs": [
+     "In Arabic we can say \"I happy\" with no verb, so a learner says I happy instead of I am happy. The same with description: She beautiful instead of She is beautiful. The cure is to get used to the fact that every English sentence needs a verb and a subject, however simple it is.",
+     "Weather and time need a subject too: Is raining is wrong, and the right form is It is raining. So we need it for weather and time: It's cold. It's late."
+    ]
+   },
+   {
+    "heading": "The s ending and word order",
+    "paragraphs": [
+     "Learners forget the s with he, she and it in the present, and say She work in a bank. They also slip on word order when they put the verb before the subject, as in Arabic: Went I to the market. English order is fixed: subject, verb, object.",
+     "With adjectives, the adjective comes before the noun in English: a big house, not a house big. And it doesn't take a plural or change for the noun: two big houses."
+    ]
+   },
+   {
+    "heading": "Other mistakes worth noticing",
+    "paragraphs": [
+     "Other mistakes include using the with everything, so we say I like the music instead of I like music when talking about music in general. Another is translating the Arabic word for \"I have\" as I have in every case, such as I have 25 years instead of I am 25 years old. In the future: I will to go instead of I will go.",
+     "Another common mistake is mixing up the auxiliary in the past: Did you went? instead of Did you go? After did we use the base form of the verb. And in the negative: He didn't came instead of He didn't come. Remember this rule: the auxiliary carries the tense, and the main verb stays simple.",
+     "For quick improvement, choose just one mistake each week and watch for it in your speaking and writing. One week for the s ending, one for the verb to be, one for prepositions. Focused monitoring works better than trying to correct everything at once, and it reduces frustration."
+    ]
+   },
+   {
+    "heading": "The extra pronoun and prepositions",
+    "paragraphs": [
+     "In Arabic we add a returning pronoun, so a learner translates The book that I bought it. The right form drops it. With prepositions we carry the Arabic meaning word for word: I'm agree with you instead of I agree with you, and married with instead of married to.",
+     "The cure is to keep a mistake notebook, writing each mistake with its correct form and an example sentence. Review it every week. If you want a teacher to spot your mistake patterns quickly, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "collocations-natural-english": {
+  "title": "Collocations: the secret of natural-sounding English",
+  "description": "What collocations are, why native speakers say make a decision and not do a decision, and how to learn and review them practically.",
+  "sections": [
+   {
+    "heading": "Why does your sentence sometimes sound odd?",
+    "paragraphs": [
+     "Your sentence may be grammatically correct and understandable, and still sound strange to a native speaker. The reason is often that you chose a word that doesn't usually go with the other word. We say make a mistake, not do a mistake; heavy rain, not strong rain; fast food, not quick food.",
+     "These pairs are called collocations: words that go together by habit, not by rule. Learning them raises your English faster than learning many separate words."
+    ]
+   },
+   {
+    "heading": "Common types",
+    "paragraphs": [
+     "Verb plus noun: make a decision, take a break, do homework, have a shower, catch a cold, pay attention. Adjective plus noun: heavy traffic, strong coffee, deep sleep, fresh air. Adverb plus adjective: deeply grateful, highly recommended, completely different.",
+     "A common mistake among Arabic speakers is translating the Arabic verb word for word, such as do a decision. Likewise say a lie instead of tell a lie, and open the light instead of turn on the light."
+    ]
+   },
+   {
+    "heading": "How to learn them",
+    "paragraphs": [
+     "Don't memorise a word alone, memorise it with its partner. When you learn the word decision, write make a decision, make a difficult decision and reach a decision. When you read or hear a nice phrase, note it down whole.",
+     "If you doubt a pair of words, look in a collocations dictionary, or type the pair in quotation marks into a search engine to see whether people use it. Good dictionaries also give example sentences showing the words that go with a word."
+    ]
+   },
+   {
+    "heading": "A practical exercise",
+    "paragraphs": [
+     "Complete with the right verb from make, do, have and take: 1) ___ a photo. 2) ___ the dishes. 3) ___ a decision. 4) ___ a break. 5) ___ a party. 6) ___ your best. Answers: take, do, make, take, have, do. Don't try to extract a rule, because this is a language habit learned by repetition.",
+     "Try this method: whenever you hear a phrase you like in a film or podcast, note it on your phone with its whole sentence. At the end of the week pick five of them and use them in speech or writing. When you use them yourself they stay in memory far more.",
+     "Another useful group is phrases about time and money: spend time, save money, waste time, pay a fine, earn a living. Along with them come speaking phrases: give an opinion, ask a question, tell the truth, make a suggestion. You need these at work and in study, and mastering them makes your speech more natural and more convincing."
+    ]
+   },
+   {
+    "heading": "A simple review habit",
+    "paragraphs": [
+     "Give a page in your notebook to each common verb: make, do, have, take and get. Write ten phrases under each. Review them by covering the second part and trying to recall it.",
+     "When you write a paragraph, pick five new phrases and put them in. This turns passive knowledge into active use. If you'd like someone to check these choices for you, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "linking-words-and-connectors": {
+  "title": "Linking words in English: however, because, although and how to use them",
+  "description": "The most useful linking words and transitions in English: cause and result, contrast and addition, with examples and common punctuation mistakes.",
+  "sections": [
+   {
+    "heading": "Why do linking words matter?",
+    "paragraphs": [
+     "When you speak or write in short, separate sentences, your English sounds choppy however correct each sentence is. Linking words make ideas flow and show the relationship between them: is this a result of what came before, a contrast to it, or an addition to it?",
+     "They are essential in writing tests and in professional emails, and they help a lot in conversation too."
+    ]
+   },
+   {
+    "heading": "Cause and result",
+    "paragraphs": [
+     "For cause we use because, since and as: I stayed home because I was ill. We don't start a whole sentence with because in formal writing. For result we use so, therefore and as a result: I was ill, so I stayed home. Here we put a comma before so, and in formal writing a comma after therefore.",
+     "A common mistake is using both words together: Because I was ill, so I stayed home. Choose only one."
+    ]
+   },
+   {
+    "heading": "Contrast and addition",
+    "paragraphs": [
+     "For contrast: but, however, although and while. We say: He is rich, but he isn't happy. And Although he is rich, he isn't happy. Notice we don't use but together with although in the same sentence. However goes at the start of a new sentence with a comma after it: He is rich. However, he isn't happy.",
+     "For addition: and, also, in addition and moreover. For examples: for example, such as and for instance. For order: first, then and finally."
+    ]
+   },
+   {
+    "heading": "Exercise with answers",
+    "paragraphs": [
+     "Complete with the right linking word: 1) I was hungry, ___ I ate a sandwich. (so / although) 2) ___ it was raining, we went out. (Because / Although) 3) She studies hard. ___, she doesn't get good marks. (Therefore / However) 4) I like tea ___ coffee. (and / but) Answers: so, Although, However, and.",
+     "Be careful not to overuse linking words, or the text becomes heavy. A simple sentence without a linker is sometimes better. The rule is to use a linking word when there is a real relationship between the two ideas, not just to show you know it.",
+     "In conversation, speakers use shorter and more casual linking words such as anyway, by the way, actually and besides. For example: Anyway, let's get back to the plan. And Actually, I changed my mind. These are used more in speech than in formal writing, so choose according to the situation."
+    ]
+   },
+   {
+    "heading": "Punctuation and an exercise",
+    "paragraphs": [
+     "We don't join two full sentences with just a comma and no linking word. This mistake is called a comma splice: I was tired, I went home. The correct options are a semicolon, a linking word or a full stop: I was tired, so I went home.",
+     "Exercise: write a short paragraph of six separate sentences about your day, then rewrite it using four different linking words. If you'd like a teacher's opinion on the result, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "formal-or-informal-english": {
+  "title": "Formal or informal English: choosing the right tone",
+  "description": "The difference between formal and informal English in writing and speech: vocabulary, contractions and polite phrases, and when to use each.",
+  "sections": [
+   {
+    "heading": "The same meaning in two tones",
+    "paragraphs": [
+     "In English you can say the same thing in two ways, one formal and one casual. To a friend you might say Can you help me? In a message to a manager you say Would you be able to assist me? The meaning is the same but the tone differs, and using the wrong tone can give the wrong impression.",
+     "In Arabic we have the difference between standard and colloquial, but in English the difference is less obvious and shows up in small details."
+    ]
+   },
+   {
+    "heading": "Vocabulary and verbs",
+    "paragraphs": [
+     "Formal writing prefers longer, Latin-based verbs: obtain instead of get, require instead of need, purchase instead of buy, assist instead of help. Everyday speech uses phrasal verbs like find out, look into and get back to you.",
+     "Watch contractions too: in conversation we say I'm, don't and won't, while in very formal letters it is better to write I am, do not and will not."
+    ]
+   },
+   {
+    "heading": "Polite phrases",
+    "paragraphs": [
+     "For a formal request: I would be grateful if you could. And Could you please. For a refusal: Unfortunately, I am unable to. At the start: Dear Mr. Smith. At the end: Kind regards or Yours sincerely. In messages between colleagues who know each other, Hi Sam and Best are enough.",
+     "A common mistake among Arabic speakers is using over-elaborate phrases because of the habit of Arabic courtesy, such as Your kindness is highly appreciated beyond measure. Professional English prefers simplicity: Thank you for your help."
+    ]
+   },
+   {
+    "heading": "Two complete examples",
+    "paragraphs": [
+     "The informal message: Hi Sam, thanks for the info! Can you send me the file by Friday? I'll look at it over the weekend. Cheers, Rana. The formal one: Dear Mr. Hassan, Thank you for the information. Could you please send me the file by Friday? I will review it over the weekend. Kind regards, Rana Ali.",
+     "Notice the difference in greeting, contractions and ending, while the content is the same. Remember that formal doesn't mean vague or long-winded, but clear and respectful. When you write a professional email, read it one last time to check that the tone is right.",
+     "The differences show up in speech too. With a friend you say Sure, no problem, and with a client Certainly, I'd be happy to help. With a colleague Sorry, I didn't catch that, and with someone senior I beg your pardon? Note that too much formality can sound cold and too much casualness can sound impolite, so balance is what you need."
+    ]
+   },
+   {
+    "heading": "How do you decide the tone?",
+    "paragraphs": [
+     "Ask yourself: who is the reader, what is my relationship with them, and what is the aim? With a new manager, a client or a government body, choose formal. With colleagues you know or friends, choose casual. If you're not sure, start formal and watch how the other person replies, then follow their tone.",
+     "Exercise: take a message you wrote to a friend and rewrite it for a manager, then do the reverse. If you'd like a teacher to review them, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "shadowing-technique-speaking": {
+  "title": "The shadowing technique: improve your speaking by imitating speakers",
+  "description": "What the shadowing technique is for improving pronunciation, rhythm and fluency, how to apply it in five simple steps, and which material suits each level.",
+  "sections": [
+   {
+    "heading": "What is the technique?",
+    "paragraphs": [
+     "Shadowing means listening to a short clip of a speaker and repeating aloud what they say immediately after them, almost like their shadow, imitating the pronunciation, tone and speed. It is used with learners of many languages, and it is useful because it trains the mouth and the ear at the same time.",
+     "It doesn't teach new grammar. It improves rhythm, pronunciation and smoothness, so it suits people who understand English but stumble when they speak."
+    ]
+   },
+   {
+    "heading": "The steps",
+    "paragraphs": [
+     "First, choose a short clip of 30 seconds to a minute that has a written transcript. Second, listen to it twice while reading the transcript and understanding the meaning. Third, listen and speak along with the transcript, aloud. Fourth, repeat without the transcript. Fifth, record your voice and compare it with the original.",
+     "Ten minutes a day is enough. The more days you repeat the same clip, the better the result, so don't change the clip every day."
+    ]
+   },
+   {
+    "heading": "Choosing material",
+    "paragraphs": [
+     "For beginners: short dialogues from course books with audio. For intermediate learners: a slow educational podcast or short news clips. For advanced learners: interviews or short lectures. What matters is that the speech is clear and you understand most of it, because imitating what you don't understand is of little use.",
+     "Choose a speaker whose accent you'd like to imitate, and avoid very fast material at first."
+    ]
+   },
+   {
+    "heading": "A sample ten-minute session",
+    "paragraphs": [
+     "First two minutes: listen to the clip without the transcript. Next two minutes: listen with the transcript and underline the difficult words. Three minutes: repeat with the clip sentence by sentence, pausing when needed. Three minutes: speak along with the whole clip. Two minutes: record yourself and listen.",
+     "At the end of the week compare your first recording with your last. You will often notice a difference in speed and clarity. Don't be discouraged if your voice doesn't sound like the speaker's, because the aim is for people to understand you easily, not to copy an accent completely. If you want a fixed goal, say: I want to speak for a minute without a long pause.",
+     "It is better to vary your sources after two or three weeks, moving from a short dialogue to a longer talk. If you get bored, choose clips on a topic you love, such as cooking or sport, because motivation helps you keep going. And try to combine shadowing with noting new words in your notebook."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "One mistake is to focus on words only and forget rhythm, pauses and stress. Pay attention to the words the speaker raises their voice on, and to where they pause. Another is to speak too quietly. Speak at an audible volume so you can hear yourself.",
+     "This method is not a substitute for real conversation, but a supporting exercise. If you'd like a teacher to listen to you and correct your pronunciation, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "overcome-fear-of-speaking-english": {
+  "title": "Fear of speaking English: why it happens and how to overcome it",
+  "description": "Why many learners are afraid to speak English even though they know it, and practical steps to build confidence gradually without pressure.",
+  "sections": [
+   {
+    "heading": "You are not alone",
+    "paragraphs": [
+     "Many learners understand English and know the grammar, then freeze at the first question. The reason is usually not a lack of knowledge but a fear of making mistakes and of other people's judgement. In our culture people take care not to look ignorant, so some prefer silence to trying.",
+     "The truth is that speaking is a skill that only improves with practice, like learning to swim by getting into the water. Nobody speaks fluently without making mistakes at first."
+    ]
+   },
+   {
+    "heading": "Start somewhere safe",
+    "paragraphs": [
+     "Start by speaking alone: describe what you're doing aloud during the day: I'm making tea. Now I'm opening the door. Record a minute on a simple topic and listen to it. This step builds familiarity with your own voice in English without anyone hearing you.",
+     "Then move on to a teacher or an understanding friend. A good teacher doesn't interrupt at every mistake but notes them and goes through them at the end, so you keep your flow."
+    ]
+   },
+   {
+    "heading": "Prepare rescue phrases",
+    "paragraphs": [
+     "One reason people freeze is that they don't know what to say when they forget a word. Learn phrases that rescue you: Let me think. How do you say it in English? What I mean is. I'm not sure how to say this. Could you repeat that, please? These phrases give you time and keep the conversation going.",
+     "Also learn to explain the word you forgot using other words: It's the thing you use to. It's a place where. This is a skill even native speakers use."
+    ]
+   },
+   {
+    "heading": "A weekly plan to build confidence",
+    "paragraphs": [
+     "Week one: describe your day aloud twice a day. Week two: record a minute on a topic you like and send it to a teacher or friend. Week three: speak with a real person for ten minutes. Week four: ask one question in English in a real situation, such as a cafe or an online group.",
+     "Each week note what you succeeded at, not only what you got wrong. This changes how you see yourself. If you feel nervous before a conversation, take a deep breath and speak slowly. Slow speech gives you time to think and makes you clearer.",
+     "Remember that many native speakers are sympathetic to learners, because they know how hard it is to learn a language. Most people appreciate the effort. If you don't understand something, just say so: Sorry, I'm still learning English. Could you say that more slowly? This sentence opens the door to help instead of embarrassment."
+    ]
+   },
+   {
+    "heading": "Change your measure of success",
+    "paragraphs": [
+     "Don't measure success by speaking without mistakes, but by whether the other person understands you and whether you finished the conversation. Make your goal for next week speaking for two continuous minutes, not speaking perfectly.",
+     "You'll notice the fear fades with repetition, and that people are usually kinder than you expect. If you want a calm place to practise with a teacher who corrects gently, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "intermediate-plateau-english": {
+  "title": "Why has my English stopped improving? How to get past the plateau",
+  "description": "Why intermediate learners feel their progress has stopped, the usual causes, and practical steps to restart progress by changing how you study, not just doing more.",
+  "sections": [
+   {
+    "heading": "The plateau is a common feeling",
+    "paragraphs": [
+     "Many learners reach a stage, after a year or more of study, where they feel they are not improving. They understand the basics and can communicate, but their English seems stuck. Some teachers call this the intermediate plateau.",
+     "The reason is often that early progress is fast and obvious because everything is new, while at the intermediate level progress is slower and less visible, and doesn't show in day-to-day feelings even though it is happening."
+    ]
+   },
+   {
+    "heading": "Why does it happen?",
+    "paragraphs": [
+     "One reason is that you only use the words and sentences you already know, so you repeat the same comfortable circle. Another is that you study a lot but don't speak, or speak but don't review your mistakes, so the mistakes harden. Another is that your study material has become easier than your level.",
+     "A further reason is that the goal isn't clear. When you don't know exactly what you need, you study in a general way and see no result."
+    ]
+   },
+   {
+    "heading": "Change the method before adding hours",
+    "paragraphs": [
+     "Choose one weak skill and focus on it for a month, such as speaking or listening. Raise the level of your material a little: read texts in which about ten percent of the words are new, and listen to real material, not simplified.",
+     "Move from input to output: write about what you read, and speak about what you heard. Record words in phrases, not alone. And review your repeated mistakes in a notebook."
+    ]
+   },
+   {
+    "heading": "Signs of your real progress",
+    "paragraphs": [
+     "Don't measure progress by feeling alone. Test yourself every month with the same task: record two minutes on the same topic, or read a text of the same level and count the words you don't know. If the number drops, or your speech becomes clearer, you are improving even if you don't feel it.",
+     "Keep your old recordings. When you listen to one that is three months old, you'll be surprised by the difference. This eases frustration and gives you motivation. Remember that some weeks are slow, which is normal. What matters is not to stop.",
+     "A helpful idea is to change the language environment around you: switch your phone's language to English, follow accounts that post content you like in English, and write your shopping list in English. These are small changes that add hours of exposure every day without extra time from your study schedule. Set aside ten minutes a day for an enjoyable activity in English."
+    ]
+   },
+   {
+    "heading": "Set a goal and a deadline",
+    "paragraphs": [
+     "Set a concrete goal for three months from now, such as speaking for ten minutes on a specific topic or understanding a whole podcast episode. Concrete goals measure progress clearly.",
+     "A teacher can also help, because they see fixed mistakes and missed opportunities that you can't. If you feel you're on a plateau, book a free trial lesson with Voca and we'll look together at where you stand and what to change."
+    ]
+   }
+  ]
+ },
+ "mistake-notebook-english": {
+  "title": "The mistake notebook: the fastest way to learn from your English mistakes",
+  "description": "How to make an effective mistake notebook: what to write, how to review it, and how to turn repeated mistakes into correct habits without frustration.",
+  "sections": [
+   {
+    "heading": "Why do mistakes repeat?",
+    "paragraphs": [
+     "A teacher corrects a mistake in a lesson, you understand it, and then you make it again a week later. This doesn't mean you aren't learning, but that understanding isn't enough to change a habit. A habit changes through repetition and attention, so we need a system that brings the mistake back to us at the right time.",
+     "A mistake notebook is that system. It is very simple, and needs only a notebook or a file on your phone."
+    ]
+   },
+   {
+    "heading": "What do you write?",
+    "paragraphs": [
+     "Each time, write three things: the wrong sentence as you said it, the correct sentence, and a short line explaining why. Example: I am agree with you. Correct: I agree with you. Reason: agree is a verb, not an adjective, so we don't use am with it.",
+     "Don't write everything. Choose mistakes that repeat or that change the meaning. Five important mistakes a week is better than fifty you lose control of."
+    ]
+   },
+   {
+    "heading": "Organise mistakes by type",
+    "paragraphs": [
+     "Divide the notebook into sections: tenses, prepositions, vocabulary and wrong word choice, pronunciation, and spelling. After a month you'll see which section is biggest, and that tells you where to focus.",
+     "You may discover that most of your mistakes come from just three patterns, which is often the case. That is good news, because three patterns can be treated."
+    ]
+   },
+   {
+    "heading": "A sample page from the notebook",
+    "paragraphs": [
+     "Mistake: She don't like coffee. Correct: She doesn't like coffee. Reason: with she we use doesn't. New sentence: He doesn't work on Fridays. Second mistake: I have 30 years. Correct: I am 30 years old. Reason: age is expressed with be, not have. New sentence: My sister is 25 years old.",
+     "Put the date next to each mistake. When you come back after a month you'll know which mistakes disappeared and which stayed. And don't punish yourself for mistakes, because they are the material of learning. Someone who never makes mistakes isn't learning anything new.",
+     "Don't limit it to your own mistakes. Also add sentences you heard and liked, with a line saying why they are natural. For example: I'm looking forward to seeing you. After look forward to we use the ing form because to is a preposition here. This turns the notebook from a record of errors into a personal reference you come back to.",
+     "If you use your phone, use a notes app or review cards. What matters is that the notebook is always within reach, so you can record a mistake the moment you discover it, before you forget it. Spaced review, meaning after one day, then three days, then a week, fixes information better than reviewing everything at once."
+    ]
+   },
+   {
+    "heading": "Review makes the difference",
+    "paragraphs": [
+     "Review the notebook once a week. Cover the correct sentence and try to correct the wrong one. Then try to write two new sentences with the correct form. When you get a mistake right three times in a row in spontaneous speech, cross it out happily.",
+     "It is even better when your teacher notes mistakes during the lesson, so you find them ready. To try that in practice, book a free trial lesson with Voca."
+    ]
+   }
+  ]
  }
 };
