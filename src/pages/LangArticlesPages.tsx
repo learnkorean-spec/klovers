@@ -17,6 +17,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -149,6 +150,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
 
 const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
+  useSisterSiteFunnel(brand.key, "articles_index");
   useSEO({
     title: isAr
       ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${brand.name}`
@@ -222,6 +224,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   const i = brand.articles.findIndex((a) => a.slug === slug);
   const a = i >= 0 ? brand.articles[i] : undefined;
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
+  useSisterSiteFunnel(brand.key, "article");
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
   useSEO({

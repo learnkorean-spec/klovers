@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -178,6 +179,7 @@ const VocaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
 };
 
 const LearnEnglishPage = () => {
+  useSisterSiteFunnel("voca", "landing");
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);

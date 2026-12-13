@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
@@ -216,6 +217,7 @@ const MaktubFooter = ({ isAr, tr }: { isAr: boolean; tr: TrFn }) => (
 );
 
 const LearnArabicPage = () => {
+  useSisterSiteFunnel("maktub", "landing");
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
