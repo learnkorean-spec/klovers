@@ -548,6 +548,19 @@ const LearnHungarianPage = () => {
                   ar: "مرحبًا، أرغب في حجز حصة مجرية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
                 }}
               />
+              {/* Free PDFs, built by books/qr/covers.py */}
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Button asChild variant="outline" className="rounded-full">
+                  <a href={`/books/Klovers-Hungarian-Alphabet-Sheet-${isAr ? "AR" : "EN"}.pdf`} download target="_blank" rel="noopener">
+                    {tr("Free Hungarian alphabet sheet (PDF)", "ورقة الحروف المجرية المجانية (PDF)")}
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="rounded-full">
+                  <a href={`/books/Klovers-Hungarian-Trial-Guide-${isAr ? "AR" : "EN"}.pdf`} download target="_blank" rel="noopener">
+                    {tr("Trial class guide (PDF)", "دليل الحصة التجريبية (PDF)")}
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>

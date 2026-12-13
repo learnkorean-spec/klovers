@@ -101,7 +101,7 @@ td.hu{font-size:11.5pt;text-align:left;white-space:nowrap}
 .cover .ttl .s{color:#fff;font-size:8.5pt;margin-top:1mm;text-shadow:0 0 2mm #000,0 0 1mm #000}
 .cover .ttl .hu-sub{text-shadow:0 0 2mm #000}
 .ar td{padding:1.1mm 2.2mm}.ar table{font-size:8.6pt}.ar .scn{height:46mm}.ar .scn.s7{height:32mm}.ar .card{padding:2.6mm 3.5mm;margin:2.2mm 0}.ar .box{margin-top:2mm;padding:2.4mm 3mm}.ar .read{margin:1.4mm 0}.ar .read span{padding:.8mm 2.5mm;font-size:10pt}
-.scn.s7{height:44mm}
+.scn.s7{height:36mm}.scn.s7 img{object-position:center 12%}
 .read{display:flex;flex-wrap:wrap;gap:2mm;direction:ltr;justify-content:center;margin:2mm 0}
 .read span{border:.35mm solid #1a1a1a;background:#fff;border-radius:2mm;padding:1.4mm 3mm;font-weight:700;font-size:11pt}
 .box{border:.35mm solid #FFFF00;background:#fff;border-radius:3mm;padding:3mm;margin-top:3mm}
@@ -244,7 +244,7 @@ def cards(steps):
 
 
 def build(lang):
-    L = T[lang]; c = L["cover"]; M = 7; ar = lang == "ar"
+    L = T[lang]; c = L["cover"]; M = 5
     pages = []
     pages.append(f'<section class="pg cover"><img class="bg" src="{IMG_COVER}"><div class="shade"></div>'
                  f'<div class="top"><img src="{LOGO}"><div class="b">{c["brand"]}</div></div><div class="free">{c["free"]}</div>'
@@ -260,40 +260,17 @@ def build(lang):
     inner = (f'<span class="pill">{P["pill"]}</span><h1>{P["title"]}</h1>' + cards(P["steps"]) +
              f'<h2>{P["before"]}</h2><ul class="dots">' + "".join(f"<li>{x}</li>" for x in P["tips"]) + f'</ul><div class="tiles">{tiles}</div>')
     pages.append(frame(L, inner, 3, M, P["h"]))
-    P = L["p4"]
-    if ar:  # Hungarian on the left, Arabic on the right (page is RTL, so Hungarian columns come last)
-        head = "<tr>" + "".join(f"<th>{h}</th>" for h in P["th"]) + "</tr>"
-        rows = "".join(f'<tr><td class="hu">{l}</td><td class="hu">{ex}</td><td class="ar-t" dir="rtl">{snd}</td><td class="ar-t" dir="rtl">{mn}</td></tr>' for l, ex, snd, mn in P["rows"])
-        tbl = f'<table dir="ltr">{head}{rows}</table>'
-    else:
-        head = "<tr>" + "".join(f"<th>{h}</th>" for h in P["th"]) + "</tr>"
-        rows = "".join(f'<tr><td class="hu">{l}</td><td>{snd}</td><td class="hu">{ex}</td><td>{mn}</td></tr>' for l, snd, ex, mn in P["rows"])
-        tbl = f"<table>{head}{rows}</table>"
-    inner = (f'<span class="pill">{P["pill"]}</span><h1>{P["title"]}</h1><p>{P["intro"]}</p>{tbl}<p class="note">{P["note"]}</p>'
-             f'<div class="box"><b>{P["trytitle"]}</b><div class="read">' + "".join(f"<span>{w}</span>" for w in P["words"]) + f'</div><p class="note" style="margin:0">{P["tryn"]}</p></div>')
-    pages.append(frame(L, inner, 4, M, P["h"]))
-    P = L["p5"]
-    if ar:
-        head = f'<tr><th>{P["th"][0]}</th><th>{P["th"][1]}</th></tr>'
-        rows = "".join(f'<tr><td class="hu">{h}</td><td class="ar-t" dir="rtl">{a}</td></tr>' for h, a in P["rows"])
-        tbl = f'<table dir="ltr">{head}{rows}</table>'
-    else:
-        head = f'<tr><th>{P["th"][0]}</th><th>{P["th"][1]}</th></tr>'
-        rows = "".join(f'<tr><td class="hu">{h}</td><td>{a}</td></tr>' for h, a in P["rows"])
-        tbl = f"<table>{head}{rows}</table>"
-    inner = f'<span class="pill">{P["pill"]}</span><h1>{P["title"]}</h1><div class="scn"><img src="{IMG_WORDS}"></div>{tbl}<p class="note">{P["note"]}</p>'
-    pages.append(frame(L, inner, 5, M, P["h"]))
     P = L["p6"]
     head = f'<tr><th style="width:16mm">{P["th"][0]}</th><th>{P["th"][1]}</th></tr>'
     rows = "".join(f'<tr><td class="hu" style="text-align:center">{lv}</td><td>{d}</td></tr>' for lv, d in P["rows"])
     inner = (f'<span class="pill">{P["pill"]}</span><h1>{P["title"]}</h1>' + cards(P["goals"]) +
              f'<table>{head}{rows}</table><p class="note">{P["note"]}</p>')
-    pages.append(frame(L, inner, 6, M, P["h"]))
+    pages.append(frame(L, inner, 4, M, P["h"]))
     P = L["p7"]
     links = "".join(f'<div{" class=y" if y else ""}>{a}<small>{u}</small></div>' for a, u, y in P["links"])
     inner = (f'<span class="pill">{P["pill"]}</span><h1>{P["title"]}</h1><div class="scn s7"><img src="{IMG_PATH}"></div>' + cards(P["steps"]) +
              f'<div class="ready"><b>{P["ready"]}</b><p style="margin:1mm 0 0">{P["readysub"]}</p><div class="links">{links}</div></div>')
-    pages.append(frame(L, inner, 7, M, P["h"]))
+    pages.append(frame(L, inner, 5, M, P["h"]))
     html = (f'<!doctype html><html lang="{lang}" dir="{L["dir"]}" class="{lang}"><head><meta charset="utf-8"><style>{CSS}</style></head>'
             f'<body>{"".join(pages)}</body></html>')
     out = ROOT / "out"; out.mkdir(exist_ok=True)

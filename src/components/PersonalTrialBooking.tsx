@@ -213,8 +213,8 @@ const PersonalTrialBooking = ({
               </Button>
               <p className="mt-2 text-xs text-foreground/60">
                 {tr(
-                  "What happens in your 30 minutes, your first sounds and words, and how to get ready.",
-                  "ماذا يحدث في الثلاثين دقيقة، وأول أصواتك وكلماتك، وكيف تستعد للحصة.",
+                  "What happens in your 30 minutes and how to get ready.",
+                  "ماذا يحدث في الثلاثين دقيقة، وكيف تستعد للحصة.",
                 )}
               </p>
             </div>
