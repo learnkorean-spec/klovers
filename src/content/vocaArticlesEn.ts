@@ -2650,5 +2650,1951 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "english-for-banking-and-money": {
+  "title": "English at the bank: words and phrases for managing money",
+  "description": "Core banking vocabulary and ready-made phrases for opening an account, transfers and card problems, with common mistakes and a simple exercise.",
+  "sections": [
+   {
+    "heading": "Why does the bank feel so stressful in English?",
+    "paragraphs": [
+     "The bank is one of the places where learners feel the most pressure, because a mistake can cost real money. The problem is usually not grammar but specialised vocabulary that general textbooks skip, words like account, balance, transfer and statement. The good news is that the number of words you need for daily life is small, and you can learn them in a week.",
+     "Start by separating the two main account types: a current account is the one you pay from and receive your salary in, and a savings account is for putting money aside. Then learn the verbs and nouns that go with them: deposit means putting money in, withdraw means taking it out, and balance is the amount you have."
+    ]
+   },
+   {
+    "heading": "Ready-made phrases for the counter",
+    "paragraphs": [
+     "To open an account you can say: I'd like to open a current account. To ask about costs: Are there any monthly fees? For a transfer: I need to transfer money to another account, and I'd like to know how long it takes. If your card is lost: I've lost my card and I'd like to block it, please.",
+     "Notice the form I'd like to. It is more polite than I want. A common mistake is I want to do a transfer. People will understand you, but it sounds less natural than I'd like to make a transfer, because the usual verbs with transfer are make and send."
+    ]
+   },
+   {
+    "heading": "Words that appear in messages and apps",
+    "paragraphs": [
+     "Many banks now work mainly through an app, so you will meet words like statement for the monthly record, direct debit for a regular payment that another company collects, standing order for a regular payment you set up yourself, and overdraft for spending more than you have. The last ones deserve careful attention because they are linked to charges.",
+     "Do not mix up interest and fee. Interest is calculated on an amount of money, while a fee is a fixed charge for a service. Also remember that cheque is the British spelling and check is the American one, so you will see both in different places for the same thing."
+    ]
+   },
+   {
+    "heading": "Amounts and numbers",
+    "paragraphs": [
+     "Read numbers slowly and clearly. Fifteen and fifty are easy to confuse by ear: the stress in fifteen falls on the second part, and in fifty on the first. If you do not catch an amount, ask for it in writing: Could you write that down for me, please?",
+     "Before you confirm a transfer, repeat what you heard: So that's two hundred and fifty pounds, is that right? This habit protects you from most misunderstandings, and the clerk will see it as careful, not weak."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write a short dialogue of six lines in which you open an account and ask about your card, then act it out loud twice. After that, record yourself and compare your pronunciation with your teacher's.",
+     "If you need English for money matters, for work or for moving abroad, you can book a free trial lesson with Voca. We will build a vocabulary list around what matters to you and practise it in realistic situations."
+    ]
+   }
+  ]
+ },
+ "renting-a-flat-english": {
+  "title": "Renting a flat in English: the words and questions that protect you",
+  "description": "Vocabulary and phrases for viewing a flat, understanding a tenancy agreement and talking to a landlord, with common mistakes and a practical exercise.",
+  "sections": [
+   {
+    "heading": "Start with the basic words",
+    "paragraphs": [
+     "When you look for a home in an English-speaking country, the adverts are full of abbreviations and special words. A flat is the British word and an apartment is the American one. You pay rent to a landlord, and you are the tenant. The contract is called a tenancy agreement or a lease. There is also a deposit, an amount paid in advance that is usually returned at the end if there is no damage.",
+     "In adverts you will read furnished and unfurnished, bills included, which means gas, water and electricity are covered, and en suite, which means a bathroom attached to the bedroom."
+    ]
+   },
+   {
+    "heading": "Questions to ask during the viewing",
+    "paragraphs": [
+     "Do not only look at the flat. Ask: How much is the rent per month? Are bills included? How much is the deposit? How long is the contract? Is there a notice period? The notice period is how long before leaving you must tell the landlord.",
+     "Do not forget to ask about the neighbourhood: Is it a quiet area? How far is the nearest metro station? Are there any shops nearby? These questions tell you more about daily life than the photos in the advert. If you do not understand an answer, ask the same question in different words, and note what the landlord says so you can compare it with the contract later. If you write before the visit, keep it polite: Hello, I'm interested in the flat on Park Road. Is it still available?",
+     "A common mistake is translating word for word, as in How much is the rent of the flat per month. It is more natural to say How much is the rent? Also say It's a two bedroom flat, not two bedrooms flat, because the noun stays singular when it works as an adjective."
+    ]
+   },
+   {
+    "heading": "Describing problems at home",
+    "paragraphs": [
+     "After you move in you may need to report a fault. You can say: The heating isn't working. There's a leak in the bathroom. The washing machine is broken. Then ask for a repair: Could you send someone to fix it as soon as possible?",
+     "Do not mix up broken and broke. We say The window is broken, not The window is broke. The word clogged means blocked, so a blocked sink is a clogged sink. Learn plumber and electrician too, so you know who is coming to your door."
+    ]
+   },
+   {
+    "heading": "Reading the contract carefully",
+    "paragraphs": [
+     "The contract uses formal language, but do not skip it. Look for the rent due date, any rent increase, subletting, which means renting your place to someone else, and who is responsible for repairs. If a word is unclear, ask: Could you explain this clause, please?",
+     "Never sign something you do not understand. This is not only a language matter but also protection for your money. Ask for a copy and take time to read it at home."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write a list of ten questions you would ask a landlord, then put them in order of importance and practise saying them. You can also write a short message reporting a fault in your flat.",
+     "If you are preparing to travel, study or work abroad, book a free trial lesson with Voca and we will practise a realistic conversation with a landlord together."
+    ]
+   }
+  ]
+ },
+ "english-for-project-updates-and-deadlines": {
+  "title": "Project updates and deadlines in English: sound professional",
+  "description": "How to report progress, ask for more time and agree priorities with clear, polite phrases, plus common mistakes and a practice idea.",
+  "sections": [
+   {
+    "heading": "What do your colleagues want to hear?",
+    "paragraphs": [
+     "In a progress meeting, colleagues do not expect a long story. They want three things: what you have finished, what you are doing now, and what is blocking you. In English you can order them like this: I've finished the first draft. I'm working on the design now. I'm waiting for feedback from the client.",
+     "Notice that present perfect is used for finished work with no exact time, and present continuous for what is happening now. Choosing the right tense makes you sound clear and professional."
+    ]
+   },
+   {
+    "heading": "Talking about progress and delays",
+    "paragraphs": [
+     "If work is going well, say: We're on track, or We're ahead of schedule. For delays say: We're running behind, or We've fallen a little behind schedule because the approvals took longer. Do not only announce the delay. Add the solution: We'll catch up by Friday.",
+     "Some useful phrases for describing obstacles: We're waiting on approval from the finance team. Or: We've run into a problem with the supplier. The phrase run into means to meet an unexpected problem. Avoid blaming named people in front of everyone. It is better to describe the problem itself and then offer a suggestion: The files arrived late, so we're adjusting the plan. This wording keeps relations with the team healthy.",
+     "A common mistake is The project will finish after two days. It is better to say We'll finish in two days. In this meaning, in tells us how long from now, while after needs a point in time or an event, such as after the meeting."
+    ]
+   },
+   {
+    "heading": "Asking for more time politely",
+    "paragraphs": [
+     "When you need extra time, tone matters. Say: Would it be possible to extend the deadline to Tuesday? or I'm afraid I need a little more time to check the figures. Then give the reason briefly, without long apologies.",
+     "Avoid blunt sentences like I can't do it by Monday. Say instead: I won't be able to finish it by Monday, but I can send you a draft on Monday and the final version on Wednesday. This offers a realistic alternative, and the listener feels reassured."
+    ]
+   },
+   {
+    "heading": "Priorities and sharing tasks",
+    "paragraphs": [
+     "Teams need words like priority, deliverable, deadline, blocker and next steps. You might say: The main priority this week is the client presentation. Or ask: Who is responsible for the final report? At the end of the meeting, summarise: So, the next steps are: Sara sends the draft, I review it, and we meet again on Thursday.",
+     "Remember the difference between a deadline and an appointment. A deadline is when work must be finished, and an appointment is a meeting time. Many learners say deadline for a meeting, which confuses the listener."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Prepare a spoken update of thirty seconds about real work you are doing, using three sentences: I've finished, I'm working on, and I need. Record it, listen, and then say it again without notes.",
+     "If you want to practise work meetings with a teacher who corrects your tenses and prepositions on the spot, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-for-social-media": {
+  "title": "English on social media: understand posts and write natural comments",
+  "description": "How to read posts and abbreviations and write natural comments and replies in English without translating word for word.",
+  "sections": [
+   {
+    "heading": "Internet English is not textbook English",
+    "paragraphs": [
+     "Many learners understand their coursebook and then get lost in a simple online post. The reason is that social media language is full of abbreviations and shortened sentences. For example, btw means by the way, IMO means in my opinion, idk means I don't know and TBH means to be honest. These are useful to understand, but do not use them in a formal message.",
+     "Platforms also differ. Short posts often drop the subject: Can't wait for the weekend! instead of I can't wait for the weekend! This is acceptable only in casual writing."
+    ]
+   },
+   {
+    "heading": "Reacting: like, comment, share",
+    "paragraphs": [
+     "Common verbs here are like, comment, share, follow, tag and post. We say I posted a photo in the past and I'm going to post it tonight for plans. A frequent mistake is I put a post, when the natural options are I posted something or I made a post.",
+     "In comments, use short natural phrases: Love this! This looks amazing! Congratulations! Good luck with it! Thanks for sharing. These are better than a long comment translated word for word from Arabic, which can sound strange."
+    ]
+   },
+   {
+    "heading": "Writing a simple post",
+    "paragraphs": [
+     "When you write about your day, use the past simple for events: Today I visited the old market and tried a new dish. Then the present for feelings: I'm so happy with how it turned out. Add a question for readers to start a conversation: Have you ever been there?",
+     "For photos and video, use phrases like: Here's a photo from my trip to Aswan. Swipe to see more. Link in bio. A caption is the text under a picture, and a hashtag is a word preceded by the # sign. Do not use too many tags, because three relevant ones are better than ten random ones. If you write for an international audience, make the first sentence clear, because it is the one people see before they tap to read more.",
+     "Watch your prepositions: I'm interested in photography, not interested on, and good at cooking, not good in cooking. These mistakes are very common online, and some readers treat them as a sign that the writer is not a native speaker."
+    ]
+   },
+   {
+    "heading": "Politeness and privacy",
+    "paragraphs": [
+     "If you disagree with someone, use calm phrases: I see your point, but I think... or I'm not sure I agree. Avoid insulting words in any situation. Trolling means deliberately provoking people, and block means stopping someone from contacting you.",
+     "Learn the privacy words too: privacy settings, private account and report a post. They are useful on any platform, and they also protect your children if they learn English through social media."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Follow three English accounts on a topic you enjoy. Each day pick one post and write a two sentence comment. Keep the new words in a small notebook.",
+     "If you would like a teacher to review your comments and posts and explain what sounds unnatural, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-cooking-and-recipes": {
+  "title": "Cooking in English: understand recipes and talk about food with ease",
+  "description": "Kitchen verbs, quantities and utensils, and how to follow an English recipe and explain your own to other people.",
+  "sections": [
+   {
+    "heading": "Why recipes are great practice",
+    "paragraphs": [
+     "A recipe is a short, well organised text full of verbs, and it suits learners because it follows a fixed order: ingredients first, then steps. It also trains the imperative: Chop the onions. Add the garlic. Stir for two minutes. There is no subject in these sentences, so they are relatively easy.",
+     "If you love cooking, use that. You will learn real vocabulary that you use in your own kitchen and not only in an exam."
+    ]
+   },
+   {
+    "heading": "Core kitchen verbs",
+    "paragraphs": [
+     "Learn a small group: chop for cutting into pieces, slice for cutting into thin flat pieces, peel, boil, fry, bake for cooking in an oven, grill, and also mix, stir, pour and add. Remember the difference between boil and bake: one is in water and the other is in the oven.",
+     "There are also small but important words in recipes: until, as in until golden brown. Gently means with care, finely chopped means cut into very small pieces, and to taste means as much as you like. So Add salt to taste means add the amount of salt that suits you. If you meet a word you do not know, search for a picture of it, because in cooking a picture is faster than a dictionary.",
+     "A frequent Arabic speaker mistake is cook the rice in the oven for rice made in a pot. It is more precise to say boil or simmer. Simmer means to cook gently just below boiling, on a low heat."
+    ]
+   },
+   {
+    "heading": "Quantities and weights",
+    "paragraphs": [
+     "In recipes you will find tablespoon, teaspoon, cup, pinch and slice, as well as grams and millilitres. Systems differ: American recipes often use cups, while British ones usually use grams. Check the source before you start.",
+     "Do not forget the counting rule: some sugar, not a sugar, or a spoonful of sugar, because sugar is uncountable. Likewise two cups of flour, not two flours. Review countable and uncountable nouns if this feels confusing."
+    ]
+   },
+   {
+    "heading": "Talking about taste and texture",
+    "paragraphs": [
+     "To describe taste, use sweet, sour, bitter, salty, spicy and mild. For texture use crunchy, creamy, soft and tender. When someone asks about a dish, you can say: It's a traditional dish made with rice and lamb. It's quite spicy, but delicious. Avoid very delicious. Say really delicious or absolutely delicious, because delicious is already strong.",
+     "If you are invited to an English-speaking home, it is polite to say This is lovely, thank you. If you do not want more: No, thank you, I'm full."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Choose a recipe you know well and write its steps in English in six or seven imperative sentences. Then explain it aloud as if you were in a cooking video. You can really film it.",
+     "To practise with a teacher who corrects you and adds new vocabulary, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-for-sports-and-fitness": {
+  "title": "Sports and fitness in English: gym, pitch and commentary vocabulary",
+  "description": "Vocabulary for sports activities, the gym and match commentary, with common mistakes and an easy way to practise.",
+  "sections": [
+   {
+    "heading": "play, do and go: three verbs for sport",
+    "paragraphs": [
+     "One of the most confusing things for learners is choosing the right verb for each sport. A practical rule: use play with games that involve a ball or competition between teams or opponents: play football, play tennis, play basketball. Use go with activities ending in ing: go swimming, go running, go cycling. Use do with individual, non-competitive activities: do yoga, do judo, do exercise.",
+     "There are also words for equipment and places: we say a football pitch or football field, a tennis court, a swimming pool and a running track. We say I'm a member of a football club. Learn the difference between a player, who is on a team, an athlete, who competes in running or individual events, a coach, who trains people, and a fan, who supports a team. These words repeat in sports news, and knowing them makes following it easier.",
+     "A common mistake is I make sport or I do football. The correct forms are I play football and I do sport or I exercise. The word sport refers to activity in general, and sports is used in some contexts, as in I like sports."
+    ]
+   },
+   {
+    "heading": "At the gym",
+    "paragraphs": [
+     "When you join a gym you will hear membership, trainer, class, locker room, treadmill and weights. You can say: I'd like to join the gym. Is there a monthly membership? Do you offer a free trial? To ask about a class: What time does the yoga class start?",
+     "To talk about your goals: I want to lose weight, build muscle, get fit or stay in shape. Do not translate literally and say I want to descend my weight. The natural expression is lose weight."
+    ]
+   },
+   {
+    "heading": "On the pitch and in front of the screen",
+    "paragraphs": [
+     "To follow a match you need score, goal, match, team, referee, penalty, half time and extra time. You can ask: Who's winning? and answer: The score is two one. They won 3 nil, or They lost 3 nil. Do not say They won the other team. Say They beat the other team.",
+     "The difference between win and beat is important: we win a match or a cup, and we beat a team or an opponent. This mistake appears very often when people comment on matches."
+    ]
+   },
+   {
+    "heading": "Injuries and health",
+    "paragraphs": [
+     "You may need to explain an injury: I've pulled a muscle. I sprained my ankle. My knee hurts when I run. You can ask about rest: Should I rest for a few days? We use hurt, ache and pain in different patterns: I have a pain in my back, My back hurts, I have a headache.",
+     "Remember that injury is the noun, injured is the adjective, and hurt is the verb. The word fit means physically in good shape, not only suitable."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Choose your favourite sport and write five sentences about it: when you play, where, with whom, why you like it and what your goal is. Then watch a match summary in English and note five new words.",
+     "A teacher who shares your interest in sport makes lessons enjoyable. Book a free trial lesson with Voca and try it."
+    ]
+   }
+  ]
+ },
+ "english-weather-vocabulary": {
+  "title": "Weather in English: vocabulary and phrases that open conversations",
+  "description": "Weather words, seasons and temperatures, and how to talk about the forecast in natural sentences, with common mistakes.",
+  "sections": [
+   {
+    "heading": "Why do English speakers always talk about the weather?",
+    "paragraphs": [
+     "In English-speaking culture, talking about the weather is a gentle way to start a conversation with a neighbour, a colleague or a stranger at a bus stop. It is not about information but about being friendly. If someone says Lovely day, isn't it? the expected answer is something simple like Yes, it's beautiful, not a detailed report on the climate.",
+     "That is why ten sentences about the weather give you a powerful tool for small talk. You do not need many words, just correct use of the ones you know."
+    ]
+   },
+   {
+    "heading": "The basic words",
+    "paragraphs": [
+     "Learn the main conditions: sunny, cloudy, rainy, windy, foggy and snowy. For temperature: hot, warm, cool, cold and freezing. For rain: drizzle is light rain, a shower is a short burst, and heavy rain is a lot of rain.",
+     "Watch the difference between weather and whether. The first is the sky and the temperature, and the second means if. Also, weather is uncountable, so we say The weather is nice, not The weathers are nice."
+    ]
+   },
+   {
+    "heading": "Sentences you will use every day",
+    "paragraphs": [
+     "To ask: What's the weather like today? To answer: It's sunny and warm. To predict: It's going to rain this afternoon. The forecast says it will be cloudy tomorrow. For temperature: It's twenty degrees outside. To compare: It's much colder than yesterday.",
+     "To comment on the weather in a short exchange, try: Isn't it cold today? and the reply may be Yes, it's freezing! The conversation continues with something like I hope it gets warmer at the weekend. A negative question like this invites the other person to agree, which makes it perfect for light talk. Remember that exaggeration is normal in English: It's boiling, It's freezing and It's pouring are everyday expressions and do not mean scientific accuracy.",
+     "A common mistake is The weather is raining. The correct form is It's raining, because the subject it is enough. Another is I am hot weather. Say It's very hot. We say I'm cold for how we feel, and It's cold when we describe the air."
+    ]
+   },
+   {
+    "heading": "Seasons, climate and travel",
+    "paragraphs": [
+     "Learn spring, summer, autumn (or fall in American English) and winter. We say in summer or in the summer, but on a summer evening. To talk about your country: In Egypt, summers are very hot and winters are mild. To ask about another place: What's the climate like there?",
+     "When you travel, look out for words like humid, dry, storm and heatwave. They appear in forecasts and phone alerts, and understanding them can matter."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Open a weather app in English for your city and another city, and write two sentences about the weather each morning. At the end of the week, compare the days using comparatives such as hotter, colder and wetter.",
+     "If you want to practise light conversation with a teacher who gives feedback, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "everyday-technology-vocabulary-english": {
+  "title": "Everyday technology vocabulary in English: phones to problems",
+  "description": "The words you need to talk about phones, apps and the internet and to ask for tech support, with common mistakes.",
+  "sections": [
+   {
+    "heading": "Technology is part of every conversation",
+    "paragraphs": [
+     "Every day we talk about our phones, apps and the internet, and many of these words are English to begin with. But learners get stuck when they must ask a support agent for help or explain a problem to a colleague. The solution is to build a small, stable vocabulary around devices, the internet and problems.",
+     "There are also words for online calls and meetings: video call, meeting link, share your screen, mute, unmute and turn your camera on. Common sentences are: Can you hear me? You're on mute. I'll share my screen. Sorry, my connection is bad. You will need these at work and in study, so practise them aloud until they come out without thinking when you are in a real meeting.",
+     "Start with the basics: device, screen, battery, charger, app, website, password and network. Then the key verbs: download, upload, install, update, log in, log out and sign up."
+    ]
+   },
+   {
+    "heading": "Verbs that change with devices",
+    "paragraphs": [
+     "We say turn on and turn off, or switch on and switch off. We say restart the computer. We connect to Wi-Fi, not connect with Wi-Fi. We click on a link and scroll down. We save a file and delete a file. These verbs use specific prepositions, so pay attention to them.",
+     "A common mistake is open the light instead of turn on the light. On a computer we open a file, because a file is something with contents. Likewise we close the app and quit the program."
+    ]
+   },
+   {
+    "heading": "Describing a technical problem",
+    "paragraphs": [
+     "When you call support or write a message, say: My phone won't turn on. The app keeps crashing. I can't log in to my account. The internet is very slow. I've forgotten my password. Then explain what you have tried: I've already tried restarting it.",
+     "Do not stop at My phone is not working, because it may not define the problem. Name the symptom: it freezes, it shuts down by itself, the screen is black. The word keeps followed by ing shows an annoying repetition and is very useful: It keeps disconnecting."
+    ]
+   },
+   {
+    "heading": "Messages, notifications and security",
+    "paragraphs": [
+     "You will see words like notification, settings, privacy, security, two factor authentication and backup. You need to understand messages such as Your storage is almost full or Update available. The phrase terms and conditions refers to the rules you agree to, so do not press Accept before you understand what you are agreeing to.",
+     "Typical security advice includes: use a strong password, don't click on suspicious links, back up your files. You will find these sentences on official sites and in warnings."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Change your phone language to English for a week and note the new words you meet in the settings. After a week, explain to someone in English how to change one particular setting, step by step.",
+     "To practise explaining technical problems and dealing with support, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-for-school-life": {
+  "title": "School life in English: vocabulary for students and parents",
+  "description": "Words and phrases for school: subjects, homework, exams and talking to teachers, useful for both students and parents.",
+  "sections": [
+   {
+    "heading": "Vocabulary coursebooks do not always teach",
+    "paragraphs": [
+     "If you or your children are in a school that teaches in English, or in an English-speaking country, you will meet words about the school system that general books skip. A subject is a lesson topic, a timetable or schedule lists the lessons, a term is a part of the school year, a grade or mark is a score, and a report card or school report is the document showing results.",
+     "Note the differences between British and American English: year 7 in Britain is seventh grade in America, and the head of a school is a headteacher in Britain and a principal in America."
+    ]
+   },
+   {
+    "heading": "Homework and exams",
+    "paragraphs": [
+     "We say do homework, not make homework, take an exam or sit an exam, and pass or fail the exam. A common mistake is make an exam or give an exam for what a student does. The teacher gives the exam, and the student takes it.",
+     "Grading differs from system to system. In America you may hear that a student got an A or a B, and reports list grades. In Britain you may hear predicted grades. Do not say I took 90. Say I got 90 percent or I scored 90. The word fail means not to pass, and retake means to sit the exam again. These words matter for parents when they read their children's reports.",
+     "We say revise for a test in British English and study for a test in American English. An assignment is a piece of written work, a deadline is the submission date, and hand in means to submit. So you can say: I need to hand in my essay by Friday."
+    ]
+   },
+   {
+    "heading": "Talking to the teacher",
+    "paragraphs": [
+     "A parent may need to write a school message: I'd like to arrange a meeting to discuss my son's progress. Or: My daughter was absent yesterday because she was ill. If a student does not understand: Could you explain that again, please? Could you give me an example?",
+     "Avoid addressing a teacher with a structure translated from Arabic, such as saying teacher at the start of every question. It is better to say Mr Smith, Mrs Brown or Miss Jones. Sir and Miss are used in some British schools, but ask about local custom."
+    ]
+   },
+   {
+    "heading": "Classroom language and activities",
+    "paragraphs": [
+     "In class you will hear: Open your books at page twenty. Work in pairs. Discuss in groups. Raise your hand. Listen carefully. You need to understand these quickly to take part. There are also presentation, project, group work and peer feedback.",
+     "If you have young children, encourage them to use classroom sentences: May I go to the toilet? Can I borrow a pen? I don't understand. These small sentences give a child great confidence in the first days."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write a short message to a teacher asking for a meeting about your child's level, or to a school reporting an absence. Then check the verbs with each noun: take, hand in, do, revise.",
+     "If you want support with English for yourself or your children, book a free trial lesson with Voca and we will look at your needs."
+    ]
+   }
+  ]
+ },
+ "phrasal-verbs-for-travel": {
+  "title": "Phrasal verbs for travel: check in, set off and everything you need",
+  "description": "A group of key phrasal verbs for travel, hotels and airports, with examples, common mistakes and a way to memorise them.",
+  "sections": [
+   {
+    "heading": "Why learn phrasal verbs by topic?",
+    "paragraphs": [
+     "A phrasal verb is a verb with one or two small words that give it a new meaning, like check in. Learning a random list of fifty is tiring and quickly forgotten, but learning them by topic connects them to real situations. Travel is an excellent topic because the situations repeat: the airport, the hotel, the road.",
+     "The best way to memorise is to connect each verb to a scene you can picture: you imagine yourself at the check-in desk, then you get on the plane. Write the verb on a small card, with a short sentence on the back instead of a translation. Review the cards before every real or imaginary trip. This turns phrasal verbs from a dry list into a story you live.",
+     "If you have already studied general phrasal verbs, this article completes the picture with a group tied to journeys."
+    ]
+   },
+   {
+    "heading": "Before the trip and at the airport",
+    "paragraphs": [
+     "You book a flight, or book in advance. You pack your bags. You check in when you arrive at the airport or hotel, and check out when you leave. You fill in a form. A plane takes off and then lands. You get on the plane and get off it.",
+     "For example: We checked in two hours before the flight, and the plane took off on time. Note that check in is a verb, while check-in is a noun, usually written with a hyphen. So we say Where is the check-in desk?"
+    ]
+   },
+   {
+    "heading": "On the road and at the hotel",
+    "paragraphs": [
+     "Set off or set out means to begin a journey: We set off at six in the morning. Pick up means to collect a person or thing: The taxi will pick us up at the hotel. Drop off means to leave someone somewhere: Could you drop me off at the station? Look around means to walk around and see.",
+     "A common mistake is I rode off the bus instead of I got off the bus. We say get on the bus and get off the bus, but get in the car and get out of the car. The rule separates large public transport from a small car."
+    ]
+   },
+   {
+    "heading": "Verbs that solve problems",
+    "paragraphs": [
+     "Break down is used when a car stops working: Our car broke down on the motorway. Run out of means to have none left: We ran out of petrol. Miss out means to lose an opportunity. End up means to finish in a surprising place: We ended up in a different town. Call off means to cancel: The trip was called off because of the storm.",
+     "Many phrasal verbs are separable, like pick up. We say pick up the tickets or pick the tickets up, but we must say pick them up when there is a pronoun. This needs regular review."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write a short travel story of eight sentences using eight of these verbs. Then read it aloud and underline the phrasal verb in each sentence.",
+     "To review these verbs in a real conversation with a teacher, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "phrasal-verbs-for-work": {
+  "title": "Phrasal verbs for work: a group that makes your English more natural",
+  "description": "Common phrasal verbs for the office, meetings and projects, with ready examples and notes on subtle differences.",
+  "sections": [
+   {
+    "heading": "The office is full of them",
+    "paragraphs": [
+     "In an English-speaking workplace you hear phrasal verbs all day, even in fairly formal meetings. A colleague will not always say I will postpone the meeting. They are more likely to say We'll put the meeting off. If you do not know these verbs, you will understand only half of what is said.",
+     "Pay attention to the level of formality. In a formal email to a new client you may prefer postpone to put off, review to go over and investigate to look into. With colleagues, phrasal verbs are completely natural. The rule: if you write to someone you know, use phrasal verbs freely, and if you write a legal document or a formal report, choose the single more formal verb.",
+     "This group focuses on tasks, meetings and communication. Learn them inside sentences, not alone."
+    ]
+   },
+   {
+    "heading": "Verbs for tasks and progress",
+    "paragraphs": [
+     "Carry out means to do or perform: We carried out a survey. Follow up means to continue contact: I'll follow up with the client tomorrow. Work out means to find a solution or calculate: We need to work out the budget. Look into means to investigate: I'll look into it. Sort out means to arrange or solve: Can you sort out the problem with the invoice?",
+     "Follow-up is also a noun: I sent a follow-up email. A common mistake is I will follow up the client without with. It is better to say follow up with the client or follow up on the request."
+    ]
+   },
+   {
+    "heading": "Verbs for meetings and dates",
+    "paragraphs": [
+     "Put off means to postpone: The meeting has been put off until next week. Bring forward means to move earlier: Can we bring the meeting forward to Monday? Call off means to cancel. Set up means to arrange or create: I'll set up a call. Turn up means to arrive: Only five people turned up. Catch up means to share recent news: Let's catch up after the meeting.",
+     "Do not confuse put off and turn off. The first is postpone, the second is switch off. Do not confuse bring forward with put forward, which means to suggest an idea."
+    ]
+   },
+   {
+    "heading": "Verbs for communication and teamwork",
+    "paragraphs": [
+     "Get back to someone means to reply later: I'll get back to you by Friday. Pass on means to give information to someone else: Could you pass this on to your manager? Cover for someone means to do their work while they are away: Can you cover for me tomorrow? Take over means to accept responsibility, and hand over means to give it to someone.",
+     "A phrasal verb with a pronoun object usually separates: I'll call you back, not call back you. This rule repeats with pronouns: pass it on, sort it out, look into it."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Take a real email from your work and replace five formal verbs with suitable phrasal verbs, while keeping a professional tone. Phrasal verbs suit conversation and informal email better than contracts.",
+     "To practise using them in a role-play meeting, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "phrasal-verbs-with-get": {
+  "title": "The verb get and its phrasal verbs: a simple guide to the most used verb",
+  "description": "A simple explanation of the main meanings of get and its phrasal verbs like get up, get on and get over, with common mistakes and a practice task.",
+  "sections": [
+   {
+    "heading": "One verb, many meanings",
+    "paragraphs": [
+     "Get is one of the most used verbs in everyday English, and that is why it confuses so many learners. The confusion comes from the fact that its meaning changes with the word after it. It can mean receive, become, arrive or understand. The best way is to learn it in small groups instead of trying to memorise every meaning at once.",
+     "The good news is that get is not a vague verb. It is a flexible one, and you can use it confidently once you know five or six patterns."
+    ]
+   },
+   {
+    "heading": "Get on its own",
+    "paragraphs": [
+     "Get plus a noun means obtain: I got a new phone. Or receive: I got your message. Get plus an adjective means become: It's getting dark. She got angry. Get plus a place means arrive: What time did you get home? And get plus a past participle forms expressions like get married, get lost and get dressed.",
+     "Another useful pattern is have got, which in British English means own: I've got a car. I've got two sisters. This is different from get, which means obtain. When you hear I've got to go, it means I must go, a very common way of saying I must go. Learn this use because it appears in conversation every day, and it will stop you from being confused when the meaning of got changes from one sentence to another.",
+     "A common mistake is I became married instead of I got married, because this sentence shows the event, not the state. For the state we say He is married. Also, get lost means to lose your way and is used as a rude command too."
+    ]
+   },
+   {
+    "heading": "Common phrasal verbs with get",
+    "paragraphs": [
+     "Get up means to rise from bed: I get up at seven. Get on with someone means to have a good relationship: I get on well with my colleagues. Get along is similar. Get over means to recover from: She's getting over a cold. Get back means to return: When did you get back? Get away means to escape or take a break: We need to get away for a weekend.",
+     "A frequent mistake is get up for wake up. Wake up means you open your eyes, while get up means you leave your bed. You can say I woke up at six but got up at seven."
+    ]
+   },
+   {
+    "heading": "Get at work and study",
+    "paragraphs": [
+     "Get through means to pass or finish: I got through the exam. Get around to means to find time to do something: I haven't got around to answering the email. Get ahead means to progress. Get down to means to start seriously: Let's get down to business. Get by means to manage: I can get by in English.",
+     "Do not overuse get in formal writing. Replace it with a more exact verb like receive, obtain or become. In a formal report It became difficult is better than It got difficult."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write ten sentences about an ordinary day using ten different uses of get. Then change each sentence to a more exact verb and notice the difference in tone.",
+     "For a closer explanation from a teacher who connects these patterns to your life, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "separable-phrasal-verbs-rules": {
+  "title": "Separable phrasal verbs: when do you split the verb from the particle?",
+  "description": "A simple rule that settles the debate about pronoun position in phrasal verbs such as pick it up and look after her, with examples and exercises.",
+  "sections": [
+   {
+    "heading": "The problem everyone meets",
+    "paragraphs": [
+     "You learn the phrasal verb pick up, then you hear someone say pick it up and you wonder why they split the two words. In another sentence you hear look after the children and it cannot be split in the same way. This difference between separable and inseparable verbs confuses many Arabic speaking learners, because Arabic has nothing like it.",
+     "The good news is that one rule is enough to avoid most mistakes, and we will build it step by step."
+    ]
+   },
+   {
+    "heading": "Separable verbs",
+    "paragraphs": [
+     "Some verbs let the object go between the verb and the particle, or after both. We say turn off the light or turn the light off, and both are correct. But when the object is a pronoun, such as it, them, him, her, us or me, it must go in the middle: turn it off, never turn off it.",
+     "You can picture it like this: a pronoun is a short, light word and cannot wait until after the particle, so it jumps to the middle. A long noun phrase such as the red jacket that I bought yesterday is better placed after the whole phrasal verb: Put on the red jacket that I bought yesterday. If we split it, the sentence becomes heavy: Put the red jacket that I bought yesterday on. This note helps you choose when splitting is allowed.",
+     "More examples: pick up the phone, pick the phone up, pick it up. Write down the address, write the address down, write it down. Fill in the form, fill the form in, fill it in. These verbs take a direct object that can move."
+    ]
+   },
+   {
+    "heading": "Inseparable verbs",
+    "paragraphs": [
+     "Other verbs can never be split: look after the children, not look the children after. Look at the picture, look at it. Get on the bus, get off the train. Depend on, listen to, wait for. Here the particle stays attached to the verb even with a pronoun: look after them, wait for her.",
+     "A tip: when you learn a new phrasal verb, write it in your notebook in one of two shapes: pick (something) up for separable verbs and look after (someone) for inseparable ones. This shows you the pattern immediately."
+    ]
+   },
+   {
+    "heading": "How can you tell? Common mistakes",
+    "paragraphs": [
+     "No rule completely replaces memory, but good dictionaries mark this clearly. There is a practical note: verbs that take no object at all, like get up, grow up and come back, are no problem because they do not split. The problem only appears when there is an object.",
+     "Typical mistakes are I picked up it and I turned off it. The correct forms are I picked it up and I turned it off. Likewise I looked it up in the dictionary, not I looked up it."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Take ten phrasal verbs and write two sentences for each, one with a noun object and one with a pronoun. Then cover the answers with a sheet of paper and correct yourself.",
+     "To practise with a teacher who fixes your mistakes quickly, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "adjective-preposition-combinations": {
+  "title": "Adjectives with prepositions: interested in, afraid of, good at and more",
+  "description": "The key adjectives that go with a specific preposition, a way to memorise them in groups, and the mistakes Arabic speakers often make.",
+  "sections": [
+   {
+    "heading": "The preposition that does not match Arabic",
+    "paragraphs": [
+     "One of the most common mistakes of Arabic speaking learners is using the wrong preposition after an adjective. In Arabic we say \"interested bi\", so the learner moves that small word over to with and says interested with. The correct form is interested in. This mistake does not change the meaning much, but any native speaker notices it quickly.",
+     "There is no magic trick. The solution is to learn in groups and repeat whole sentences."
+    ]
+   },
+   {
+    "heading": "The in, at and of group",
+    "paragraphs": [
+     "With in: interested in, rich in vitamins and involved in. With at: good at, bad at, surprised at. With of: afraid of, proud of, tired of, jealous of, full of, fond of.",
+     "Some adjectives take more than one preposition with slightly different meanings. We say good at cooking for someone who cooks well, good for health for something that benefits health, and good to someone for a person who treats others kindly. Likewise angry at a situation, angry with a person, and excited about a future event. This precision is what makes your English sound natural. When you doubt a preposition, search the adjective together with the word preposition or check a good dictionary that shows examples.",
+     "Examples: I'm afraid of spiders. She is proud of her son. He's good at drawing. I'm interested in history. Notice that after the preposition we use a noun or an ing form, never to plus a verb: I'm good at cooking, not I'm good at to cook."
+    ]
+   },
+   {
+    "heading": "The to, with, about and for group",
+    "paragraphs": [
+     "With to: married to, similar to, used to, kind to, rude to. With with: angry with someone, pleased with, bored with, busy with. With about: worried about, excited about, sure about, nervous about. With for: ready for, famous for, responsible for, late for, sorry for.",
+     "Examples: I'm worried about the exam. We're excited about the trip. The city is famous for its food. Remember that sorry for and sorry about are different: we say I'm sorry for being late but I'm sorry about the noise."
+    ]
+   },
+   {
+    "heading": "Everyday mistakes",
+    "paragraphs": [
+     "The most frequent mistakes are depend of instead of depend on, married with instead of married to, different of instead of different from or different to, and interested of instead of interested in. Another repeated mistake is I'm agree with you, where agree is a verb, not an adjective.",
+     "The choice between bored with, bored of and bored by varies by speaker, but bored with and bored by are the safest. Learn the most common one and relax."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Write five sentences about yourself using: interested in, good at, afraid of, proud of, worried about. Then repeat each sentence in a different situation. Review a small list every day for ten minutes.",
+     "If you would like a list built around your own mistakes, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "verb-preposition-combinations": {
+  "title": "Verbs with prepositions: listen to, wait for, depend on",
+  "description": "Common verbs that need a fixed preposition, and others that need none in English even though Arabic uses one.",
+  "sections": [
+   {
+    "heading": "Verbs that need a preposition and verbs that do not",
+    "paragraphs": [
+     "In Arabic we say \"listen to\", \"wait\" and \"ask about\", and in English the particles change or disappear. We say listen to music and wait for the bus, but we say discuss the problem without about, and enter the room without into. This difference is the source of many mistakes.",
+     "Our rule: learn the verb together with its complete preposition, not the verb alone."
+    ]
+   },
+   {
+    "heading": "Verbs that need a preposition",
+    "paragraphs": [
+     "Listen to, wait for, look at, depend on, believe in, belong to, laugh at, arrive at or in, think about or of, talk to or with, apply for, ask for, pay for, search for, care about.",
+     "A useful trick is to learn the verb with its typical object: listen to music, wait for the bus, depend on the weather, look at the screen. Your eye gets used to the whole pair, and when you write later the preposition arrives by itself. This is better than memorising a list of prepositions separated from verbs. It also helps to read a lot, because reading exposes you to these combinations hundreds of times without effort.",
+     "Examples: I'm listening to the radio. We're waiting for a taxi. It depends on the weather. She believes in hard work. This book belongs to me. We say arrive at the airport but arrive in Cairo, using in with cities and countries and at with smaller places."
+    ]
+   },
+   {
+    "heading": "Verbs that need no preposition",
+    "paragraphs": [
+     "Discuss something, not discuss about something. Enter a place, not enter into a place in the usual meaning. Marry someone, not marry with someone. Reach a place, not reach to. Answer a question, not answer to a question in most cases. Call someone, not call to someone.",
+     "Correct examples: We discussed the plan. He entered the office. She married a doctor. We reached the hotel at night. This mistake is very common in the writing of Arabic speakers: I will discuss about this topic in essays."
+    ]
+   },
+   {
+    "heading": "Verbs whose meaning changes with the preposition",
+    "paragraphs": [
+     "Look for means search, look after means take care of, and look at means direct your eyes. Think about means consider a matter, and think of means remember or have an idea. Talk to someone but talk about something. Ask for something but ask someone a question. These differences matter because they change the meaning.",
+     "Notice the verbs followed by to as a preposition, where an ing form must come next. We say I'm looking forward to meeting you, where to is a preposition and not part of an infinitive, so the verb takes ing. Likewise I'm used to waking up early and I'm committed to finishing the project. These are among the points learners most often get wrong, because they think to always means the next verb is an infinitive.",
+     "It helps to collect each verb on a card with all the prepositions it takes and a sentence for each."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Correct these sentences: She is listening the teacher. We discussed about the budget. I'm waiting my friend. He depends of his parents. Then write a new sentence for each verb. You will find that correcting fixes the right form in your memory.",
+     "To practise this kind of mistake with a teacher who notices it immediately, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "prepositions-of-movement-english": {
+  "title": "Prepositions of movement: to, into, through, across and along made clear",
+  "description": "The difference between prepositions of movement in English, with everyday examples, common mistakes and simple exercises.",
+  "sections": [
+   {
+    "heading": "Prepositions that describe movement, not place",
+    "paragraphs": [
+     "Prepositions of place such as in, on and at tell us where something is. Prepositions of movement tell us where it is going, where it came from and by what route. They are very important when describing a road, a journey or an event. Because Arabic uses fewer words to separate them, learners mix them up often.",
+     "We will take the most important ones in small groups with clear sentences."
+    ]
+   },
+   {
+    "heading": "To, from, into and out of",
+    "paragraphs": [
+     "To shows direction: I'm going to school. From shows the starting point: She came from Alexandria. Into shows entering: He walked into the room. Out of shows leaving: She got out of the car. The difference between in and into is that in is for a fixed position and into is for movement toward the inside.",
+     "There is a special case with familiar places: we say go to school, go to work, go to bed and go to church without the when we mean the usual activity. But we say I went to the school to meet the teacher when we mean the building. This connects to movement because to expresses the destination. Also review go home, go abroad and go upstairs, which take no to because they are adverbs of place.",
+     "A common mistake is I'm going to home. The correct form is I'm going home, because home works as an adverb here and needs no to. In the same way: I arrived home, not arrived to home."
+    ]
+   },
+   {
+    "heading": "Through, across, along and over",
+    "paragraphs": [
+     "Through means passing from one side to the other inside something enclosed: We drove through a tunnel. Across means from one side of a surface to the other: They swam across the river. Along means following a line: We walked along the beach. Over means above and across: The plane flew over the mountains.",
+     "The common confusion is between through and across. Imagine crossing a forest: that is through. Crossing a street is across the street."
+    ]
+   },
+   {
+    "heading": "Up, down, around, past and towards",
+    "paragraphs": [
+     "Up and down show climbing or descending: We walked up the hill. She ran down the stairs. Around means in a circle or on all sides: We walked around the lake. Past means going beyond: Go past the bank. Towards means in the direction of: He walked towards the door.",
+     "It helps to picture movement as a drawing: draw a line from one point to another and ask yourself whether it passes inside something, which is through, cuts across a surface from one side to the other, which is across, follows an edge or a long line, which is along, or circles something, which is around. This visual picture helps the mind choose the preposition faster than pure memorising, especially when you are speaking.",
+     "When giving directions you hear: Go along this street, turn left at the corner, then walk past the supermarket and across the road. This sentence is full of movement prepositions."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Describe your way from home to work or study in five sentences using five different movement prepositions. Then draw the map and compare it with your description.",
+     "To practise describing routes in a real conversation, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "listening-for-gist-and-detail": {
+  "title": "Listening for gist and for detail: two skills that need different practice",
+  "description": "How to practise understanding the general idea first and then the details, and how to use repeated listening to improve quickly.",
+  "sections": [
+   {
+    "heading": "Why do we understand words but not the message?",
+    "paragraphs": [
+     "Many learners try to understand every word while listening, get stuck on one word and lose the rest. In truth, listening comes in two kinds: listening for gist, which means the general idea, and listening for detail. Each has its own method and practice.",
+     "In daily life we begin with the gist: what are they talking about? Then we move to details when needed: when? how much? where?"
+    ]
+   },
+   {
+    "heading": "Listening for gist",
+    "paragraphs": [
+     "Before you press play, ask yourself: what is the likely topic? Who is speaking? Then listen once without stopping and try to answer only two questions: what is the topic, and how do the speakers feel? Do not note details, and do not stop at an unknown word.",
+     "Another source of getting lost is accents. You may understand a British newsreader and then struggle with an Australian, Indian or American speaker. That is fine, and it happens to every learner. Expose yourself to more than one accent gradually, and start with clear recordings before fast films. The important thing is to accept that one language has many voices, and that getting used to a new accent usually needs a couple of weeks of regular exposure.",
+     "For example, in a recording of a conversation between an employee and a customer, you may understand that it is about a complaint because an order was late. That is the gist, and it is enough on the first listening."
+    ]
+   },
+   {
+    "heading": "Listening for detail",
+    "paragraphs": [
+     "On the second listening, listen for specific information: a number, a name or a time. Remember that some information arrives in a few seconds, so know in advance what you are looking for. Numbers and dates help here: thirteen and thirty differ in where the stress falls.",
+     "Pay attention to key words in the question, because the recording may use a synonym instead of the same word. If the question is about cost, the speaker may say price or charge."
+    ]
+   },
+   {
+    "heading": "What to do when you get lost",
+    "paragraphs": [
+     "If you lose a part, do not stop. Keep going and try to find the idea from the context. After the recording ends, read the transcript if there is one and underline the words you did not hear even though you know them. That is not a vocabulary problem but a connected speech problem.",
+     "In exams such as IELTS these two types are clearly separate, because questions about the main idea differ from gap fill questions. In gap fill questions you predict the kind of missing word, a noun, a number or an adjective, and you read what comes before and after the gap before the recording starts. This habit multiplies your concentration. Even if you are not preparing for an exam, following this method with any recording gives you an organised approach instead of random listening.",
+     "Then listen again with the transcript twice, and once more without it. This method is simple and effective, and you can repeat it with any recording of about two minutes."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Choose a short recording at your level and follow these steps: predict, gist, detail, transcript, repeat. Note three words you learned from it. Repeat this three times a week.",
+     "To get recordings suited to your level and guided practice with a teacher, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "connected-speech-listening-english": {
+  "title": "Why can't I understand fast English? Connected speech, gonna and wanna",
+  "description": "How native speakers change words when they speak quickly, and how to train your ear for gonna, wanna, whaddaya and more.",
+  "sections": [
+   {
+    "heading": "Words are not spoken one by one",
+    "paragraphs": [
+     "When you learn a word you hear it carefully pronounced in the dictionary. But native speakers do not talk word by word. They link words together and shorten some of them. So you hear something like Whaddaya want? instead of What do you want? This is why English feels so fast even though you know every word.",
+     "This phenomenon is called connected speech. It is natural and exists in every language, Arabic included."
+    ]
+   },
+   {
+    "heading": "Famous contractions",
+    "paragraphs": [
+     "Going to becomes gonna, want to becomes wanna, got to becomes gotta, let me becomes lemme and kind of becomes kinda. You will see them in casual writing, but do not write them in a formal message. In speech they are completely natural: I'm gonna call her tonight. I wanna go home.",
+     "The important thing is to understand them, not necessarily to copy them. Speaking clearly is acceptable and understood, but your ear must recognise them."
+    ]
+   },
+   {
+    "heading": "Linking and dropping sounds",
+    "paragraphs": [
+     "When a word ends in a consonant sound and the next begins with a vowel, they stick together: turn it off sounds like tur-ni-toff. A lot of sounds like alotta. Some sounds disappear: next day sounds like nex day. This explains why you sometimes do not hear the t in want to.",
+     "Some examples that confuse many people: Did you eat yet? sounds like Jeet yet? and Would you like some? sounds like Wouldja like some? In fast sentences, small words can disappear completely. When you hear a sentence you cannot understand, do not tell yourself your level is weak. Ask: which words might have merged? That question alone changes the way you listen and turns frustration into a puzzle you can solve.",
+     "Function words such as to, of, and, the and can are pronounced weak and fast, because content words like nouns and verbs carry the stress. This is the rhythm of English, and your ear needs to get used to it."
+    ]
+   },
+   {
+    "heading": "How to train your ear",
+    "paragraphs": [
+     "Start with a short recording and its transcript. Listen while following the text, and mark the places where speech joins up. Then try dictation, which means writing what you hear sentence by sentence, and compare it with the transcript. You will discover that the mistakes are not in vocabulary but in linking.",
+     "Try shadowing, which means repeating after the speaker immediately and at the same speed. It may feel hard at first, but it trains your mouth and your ear together, and your understanding and pronunciation will improve."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Choose a one minute clip from a programme you like, write what you hear, then compare it with the English subtitles. Underline five places of linking or contraction and repeat them aloud.",
+     "To practise with a teacher who explains these features and trains you on them, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "reading-news-in-english": {
+  "title": "Reading the news in English: from headlines to details without exhaustion",
+  "description": "How to read an English news story at intermediate level: understanding headlines, structure and repeated news vocabulary.",
+  "sections": [
+   {
+    "heading": "Why is the news useful for learners?",
+    "paragraphs": [
+     "The news is real text written every day, its vocabulary repeats, and it has a clear structure, which makes it excellent reading material. But a learner can feel exhausted in front of a short headline full of strange words. The reason is that news language has its own rules, and once you know them, it becomes easier.",
+     "Start with topics you already know, such as sport, technology or news from your city, because background knowledge helps understanding even with new words."
+    ]
+   },
+   {
+    "heading": "Reading headlines",
+    "paragraphs": [
+     "A news headline drops many words and uses the present tense for past events: Prime Minister announces new plan. This means the event happened, not that it is happening now. Articles and verbs like is are removed. The infinitive expresses the future: Government to build new hospital.",
+     "Headline words are often short: cut instead of reduce, hit instead of affect, bid instead of attempt. They appear often, so learn them."
+    ]
+   },
+   {
+    "heading": "The structure of a story",
+    "paragraphs": [
+     "The first paragraph answers who, what, when and where, and it summarises the whole story. The rest is detail. If you have little time, read only the headline and the first paragraph, which give you the news. If you want more depth, read on.",
+     "Reading the same story from two different sources also helps. You notice that the facts are similar while the chosen words differ. This is excellent practice for the vocabulary of neutrality and bias: some writers say crowd and others say mob, some say protest and others say riot. Learning these differences makes you a smarter reader in English and in your own language, because you notice how a word affects the impression a story leaves.",
+     "Get to know reported speech, because news is full of phrases like The minister said that... and According to officials... You will notice that the verb often moves back a tense: He said the plan was ready."
+    ]
+   },
+   {
+    "heading": "Repeated news vocabulary",
+    "paragraphs": [
+     "You will meet words like announce, claim, reveal, warn, urge, confirm and deny. Also economy, election, policy, crisis and agreement. Note the difference between claim, which suggests doubt, and state, which is more neutral. These differences affect how neutral a report is.",
+     "To build a habit, choose three news sites suited to your level and make reading one story from each part of a morning routine that takes no more than ten minutes. At the end of each week, review the list of words you noted, and you will find that some appeared two or three times. This natural repetition is the best evidence that those words deserve to be learned, because the language itself tells you what is important.",
+     "Do not try to translate every word. Choose five words per story, the ones that repeat or block understanding. Review them the next day."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Choose one short story a day from a simple learner site, read the headline and first paragraph, then summarise them in one sentence in your own words. After a week try a longer story.",
+     "If you want someone to choose texts at your level and discuss them with you, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "skimming-and-scanning-english-reading": {
+  "title": "Skimming and scanning: two reading skills that save time in English",
+  "description": "Two reading styles that save time: skimming for the general idea and scanning to find a specific piece of information.",
+  "sections": [
+   {
+    "heading": "We do not read every text the same way",
+    "paragraphs": [
+     "In your first language you do not read a price list the way you read a novel. You choose the method automatically. But in English many learners read every text word by word, which tires them, slows them down and makes them lose the idea. The solution is to learn two skills: skimming and scanning.",
+     "This is very useful in exams, in reading long messages at work, and in any situation where you want information quickly."
+    ]
+   },
+   {
+    "heading": "Skimming: the general idea",
+    "paragraphs": [
+     "To skim means to move quickly over a text to understand its topic. Read the title, the first paragraph, the first sentence of each paragraph and the last paragraph. Do not stop at a difficult word. After one or two minutes you should be able to say: the text is about this, and it says that.",
+     "For example, before reading an article on sleep, you can tell from the first sentences that it covers the causes of poor sleep and then some advice. You then read knowing what to expect."
+    ]
+   },
+   {
+    "heading": "Scanning: looking for information",
+    "paragraphs": [
+     "To scan means to move your eyes over a text looking for something specific: a name, a number, a date or a word. Do not read whole sentences. Look for the shape of the word, such as a number or a capital letter at the start of a name. When you find it, read only the sentence around it.",
+     "You can improve speed with a simple exercise: set a timer for one minute and search a whole page for a specific word such as year, price or free. Repeat with different words. You will find that your eye learns to catch the shape of a word without reading what is around it. After two weeks of light daily practice, you will notice that searching an exam text or a long email has become much faster.",
+     "For example, in a train timetable you look for the train to London after ten o'clock. You do not read the whole table. That is scanning."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The first mistake is stopping at every unknown word. If a word is not needed to understand the idea, skip it. The second is pointing at words with a pen, which slows the eye. The third is reading the questions after the text instead of before it. Read the questions first, so you know what you are looking for.",
+     "Do not mix up the two skills. If your aim is to understand the topic, that is skimming. If your aim is a particular piece of information, that is scanning. If you want to understand everything exactly, that is intensive reading, which has its own time."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Take a page from an advertising site or an article, give yourself two minutes to skim it, then write the topic in one sentence. Then choose three questions, such as how much, when and where, and answer them by scanning only.",
+     "To practise exam and work texts with a teacher who gives tips and timing, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "guess-unknown-words-from-context": {
+  "title": "How to guess the meaning of new words from context without a dictionary",
+  "description": "A simple four step method for guessing an unknown word while reading or listening, with examples and warnings.",
+  "sections": [
+   {
+    "heading": "Do not open the dictionary immediately",
+    "paragraphs": [
+     "When you meet a new word while reading, you want to open the dictionary at once. That is fine sometimes, but if you do it with every word, reading becomes slow and tiring, and you lose the idea. It is better to practise guessing first, then check.",
+     "This skill also helps you in speaking, because you will not have a dictionary in a conversation."
+    ]
+   },
+   {
+    "heading": "Step one: the type of word",
+    "paragraphs": [
+     "Ask: is it a noun, a verb, an adjective or an adverb? You can tell from its position. If it comes after the or a, it is probably a noun or an adjective. If it comes after he or they, it is a verb. If it ends in ly, it is often an adverb. This information alone narrows the possibilities a lot.",
+     "For example: The old man walked slowly down the street. Even if you do not know slowly, you will know it describes how he walked."
+    ]
+   },
+   {
+    "heading": "Step two: the surrounding words",
+    "paragraphs": [
+     "Look at the sentence before and after the word. The meaning is often there: The room was so stuffy that we opened all the windows. So you understand that stuffy means full of stale air, because we opened the windows. Sometimes the writer gives a synonym or explanation: Ravenous, or extremely hungry.",
+     "Another source for guessing is examples and lists. If you read Fruits such as mangoes, papayas and guavas, you understand that these are all fruits even if you do not know one of them. If you see like, such as or for example, it signals that what follows is an example explaining what came before. Also pay attention to contrast words like but, however and while, because they tell you the meaning is the opposite of what came before.",
+     "Sometimes the word is the opposite of what came before: He was not frugal; he spent money on everything. So you know it means careful with money."
+    ]
+   },
+   {
+    "heading": "Step three: parts of the word",
+    "paragraphs": [
+     "Learn some prefixes and suffixes: un means not, re means again, pre means before, less means without and ful means full of. So unhappy means not happy, rewrite means write again and hopeless means without hope. These parts repeat in hundreds of words.",
+     "But be careful, because some words look familiar and trick you. Actually means in fact, not currently, and eventually means in the end, not possibly. These are called false friends."
+    ]
+   },
+   {
+    "heading": "Step four: checking",
+    "paragraphs": [
+     "After guessing, check the meaning in a dictionary or with your teacher. Then write the word together with the sentence where you saw it. This way you learn the word in context, which fixes it better than a separate list. Review it after a day and after a week.",
+     "If your guess was wrong, that is fine, because it raises your attention at the point of error. The important thing is to ask yourself: what in the context misled me?"
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Take a paragraph from a text and underline five words you do not know. Guess their meaning in writing using the four steps, then check. Record the number of correct guesses, and you will find it grows over time.",
+     "To practise with a teacher who trains you in smart reading, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-directions-and-public-transport": {
+  "title": "Directions and public transport in English: ask and understand the answer",
+  "description": "Phrases for asking the way, understanding directions, buying tickets and using the metro and buses, with common mistakes and a practice task.",
+  "sections": [
+   {
+    "heading": "Ask politely and clearly",
+    "paragraphs": [
+     "When you are in a new city, what you need most is to ask the way and understand the answer. Start with a polite sentence: Excuse me, could you tell me how to get to the station? or Excuse me, is there a pharmacy near here? Avoid saying Where is the station? in a sharp tone. It is correct but less friendly.",
+     "After asking, listen to the answer carefully, and if you do not understand, say: Sorry, could you say that again, more slowly? This sentence alone saves you in many situations."
+    ]
+   },
+   {
+    "heading": "Understanding directions",
+    "paragraphs": [
+     "Core vocabulary: turn left, turn right, go straight on, take the first street on the left, at the traffic lights, at the roundabout, opposite, next to, behind and between. You will hear: It's about five minutes on foot.",
+     "Remember that British and American speakers differ in some words: the ground floor is the first floor in America, the metro is the underground or the tube in London and the subway in New York, and the pavement in Britain is the sidewalk in America. Do not worry if you hear a word you do not know. Ask: What does that mean? or Could you point to it on the map? Pointing on a map solves most problems.",
+     "Confirm what you understood by repeating it: So I go straight on, then turn left at the lights, right? This gives the speaker a chance to correct you. A common mistake is It is near of here instead of It's near here."
+    ]
+   },
+   {
+    "heading": "Buses, metro and trains",
+    "paragraphs": [
+     "Ask: Which bus goes to the city centre? How often do the trains run? Where do I change? For tickets: A single or a return? A single ticket is one way only, and a return ticket is there and back. In America they say one way and round trip. A platform is where you wait for a train, a stop is a bus stop, and a station is the larger building.",
+     "At the station you will see delayed, cancelled, departure and arrival. Learn them, because they appear on the screens."
+    ]
+   },
+   {
+    "heading": "Taxis and apps",
+    "paragraphs": [
+     "When you get in a taxi, say: To the airport, please. To ask the price: How much will it cost? When you arrive: You can drop me off here. If you use an app you will see pick up point, drop off point and fare. Do not say I want go to. The correct forms are I want to go to or I'd like to go to.",
+     "If you lose your way, say: I think I'm lost. Could you show me where we are on the map? It is a very useful sentence."
+    ]
+   },
+   {
+    "heading": "A practice idea and your next step",
+    "paragraphs": [
+     "Open a map of a city you know and write the route between two points, then read it aloud to a friend who follows it on the map. You can also act out a dialogue between a traveller and a passer-by.",
+     "To practise asking the way with a teacher, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "present-perfect-continuous-english": {
+  "title": "Present perfect continuous: when to say I have been working",
+  "description": "The present perfect continuous explained simply, how it differs from the simple form, common Arabic speaker mistakes and a short practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The present perfect continuous is a tense many learners avoid because it looks long and complicated. The idea is simple, though. We use it to talk about an activity that started in the past and is still going on now, or one that has just stopped and still shows its results.",
+     "For example, I have been studying English for two years means you started two years ago and you are still studying. Another example: You look tired. Have you been working all day? Here we can see the effect of the activity on the person in front of us."
+    ]
+   },
+   {
+    "heading": "How to build the sentence",
+    "paragraphs": [
+     "The pattern is have or has + been + verb with ing. For example, I have been waiting, or She has been living here since 2020. The negative is I haven't been sleeping well, and a question is How long have you been learning English?",
+     "Watch has with he, she and it, and remember that been is always in the middle. Common mistakes are I have studying, where the learner forgets been, and I am studying since morning, where the present continuous is used with since. The correct sentence is I have been studying since morning."
+    ]
+   },
+   {
+    "heading": "For and since: the two key words",
+    "paragraphs": [
+     "We use for with a length of time: for three hours, for a month, for ten years. We use since with a starting point: since 8 o'clock, since Monday, since I was a child. Arabic uses one word for both ideas, so many learners mix them up.",
+     "A quick exercise: complete the sentences with for or since. I have been working here ___ 2022. She has been cooking ___ two hours. The answers are since and for. Then write five more sentences about your own life, because this is the fastest way to fix the rule in your memory."
+    ]
+   },
+   {
+    "heading": "Continuous or simple perfect?",
+    "paragraphs": [
+     "The continuous form focuses on the activity and how long it lasted: I have been reading this book for a week, so I am still reading it. The simple form focuses on the result or the number: I have read three chapters. Compare also She has been painting the room, which suggests she may not have finished, with She has painted the room, which means it is done.",
+     "Some verbs describe a state, not an activity, so we normally do not use them in the continuous form. Examples are know, love and have meaning own. We say I have known him for years, not I have been knowing him."
+    ]
+   },
+   {
+    "heading": "How to practise",
+    "paragraphs": [
+     "Every evening, write three sentences about what you have been doing this week: I have been trying to wake up early. I have been watching a series. I have been learning new words. Then read them aloud.",
+     "Also ask yourself How long questions and answer them: How long have you been using this phone? If you want a teacher who corrects your sentences and trains you to use the tense in speech, not only in rules, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "future-forms-will-going-to-present-continuous": {
+  "title": "Talking about the future: will, going to or present continuous?",
+  "description": "How to choose between will, going to and the present continuous for future plans, with clear examples, common mistakes and a daily practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In Arabic we add a small word or prefix to the verb and move on. English has several ways to talk about the future, and each one gives a slightly different meaning. Choosing the right one is what makes your speech sound natural. The good news is that there are only three main rules to learn.",
+     "We will take them one by one: will, going to and the present continuous. At the end you will find an easy way to choose between them."
+    ]
+   },
+   {
+    "heading": "Will: quick decisions and predictions",
+    "paragraphs": [
+     "We use will when we decide something at the moment of speaking: The phone is ringing. I'll answer it. We also use it for promises and offers: I'll help you with your bags. And for predictions without clear evidence: I think it will rain tomorrow.",
+     "The natural short forms in speech are I'll, he'll and we'll, and the negative is won't. A common mistake is I will to go. The correct form is I will go, because will is a modal verb and is not followed by to."
+    ]
+   },
+   {
+    "heading": "Going to: plans and clear evidence",
+    "paragraphs": [
+     "We use going to for plans we made before the moment of speaking: I'm going to start a new course next month. We also use it when we can see evidence now: Look at those clouds. It's going to rain. In fast speech you will often hear gonna, but write going to in exams and formal messages.",
+     "Compare this. A: We have no milk. B: I'll buy some. That is a quick decision. A little later: I'm going to buy milk on my way home. That is a plan. The difference is subtle and sometimes both are fine, but this idea is enough for most situations."
+    ]
+   },
+   {
+    "heading": "Present continuous for arrangements",
+    "paragraphs": [
+     "When there is an arrangement and a fixed time, we use the present continuous: I'm meeting my teacher at 6 tomorrow. We're flying to Dubai on Friday. The meaning is that it is booked or agreed with other people.",
+     "The present simple is for official timetables that do not change: The train leaves at 9 a.m. The class starts at eight. We do not normally use it for ordinary personal plans."
+    ]
+   },
+   {
+    "heading": "Common mistakes of Arabic speakers",
+    "paragraphs": [
+     "The first mistake is using will after if and when for the future: If it will rain, we will stay home. The correct sentence is If it rains, we will stay home. The second is translating the Arabic future word into every sentence, which makes speech sound heavy. In daily talk, the present continuous or going to is often enough.",
+     "A quick way to choose: is it a decision right now? Use will. Is it an older plan? Going to. Is it an arranged appointment? Present continuous."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Write three sentences about tomorrow: one with will for a prediction, one with going to for a plan and one with the present continuous for an appointment. Then say them aloud.",
+     "If you would like to practise conversation with these forms with a teacher, you can book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "subject-verb-agreement-english": {
+  "title": "Subject-verb agreement: why does everyone forget the s?",
+  "description": "Subject-verb agreement rules with examples, including collective nouns, everyone, either and neither, common mistakes and a simple practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In Arabic the verb changes a lot with the subject, in gender and number: he writes, she writes, they write all look different. In English the change is very small, and that small change is exactly what learners forget. The basic rule: in the present simple, add s to the verb with he, she, it and any single third person subject.",
+     "For example, She works in a bank. They work in a bank. The difference is one letter, but a listener notices the mistake at once."
+    ]
+   },
+   {
+    "heading": "The basic rule and its mistakes",
+    "paragraphs": [
+     "These sentences are correct: My brother lives in Jeddah. The shop opens at nine. The children play outside. Notice that the singular noun takes a verb with s, and the plural noun takes a verb without it. This feels backwards to some learners, because the plural noun ends in s and the verb does not.",
+     "Common mistakes among Arabic speakers are He go to work by bus, which should be He goes, and She don't know, which should be She doesn't know. Remember that the verb after does goes back to its base form: Does he work? not Does he works?",
+     "This applies to has as well: She has a car, not She have a car. In the simple past there is no such difference at all, because we say He worked and They worked in the same form, which is one reason the past tense feels easier."
+    ]
+   },
+   {
+    "heading": "Words that look plural but are singular",
+    "paragraphs": [
+     "The pronouns everyone, someone, nobody and everything are singular in English even though they mean a number of people: Everyone is here. Nobody knows the answer. The same is true of nouns like news and mathematics: The news is good.",
+     "On the other hand, people and police are plural: The people are friendly. The police are coming. Collective nouns such as team, family and class can be singular or plural depending on the meaning, but it is easier at the start to treat them as singular: My team is strong.",
+     "Also look at sentences that begin with There: There is a book on the desk, but There are two books on the desk. The verb follows the noun that comes after it, not the word there."
+    ]
+   },
+   {
+    "heading": "And, or and either",
+    "paragraphs": [
+     "When we join subjects with and, we use the plural: Ahmed and Sara are friends. When we join them with or, either...or or neither...nor, the verb agrees with the noun closest to it: Either my parents or my sister is coming. Neither the teacher nor the students were late.",
+     "In sentences with a phrase in the middle, ignore the phrase: The box of chocolates is on the table. The subject is box, not chocolates. This mistake is very common even among advanced learners."
+    ]
+   },
+   {
+    "heading": "How to get rid of the mistake",
+    "paragraphs": [
+     "When you write, check every sentence with one question: what is the subject, and is it singular or plural? Then look at the verb. In speech you need spoken repetition until the habit becomes automatic. Try describing another person's routine in eight sentences: My father wakes up at six. He drinks tea...",
+     "Write your mistakes in a notebook and review them. If you want a teacher who notices these details while you speak and corrects them kindly, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-word-order-sentence-structure": {
+  "title": "English word order: subject, verb, object and where the rest goes",
+  "description": "How an English sentence is built, where adjectives, adverbs, place and time go, and the word order mistakes Arabic speakers often make.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "An Arabic sentence can begin with a verb or a noun, and we can move parts around quite freely. English word order is almost fixed: subject, then verb, then object. We say Sara reads books, not Reads Sara books.",
+     "This order is the frame that tells the listener who did what to whom, so changing it can change the meaning completely: The dog bit the man is not the same as The man bit the dog."
+    ]
+   },
+   {
+    "heading": "A subject is always needed",
+    "paragraphs": [
+     "In Arabic the pronoun can be dropped because the verb shows it. In English you must say the subject: I like reading. A common mistake is Is raining, when it should be It is raining. In the same way we say There is a problem, not Is a problem.",
+     "Also remember that an Arabic sentence without a verb needs the verb to be in English: The weather is nice. My teacher is kind.",
+     "A related mistake is repeating the subject: My brother he works in Dubai. This habit is carried over from spoken Arabic. The correct sentence is My brother works in Dubai. Read your sentences aloud and listen for any extra pronoun."
+    ]
+   },
+   {
+    "heading": "Adjectives come before the noun",
+    "paragraphs": [
+     "In Arabic the adjective follows the noun. In English it comes before: a big house. The adjective does not change with the number of the noun, so we say two big houses, not two bigs houses. When there are several adjectives, the usual order is opinion, size, age, colour, origin and material, as in a lovely small old red Turkish carpet.",
+     "You do not need to memorise the whole list, but avoid putting the adjective after the noun, as in a house big.",
+     "The adjective also stays before the noun in comparisons: a more expensive phone. In compound nouns the first noun works like an adjective: a school bag means a bag for school, which is the reverse of the Arabic possessive structure."
+    ]
+   },
+   {
+    "heading": "Manner, place and time",
+    "paragraphs": [
+     "In a longer sentence, after the object we usually put manner, then place, then time. For example: She studies hard at home every evening. We often move the time to the start for emphasis: Every evening, she studies hard at home.",
+     "We do not put an adverb between the verb and its direct object. We say I like football very much, not I like very much football. We say She speaks English well, not She speaks well English."
+    ]
+   },
+   {
+    "heading": "Questions and negatives",
+    "paragraphs": [
+     "In a question the auxiliary verb comes before the subject: Do you like tea? Where does he live? In embedded questions we go back to normal order: Can you tell me where he lives? not where does he live.",
+     "Exercise: put the words in order: school / goes / to / she / by bus / every day. The answer is She goes to school by bus every day. If you want to build longer sentences with confidence and a teacher who corrects the order immediately, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "zero-article-no-article-english": {
+  "title": "When to use no article at all: the zero article in English",
+  "description": "When to drop a and the completely: general plurals, uncountable nouns, places and institutions, with common Arabic speaker mistakes and a practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Most explanations of articles talk about a, an and the, but Arabic-speaking learners make many mistakes with the fourth option: no article at all. We call it the zero article. Arabic has the definite al, so learners tend to put the in almost every place and say The life is difficult or I love the music.",
+     "The general rule is simple: when we talk about something in general, whether it is a plural or an uncountable noun, we do not use an article."
+    ]
+   },
+   {
+    "heading": "Talking in general",
+    "paragraphs": [
+     "Compare Music is important, which means music in general, with The music at the party was loud, which means a specific music. In the same way Dogs are loyal means dogs in general, while The dogs next door bark at night means particular dogs.",
+     "This applies to abstract nouns such as love, time and health, to materials such as water and gold, and to food: I like coffee. Life is short. Education is the key to success. Notice that the last sentence uses the with key because it is one specific thing.",
+     "A useful trick is to ask yourself whether you could say some before the noun. If yes, the noun is general and does not need the. Teachers are patient means teachers in general, but The teachers in my school are patient points to specific teachers."
+    ]
+   },
+   {
+    "heading": "Places and institutions with no article",
+    "paragraphs": [
+     "We say go to school, go to work, go to bed and go to university when we mean the main purpose of the place: to study, to work or to sleep. If we mean the building itself, we use the: I went to the school to meet the headmaster.",
+     "We also say in hospital, meaning as a patient, and at home, and by car, by bus and by train when we talk about transport. Meals follow the same pattern: have breakfast, have lunch."
+    ]
+   },
+   {
+    "heading": "Names, days and languages",
+    "paragraphs": [
+     "We do not use an article before most countries and cities: Egypt, Cairo, Saudi Arabia. But we say the United States, the United Arab Emirates and the Netherlands because they are plural names or unions. We do not use an article before languages: I speak Arabic and English. Nor before days and months: on Monday, in March.",
+     "Common mistakes are I study the English, which should be I study English, and Next year I will travel to the Turkey, which should be to Turkey.",
+     "Notice also mountains, lakes and islands: Mount Everest and Lake Victoria have no article, but the Alps, the Nile and the Red Sea do. Do not try to memorise everything. Read many examples until your ear gets used to them."
+    ]
+   },
+   {
+    "heading": "A way to check yourself",
+    "paragraphs": [
+     "Before you add the, ask: am I talking about something specific that the listener already knows? If not, you probably need no article. Then write five general sentences about things you like: I love tea. Honesty is important. Cars are expensive.",
+     "If you want to test your understanding with a teacher who catches these small mistakes while you speak, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "much-many-few-little-quantifiers": {
+  "title": "Much, many, few, little and a lot of: how to talk about quantity",
+  "description": "Quantifiers in English explained: much, many, some, any, few and little, the difference between few and a few, common mistakes and practice.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "We use quantifiers to say how much of something we have. In Arabic we say a word meaning a lot or a little for almost everything. In English the word changes depending on the type of noun: countable or uncountable. That is the key to the whole topic.",
+     "A countable noun is something we can count: books, students, apples. An uncountable noun is something we do not count directly: water, money, information, advice."
+    ]
+   },
+   {
+    "heading": "Many and much",
+    "paragraphs": [
+     "We use many with plural countable nouns: How many books do you have? We use much with uncountable nouns: How much water do you drink? In positive sentences we prefer a lot of with both types: I have a lot of friends. She drinks a lot of water. Much and many sound formal in positive sentences.",
+     "In negatives and questions much and many are natural: I don't have much time. Do you have many students? A common mistake is I have many money. The correct forms are I have a lot of money, or much money in a negative sentence only.",
+     "There are other useful words too, such as plenty of, enough and lots of: We have plenty of time. Do you have enough chairs? Enough comes before a noun but after an adjective: enough money and good enough."
+    ]
+   },
+   {
+    "heading": "Few, a few, little and a little",
+    "paragraphs": [
+     "Few goes with countable nouns and little with uncountable ones. But the meaning changes a lot with or without a. A few friends means some friends, which is positive. Few friends means not enough friends, which is negative. In the same way, I have a little time means I have some time, and I have little time means my time is very limited.",
+     "Compare these: She has a few good ideas. We have little hope. The positive or negative feeling comes from the presence of a."
+    ]
+   },
+   {
+    "heading": "Some, any and no",
+    "paragraphs": [
+     "We use some in positive sentences: I have some questions. We use any in negatives and questions: I don't have any questions. Do you have any questions? We use some in questions when we offer or request something: Would you like some tea?",
+     "No gives a negative meaning without not: I have no time, which is the same as I don't have any time.",
+     "After some and any we can use either plural or uncountable nouns: some books and some water. Any can also be used in positive sentences to mean it does not matter which: You can choose any book you like."
+    ]
+   },
+   {
+    "heading": "Mistakes and a task",
+    "paragraphs": [
+     "Common mistakes include There are many informations, which should be There is a lot of information because information is uncountable. Another is much people, which should be many people.",
+     "Task: look around your kitchen and write five sentences: There is a lot of rice. There are only a few eggs. There isn't much milk. Read them aloud. If you want live practice with these words and direct correction, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "tag-questions-english": {
+  "title": "Tag questions in English: isn't it, don't you and the rest",
+  "description": "How to form tag questions, when the voice goes up or down, common mistakes of Arabic speakers, and short conversation exercises.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Tag questions are short questions we add at the end of a sentence, such as It's cold today, isn't it? We use them to confirm information or to start a friendly conversation. You hear them all the time in films and everyday talk, so learning them helps both your listening and your natural speaking.",
+     "They are similar to the Arabic habit of adding a word meaning right? or isn't that so? at the end of a sentence, but English has a precise rule."
+    ]
+   },
+   {
+    "heading": "The rule: the opposite of the sentence",
+    "paragraphs": [
+     "If the sentence is positive, the tag is negative. If the sentence is negative, the tag is positive. For example: You like coffee, don't you? You don't like coffee, do you? She is a teacher, isn't she? They aren't here, are they?",
+     "We then use the same auxiliary verb that is in the sentence, with the matching pronoun. If there is no auxiliary we use do, does or did: He works here, doesn't he? You finished the report, didn't you?",
+     "Some useful everyday examples: You haven't eaten yet, have you? He can swim, can't he? They will come, won't they? Notice that will gives won't and can gives can't, which are irregular short forms."
+    ]
+   },
+   {
+    "heading": "Special cases",
+    "paragraphs": [
+     "With I am we say I'm late, aren't I? not amn't I. With Let's we say Let's go, shall we? After an order we say Close the door, will you? With There is we say There is a problem, isn't there?",
+     "If the sentence has a negative word such as never, nobody or hardly, the tag is positive: He never calls, does he? Nobody came, did they?",
+     "In friendly talk with foreigners, tag questions work like a bridge: The food here is great, isn't it? This sentence invites the other person to reply and is easier than starting with a direct question about their life."
+    ]
+   },
+   {
+    "heading": "Intonation: a real question or a confirmation?",
+    "paragraphs": [
+     "If your voice goes up on the tag, you are really asking because you do not know the answer: You're coming tonight, aren't you? If your voice goes down, you are only waiting for agreement: Nice weather, isn't it?",
+     "This melody matters more than the rule itself, because the listener understands your intention from it. Watch a series in English and count how many tags you hear in one episode.",
+     "In writing we rarely need tag questions, because they are mainly a speaking style. Use them in conversation and informal messages, and avoid them in academic essays."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "A common mistake is using isn't it for every sentence, as some learners do: You like tea, isn't it? The correct tag is don't you. Others forget to reverse the polarity: He is tired, is he? That changes the meaning and sounds doubtful.",
+     "Practise by writing ten sentences about your family or your work, then add a tag to each one. If you want to use them in a real conversation with a teacher who listens to your intonation, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "wish-and-if-only-english": {
+  "title": "Wish and if only: talking about wishes and regrets in English",
+  "description": "Wish and if only for the present, past and future, with were, would and could, plus examples, common mistakes and a quick practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In Arabic we use words meaning I wish and if only to express a wish or a regret. English uses wish and if only too, but the verb after them changes form in a way that confuses learners: we use a tense one step further back than the time we mean.",
+     "So the present becomes a past form, and the past becomes the past perfect. This makes the rule feel strange, but it is quite regular."
+    ]
+   },
+   {
+    "heading": "Wishes about the present",
+    "paragraphs": [
+     "We want the present to be different, so we use the past simple: I wish I had a bigger house. I wish I spoke better English. If only I knew the answer. The meaning is that reality is not like that now.",
+     "With the verb be we normally use were for all pronouns: I wish I were taller. If only he were here. In daily speech many people accept was, but were is better in writing and exams.",
+     "There is a difference in strength. If only is stronger and more emotional than wish, and in writing it often comes with an exclamation mark: If only I had more time! You will also find it in songs and poems."
+    ]
+   },
+   {
+    "heading": "Regrets about the past",
+    "paragraphs": [
+     "To express regret about something that happened or did not happen, we use the past perfect: I wish I had studied harder. If only I had listened to my teacher. This means I did not study enough and I did not listen.",
+     "In the same way, I wish I hadn't said that means I said something I should not have said. Remember that this kind of wish cannot come true, because the past cannot change."
+    ]
+   },
+   {
+    "heading": "Wish with would and could",
+    "paragraphs": [
+     "We use wish + would when a behaviour annoys us and we want it to change: I wish you would stop talking during the lesson. I wish it would stop raining. We usually do not use would about ourselves, so we do not say I wish I would. We say I wish I could.",
+     "Wish with could expresses ability: I wish I could play the piano. Do not mix wish with hope. We say I hope you pass the exam, because passing is possible. I wish you passed does not fit here.",
+     "If you are talking about something you want to happen in the future and it can really happen, use hope, not wish: I hope the weather is nice tomorrow. Wish is for unreal or impossible situations."
+    ]
+   },
+   {
+    "heading": "Common mistakes and practice",
+    "paragraphs": [
+     "A common mistake is I wish I have more time, which should be I wish I had more time. Another is I wish I will go, which should be I wish I could go or I hope I will go. If you have a simple wish, write it in all three forms.",
+     "Task: write three sentences, one wish about the present, one regret about the past and one complaint with would. Then say them aloud. If you want to talk about your feelings in English with confidence, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "causative-have-get-something-done": {
+  "title": "Have something done, get something done: when others do it",
+  "description": "The causative in English explained: have your hair cut, get the car repaired, with patterns, examples and common mistakes of Arabic speakers.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "When we say I cut my hair, it means I cut it myself. But in real life we usually go to the barber, so we say I had my hair cut or I got my hair cut. This is the causative, and it shows that another person did something for us or on our behalf.",
+     "This structure is very useful in daily life: when talking about repairs, services, the doctor and the restaurant."
+    ]
+   },
+   {
+    "heading": "The basic pattern",
+    "paragraphs": [
+     "The pattern is have or get + object + past participle. Examples: I have my car washed every Friday. She had her phone repaired yesterday. We are going to have the house painted. He got his passport renewed last month.",
+     "Get is less formal than have and is very common in speech. In questions we say: Where do you have your hair cut? How often do you get your car serviced?",
+     "Only the form of have changes with the tense: I will have it delivered. She is having her kitchen redesigned. They have had the windows replaced. Notice that the past participle stays the same in every tense."
+    ]
+   },
+   {
+    "heading": "Why learners make mistakes",
+    "paragraphs": [
+     "The first mistake is using the base verb instead of the past participle. I had my hair cut is correct, but I had my hair cutting or I had cut my hair changes the meaning. The second mistake is forgetting the object: I had cut in that sentence means something completely different.",
+     "Compare I repaired my bike, which means I fixed it myself, with I had my bike repaired, which means I paid someone to fix it. The difference in meaning is big.",
+     "Word order is another source of mistakes: I had repaired my car, or I had my repaired car. The correct order is have + the thing + past participle, straight away: I had my car repaired."
+    ]
+   },
+   {
+    "heading": "Have someone do something",
+    "paragraphs": [
+     "There is another pattern in which we name the person who did the action: I had the mechanic check the brakes. She got her brother to help her. After have we use the base verb, and after get we use to.",
+     "This pattern is stronger in meaning because we mention the person. Use it when the person is important in the sentence.",
+     "Everyday examples include I need to get my hair done, We had the carpet cleaned and She is having her teeth checked. Make a list of services you use every month and turn them into sentences with this structure."
+    ]
+   },
+   {
+    "heading": "Another use: things that happen to us",
+    "paragraphs": [
+     "The same structure is also used for bad things that happen to us without our wish: He had his wallet stolen. She had her car broken into. Here we are not asking anyone to do anything. We are talking about something that happened to us.",
+     "Task: write five sentences about services you need this month: I need to have my laptop fixed. I'm going to get my eyes tested. If you want to practise these sentences in a short conversation with a teacher, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "inversion-never-have-i-english": {
+  "title": "Inversion in English: Never have I seen and Rarely do we",
+  "description": "When to reverse subject and verb for emphasis or a formal style: never, rarely, only when, no sooner, with examples and a short practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "We learn that an English sentence starts with the subject and then the verb. In some cases, though, we reverse the order and put the auxiliary verb before the subject, like in a question, but without asking anything. This is called inversion. We use it for emphasis or to give writing a literary and formal tone, and it appears often in essays and advanced exams such as IELTS.",
+     "For example, I have never seen such a beautiful city becomes Never have I seen such a beautiful city with inversion. The meaning is the same, but the second one is stronger."
+    ]
+   },
+   {
+    "heading": "Negative words at the start",
+    "paragraphs": [
+     "When a sentence begins with a negative or almost negative word such as never, rarely, seldom, hardly, scarcely or little, we invert. Examples: Rarely do we eat out. Seldom does he complain. Never had she felt so nervous.",
+     "Notice that when there is no auxiliary in the sentence we add do, does or did. We rarely eat out becomes Rarely do we eat out, and the verb goes back to the base form. We do not say Rarely do we eats out.",
+     "There are other expressions too, such as not until, under no circumstances and in no way: Not until yesterday did I read the message. Under no circumstances should you share your password. These sentences sound strong and firm, which suits warnings and rules."
+    ]
+   },
+   {
+    "heading": "No sooner, hardly and only",
+    "paragraphs": [
+     "Some famous patterns are No sooner had I arrived than it started to rain and Hardly had she sat down when the phone rang. Here we use the past perfect after no sooner and hardly, with than after the first and when after the second.",
+     "We also invert after only: Only then did I understand the problem. Only after the meeting did he call me. Not only did she win, but she also broke the record. We do not invert when only sits inside the sentence: She only wanted to help."
+    ]
+   },
+   {
+    "heading": "Other patterns",
+    "paragraphs": [
+     "There is also inversion in formal conditions: Had I known, I would have called, which means If I had known. In the same way, Should you need help, please call me means If you need help, and Were I you, I would apologise means If I were you.",
+     "These are elegant patterns for formal letters. We also use inversion with so and neither: She is tired and so am I. He doesn't like coffee and neither do I."
+    ]
+   },
+   {
+    "heading": "How to use it without overdoing it",
+    "paragraphs": [
+     "Do not use inversion in every sentence. One or two examples in an essay or formal letter are enough to give the text strength. In daily speech it sounds artificial, except in common cases such as so am I and neither do I.",
+     "Exercise: rewrite these sentences. I have rarely felt so happy. He not only sings but also dances. Then write three sentences about an experience you have had. If you want to prepare for academic writing or an exam, book a free trial lesson with Voca.",
+     "A common mistake is to move the main verb instead of the auxiliary: Never saw I such a thing. This sounds like old English or poetry and is not used today. The correct forms are Never have I seen such a thing or Never did I see such a thing."
+    ]
+   }
+  ]
+ },
+ "determiners-this-that-each-every-all": {
+  "title": "Determiners in English: this, that, each, every, all and both",
+  "description": "The difference between this, that, each, every, all, both and whole, with examples that fix common mistakes and a simple practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Determiners are words that come before a noun and tell us which thing or how much of it we mean. The most famous are a and the, but there is another group that deserves your time: this, that, these and those, each and every, all, both and whole, another and other.",
+     "These words are small, but they change the meaning and the grammar around them. Many Arabic-speaking learners make mistakes with them, because Arabic expresses these ideas with different words and in a different way."
+    ]
+   },
+   {
+    "heading": "This, that, these and those",
+    "paragraphs": [
+     "This and these are for things that are near in place or time: this book, these books. That and those are for things that are far: that car, those cars. We use this for the current time: this morning, this week, this year.",
+     "A common mistake is mixing this with a plural noun: this books should be these books. Pronunciation matters here too: this is short, while these is long.",
+     "On the phone we say This is Sara to introduce ourselves, and Who is that? to ask who is calling. This is a special use that does not match Arabic, so learn it as it is."
+    ]
+   },
+   {
+    "heading": "Each and every",
+    "paragraphs": [
+     "Both mean every one and are followed by a singular noun and a singular verb: Each student has a book. Every student has a book. The difference is that each focuses on individuals one by one, while every looks at the whole group. We use every with time: every day, every week.",
+     "We do not say every students or each of the student. The correct forms are each of the students and every one of the students. Notice that in careful English the verb after each of is singular.",
+     "Notice the compounds of every: everyone, everything and everybody are all singular. Everyone is ready. We do not say Everyone are ready. Many learners make this mistake because the meaning feels plural."
+    ]
+   },
+   {
+    "heading": "All, whole and both",
+    "paragraphs": [
+     "All goes with plural or uncountable nouns: all the students, all the time, all day. Whole goes with a singular countable noun and comes after the article: the whole day, the whole class. So we can say I studied all day or I studied the whole day.",
+     "Both is only for two: both parents, both of them. For three or more we use all. A common mistake is all the two, which should be both."
+    ]
+   },
+   {
+    "heading": "Another, other and the other",
+    "paragraphs": [
+     "Another means one more: Would you like another cup of tea? Other goes with plurals: other people, other ideas. The other means the second one of two: One is red, the other is blue.",
+     "We do not say anothers or others students. The correct form is other students. Task: write five sentences using each word once. If you want to be sure you use them correctly, book a free trial lesson with Voca.",
+     "Remember also either and neither: Either answer is correct means any one of the two answers, and Neither answer is correct means none of them is. Both are used with a singular noun when they are determiners."
+    ]
+   }
+  ]
+ },
+ "adverbs-in-english-position-and-use": {
+  "title": "Adverbs in English: where do always, quickly and very go?",
+  "description": "Types of adverbs and where they go in a sentence: frequency, manner and degree, the difference between hard and hardly, mistakes and practice.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "An adverb is a word that describes a verb, an adjective or another adverb. We say She speaks slowly, where slowly describes the verb. We say very tired, where very describes the adjective. Many adverbs end in ly, but not all of them do.",
+     "For Arabic-speaking learners the problem is usually position: where do I put the adverb in the sentence? The place changes depending on the type of adverb."
+    ]
+   },
+   {
+    "heading": "Adverbs of frequency",
+    "paragraphs": [
+     "Always, usually, often, sometimes, rarely and never go before the main verb and after be: I always drink tea. She is usually late. They never eat meat. With an auxiliary verb they go after it: I have never been to Japan. He doesn't often call.",
+     "Sometimes can also go at the start or the end of the sentence: Sometimes I walk to work. A typical mistake is I drink always tea. The correct sentence is I always drink tea.",
+     "With frequency adverbs we can use always with the present continuous to complain: He is always losing his keys. This is a very common use that surprises learners, because it expresses annoyance rather than a good habit."
+    ]
+   },
+   {
+    "heading": "Adverbs of manner",
+    "paragraphs": [
+     "Slowly, carefully and well usually come after the verb or after the object: She speaks clearly. He drives carefully. We do not separate the verb from its object: I like pizza very much, not I like very much pizza.",
+     "An important exception: good is an adjective and well is an adverb. We say He is a good player and He plays well. We do not say He plays good. Fast and hard have the same form as adjective and adverb: He works hard. It is a hard job.",
+     "In the same way, we do not put time and place adverbs between the verb and the object: She visited her grandmother yesterday, not She visited yesterday her grandmother. Remember that in English the object usually stays close to the verb."
+    ]
+   },
+   {
+    "heading": "Adverbs of degree and hardly",
+    "paragraphs": [
+     "Very, quite, really, extremely, too and enough make an adjective stronger or weaker. Very and really come before the adjective: very interesting. But enough comes after it: old enough. Too has a negative meaning: too expensive means more than is acceptable.",
+     "Be careful with hard and hardly. He worked hard means he made a big effort, but He hardly worked means he almost did not work. In the same way, I arrived late is different from I haven't seen him lately.",
+     "Fairly, pretty and quite give a medium meaning: The film was quite good, which means reasonably good. Extreme adjectives such as amazing and terrible need different adverbs: absolutely amazing, not very amazing."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Write about your day using five different adverbs: I usually wake up early. I quickly drink my coffee. I am always busy in the morning. Then check the position of each adverb.",
+     "If you want a teacher who listens to your sentences while you speak and shows you the position of adverbs immediately, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "past-perfect-and-past-continuous-english": {
+  "title": "Past perfect and past continuous: how to tell a story in English",
+  "description": "When to use the past perfect and past continuous when telling a story, with linking words, examples, mistakes of Arabic speakers and practice.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "When we tell a story in English, the past simple is not enough. We need two more tenses: the past continuous to describe what was happening, and the past perfect for something that happened before another event in the past. Knowing them makes your stories clearer and richer.",
+     "Imagine this sentence: When I arrived, the film had started. It has two events: my arrival, and the start of the film, which came before."
+    ]
+   },
+   {
+    "heading": "Past continuous: background and interrupted action",
+    "paragraphs": [
+     "The pattern is was or were + verb with ing. We use it to describe an activity in progress at a specific time in the past: At 8 o'clock I was studying. It also describes the background of a story: It was raining and people were running.",
+     "We use it together with the past simple when a short event interrupts a long activity: I was walking home when I saw an accident. The long action is continuous and the short one is simple. We often use while with the continuous and when with the simple.",
+     "We can use the past continuous for two simultaneous events: While I was cooking, my sister was doing her homework. Here we describe a whole scene, which makes a story livelier than a list of events one after another."
+    ]
+   },
+   {
+    "heading": "Past perfect: what happened earlier",
+    "paragraphs": [
+     "The pattern is had + past participle. We use it to show that one event happened before another in the past: She had already left when I called. By the time we arrived, they had eaten. Words such as already, just, before and by the time help us.",
+     "In short forms we say I'd finished and he'd left, but be careful because 'd can mean would or had. The context shows which one is meant.",
+     "The past perfect is not needed when the order is clear from the words: After I finished work, I went home. But when there is no linking word, the past perfect shows the order: I went home. I had finished my work."
+    ]
+   },
+   {
+    "heading": "Putting the tenses together",
+    "paragraphs": [
+     "Here is a short story: Yesterday I was walking to the station when I realised I had forgotten my wallet. I went back home, but it was too late. The train had already gone. In three sentences there are three tenses, and each one does its own job.",
+     "A common mistake is to use the past simple for everything: When I arrived, the film started. This means the film started after I arrived, not before. The difference in meaning is big.",
+     "A useful idea is to let the past perfect explain a reason: I was late because I had missed the bus. Here the past perfect answers the question why, which is an important function in exams."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Write a story of five sentences about a day in the past, and use the past simple, the past continuous and the past perfect at least once each. Then read it aloud twice.",
+     "If you want to tell your stories in English to a teacher who corrects the tenses and suggests new linking phrases, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "english-vowel-sounds-arabic-speakers": {
+  "title": "English vowel sounds for Arabic speakers: ship, sheep, bad and bed",
+  "description": "Why English vowels are hard for Arabic speakers, how to tell short from long sounds, with word pairs and pronunciation exercises.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Arabic has only three short and three long vowels. English has more than twenty vowel sounds, single and double, depending on the accent. This is why Arabic-speaking learners find it hard to hear the difference between similar words, and to pronounce them.",
+     "The good news is that a small number of pairs cause most of the problems. If you practise them, both your pronunciation and your understanding of conversation will improve."
+    ]
+   },
+   {
+    "heading": "Short and long: ship and sheep",
+    "paragraphs": [
+     "The difference between ship and sheep is not only length but also the quality of the sound. The first is short and relaxed, the second is longer and the lips are more spread. Other pairs are live and leave, full and fool, it and eat.",
+     "If you say I will leave here when you mean live here, the listener may understand something else. Make the long sound clearly long, and the short sound short and relaxed.",
+     "Spelling does not help much either. The letters ee and ea give almost the same long sound in meet and meat, while oo gives two different sounds in food and book. So rely on listening, not on the look of the word."
+    ]
+   },
+   {
+    "heading": "Bad, bed and bud",
+    "paragraphs": [
+     "Many Arabic speakers pronounce bad and bed with the same sound. The vowel in bad needs a more open mouth, almost as if you are smiling and dropping your jaw. The vowel in bed is in the middle. The vowel in bud is a short sound from the centre of the mouth, like the one in cup and bus.",
+     "Try these pairs aloud: man and men, pan and pen, cat and cut. Record your voice and listen to see whether you can hear a difference.",
+     "Another pronunciation mistake is adding a vowel before or between consonants, so that school sounds like es-kool or street like is-treet. Try to say the whole group of consonants at once with no extra vowel."
+    ]
+   },
+   {
+    "heading": "The weak sound: schwa",
+    "paragraphs": [
+     "The most common vowel in English is the schwa, a weak and relaxed sound like the first a in about and the final er in teacher. It appears in unstressed syllables. Knowing this sound improves your rhythm, because English does not pronounce every syllable with the same force.",
+     "For example, banana is said like bəNAna. In a sentence, a cup of tea sounds like ə cup əv tea. If you pronounce every letter strongly, your speech sounds heavy."
+    ]
+   },
+   {
+    "heading": "How to practise",
+    "paragraphs": [
+     "Choose one pair each week, write five sentences that contain both words, and read them three times a day. Use an online dictionary with audio to hear the correct pronunciation and compare it with yours.",
+     "If you want a teacher who hears the difference precisely and trains you to move your mouth and lips, book a free trial lesson with Voca.",
+     "Watch your mouth in a mirror: smile for the long ee sound and round your lips for the oo sound. These small movements change the sound clearly, and with time they become automatic."
+    ]
+   }
+  ]
+ },
+ "th-sound-english-pronunciation": {
+  "title": "The English th sound: how to say think and this without s or z",
+  "description": "How to pronounce the voiceless and voiced th, the common Arabic speaker mix-ups with s, t, d and z, with practice words and daily steps.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The th sound is one of the sounds learners ask about most. It is actually two sounds: a voiceless one in words like think, three and mouth, and a voiced one in this, that and mother. Luckily Arabic has two very similar sounds, so these are not strange to an Arabic speaker's tongue.",
+     "The problem is that many Arabic speakers, especially in some dialects, change the sound in fast speech into s, t, z or d, so think sounds like sink or tink, and this sounds like zis or dis.",
+     "In some dialects the Arabic th letter is pronounced as t or s in daily speech, and this habit moves into English without us noticing. The first step is to hear the difference between your pronunciation and a native speaker's, because hearing comes before speaking."
+    ]
+   },
+   {
+    "heading": "How is the sound made?",
+    "paragraphs": [
+     "Put the tip of your tongue gently between your upper and lower teeth and let the air out. If your vocal cords do not vibrate, it is the voiceless sound, as in think. If they vibrate, it is the voiced sound, as in this. Put your hand on your throat to feel the difference.",
+     "Do not bite your tongue hard and do not push it far out. A light touch is enough. If you already pronounce the Arabic letters with these sounds correctly in standard Arabic, use the same pronunciation.",
+     "Remember that very common words contain the voiced sound, such as the, then, they and there. Because they appear so often, mastering them changes the listener's impression of all your speech in a short time."
+    ]
+   },
+   {
+    "heading": "Common mistakes and their effect",
+    "paragraphs": [
+     "Mixing th with s can change the meaning: I think so becomes I sink so, three becomes tree, and thanks becomes tanks. Mixing the voiced sound rarely changes the meaning, but it clearly shows in your accent.",
+     "Watch the difficult places: numbers and dates such as thirteen, thirty and the third, and plural words like months and clothes, where th meets s and the cluster is hard to say.",
+     "A useful tip is to start very slowly and then speed up gradually. Many people pronounce the sound correctly in a single word and then return to the old habit in a full sentence. Speed is the real test."
+    ]
+   },
+   {
+    "heading": "Words and sentences to practise",
+    "paragraphs": [
+     "Start with single words: think, thank, three, thing, both, with, this, that, brother, mother. Then move on to sentences: I think that this is the third thing. Thank you for the thing that you gave me.",
+     "Try similar pairs too: thin and sin, three and tree, mouth and mouse, thank and sank. Record yourself and listen back.",
+     "If you study with friends, turn it into a game: each person reads a sentence with five th words while the others count the mistakes in a friendly way. Laughing reduces stress and speeds up learning."
+    ]
+   },
+   {
+    "heading": "A short daily routine",
+    "paragraphs": [
+     "Give three minutes a day in front of a mirror and watch whether the tip of your tongue shows between your teeth. After two weeks you will notice that it feels easier. Do not wait for perfection, because clarity is enough.",
+     "If you want a teacher who watches your pronunciation and corrects your tongue position directly, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "p-and-b-sounds-english": {
+  "title": "P and B in English: why does pen sound like ben?",
+  "description": "Arabic has no p sound, so how do you say it and tell it apart from b? Exercises with word pairs and the light puff of air.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "One of the best known pronunciation problems for Arabic speakers is mixing p and b. The reason is simple: standard Arabic has no p sound, so we automatically replace it with b. Pen becomes ben, park becomes bark and people becomes beeple.",
+     "Sometimes this is not a big problem because the context makes the meaning clear. But some words can change meaning, such as pack and back, pay and bay, pig and big.",
+     "It also helps to know that some Arabic speakers already say p in borrowed words such as pizza and park, and many people in Egypt say foreign words with b. But it is not a native sound, so it needs awareness and practice."
+    ]
+   },
+   {
+    "heading": "What is the real difference?",
+    "paragraphs": [
+     "P and b are made with the same lip position: we close the lips and then open them suddenly. The difference is that b is voiced, so the vocal cords vibrate, while p is voiceless, so they do not, and at the start of a word it comes with a small puff of air called aspiration.",
+     "Try this experiment: hold a small piece of paper in front of your mouth and say pen. The paper should move. Then say ben, and it should hardly move.",
+     "In the middle and at the end of words things are a little different, and the length of the vowel before the consonant helps too: the vowel in cab is slightly longer than in cap. These details help advanced learners, while beginners can focus on the difference at the start of words."
+    ]
+   },
+   {
+    "heading": "How to say p",
+    "paragraphs": [
+     "Close your lips, do not vibrate your throat, then open them with a puff of air. Put your hand on your throat to check that it does not vibrate. Start with words that begin with p: pen, pizza, park, paper, people, put.",
+     "Then try p at the end of a word: cup, stop, help. Here there is no strong puff, but you must close the lips clearly.",
+     "You can train the sound with whispering: say pa pa pa in a whisper, then ba ba ba in a normal voice. This teaches you the difference between voiceless and voiced clearly."
+    ]
+   },
+   {
+    "heading": "Pairs to practise",
+    "paragraphs": [
+     "Pat and bat, peach and beach, pull and bull, cap and cab, rope and robe. Read them aloud and slowly. Then put them in sentences: The pig is big. Please put the paper in the bag.",
+     "Also try a slightly harder one: Peter Piper picked a peck of pickled peppers. Say it slowly first, then faster.",
+     "Write a list of the words you use every day that contain p: please, people, problem, phone, price, paper. You will find there are many, so the practice is worth it."
+    ]
+   },
+   {
+    "heading": "How will you know you improved?",
+    "paragraphs": [
+     "Record yourself reading ten words with p, and listen again after a week. Ask a friend who speaks English to tell you which word they heard. If they understand all the words, you are on the right path.",
+     "If you want a teacher who listens and corrects the sound on the spot, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "r-and-l-sounds-english": {
+  "title": "The English R and L sounds: how to tell right from light",
+  "description": "How to say the English r and l away from the rolled Arabic r, where to place your tongue, with word pairs and daily exercises.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The Arabic r is a rolled sound, in which the tip of the tongue taps the gum once or twice. The English r is a completely different sound: the tongue rises toward the back and touches nothing, and the sound comes out smoothly. This is why the English r feels strange to an Arabic speaker's tongue.",
+     "On the other hand, the English l has two forms: a clear one at the start of a word, as in light, and a darker, heavier one at the end, as in ball and milk.",
+     "Improvement here does not need a long time once you understand the tongue position. Many learners get the English r in a few weeks if they practise a few minutes every day."
+    ]
+   },
+   {
+    "heading": "How to say r",
+    "paragraphs": [
+     "Raise the tip of your tongue toward the roof of your mouth, but do not touch it. Round your lips lightly, as if you are saying a soft oo. Then let the sound out without tapping. Examples: red, right, room, around. If you tap the tongue, it sounds like the Arabic r.",
+     "At the end of a word, American English pronounces the r as in car and for. In British English it usually disappears, and car sounds like ca.",
+     "If you find it difficult, start from a similar sound: say w and then move your tongue slightly back. Teachers use this trick because the lip shape is similar in both sounds."
+    ]
+   },
+   {
+    "heading": "How to say l",
+    "paragraphs": [
+     "Put the tip of your tongue on the gum just behind your upper teeth and let the sound out. In light the sound is clear. In ball the back of the tongue rises a little, so the sound becomes heavier.",
+     "The difference between r and l is big in meaning: right and light, read and lead, arrive and alive. Let the tongue touch the gum for l, and touch nothing for r."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "Some learners pronounce r like the rolled Arabic r, and the word sounds foreign. Others replace r with l and say lice instead of rice. This can happen especially at speed.",
+     "There is also the problem of clusters: problem, library, world, girl. Read them slowly, then fast. In world, r then l then d come together, which is one of the hardest clusters.",
+     "A helpful tip is to hear the difference before you say it: play a pair of words and write down which one you heard. If you make mistakes in hearing, you will make mistakes in speaking, and if you hear well, your sound improves naturally."
+    ]
+   },
+   {
+    "heading": "A weekly exercise",
+    "paragraphs": [
+     "Choose five pairs: right and light, rock and lock, grow and glow, crowd and cloud, fry and fly. Read them three times every day. At the end of the week record yourself and compare it with a native speaker's recording in a dictionary.",
+     "If you want a teacher who shows you the tongue position and corrects your sounds, book a free trial lesson with Voca.",
+     "Remember that the goal is not to lose your accent, because every speaker has one. The goal is that everyone understands you easily, and that you can hear the difference between words in a real conversation."
+    ]
+   }
+  ]
+ },
+ "connected-speech-linking-english": {
+  "title": "Connected speech in English: why you cannot understand native speakers",
+  "description": "How words join and shorten in fast speech: linking, dropping and changing sounds, with examples like gonna and wanna and listening exercises.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Many learners understand written English and read it easily, but they get lost when native speakers talk fast. The reason is often connected speech. In fast speech we do not pronounce each word alone. Words stick together and their sounds change.",
+     "The phrase What do you want to do? is sometimes heard as Whaddya wanna do. An ear that has not been trained does not know it is the same phrase.",
+     "This is not special to English, because Arabic also changes in fast speech and in dialects, so you already know the idea from your own language. What is new is learning the specific English patterns."
+    ]
+   },
+   {
+    "heading": "Linking a consonant to a vowel",
+    "paragraphs": [
+     "When a word ends with a consonant sound and the next one begins with a vowel, the two sounds join: pick it up sounds like pi-ki-tup, an apple sounds like a-napple, and check in sounds like che-kin.",
+     "This means word boundaries do not appear in speech the way they do in writing. So do not try to hear each word alone. Listen to the whole phrase.",
+     "Try it yourself: say turn off the light quickly, and you will find yourself joining the n to off. This is how everybody speaks, and it is not a mistake."
+    ]
+   },
+   {
+    "heading": "Dropping and shortening",
+    "paragraphs": [
+     "Some sounds disappear at speed: next day sounds like nex day, and last night like las night. Function words become weak: to becomes tə, and becomes n, and of becomes əv. Well known short forms appear: going to becomes gonna, want to becomes wanna, and got to becomes gotta.",
+     "Use gonna and wanna only in casual speech, and do not write them in exams or formal messages."
+    ]
+   },
+   {
+    "heading": "Changing sounds",
+    "paragraphs": [
+     "Sometimes a sound changes because of the sound next to it: Did you? becomes Didja, Would you? becomes Wouldja, and nice to meet you becomes nice to meetcha. This is completely normal.",
+     "With numbers and dates, thirteen and thirty can sound alike at speed, and the difference is in the stress: thirTEEN and THIRty. Focus on the stress position when you listen.",
+     "In negative sentences the t in can't and don't may disappear, so you rely on stress and context. This is an important point in exams: notice the difference between I can come and I can't come. In the first, can is weak; in the second it is clear and long."
+    ]
+   },
+   {
+    "heading": "How to train your ear",
+    "paragraphs": [
+     "Choose a one minute clip from a simple video and listen to it with the written text. Then listen without the text, then repeat aloud with the speaker. This is an effective shadowing method.",
+     "Write down the connected phrases that surprised you in a notebook, with how they really sound. If you want a teacher who explains fast speech with live examples, book a free trial lesson with Voca.",
+     "Understanding connected speech improves with plenty of exposure. Listen every day, even for five minutes, because the ear learns through repetition more than through explanation."
+    ]
+   }
+  ]
+ },
+ "punctuation-in-english-writing": {
+  "title": "Punctuation in English writing: commas, full stops and apostrophes",
+  "description": "Rules for commas, apostrophes, colons and semicolons with simple examples, differences from Arabic, common mistakes and a practice task.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Punctuation looks like a small detail, but it changes meaning and makes your writing look professional. The famous example is Let's eat, Grandma! and Let's eat Grandma! A comma alone makes the difference between inviting Grandma to eat and eating her.",
+     "Arabic uses similar marks, but English has different rules for them, especially for the comma and the apostrophe.",
+     "Here we will focus on what Arabic-speaking learners get wrong most often: the comma that joins two sentences, the apostrophe and capital letters, instead of listing every rule at once."
+    ]
+   },
+   {
+    "heading": "Full stops and commas",
+    "paragraphs": [
+     "A full stop ends a complete sentence. A common mistake is joining two sentences with just a comma: I was tired, I went to bed. This is called a comma splice. The fix is a full stop between them, a comma with and, or a semicolon: I was tired, so I went to bed.",
+     "We use a comma after opening words: However, I disagree. In the morning, we left. We use it between items in a list: apples, oranges and bananas. And before but and so when they join two sentences.",
+     "Remember that the comma before and in a list is optional: apples, oranges, and bananas. It is called the Oxford comma, and some style guides require it while others do not. The important thing is to stay consistent in the whole text."
+    ]
+   },
+   {
+    "heading": "The apostrophe",
+    "paragraphs": [
+     "It has two uses: contractions and possession. For contractions: don't, it's, I'm. For possession: Sara's book, my brother's car. If the noun is a plural ending in s, the mark comes after the s: the students' books.",
+     "The famous mistake is mixing its and it's. It's means it is, while its shows possession: The cat licked its paw. We do not use an apostrophe to make a plural: two cars, not two car's."
+    ]
+   },
+   {
+    "heading": "Colons, semicolons and question marks",
+    "paragraphs": [
+     "A colon introduces a list or an explanation: You need three things: a pen, a notebook and a dictionary. A semicolon joins two closely related sentences: I like tea; my sister prefers coffee.",
+     "A question mark comes only at the end of a question, and the exclamation mark should be used carefully in formal writing.",
+     "We use quotation marks to report what a person said: She said, 'I am tired.' We put a comma before the quotation, and in American style the full stop goes inside the quotation marks. It is a good idea to read a printed text and notice every mark."
+    ]
+   },
+   {
+    "heading": "Useful habits and a task",
+    "paragraphs": [
+     "In English we do not put a space before a punctuation mark, only after it. We start a sentence with a capital letter, and also names, days, months, languages and nationalities. These are mistakes that show immediately.",
+     "Task: correct this sentence: my brother works in dubai however he lives in cairo. The answer is My brother works in Dubai; however, he lives in Cairo. If you want a teacher to review your writing, book a free trial lesson with Voca.",
+     "When you type on a phone, the keyboard may change marks automatically, so check the text before sending. Reading aloud helps: where you naturally pause is often where a comma or a full stop belongs."
+    ]
+   }
+  ]
+ },
+ "ielts-writing-task-1-guide": {
+  "title": "IELTS Writing Task 1: how to describe charts and tables",
+  "description": "Steps for writing Academic Task 1: introduction, overview and details, with comparison and change language and common mistakes.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In Academic IELTS, Task 1 asks you to write a short report, in about twenty minutes, on a graph, table, map or process. The minimum is 150 words. You are asked to describe and summarise the information, not to give your opinion.",
+     "Many learners lose marks because they write an opinion or an explanation of reasons that the chart does not mention. Remember that you only describe what you see."
+    ]
+   },
+   {
+    "heading": "The structure of the report",
+    "paragraphs": [
+     "A good report has four paragraphs: an introduction, an overview and two detail paragraphs. The introduction is one sentence that rewrites the title of the chart: The graph shows how many people visited the museum between 2010 and 2020.",
+     "The overview is the most important paragraph. In it you give the main trend or the biggest comparison without many numbers: Overall, visitor numbers rose steadily, while the café was the least popular facility. Without it your score goes down.",
+     "Do not forget that time is limited, so spend five minutes planning. Look at the chart, find the highest value, the lowest value and the clearest trend, then decide how to split the details between the two paragraphs. Short planning prevents repetition and improves organisation."
+    ]
+   },
+   {
+    "heading": "Language for change and comparison",
+    "paragraphs": [
+     "For change: increased, rose, grew, declined, fell, dropped, remained stable, fluctuated. For degree: slightly, sharply, steadily, dramatically. For example: The number rose sharply from 20 to 60 million. For comparison: higher than, twice as many as, the lowest, whereas.",
+     "Remember the prepositions: rose from 20 to 60, rose by 40, reached a peak of 60, at 60 percent. These are among the most common mistakes for learners.",
+     "For proportions we say accounted for 25 percent, made up a quarter of the total, or was the largest proportion. For maps we use place phrases: to the north of, next to, in the centre. For processes we use sequence words: first, then, after that, finally, with the passive: the water is filtered."
+    ]
+   },
+   {
+    "heading": "Tenses and common mistakes",
+    "paragraphs": [
+     "If the chart shows the past, use the past simple: sales increased in 2015. If it shows the future, use will or is expected to. If there is no time, use the present. Do not mix tenses in one paragraph without a reason.",
+     "Common mistakes include copying the title word for word, mentioning every number, forgetting units, writing conclusions from outside the chart, and writing fewer than 150 words.",
+     "The four criteria examiners use are task achievement, coherence and cohesion, vocabulary, and grammar. Linking words such as while, whereas and in contrast help cohesion, and varying your vocabulary avoids repeating rose."
+    ]
+   },
+   {
+    "heading": "How to practise",
+    "paragraphs": [
+     "Choose one chart every two days, write a report in twenty minutes, then compare it with a model. Review your mistakes in a separate notebook. It also helps to memorise five ready phrases for each part.",
+     "If you want your reports reviewed by a teacher who gives detailed notes on the four scoring areas, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "stay-motivated-learning-english": {
+  "title": "How to stay motivated when learning English",
+  "description": "Why motivation fades after a few weeks, and how to keep going with small goals, steady habits and progress tracking, without exaggerated promises.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Everyone starts full of energy: a new book, a new app, an ambitious plan. Then after two or three weeks the energy fades. This is not a weakness in you. It is normal and every learner goes through it. The real question is how to continue when you do not feel like it.",
+     "The answer is that motivation is a feeling that comes and goes, while a habit stays. So we build a system that does not depend on motivation."
+    ]
+   },
+   {
+    "heading": "Know why you are learning",
+    "paragraphs": [
+     "Write one specific reason for learning English: a job, travel, study, or talking with your spouse's family. A clear reason brings you back when you are tired. The best reasons are about your own life, not what other people say.",
+     "Set a goal with a date: I want to have a 10 minute conversation in English by March. A goal like this can be measured, and it is better than I want to improve.",
+     "Think about the big picture too: how will your life change when you speak with confidence? Imagine yourself in a meeting, on a trip or in an interview speaking clearly. This picture gives meaning to today's boring exercises."
+    ]
+   },
+   {
+    "heading": "Make the step small",
+    "paragraphs": [
+     "Ten minutes every day is better than two hours on Friday only. When the step is small you do not need motivation to start. Attach it to an existing habit: after your morning coffee, on the way to work, or before sleep.",
+     "If you miss a day, do not give up. The rule is never to miss two days in a row. One day is a mistake, and two days is the start of a new habit.",
+     "Change the type of activity when you get bored: a reading day, a song day, a video day, a message writing day. Variety keeps interest without breaking the habit. What matters is to keep showing up, even for five minutes on hard days."
+    ]
+   },
+   {
+    "heading": "Track your progress",
+    "paragraphs": [
+     "Growth in a language is slow and we do not see it daily, so we feel we are not moving. Record yourself speaking once a month and compare the recordings after three months. You will be surprised by the difference. Also write three new things you learned each week in a notebook.",
+     "Celebrate small wins: the first film where you understood half, the first message you wrote with no help.",
+     "Avoid comparing yourself with others on social media. A person who shows a fluent video does not show their years of effort. Compare yourself only with yourself two months ago, because that is the fair comparison."
+    ]
+   },
+   {
+    "heading": "Do not learn alone",
+    "paragraphs": [
+     "Support makes a big difference. It can be a teacher who follows you, a friend learning with you, or a group where you speak. When someone knows that you will attend Tuesday's lesson, you attend even when you are tired.",
+     "If you need someone to follow your progress and bring back your energy, book a free trial lesson with Voca, and we will set a clear goal and a plan that fits your time."
+    ]
+   }
+  ]
+ },
+ "teenagers-learning-english-tips": {
+  "title": "Teenagers learning English: how to help your son or daughter",
+  "description": "Practical advice for parents and teens: link English to their interests, reduce fear of mistakes, and balance study time with school.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "A teenager is different from a small child and from an adult. A teenager can understand rules and think about the future, but is very sensitive to the opinion of friends and teachers and does not like to feel embarrassed. So the way we teach must respect this sensitivity.",
+     "At this age teenagers learn quickly when the subject matters to them, and they stop quickly if they feel the lesson is boring or forced."
+    ]
+   },
+   {
+    "heading": "Connect English to what they love",
+    "paragraphs": [
+     "If they like video games, let them play in English and read the instructions. If they like football, let them watch analysis in English. If they like music, let them copy and translate the lyrics of a song. Learning from their own interest is stronger than any textbook.",
+     "Let them look for YouTube channels suitable for their age in English with English subtitles. What matters is that they choose, and that the choice is not forced.",
+     "A fun idea is to let them write a short blog or diary in English about a hobby they love, or record a short audio clip explaining their favourite game to a friend. These small projects make the language a tool, not a school subject."
+    ]
+   },
+   {
+    "heading": "The fear of mistakes",
+    "paragraphs": [
+     "The biggest obstacle for teenagers is fear of mockery. They understand but do not speak. Help by making mistakes normal at home: do not correct them in front of others, and do not laugh at their pronunciation. In a private lesson they speak more freely because they do not fear the look of classmates.",
+     "It is best when the teacher corrects only the important mistakes and praises the attempt, because a teenager needs a feeling of success.",
+     "It also helps teenagers to practise ready phrases before a conversation, such as Could you repeat that, please? and What does this word mean? These give confidence and a way out when they do not understand."
+    ]
+   },
+   {
+    "heading": "Time and school",
+    "paragraphs": [
+     "A teenager is busy with school and exams. Do not add a heavy load. Offer two or three lessons a week with a short daily review of about fifteen minutes. In exam weeks, lighten the schedule but do not stop it completely.",
+     "If school focuses on memorising, make the private lesson about speaking and listening, because they practise those much less at school.",
+     "If your child is preparing for exams such as secondary school finals or IGCSE, ask the teacher about the exam skills themselves, such as writing a paragraph and reading comprehension, so that lessons help both the grades and the skills."
+    ]
+   },
+   {
+    "heading": "The role of the family",
+    "paragraphs": [
+     "Ask them what they learned without pressure: what was the new word today? Ask them to teach you a phrase. Avoid comparing them with siblings or friends. Encourage real travel and communication when possible, because using the language in a real situation gives great motivation.",
+     "If you would like your son or daughter to try a lesson with an understanding teacher who builds on their interests, book a free trial lesson with Voca."
+    ]
+   }
+  ]
+ },
+ "spaced-repetition-english-vocabulary-review": {
+  "title": "Spaced repetition: how to fix English in your long term memory",
+  "description": "Spaced repetition explained with simple cards or a notebook: when to review a word, how to write it in a sentence, and mistakes that waste time.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "You learn ten new words today, and a week later you forget most of them. This is normal, because memory quickly forgets what it does not review. But there is a well known method that reduces forgetting: spaced repetition, which means reviewing a word at gradually longer intervals.",
+     "The idea is to review something just before you forget it, which strengthens memory more than reviewing it many times in one day."
+    ]
+   },
+   {
+    "heading": "A simple review schedule",
+    "paragraphs": [
+     "You do not need complicated software. A simple schedule is enough: review the word after one day, then three days, then a week, then two weeks, then a month. If you forget it at some point, go back to the shorter interval.",
+     "These numbers are not a fixed law. They are a starting point. The principle is what matters: the better you know the word, the longer the gap between reviews.",
+     "If you use an app, it calculates the schedule for you, but a paper notebook works too if you stay committed. What matters is to choose a fixed time for review, such as ten minutes after breakfast."
+    ]
+   },
+   {
+    "heading": "Cards and a notebook",
+    "paragraphs": [
+     "You can use paper cards: the word on one side, and its meaning and an example sentence on the other. Or use a card app on your phone. If you prefer a notebook, divide the page into columns and write the review dates.",
+     "Write the word in a short sentence about you: I usually book tickets online. Do not rely only on the Arabic translation, because a sentence helps memory connect the word to its context.",
+     "Do not write just one word. Write the whole phrase when possible: make a decision, not just decision, and take a break, not just break. Phrases help you speak naturally and keep you away from mistakes in combining words."
+    ]
+   },
+   {
+    "heading": "Review by recalling, not reading",
+    "paragraphs": [
+     "The best method is to try to remember the meaning before you turn the card. Active recall is stronger than passively re-reading. Also try the opposite: look at the Arabic meaning and try to recall the English word and how to say it.",
+     "Say the word aloud, because speaking adds a second channel to memory. Then use it in a new sentence, different from the one on the card.",
+     "If a word stays difficult, try linking it to a mental picture or a short strange story. Memory likes strange and visual things. Then review it again after one day to make sure it has stuck."
+    ]
+   },
+   {
+    "heading": "Mistakes that waste time",
+    "paragraphs": [
+     "Common mistakes include adding hundreds of words in one day, so that reviews pile up and the task becomes heavy, and adding rare words you will never use. Choose words you will need in your work, study and life. Twenty minutes a day is better than two broken hours.",
+     "If you want to use your words in real conversation with a teacher who chooses suitable words for your goal, book a free trial lesson with Voca."
+    ]
+   }
+  ]
  }
 };

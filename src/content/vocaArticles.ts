@@ -2794,5 +2794,2041 @@ export const VOCA_ARTICLES: LangArticle[] = [
         ]
       }
     ]
+  },
+  {
+    slug: "english-for-banking-and-money",
+    "title": "الإنجليزية في البنك: كلمات وجمل لإدارة أموالكم بثقة",
+    "description": "مفردات البنك الأساسية، وجمل جاهزة لفتح حساب وتحويل المال والاستفسار عن البطاقة، مع أخطاء شائعة وتمرين بسيط.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا يربكنا البنك بالإنجليزية؟",
+        "paragraphs": [
+          "البنك من أكثر الأماكن التي يشعر فيها المتعلّم بالتوتر، لأن الأخطاء هنا قد تكلّف مالًا. والمشكلة غالبًا ليست في القواعد، بل في المفردات المتخصصة التي لم تمرّ بكم في الكتب العامة، مثل account وbalance وtransfer وstatement. الخبر الجيد أن عدد الكلمات التي تحتاجونها في الحياة اليومية صغير، ويمكن تعلّمه في أسبوع واحد.",
+          "ابدؤوا بتمييز نوعي الحساب: current account للحساب الجاري الذي تدفعون منه وتستلمون راتبكم فيه، وsavings account لحساب التوفير. وتعرّفوا على الكلمات المرتبطة بهما: deposit أي إيداع، وwithdraw أي سحب، وbalance أي الرصيد."
+        ]
+      },
+      {
+        "heading": "جمل جاهزة عند الموظف",
+        "paragraphs": [
+          "عند فتح حساب يمكنكم أن تقولوا: I'd like to open a current account. وإذا أردتم السؤال عن الرسوم: Are there any monthly fees? وعند التحويل: I need to transfer money to another account, and I'd like to know how long it takes. وإذا ضاعت بطاقتكم: I've lost my card and I'd like to block it, please.",
+          "لاحظوا صيغة I'd like to، فهي مهذبة وأنسب من I want. والخطأ الشائع أن يقول المتعلّم I want to do a transfer، وهي مفهومة لكنها أقل طبيعية من I'd like to make a transfer، فالفعل المعتاد مع transfer هو make أو send."
+        ]
+      },
+      {
+        "heading": "كلمات تظهر في الرسائل والتطبيقات",
+        "paragraphs": [
+          "كثير من البنوك تتعامل اليوم عبر التطبيق، فتصلكم كلمات مثل statement للكشف الشهري، وdirect debit للخصم المباشر الذي يسحب فيه طرف آخر مبلغًا منتظمًا، وstanding order للأمر الدائم الذي تحددونه أنتم، وoverdraft للسحب على المكشوف. وهذه الكلمات الأخيرة تحديدًا يجب فهمها جيدًا لأنها ترتبط برسوم.",
+          "ولا تخلطوا بين interest وfee. الأولى فائدة تُحتسب على المبلغ، والثانية رسم ثابت على خدمة. وتذكروا أن cheque هو الإملاء البريطاني للشيك وcheck هو الإملاء الأمريكي، فسترون الاثنين في أماكن مختلفة للشيء نفسه."
+        ]
+      },
+      {
+        "heading": "المبالغ والأرقام",
+        "paragraphs": [
+          "اقرؤوا الأرقام ببطء ووضوح. 15 وَ50 يختلطان على الأذن: fifteen وfifty، فالتشديد في fifteen على المقطع الثاني وفي fifty على الأول. وإذا لم تفهموا المبلغ فاطلبوا كتابته: Could you write that down for me, please؟",
+          "وللتأكد قبل التحويل كرّروا ما سمعتم: So that's two hundred and fifty pounds, is that right؟ هذه العادة تحميكم من أغلب سوء الفهم، ولا يراها الموظف ضعفًا بل دقة."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا حوارًا قصيرًا من ست جمل تفتحون فيه حسابًا وتسألون عن البطاقة، ثم مثّلوه بصوت عالٍ مرتين. وبعد ذلك سجّلوا نفسكم وقارنوا نطقكم بنطق معلّمكم.",
+          "إذا كنتم تحتاجون إلى الإنجليزية في معاملاتكم المالية أو في الهجرة والعمل، يمكنكم حجز حصة تجريبية مجانية في Voca لنبني معًا قائمة المفردات التي تهمكم ونتدرّب عليها في مواقف حقيقية."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "renting-a-flat-english",
+    "title": "استئجار شقة بالإنجليزية: المفردات والأسئلة التي تحمي حقكم",
+    "description": "كلمات وجمل لمعاينة الشقة وفهم عقد الإيجار والتحدث مع المالك، مع أخطاء شائعة وتمرين عملي.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "ابدؤوا بالكلمات الأساسية",
+        "paragraphs": [
+          "عندما تبحثون عن سكن في بلد ناطق بالإنجليزية ستجدون الإعلانات مليئة بالاختصارات والمفردات. الشقة تسمى flat في بريطانيا وapartment في أمريكا، والإيجار rent، والمالك landlord، والمستأجر tenant، وعقد الإيجار tenancy agreement أو lease. وهناك deposit أي مبلغ تأمين يُدفع مقدمًا ويُعاد عادة عند انتهاء العقد إذا لم تحدث أضرار.",
+          "وفي الإعلانات ستقرؤون عبارات مثل furnished وunfurnished أي مفروشة وغير مفروشة، وbills included أي أن الغاز والماء والكهرباء مشمولة، وen suite أي حمام داخل غرفة النوم."
+        ]
+      },
+      {
+        "heading": "أسئلة مهمة أثناء المعاينة",
+        "paragraphs": [
+          "لا تكتفوا بالنظر إلى الشقة، بل اسألوا: How much is the rent per month? Are bills included? How much is the deposit? How long is the contract? Is there a notice period? وكلمة notice period تعني المدة التي يجب أن تُخطروا فيها المالك قبل المغادرة.",
+          "ولا تنسوا أن تسألوا عن الجيران والمنطقة: Is it a quiet area? How far is the nearest metro station? Are there any shops nearby؟ فهذه الأسئلة تخبركم عن الحياة اليومية أكثر من صور الإعلان. وكرروا الأسئلة المهمة بصياغة أخرى إن لم تفهموا الجواب، ودوّنوا ما قاله المالك لتقارنوه بالعقد لاحقًا. وإذا أرسلتم رسالة قبل الزيارة فاكتبوها بأدب: Hello, I'm interested in the flat on Park Road. Is it still available?",
+          "ومن الأخطاء الشائعة الترجمة الحرفية مثل How much is the rent of the flat per month، والأنسب أن تقولوا How much is the rent? وقولوا أيضًا It's a two bedroom flat وليس two bedrooms flat، فالاسم يبقى مفردًا حين يعمل كصفة."
+        ]
+      },
+      {
+        "heading": "وصف المشاكل في المسكن",
+        "paragraphs": [
+          "بعد الانتقال قد تحتاجون إلى الإبلاغ عن عطل. تقولون: The heating isn't working. أو There's a leak in the bathroom. أو The washing machine is broken. ثم تطلبون الإصلاح: Could you send someone to fix it as soon as possible؟",
+          "احذروا الخلط بين broken وbroke. نقول The window is broken، لا The window is broke. وclogged تعني مسدودًا، فالحوض المسدود a clogged sink. وتعلّموا كلمة plumber للسباك وelectrician للكهربائي حتى تفهموا من سيأتي إلى بابكم."
+        ]
+      },
+      {
+        "heading": "قراءة العقد بحذر",
+        "paragraphs": [
+          "العقد مكتوب بلغة رسمية، لكن لا تتجاوزوه. ابحثوا عن البنود: موعد استحقاق الإيجار، وأي زيادة في الإيجار rent increase، وsubletting أي تأجير الشقة لشخص آخر من الباطن، ومن المسؤول عن الإصلاحات. وإذا لم تفهموا كلمة فاسألوا: Could you explain this clause, please؟",
+          "ولا توقّعوا شيئًا لا تفهمونه. هذه ليست مسألة لغة فقط بل حماية لأموالكم. اطلبوا نسخة وخذوا وقتًا لقراءتها في البيت."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا قائمة من عشرة أسئلة تريدون طرحها على المالك، ثم رتّبوها من الأهم إلى الأقل أهمية، وتدرّبوا على نطقها. جرّبوا أيضًا كتابة رسالة قصيرة تبلغون فيها عن عطل في الشقة.",
+          "وإذا كنتم تستعدون للسفر أو الدراسة أو العمل في الخارج، فاحجزوا حصة تجريبية مجانية في Voca لنتدرب معًا على حوار حقيقي مع مالك العقار."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-for-project-updates-and-deadlines",
+    "title": "تحديثات المشاريع والمواعيد النهائية بالإنجليزية: جمل تُظهر احترافكم",
+    "description": "كيف تقدّمون تقريرًا عن تقدّم العمل وتطلبون تمديد موعد وتتفقون على الأولويات بجمل واضحة ومهذبة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "ما الذي يريد الزملاء سماعه؟",
+        "paragraphs": [
+          "في اجتماع المتابعة لا ينتظر زملاؤكم قصة طويلة، بل ثلاث معلومات: ماذا أنجزتم، وماذا تعملون عليه الآن، وما العائق إن وُجد. وبالإنجليزية يمكن ترتيبها هكذا: I've finished the first draft. I'm working on the design now. I'm waiting for feedback from the client.",
+          "لاحظوا استخدام present perfect مع ما أُنجز دون ذكر وقت محدد، وpresent continuous مع ما يجري الآن. وهذا الاختيار الصحيح للزمن يجعل كلامكم يبدو واضحًا ومحترفًا."
+        ]
+      },
+      {
+        "heading": "التعبير عن التقدم والتأخر",
+        "paragraphs": [
+          "للدلالة على أن العمل يسير جيدًا قولوا: We're on track. أو We're ahead of schedule. وللتأخر قولوا: We're running behind. أو We've fallen a little behind schedule because the approvals took longer. ولا تكتفوا بإعلان التأخر، بل أضيفوا الحل: We'll catch up by Friday.",
+          "ومن العبارات المفيدة أيضًا للحديث عن العوائق: We're waiting on approval from the finance team. أو We've run into a problem with the supplier. وكلمة run into تعني واجه مشكلة بشكل غير متوقع. وتجنبوا إلقاء اللوم على أشخاص بأسمائهم أمام الجميع، فالأفضل وصف المشكلة نفسها ثم الاقتراح: The files arrived late, so we're adjusting the plan. هذه الصياغة تحافظ على علاقة جيدة بالفريق.",
+          "الخطأ الشائع أن يقول المتعلّم The project will finish after two days، والأفضل We'll finish in two days. وحرف الجر in هنا يعني بعد مدة من الآن، أما after فيحتاج إلى نقطة زمنية أو حدث، مثل after the meeting."
+        ]
+      },
+      {
+        "heading": "طلب تمديد المهلة بأدب",
+        "paragraphs": [
+          "عندما تحتاجون وقتًا إضافيًا فالأسلوب مهم. قولوا: Would it be possible to extend the deadline to Tuesday? أو I'm afraid I need a little more time to check the figures. ثم اذكروا السبب باختصار ودون اعتذارات طويلة.",
+          "تجنبوا العبارات الحادة مثل I can't do it by Monday. وبدلًا منها: I won't be able to finish it by Monday, but I can send you a draft on Monday and the final version on Wednesday. هذه الصيغة تعطي بديلًا واقعيًا فيرتاح من يسمعكم."
+        ]
+      },
+      {
+        "heading": "الأولويات وتوزيع المهام",
+        "paragraphs": [
+          "في الفريق تحتاجون إلى مفردات مثل priority وdeliverable وdeadline وblocker وnext steps. تقولون: The main priority this week is the client presentation. أو Who is responsible for the final report؟ وفي نهاية الاجتماع لخّصوا: So, the next steps are: Sara sends the draft, I review it, and we meet again on Thursday.",
+          "وتذكروا الفرق بين deadline وappointment. الأولى موعد انتهاء عمل، والثانية موعد لقاء، وكثيرون يقولون deadline لموعد لقاء فيربكون السامع."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "جهزوا تحديثًا شفهيًا مدته نصف دقيقة عن عمل حقيقي لديكم، بثلاث جمل: أنجزت، وأعمل الآن على، وأحتاج إلى. سجلوه واستمعوا إليه، ثم أعيدوه بلا ورقة.",
+          "وإن أردتم أن تتدربوا على اجتماعات العمل مع معلّم يصحح لكم الأزمنة وحروف الجر فورًا، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-for-social-media",
+    "title": "الإنجليزية على وسائل التواصل: افهموا المنشورات واكتبوا تعليقات طبيعية",
+    "description": "كيف تقرؤون المنشورات والاختصارات وتكتبون تعليقات وردودًا بإنجليزية طبيعية دون ترجمة حرفية.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لغة الإنترنت ليست لغة الكتب",
+        "paragraphs": [
+          "كثير من المتعلّمين يفهمون دروس الكتاب ثم يضيعون أمام منشور بسيط على الإنترنت. السبب أن لغة وسائل التواصل مليئة بالاختصارات والجمل المقتطعة. فمثلًا btw تعني by the way، وIMO تعني in my opinion، وidk تعني I don't know، وTBH تعني to be honest. هذه الاختصارات مفيدة للفهم، لكن لا تستخدموها في رسالة رسمية.",
+          "وقد يختلف الأمر بين منصة وأخرى. فالمنشورات القصيرة تحذف الفاعل أحيانًا: Can't wait for the weekend! بدل I can't wait for the weekend! وهذا مقبول في الكتابة العفوية فقط."
+        ]
+      },
+      {
+        "heading": "التفاعل: إعجاب وتعليق ومشاركة",
+        "paragraphs": [
+          "الأفعال الشائعة هنا: like وcomment وshare وfollow وtag وpost. ونقول I posted a photo بصيغة الماضي، وI'm going to post it tonight للخطة. ومن الأخطاء المتكررة أن يقول المتعلّم I put a post، والأنسب I posted something أو I made a post.",
+          "وفي التعليقات استخدموا عبارات قصيرة طبيعية: Love this! وThis looks amazing! وCongratulations! وGood luck with it! وThanks for sharing. وهي أفضل من تعليق طويل منقول حرفيًا من العربية قد يبدو غريبًا."
+        ]
+      },
+      {
+        "heading": "كتابة منشور بسيط",
+        "paragraphs": [
+          "عند كتابة منشور عن يومكم استخدموا الماضي البسيط للأحداث: Today I visited the old market and tried a new dish. ثم الحاضر للمشاعر: I'm so happy with how it turned out. وأضيفوا سؤالًا للقراء ليبدأ حوار: Have you ever been there؟",
+          "وللتعامل مع الصور والفيديو استخدموا عبارات مثل: Here's a photo from my trip to Aswan. أو Swipe to see more. أو Link in bio. وكلمة caption تعني النص المكتوب تحت الصورة، وhashtag هي الكلمة التي تسبقها علامة #. ولا تكثروا من الوسوم، فثلاثة مناسبة أفضل من عشرة عشوائية. وإذا كنتم تكتبون لجمهور دولي فاكتبوا الجملة الأولى بوضوح لأنها هي التي تظهر قبل الضغط على عرض المزيد.",
+          "وانتبهوا لحروف الجر: I'm interested in photography وليس interested on. وgood at cooking وليس good in cooking. هذه الأخطاء تظهر بكثرة على الإنترنت، ولذلك يعدّها بعضهم علامة على أن الكاتب ليس ناطقًا أصليًا."
+        ]
+      },
+      {
+        "heading": "الأدب وحماية الخصوصية",
+        "paragraphs": [
+          "إذا اختلفتم مع أحد فاستخدموا عبارات هادئة: I see your point, but I think... أو I'm not sure I agree. وتجنبوا الكلمات الجارحة مهما كانت الظروف. وكلمة trolling تعني الاستفزاز المتعمد، وblock تعني منع شخص من التواصل معكم.",
+          "وتعلّموا كلمات الخصوصية: privacy settings وprivate account وreport a post. فهي مفيدة في أي منصة، وتحمي أبناءكم أيضًا إذا كانوا يتعلمون الإنجليزية عبرها."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اتبعوا ثلاثة حسابات بالإنجليزية في موضوع تحبونه، واختاروا كل يوم منشورًا واحدًا واكتبوا تعليقًا من جملتين. وسجلوا الكلمات الجديدة في دفتر صغير.",
+          "وإذا أحببتم أن يراجع معلّم تعليقاتكم ومنشوراتكم ويشرح ما يبدو غير طبيعي فيها، فاحجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-cooking-and-recipes",
+    "title": "الطبخ بالإنجليزية: افهموا الوصفات وتكلموا عن الأكل بسهولة",
+    "description": "أفعال المطبخ والمقادير وأدوات الطبخ، وكيف تفهمون وصفة إنجليزية وتشرحون وصفتكم لغيركم.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا الوصفات تمرين ممتاز؟",
+        "paragraphs": [
+          "الوصفة نص قصير ومنظم ومليء بالأفعال، وهي تناسب المتعلّم لأنها تتبع ترتيبًا ثابتًا: المقادير ثم الخطوات. كما أنها تدرّب على صيغة الأمر: Chop the onions. Add the garlic. Stir for two minutes. لا يوجد فاعل في هذه الجمل، فهي سهلة نسبيًا.",
+          "وإذا كنتم تحبون الطبخ فاستغلوا ذلك، فستتعلمون مفردات حقيقية تستخدمونها في بيتكم وليس في الامتحان فقط."
+        ]
+      },
+      {
+        "heading": "أفعال المطبخ الأساسية",
+        "paragraphs": [
+          "احفظوا مجموعة صغيرة: chop للتقطيع، وslice للتقطيع إلى شرائح رقيقة، وpeel للتقشير، وboil للسلق، وfry للقلي، وbake للخبز في الفرن، وgrill للشوي، وmix وstir وpour وadd. وتذكروا الفرق بين boil وbake، فالأولى في الماء والثانية في الفرن.",
+          "وهناك كلمات صغيرة مهمة في الوصفات: until تعني حتى، وuntil golden brown تعني حتى يصبح لونه ذهبيًا. وgently تعني برفق، وfinely chopped تعني مفرومًا ناعمًا، وto taste تعني حسب الذوق. فجملة Add salt to taste تعني أضيفوا الملح حسب ذوقكم. وإذا مرّت بكم كلمة لا تعرفونها فابحثوا عن صورة لها، فالصورة في الطبخ أسرع من القاموس.",
+          "ومن أخطاء العرب الشائعة قول cook the rice in the oven للأرز المطبوخ في وعاء. والأدق boil أو simmer. وsimmer تعني الغليان الهادئ على نار خفيفة."
+        ]
+      },
+      {
+        "heading": "المقادير والأوزان",
+        "paragraphs": [
+          "في الوصفات ستجدون tablespoon وteaspoon وcup وpinch وslice، وكذلك grams وmillilitres. وهناك اختلاف بين الأنظمة، فالوصفات الأمريكية تستخدم cups كثيرًا بينما البريطانية تستخدم الجرامات غالبًا. فتحققوا من المصدر قبل أن تبدؤوا.",
+          "ولا تنسوا قاعدة العدّ: some sugar وليس a sugar، وa spoonful of sugar، لأن sugar غير معدود. وكذلك two cups of flour لا two flours. وراجعوا قواعد المعدود وغير المعدود إذا شعرتم بالارتباك."
+        ]
+      },
+      {
+        "heading": "الحديث عن الطعم والملمس",
+        "paragraphs": [
+          "لوصف الطعم قولوا sweet وsour وbitter وsalty وspicy وmild. وللملمس crunchy وcreamy وsoft وtender. وعندما يسألكم أحد عن طبق قولوا: It's a traditional dish made with rice and lamb. It's quite spicy, but delicious. وتجنبوا قول very delicious، فالأفضل really delicious أو absolutely delicious لأن delicious قوية في ذاتها.",
+          "وإذا دُعيتم إلى بيت ناطق بالإنجليزية فمن اللائق أن تقولوا This is lovely, thank you. وإذا لم تريدوا المزيد: No, thank you, I'm full."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اختاروا وصفة تعرفونها جيدًا واكتبوا خطواتها بالإنجليزية في ست أو سبع جمل بصيغة الأمر، ثم اشرحوها شفهيًا كأنكم في فيديو طبخ. ويمكنكم تصوير الفيديو فعلًا.",
+          "وللتدرب مع معلّم يصحح كلامكم ويضيف مفردات جديدة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-for-sports-and-fitness",
+    "title": "الرياضة واللياقة بالإنجليزية: مفردات النادي والملعب والتعليق",
+    "description": "كلمات الأنشطة الرياضية والنادي الرياضي وتعليقات المباريات، مع الأخطاء الشائعة وطريقة سهلة للتدرب.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "play وdo وgo: ثلاثة أفعال للرياضة",
+        "paragraphs": [
+          "من أكثر ما يربك المتعلّمين اختيار الفعل المناسب مع كل رياضة. القاعدة العملية: نستخدم play مع الألعاب التي فيها كرة أو منافسة بين فريقين أو خصمين: play football, play tennis, play basketball. ونستخدم go مع الأنشطة التي تنتهي بـ ing: go swimming, go running, go cycling. ونستخدم do مع الأنشطة الفردية غير التنافسية: do yoga, do judo, do exercise.",
+          "وهناك كلمات تخص الأدوات والأماكن: نقول a football pitch أو a football field، وa tennis court، وa swimming pool، وa running track. ونقول I'm a member of a football club. وتعلموا الفرق بين player وهو اللاعب في الفريق، وathlete وهو رياضي محترف في العدو أو الألعاب الفردية، وcoach وهو المدرب، وfan وهو المشجع. هذه الكلمات تتكرر في الأخبار الرياضية، ومعرفتها تجعل المتابعة أسهل.",
+          "والخطأ الشائع أن يقول المتعلّم I make sport أو I do football. والصواب I play football وI do sport أو I exercise. وكلمة sport تعني النشاط عمومًا وsports جمع يستخدم في بعض السياقات، مثل I like sports."
+        ]
+      },
+      {
+        "heading": "في النادي الرياضي",
+        "paragraphs": [
+          "عندما تسجلون في gym ستسمعون membership وtrainer وclass وlocker room وtreadmill وweights. وتقولون: I'd like to join the gym. Is there a monthly membership? Do you offer a free trial? وعندما تسألون عن حصة: What time does the yoga class start؟",
+          "وللحديث عن أهدافكم: I want to lose weight, build muscle, get fit أو stay in shape. ولا تترجموا حرفيًا فتقولوا I want to descend my weight، فالتعبير الطبيعي هو lose weight."
+        ]
+      },
+      {
+        "heading": "في الملعب وأمام الشاشة",
+        "paragraphs": [
+          "لمتابعة مباراة تحتاجون إلى كلمات مثل score وgoal وmatch وteam وreferee وpenalty وhalf time وextra time. وتسألون: Who's winning؟ وتجيبون: The score is two one. وتقولون They won 3 nil أو They lost 3 nil. ولا تقولوا They won the other team بل They beat the other team.",
+          "والفرق بين win وbeat مهم: نقول win a match أو win a cup، وbeat a team أو beat an opponent. وهذا من الأخطاء التي تتكرر عند التعليق على المباريات."
+        ]
+      },
+      {
+        "heading": "الإصابات والصحة",
+        "paragraphs": [
+          "قد تحتاجون إلى شرح إصابة: I've pulled a muscle. I sprained my ankle. My knee hurts when I run. وتسألون عن راحة: Should I rest for a few days؟ ونستخدم hurt وache وpain بطرق مختلفة، فنقول I have a pain in my back وMy back hurts وI have a headache.",
+          "وتذكروا أن injury هي الإصابة، وinjured صفة، وhurt فعل. وfit تعني لائق بدنيًا، لا مناسب فقط."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اختاروا رياضتكم المفضلة واكتبوا خمس جمل عنها: متى تمارسونها، وأين، ومع من، ولماذا تحبونها، وما هدفكم منها. وشاهدوا ملخص مباراة بالإنجليزية وسجلوا خمس كلمات جديدة.",
+          "ومع معلّم يشارككم اهتمامكم بالرياضة سيصبح الدرس ممتعًا. احجزوا حصة تجريبية مجانية في Voca وجرّبوا."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-weather-vocabulary",
+    "title": "الطقس بالإنجليزية: مفردات وجمل تفتح لكم باب الحديث مع أي شخص",
+    "description": "كلمات الطقس والفصول ودرجات الحرارة، وكيف تتحدثون عن النشرة الجوية بجمل طبيعية، مع أخطاء شائعة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا يتحدث الإنجليز عن الطقس دائمًا؟",
+        "paragraphs": [
+          "في الثقافة الإنجليزية، الحديث عن الطقس طريقة لطيفة لبدء حوار مع جار أو زميل أو غريب في محطة الانتظار. ليست المسألة معلومات، بل مجاملة اجتماعية. فإذا قال لكم أحد Lovely day, isn't it؟ فالمطلوب جواب بسيط مثل Yes, it's beautiful، لا تقريرًا مفصلًا عن المناخ.",
+          "ولذلك فإن تعلّم عشر جمل عن الطقس يعطيكم أداة قوية في small talk. ولا تحتاجون إلى مفردات كثيرة، بل إلى استخدام صحيح لما تعرفونه."
+        ]
+      },
+      {
+        "heading": "الكلمات الأساسية",
+        "paragraphs": [
+          "احفظوا الحالات الأساسية: sunny مشمس، وcloudy غائم، وrainy ممطر، وwindy كثير الرياح، وfoggy ضبابي، وsnowy مثلج. وللحرارة: hot وwarm وcool وcold وfreezing. وللمطر: drizzle أي رذاذ خفيف، وshower أي زخة، وheavy rain أي مطر غزير.",
+          "وانتبهوا إلى الفرق بين weather وwhether. الأولى الطقس والثانية بمعنى «إذا». وإلى أن weather غير معدودة، فنقول The weather is nice لا The weathers are nice."
+        ]
+      },
+      {
+        "heading": "جمل تستخدمونها كل يوم",
+        "paragraphs": [
+          "للسؤال: What's the weather like today؟ وللجواب: It's sunny and warm. وللتوقع: It's going to rain this afternoon. The forecast says it will be cloudy tomorrow. وللحرارة: It's twenty degrees outside. وللمقارنة: It's much colder than yesterday.",
+          "وللتعليق على الطقس في حوار قصير جربوا: Isn't it cold today? فيأتيكم الرد Yes, it's freezing! وتستمر المحادثة بجملة مثل I hope it gets warmer at the weekend. وهذا السؤال المنفي يدعو الطرف الآخر إلى الموافقة، فهو مناسب جدًا للحديث الخفيف. وتذكروا أن المبالغة ممتعة في الإنجليزية: It's boiling وIt's freezing وIt's pouring تعبيرات عادية جدًا ولا تعني الدقة العلمية.",
+          "ومن الأخطاء الشائعة قول The weather is raining. والصواب It's raining، لأن الفاعل it وحده يكفي. وكذلك نقول It's very hot ولا نقول I am hot weather. ونقول I'm cold عن شعورنا نحن، وIt's cold حين نصف الجو."
+        ]
+      },
+      {
+        "heading": "الفصول والمناخ والسفر",
+        "paragraphs": [
+          "تعلّموا spring وsummer وautumn أو fall في الأمريكية، وwinter. ونقول in summer أو in the summer، لكن on a summer evening. وللحديث عن بلدكم: In Egypt, summers are very hot and winters are mild. وللسؤال عن المناخ في مكان آخر: What's the climate like there؟",
+          "وعند السفر ابحثوا عن كلمات مثل humid أي رطب، وdry أي جاف، وstorm أي عاصفة، وheatwave أي موجة حر. فهي تظهر في النشرات وتنبيهات الهاتف، وفهمها قد يكون مهمًا."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "افتحوا تطبيق الطقس بالإنجليزية لمدينتكم ومدينة أخرى، واكتبوا كل صباح جملتين عن الجو. وفي نهاية الأسبوع قارنوا بين الأيام باستخدام comparatives مثل hotter وcolder وwetter.",
+          "وإن أردتم أن تتدربوا على الحوار الخفيف مع معلّم يعطيكم تغذية راجعة، فاحجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "everyday-technology-vocabulary-english",
+    "title": "مفردات التقنية اليومية بالإنجليزية: من الهاتف إلى المشاكل التقنية",
+    "description": "الكلمات التي تحتاجونها للحديث عن الهواتف والتطبيقات والإنترنت وطلب المساعدة التقنية، مع أخطاء شائعة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "التقنية جزء من كل حوار",
+        "paragraphs": [
+          "نتحدث كل يوم عن هواتفنا وتطبيقاتنا والإنترنت، وكثير من هذه الكلمات إنجليزية أصلًا. لكن المتعلّم يشعر بالحيرة حين يريد طلب مساعدة من موظف الدعم أو شرح مشكلة لزميل. والحل أن نبني مفردات صغيرة ثابتة حول الأجهزة والإنترنت والمشاكل.",
+          "وهناك كلمات تتعلق بالمكالمات والاجتماعات عبر الإنترنت: video call وmeeting link وshare your screen وmute وunmute وturn your camera on. ومن العبارات الشائعة: Can you hear me? You're on mute. I'll share my screen. Sorry, my connection is bad. وهي جمل ستحتاجونها في العمل والدراسة، فتدربوا عليها بصوت عالٍ حتى تخرج منكم دون تفكير حين تكونون في اجتماع حقيقي.",
+          "ابدؤوا بالأساسيات: device وscreen وbattery وcharger وapp وwebsite وpassword وnetwork. ثم الأفعال المهمة: download وupload وinstall وupdate وlog in وlog out وsign up."
+        ]
+      },
+      {
+        "heading": "الأفعال التي تتغير مع الأجهزة",
+        "paragraphs": [
+          "نقول turn on وturn off، أو switch on وswitch off. ونقول restart the computer أي إعادة تشغيله. وconnect to Wi-Fi وليس connect with Wi-Fi. وclick on a link وscroll down. وsave a file وdelete a file. وهذه الأفعال تستخدم مع حروف جر محددة، فانتبهوا لها.",
+          "والخطأ الشائع أن يقول المتعلّم open the light بدل turn on the light. وفي الحاسوب نقول open a file لأن الملف له محتوى. وكذلك close the app وquit the program."
+        ]
+      },
+      {
+        "heading": "وصف المشكلة التقنية",
+        "paragraphs": [
+          "عندما تتصلون بالدعم أو تكتبون رسالة قولوا: My phone won't turn on. The app keeps crashing. I can't log in to my account. The internet is very slow. I've forgotten my password. وبعد ذلك اشرحوا ما جربتموه: I've already tried restarting it.",
+          "ولا تكتفوا بقول My phone is not working، فقد لا تكفي لتحديد المشكلة. اذكروا العَرَض: it freezes, it shuts down by itself, the screen is black. وكلمة keeps مع ing تدل على التكرار المزعج، وهي مفيدة جدًا: It keeps disconnecting."
+        ]
+      },
+      {
+        "heading": "الرسائل والإشعارات والأمان",
+        "paragraphs": [
+          "سترون كلمات مثل notification وsettings وprivacy وsecurity وtwo factor authentication وbackup. وتحتاجون إلى فهم رسائل مثل Your storage is almost full أو Update available. وعبارة terms and conditions تعني الشروط والأحكام، فلا تضغطوا على Accept قبل أن تفهموا ما توافقون عليه.",
+          "ومن النصائح الأمنية: use a strong password, don't click on suspicious links, back up your files. وتجدون هذه العبارات في المواقع الرسمية والتحذيرات."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "غيّروا لغة هاتفكم إلى الإنجليزية أسبوعًا واحدًا، واكتبوا الكلمات الجديدة التي تقابلونها في الإعدادات. وبعد أسبوع اشرحوا لشخص آخر بالإنجليزية كيف تُعدّلون إعدادًا معينًا خطوة بخطوة.",
+          "وللتدرب على شرح المشكلات التقنية والتعامل مع الدعم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-for-school-life",
+    "title": "الحياة المدرسية بالإنجليزية: مفردات للطلاب وأولياء الأمور",
+    "description": "كلمات وجمل للمدرسة: المواد والواجبات والامتحانات والتواصل مع المعلمين، مفيدة للطلاب ولأولياء الأمور.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "مفردات لا يعلّمها الكتاب دائمًا",
+        "paragraphs": [
+          "إذا كنتم أو كان أبناؤكم في مدرسة تدرّس بالإنجليزية أو في بلد ناطق بها، فستقابلون كلمات تخص النظام المدرسي لا نجدها في الكتب العامة. subject هي المادة، وtimetable أو schedule هي الجدول، وterm جزء من العام الدراسي، وgrade أو mark الدرجة، وreport card أو school report الشهادة المدرسية.",
+          "وتنبهوا إلى الاختلاف بين البريطانية والأمريكية: year 7 في بريطانيا تقابل seventh grade في أمريكا، ومدير المدرسة headteacher في بريطانيا وprincipal في أمريكا."
+        ]
+      },
+      {
+        "heading": "الواجبات والامتحانات",
+        "paragraphs": [
+          "نقول do homework وليس make homework، وtake an exam أو sit an exam، وpass أو fail the exam. والخطأ الشائع make an exam أو give an exam عن الطالب. فالمعلم هو الذي يعطي الامتحان give an exam، والطالب هو الذي يؤديه take an exam.",
+          "وتختلف طريقة التقييم من نظام لآخر، فقد تسمعون أن الطالب got an A أو got a B في أمريكا، وأن الشهادة فيها grades. وفي بريطانيا قد تسمعون predicted grades أي الدرجات المتوقعة. ولا تقولوا I took 90 بل I got 90 percent أو I scored 90. وكلمة fail تعني رسب، وretake تعني إعادة الامتحان. وهذه الكلمات تهم الأهل حين يقرؤون تقارير أبنائهم.",
+          "ونقول revise for a test في البريطانية، وstudy for a test في الأمريكية. وكلمة assignment تعني مهمة مكتوبة، وdeadline موعد التسليم، وhand in أي تسليم. فتقولون: I need to hand in my essay by Friday."
+        ]
+      },
+      {
+        "heading": "الحديث مع المعلم",
+        "paragraphs": [
+          "ولي الأمر قد يحتاج إلى كتابة رسالة مدرسية: I'd like to arrange a meeting to discuss my son's progress. أو My daughter was absent yesterday because she was ill. وإذا لم يفهم الطالب: Could you explain that again, please؟ وCould you give me an example؟",
+          "وتجنبوا مخاطبة المعلم بصيغة منقولة من العربية مثل قول teacher في بداية كل سؤال. فالأفضل Mr Smith أو Mrs Brown أو Miss Jones. وكلمتا Sir وMiss تُستخدمان في بعض المدارس البريطانية، لكن اسألوا عن العرف المحلي."
+        ]
+      },
+      {
+        "heading": "لغة الصف وأنشطته",
+        "paragraphs": [
+          "في الصف ستسمعون: Open your books at page twenty. Work in pairs. Discuss in groups. Raise your hand. Listen carefully. وتحتاجون إلى فهم هذه الجمل لتتفاعلوا بسرعة. وهناك أيضًا presentation وproject وgroup work وpeer feedback.",
+          "وإذا كان لديكم أبناء صغار فشجعوهم على استخدام جمل الصف: May I go to the toilet؟ Can I borrow a pen؟ I don't understand. وهذه الجمل الصغيرة تعطي الطفل ثقة كبيرة في أيامه الأولى."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا رسالة قصيرة إلى معلم تطلبون فيها موعدًا للحديث عن مستوى ابنكم، أو إلى مدرسة تخبرونها بغياب. وراجعوا الأفعال مع كل اسم: take, hand in, do, revise.",
+          "وإن كنتم تريدون دعمًا في الإنجليزية لكم أو لأبنائكم، احجزوا حصة تجريبية مجانية في Voca لنتعرف على احتياجكم."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "phrasal-verbs-for-travel",
+    "title": "الأفعال المركبة في السفر: check in وset off وجميع ما يلزمكم",
+    "description": "مجموعة من أهم الأفعال المركبة المرتبطة بالسفر والفنادق والمطارات، مع أمثلة وأخطاء شائعة وطريقة حفظ.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا نتعلم الأفعال المركبة حسب الموضوع؟",
+        "paragraphs": [
+          "الفعل المركب هو فعل مع حرف أو اثنين يعطيان معنى جديدًا، مثل check in. تعلّم قائمة عشوائية من خمسين فعلًا مرهق وينسى بسرعة، أما تعلمها حسب الموضوع فيربطها بمواقف حقيقية. والسفر موضوع ممتاز لأن المواقف فيه متكررة: المطار، الفندق، الطريق.",
+          "وطريقة الحفظ الأفضل هي أن تربطوا كل فعل بمشهد تتخيلونه: تتخيلون نفسكم عند مكتب check in، ثم تصعدون get on الطائرة. اكتبوا الفعل على بطاقة صغيرة وعلى ظهرها جملة قصيرة بدل الترجمة. وراجعوا البطاقات قبل كل رحلة حقيقية أو متخيلة. هكذا تتحول الأفعال المركبة من قائمة جافة إلى قصة تعيشونها.",
+          "وإذا كنتم قد درستم أفعالًا مركبة عامة فهذا المقال يكمل لكم الصورة بمجموعة مرتبطة بالرحلات."
+        ]
+      },
+      {
+        "heading": "قبل الرحلة وفي المطار",
+        "paragraphs": [
+          "book a flight أو book in advance للحجز المسبق. وpack your bags لتجهيز الحقائب. وcheck in عند الوصول إلى المطار أو الفندق، وcheck out عند المغادرة. وfill in a form لتعبئة استمارة. وtake off عند إقلاع الطائرة، وland عند هبوطها. وget on the plane للصعود، وget off للنزول.",
+          "مثال: We checked in two hours before the flight, and the plane took off on time. وانتبهوا إلى أن check in فعل، وcheck-in اسم يكتب غالبًا بشرطة. فنقول Where is the check-in desk؟"
+        ]
+      },
+      {
+        "heading": "في الطريق وفي الفندق",
+        "paragraphs": [
+          "set off أو set out تعني بدء الرحلة: We set off at six in the morning. وpick up تعني استلام شخص أو غرض: The taxi will pick us up at the hotel. وdrop off تعني إنزال شخص: Could you drop me off at the station؟ وlook around أي التجوّل والنظر.",
+          "ومن الأخطاء الشائعة قول I rode off the bus بدل I got off the bus. ونقول get on the bus وget off the bus، لكن get in the car وget out of the car. فالقاعدة تفرق بين وسائل النقل الكبيرة والسيارة الصغيرة."
+        ]
+      },
+      {
+        "heading": "أفعال تحل المشاكل",
+        "paragraphs": [
+          "break down عندما تتعطل السيارة: Our car broke down on the motorway. وrun out of تعني نفاد الشيء: We ran out of petrol. وmiss out أي تفويت فرصة. وend up تعني انتهى بنا الأمر: We ended up in a different town. وcall off تعني إلغاء: The trip was called off because of the storm.",
+          "وكثير من الأفعال المركبة قابلة للفصل، مثل pick up. نقول pick up the tickets أو pick the tickets up، لكن لا بد أن نقول pick them up عند وجود ضمير. وهذا يحتاج إلى مراجعة."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا قصة رحلة قصيرة من ثماني جمل تستخدمون فيها ثمانية من هذه الأفعال. ثم اقرؤوها بصوت عالٍ وضعوا خطًا تحت الفعل المركب في كل جملة.",
+          "ولمراجعة هذه الأفعال في حوار حقيقي مع معلّم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "phrasal-verbs-for-work",
+    "title": "الأفعال المركبة في العمل: مجموعة تجعل كلامكم أكثر طبيعية",
+    "description": "أفعال مركبة شائعة في المكتب والاجتماعات والمشاريع، مع أمثلة جاهزة وتنبيه إلى الفروق الدقيقة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لغة المكتب مليئة بها",
+        "paragraphs": [
+          "في بيئة العمل الناطقة بالإنجليزية تسمعون أفعالًا مركبة طوال اليوم، حتى في اجتماعات رسمية نسبيًا. زميلكم لن يقول دائمًا I will postpone the meeting، بل غالبًا We'll put the meeting off. وإذا لم تعرفوا هذه الأفعال فستفهمون نصف ما يقال فقط.",
+          "وانتبهوا إلى مستوى الرسمية. في بريد رسمي لعميل جديد قد تفضلون postpone على put off، وreview على go over، وinvestigate على look into. أما مع الزملاء فالأفعال المركبة طبيعية جدًا. والقاعدة: إذا كنتم تكتبون لشخص تعرفونه فاستخدموا الفعل المركب بحرية، وإذا كنتم تكتبون وثيقة قانونية أو تقريرًا رسميًا فاختاروا الفعل الواحد الأكثر رسمية.",
+          "وهذه المجموعة تركز على ما يرتبط بالمهام والاجتماعات والتواصل. تعلموها داخل جمل، لا وحدها."
+        ]
+      },
+      {
+        "heading": "أفعال المهام والتقدم",
+        "paragraphs": [
+          "carry out تعني تنفيذ: We carried out a survey. وfollow up تعني المتابعة: I'll follow up with the client tomorrow. وwork out تعني إيجاد حل أو حساب: We need to work out the budget. وlook into تعني فحص مشكلة: I'll look into it. وsort out تعني ترتيب أو حل: Can you sort out the problem with the invoice؟",
+          "وكلمة follow-up اسم أيضًا: I sent a follow-up email. والخطأ الشائع قول I will follow up the client بدون with، والأفضل follow up with the client أو follow up on the request."
+        ]
+      },
+      {
+        "heading": "أفعال الاجتماعات والمواعيد",
+        "paragraphs": [
+          "put off تعني تأجيل: The meeting has been put off until next week. وbring forward تعني تقديم الموعد: Can we bring the meeting forward to Monday؟ وcall off تعني إلغاء. وset up تعني ترتيب أو إنشاء: I'll set up a call. وturn up تعني حضور: Only five people turned up. وcatch up تعني اللحاق بالمستجدات: Let's catch up after the meeting.",
+          "ولا تخلطوا بين put off وturn off. الأولى تأجيل، والثانية إطفاء. ولا بين bring forward وput forward التي تعني اقتراح فكرة."
+        ]
+      },
+      {
+        "heading": "أفعال التواصل والتعاون",
+        "paragraphs": [
+          "get back to someone تعني الرد لاحقًا: I'll get back to you by Friday. وpass on تعني نقل معلومة: Could you pass this on to your manager؟ وcover for someone تعني تغطية عمله أثناء غيابه: Can you cover for me tomorrow؟ وtake over تعني تسلّم مسؤولية. وhand over تعني تسليمها.",
+          "والفعل المركب الذي له مفعول ضمير يفصل غالبًا: I'll call you back وليس call back you. وهذه قاعدة تتكرر مع الضمائر: pass it on, sort it out, look into it."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "خذوا بريدًا إلكترونيًا حقيقيًا من عملكم واستبدلوا فيه خمسة أفعال رسمية بأفعال مركبة مناسبة، لكن حافظوا على النبرة المهنية. فالأفعال المركبة مناسبة للمحادثة وللبريد غير الرسمي أكثر من العقود.",
+          "وللتدرب على استخدامها في اجتماع تمثيلي، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "phrasal-verbs-with-get",
+    "title": "الفعل get ومشتقاته: دليل مبسّط لأكثر الأفعال المركبة استخدامًا",
+    "description": "شرح مبسّط لأهم معاني get وأفعاله المركبة مثل get up وget on وget over، مع أخطاء شائعة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "فعل واحد بمعانٍ كثيرة",
+        "paragraphs": [
+          "الفعل get من أكثر الأفعال استخدامًا في الإنجليزية اليومية، ولذلك يربك كثيرًا من المتعلمين. وسبب الارتباك أن معناه يتغير بحسب الكلمة التي بعده. فهو قد يعني يحصل على، أو يصبح، أو يصل، أو يفهم. الطريقة الأفضل أن نتعلمه في مجموعات صغيرة بدل محاولة حفظ كل معانيه دفعة واحدة.",
+          "والخبر الجيد أن get ليس فعلًا مبهمًا، بل هو فعل مرن، ويمكنكم استخدامه بثقة بعد أن تتعلموا خمسة أو ستة أنماط."
+        ]
+      },
+      {
+        "heading": "get وحده",
+        "paragraphs": [
+          "get + اسم تعني يحصل على: I got a new phone. أو يستلم: I got your message. وget + صفة تعني يصبح: It's getting dark. She got angry. وget + مكان تعني يصل: What time did you get home؟ وget + اسم مفعول تكوّن تعابير مثل get married وget lost وget dressed.",
+          "وهناك نمط مفيد آخر هو have got، وهو في البريطانية يعني يملك: I've got a car. I've got two sisters. وهذا مختلف عن get الذي يعني يحصل. فعندما تسمعون I've got to go فمعناها يجب أن أذهب، وهي طريقة شائعة جدًا للقول I must go. وتعلموا هذا الاستعمال لأنه يظهر في المحادثة كل يوم، وسيمنعكم من الحيرة حين يختلف معنى got من جملة إلى أخرى.",
+          "والخطأ الشائع أن نقول I became married بدل I got married، فهذه الجملة تدل على الحدث لا على الحالة. ونقول He is married للحالة. وكذلك get lost تعني ضاع وتستخدم أيضًا كأمر غير مهذب."
+        ]
+      },
+      {
+        "heading": "أفعال مركبة شائعة مع get",
+        "paragraphs": [
+          "get up تعني النهوض من السرير: I get up at seven. وget on with someone تعني التفاهم معه: I get on well with my colleagues. وget along تقريبًا بالمعنى نفسه. وget over تعني التعافي من: She's getting over a cold. وget back تعني العودة: When did you get back؟ وget away تعني الهروب أو أخذ إجازة: We need to get away for a weekend.",
+          "ومن الأخطاء المتكررة استخدام get up بمعنى wake up. فـ wake up تعني أن تفتحوا عيونكم، وget up تعني أن تخرجوا من السرير. ويمكنكم أن تقولوا I woke up at six but got up at seven."
+        ]
+      },
+      {
+        "heading": "get في العمل والدراسة",
+        "paragraphs": [
+          "get through تعني اجتياز: I got through the exam. وget around to تعني أن نجد وقتًا للقيام بشيء: I haven't got around to answering the email. وget ahead تعني التقدم. وget down to تعني الشروع بجدية: Let's get down to business. وget by تعني تدبر الأمر: I can get by in English.",
+          "ولا تفرطوا في استخدام get في الكتابة الرسمية. استبدلوه بفعل أدق مثل receive أو obtain أو become. فالأفضل It became difficult من It got difficult في تقرير رسمي."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا عشر جمل عن يوم عادي في حياتكم بالفعل get بعشرة استخدامات مختلفة. وبعد ذلك غيّروا كل جملة إلى فعل آخر أدق، وراقبوا الفرق في النبرة.",
+          "ولشرح أدق من معلّم يربط هذه الأنماط بحياتكم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "separable-phrasal-verbs-rules",
+    "title": "الأفعال المركبة القابلة للفصل: متى نفصل الفعل عن الحرف؟",
+    "description": "قاعدة بسيطة تحسم الجدل حول وضع الضمير في الأفعال المركبة مثل pick it up وlook after her، مع أمثلة وتمارين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "المشكلة التي تواجه الجميع",
+        "paragraphs": [
+          "تتعلمون الفعل المركب pick up، ثم تسمعون أحدهم يقول pick it up ولا تعرفون لماذا فصل الكلمتين. وفي جملة أخرى تسمعون look after the children ولا يمكن فصلها بهذه الطريقة. هذا الاختلاف بين الأفعال القابلة للفصل وغير القابلة هو ما يربك المتعلمين العرب، لأن العربية لا تعرف هذه الظاهرة.",
+          "الخبر الجيد أن هناك قاعدة واحدة تكفي لتتجنبوا معظم الأخطاء، وسنعرضها بالتدريج."
+        ]
+      },
+      {
+        "heading": "الأفعال القابلة للفصل",
+        "paragraphs": [
+          "بعض الأفعال تسمح بوضع المفعول به بين الفعل والحرف أو بعدهما. نقول turn off the light أو turn the light off، وكلاهما صحيح. لكن عندما يكون المفعول ضميرًا، مثل it وthem وhim وher وus وme، فلا بد أن يأتي في الوسط: turn it off، ولا نقول turn off it.",
+          "ويمكنكم أن تتخيلوا الأمر هكذا: الضمير كلمة قصيرة وخفيفة، فلا تتحمل التأخر بعد الحرف، ولذلك تقفز إلى الوسط. أما الاسم الطويل مثل the red jacket that I bought yesterday فيفضل أن يأتي بعد الفعل المركب كله: Put on the red jacket that I bought yesterday. فلو فصلناه لصارت الجملة ثقيلة: Put the red jacket that I bought yesterday on. وهذه الملاحظة تساعدكم على الاختيار حين يكون الفصل جائزًا.",
+          "أمثلة أخرى: pick up the phone وpick the phone up وpick it up. وwrite down the address وwrite the address down وwrite it down. وfill in the form وfill the form in وfill it in. وهذه الأفعال تأخذ مفعولًا مباشرًا يمكن نقله."
+        ]
+      },
+      {
+        "heading": "الأفعال غير القابلة للفصل",
+        "paragraphs": [
+          "أفعال أخرى لا يجوز فصلها أبدًا: look after the children، وليس look the children after. وlook at the picture وlook at it. وget on the bus، وget off the train. وdepend on, listen to, wait for. وهنا يبقى الحرف ملتصقًا بالفعل حتى مع الضمير: look after them، وwait for her.",
+          "ونصيحة: عندما تتعلمون فعلًا مركبًا جديدًا اكتبوه في دفتركم بأحد شكلين: pick (something) up للقابل للفصل، وlook after (someone) لغير القابل. فهذا يريكم الشكل مباشرة."
+        ]
+      },
+      {
+        "heading": "كيف تعرفون؟ وأخطاء شائعة",
+        "paragraphs": [
+          "لا توجد قاعدة تغني تمامًا عن الحفظ، لكن المعاجم الجيدة تشير إلى ذلك. وهناك ملاحظة عملية: الأفعال التي لا يتبعها مفعول على الإطلاق، مثل get up وgrow up وcome back، لا مشكلة فيها لأنها لا تفصل. والمشكلة فقط حين يكون هناك مفعول.",
+          "ومن الأخطاء المتكررة: I picked up it وI turned off it. والصواب I picked it up وI turned it off. وكذلك I looked it up في القاموس، لا I looked up it."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "خذوا عشرة أفعال مركبة وضعوا لكل فعل جملتين، إحداهما بمفعول اسم والأخرى بضمير. وبعد ذلك استخدموا ورقة تغطون فيها الجواب وصححوا أنفسكم.",
+          "وللتدريب مع معلّم يصحح أخطاءكم بسرعة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "adjective-preposition-combinations",
+    "title": "الصفات مع حروف الجر: interested in وafraid of وgood at وغيرها",
+    "description": "أهم الصفات التي ترتبط بحرف جر محدد، وطريقة حفظها في مجموعات، مع الأخطاء الشائعة عند العرب.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "حرف الجر الذي لا يطابق العربية",
+        "paragraphs": [
+          "من أكثر أخطاء المتعلمين العرب استخدام حرف جر خاطئ بعد الصفة. نقول بالعربية «مهتم بـ» فينقل المتعلم الباء إلى with فيقول interested with، والصواب interested in. وهذا خطأ لا يغير المعنى كثيرًا، لكنه يظهر سريعًا لأي ناطق بالإنجليزية.",
+          "وليس هناك طريقة سحرية، فالحل هو التعلم في مجموعات وتكرار الجمل الكاملة."
+        ]
+      },
+      {
+        "heading": "مجموعة in وat وof",
+        "paragraphs": [
+          "in: interested in وrich in وinvolved in. وat: good at maths لا good in maths. good at, bad at, surprised at أو by. وangry at أو with. وof: afraid of, proud of, tired of, jealous of, full of, fond of.",
+          "وهناك صفات تأخذ أكثر من حرف جر بمعانٍ مختلفة قليلًا. فنقول good at cooking لمن يتقن الطبخ، وgood for health لما يفيد الصحة، وgood to someone لمن يعامل غيره بلطف. وكذلك angry at a situation وangry with a person، وexcited about a future event. وهذه الدقة هي ما يجعل كلامكم يبدو طبيعيًا. وعندما تشكون في حرف الجر فاكتبوا الصفة في محرك بحث مع كلمة preposition أو راجعوا قاموسًا جيدًا يعرض الأمثلة.",
+          "أمثلة: I'm afraid of spiders. She is proud of her son. He's good at drawing. I'm interested in history. ولاحظوا أن بعد حرف الجر نستخدم اسمًا أو ing، لا مصدرًا مع to: I'm good at cooking، لا I'm good at to cook."
+        ]
+      },
+      {
+        "heading": "مجموعة to وwith وabout وfor",
+        "paragraphs": [
+          "to: married to, similar to, used to, kind to, rude to. وwith: angry with someone, pleased with, bored with, busy with. وabout: worried about, excited about, sure about, nervous about. وfor: ready for, famous for, responsible for, late for, sorry for.",
+          "مثال: I'm worried about the exam. We're excited about the trip. The city is famous for its food. وتذكروا أن sorry for شيء وsorry about شيء آخر، فنقول I'm sorry for being late لكن I'm sorry about the noise."
+        ]
+      },
+      {
+        "heading": "أخطاء يومية",
+        "paragraphs": [
+          "من أكثر الأخطاء: depend of بدل depend on، وmarried with بدل married to، وdifferent of بدل different from أو to، وinterested of بدل interested in. ومن الأخطاء المتكررة أيضًا I'm agree with you، وهنا agree فعل لا صفة.",
+          "والاختيار بين bored with وbored of وbored by يختلف من متحدث لآخر، لكن bored with وbored by هما الأكثر أمانًا. فاحفظوا الأكثر شيوعًا وارتاحوا."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اكتبوا خمس جمل عن أنفسكم باستخدام: interested in, good at, afraid of, proud of, worried about. ثم كرروا كل جملة في موقف مختلف. وراجعوا قائمة صغيرة يوميًا لمدة عشر دقائق.",
+          "وإن أحببتم أن تحصلوا على قائمة مخصصة لأخطائكم أنتم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "verb-preposition-combinations",
+    "title": "الأفعال مع حروف الجر: listen to وwait for وdepend on بلا أخطاء",
+    "description": "أفعال شائعة تتطلب حرف جر ثابتًا، وأخرى لا تحتاج إلى حرف في الإنجليزية مع أنها تحتاجه في العربية.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "أفعال تحتاج حرفًا وأفعال لا تحتاج",
+        "paragraphs": [
+          "في العربية نقول «استمع إلى» و«انتظر» و«سأل عن»، وفي الإنجليزية تختلف الحروف أو تختفي. فمثلًا نقول listen to music، ونقول wait for the bus، لكن نقول discuss the problem بدون about، ونقول enter the room بدون into. وهذا الاختلاف هو أصل كثير من الأخطاء.",
+          "قاعدتنا: تعلموا الفعل مع حرفه الكامل، لا الفعل وحده."
+        ]
+      },
+      {
+        "heading": "أفعال تحتاج حرف جر",
+        "paragraphs": [
+          "listen to, wait for, look at, depend on, believe in, belong to, laugh at, arrive at أو in، وthink about أو of، وtalk to أو with، وapply for, ask for, pay for, search for, care about.",
+          "ومن الحيل المفيدة أن تتعلموا الفعل مع مفعوله النموذجي: listen to music، wait for the bus، depend on the weather، look at the screen. فالعين تعتاد الثنائي كله، وعندما تكتبون لاحقًا تجدون الحرف يأتي وحده. وهذا أفضل من حفظ قائمة أحرف جر منفصلة عن الأفعال. ومن المفيد أيضًا أن تقرؤوا كثيرًا، لأن القراءة تعرضكم لهذه التراكيب مئات المرات دون جهد.",
+          "أمثلة: I'm listening to the radio. We're waiting for a taxi. It depends on the weather. She believes in hard work. This book belongs to me. ونقول arrive at the airport لكن arrive in Cairo، فنستخدم in مع المدن والدول وat مع الأماكن الصغيرة."
+        ]
+      },
+      {
+        "heading": "أفعال لا تحتاج حرف جر",
+        "paragraphs": [
+          "discuss something, وليس discuss about something. enter a place، وليس enter into a place في المعنى المعتاد. marry someone، وليس marry with someone. reach a place، وليس reach to. answer a question، وليس answer to a question إلا بمعانٍ أخرى. call someone وليس call to someone.",
+          "أمثلة صحيحة: We discussed the plan. He entered the office. She married a doctor. We reached the hotel at night. وهذا الخطأ شائع جدًا في كتابات العرب: I will discuss about this topic في المقالات."
+        ]
+      },
+      {
+        "heading": "أفعال تتغير معانيها مع الحرف",
+        "paragraphs": [
+          "look for تعني يبحث عن، وlook after تعني يعتني، وlook at تعني ينظر. وthink about تعني يفكر في أمر، وthink of تعني يتذكر أو يخطر في البال. وtalk to someone وtalk about something. وask for something وask someone a question. وهذه الفروق مهمة لأنها تغيّر المعنى.",
+          "وانتبهوا إلى الأفعال التي تتغير معانيها حين تُستعمل بالمبني للمجهول أو مع ing، فنقول I'm looking forward to meeting you، وهنا to حرف جر وليست جزءًا من مصدر، ولذلك يأتي بعدها ing. وكذلك I'm used to waking up early وI'm committed to finishing the project. وهذه من أكثر النقاط التي يخطئ فيها المتعلمون لأنهم يظنون أن to تعني دائمًا أن الفعل التالي مصدر.",
+          "ومن المفيد أن تجمعوا كل فعل في ورقة مع كل الحروف التي يأخذها وجملة لكل حرف."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "صححوا هذه الجمل: She is listening the teacher. We discussed about the budget. I'm waiting my friend. He depends of his parents. ثم اكتبوا جملة جديدة لكل فعل. وستجدون أن التصحيح يثبّت الشكل الصحيح.",
+          "وللتدريب على مثل هذه الأخطاء مع معلّم يلاحظها فورًا، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "prepositions-of-movement-english",
+    "title": "حروف جر الحركة: to وinto وthrough وacross وalong بوضوح",
+    "description": "الفرق بين حروف الحركة في الإنجليزية، مع أمثلة من الحياة اليومية وأخطاء شائعة وتمارين بسيطة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "حروف تصف الحركة لا المكان",
+        "paragraphs": [
+          "حروف المكان مثل in وon وat تخبرنا أين يوجد الشيء. أما حروف الحركة فتخبرنا إلى أين يتحرك ومن أين ومن أي طريق. وهي مهمة جدًا في وصف الطريق أو الرحلة أو أي حدث. ولأن العربية تستخدم كلمات أقل للتفريق بينها، يخلط المتعلمون بينها كثيرًا.",
+          "سنأخذ أهمها في مجموعات صغيرة مع جمل مفهومة."
+        ]
+      },
+      {
+        "heading": "to وfrom وinto وout of",
+        "paragraphs": [
+          "to تدل على الاتجاه: I'm going to school. وfrom تدل على نقطة البدء: She came from Alexandria. وinto تدل على الدخول: He walked into the room. وout of تدل على الخروج: She got out of the car. والفرق بين in وinto أن in للمكان الثابت وinto للحركة نحو الداخل.",
+          "وهناك حالة خاصة مع الأماكن المعروفة: نقول go to school وgo to work وgo to bed وgo to church بدون the عندما نتحدث عن النشاط المعتاد. لكن نقول I went to the school to meet the teacher عندما نقصد المبنى. وهذا يتصل بالحركة لأن to هنا تعبر عن الوجهة. وراجعوا أيضًا go home وgo abroad وgo upstairs التي لا تأخذ to لأنها ظروف مكان.",
+          "والخطأ الشائع: I'm going to home. والصواب I'm going home، لأن home هنا ظرف ولا يحتاج إلى to. ومثل ذلك: I arrived home وليس arrived to home."
+        ]
+      },
+      {
+        "heading": "through وacross وalong وover",
+        "paragraphs": [
+          "through تعني من الداخل إلى الخارج عبر شيء محاط: We drove through a tunnel. وacross تعني من جانب إلى الجانب الآخر لسطح: They swam across the river. وalong تعني على طول خط: We walked along the beach. وover تعني فوق وعبر: The plane flew over the mountains.",
+          "والخلط الشائع بين through وacross. تخيلوا أنكم تعبرون غابة فهذا through، وتعبرون شارعًا فهذا across the street."
+        ]
+      },
+      {
+        "heading": "up وdown وaround وpast وtowards",
+        "paragraphs": [
+          "up وdown يدلان على الاتجاه صعودًا أو نزولًا: We walked up the hill. She ran down the stairs. وaround تعني حول: We walked around the lake. وpast تعني تجاوز: Go past the bank. وtowards تعني في اتجاه: He walked towards the door.",
+          "ويفيدكم أن تتخيلوا الحركة في صورة: ارسموا خطًا بالقلم من نقطة إلى نقطة، ثم اسألوا أنفسكم: هل يمر الخط داخل شيء؟ فهذا through. هل يقطع سطحًا من جانب إلى آخر؟ فهذا across. هل يتبع حافة أو خطًا طويلًا؟ فهذا along. هل يدور حول شيء؟ فهذا around. هذا التخيل البصري يساعد العقل على اختيار الحرف بسرعة أكبر من الحفظ المجرد، وخاصة عند التحدث.",
+          "وفي إعطاء الاتجاهات تسمعون: Go along this street, turn left at the corner, then walk past the supermarket and across the road. وهي جملة مليئة بحروف الحركة."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "صفوا طريقكم من البيت إلى العمل أو الدراسة بخمس جمل تستخدمون فيها خمسة حروف حركة مختلفة. ثم ارسموا الخريطة وقارنوها بالوصف.",
+          "ولتتدربوا على وصف الطرق في حوار حقيقي، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "listening-for-gist-and-detail",
+    "title": "الاستماع للفكرة العامة وللتفاصيل: مهارتان تحتاجان إلى تدريب مختلف",
+    "description": "كيف تتدربون على فهم الفكرة العامة أولًا ثم التفاصيل، وكيف تستعملون الاستماع المتكرر لتحسين فهمكم بسرعة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا نفهم الكلمات ولا نفهم الرسالة؟",
+        "paragraphs": [
+          "كثير من المتعلمين يحاولون فهم كل كلمة أثناء الاستماع، فيتعثرون عند كلمة واحدة ويضيع الباقي. والحقيقة أن الاستماع نوعان: الاستماع للفكرة العامة listening for gist، والاستماع للتفاصيل listening for detail. ولكل منهما أسلوب وتدريب.",
+          "في الحياة اليومية نبدأ بالفكرة العامة: عن ماذا يتحدثون؟ ثم ننتقل إلى التفاصيل عند الحاجة: متى؟ وكم السعر؟ وأين؟"
+        ]
+      },
+      {
+        "heading": "الاستماع للفكرة العامة",
+        "paragraphs": [
+          "قبل أن تشغلوا التسجيل اسألوا أنفسكم: ما الموضوع المتوقع؟ من المتحدثون؟ ثم استمعوا مرة واحدة دون توقف وحاولوا الإجابة عن سؤالين فقط: ما الموضوع؟ وكيف يشعر المتحدثون؟ لا تدوّنوا تفاصيل، ولا تتوقفوا عند كلمة مجهولة.",
+          "وهناك مصدر آخر للضياع هو اللهجات. فقد تفهمون المذيع البريطاني ثم تتعثرون مع متحدث أسترالي أو هندي أو أمريكي. لا بأس، فهذا يحدث لكل متعلم. تعرّضوا لأكثر من لهجة بالتدريج، وابدؤوا بتسجيلات واضحة قبل الأفلام السريعة. والمهم أن تعتادوا فكرة أن اللغة الواحدة لها أصوات متعددة، وأن فهم لهجة جديدة يحتاج إلى أسبوعين من التعرض المنتظم في العادة.",
+          "مثلًا في تسجيل حوار بين موظفة وعميل، قد تفهمون أن الحديث عن شكوى بسبب تأخر طلب. هذه هي الفكرة العامة، وهي كافية في المرة الأولى."
+        ]
+      },
+      {
+        "heading": "الاستماع للتفاصيل",
+        "paragraphs": [
+          "في المرة الثانية استمعوا لمعلومة محددة: رقم، أو اسم، أو وقت. وتذكروا أن بعض المعلومات تأتي في ثوانٍ قليلة، فاعرفوا مسبقًا ما تبحثون عنه. وهنا تفيد الأرقام والتواريخ: thirteen وthirty يختلفان في موضع التشديد.",
+          "وانتبهوا إلى الكلمات المفتاحية في السؤال، لأن التسجيل قد يستخدم مرادفًا بدل الكلمة نفسها. فإذا كان السؤال عن cost فقد يقول المتحدث price أو charge."
+        ]
+      },
+      {
+        "heading": "ماذا نفعل عند الضياع؟",
+        "paragraphs": [
+          "إذا ضاع منكم جزء، لا تتوقفوا. استمروا وحاولوا إيجاد الفكرة من السياق. وبعد انتهاء التسجيل اقرؤوا النص المكتوب إن وجد، وضعوا خطًا تحت الكلمات التي لم تسمعوها رغم معرفتكم بها. هذه ليست مشكلة مفردات، بل مشكلة نطق متصل connected speech.",
+          "وفي الامتحانات مثل IELTS يُشار إلى هذين النوعين بوضوح، فالأسئلة التي تطلب الفكرة الرئيسة تختلف عن أسئلة ملء الفراغ. وفي أسئلة ملء الفراغ تتوقعون نوع الكلمة المفقودة: اسم أم رقم أم صفة، وتقرؤون ما قبل الفراغ وما بعده قبل التشغيل. وهذه العادة تضاعف تركيزكم. وحتى لو لم تكونوا تستعدون لامتحان، فإن اتباع هذا الأسلوب مع أي تسجيل يمنحكم طريقة منظمة بدل الاستماع العشوائي.",
+          "ثم أعيدوا الاستماع مع النص مرتين، ثم مرة بدونه. هذا الأسلوب بسيط وفعّال، ويمكن تكراره مع أي تسجيل قصير بمدة دقيقتين."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اختاروا تسجيلًا قصيرًا بمستواكم، ونفذوا الخطوات: توقع، ثم فكرة عامة، ثم تفاصيل، ثم نص مكتوب، ثم إعادة. وسجلوا ثلاث كلمات تعلمتموها منه. كرروا هذا ثلاث مرات أسبوعيًا.",
+          "وللحصول على تسجيلات مناسبة لمستواكم وتدريب موجّه مع معلّم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "connected-speech-listening-english",
+    "title": "لماذا لا نفهم الإنجليزية السريعة؟ الكلام المتصل وgonna وwanna",
+    "description": "كيف يغيّر الناطقون الكلمات حين يتحدثون بسرعة، وكيف تدربون أذنكم على gonna وwanna وwhaddaya وغيرها.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "الكلمات لا تُنطق منفصلة",
+        "paragraphs": [
+          "عندما تتعلمون كلمة تسمعونها في القاموس منطوقة بعناية. لكن الناطقين لا يتحدثون كلمة كلمة، بل يصلون الكلمات ببعضها ويختصرون بعضها. فتسمعون ما يشبه Whaddaya want؟ بدلًا من What do you want؟ وهذا هو سبب الشعور بأن الإنجليزية سريعة جدًا مع أنكم تعرفون كل كلمة.",
+          "هذه الظاهرة اسمها الكلام المتصل connected speech، وهي طبيعية وموجودة في كل اللغات، حتى العربية."
+        ]
+      },
+      {
+        "heading": "الاختصارات المشهورة",
+        "paragraphs": [
+          "going to تصبح gonna، وwant to تصبح wanna، وgot to تصبح gotta، وlet me تصبح lemme، وkind of تصبح kinda. وفي الكتابة العفوية ستجدونها، لكن لا تكتبوها في رسالة رسمية. أما في الكلام فهي طبيعية تمامًا: I'm gonna call her tonight. I wanna go home.",
+          "والمهم أن تفهموها لا أن تقلدوها بالضرورة. وعندما تتحدثون بوضوح فهذا مقبول ومفهوم، لكن أذنكم يجب أن تتعرف إليها."
+        ]
+      },
+      {
+        "heading": "الوصل والحذف",
+        "paragraphs": [
+          "عندما تنتهي كلمة بصوت ساكن وتبدأ التالية بحرف علة، يلتصقان: turn it off تُسمع كأنها tur-ni-toff. وفي جملة a lot of تُسمع alotta. وبعض الأصوات تُحذف: next day تُسمع nex day. وهذا يفسر لماذا لا تسمعون حرف t أحيانًا في مثل want to.",
+          "ومن الأمثلة التي تربك كثيرًا: Did you eat yet؟ تُسمع Jeet yet؟ وWould you like some؟ تُسمع Wouldja like some؟ وفي الجمل السريعة تضيع الكلمات الصغيرة تمامًا. فعندما تسمعون جملة لا تفهمونها، لا تقولوا إن مستواكم ضعيف، بل اسألوا أنفسكم: أي كلمات قد تكون اندمجت؟ هذا السؤال وحده يغير طريقة الاستماع، ويحول الإحباط إلى لغز يمكن حله.",
+          "والكلمات الوظيفية مثل to وof وand وthe وcan تُنطق ضعيفة وسريعة، لأن الكلمات المحتوى مثل الأسماء والأفعال هي التي تحمل التشديد. وهذا هو إيقاع الإنجليزية الذي يحتاج أذنكم أن تتعود عليه."
+        ]
+      },
+      {
+        "heading": "كيف تدربون أذنكم؟",
+        "paragraphs": [
+          "ابدؤوا بتسجيل قصير مع نص مكتوب. استمعوا وتابعوا النص، وضعوا علامة على المواضع التي يتصل فيها الكلام. ثم جربوا dictation أي كتابة ما تسمعون جملة جملة، ثم قارنوا بالنص. ستكتشفون أن الأخطاء ليست في المفردات بل في الوصل.",
+          "وجربوا shadowing، أي تكرار الكلام بعد المتحدث مباشرة وبالسرعة نفسها. وقد يبدو صعبًا في البداية، لكنه يدرب الفم والأذن معًا، وسيتحسن فهمكم ونطقكم."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اختاروا مقطعًا مدته دقيقة من برنامج تحبونه، واكتبوا ما تسمعون، ثم قارنوا مع الترجمة الإنجليزية. ضعوا خطًا تحت خمسة مواضع وصل أو اختصار وكرروها بصوتكم.",
+          "وللتدريب مع معلّم يشرح لكم هذه الظواهر ويدربكم عليها، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "reading-news-in-english",
+    "title": "قراءة الأخبار بالإنجليزية: من العناوين إلى التفاصيل دون إرهاق",
+    "description": "كيف تقرؤون خبرًا إنجليزيًا بمستوى متوسط: فهم العنوان والبنية والمفردات الإخبارية المتكررة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لماذا الأخبار مفيدة للمتعلم؟",
+        "paragraphs": [
+          "الأخبار نص حقيقي يُكتب كل يوم، ومفرداته تتكرر، وله بنية واضحة، ولذلك هو مادة ممتازة للقراءة. لكن المتعلم قد يشعر بالإرهاق أمام عنوان مختصر مليء بكلمات غريبة. والسبب أن لغة الأخبار لها قواعدها الخاصة، وإذا عرفتموها صار الأمر أسهل.",
+          "ابدؤوا بمواضيع تعرفونها، مثل رياضة أو تقنية أو أخبار مدينتكم، لأن المعرفة السابقة تساعد على الفهم حتى مع كلمات جديدة."
+        ]
+      },
+      {
+        "heading": "قراءة العناوين",
+        "paragraphs": [
+          "العنوان الإخباري يحذف كلمات كثيرة ويستخدم المضارع للأحداث الماضية: Prime Minister announces new plan. وهذا يعني أن الحدث حصل، لا أنه يحصل الآن. وتُحذف أدوات التعريف وأفعال مثل is. والمصدر يعبر عن المستقبل: Government to build new hospital.",
+          "وكلمات العناوين غالبًا قصيرة: cut بدل reduce، وhit بدل affect، وbid بدل attempt. وهي تظهر كثيرًا، فتعلموها."
+        ]
+      },
+      {
+        "heading": "بنية الخبر",
+        "paragraphs": [
+          "الفقرة الأولى تجيب عن من وماذا ومتى وأين، وهي تلخص الخبر كله. وبقية النص تفاصيل. فإذا كان وقتكم قصيرًا اكتفوا بالعنوان والفقرة الأولى، فهما يعطيانكم الخبر. وإن أردتم التعمق فاقرؤوا الباقي.",
+          "وتساعدكم قراءة الخبر نفسه من مصدرين مختلفين، فتلاحظون أن الحقائق متشابهة بينما تختلف الكلمات المختارة. وهذا تمرين ممتاز لمفردات الحياد والانحياز: فبعض الكتّاب يقولون crowd وآخرون يقولون mob، وبعضهم يقول protest وآخرون riot. وتعلّم هذه الفروق يجعلكم قراء أذكى بالإنجليزية وبلغتكم أيضًا، فتنتبهون إلى أثر الكلمة في الانطباع الذي يتركه الخبر.",
+          "وتعرفوا على التقارير المنقولة، فالأخبار مليئة بعبارات مثل The minister said that... وAccording to officials... وستجدون أن الفعل غالبًا يتراجع زمنًا: He said the plan was ready."
+        ]
+      },
+      {
+        "heading": "مفردات إخبارية متكررة",
+        "paragraphs": [
+          "ستجدون كلمات مثل announce, claim, reveal, warn, urge, confirm, deny. وكذلك economy, election, policy, crisis, agreement. وتفرق بين claim التي تعني ادعى وstate التي تعني صرّح. وهذه الفروق تؤثر في الحياد.",
+          "ولكي تبنوا عادة، اختاروا ثلاثة مواقع أخبار مناسبة لمستواكم، واجعلوا قراءة خبر واحد من كل منها جزءًا من روتينكم الصباحي لا يتجاوز عشر دقائق. وفي نهاية كل أسبوع راجعوا قائمة الكلمات التي سجلتموها، فستجدون أن بعضها ظهر مرتين أو ثلاثًا. وهذا التكرار الطبيعي هو أفضل دليل على أن هذه الكلمات تستحق الحفظ، لأن اللغة نفسها تخبركم بما هو مهم.",
+          "ولا تحاولوا ترجمة كل كلمة. اختاروا خمس كلمات لكل خبر، وهي التي تتكرر أو التي تعطل الفهم. وراجعوها في اليوم التالي."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "اختاروا خبرًا قصيرًا في اليوم من موقع بسيط للمتعلمين، واقرؤوا العنوان والفقرة الأولى، ثم لخصوهما بجملة بكلماتكم. بعد أسبوع جربوا خبرًا أطول.",
+          "وإن كنتم تريدون من يختار لكم نصوصًا تناسب مستواكم ويناقشها معكم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "skimming-and-scanning-english-reading",
+    "title": "القراءة السريعة والقراءة الانتقائية: skimming وscanning بالإنجليزية",
+    "description": "أسلوبان في القراءة يوفران الوقت: skimming لفهم الفكرة العامة وscanning للعثور على معلومة محددة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لا نقرأ كل النصوص بالطريقة نفسها",
+        "paragraphs": [
+          "في لغتكم الأولى لا تقرؤون قائمة أسعار كما تقرؤون رواية. أنتم تختارون الطريقة تلقائيًا. لكن في الإنجليزية يقرأ كثير من المتعلمين كل نص كلمة كلمة، فيتعبون ويبطئون ويفقدون الفكرة. والحل أن نتعلم أسلوبين: skimming وscanning.",
+          "وهذا مفيد جدًا في الامتحانات، وفي قراءة الرسائل الطويلة في العمل، وفي أي موقف تريدون فيه معلومة بسرعة."
+        ]
+      },
+      {
+        "heading": "skimming: الفكرة العامة",
+        "paragraphs": [
+          "skim تعني المرور السريع على النص لفهم موضوعه. اقرؤوا العنوان، والفقرة الأولى، والجملة الأولى من كل فقرة، والفقرة الأخيرة. ولا تتوقفوا عند كلمة صعبة. وبعد دقيقة أو دقيقتين ينبغي أن تستطيعوا القول: النص عن كذا، ويقول كذا.",
+          "مثلًا قبل قراءة مقال عن النوم، يمكنكم أن تعرفوا من الجمل الأولى أنه يتحدث عن أسباب قلة النوم ثم نصائح. وبهذا تقرأون بعد ذلك وأنتم تعرفون ما تتوقعون."
+        ]
+      },
+      {
+        "heading": "scanning: البحث عن معلومة",
+        "paragraphs": [
+          "scan تعني تحريك العين على النص بحثًا عن شيء محدد: اسم أو رقم أو تاريخ أو كلمة. لا تقرؤوا الجمل كاملة. ابحثوا بعينكم عن شكل الكلمة، مثل رقم أو حرف كبير في بداية الاسم. وعندما تجدونها اقرؤوا الجملة حولها فقط.",
+          "ويمكنكم تحسين السرعة بتمرين بسيط: ضعوا مؤقتًا لدقيقة واحدة، وابحثوا في صفحة كاملة عن كلمة محددة مثل year أو price أو free. كرروا التمرين بكلمات مختلفة. ستكتشفون أن العين تتدرب على التقاط شكل الكلمة دون قراءة ما حولها. وبعد أسبوعين من التمرين اليومي الخفيف ستلاحظون أن البحث في نص امتحان أو في بريد طويل أصبح أسرع بكثير.",
+          "مثال: في جدول مواعيد قطارات تبحثون عن القطار المتجه إلى لندن بعد الساعة العاشرة. لا تقرؤوا كل الجدول. وهذا هو scanning."
+        ]
+      },
+      {
+        "heading": "أخطاء شائعة",
+        "paragraphs": [
+          "أول خطأ هو التوقف عند كل كلمة مجهولة. فإذا لم تكن الكلمة ضرورية لفهم الفكرة، تجاوزوها. وثاني خطأ هو الإشارة بالقلم تحت الكلمات مما يبطئ العين. وثالث خطأ هو قراءة الأسئلة بعد النص بدل قبله. اقرؤوا الأسئلة أولًا، فتعرفون ما تبحثون عنه.",
+          "ولا تخلطوا بين الأسلوبين. فإذا كان هدفكم فهم الموضوع فهذا skimming، وإذا كان هدفكم معلومة بعينها فهذا scanning. وإذا أردتم فهم كل شيء بدقة فهذه قراءة تفصيلية intensive reading لها وقتها."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "خذوا صفحة من موقع إعلانات أو مقال، وضعوا لأنفسكم دقيقتين للتصفح، ثم اكتبوا الموضوع في جملة. ثم اختاروا ثلاثة أسئلة، مثل: كم السعر؟ ومتى؟ وأين؟ وأجيبوا بالبحث فقط.",
+          "وللتدرب على نصوص الامتحانات والعمل مع معلّم يعطيكم نصائح وتوقيتًا، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "guess-unknown-words-from-context",
+    "title": "كيف تخمنون معنى الكلمة الجديدة من السياق دون قاموس",
+    "description": "طريقة بسيطة من أربع خطوات لتخمين معنى كلمة مجهولة أثناء القراءة أو الاستماع، مع أمثلة وتحذيرات.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "لا تفتحوا القاموس فورًا",
+        "paragraphs": [
+          "عندما تقابلون كلمة جديدة أثناء القراءة تميلون إلى فتح القاموس فورًا. ولا بأس بذلك أحيانًا، لكن إذا فعلتم ذلك مع كل كلمة فستصبح القراءة بطيئة ومنهكة، وستنسون الفكرة. والأفضل أن تتدربوا على التخمين أولًا، ثم تتحققوا.",
+          "وهذه المهارة تفيدكم أيضًا في الحديث، لأنكم لن تجدوا قاموسًا في المحادثة."
+        ]
+      },
+      {
+        "heading": "الخطوة الأولى: نوع الكلمة",
+        "paragraphs": [
+          "اسألوا: هل الكلمة اسم أم فعل أم صفة أم ظرف؟ يمكنكم معرفة ذلك من موقعها. إذا جاءت بعد the أو a فهي غالبًا اسم أو صفة. وإذا جاءت بعد he أو they فهي فعل. وإذا انتهت بـ ly فهي غالبًا ظرف. هذه المعلومة وحدها تضيّق الاحتمالات كثيرًا.",
+          "مثال: The old man walked slowly down the street. حتى لو لم تعرفوا slowly فستعرفون أنها تصف طريقة المشي."
+        ]
+      },
+      {
+        "heading": "الخطوة الثانية: الكلمات المحيطة",
+        "paragraphs": [
+          "انظروا إلى الجملة قبل الكلمة وبعدها. وغالبًا يكون المعنى موجودًا: The room was so stuffy that we opened all the windows. فتعرفون أن stuffy تعني مليئة بالهواء الراكد، لأننا فتحنا النوافذ. وأحيانًا يعطيكم الكاتب مرادفًا أو شرحًا: Ravenous, or extremely hungry.",
+          "وهناك مصدر آخر للتخمين هو الأمثلة والقوائم. إذا قرأتم Fruits such as mangoes, papayas and guavas فستفهمون أن هذه كلها فواكه حتى لو لم تعرفوا واحدة منها. وإذا وجدتم عبارة like أو such as أو for example فهي إشارة إلى أن ما بعدها مثال يوضح ما قبلها. وانتبهوا كذلك إلى كلمات التباين مثل but وhowever وwhile، لأنها تدلكم على أن المعنى عكس ما سبق.",
+          "وأحيانًا تكون الكلمة مقابلة لما قبلها: He was not frugal; he spent money on everything. فتعرفون أنها تعني مقتصدًا."
+        ]
+      },
+      {
+        "heading": "الخطوة الثالثة: أجزاء الكلمة",
+        "paragraphs": [
+          "تعلموا بعض السوابق واللواحق: un تعني النفي، وre تعني التكرار، وpre تعني قبل، وless تعني بدون، وful تعني ممتلئ. فكلمة unhappy تعني غير سعيد، وrewrite تعني يعيد الكتابة، وhopeless تعني بلا أمل. وهذه الأجزاء تتكرر في مئات الكلمات.",
+          "لكن احذروا، فبعض الكلمات تبدو مألوفة وتخدع. فـ actually تعني في الواقع وليست حاليًا، وeventually تعني في النهاية وليست محتملًا. وهذه كلمات تُسمى false friends."
+        ]
+      },
+      {
+        "heading": "الخطوة الرابعة: التحقق",
+        "paragraphs": [
+          "بعد التخمين، تأكدوا من المعنى في قاموس أو مع المعلم. ثم اكتبوا الكلمة مع الجملة التي رأيتموها فيها. وبهذا تتعلمون الكلمة في سياقها، وهذا يثبتها أفضل من القائمة المنفصلة. وراجعوها بعد يوم وبعد أسبوع.",
+          "وإذا كان تخمينكم خاطئًا فلا بأس، فهذا يزيد انتباهكم عند الخطأ. والمهم أن تسألوا أنفسكم: ما الذي في السياق أوهمني؟"
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "خذوا فقرة من نص وضعوا خطًا تحت خمس كلمات لا تعرفونها، وخمنوا معناها كتابيًا بالخطوات الأربع. ثم تحققوا. وسجلوا عدد التخمينات الصحيحة، وستجدون أنه يزيد مع الوقت.",
+          "وللتدرب مع معلّم يدربكم على القراءة الذكية، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-directions-and-public-transport",
+    "title": "الاتجاهات والمواصلات العامة بالإنجليزية: اسألوا وافهموا الجواب",
+    "description": "جمل لسؤال الطريق وفهم الإرشادات وشراء التذاكر واستخدام المترو والحافلات، مع أخطاء شائعة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "اسألوا بأدب ووضوح",
+        "paragraphs": [
+          "عندما تكونون في مدينة جديدة فأكثر ما تحتاجونه هو سؤال الطريق وفهم الجواب. ابدؤوا بجملة مهذبة: Excuse me, could you tell me how to get to the station؟ أو Excuse me, is there a pharmacy near here؟ وتجنبوا قول Where is the station؟ بنبرة حادة، فهي صحيحة لكنها أقل لطفًا.",
+          "وبعد السؤال استمعوا إلى الجواب بتركيز، وإذا لم تفهموا فقولوا: Sorry, could you say that again, more slowly؟ وهذه الجملة وحدها تنقذكم في مواقف كثيرة."
+        ]
+      },
+      {
+        "heading": "فهم الإرشادات",
+        "paragraphs": [
+          "المفردات الأساسية: turn left وturn right وgo straight on وtake the first street on the left وat the traffic lights وat the roundabout وopposite أي مقابل وnext to أي بجانب وbehind أي خلف وbetween أي بين. وستسمعون: It's about five minutes on foot. أي خمس دقائق مشيًا.",
+          "وتذكروا أن الإنجليز والأمريكيين يختلفون في بعض الكلمات: فالطابق الأرضي ground floor في بريطانيا وfirst floor في أمريكا، والمترو underground أو tube في لندن وsubway في نيويورك، والرصيف pavement في بريطانيا وsidewalk في أمريكا. ولا تقلقوا إن سمعتم كلمة لا تعرفونها، فاسألوا What does that mean? أو Could you point to it on the map؟ فالإشارة على الخريطة تحل أغلب المشاكل.",
+          "وأكدوا ما فهمتموه بتكراره: So I go straight on, then turn left at the lights, right؟ فهذا يمنح المتحدث فرصة لتصحيحكم. والخطأ الشائع أن يقول المتعلم It is near of here بدل It's near here."
+        ]
+      },
+      {
+        "heading": "الحافلات والمترو والقطارات",
+        "paragraphs": [
+          "اسألوا: Which bus goes to the city centre؟ How often do the trains run؟ Where do I change؟ وللتذاكر: A single or a return? A single ticket أي ذهاب فقط، وa return ticket أي ذهاب وعودة. وفي أمريكا يقولون one way وround trip. وكلمة platform تعني الرصيف، وstop تعني محطة الحافلة، وstation تعني المحطة الكبيرة.",
+          "وتجدون في المحطة: delayed أي متأخر، وcancelled أي ملغى، وdeparture أي المغادرة، وarrival أي الوصول. وتعلموها فهي تظهر على الشاشات."
+        ]
+      },
+      {
+        "heading": "سيارات الأجرة والتطبيقات",
+        "paragraphs": [
+          "عند ركوب سيارة أجرة قولوا: To the airport, please. وللسؤال عن الأجرة: How much will it cost؟ وعند الوصول: You can drop me off here. وإذا استخدمتم تطبيقًا فستجدون pick up point وdrop off point وfare. ولا تقولوا I want go to، فالصواب I want to go to أو I'd like to go to.",
+          "وإذا أضعتم الطريق فقولوا: I think I'm lost. Could you show me where we are on the map؟ وهي جملة مفيدة جدًا."
+        ]
+      },
+      {
+        "heading": "تمرين وخطوة تالية",
+        "paragraphs": [
+          "افتحوا خريطة لمدينة تعرفونها واكتبوا وصف الطريق من نقطتين، ثم اقرؤوه بصوت عالٍ لصديق يتبعه على الخريطة. وجربوا تمثيل حوار بين مسافر وعابر.",
+          "وللتدرب على حوار الطريق مع معلّم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "present-perfect-continuous-english",
+    "title": "المضارع التام المستمر: متى نقول I have been working؟",
+    "description": "شرح المضارع التام المستمر بأمثلة بسيطة، والفرق بينه وبين التام البسيط، وأخطاء المتعلمين العرب، وتمرين قصير.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "المضارع التام المستمر (present perfect continuous) من الأزمنة التي يتجنبها كثير من المتعلمين لأنهم يرونه طويلًا ومعقدًا. لكن فكرته بسيطة: نستخدمه عندما نريد أن نتحدث عن نشاط بدأ في الماضي وما زال مستمرًا حتى الآن، أو انتهى قبل لحظات وما زالت آثاره ظاهرة.",
+          "مثال: I have been studying English for two years. معناه أنكم بدأتم قبل سنتين وما زلتم تدرسون. ومثال آخر: You look tired. Have you been working all day؟ هنا نرى أثر النشاط على الشخص أمامنا."
+        ]
+      },
+      {
+        "heading": "كيف نكوّن الجملة؟",
+        "paragraphs": [
+          "الصيغة هي: have أو has + been + الفعل مع ing. مثال: I have been waiting، وShe has been living here since 2020. في النفي نقول I haven't been sleeping well. وفي السؤال: How long have you been learning English؟",
+          "انتبهوا إلى has مع he وshe وit، وإلى وجود been دائمًا في الوسط. من الأخطاء الشائعة أن يقول المتعلم I have studying، أي ينسى been، أو I am studying since morning، أي يستخدم المضارع المستمر مع since، والصواب I have been studying since morning."
+        ]
+      },
+      {
+        "heading": "for وsince: الكلمتان الأهم",
+        "paragraphs": [
+          "نستخدم for مع مدة زمنية: for three hours, for a month, for ten years. ونستخدم since مع نقطة بداية: since 8 o'clock, since Monday, since I was a child. العربية تستخدم كلمة «منذ» للحالتين، ولذلك يخلط كثيرون بينهما.",
+          "تمرين سريع: أكملوا الجمل بـ for أو since. I have been working here ___ 2022. She has been cooking ___ two hours. الإجابة: since وfor. جربوا أن تكتبوا خمس جمل مثلها عن حياتكم، فهذه أسرع طريقة لتثبيت القاعدة."
+        ]
+      },
+      {
+        "heading": "التام المستمر أم التام البسيط؟",
+        "paragraphs": [
+          "المستمر يركز على النشاط نفسه وعلى مدته: I have been reading this book for a week، أي ما زلت أقرؤه. أما البسيط فيركز على النتيجة أو العدد: I have read three chapters. قارنوا أيضًا: She has been painting the room، أي ربما لم تنته، وShe has painted the room، أي انتهت.",
+          "وهناك أفعال لا نستخدمها عادة بصيغة المستمر لأنها تصف حالة لا نشاطًا، مثل know وlove وhave بمعنى يملك. نقول I have known him for years وليس I have been knowing him."
+        ]
+      },
+      {
+        "heading": "كيف تتدربون؟",
+        "paragraphs": [
+          "اكتبوا كل مساء ثلاث جمل عما كنتم تفعلونه خلال اليوم أو الأسبوع: I have been trying to wake up early. I have been watching a series. I have been learning new words. ثم اقرؤوها بصوت عالٍ.",
+          "واسألوا أنفسكم أسئلة How long: How long have you been using this phone؟ وأجيبوا عنها. وإذا أردتم معلمًا يصحح جملكم ويدربكم على الزمن بالكلام لا بالقاعدة فقط، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "future-forms-will-going-to-present-continuous",
+    "title": "المستقبل في الإنجليزية: will أم going to أم المضارع المستمر؟",
+    "description": "كيف تختارون بين will وgoing to والمضارع المستمر للمستقبل، مع أمثلة واضحة وأخطاء شائعة وتمرين يومي.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "في العربية نضيف «سوف» أو السين إلى الفعل ونكمل. أما في الإنجليزية فللمستقبل عدة صيغ، وكل صيغة تعطي معنى مختلفًا قليلًا. اختيار الصيغة الصحيحة هو ما يجعل كلامكم طبيعيًا. والخبر الجيد أن القواعد الأساسية ثلاث فقط.",
+          "سنأخذها واحدة واحدة: will، وgoing to، والمضارع المستمر. وفي النهاية ستجدون طريقة سهلة للاختيار بينها."
+        ]
+      },
+      {
+        "heading": "will: قرار اللحظة والتوقع",
+        "paragraphs": [
+          "نستخدم will عندما نقرر شيئًا في لحظة الكلام: The phone is ringing. I'll answer it. وعندما نعد أو نعرض المساعدة: I'll help you with your bags. وعندما نتوقع شيئًا دون دليل واضح: I think it will rain tomorrow.",
+          "الاختصار الطبيعي في الكلام هو I'll وhe'll وwe'll. والنفي won't. خطأ شائع أن يقول المتعلم I will to go، والصواب I will go لأن will فعل مساعد لا يأتي بعده to."
+        ]
+      },
+      {
+        "heading": "going to: خطة أو دليل واضح",
+        "paragraphs": [
+          "نستخدم going to للخطط التي قررناها قبل لحظة الكلام: I'm going to start a new course next month. ونستخدمه حين نرى دليلًا الآن: Look at those clouds. It's going to rain. في الكلام السريع كثيرًا ما تسمعون gonna، لكن اكتبوا going to في الامتحانات والرسائل الرسمية.",
+          "قارنوا: A: We have no milk. B: I'll buy some. هذا قرار لحظي. ثم بعد قليل: I'm going to buy milk on my way home. هذه خطة. الفرق دقيق، وأحيانًا يقبل الاثنان، لكن هذه الفكرة تكفيكم في معظم المواقف."
+        ]
+      },
+      {
+        "heading": "المضارع المستمر للمواعيد المرتبة",
+        "paragraphs": [
+          "عندما يكون هناك ترتيب ووقت محدد نستخدم المضارع المستمر: I'm meeting my teacher at 6 tomorrow. We're flying to Dubai on Friday. المعنى أن الموعد محجوز أو متفق عليه مع أشخاص آخرين.",
+          "أما المضارع البسيط فنستخدمه لجداول رسمية ثابتة: The train leaves at 9 a.m. The class starts at eight. ولا نستخدمه لخططنا الشخصية العادية."
+        ]
+      },
+      {
+        "heading": "أخطاء المتعلمين العرب",
+        "paragraphs": [
+          "الخطأ الأول استخدام will بعد if وwhen للمستقبل: If it will rain, we will stay home. والصواب If it rains, we will stay home. الخطأ الثاني ترجمة «سوف» حرفيًا في كل جملة، فيبدو الكلام ثقيلًا. وفي الكلام اليومي يكفي المضارع المستمر أو going to في معظم الأحيان.",
+          "طريقة سريعة للاختيار: هل هو قرار الآن؟ استخدموا will. هل هو خطة قديمة؟ going to. هل هو موعد مرتب؟ المضارع المستمر."
+        ]
+      },
+      {
+        "heading": "تمرين",
+        "paragraphs": [
+          "اكتبوا ثلاث جمل عن غدٍ: واحدة بـ will عن توقع، وواحدة بـ going to عن خطة، وواحدة بالمضارع المستمر عن موعد. ثم تحدثوا بها بصوت عالٍ.",
+          "وإذا أردتم أن تتدربوا مع معلم على المحادثة بهذه الصيغ، يمكنكم حجز حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "subject-verb-agreement-english",
+    "title": "تطابق الفاعل والفعل في الإنجليزية: لماذا ينسى الجميع حرف s؟",
+    "description": "قواعد تطابق الفاعل والفعل بأمثلة، وحالات الأسماء الجماعية وeveryone وeither، وأخطاء شائعة وتمرين بسيط.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "في العربية يتغير الفعل بحسب الفاعل تغيرًا كبيرًا في الجنس والعدد، فنقول يكتب وتكتب ويكتبون. أما في الإنجليزية فالتغيير قليل جدًا، وهذا القليل هو بالضبط ما ينساه المتعلمون. القاعدة الأساسية: في المضارع البسيط، مع he وshe وit والمفرد الغائب نضيف s إلى الفعل.",
+          "مثال: She works in a bank. They work in a bank. الفرق حرف واحد، لكن الخطأ فيه يظهر فورًا للمستمع."
+        ]
+      },
+      {
+        "heading": "القاعدة الأساسية وأخطاؤها",
+        "paragraphs": [
+          "هذه جمل صحيحة: My brother lives in Jeddah. The shop opens at nine. The children play outside. لاحظوا أن الاسم المفرد يأخذ فعلًا بحرف s، والجمع بدون s، وهذا عكس ما يتوقعه بعض المتعلمين لأن الاسم الجمع ينتهي بـ s بينما الفعل لا.",
+          "ومن أخطاء العرب الشائعة: He go to work by bus، والصواب He goes. وكذلك She don't know، والصواب She doesn't know. ولاحظوا أن الفعل بعد does يعود إلى شكله الأصلي: Does he work؟ وليس Does he works.",
+          "ولا تنسوا أن هذا ينطبق على has أيضًا: She has a car وليس She have a car. وفي الماضي البسيط لا يوجد هذا الخلاف أبدًا، فنقول He worked وThey worked بالشكل نفسه، وهذا من أسباب سهولة الماضي نسبيًا."
+        ]
+      },
+      {
+        "heading": "كلمات تبدو جمعًا وهي مفرد",
+        "paragraphs": [
+          "الضمائر everyone وsomeone وnobody وeverything مفردة في الإنجليزية رغم أن معناها يشمل عددًا من الناس: Everyone is here. Nobody knows the answer. وكذلك الأسماء مثل news وmathematics: The news is good.",
+          "وفي المقابل، كلمات مثل people وpolice جمع: The people are friendly. The police are coming. أما الأسماء الجماعية مثل team وfamily وclass فيمكن أن تكون مفردًا أو جمعًا بحسب المعنى، لكن الأسهل في البداية استخدام المفرد: My team is strong.",
+          "وتأملوا أيضًا الجمل التي تبدأ بـ There: There is a book on the desk، لكن There are two books on the desk. الفعل يتبع الاسم الذي يأتي بعده، وليس كلمة there."
+        ]
+      },
+      {
+        "heading": "and وor وإما",
+        "paragraphs": [
+          "عندما نربط بـ and نستخدم الجمع: Ahmed and Sara are friends. وعندما نربط بـ or أو either...or أو neither...nor فالفعل يطابق الاسم الأقرب إليه: Either my parents or my sister is coming. Neither the teacher nor the students were late.",
+          "وفي الجمل التي فيها عبارة وسطية، تجاهلوها: The box of chocolates is on the table. الفاعل هو box وليس chocolates. هذا الخطأ شائع جدًا حتى عند المتقدمين."
+        ]
+      },
+      {
+        "heading": "كيف تتخلصون من الخطأ؟",
+        "paragraphs": [
+          "في الكتابة، راجعوا كل جملة بسؤال واحد: ما الفاعل؟ مفرد أم جمع؟ ثم انظروا إلى الفعل. وفي الكلام تحتاجون إلى تكرار شفهي حتى تصبح العادة تلقائية. جربوا أن تصفوا روتين شخص آخر في ثماني جمل: My father wakes up at six. He drinks tea...",
+          "اكتبوا الأخطاء في دفتر، وراجعوها. وإذا أردتم معلمًا ينتبه لهذه التفاصيل أثناء حديثكم ويصححها بلطف، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-word-order-sentence-structure",
+    "title": "ترتيب الكلمات في الجملة الإنجليزية: الفاعل ثم الفعل ثم المفعول",
+    "description": "كيف تُبنى الجملة الإنجليزية، وأين نضع الصفة والظرف والمكان والزمان، وأخطاء ترتيب شائعة عند المتعلمين العرب.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "الجملة العربية يمكن أن تبدأ بالفعل أو بالاسم، ويمكن أن نقدم ونؤخر بحرية نسبية. أما الإنجليزية فترتيبها ثابت تقريبًا: الفاعل ثم الفعل ثم المفعول، أي Subject + Verb + Object. نقول Sara reads books ولا نقول Reads Sara books.",
+          "هذا الترتيب هو الهيكل الذي يفهم منه السامع من فعل ماذا بمن. ولذلك فتغيير الترتيب قد يغير المعنى كله: The dog bit the man تختلف عن The man bit the dog."
+        ]
+      },
+      {
+        "heading": "لا بد من فاعل دائمًا",
+        "paragraphs": [
+          "في العربية يمكن حذف الضمير لأن الفعل يدل عليه: أحب القراءة. أما في الإنجليزية فلا بد أن نذكر الفاعل: I like reading. ومن الأخطاء الشائعة: Is raining، والصواب It is raining. وكذلك There is a problem وليس Is a problem.",
+          "وتذكروا أن الجملة الاسمية العربية التي بلا فعل تحتاج إلى فعل to be في الإنجليزية: The weather is nice. My teacher is kind.",
+          "ومن الأخطاء المرتبطة بذلك تكرار الفاعل: My brother he works in Dubai. هذه عادة منقولة من الحديث العربي، والصواب My brother works in Dubai. اقرؤوا جملكم بصوت عالٍ وانتبهوا إلى أي ضمير زائد."
+        ]
+      },
+      {
+        "heading": "الصفة قبل الاسم",
+        "paragraphs": [
+          "الصفة في العربية تأتي بعد الاسم: بيت كبير. وفي الإنجليزية قبله: a big house. ولا تتغير الصفة بحسب عدد الاسم، فنقول two big houses وليس two bigs houses. وإذا اجتمعت عدة صفات فالترتيب المعتاد: الرأي ثم الحجم ثم العمر ثم اللون ثم الأصل ثم المادة، مثل a lovely small old red Turkish carpet.",
+          "لا تحتاجون إلى حفظ القائمة كلها، لكن احذروا من وضع الصفة بعد الاسم، مثل a house big.",
+          "وفي المقارنة أيضًا الصفة قبل الاسم دائمًا: a more expensive phone. أما الاسم المركب فيأتي الاسم الأول فيه كأنه صفة: a school bag، أي حقيبة المدرسة، وهو عكس الإضافة العربية."
+        ]
+      },
+      {
+        "heading": "المكان والزمان والكيفية",
+        "paragraphs": [
+          "في الجملة الإنجليزية الطويلة يأتي بعد المفعول عادة: الكيفية ثم المكان ثم الزمان. مثال: She studies hard at home every evening. وكثيرًا ما نضع الزمان في بداية الجملة للتأكيد: Every evening, she studies hard at home.",
+          "ولا نضع ظرفًا بين الفعل والمفعول المباشر. نقول I like football very much ولا نقول I like very much football. ونقول She speaks English well وليس She speaks well English."
+        ]
+      },
+      {
+        "heading": "الأسئلة والنفي",
+        "paragraphs": [
+          "في السؤال نضع الفعل المساعد قبل الفاعل: Do you like tea? Where does he live? وفي الأسئلة المضمنة نعود إلى الترتيب العادي: Can you tell me where he lives? وليس where does he live.",
+          "تمرين: رتبوا الكلمات: school / goes / to / she / by bus / every day. الجواب: She goes to school by bus every day. وإذا أردتم أن تبنوا جملًا أطول بثقة مع معلم يصحح الترتيب فورًا، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "zero-article-no-article-english",
+    "title": "متى لا نستخدم أي أداة تعريف؟ الـ zero article في الإنجليزية",
+    "description": "متى نحذف a وthe تمامًا: الجمع العام، والأسماء غير المعدودة، والأماكن والمؤسسات، مع أخطاء العرب الشائعة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "معظم الشروح عن الأدوات تتحدث عن a وan وthe، لكن المتعلمين العرب يخطئون كثيرًا في الحالة الرابعة: عدم استخدام أي أداة. نسميها zero article. العربية فيها «ال» التعريف، فيميل المتعلم إلى وضع the في كل مكان تقريبًا، فيقول The life is difficult أو I love the music.",
+          "القاعدة العامة: عندما نتحدث عن شيء بشكل عام، سواء كان جمعًا أو اسمًا غير معدود، لا نضع أداة."
+        ]
+      },
+      {
+        "heading": "الكلام العام",
+        "paragraphs": [
+          "قارنوا: Music is important. أي الموسيقى عمومًا. وThe music at the party was loud. أي موسيقى محددة. وكذلك Dogs are loyal، أي الكلاب عمومًا، وThe dogs next door bark at night، أي كلاب محددة.",
+          "ينطبق هذا على الأسماء المجردة مثل love وtime وhealth، وعلى المواد مثل water وgold، وعلى المأكولات: I like coffee. Life is short. Education is the key to success. ولاحظوا أن الجملة الأخيرة استخدمت the مع key لأنه شيء محدد.",
+          "ومن الحيل المفيدة أن تسألوا أنفسكم: هل أستطيع أن أقول «بعض» قبل الاسم؟ إن كان الجواب نعم، فالاسم عام ولا يحتاج إلى the. Teachers are patient تعني المعلمين عمومًا، أما The teachers in my school are patient فتخص معلمين محددين."
+        ]
+      },
+      {
+        "heading": "أماكن ومؤسسات بلا أداة",
+        "paragraphs": [
+          "نقول go to school وgo to work وgo to bed وgo to university عندما نقصد الغرض الأساسي من المكان: أن ندرس أو نعمل أو ننام. أما إذا قصدنا المبنى نفسه فنستخدم the: I went to the school to meet the headmaster.",
+          "وكذلك نقول in hospital بمعنى أنه مريض، وat home، وby car وby bus وby train عند الحديث عن وسيلة النقل. وهناك أيضًا الوجبات: have breakfast, have lunch."
+        ]
+      },
+      {
+        "heading": "أسماء الأعلام والأيام واللغات",
+        "paragraphs": [
+          "لا نضع أداة قبل معظم الدول والمدن: Egypt, Cairo, Saudi Arabia. لكن نقول the United States وthe United Arab Emirates وthe Netherlands لأنها أسماء جمع أو اتحاد. ولا نضع أداة قبل اللغات: I speak Arabic and English. ولا قبل الأيام والأشهر: on Monday, in March.",
+          "ومن الأخطاء الشائعة: I study the English. والصواب I study English. وكذلك Next year I will travel to the Turkey. والصواب to Turkey.",
+          "وتنبهوا إلى الجبال والبحيرات والجزر: Mount Everest وLake Victoria بلا أداة، لكن the Alps وthe Nile وthe Red Sea مع الأداة. لا تحاولوا حفظ كل شيء، بل اقرؤوا الأمثلة كثيرًا حتى تعتاد أذنكم عليها."
+        ]
+      },
+      {
+        "heading": "طريقة للمراجعة",
+        "paragraphs": [
+          "قبل أن تضعوا the اسألوا: هل أتحدث عن شيء محدد يعرفه المستمع؟ إذا لم يكن كذلك، فغالبًا لا حاجة لأداة. ثم اكتبوا خمس جمل عامة عن أشياء تحبونها: I love tea. Honesty is important. Cars are expensive.",
+          "وإذا كنتم تحبون أن تختبروا فهمكم مع معلم يلتقط هذه الأخطاء الصغيرة أثناء كلامكم، فاحجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "much-many-few-little-quantifiers",
+    "title": "much وmany وfew وlittle وa lot of: كيف نعبر عن الكمية؟",
+    "description": "شرح المحددات الكمية في الإنجليزية: much وmany وsome وany وfew وlittle، مع الفرق بين few وa few وأخطاء شائعة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "نستخدم كلمات الكمية، أو quantifiers، لنقول كم من الشيء عندنا. وفي العربية نقول «كثير» أو «قليل» لكل شيء تقريبًا. أما في الإنجليزية فالكلمة تتغير بحسب نوع الاسم: معدود أم غير معدود. وهذا هو مفتاح الموضوع كله.",
+          "الاسم المعدود هو ما يمكن عده: books, students, apples. وغير المعدود ما لا نعده مباشرة: water, money, information, advice."
+        ]
+      },
+      {
+        "heading": "many وmuch",
+        "paragraphs": [
+          "نستخدم many مع المعدود الجمع: How many books do you have? وmuch مع غير المعدود: How much water do you drink? وفي الجمل المثبتة نفضل a lot of مع النوعين: I have a lot of friends. She drinks a lot of water. فإن much وmany تبدوان رسميتين في الإثبات.",
+          "في النفي والسؤال تظهر much وmany بطبيعية: I don't have much time. Do you have many students? الخطأ الشائع: I have many money، والصواب I have a lot of money أو much money في النفي فقط.",
+          "وهناك كلمات أخرى مفيدة مثل plenty of وenough وlots of: We have plenty of time. Do you have enough chairs؟ وكلمة enough تأتي قبل الاسم وبعد الصفة: enough money وgood enough."
+        ]
+      },
+      {
+        "heading": "few وa few وlittle وa little",
+        "paragraphs": [
+          "few مع المعدود وlittle مع غير المعدود. لكن المعنى يتغير كثيرًا بين وجود a وعدمه. A few friends تعني بعض الأصدقاء، وهذا إيجابي. Few friends تعني أصدقاء قليلين لا يكفون، وهذا سلبي. وكذلك: I have a little time، أي عندي بعض الوقت، وI have little time، أي وقتي ضيق جدًا.",
+          "قارنوا: She has a few good ideas. We have little hope. المعنى الإيجابي أو السلبي يتحدد بوجود a."
+        ]
+      },
+      {
+        "heading": "some وany وno",
+        "paragraphs": [
+          "نستخدم some في الجملة المثبتة: I have some questions. وany في النفي والسؤال: I don't have any questions. Do you have any questions? ونستخدم some في الأسئلة عندما نعرض شيئًا أو نطلبه: Would you like some tea?",
+          "وno تعطي معنى النفي بدون not: I have no time، وهي مثل I don't have any time.",
+          "وبعد some وany يمكن أن نستعمل الاسم الجمع أو غير المعدود: some books وsome water. ويمكن أيضًا استخدام any في الإثبات بمعنى «أي»: You can choose any book you like، أي لا يهم أي كتاب."
+        ]
+      },
+      {
+        "heading": "أخطاء وتمرين",
+        "paragraphs": [
+          "من الأخطاء الشائعة: There are many informations، والصواب There is a lot of information لأن information غير معدودة. وكذلك much people، والصواب many people.",
+          "تمرين: انظروا إلى مطبخكم واكتبوا خمس جمل: There is a lot of rice. There are only a few eggs. There isn't much milk. اقرؤوها بصوت عالٍ. وإذا أردتم تدريبًا حيًا على هذه المفردات مع تصحيح مباشر، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "tag-questions-english",
+    "title": "الأسئلة الذيلية في الإنجليزية: isn't it وdon't you وغيرها",
+    "description": "كيف نكوّن tag questions، ومتى ترتفع النغمة ومتى تنزل، وأخطاء المتعلمين العرب الشائعة، مع تمارين قصيرة للمحادثة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "الأسئلة الذيلية (tag questions) هي أسئلة قصيرة نضعها في نهاية الجملة، مثل It's cold today, isn't it؟ نستخدمها لنؤكد معلومة أو لنبدأ حديثًا ودودًا. تسمعونها كثيرًا في الأفلام وفي المحادثات اليومية، ولذلك تساعدكم على الفهم والكلام الطبيعي.",
+          "وهي تشبه في العربية قولنا «صح؟» أو «مش كده؟» أو «أليس كذلك؟» لكن الإنجليزية لها قاعدة مضبوطة."
+        ]
+      },
+      {
+        "heading": "القاعدة: عكس الجملة",
+        "paragraphs": [
+          "إذا كانت الجملة مثبتة فالذيل منفي، وإذا كانت منفية فالذيل مثبت. مثال: You like coffee, don't you؟ وYou don't like coffee, do you؟ وكذلك She is a teacher, isn't she؟ وThey aren't here, are they؟",
+          "ثم نستخدم الفعل المساعد نفسه الموجود في الجملة، مع الضمير المناسب. وإذا لم يكن هناك فعل مساعد استخدمنا do أو does أو did: He works here, doesn't he؟ You finished the report, didn't you؟",
+          "ومن الأمثلة المفيدة في الحياة اليومية: You haven't eaten yet, have you؟ وHe can swim, can't he؟ وThey will come, won't they؟ لاحظوا أن will تعطي won't وأن can تعطي can't، وهي من أشكال الاختصار غير المنتظمة."
+        ]
+      },
+      {
+        "heading": "حالات خاصة",
+        "paragraphs": [
+          "مع I am نقول I'm late, aren't I؟ وليس amn't I. ومع Let's نقول Let's go, shall we؟ ومع الأمر نقول Close the door, will you؟ ومع There is نقول There is a problem, isn't there؟",
+          "وإذا كانت الجملة فيها كلمة نفي مثل never أو nobody أو hardly فالذيل مثبت: He never calls, does he؟ Nobody came, did they؟",
+          "وفي الكلام الودي مع الأجانب تعمل الأسئلة الذيلية كجسر: The food here is great, isn't it؟ هذه الجملة تدعو الطرف الآخر إلى الرد، وهي أسهل من البدء بسؤال مباشر عن حياته."
+        ]
+      },
+      {
+        "heading": "النغمة: سؤال حقيقي أم تأكيد؟",
+        "paragraphs": [
+          "إذا ارتفعت نغمة صوتكم في الذيل فأنتم تسألون حقًا ولا تعرفون الجواب: You're coming tonight, aren't you؟ ↗. وإذا انخفضت النغمة فأنتم تنتظرون موافقة فقط: Nice weather, isn't it؟ ↘.",
+          "هذه النغمة مهمة أكثر من القاعدة نفسها، لأن المستمع يفهم نيتكم منها. استمعوا إلى مسلسل بالإنجليزية وعدوا كم مرة تسمعون ذيلًا واحدًا في حلقة.",
+          "وعند الكتابة نادرًا ما نحتاج إلى الأسئلة الذيلية، فهي أسلوب كلام في الأساس. استخدموها في المحادثة والرسائل غير الرسمية، وتجنبوها في المقالات الأكاديمية."
+        ]
+      },
+      {
+        "heading": "أخطاء وتدريب",
+        "paragraphs": [
+          "من الأخطاء الشائعة استخدام isn't it مع كل الجمل، كما يفعل بعضهم: You like tea, isn't it؟ والصواب don't you. وهناك من ينسى عكس القطبية: He is tired, is he؟ بهذا الشكل يكون المعنى مختلفًا، فيصبح فيه شك.",
+          "تدربوا بكتابة عشر جمل عن عائلتكم أو عملكم، ثم أضيفوا ذيلًا لكل جملة. وإذا أردتم أن تمارسوها في حوار حقيقي مع معلم ينتبه للنغمة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "wish-and-if-only-english",
+    "title": "wish وif only: كيف نعبر عن الأمنيات والندم في الإنجليزية؟",
+    "description": "شرح wish وif only للحاضر والماضي والمستقبل، مع were وwould وأمثلة وأخطاء شائعة وتمرين تطبيقي سريع.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "نقول بالعربية «ليتني» و«يا ليت» لنعبر عن أمنية أو ندم. وفي الإنجليزية نستخدم wish وif only، لكن الفعل بعدهما يتغير شكله بطريقة تربك المتعلمين: نستخدم زمنًا أقدم من الزمن الذي نقصده.",
+          "أي أن الحاضر يصبح ماضيًا في الشكل، والماضي يصبح ماضيًا تامًا. وهذا ما يجعل القاعدة غريبة لكنها منظمة."
+        ]
+      },
+      {
+        "heading": "أمنيات عن الحاضر",
+        "paragraphs": [
+          "نريد أن يكون الحاضر مختلفًا، فنستخدم الماضي البسيط: I wish I had a bigger house. I wish I spoke better English. If only I knew the answer. المعنى أن الواقع ليس كذلك الآن.",
+          "ومع الفعل be نستخدم عادة were مع كل الضمائر: I wish I were taller. If only he were here. في الكلام اليومي يقبل كثيرون was، لكن were أصح في الكتابة والامتحانات.",
+          "وهناك فرق في الشدة: if only أقوى من wish وأكثر عاطفة، وتأتي غالبًا مع علامة تعجب في الكتابة. If only I had more time! وتستخدم في الشعر والأغاني أيضًا."
+        ]
+      },
+      {
+        "heading": "ندم عن الماضي",
+        "paragraphs": [
+          "للتعبير عن الندم على شيء حدث أو لم يحدث نستخدم الماضي التام: I wish I had studied harder. If only I had listened to my teacher. أي أنني لم أدرس بما يكفي، ولم أستمع.",
+          "وكذلك: I wish I hadn't said that، أي قلت ما كان يجب أن أقوله. تذكروا أن الأمنية هنا لا يمكن تحقيقها، لأن الماضي لا يتغير."
+        ]
+      },
+      {
+        "heading": "wish مع would للشكوى والتغيير",
+        "paragraphs": [
+          "نستخدم wish + would عندما يزعجنا سلوك ونتمنى أن يتغير: I wish you would stop talking during the lesson. I wish it would stop raining. لا نستخدم would مع أنفسنا في الغالب، فلا نقول I wish I would، بل I wish I could.",
+          "وwish مع could تعبر عن القدرة: I wish I could play the piano. ولا نخلط بين wish وhope: I hope you pass the exam، لأن النجاح ممكن. وI wish you passed لا تناسب هنا.",
+          "وإذا أردتم الحديث عن شيء تتمنون حدوثه في المستقبل ويمكن أن يحدث، فاستخدموا hope لا wish. I hope the weather is nice tomorrow. أما wish فللأشياء غير الواقعية أو غير الممكنة."
+        ]
+      },
+      {
+        "heading": "أخطاء شائعة وتدريب",
+        "paragraphs": [
+          "من الأخطاء أن يقول المتعلم I wish I have more time، والصواب I wish I had more time. وأيضًا I wish I will go، والصواب I wish I could go أو I hope I will go. وإذا كانت لديكم أمنية بسيطة اكتبوها بالصيغة الثلاث.",
+          "تمرين: اكتبوا ثلاث جمل: أمنية عن الحاضر، وندمًا عن الماضي، وشكوى بـ would. ثم قولوها بصوت عالٍ. وإذا أردتم أن تتحدثوا عن مشاعركم بالإنجليزية بثقة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "causative-have-get-something-done",
+    "title": "have something done وget something done: عندما يفعل غيرنا الشيء لنا",
+    "description": "شرح البناء السببي في الإنجليزية: have your hair cut وget the car repaired، مع الصيغ والأمثلة وأخطاء المتعلمين العرب.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "عندما نقول I cut my hair فهذا يعني أنني قصصت شعري بنفسي. لكن في الحياة الحقيقية نذهب غالبًا إلى الحلاق. فنقول I had my hair cut أو I got my hair cut. هذا هو البناء السببي (causative)، ويعبر عن أن شخصًا آخر فعل الشيء لنا أو من أجلنا.",
+          "هذا البناء مفيد جدًا في الحياة اليومية: عند الحديث عن الإصلاحات والخدمات والطبيب والمطعم."
+        ]
+      },
+      {
+        "heading": "الصيغة الأساسية",
+        "paragraphs": [
+          "الصيغة: have أو get + المفعول + اسم المفعول (past participle). أمثلة: I have my car washed every Friday. She had her phone repaired yesterday. We are going to have the house painted. He got his passport renewed last month.",
+          "استخدام get أقل رسمية من have، ويُستخدم كثيرًا في الكلام. وفي الأسئلة نقول: Where do you have your hair cut? How often do you get your car serviced؟",
+          "وتتغير الأزمنة بتغيير have فقط: I will have it delivered. She is having her kitchen redesigned. They have had the windows replaced. انتبهوا إلى أن اسم المفعول يبقى كما هو في كل الأزمنة."
+        ]
+      },
+      {
+        "heading": "لماذا يخطئ المتعلمون؟",
+        "paragraphs": [
+          "الخطأ الأول هو استخدام الفعل الأصلي بدل اسم المفعول: I had my hair cut صحيحة، أما I had my hair cutting أو I had cut my hair فتغير المعنى. الخطأ الثاني هو نسيان المفعول: I had cut في هذه الجملة تعني شيئًا آخر تمامًا.",
+          "قارنوا: I repaired my bike، أي أصلحتها بنفسي. وI had my bike repaired، أي دفعت لشخص ليصلحها. الفرق كبير في المعنى.",
+          "ومن الأخطاء أيضًا ترتيب الكلمات: I had repaired my car، أو I had my repaired car. الترتيب الصحيح هو have + الشيء + اسم المفعول مباشرة: I had my car repaired."
+        ]
+      },
+      {
+        "heading": "have someone do something",
+        "paragraphs": [
+          "هناك صيغة أخرى نذكر فيها من فعل الشيء: I had the mechanic check the brakes. She got her brother to help her. بعد have نستخدم الفعل المجرد، وبعد get نستخدم to.",
+          "هذه الصيغة أقوى في المعنى لأننا نذكر الشخص. استخدموها عندما يكون الشخص مهمًا في الجملة.",
+          "ومن أمثلة الحياة اليومية: I need to get my hair done, وWe had the carpet cleaned، وShe is having her teeth checked. اجمعوا قائمة بالخدمات التي تستخدمونها شهريًا، وحولوها إلى جمل بهذا البناء."
+        ]
+      },
+      {
+        "heading": "استخدام آخر: الحوادث",
+        "paragraphs": [
+          "يستخدم البناء نفسه أيضًا للأشياء السيئة التي تحدث لنا دون إرادتنا: He had his wallet stolen. She had her car broken into. هنا لا نطلب من أحد أن يفعل شيئًا، بل نتحدث عن شيء حدث لنا.",
+          "تمرين: اكتبوا خمس جمل عن خدمات تحتاجونها هذا الشهر: I need to have my laptop fixed. I'm going to get my eyes tested. وإذا أردتم التدرب على هذه الجمل في محادثة قصيرة مع معلم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "inversion-never-have-i-english",
+    "title": "الانقلاب في الجملة الإنجليزية: Never have I seen وRarely do we",
+    "description": "متى نقلب ترتيب الفاعل والفعل لإعطاء تأكيد أو أسلوب رسمي: never وrarely وonly when وno sooner، مع أمثلة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "تعلمنا أن الجملة الإنجليزية تبدأ بالفاعل ثم الفعل. لكن في بعض الحالات نقلب الترتيب ونضع الفعل المساعد قبل الفاعل، كما في الأسئلة، لكن بدون سؤال. نسمي ذلك inversion. نستخدمه للتأكيد أو لإعطاء الكتابة طابعًا أدبيًا ورسميًا، ويظهر كثيرًا في المقالات والامتحانات المتقدمة مثل IELTS.",
+          "مثال: I have never seen such a beautiful city. بالانقلاب تصبح: Never have I seen such a beautiful city. المعنى واحد لكن الثانية أقوى."
+        ]
+      },
+      {
+        "heading": "الكلمات السلبية في أول الجملة",
+        "paragraphs": [
+          "عندما تبدأ الجملة بكلمة نفي أو شبه نفي مثل never وrarely وseldom وhardly وscarcely وlittle نقلب الترتيب. مثال: Rarely do we eat out. Seldom does he complain. Never had she felt so nervous.",
+          "لاحظوا أننا إذا لم يكن في الجملة فعل مساعد نستخدم do أو does أو did: We rarely eat out تصبح Rarely do we eat out. والفعل بعدها يعود إلى المصدر، فلا نقول Rarely do we eats out.",
+          "وهناك كلمات أخرى مثل not until وunder no circumstances وin no way: Not until yesterday did I read the message. Under no circumstances should you share your password. هذه الجمل تبدو قوية وحازمة، وتناسب التحذيرات والقوانين."
+        ]
+      },
+      {
+        "heading": "no sooner وhardly وonly",
+        "paragraphs": [
+          "من التراكيب الشهيرة: No sooner had I arrived than it started to rain. وHardly had she sat down when the phone rang. نستخدم هنا الماضي التام بعد no sooner وhardly، ونستخدم than مع الأولى وwhen مع الثانية.",
+          "ومع only نقلب أيضًا: Only then did I understand the problem. Only after the meeting did he call me. Not only did she win, but she also broke the record. لكن لا نقلب إذا كان only داخل الجملة بدون بداية: She only wanted to help."
+        ]
+      },
+      {
+        "heading": "تراكيب أخرى",
+        "paragraphs": [
+          "هناك أيضًا الانقلاب في الشرط الرسمي: Had I known, I would have called. بمعنى If I had known. وكذلك Should you need help, please call me. بمعنى If you need help. وWere I you, I would apologise.",
+          "وهي تراكيب جميلة في الرسائل الرسمية. وهناك كذلك so وneither: She is tired and so am I. He doesn't like coffee and neither do I."
+        ]
+      },
+      {
+        "heading": "كيف تستخدمونها دون مبالغة؟",
+        "paragraphs": [
+          "لا تستخدموا الانقلاب في كل جملة. يكفي مرة أو مرتين في مقال أو رسالة رسمية لتعطي النص قوة. في الكلام اليومي يبدو الأمر متكلفًا إلا في الحالات الشائعة مثل so am I وneither do I.",
+          "تمرين: حولوا هذه الجمل: I have rarely felt so happy. He not only sings but also dances. ثم اكتبوا ثلاث جمل عن تجربة مررتم بها. وإذا أردتم الاستعداد لكتابة أكاديمية أو امتحان، احجزوا حصة تجريبية مجانية في Voca.",
+          "ومن الأخطاء أن يقلب المتعلم الفعل الرئيسي بدل المساعد: Never saw I such a thing. هذا يشبه الإنجليزية القديمة والشعر ولا يستخدم اليوم. والصواب Never have I seen such a thing أو Never did I see such a thing."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "determiners-this-that-each-every-all",
+    "title": "المحددات في الإنجليزية: this وthat وeach وevery وall وboth",
+    "description": "الفرق بين this وthat وeach وevery وall وboth وwhole، مع أمثلة تصحح الأخطاء الشائعة وتمرين بسيط للتثبيت.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "المحددات (determiners) كلمات تأتي قبل الاسم لتخبرنا أي شيء أو كم منه نقصد. أشهرها a وthe، لكن هناك مجموعة أخرى تستحق وقتًا: this وthat وthese وthose، وeach وevery، وall وboth وwhole، وanother وother.",
+          "هذه الكلمات صغيرة لكنها تغير المعنى والقواعد المرتبطة بها، ويخطئ فيها كثير من المتعلمين العرب لأن العربية تعبر عنها بكلمات مختلفة وبطريقة مختلفة."
+        ]
+      },
+      {
+        "heading": "this وthat وthese وthose",
+        "paragraphs": [
+          "this وthese للقريب في المكان أو الزمان: this book, these books. وthat وthose للبعيد: that car, those cars. وتستخدم this في الحديث عن الوقت الحالي: this morning, this week, this year.",
+          "الخطأ الشائع هو الخلط بين this وthese مع الجمع: this books، والصواب these books. ومن المهم أيضًا النطق: this تنطق قصيرة بينما these تنطق طويلة.",
+          "وفي الحديث عبر الهاتف نقول This is Sara للتعريف بأنفسنا، وWho is that؟ لسؤال المتصل. هذا استعمال خاص لا يشبه العربية، ويجب أن تحفظوه كما هو."
+        ]
+      },
+      {
+        "heading": "each وevery",
+        "paragraphs": [
+          "كلاهما يعني «كل» ويأتي بعده اسم مفرد وفعل مفرد: Each student has a book. Every student has a book. الفرق أن each يركز على الأفراد واحدًا واحدًا، وevery يركز على المجموعة كلها. ونستخدم every مع الزمن: every day, every week.",
+          "ولا نقول every students ولا each of the student. الصواب: each of the students وكذلك every one of the students. ولاحظوا أن الفعل بعد each of يكون مفردًا في الاستعمال الدقيق.",
+          "وتنبهوا إلى كلمات مركبة تتبع every: everyone وeverything وeverybody كلها مفردة. Everyone is ready. ولا نقول Everyone are ready. وهذا ما يخطئ فيه كثيرون لأن المعنى جمع."
+        ]
+      },
+      {
+        "heading": "all وwhole وboth",
+        "paragraphs": [
+          "all مع الجمع أو غير المعدود: all the students, all the time, all day. وwhole مع المفرد المعدود وتأتي بعد الأداة: the whole day, the whole class. فنقول I studied all day أو I studied the whole day.",
+          "وboth للاثنين فقط: both parents, both of them. وإذا كانا ثلاثة فأكثر نستخدم all. الخطأ الشائع: all the two، والصواب both."
+        ]
+      },
+      {
+        "heading": "another وother وthe other",
+        "paragraphs": [
+          "another تعني واحدًا إضافيًا: Would you like another cup of tea؟ وother مع الجمع: other people, other ideas. وthe other تعني الثاني من اثنين: One is red, the other is blue.",
+          "ولا نقول anothers ولا others students. الصواب other students. تمرين: اكتبوا خمس جمل تستخدمون فيها كل كلمة مرة واحدة. وإذا أردتم الاطمئنان إلى استعمالكم لها، احجزوا حصة تجريبية مجانية في Voca.",
+          "وتذكروا أيضًا either وneither: Either answer is correct تعني أي إجابة من اثنتين، وNeither answer is correct تعني لا إجابة صحيحة. كلاهما يأتي مع اسم مفرد حين يكونان محددين."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "adverbs-in-english-position-and-use",
+    "title": "الظروف في الإنجليزية: أين نضع always وquickly وvery؟",
+    "description": "أنواع الظروف ومكانها في الجملة: التكرار والكيفية والدرجة، مع الفرق بين hard وhardly وأخطاء شائعة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "الظرف (adverb) كلمة تصف الفعل أو الصفة أو ظرفًا آخر. نقول She speaks slowly، فـ slowly يصف الفعل. ونقول very tired، فـ very يصف الصفة. وكثير من الظروف تنتهي بـ ly، لكن ليست كلها كذلك.",
+          "المشكلة عند المتعلمين العرب تكون عادة في المكان: أين أضع الظرف في الجملة؟ لأن الأماكن تختلف بحسب نوع الظرف."
+        ]
+      },
+      {
+        "heading": "ظروف التكرار",
+        "paragraphs": [
+          "always وusually وoften وsometimes وrarely وnever تأتي قبل الفعل الرئيسي وبعد be: I always drink tea. She is usually late. They never eat meat. ومع الفعل المساعد تأتي بعده: I have never been to Japan. He doesn't often call.",
+          "أما sometimes فيمكن أن تأتي في أول الجملة أو آخرها: Sometimes I walk to work. وأخطاء المتعلمين غالبًا مثل I drink always tea وهو خطأ، والصواب I always drink tea.",
+          "ومع ظروف التكرار القوية نستخدم always مع المضارع المستمر للشكوى: He is always losing his keys. وهذا استعمال شائع جدًا يفاجئ المتعلمين، لأنه يعبر عن الانزعاج لا عن عادة جيدة."
+        ]
+      },
+      {
+        "heading": "ظروف الكيفية",
+        "paragraphs": [
+          "slowly وcarefully وwell تأتي عادة بعد الفعل أو بعد المفعول: She speaks clearly. He drives carefully. ولا نفصل بين الفعل والمفعول: I like pizza very much، وليس I like very much pizza.",
+          "ومن الاستثناءات المهمة: good صفة وwell ظرف. نقول He is a good player وHe plays well. ولا نقول He plays good. وfast وhard تأتيان بالشكل نفسه صفة وظرفًا: He works hard. It is a hard job.",
+          "وكذلك لا نضع ظرف المكان والزمان بين الفعل والمفعول: She visited her grandmother yesterday، وليس She visited yesterday her grandmother. تذكروا أن المفعول يلتصق بالفعل في الإنجليزية في أغلب الحالات."
+        ]
+      },
+      {
+        "heading": "ظروف الدرجة وhardly",
+        "paragraphs": [
+          "very وquite وreally وextremely وtoo وenough تقوي أو تضعف الصفة. very وreally قبل الصفة: very interesting. لكن enough بعد الصفة: old enough. وtoo تعطي معنى سلبيًا: too expensive أي أكثر من اللازم.",
+          "احذروا hard وhardly: He worked hard تعني اجتهد، وHe hardly worked تعني تقريبًا لم يعمل. وكذلك late وlately: I arrived late، وI haven't seen him lately.",
+          "وfairly وpretty وquite تعطي معنى متوسطًا: The film was quite good، أي جيد بدرجة معقولة. وتحتاج الصفات المتطرفة مثل amazing وterrible إلى ظروف مختلفة: absolutely amazing، وليس very amazing."
+        ]
+      },
+      {
+        "heading": "تطبيق عملي",
+        "paragraphs": [
+          "اكتبوا عن يومكم باستخدام خمسة ظروف مختلفة: I usually wake up early. I quickly drink my coffee. I am always busy in the morning. ثم افحصوا مكان كل ظرف.",
+          "وإذا أردتم معلمًا يستمع إلى جملكم أثناء الكلام وينبهكم إلى مكان الظروف فورًا، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "past-perfect-and-past-continuous-english",
+    "title": "الماضي التام والماضي المستمر: كيف نروي قصة بالإنجليزية؟",
+    "description": "متى نستخدم past perfect وpast continuous عند سرد الأحداث، مع كلمات الربط وأمثلة وأخطاء المتعلمين العرب وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "عندما نروي قصة بالإنجليزية لا يكفي الماضي البسيط. نحتاج إلى زمنين آخرين: الماضي المستمر (past continuous) لوصف ما كان يحدث، والماضي التام (past perfect) لما حدث قبل حدث آخر في الماضي. معرفتهما تجعل قصصكم أوضح وأغنى.",
+          "تخيلوا هذه الجملة: When I arrived, the film had started. وفيها حدثان: وصولي، وبداية الفيلم قبل ذلك."
+        ]
+      },
+      {
+        "heading": "الماضي المستمر: الخلفية والحدث المقاطع",
+        "paragraphs": [
+          "الصيغة: was أو were + الفعل مع ing. نستخدمه لوصف نشاط كان جاريًا في وقت محدد في الماضي: At 8 o'clock I was studying. وللخلفية في القصة: It was raining and people were running.",
+          "ونستخدمه مع الماضي البسيط عندما يقاطع حدث قصير نشاطًا طويلًا: I was walking home when I saw an accident. الجزء الطويل مستمر والقصير بسيط. ونستخدم while مع المستمر وwhen مع البسيط غالبًا.",
+          "ويمكن أن نستخدم الماضي المستمر لحدثين متزامنين: While I was cooking, my sister was doing her homework. وهنا نصف مشهدًا كاملًا، وهذا يجعل القصة حية أكثر من قائمة أحداث متتالية."
+        ]
+      },
+      {
+        "heading": "الماضي التام: ما حدث قبل",
+        "paragraphs": [
+          "الصيغة: had + اسم المفعول. نستخدمه عندما نريد أن نوضح أن حدثًا وقع قبل حدث آخر في الماضي: She had already left when I called. By the time we arrived, they had eaten. وكلمات مثل already وjust وbefore وby the time تساعدنا.",
+          "وفي الاختصار: I'd finished وhe'd left، لكن انتبهوا لأن 'd قد تعني would أو had. السياق يوضح المقصود.",
+          "ولا يلزم الماضي التام إذا كان الترتيب واضحًا من الكلمات: After I finished work, I went home. لكن إذا لم تكن هناك كلمة ربط فالماضي التام يوضح الترتيب: I went home. I had finished work. "
+        ]
+      },
+      {
+        "heading": "جمع الأزمنة في قصة",
+        "paragraphs": [
+          "مثال قصة قصيرة: Yesterday I was walking to the station when I realised I had forgotten my wallet. I went back home, but it was too late. The train had already gone. في ثلاث جمل ثلاثة أزمنة، وكل واحد يؤدي وظيفته.",
+          "أما الخطأ الشائع فهو استخدام الماضي البسيط لكل شيء: When I arrived, the film started. هذا يعني أن الفيلم بدأ بعد وصولي، وليس قبله. الفرق في المعنى كبير.",
+          "ومن الأفكار المفيدة أن تجعلوا الماضي التام يشرح السبب: I was late because I had missed the bus. هنا الماضي التام يجيب عن سؤال لماذا، وهي وظيفة مهمة في الامتحانات."
+        ]
+      },
+      {
+        "heading": "تمرين",
+        "paragraphs": [
+          "اكتبوا قصة من خمس جمل عن يوم مضى، واستخدموا مرة واحدة على الأقل كلًا من الماضي البسيط والمستمر والتام. ثم اقرؤوها بصوت عالٍ مرتين.",
+          "وإذا أردتم أن تحكوا قصصكم بالإنجليزية أمام معلم يصحح الأزمنة ويقترح عبارات ربط جديدة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "english-vowel-sounds-arabic-speakers",
+    "title": "أصوات الحروف المتحركة في الإنجليزية: ship وsheep وbad وbed",
+    "description": "لماذا تصعب أصوات الإنجليزية المتحركة على العرب، وكيف تفرقون بين الصوت القصير والطويل، مع أزواج كلمات وتمارين نطق.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "العربية فيها ثلاث حركات قصيرة وثلاث طويلة فقط. أما الإنجليزية فلها أكثر من عشرين صوتًا متحركًا بين مفرد ومركب، بحسب اللهجة. ولذلك يجد المتعلمون العرب صعوبة في سماع الفروق بين كلمات متقاربة، وفي نطقها.",
+          "الخبر الجيد أن عددًا قليلًا من الأزواج يسبب معظم المشكلات، وإذا تدربتم عليها تحسن نطقكم وفهمكم للمحادثة معًا."
+        ]
+      },
+      {
+        "heading": "الصوت القصير والطويل: ship وsheep",
+        "paragraphs": [
+          "الفرق بين ship وsheep ليس في الطول فقط، بل في شكل الصوت أيضًا. الأولى قصيرة ومسترخية، والثانية أطول وشفتاها أكثر انبساطًا. ومثلها: live وleave، وfull وfool، وit وeat.",
+          "إذا قلتم I will leave here وأنتم تقصدون live here فقد يفهم السامع شيئًا آخر. اجعلوا الصوت الطويل طويلًا بوضوح، والقصير قصيرًا ومرتخيًا.",
+          "وانتبهوا أيضًا إلى أن الإملاء لا يساعد كثيرًا: الحرفان ee وea يعطيان الصوت الطويل نفسه تقريبًا في meet وmeat، بينما oo يعطي صوتين مختلفين في food وbook. لذلك اعتمدوا على الاستماع لا على شكل الكلمة."
+        ]
+      },
+      {
+        "heading": "bad وbed وbud",
+        "paragraphs": [
+          "كثير من العرب ينطقون bad وbed بالصوت نفسه. صوت bad يحتاج إلى فم مفتوح أكثر، وكأنكم تبتسمون وتفتحون الفك. أما bed فصوت وسط. وbud صوت قصير من وسط الفم، مثل الصوت في cup وbus.",
+          "جربوا هذه الأزواج بصوت عالٍ: man وmen، وpan وpen، وcat وcut. سجلوا صوتكم واستمعوا هل تسمعون فرقًا.",
+          "ومن أخطاء النطق أيضًا إضافة حركة بين الحروف الساكنة، كأن ينطق المتعلم school كأنها es-kool أو street كأنها is-treet. حاولوا أن تنطقوا المجموعة كلها دفعة واحدة من غير حركة إضافية."
+        ]
+      },
+      {
+        "heading": "الأصوات الضعيفة: schwa",
+        "paragraphs": [
+          "أكثر صوت متحرك في الإنجليزية هو صوت schwa، وهو صوت ضعيف مسترخٍ مثل أول a في about وآخر er في teacher. يظهر في المقاطع غير المنبورة. ومعرفة هذا الصوت تحسن إيقاع كلامكم، لأن الإنجليزية لا تنطق كل المقاطع بالقوة نفسها.",
+          "مثال: banana تنطق كأنها bəNAna. وفي الجملة: a cup of tea تنطق ə cup əv tea. فإذا نطقتم كل حرف بقوة سمع كلامكم ثقيلًا."
+        ]
+      },
+      {
+        "heading": "كيف تتدربون؟",
+        "paragraphs": [
+          "اختاروا زوجًا واحدًا كل أسبوع، واكتبوا خمس جمل فيها الكلمتان، واقرؤوها ثلاث مرات يوميًا. واستخدموا قاموسًا إلكترونيًا فيه تسجيل صوتي لتسمعوا النطق الصحيح، وقارنوه بنطقكم.",
+          "وإذا أردتم معلمًا يسمع الفرق بدقة ويدربكم على تحريك الفم والشفتين، احجزوا حصة تجريبية مجانية في Voca.",
+          "وراقبوا حركة الفم في المرآة: للصوت الطويل ee ابتسموا، ولصوت oo ضموا شفتيكم. هذه الحركات الصغيرة تغير الصوت بوضوح، ومع الوقت تصبح عادة تلقائية."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "th-sound-english-pronunciation",
+    "title": "صوت th في الإنجليزية: كيف ننطق think وthis بدون s وz؟",
+    "description": "طريقة نطق صوتي th المهموس والمجهور، وأخطاء العرب الشائعة بين s وt وd وz، مع كلمات للتمرين وخطوات يومية.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "صوت th في الإنجليزية من أشهر الأصوات التي يسأل عنها المتعلمون. وهو في الحقيقة صوتان: مهموس في كلمات مثل think وthree وmouth، ومجهور في this وthat وmother. ومن حسن الحظ أن العربية فيها أصوات قريبة جدًا، هي ث وذ، فنطقهما ليس غريبًا على لساننا.",
+          "المشكلة أن كثيرًا من الناطقين بالعربية، خصوصًا في بعض اللهجات، يحولون الصوت في الكلام السريع إلى s أو t أو z أو d، فتصبح think كأنها sink أو tink، وthis كأنها zis أو dis.",
+          "وفي بعض اللهجات تنطق ث تاءً أو سينًا في الكلام اليومي، وهذه العادة تنتقل إلى الإنجليزية دون أن ننتبه. أول خطوة هي أن تسمعوا الفرق بين نطقكم ونطق المتحدث الأصلي، فالسمع يسبق النطق."
+        ]
+      },
+      {
+        "heading": "كيف ينطق الصوت؟",
+        "paragraphs": [
+          "ضعوا طرف اللسان بين الأسنان العليا والسفلى بلطف، وأخرجوا الهواء. إذا لم تهتز الأحبال الصوتية فهو الصوت المهموس كما في think. وإذا اهتزت فهو المجهور كما في this. ضعوا يدكم على حنجرتكم لتشعروا بالفرق.",
+          "لا تعضوا على اللسان بقوة ولا تدفعوه بعيدًا. المطلوب لمسة خفيفة. وإذا كنتم تنطقون ث وذ بالفصحى فاستعملوا النطق نفسه.",
+          "وتذكروا كلمات شائعة جدًا تحتوي على الصوت المجهور، مثل the وthen وthey وthere. لأنها كثيرة التكرار، فإتقانها يغير انطباع السامع عن كلامكم كله في وقت قصير."
+        ]
+      },
+      {
+        "heading": "الأخطاء الشائعة وأثرها",
+        "paragraphs": [
+          "الخلط بين th وs قد يغير المعنى: I think so تصبح I sink so، وthree تصبح tree، وthanks تصبح tanks. أما الخلط في الصوت المجهور فنادرًا ما يغير المعنى، لكنه يظهر لكنتكم بوضوح.",
+          "وانتبهوا إلى المواضع الصعبة: الأرقام والتواريخ مثل thirteen وthirty وthe third. وجمع الكلمات مثل months وclothes، حيث يجتمع th مع s فيصعب النطق.",
+          "ومن النصائح المفيدة أن تبدؤوا ببطء شديد ثم تسرعوا تدريجيًا. كثيرون ينطقون الصوت صحيحًا في كلمة واحدة، ثم يعودون إلى العادة القديمة في الجملة الكاملة. السرعة هي الاختبار الحقيقي."
+        ]
+      },
+      {
+        "heading": "كلمات وجمل للتمرين",
+        "paragraphs": [
+          "ابدؤوا بكلمات مفردة: think, thank, three, thing, both, with, this, that, brother, mother. ثم انتقلوا إلى جمل: I think that this is the third thing. Thank you for the thing that you gave me.",
+          "وجربوا الأزواج المتشابهة: thin وsin، وthree وtree، وmouth وmouse، وthank وsank. سجلوا نطقكم واستمعوا إليه.",
+          "وإذا كنتم تتعلمون مع أصدقاء فاجعلوها لعبة: كل واحد يقرأ جملة فيها خمس كلمات th والآخرون يعدون الأخطاء بروح مرحة. الضحك يخفف التوتر ويسرع التعلم."
+        ]
+      },
+      {
+        "heading": "روتين يومي قصير",
+        "paragraphs": [
+          "خصصوا ثلاث دقائق في اليوم أمام المرآة. شاهدوا هل يظهر طرف لسانكم بين الأسنان. وبعد أسبوعين ستلاحظون أن النطق أصبح أسهل. لا تنتظروا الكمال، فالوضوح يكفي.",
+          "وإذا أردتم معلمًا يراقب نطقكم ويصحح وضع اللسان مباشرة، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "p-and-b-sounds-english",
+    "title": "الفرق بين p وb في الإنجليزية: لماذا تصبح pen كأنها ben؟",
+    "description": "العربية لا تحتوي على صوت p، فكيف تنطقونه وتفرقون بينه وبين b؟ تمارين على أزواج الكلمات وعلى النفخة الخفيفة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "من أشهر مشكلات النطق عند الناطقين بالعربية الخلط بين p وb. السبب بسيط: ليس في العربية الفصيحة صوت p، لذلك نستبدله تلقائيًا بالباء. فتصبح pen كأنها ben، وpark كأنها bark، وpeople كأنها beeple.",
+          "في بعض الأحيان لا يسبب ذلك مشكلة كبيرة لأن السياق يوضح المعنى. لكن هناك كلمات قد يتغير معناها، مثل pack وback، وpay وbay، وpig وbig.",
+          "ومن المفيد أن تعرفوا أن الصوت موجود في بعض اللهجات العربية بسبب الكلمات المقترضة، مثل بيتزا وبارك، وأن المصريين ينطقون الكثير من الكلمات الأجنبية بالباء. لكنه ليس صوتًا أصيلًا، ولذلك يحتاج إلى وعي ومران."
+        ]
+      },
+      {
+        "heading": "ما الفرق الحقيقي بين الصوتين؟",
+        "paragraphs": [
+          "p وb يخرجان بوضع الشفتين نفسه، فنغلقهما ثم نفتحهما فجأة. الفرق أن b مجهور، أي تهتز الأحبال الصوتية، وp مهموس، ولا تهتز، ويخرج معه نفس خفيف من الهواء عندما يأتي في أول الكلمة، ويسمى aspiration.",
+          "جربوا هذه التجربة: ضعوا ورقة صغيرة أمام فمكم وقولوا pen. يجب أن تتحرك الورقة. ثم قولوا ben فلا تتحرك كثيرًا.",
+          "وفي وسط الكلمة وآخرها يختلف الأمر قليلًا، فتصبح الفروق في طول الحركة السابقة أيضًا: كلمة cab تنطق حركتها أطول قليلًا من حركة cap. وهذه تفاصيل تفيد المتقدمين، أما المبتدئون فيكفيهم الفرق في أول الكلمة."
+        ]
+      },
+      {
+        "heading": "كيف تنطقون p؟",
+        "paragraphs": [
+          "أغلقوا شفتيكم، ولا تهزوا حنجرتكم، ثم افتحوهما بنفخة هواء. ضعوا يدكم على حنجرتكم لتتأكدوا أنها لا تهتز. وابدؤوا بكلمات تبدأ بـ p: pen, pizza, park, paper, people, put.",
+          "ثم جربوا p في نهاية الكلمة: cup, stop, help. هنا لا نفخة قوية، لكن يجب إغلاق الشفتين بوضوح.",
+          "ويمكنكم تدريب الصوت بالهمس: قولوا pa pa pa بصوت هامس، ثم ba ba ba بصوت عادي. هذا يعلمكم الفرق بين الهمس والجهر بوضوح."
+        ]
+      },
+      {
+        "heading": "أزواج للتدريب",
+        "paragraphs": [
+          "pat وbat، وpeach وbeach، وpull وbull، وcap وcab، وrope وrobe. اقرؤوها بصوت عالٍ وبطء. ثم ضعوها في جمل: The pig is big. Please put the paper in the bag.",
+          "وانتبهوا إلى جمل صعبة قليلًا: Peter Piper picked a peck of pickled peppers. جربوها ببطء ثم بسرعة.",
+          "واكتبوا قائمة بالكلمات التي تستخدمونها يوميًا وفيها p: please, people, problem, phone, people, price, paper. ستجدون أنها كثيرة، ولذلك يستحق الأمر التدريب."
+        ]
+      },
+      {
+        "heading": "كيف تعرفون أنكم تحسنتم؟",
+        "paragraphs": [
+          "سجلوا قراءتكم لعشر كلمات فيها p، واستمعوا إليها بعد أسبوع. اطلبوا من صديق يتكلم الإنجليزية أن يقول لكم أي كلمة سمعها. وإذا فهم الكلمات كلها فأنتم في الطريق الصحيح.",
+          "وإذا أردتم معلمًا يسمعكم ويصحح الصوت في الحال، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "r-and-l-sounds-english",
+    "title": "صوتا r وl في الإنجليزية: كيف نفرق بين right وlight؟",
+    "description": "كيف تنطقون r وl الإنجليزيين بعيدًا عن الراء العربية المكررة، وأين يضع اللسان، مع أزواج كلمات وتمارين يومية.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "الراء العربية صوت مكرر، يطرق فيه طرف اللسان اللثة طرقة أو طرقتين. أما الراء الإنجليزية فصوت مختلف تمامًا: اللسان يرتفع إلى الخلف ولا يلمس شيئًا، والصوت يخرج سلسًا. وهذا سبب كون الراء الإنجليزية غريبة على لسان الناطق بالعربية.",
+          "ومن جانب آخر، فإن صوت l إنجليزي له شكلان: صافٍ في أول الكلمة مثل light، ومظلل أو غليظ في آخرها مثل ball وmilk.",
+          "والتحسن هنا لا يحتاج إلى وقت طويل إذا فهمتم وضع اللسان. كثيرون يتقنون الراء الإنجليزية في أسابيع قليلة إذا تدربوا يوميًا لدقائق قصيرة."
+        ]
+      },
+      {
+        "heading": "كيف ننطق r؟",
+        "paragraphs": [
+          "ارفعوا طرف اللسان نحو سقف الفم، لكن لا تلمسوه. شكلوا الشفتين كأنكم تقولون وو بخفة. ثم أخرجوا الصوت بدون طرق. مثال: red, right, room, around. إذا طرقتم اللسان سمعت كأنها الراء العربية.",
+          "وفي آخر الكلمة في الإنجليزية الأمريكية تنطق الراء كما في car وfor. أما في البريطانية فتختفي غالبًا، وتنطق car كأنها ca.",
+          "وإذا وجدتم صعوبة، ابدؤوا بصوت قريب: قولوا w ثم حركوا اللسان قليلًا إلى الخلف. هذه حيلة يستخدمها المعلمون، لأن شكل الشفتين متقارب في الصوتين."
+        ]
+      },
+      {
+        "heading": "كيف ننطق l؟",
+        "paragraphs": [
+          "ضعوا طرف لسانكم على اللثة خلف الأسنان العليا، ثم أخرجوا الصوت. في light يكون الصوت واضحًا. وفي ball يرتفع خلف اللسان قليلًا فيصبح الصوت أغلظ.",
+          "الفرق بين r وl كبير في المعنى: right وlight، وread وlead، وarrive وalive. اجعلوا اللسان يلمس اللثة في l ولا يلمس شيئًا في r."
+        ]
+      },
+      {
+        "heading": "أخطاء شائعة",
+        "paragraphs": [
+          "ينطق بعض المتعلمين r كأنها الراء العربية المكررة، فتبدو الكلمة غريبة. وبعضهم يستبدل r بـ l فيقول lice بدل rice. وهذا قد يحدث خاصة عند السرعة.",
+          "وهناك أيضًا مشكلة المجموعات: problem, library, world, girl. اقرؤوها ببطء، ثم بسرعة. في world يأتي r ثم l ثم d، وهو من أصعب المجموعات.",
+          "ومن النصائح النافعة أن تسمعوا الفرق قبل أن تنطقوه: شغلوا زوجًا من الكلمات واكتبوا أي كلمة سمعتموها. إذا أخطأتم في السمع فستخطئون في النطق، وإذا أتقنتم السمع تحسن الصوت تلقائيًا."
+        ]
+      },
+      {
+        "heading": "تمرين أسبوعي",
+        "paragraphs": [
+          "اختاروا خمسة أزواج: right وlight، وrock وlock، وgrow وglow، وcrowd وcloud، وfry وfly. اقرؤوها كل يوم ثلاث مرات. ثم سجلوا صوتكم في نهاية الأسبوع وقارنوه بتسجيل المتحدث الأصلي في القاموس.",
+          "وإذا أردتم معلمًا يعلمكم وضع اللسان ويصحح أصواتكم، احجزوا حصة تجريبية مجانية في Voca.",
+          "وتذكروا أن الهدف ليس التخلص من لكنتكم، فكل متحدث له لكنته. الهدف أن يفهمكم الجميع بسهولة، وأن تسمعوا الفرق بين الكلمات عندما تسمعونها في محادثة حقيقية."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "connected-speech-linking-english",
+    "title": "الكلام المتصل في الإنجليزية: لماذا لا نفهم الناطقين بها؟",
+    "description": "كيف تتصل الكلمات وتختصر في الكلام السريع: الربط والحذف والتغيير، مع أمثلة مثل gonna وwanna وتمارين استماع.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "كثير من المتعلمين يفهمون الإنجليزية المكتوبة ويقرؤونها بسهولة، لكنهم يضيعون عندما يتكلم الناطقون بها بسرعة. السبب غالبًا هو الكلام المتصل (connected speech). في الكلام السريع لا ننطق كل كلمة وحدها، بل تلتصق الكلمات بعضها ببعض وتتغير أصواتها.",
+          "فعبارة What do you want to do؟ تُسمع أحيانًا كأنها Whaddya wanna do. والأذن التي لم تتدرب لا تعرف أنها العبارة نفسها.",
+          "وليس هذا خاصًا بالإنجليزية، فالعربية أيضًا تتغير في الكلام السريع واللهجات، ولذلك تعرفون الفكرة من لغتكم. الجديد هو أن تتعلموا القواعد الإنجليزية بالتحديد."
+        ]
+      },
+      {
+        "heading": "ربط الصامت بالمتحرك",
+        "paragraphs": [
+          "عندما تنتهي كلمة بصوت ساكن وتبدأ التالية بحركة يتصل الصوتان: pick it up تسمع كأنها pi-ki-tup. an apple تسمع كأنها a-napple. check in كأنها che-kin.",
+          "وهذا يعني أن حدود الكلمات لا تظهر في الكلام كما تظهر في الكتابة. لذلك لا تحاولوا سماع كل كلمة وحدها، بل استمعوا إلى العبارة كاملة.",
+          "جربوا ذلك بنفسكم: قولوا turn off the light بسرعة، وستجدون أنفسكم تصلون الـ n بكلمة off والـ f بكلمة the. هذه هي الطريقة التي ينطق بها الجميع، وليست خطأ."
+        ]
+      },
+      {
+        "heading": "الحذف والاختصار",
+        "paragraphs": [
+          "تختفي بعض الأصوات في السرعة: next day تسمع كأنها nex day، وlast night كأنها las night. وتضعف الكلمات الوظيفية: to تصبح tə، وand تصبح n، وof تصبح əv. وتظهر الاختصارات المعروفة: going to تصبح gonna، وwant to تصبح wanna، وgot to تصبح gotta.",
+          "استخدموا gonna وwanna في الكلام العفوي فقط، ولا تكتبوها في الامتحانات والرسائل الرسمية."
+        ]
+      },
+      {
+        "heading": "تغير الأصوات",
+        "paragraphs": [
+          "أحيانًا يتغير صوت بسبب الصوت المجاور: Did you؟ تصبح Didja، وWould you؟ تصبح Wouldja، وnice to meet you تصبح nice to meetcha. وهذا طبيعي جدًا.",
+          "وفي الأرقام والتواريخ: thirteen وthirty تبدوان متشابهتين في السرعة، والفرق في النبر: thirTEEN وTHIRty. ركزوا على موضع النبر عندما تسمعون.",
+          "وفي الجمل المنفية قد يختفي صوت t في can't وdon't، فتعتمدون على النبر والسياق. وهذه نقطة مهمة في الامتحانات: انتبهوا إلى الفرق بين I can come وI can't come، فالأولى تنطق can بصوت ضعيف، والثانية بصوت واضح وطويل."
+        ]
+      },
+      {
+        "heading": "كيف تدربون أذنكم؟",
+        "paragraphs": [
+          "اختاروا مقطعًا قصيرًا مدته دقيقة من فيديو بسيط، واستمعوا إليه مع النص المكتوب. ثم استمعوا بدون نص، ثم كرروا بصوت عالٍ مع المتحدث. هذه هي طريقة shadowing الفعالة.",
+          "ودونوا العبارات المتصلة التي فاجأتكم في دفتر، مع طريقة نطقها الحقيقية. وإذا أردتم معلمًا يشرح لكم الكلام السريع بأمثلة حية، احجزوا حصة تجريبية مجانية في Voca.",
+          "وانتبهوا إلى أن فهم الكلام المتصل يتحسن بالتعرض الكثير. استمعوا يوميًا ولو لخمس دقائق، فالأذن تتعلم بالتكرار أكثر مما تتعلم بالشرح."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "punctuation-in-english-writing",
+    "title": "علامات الترقيم في الإنجليزية: الفاصلة والنقطة والفاصلة العليا",
+    "description": "قواعد الفاصلة وapostrophe والنقطتين والفاصلة المنقوطة بأمثلة بسيطة، والفروق عن العربية وأخطاء شائعة وتمرين.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "علامات الترقيم تبدو تفصيلًا صغيرًا، لكنها تغير المعنى وتجعل كتابتكم تبدو احترافية. المثال المشهور: Let's eat, Grandma! وLet's eat Grandma! الفاصلة وحدها تفرق بين دعوة الجدة إلى الأكل وبين أكلها.",
+          "في العربية نستخدم علامات مشابهة، لكن لها قواعد مختلفة في الإنجليزية، وخاصة الفاصلة والفاصلة العليا.",
+          "وسنركز هنا على ما يخطئ فيه المتعلمون العرب أكثر من غيره: الفاصلة التي تربط جملتين، والفاصلة العليا، واستخدام الأحرف الكبيرة، بدل سرد كل القواعد دفعة واحدة."
+        ]
+      },
+      {
+        "heading": "النقطة والفاصلة",
+        "paragraphs": [
+          "النقطة تنهي الجملة الكاملة. والخطأ الشائع هو ربط جملتين بفاصلة فقط: I was tired, I went to bed. هذا يسمى comma splice. الحل: نقطة بين الجملتين، أو فاصلة مع and، أو فاصلة منقوطة: I was tired, so I went to bed.",
+          "نستخدم الفاصلة بعد الكلمات الافتتاحية: However, I disagree. In the morning, we left. وبين عناصر القائمة: apples, oranges and bananas. وقبل but وso عندما تربطان جملتين.",
+          "وتذكروا أن الفاصلة قبل and في القائمة اختيارية: apples, oranges, and bananas. تسمى Oxford comma، وبعض الأدلة تطلبها وبعضها لا. المهم أن تلتزموا بطريقة واحدة في النص كله."
+        ]
+      },
+      {
+        "heading": "الفاصلة العليا apostrophe",
+        "paragraphs": [
+          "لها استعمالان: الاختصار والملكية. في الاختصار: don't وit's وI'm. وفي الملكية: Sara's book, my brother's car. وإذا كان الاسم جمعًا ينتهي بـ s فالعلامة بعد s: the students' books.",
+          "الخطأ المشهور هو الخلط بين its وit's: it's تعني it is، أما its فملكية: The cat licked its paw. ولا نستخدم apostrophe لجمع الأسماء: two cars وليس two car's."
+        ]
+      },
+      {
+        "heading": "النقطتان والفاصلة المنقوطة والشرطة",
+        "paragraphs": [
+          "النقطتان (:) تقدمان قائمة أو شرحًا: You need three things: a pen, a notebook and a dictionary. والفاصلة المنقوطة (;) تربط جملتين مرتبطتين في المعنى: I like tea; my sister prefers coffee.",
+          "وعلامة الاستفهام تأتي في آخر السؤال فقط، وعلامة التعجب تستخدم بحذر في الكتابة الرسمية.",
+          "أما علامات الاقتباس فنستخدمها لنقل كلام شخص: She said, 'I am tired.' ونضع الفاصلة قبل الاقتباس، والنقطة داخل الاقتباس في الأسلوب الأمريكي. ومن الأفضل أن تقرؤوا نصًا مطبوعًا وتنتبهوا إلى كل علامة."
+        ]
+      },
+      {
+        "heading": "عادات مفيدة وتمرين",
+        "paragraphs": [
+          "في الإنجليزية لا نضع مسافة قبل علامة الترقيم، بل بعدها. ونبدأ الجملة بحرف كبير، وكذلك الأسماء الخاصة والأيام والأشهر واللغات والجنسيات. هذه من الأخطاء التي تظهر فورًا.",
+          "تمرين: صححوا الجملة التالية: my brother works in dubai however he lives in cairo. الإجابة: My brother works in Dubai; however, he lives in Cairo. وإذا أردتم معلمًا يراجع كتاباتكم، احجزوا حصة تجريبية مجانية في Voca.",
+          "وعند الكتابة بالهاتف قد تغير لوحة المفاتيح العلامات تلقائيًا، فراجعوا النص قبل إرساله. والمراجعة بصوت عالٍ تساعد: حيث تتوقفون بشكل طبيعي هو غالبًا مكان الفاصلة أو النقطة."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "ielts-writing-task-1-guide",
+    "title": "IELTS Writing Task 1: كيف تصفون الرسوم البيانية والجداول؟",
+    "description": "خطوات كتابة Task 1 في الأكاديمي: المقدمة والنظرة العامة والتفاصيل، مع عبارات المقارنة والتغيير وأخطاء شائعة.",
+    "minutes": 5,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "في اختبار IELTS الأكاديمي تُطلب منكم في Task 1 كتابة تقرير قصير، مدته حوالي عشرين دقيقة، عن رسم بياني أو جدول أو خريطة أو عملية. والحد الأدنى للكلمات هو 150. المطلوب هو وصف المعلومات وتلخيصها، وليس إبداء رأيكم.",
+          "كثير من المتعلمين يخطئون لأنهم يكتبون رأيًا أو تفسيرًا لأسباب لا يذكرها الرسم. تذكروا أنكم تصفون ما ترونه فقط."
+        ]
+      },
+      {
+        "heading": "هيكل التقرير",
+        "paragraphs": [
+          "يتكون التقرير الجيد من أربع فقرات: مقدمة، ونظرة عامة (overview)، وفقرتين للتفاصيل. المقدمة جملة واحدة تعيد صياغة عنوان الرسم: The graph shows how many people visited the museum between 2010 and 2020.",
+          "والنظرة العامة هي أهم فقرة: تذكرون فيها الاتجاه الأبرز أو أكبر مقارنة دون أرقام كثيرة: Overall, visitor numbers rose steadily, while the café was the least popular facility. بدونها تنخفض درجتكم.",
+          "ولا تنسوا أن الوقت محدود، فخصصوا خمس دقائق للتخطيط: انظروا إلى الرسم، وحددوا أعلى قيمة وأدنى قيمة وأوضح اتجاه، ثم قرروا كيف تقسمون التفاصيل بين الفقرتين. التخطيط القصير يمنع التكرار ويحسن التنظيم."
+        ]
+      },
+      {
+        "heading": "عبارات التغيير والمقارنة",
+        "paragraphs": [
+          "للتغيير: increased, rose, grew, declined, fell, dropped, remained stable, fluctuated. وللمقدار: slightly, sharply, steadily, dramatically. مثال: The number rose sharply from 20 to 60 million. وللمقارنة: higher than, twice as many as, the lowest, whereas.",
+          "وتذكروا حروف الجر: rose from 20 to 60، وrose by 40، وreached a peak of 60، وat 60 percent. وهذه من أكثر الأخطاء شيوعًا بين المتعلمين.",
+          "وللنسب نقول: accounted for 25 percent، وmade up a quarter of the total، وwas the largest proportion. وللخرائط نستخدم عبارات المكان: to the north of، next to، in the centre. وللعمليات نستخدم عبارات الترتيب: first، then، after that، finally، مع المبني للمجهول: the water is filtered."
+        ]
+      },
+      {
+        "heading": "الأزمنة وأخطاء شائعة",
+        "paragraphs": [
+          "إذا كان الرسم عن الماضي فاستخدموا الماضي البسيط: sales increased in 2015. وإذا كان عن المستقبل استخدموا will أو is expected to. وإذا كان بلا زمن فاستخدموا المضارع. ولا تخلطوا بين الأزمنة داخل الفقرة الواحدة بغير سبب.",
+          "من الأخطاء الشائعة: نسخ العنوان حرفيًا، وذكر كل رقم في الرسم، ونسيان وحدات القياس، وكتابة استنتاجات من خارج الرسم، وكتابة أقل من 150 كلمة.",
+          "وتشمل المعايير الأربعة التي يقيم بها المصححون: إنجاز المهمة، والتماسك والترابط، والمفردات، والقواعد. فاستخدام الروابط مثل while وwhereas وin contrast يفيد الترابط، والتنويع في المفردات يتجنب تكرار rose."
+        ]
+      },
+      {
+        "heading": "كيف تتدربون؟",
+        "paragraphs": [
+          "اختاروا رسمًا واحدًا كل يومين، واكتبوا تقريرًا خلال عشرين دقيقة، ثم قارنوه بنموذج. وراجعوا الأخطاء في دفتر مخصص. ويفيد أن تحفظوا خمس عبارات جاهزة لكل جزء.",
+          "وإذا أردتم مراجعة تقاريركم مع معلم يعطيكم ملاحظات مفصلة على الدرجات الأربع، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "stay-motivated-learning-english",
+    "title": "كيف تحافظون على حماسكم لتعلم الإنجليزية عندما يضعف؟",
+    "description": "لماذا يضعف الحماس بعد أسابيع، وكيف تحافظون عليه بأهداف صغيرة وعادات ثابتة ومتابعة للتقدم، دون وعود مبالغ فيها.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "يبدأ الجميع متحمسين: كتاب جديد، وتطبيق جديد، وخطة طموحة. ثم بعد أسبوعين أو ثلاثة يضعف الحماس. وهذا ليس ضعفًا فيكم، بل أمر طبيعي يمر به كل المتعلمين. السؤال الحقيقي هو كيف نكمل عندما لا نشعر بالرغبة.",
+          "الجواب أن الحماس شعور يأتي ويذهب، أما العادة فتبقى. ولذلك نبني نظامًا لا يعتمد على الحماس."
+        ]
+      },
+      {
+        "heading": "اعرفوا لماذا تتعلمون",
+        "paragraphs": [
+          "اكتبوا سببًا محددًا لتعلم الإنجليزية: وظيفة، أو سفر، أو دراسة، أو التحدث مع عائلة الزوج أو الزوجة. السبب الواضح يعيدكم إلى الطريق عندما تتعبون. وأفضل الأسباب هي التي تتعلق بحياتكم، لا بكلام الآخرين.",
+          "وضعوا هدفًا بتاريخ: I want to have a 10 minute conversation in English by March. هدف كهذا يمكن قياسه، وأفضل من «أريد أن أتحسن».",
+          "وفكروا في الصورة الكبيرة أيضًا: كيف ستتغير حياتكم حين تتكلمون بثقة؟ تخيلوا نفسكم في اجتماع أو في رحلة أو في مقابلة وأنتم تتحدثون بوضوح. هذه الصورة تعطي المعنى لتمارين اليوم المملة."
+        ]
+      },
+      {
+        "heading": "اجعلوا الخطوة صغيرة",
+        "paragraphs": [
+          "عشر دقائق كل يوم أفضل من ساعتين يوم الجمعة فقط. حين تكون الخطوة صغيرة لا تحتاجون إلى حماس لتبدؤوا. اربطوها بعادة موجودة: بعد القهوة الصباحية، أو في الطريق إلى العمل، أو قبل النوم.",
+          "وإذا فاتكم يوم فلا تتركوا الأمر. القاعدة: لا تفوتوا يومين متتاليين. يوم واحد خطأ، ويومان بداية عادة جديدة.",
+          "وغيروا نوع النشاط عندما تملون: يوم قراءة، ويوم أغنية، ويوم فيديو، ويوم كتابة رسالة. التنويع يحافظ على الاهتمام دون أن يوقف العادة. والمهم أن تستمروا في الظهور، ولو بخمس دقائق في الأيام الصعبة."
+        ]
+      },
+      {
+        "heading": "تابعوا تقدمكم",
+        "paragraphs": [
+          "النمو في اللغة بطيء ولا نراه يوميًا، فنشعر أننا لا نتقدم. سجلوا نفسكم وأنتم تتحدثون كل شهر، ثم قارنوا التسجيلات بعد ثلاثة أشهر. ستفاجؤون بالفرق. وكذلك دوّنوا في دفتر ثلاثة أشياء جديدة تعلمتموها كل أسبوع.",
+          "واحتفلوا بالإنجازات الصغيرة: أول فيلم فهمتم نصفه، وأول رسالة كتبتموها بلا مساعدة.",
+          "وتجنبوا مقارنة أنفسكم بالآخرين على مواقع التواصل. من يعرض فيديو بطلاقة لا يعرض سنواته من التعب. قارنوا أنفسكم بأنفسكم قبل شهرين فقط، فهذه هي المقارنة العادلة."
+        ]
+      },
+      {
+        "heading": "لا تتعلموا وحدكم",
+        "paragraphs": [
+          "الدعم يصنع فارقًا كبيرًا. معلم يتابعكم، أو صديق يتعلم معكم، أو مجموعة تتحدثون فيها. حين يعرف أحد أنكم ستحضرون حصة الثلاثاء، تحضرونها حتى وأنتم متعبون.",
+          "وإذا كنتم تحتاجون إلى شخص يتابعكم ويعيد إليكم الحماس، فاحجزوا حصة تجريبية مجانية في Voca، ونضع معًا هدفًا واضحًا وخطة تناسب وقتكم."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "teenagers-learning-english-tips",
+    "title": "المراهقون وتعلم الإنجليزية: كيف نساعد ابننا أو ابنتنا؟",
+    "description": "نصائح عملية لأولياء الأمور والمراهقين: ربط الإنجليزية باهتماماتهم، وتقليل الخوف من الخطأ، وتنظيم الوقت بين الدراسة والمدرسة.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "المراهق يختلف عن الطفل الصغير وعن الكبير. هو يستطيع فهم القواعد ويفكر في المستقبل، لكنه حساس جدًا لنظرة أصدقائه ومعلميه، ولا يحب أن يشعر بالإحراج. ولهذا فطريقة تعليمه يجب أن تراعي هذه الحساسية.",
+          "في هذا العمر يتعلم المراهق بسرعة جيدة إذا كان الموضوع يهمه، ويتوقف سريعًا إذا شعر أن الدرس ممل أو مفروض عليه."
+        ]
+      },
+      {
+        "heading": "اربطوا الإنجليزية بما يحبه",
+        "paragraphs": [
+          "إذا كان يحب ألعاب الفيديو فليلعبها بالإنجليزية وليقرأ التعليمات. وإذا كان يحب كرة القدم فليشاهد تحليلات بالإنجليزية، وإذا كان يحب الموسيقى فلينقل كلمات أغنية ويترجمها. التعلم من اهتمامه أقوى من أي كتاب.",
+          "وليبحث عن قنوات يوتيوب تناسب عمره بالإنجليزية مع ترجمة إنجليزية. المهم أن يختار هو، لا أن يُفرض عليه الاختيار.",
+          "ومن الأفكار الممتعة أن يكتب مدونة قصيرة أو يوميات بالإنجليزية عن هواية يحبها، أو أن يسجل مقطعًا صوتيًا قصيرًا يشرح فيه لعبته المفضلة لصديق. هذه المشاريع الصغيرة تجعل اللغة أداة لا مادة دراسية."
+        ]
+      },
+      {
+        "heading": "الخوف من الخطأ",
+        "paragraphs": [
+          "أكبر عقبة عند المراهقين هي الخوف من السخرية. يفهم الكلام لكنه لا يتكلم. ساعدوه بأن تجعلوا الخطأ أمرًا عاديًا في البيت: ولا تصححوه أمام الآخرين، ولا تضحكوا على نطقه. وفي الحصة الخاصة يتكلم بحرية أكبر لأنه لا يخاف من نظرة زملائه.",
+          "ومن الأفضل أن يصحح المعلم الأخطاء المهمة فقط، وأن يمدح المحاولة، فالمراهق يحتاج إلى إحساس بالنجاح.",
+          "ومن المفيد أن يتدرب المراهق على الجمل الجاهزة قبل المحادثة، مثل Could you repeat that, please؟ وWhat does this word mean؟ فهي تمنحه ثقة وتعطيه مخرجًا عندما لا يفهم."
+        ]
+      },
+      {
+        "heading": "الوقت والمدرسة",
+        "paragraphs": [
+          "المراهق مشغول بالمدرسة والامتحانات. لا تضيفوا إليه عبئًا كبيرًا، بل قدموا حصتين في الأسبوع أو ثلاثًا، مع مراجعة يومية قصيرة مدتها خمس عشرة دقيقة. وفي أيام الامتحانات خففوا الجدول ولا توقفوه كليًا.",
+          "وإذا كانت المدرسة تركز على الحفظ، فاجعلوا الحصة الخاصة للمحادثة والاستماع، لأنهما لا يتدربان عليهما كثيرًا هناك.",
+          "وإذا كان ابنكم في مرحلة امتحانات مثل الثانوية أو IGCSE فاسألوا المعلم عن مهارات الامتحان نفسه، مثل كتابة الفقرة وفهم المقروء، حتى تكون الحصص مفيدة للدرجات وللمهارة معًا."
+        ]
+      },
+      {
+        "heading": "دور الأسرة",
+        "paragraphs": [
+          "اسألوه عما تعلم دون ضغط: ما الكلمة الجديدة اليوم؟ اطلبوا منه أن يعلمكم عبارة. وتجنبوا المقارنة بإخوته أو أصدقائه. وشجعوه على السفر والتواصل الحقيقي متى أمكن، فاستخدام اللغة في موقف حقيقي يعطي دافعًا كبيرًا.",
+          "وإذا أردتم أن يجرب ابنكم أو ابنتكم حصة مع معلم متفهم يبني على اهتماماته، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "spaced-repetition-english-vocabulary-review",
+    "title": "المراجعة المتباعدة: كيف تثبتون الإنجليزية في الذاكرة طويلة المدى؟",
+    "description": "شرح المراجعة المتباعدة ببطاقات ودفتر بسيط: متى تراجعون الكلمة، وكيف تكتبونها في جملة، وأخطاء تضيع الوقت.",
+    "minutes": 4,
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "تتعلمون عشر كلمات جديدة اليوم، وبعد أسبوع تنسون أغلبها. هذا طبيعي، فالذاكرة تنسى بسرعة ما لا تراجعه. لكن هناك طريقة معروفة تقلل النسيان: المراجعة المتباعدة (spaced repetition)، أي أن نراجع الكلمة في أوقات تتباعد تدريجيًا.",
+          "الفكرة أن نراجع الشيء قبل أن ننساه بقليل، فتقوى الذاكرة أكثر من المراجعة المتواصلة في يوم واحد."
+        ]
+      },
+      {
+        "heading": "جدول بسيط للمراجعة",
+        "paragraphs": [
+          "لا تحتاجون إلى برامج معقدة. جدول بسيط يكفي: راجعوا الكلمة بعد يوم واحد، ثم بعد ثلاثة أيام، ثم بعد أسبوع، ثم بعد أسبوعين، ثم بعد شهر. وإذا نسيتموها في إحدى المرات فارجعوا إلى المراجعة القريبة.",
+          "وهذه الأرقام ليست قانونًا ثابتًا، بل نقطة بداية. المهم هو المبدأ: كلما عرفتم الكلمة جيدًا زاد الفاصل بين المراجعات.",
+          "وإذا كنتم تستخدمون تطبيقًا فهو يحسب الجدول بدلًا منكم، لكن الدفتر الورقي يعمل أيضًا إذا التزمتم به. ما يهم هو أن تحددوا وقتًا ثابتًا للمراجعة، مثل عشر دقائق بعد الإفطار."
+        ]
+      },
+      {
+        "heading": "بطاقات ودفتر",
+        "paragraphs": [
+          "يمكنكم استخدام بطاقات ورقية: الكلمة في وجه، ومعناها وجملة مثال في الوجه الآخر. أو استخدموا تطبيق بطاقات في الهاتف. وإذا كنتم تفضلون الدفتر فقسموا صفحته إلى أعمدة وسجلوا تاريخ المراجعة.",
+          "اكتبوا الكلمة في جملة قصيرة تخصكم: I usually book tickets online. لا تكتفوا بالترجمة العربية، لأن الجملة تساعد الذاكرة على ربط الكلمة بسياقها.",
+          "ولا تكتبوا كلمة واحدة فقط، بل اكتبوا العبارة كاملة عند الإمكان: make a decision وليس decision فقط، وtake a break وليس break. فالعبارات تساعدكم على الكلام بشكل طبيعي وتبعدكم عن الأخطاء في الربط بين الكلمات."
+        ]
+      },
+      {
+        "heading": "راجعوا بالتذكر لا بالقراءة",
+        "paragraphs": [
+          "أفضل طريقة هي أن تحاولوا تذكر المعنى قبل أن تقلبوا البطاقة. التذكر النشط أقوى من إعادة القراءة السلبية. وجربوا أيضًا العكس: انظروا إلى المعنى العربي وحاولوا تذكر الكلمة الإنجليزية ونطقها.",
+          "وقولوا الكلمة بصوت عالٍ. فالنطق يضيف قناة ثانية للذاكرة. ثم استخدموها في جملة جديدة غير جملة البطاقة.",
+          "وإذا كانت الكلمة صعبة باستمرار، فجربوا ربطها بصورة ذهنية أو بقصة قصيرة غريبة. فالذاكرة تحب الأشياء الغريبة والمرئية. ثم أعيدوا المراجعة بعد يوم لتتأكدوا أنها ثبتت."
+        ]
+      },
+      {
+        "heading": "أخطاء تضيع الوقت",
+        "paragraphs": [
+          "من الأخطاء: إضافة مئات الكلمات في يوم واحد، فتتراكم المراجعات ويثقل الأمر. وكذلك إضافة كلمات نادرة لا تستخدمونها. اختاروا الكلمات التي ستحتاجونها في عملكم ودراستكم وحياتكم. وعشرون دقيقة يوميًا خير من ساعتين متقطعتين.",
+          "وإذا أردتم أن تطبقوا الكلمات في محادثة حقيقية مع معلم يختار لكم الكلمات المناسبة لهدفكم، احجزوا حصة تجريبية مجانية في Voca."
+        ]
+      }
+    ]
   }
 ];

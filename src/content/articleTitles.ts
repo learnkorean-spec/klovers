@@ -490,6 +490,321 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "كيف تصنعون دفتر أخطاء فعالًا: ماذا تكتبون، وكيف تراجعونه، وكيف تحولون الأخطاء المتكررة إلى عادات صحيحة بدون إحباط.",
    "titleEn": "The mistake notebook: the fastest way to learn from your English mistakes",
    "descriptionEn": "How to make an effective mistake notebook: what to write, how to review it, and how to turn repeated mistakes into correct habits without frustration."
+  },
+  {
+   "slug": "english-for-banking-and-money",
+   "title": "الإنجليزية في البنك: كلمات وجمل لإدارة أموالكم بثقة",
+   "description": "مفردات البنك الأساسية، وجمل جاهزة لفتح حساب وتحويل المال والاستفسار عن البطاقة، مع أخطاء شائعة وتمرين بسيط.",
+   "titleEn": "English at the bank: words and phrases for managing money",
+   "descriptionEn": "Core banking vocabulary and ready-made phrases for opening an account, transfers and card problems, with common mistakes and a simple exercise."
+  },
+  {
+   "slug": "renting-a-flat-english",
+   "title": "استئجار شقة بالإنجليزية: المفردات والأسئلة التي تحمي حقكم",
+   "description": "كلمات وجمل لمعاينة الشقة وفهم عقد الإيجار والتحدث مع المالك، مع أخطاء شائعة وتمرين عملي.",
+   "titleEn": "Renting a flat in English: the words and questions that protect you",
+   "descriptionEn": "Vocabulary and phrases for viewing a flat, understanding a tenancy agreement and talking to a landlord, with common mistakes and a practical exercise."
+  },
+  {
+   "slug": "english-for-project-updates-and-deadlines",
+   "title": "تحديثات المشاريع والمواعيد النهائية بالإنجليزية: جمل تُظهر احترافكم",
+   "description": "كيف تقدّمون تقريرًا عن تقدّم العمل وتطلبون تمديد موعد وتتفقون على الأولويات بجمل واضحة ومهذبة.",
+   "titleEn": "Project updates and deadlines in English: sound professional",
+   "descriptionEn": "How to report progress, ask for more time and agree priorities with clear, polite phrases, plus common mistakes and a practice idea."
+  },
+  {
+   "slug": "english-for-social-media",
+   "title": "الإنجليزية على وسائل التواصل: افهموا المنشورات واكتبوا تعليقات طبيعية",
+   "description": "كيف تقرؤون المنشورات والاختصارات وتكتبون تعليقات وردودًا بإنجليزية طبيعية دون ترجمة حرفية.",
+   "titleEn": "English on social media: understand posts and write natural comments",
+   "descriptionEn": "How to read posts and abbreviations and write natural comments and replies in English without translating word for word."
+  },
+  {
+   "slug": "english-cooking-and-recipes",
+   "title": "الطبخ بالإنجليزية: افهموا الوصفات وتكلموا عن الأكل بسهولة",
+   "description": "أفعال المطبخ والمقادير وأدوات الطبخ، وكيف تفهمون وصفة إنجليزية وتشرحون وصفتكم لغيركم.",
+   "titleEn": "Cooking in English: understand recipes and talk about food with ease",
+   "descriptionEn": "Kitchen verbs, quantities and utensils, and how to follow an English recipe and explain your own to other people."
+  },
+  {
+   "slug": "english-for-sports-and-fitness",
+   "title": "الرياضة واللياقة بالإنجليزية: مفردات النادي والملعب والتعليق",
+   "description": "كلمات الأنشطة الرياضية والنادي الرياضي وتعليقات المباريات، مع الأخطاء الشائعة وطريقة سهلة للتدرب.",
+   "titleEn": "Sports and fitness in English: gym, pitch and commentary vocabulary",
+   "descriptionEn": "Vocabulary for sports activities, the gym and match commentary, with common mistakes and an easy way to practise."
+  },
+  {
+   "slug": "english-weather-vocabulary",
+   "title": "الطقس بالإنجليزية: مفردات وجمل تفتح لكم باب الحديث مع أي شخص",
+   "description": "كلمات الطقس والفصول ودرجات الحرارة، وكيف تتحدثون عن النشرة الجوية بجمل طبيعية، مع أخطاء شائعة.",
+   "titleEn": "Weather in English: vocabulary and phrases that open conversations",
+   "descriptionEn": "Weather words, seasons and temperatures, and how to talk about the forecast in natural sentences, with common mistakes."
+  },
+  {
+   "slug": "everyday-technology-vocabulary-english",
+   "title": "مفردات التقنية اليومية بالإنجليزية: من الهاتف إلى المشاكل التقنية",
+   "description": "الكلمات التي تحتاجونها للحديث عن الهواتف والتطبيقات والإنترنت وطلب المساعدة التقنية، مع أخطاء شائعة.",
+   "titleEn": "Everyday technology vocabulary in English: phones to problems",
+   "descriptionEn": "The words you need to talk about phones, apps and the internet and to ask for tech support, with common mistakes."
+  },
+  {
+   "slug": "english-for-school-life",
+   "title": "الحياة المدرسية بالإنجليزية: مفردات للطلاب وأولياء الأمور",
+   "description": "كلمات وجمل للمدرسة: المواد والواجبات والامتحانات والتواصل مع المعلمين، مفيدة للطلاب ولأولياء الأمور.",
+   "titleEn": "School life in English: vocabulary for students and parents",
+   "descriptionEn": "Words and phrases for school: subjects, homework, exams and talking to teachers, useful for both students and parents."
+  },
+  {
+   "slug": "phrasal-verbs-for-travel",
+   "title": "الأفعال المركبة في السفر: check in وset off وجميع ما يلزمكم",
+   "description": "مجموعة من أهم الأفعال المركبة المرتبطة بالسفر والفنادق والمطارات، مع أمثلة وأخطاء شائعة وطريقة حفظ.",
+   "titleEn": "Phrasal verbs for travel: check in, set off and everything you need",
+   "descriptionEn": "A group of key phrasal verbs for travel, hotels and airports, with examples, common mistakes and a way to memorise them."
+  },
+  {
+   "slug": "phrasal-verbs-for-work",
+   "title": "الأفعال المركبة في العمل: مجموعة تجعل كلامكم أكثر طبيعية",
+   "description": "أفعال مركبة شائعة في المكتب والاجتماعات والمشاريع، مع أمثلة جاهزة وتنبيه إلى الفروق الدقيقة.",
+   "titleEn": "Phrasal verbs for work: a group that makes your English more natural",
+   "descriptionEn": "Common phrasal verbs for the office, meetings and projects, with ready examples and notes on subtle differences."
+  },
+  {
+   "slug": "phrasal-verbs-with-get",
+   "title": "الفعل get ومشتقاته: دليل مبسّط لأكثر الأفعال المركبة استخدامًا",
+   "description": "شرح مبسّط لأهم معاني get وأفعاله المركبة مثل get up وget on وget over، مع أخطاء شائعة وتمرين.",
+   "titleEn": "The verb get and its phrasal verbs: a simple guide to the most used verb",
+   "descriptionEn": "A simple explanation of the main meanings of get and its phrasal verbs like get up, get on and get over, with common mistakes and a practice task."
+  },
+  {
+   "slug": "separable-phrasal-verbs-rules",
+   "title": "الأفعال المركبة القابلة للفصل: متى نفصل الفعل عن الحرف؟",
+   "description": "قاعدة بسيطة تحسم الجدل حول وضع الضمير في الأفعال المركبة مثل pick it up وlook after her، مع أمثلة وتمارين.",
+   "titleEn": "Separable phrasal verbs: when do you split the verb from the particle?",
+   "descriptionEn": "A simple rule that settles the debate about pronoun position in phrasal verbs such as pick it up and look after her, with examples and exercises."
+  },
+  {
+   "slug": "adjective-preposition-combinations",
+   "title": "الصفات مع حروف الجر: interested in وafraid of وgood at وغيرها",
+   "description": "أهم الصفات التي ترتبط بحرف جر محدد، وطريقة حفظها في مجموعات، مع الأخطاء الشائعة عند العرب.",
+   "titleEn": "Adjectives with prepositions: interested in, afraid of, good at and more",
+   "descriptionEn": "The key adjectives that go with a specific preposition, a way to memorise them in groups, and the mistakes Arabic speakers often make."
+  },
+  {
+   "slug": "verb-preposition-combinations",
+   "title": "الأفعال مع حروف الجر: listen to وwait for وdepend on بلا أخطاء",
+   "description": "أفعال شائعة تتطلب حرف جر ثابتًا، وأخرى لا تحتاج إلى حرف في الإنجليزية مع أنها تحتاجه في العربية.",
+   "titleEn": "Verbs with prepositions: listen to, wait for, depend on",
+   "descriptionEn": "Common verbs that need a fixed preposition, and others that need none in English even though Arabic uses one."
+  },
+  {
+   "slug": "prepositions-of-movement-english",
+   "title": "حروف جر الحركة: to وinto وthrough وacross وalong بوضوح",
+   "description": "الفرق بين حروف الحركة في الإنجليزية، مع أمثلة من الحياة اليومية وأخطاء شائعة وتمارين بسيطة.",
+   "titleEn": "Prepositions of movement: to, into, through, across and along made clear",
+   "descriptionEn": "The difference between prepositions of movement in English, with everyday examples, common mistakes and simple exercises."
+  },
+  {
+   "slug": "listening-for-gist-and-detail",
+   "title": "الاستماع للفكرة العامة وللتفاصيل: مهارتان تحتاجان إلى تدريب مختلف",
+   "description": "كيف تتدربون على فهم الفكرة العامة أولًا ثم التفاصيل، وكيف تستعملون الاستماع المتكرر لتحسين فهمكم بسرعة.",
+   "titleEn": "Listening for gist and for detail: two skills that need different practice",
+   "descriptionEn": "How to practise understanding the general idea first and then the details, and how to use repeated listening to improve quickly."
+  },
+  {
+   "slug": "connected-speech-listening-english",
+   "title": "لماذا لا نفهم الإنجليزية السريعة؟ الكلام المتصل وgonna وwanna",
+   "description": "كيف يغيّر الناطقون الكلمات حين يتحدثون بسرعة، وكيف تدربون أذنكم على gonna وwanna وwhaddaya وغيرها.",
+   "titleEn": "Why can't I understand fast English? Connected speech, gonna and wanna",
+   "descriptionEn": "How native speakers change words when they speak quickly, and how to train your ear for gonna, wanna, whaddaya and more."
+  },
+  {
+   "slug": "reading-news-in-english",
+   "title": "قراءة الأخبار بالإنجليزية: من العناوين إلى التفاصيل دون إرهاق",
+   "description": "كيف تقرؤون خبرًا إنجليزيًا بمستوى متوسط: فهم العنوان والبنية والمفردات الإخبارية المتكررة.",
+   "titleEn": "Reading the news in English: from headlines to details without exhaustion",
+   "descriptionEn": "How to read an English news story at intermediate level: understanding headlines, structure and repeated news vocabulary."
+  },
+  {
+   "slug": "skimming-and-scanning-english-reading",
+   "title": "القراءة السريعة والقراءة الانتقائية: skimming وscanning بالإنجليزية",
+   "description": "أسلوبان في القراءة يوفران الوقت: skimming لفهم الفكرة العامة وscanning للعثور على معلومة محددة.",
+   "titleEn": "Skimming and scanning: two reading skills that save time in English",
+   "descriptionEn": "Two reading styles that save time: skimming for the general idea and scanning to find a specific piece of information."
+  },
+  {
+   "slug": "guess-unknown-words-from-context",
+   "title": "كيف تخمنون معنى الكلمة الجديدة من السياق دون قاموس",
+   "description": "طريقة بسيطة من أربع خطوات لتخمين معنى كلمة مجهولة أثناء القراءة أو الاستماع، مع أمثلة وتحذيرات.",
+   "titleEn": "How to guess the meaning of new words from context without a dictionary",
+   "descriptionEn": "A simple four step method for guessing an unknown word while reading or listening, with examples and warnings."
+  },
+  {
+   "slug": "english-directions-and-public-transport",
+   "title": "الاتجاهات والمواصلات العامة بالإنجليزية: اسألوا وافهموا الجواب",
+   "description": "جمل لسؤال الطريق وفهم الإرشادات وشراء التذاكر واستخدام المترو والحافلات، مع أخطاء شائعة وتمرين.",
+   "titleEn": "Directions and public transport in English: ask and understand the answer",
+   "descriptionEn": "Phrases for asking the way, understanding directions, buying tickets and using the metro and buses, with common mistakes and a practice task."
+  },
+  {
+   "slug": "present-perfect-continuous-english",
+   "title": "المضارع التام المستمر: متى نقول I have been working؟",
+   "description": "شرح المضارع التام المستمر بأمثلة بسيطة، والفرق بينه وبين التام البسيط، وأخطاء المتعلمين العرب، وتمرين قصير.",
+   "titleEn": "Present perfect continuous: when to say I have been working",
+   "descriptionEn": "The present perfect continuous explained simply, how it differs from the simple form, common Arabic speaker mistakes and a short practice task."
+  },
+  {
+   "slug": "future-forms-will-going-to-present-continuous",
+   "title": "المستقبل في الإنجليزية: will أم going to أم المضارع المستمر؟",
+   "description": "كيف تختارون بين will وgoing to والمضارع المستمر للمستقبل، مع أمثلة واضحة وأخطاء شائعة وتمرين يومي.",
+   "titleEn": "Talking about the future: will, going to or present continuous?",
+   "descriptionEn": "How to choose between will, going to and the present continuous for future plans, with clear examples, common mistakes and a daily practice task."
+  },
+  {
+   "slug": "subject-verb-agreement-english",
+   "title": "تطابق الفاعل والفعل في الإنجليزية: لماذا ينسى الجميع حرف s؟",
+   "description": "قواعد تطابق الفاعل والفعل بأمثلة، وحالات الأسماء الجماعية وeveryone وeither، وأخطاء شائعة وتمرين بسيط.",
+   "titleEn": "Subject-verb agreement: why does everyone forget the s?",
+   "descriptionEn": "Subject-verb agreement rules with examples, including collective nouns, everyone, either and neither, common mistakes and a simple practice task."
+  },
+  {
+   "slug": "english-word-order-sentence-structure",
+   "title": "ترتيب الكلمات في الجملة الإنجليزية: الفاعل ثم الفعل ثم المفعول",
+   "description": "كيف تُبنى الجملة الإنجليزية، وأين نضع الصفة والظرف والمكان والزمان، وأخطاء ترتيب شائعة عند المتعلمين العرب.",
+   "titleEn": "English word order: subject, verb, object and where the rest goes",
+   "descriptionEn": "How an English sentence is built, where adjectives, adverbs, place and time go, and the word order mistakes Arabic speakers often make."
+  },
+  {
+   "slug": "zero-article-no-article-english",
+   "title": "متى لا نستخدم أي أداة تعريف؟ الـ zero article في الإنجليزية",
+   "description": "متى نحذف a وthe تمامًا: الجمع العام، والأسماء غير المعدودة، والأماكن والمؤسسات، مع أخطاء العرب الشائعة وتمرين.",
+   "titleEn": "When to use no article at all: the zero article in English",
+   "descriptionEn": "When to drop a and the completely: general plurals, uncountable nouns, places and institutions, with common Arabic speaker mistakes and a practice task."
+  },
+  {
+   "slug": "much-many-few-little-quantifiers",
+   "title": "much وmany وfew وlittle وa lot of: كيف نعبر عن الكمية؟",
+   "description": "شرح المحددات الكمية في الإنجليزية: much وmany وsome وany وfew وlittle، مع الفرق بين few وa few وأخطاء شائعة.",
+   "titleEn": "Much, many, few, little and a lot of: how to talk about quantity",
+   "descriptionEn": "Quantifiers in English explained: much, many, some, any, few and little, the difference between few and a few, common mistakes and practice."
+  },
+  {
+   "slug": "tag-questions-english",
+   "title": "الأسئلة الذيلية في الإنجليزية: isn't it وdon't you وغيرها",
+   "description": "كيف نكوّن tag questions، ومتى ترتفع النغمة ومتى تنزل، وأخطاء المتعلمين العرب الشائعة، مع تمارين قصيرة للمحادثة.",
+   "titleEn": "Tag questions in English: isn't it, don't you and the rest",
+   "descriptionEn": "How to form tag questions, when the voice goes up or down, common mistakes of Arabic speakers, and short conversation exercises."
+  },
+  {
+   "slug": "wish-and-if-only-english",
+   "title": "wish وif only: كيف نعبر عن الأمنيات والندم في الإنجليزية؟",
+   "description": "شرح wish وif only للحاضر والماضي والمستقبل، مع were وwould وأمثلة وأخطاء شائعة وتمرين تطبيقي سريع.",
+   "titleEn": "Wish and if only: talking about wishes and regrets in English",
+   "descriptionEn": "Wish and if only for the present, past and future, with were, would and could, plus examples, common mistakes and a quick practice task."
+  },
+  {
+   "slug": "causative-have-get-something-done",
+   "title": "have something done وget something done: عندما يفعل غيرنا الشيء لنا",
+   "description": "شرح البناء السببي في الإنجليزية: have your hair cut وget the car repaired، مع الصيغ والأمثلة وأخطاء المتعلمين العرب.",
+   "titleEn": "Have something done, get something done: when others do it",
+   "descriptionEn": "The causative in English explained: have your hair cut, get the car repaired, with patterns, examples and common mistakes of Arabic speakers."
+  },
+  {
+   "slug": "inversion-never-have-i-english",
+   "title": "الانقلاب في الجملة الإنجليزية: Never have I seen وRarely do we",
+   "description": "متى نقلب ترتيب الفاعل والفعل لإعطاء تأكيد أو أسلوب رسمي: never وrarely وonly when وno sooner، مع أمثلة وتمرين.",
+   "titleEn": "Inversion in English: Never have I seen and Rarely do we",
+   "descriptionEn": "When to reverse subject and verb for emphasis or a formal style: never, rarely, only when, no sooner, with examples and a short practice task."
+  },
+  {
+   "slug": "determiners-this-that-each-every-all",
+   "title": "المحددات في الإنجليزية: this وthat وeach وevery وall وboth",
+   "description": "الفرق بين this وthat وeach وevery وall وboth وwhole، مع أمثلة تصحح الأخطاء الشائعة وتمرين بسيط للتثبيت.",
+   "titleEn": "Determiners in English: this, that, each, every, all and both",
+   "descriptionEn": "The difference between this, that, each, every, all, both and whole, with examples that fix common mistakes and a simple practice task."
+  },
+  {
+   "slug": "adverbs-in-english-position-and-use",
+   "title": "الظروف في الإنجليزية: أين نضع always وquickly وvery؟",
+   "description": "أنواع الظروف ومكانها في الجملة: التكرار والكيفية والدرجة، مع الفرق بين hard وhardly وأخطاء شائعة وتمرين.",
+   "titleEn": "Adverbs in English: where do always, quickly and very go?",
+   "descriptionEn": "Types of adverbs and where they go in a sentence: frequency, manner and degree, the difference between hard and hardly, mistakes and practice."
+  },
+  {
+   "slug": "past-perfect-and-past-continuous-english",
+   "title": "الماضي التام والماضي المستمر: كيف نروي قصة بالإنجليزية؟",
+   "description": "متى نستخدم past perfect وpast continuous عند سرد الأحداث، مع كلمات الربط وأمثلة وأخطاء المتعلمين العرب وتمرين.",
+   "titleEn": "Past perfect and past continuous: how to tell a story in English",
+   "descriptionEn": "When to use the past perfect and past continuous when telling a story, with linking words, examples, mistakes of Arabic speakers and practice."
+  },
+  {
+   "slug": "english-vowel-sounds-arabic-speakers",
+   "title": "أصوات الحروف المتحركة في الإنجليزية: ship وsheep وbad وbed",
+   "description": "لماذا تصعب أصوات الإنجليزية المتحركة على العرب، وكيف تفرقون بين الصوت القصير والطويل، مع أزواج كلمات وتمارين نطق.",
+   "titleEn": "English vowel sounds for Arabic speakers: ship, sheep, bad and bed",
+   "descriptionEn": "Why English vowels are hard for Arabic speakers, how to tell short from long sounds, with word pairs and pronunciation exercises."
+  },
+  {
+   "slug": "th-sound-english-pronunciation",
+   "title": "صوت th في الإنجليزية: كيف ننطق think وthis بدون s وz؟",
+   "description": "طريقة نطق صوتي th المهموس والمجهور، وأخطاء العرب الشائعة بين s وt وd وz، مع كلمات للتمرين وخطوات يومية.",
+   "titleEn": "The English th sound: how to say think and this without s or z",
+   "descriptionEn": "How to pronounce the voiceless and voiced th, the common Arabic speaker mix-ups with s, t, d and z, with practice words and daily steps."
+  },
+  {
+   "slug": "p-and-b-sounds-english",
+   "title": "الفرق بين p وb في الإنجليزية: لماذا تصبح pen كأنها ben؟",
+   "description": "العربية لا تحتوي على صوت p، فكيف تنطقونه وتفرقون بينه وبين b؟ تمارين على أزواج الكلمات وعلى النفخة الخفيفة.",
+   "titleEn": "P and B in English: why does pen sound like ben?",
+   "descriptionEn": "Arabic has no p sound, so how do you say it and tell it apart from b? Exercises with word pairs and the light puff of air."
+  },
+  {
+   "slug": "r-and-l-sounds-english",
+   "title": "صوتا r وl في الإنجليزية: كيف نفرق بين right وlight؟",
+   "description": "كيف تنطقون r وl الإنجليزيين بعيدًا عن الراء العربية المكررة، وأين يضع اللسان، مع أزواج كلمات وتمارين يومية.",
+   "titleEn": "The English R and L sounds: how to tell right from light",
+   "descriptionEn": "How to say the English r and l away from the rolled Arabic r, where to place your tongue, with word pairs and daily exercises."
+  },
+  {
+   "slug": "connected-speech-linking-english",
+   "title": "الكلام المتصل في الإنجليزية: لماذا لا نفهم الناطقين بها؟",
+   "description": "كيف تتصل الكلمات وتختصر في الكلام السريع: الربط والحذف والتغيير، مع أمثلة مثل gonna وwanna وتمارين استماع.",
+   "titleEn": "Connected speech in English: why you cannot understand native speakers",
+   "descriptionEn": "How words join and shorten in fast speech: linking, dropping and changing sounds, with examples like gonna and wanna and listening exercises."
+  },
+  {
+   "slug": "punctuation-in-english-writing",
+   "title": "علامات الترقيم في الإنجليزية: الفاصلة والنقطة والفاصلة العليا",
+   "description": "قواعد الفاصلة وapostrophe والنقطتين والفاصلة المنقوطة بأمثلة بسيطة، والفروق عن العربية وأخطاء شائعة وتمرين.",
+   "titleEn": "Punctuation in English writing: commas, full stops and apostrophes",
+   "descriptionEn": "Rules for commas, apostrophes, colons and semicolons with simple examples, differences from Arabic, common mistakes and a practice task."
+  },
+  {
+   "slug": "ielts-writing-task-1-guide",
+   "title": "IELTS Writing Task 1: كيف تصفون الرسوم البيانية والجداول؟",
+   "description": "خطوات كتابة Task 1 في الأكاديمي: المقدمة والنظرة العامة والتفاصيل، مع عبارات المقارنة والتغيير وأخطاء شائعة.",
+   "titleEn": "IELTS Writing Task 1: how to describe charts and tables",
+   "descriptionEn": "Steps for writing Academic Task 1: introduction, overview and details, with comparison and change language and common mistakes."
+  },
+  {
+   "slug": "stay-motivated-learning-english",
+   "title": "كيف تحافظون على حماسكم لتعلم الإنجليزية عندما يضعف؟",
+   "description": "لماذا يضعف الحماس بعد أسابيع، وكيف تحافظون عليه بأهداف صغيرة وعادات ثابتة ومتابعة للتقدم، دون وعود مبالغ فيها.",
+   "titleEn": "How to stay motivated when learning English",
+   "descriptionEn": "Why motivation fades after a few weeks, and how to keep going with small goals, steady habits and progress tracking, without exaggerated promises."
+  },
+  {
+   "slug": "teenagers-learning-english-tips",
+   "title": "المراهقون وتعلم الإنجليزية: كيف نساعد ابننا أو ابنتنا؟",
+   "description": "نصائح عملية لأولياء الأمور والمراهقين: ربط الإنجليزية باهتماماتهم، وتقليل الخوف من الخطأ، وتنظيم الوقت بين الدراسة والمدرسة.",
+   "titleEn": "Teenagers learning English: how to help your son or daughter",
+   "descriptionEn": "Practical advice for parents and teens: link English to their interests, reduce fear of mistakes, and balance study time with school."
+  },
+  {
+   "slug": "spaced-repetition-english-vocabulary-review",
+   "title": "المراجعة المتباعدة: كيف تثبتون الإنجليزية في الذاكرة طويلة المدى؟",
+   "description": "شرح المراجعة المتباعدة ببطاقات ودفتر بسيط: متى تراجعون الكلمة، وكيف تكتبونها في جملة، وأخطاء تضيع الوقت.",
+   "titleEn": "Spaced repetition: how to fix English in your long term memory",
+   "descriptionEn": "Spaced repetition explained with simple cards or a notebook: when to review a word, how to write it in a sentence, and mistakes that waste time."
   }
  ],
  "/learn-hungarian": [
@@ -982,6 +1297,321 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "طرق عملية للتدرب على التحدث بالهنغارية دون شريك: التقليد بعد المتحدث، وتسجيل الصوت، ووصف اليوم بصوت عالٍ، وخطة قصيرة تناسب ظروف الطالب.",
    "titleEn": "How to practise speaking Hungarian alone: shadowing and recording",
    "descriptionEn": "Practical ways to practise speaking Hungarian without a partner: shadowing, recording yourself, narrating your day aloud, and a short plan for students."
+  },
+  {
+   "slug": "hungarian-instrumental-val-vel",
+   "title": "الهنغارية -val/-vel: كيف نقول مع وبواسطة وبالحافلة",
+   "description": "كيف تعني اللاحقة -val/-vel معنى مع وبواسطة، ولماذا يتحول حرف v إلى آخر حرف في الكلمة، وكيف نتجنب الأخطاء الشائعة.",
+   "titleEn": "Hungarian -val/-vel: saying with, by bus and with whom",
+   "descriptionEn": "How the Hungarian ending -val/-vel means with and by means of, why the v changes into the last consonant, and how to avoid the classic mistakes."
+  },
+  {
+   "slug": "hungarian-dative-nak-nek",
+   "title": "الهنغارية -nak/-nek: العطاء لشخص وقول عندي",
+   "description": "لاحقة الجر -nak/-nek في الهنغارية: من يستلم ومن يملك ومن يشعر، مع الضمائر nekem وneked وneki وأنماط الجمل الشائعة.",
+   "titleEn": "Hungarian -nak/-nek: giving to someone and saying I have",
+   "descriptionEn": "The Hungarian dative ending -nak/-nek: who receives, who owns and who feels, with the pronouns nekem, neked, neki and common sentence patterns."
+  },
+  {
+   "slug": "hungarian-hoz-hez-hoz-endings",
+   "title": "الهنغارية -hoz/-hez/-höz: الذهاب إلى شخص والاقتراب منه",
+   "description": "كيف نقول أذهب إلى الطبيب أو تعال إلى بيتي بالهنغارية: الصيغ الثلاث -hoz و-hez و-höz والضمائر hozzám وhozzád وhozzá.",
+   "titleEn": "Hungarian -hoz/-hez/-höz: going to a person and getting close",
+   "descriptionEn": "How to say I go to the doctor or come to my place in Hungarian: the three harmony forms -hoz, -hez, -höz and the pronouns hozzám, hozzád, hozzá."
+  },
+  {
+   "slug": "hungarian-nal-nel-tol-tol-endings",
+   "title": "الهنغارية -nál/-nél و-tól/-től: عند شخص ومن شخص",
+   "description": "تعلّم كيف تقول عند صديقي وبجانب النافذة ومن معلمي بالهنغارية باستعمال -nál/-nél و-tól/-től مع الضمائر nálam وtőlem.",
+   "titleEn": "Hungarian -nál/-nél and -tól/-től: at someone's place and from someone",
+   "descriptionEn": "Learn how Hungarian says at my friend's, near the window and from my teacher with -nál/-nél and -tól/-től, plus the pronouns nálam and tőlem."
+  },
+  {
+   "slug": "hungarian-on-en-ra-re-rol-rol-endings",
+   "title": "الهنغارية -on/-en/-ön و-ra/-re و-ról/-ről: على وإلى وعن وحول",
+   "description": "دليل واضح للواحق السطح في الهنغارية: أين أنت على شيء، وإلى أين تصعد، ومن أين تأتي أو عمّ تتحدث.",
+   "titleEn": "Hungarian -on/-en/-ön, -ra/-re and -ról/-ről: on, onto, off and about",
+   "descriptionEn": "A clear guide to the Hungarian surface endings: where you are on something, where you go onto, and where you come from or talk about."
+  },
+  {
+   "slug": "hungarian-ig-kent-ul-ert-endings",
+   "title": "الهنغارية -ig و-ként و-ul/-ül و-ért: حتى وبصفة وبلغة ومقابل",
+   "description": "أربع لواحق هنغارية صغيرة تستعملها يوميًا: حتى وإلى (-ig)، وبصفة (-ként)، وبلغة (-ul/-ül)، ومقابل أو لأجل (-ért).",
+   "titleEn": "Hungarian -ig, -ként, -ul/-ül and -ért: until, as, in a language, for",
+   "descriptionEn": "Four small Hungarian endings you will use daily: until and as far as (-ig), as a role (-ként), in a language (-ul/-ül) and for a price or person (-ért)."
+  },
+  {
+   "slug": "hungarian-plural-forms-k-ak-ek",
+   "title": "الجمع في الهنغارية: -k و-ak و-ek و-ok و-ök ومتى نستعملها",
+   "description": "كيف تكوّن الهنغارية الجمع: حرف k فقط بعد الحروف المتحركة، وحرف وصل بعد الساكنة، بلا جموع تكسير، ومتى لا نستعمل الجمع أصلًا.",
+   "titleEn": "Hungarian plurals: -k, -ak, -ek, -ok, -ök and when to use them",
+   "descriptionEn": "How Hungarian forms plurals: just -k after vowels, a linking vowel after consonants, no broken plurals, and when the plural is not used at all."
+  },
+  {
+   "slug": "hungarian-stem-changing-nouns",
+   "title": "أسماء تتغير في الهنغارية: víz تصبح vizet وlevél تصبح levelet",
+   "description": "لماذا تقصر بعض الأسماء الهنغارية الشائعة أو تفقد حرفًا قبل اللواحق، مع القائمة الأكثر استعمالًا: víz وkéz وlevél وút وtó وló وkenyér وtükör.",
+   "titleEn": "Hungarian nouns that change: víz becomes vizet, levél becomes levelet",
+   "descriptionEn": "Why some common Hungarian nouns shorten or lose a vowel before endings, with the list you meet most: víz, kéz, levél, út, tó, ló, kenyér and tükör."
+  },
+  {
+   "slug": "hungarian-numbers-with-singular-nouns",
+   "title": "الأرقام والأسماء في الهنغارية: لماذا نقول három könyv وليس könyvek",
+   "description": "بعد الرقم أو كلمة الكمية تُبقي الهنغارية الاسم مفردًا. تعلّم két وkettő وsok وnéhány وhány وminden بأمثلة واضحة.",
+   "titleEn": "Hungarian numbers and nouns: why we say három könyv, not könyvek",
+   "descriptionEn": "After a number or a quantity word, Hungarian keeps the noun singular. Learn két vs kettő, sok, néhány, hány and minden with clear examples."
+  },
+  {
+   "slug": "hungarian-what-makes-an-object-definite",
+   "title": "látok أم látom؟ ما الذي يجعل المفعول معرفة في الهنغارية",
+   "description": "قائمة عملية بما يستدعي التصريف المعرّف في الهنغارية: a/az وez/az وأشيائي وأشيائك والأسماء، وما يُبقي الفعل غير معرّف.",
+   "titleEn": "Hungarian látok or látom? What makes an object definite",
+   "descriptionEn": "A practical list of what triggers the definite conjugation in Hungarian: a/az, ez/az, my and your things, names, and what keeps the verb indefinite."
+  },
+  {
+   "slug": "hungarian-lak-lek-i-see-you",
+   "title": "الهنغارية -lak/-lek: كيف نقول أحبك وأراك",
+   "description": "اللاحقة الهنغارية الخاصة بـ أنا أفعل بك: szeretlek وlátlak وhívlak. متى تُستعمل وكيف نختار -lak أو -lek وماذا نقول في الحالات الأخرى.",
+   "titleEn": "Hungarian -lak/-lek: how to say I love you and I see you",
+   "descriptionEn": "The special Hungarian ending for I do something to you: szeretlek, látlak, hívlak. When it is used, how to choose -lak or -lek, and what to say in other cases."
+  },
+  {
+   "slug": "hungarian-definite-ja-ssa-hozza-endings",
+   "title": "النهايات المعرّفة في الهنغارية: látja وolvassa وhozza ولماذا تختلف",
+   "description": "لماذا صيغة الغائب المعرّفة هي látja لكن olvassa وhozza وnézi: قاعدة تماثل الجيم مشروحة بأمثلة بسيطة للأفعال الخلفية والأمامية.",
+   "titleEn": "Hungarian definite endings: látja, olvassa, hozza and why they differ",
+   "descriptionEn": "Why the definite he/she form is látja but olvassa, hozza and nézi: the j-assimilation rule explained with simple examples for back and front verbs."
+  },
+  {
+   "slug": "hungarian-eszik-iszik-irregular-verbs",
+   "title": "الهنغارية eszik وiszik: الفعلان الشاذان اللذان تستعملهما كل يوم",
+   "description": "الأكل والشرب كلمتان يوميتان، وكلا الفعلين شاذ. تعلّم eszem وiszom وettem وittam وenni وinni بأمثلة واضحة.",
+   "titleEn": "Hungarian eszik and iszik: the two irregular verbs you use every day",
+   "descriptionEn": "Eating and drinking are daily words, and both verbs are irregular. Learn eszem, iszom, ettem, ittam and enni, inni with clear examples."
+  },
+  {
+   "slug": "hungarian-megy-jon-motion-verbs",
+   "title": "الهنغارية megy وjön: يذهب ويأتي بكل صيغهما",
+   "description": "أهم فعلين شاذين للحركة في الهنغارية: megyek وmész وmegy وjövök وjössz وjön، مع الماضي والأمرين menj وgyere.",
+   "titleEn": "Hungarian megy and jön: go and come, with all their forms",
+   "descriptionEn": "The two most important irregular verbs of movement in Hungarian: megyek, mész, megy and jövök, jössz, jön, plus past forms and the commands menj and gyere."
+  },
+  {
+   "slug": "hungarian-infinitive-uses",
+   "title": "المصدر الهنغاري: -ni بعد أحب وأستطيع وأريد وجيد أن",
+   "description": "كيف نكوّن المصدر الهنغاري بـ -ni ونستعمله: szeretek olvasni وtudok úszni وjó itt lenni، مع الصيغ الخاصة enni وinni وmenni وjönni وlenni.",
+   "titleEn": "The Hungarian infinitive: -ni after like, can, want and good to",
+   "descriptionEn": "How to form and use the Hungarian infinitive in -ni: szeretek olvasni, tudok úszni, jó itt lenni, and the special forms for enni, inni, menni, jönni and lenni."
+  },
+  {
+   "slug": "hungarian-adjective-endings-agreement",
+   "title": "الصفات في الهنغارية: متى تبقى ثابتة ومتى تأخذ -k",
+   "description": "الصفة الهنغارية لا تتفق مع الاسم قبله، لكنها تأخذ الجمع واللواحق حين تقف وحدها. تعلّم nagy ház وa házak nagyok وغيرها.",
+   "titleEn": "Hungarian adjectives: when they stay the same and when they take -k",
+   "descriptionEn": "Hungarian adjectives do not agree with the noun before it, but they take plural and case endings when they stand alone. Learn nagy ház, a házak nagyok and more."
+  },
+  {
+   "slug": "hungarian-possessive-owner-and-plural-things",
+   "title": "الملكية في الهنغارية: Anna könyve وa könyveim وaz enyém",
+   "description": "كيف نقول لمن الشيء: المالك أولًا، والمملوك يأخذ -a/-e أو -ja/-je، وأشياء كثيرة تأخذ -i، وكلمات لي ولك.",
+   "titleEn": "Hungarian possessives: Anna könyve, a könyveim and az enyém",
+   "descriptionEn": "How to say whose thing it is: the owner comes first, the possessed word takes -a/-e or -ja/-je, plural things take -i, and the mine/yours words."
+  },
+  {
+   "slug": "hungarian-vowel-harmony-neutral-vowels-exceptions",
+   "title": "استثناءات تناسق الحروف المتحركة: híd وpapír وférfi",
+   "description": "لماذا تأخذ بعض الكلمات الهنغارية ذات الحروف الأمامية لواحق خلفية: الحروف المحايدة i وí وe وé، وكلمات مختلطة مثل hídon وpapírok وférfinak وkávéban.",
+   "titleEn": "Vowel harmony exceptions: híd, papír, férfi and neutral vowels",
+   "descriptionEn": "Why some Hungarian words with front vowels take back endings: the neutral vowels i, í, e, é, and mixed words like hídon, papírok, férfinak and kávéban."
+  },
+  {
+   "slug": "hungarian-consonants-p-v-c-for-arabic-speakers",
+   "title": "الأصوات الساكنة الهنغارية للمتعلم العربي: p وv وc وميزة الشدة",
+   "description": "ثلاثة أصوات ساكنة هنغارية تحتاج إلى انتباه للناطق بالعربية (p وv وc)، والميزة الحقيقية للحروف المضاعفة، وأزواج تدريب مثل kel وkell.",
+   "titleEn": "Hungarian consonants for Arabic speakers: p, v, c and the shadda advantage",
+   "descriptionEn": "Three Hungarian consonants that need attention for Arabic speakers (p, v and c), the real advantage of doubled consonants, and practice pairs like kel and kell."
+  },
+  {
+   "slug": "hungarian-front-rounded-vowels-oe-ue",
+   "title": "أصوات ö وü وő وű في الهنغارية: حروف متحركة غير موجودة في العربية",
+   "description": "كيف ننطق الحروف الأمامية المدورة ö وü وő وű، مع أزواج حقيقية مثل kör وkor وtűz وtíz وló وlő، وتمرين بسيط للفم.",
+   "titleEn": "Hungarian ö, ü, ő and ű: the vowels that do not exist in Arabic",
+   "descriptionEn": "How to make the Hungarian front rounded vowels ö, ü, ő and ű, with real pairs like kör and kor, tűz and tíz, ló and lő, and a simple mouth exercise."
+  },
+  {
+   "slug": "hungarian-stress-and-intonation",
+   "title": "النبر والتنغيم في الهنغارية: المقطع الأول والبادئات والأسئلة",
+   "description": "أين يقع النبر في الكلمات والجمل الهنغارية: دائمًا على المقطع الأول، مع حالة خاصة للبادئات، ولحن الجمل الخبرية والأسئلة.",
+   "titleEn": "Hungarian stress and intonation: first syllable, prefixes and questions",
+   "descriptionEn": "Where stress falls in Hungarian: always on the first syllable, with verb prefixes as a special case, plus the melody of statements and questions."
+  },
+  {
+   "slug": "hungarian-reading-rules-digraphs-double-letters",
+   "title": "قراءة الهنغارية بشكل صحيح: s وsz وzs وcs وdzs والحروف المضاعفة ssz وggy",
+   "description": "دليل قراءة للحروف المزدوجة والثلاثية في الهنغارية، ولماذا sz هي س وs هي ش، وكيف تعمل الحروف المضاعفة مثل ssz وnny، وأخطاء شائعة.",
+   "titleEn": "Reading Hungarian: s, sz, zs, cs, dzs and double letters like ssz",
+   "descriptionEn": "A reading guide to the Hungarian digraphs and trigraphs, why sz is s and s is sh, how double letters like ssz and nny work, and common errors."
+  },
+  {
+   "slug": "hungarian-supermarket-grocery-words",
+   "title": "كلمات السوبرماركت والبقالة بالهنغارية: من الرف إلى الكاشير",
+   "description": "كلمات وجمل نحتاجها عند شراء الطعام في المجر: الأقسام والأوزان وقراءة الملصقات والكاشير، مع تنبيه للمكونات التي تهم المسلمين.",
+   "titleEn": "Supermarket and grocery words in Hungarian: from the shelf to the checkout",
+   "descriptionEn": "Words and sentences for buying food in Hungary: sections, weights, reading labels and the checkout, with a note on ingredients that matter to Muslim shoppers."
+  },
+  {
+   "slug": "budapest-bkk-tickets-metro-announcements",
+   "title": "المواصلات في بودابست: كلمات التذاكر والمترو والإعلانات",
+   "description": "كلمات تساعدك على فهم تذاكر BKK والمترو والترام والإعلانات الصوتية والمراقبين، مع تنبيه لمراجعة الموقع الرسمي للأسعار والشروط.",
+   "titleEn": "Getting around Budapest: tickets, metro and announcements",
+   "descriptionEn": "Words to understand BKK tickets, the metro, trams, spoken announcements and inspectors, with a reminder to check the official site for prices and rules."
+  },
+  {
+   "slug": "hungarian-banking-money-words",
+   "title": "كلمات البنك والمال بالهنغارية: فتح حساب والتحويل والرسوم",
+   "description": "كلمات أساسية للتعامل مع البنك في المجر: الحساب والتحويل والبطاقة والرصيد والرسوم، مع تنبيه لمراجعة البنك للوثائق والشروط.",
+   "titleEn": "Banking and money words in Hungarian: accounts, transfers, fees",
+   "descriptionEn": "Core words for dealing with a bank in Hungary: account, transfer, card, balance and fees, with a reminder to ask your bank about documents and terms."
+  },
+  {
+   "slug": "hungarian-health-insurance-gp-appointments",
+   "title": "التأمين الصحي والطبيب العام بالهنغارية: المواعيد والإحالات والوصفات",
+   "description": "كلمات النظام الصحي في المجر: الطبيب العام والتأمين والموعد والإحالة والوصفة والشهادة الطبية، مع التنبيه لمراجعة المصادر الرسمية.",
+   "titleEn": "Health insurance and the GP in Hungarian: appointments and referrals",
+   "descriptionEn": "Words for the Hungarian health system: GP, insurance, appointment, referral, prescription and medical certificate, with a reminder to use official sources."
+  },
+  {
+   "slug": "hungarian-utilities-bills-repairs-words",
+   "title": "كلمات الفواتير والخدمات في البيت: الكهرباء والتدفئة والأعطال بالهنغارية",
+   "description": "كلمات تفيدك في فواتير الكهرباء والغاز والماء والتدفئة والمشاكل المنزلية، وجمل لتبليغ المالك أو الفني، دون وعود بأسعار.",
+   "titleEn": "Bills, utilities and repairs: household words in Hungarian",
+   "descriptionEn": "Words for electricity, gas, water and heating bills and household problems, with sentences to report faults to a landlord or repairer, and no price promises."
+  },
+  {
+   "slug": "hungarian-workplace-colleagues-meetings-words",
+   "title": "كلمات مكان العمل بالهنغارية: الزملاء والاجتماعات والمواعيد",
+   "description": "كلمات وجمل لحياة العمل اليومية في المجر: الزملاء والرئيس والاجتماع والإجازة والمهام، مع نصائح للمخاطبة الرسمية والودية.",
+   "titleEn": "Workplace words in Hungarian: colleagues, meetings and deadlines",
+   "descriptionEn": "Words and sentences for daily working life in Hungary: colleagues, the boss, meetings, leave and tasks, with tips on formal and friendly address."
+  },
+  {
+   "slug": "hungarian-phone-calls-words-and-phrases",
+   "title": "المكالمات الهاتفية بالهنغارية: جمل للرد والطلب والمتابعة",
+   "description": "جمل جاهزة لإجراء المكالمات بالهنغارية: التعريف بالنفس وطلب شخص وترك رسالة وطلب الإعادة، مع نصائح لتخفيف رهبة الهاتف.",
+   "titleEn": "Phone calls in Hungarian: phrases for answering, asking and following up",
+   "descriptionEn": "Ready phrases for phoning in Hungarian: introducing yourself, asking for someone, leaving a message and asking for repeats, with tips to ease phone anxiety."
+  },
+  {
+   "slug": "hungarian-customer-service-complaints-returns",
+   "title": "خدمة العملاء والشكاوى والإرجاع بالهنغارية: كيف نطلب حقنا بلطف",
+   "description": "جمل لإرجاع منتج أو استبداله أو تقديم شكوى بالهنغارية بأدب وحزم، مع كلمات الضمان والإيصال، وتنبيه لمراجعة المصادر الرسمية لحقوق المستهلك.",
+   "titleEn": "Complaints, returns and customer service in Hungarian",
+   "descriptionEn": "Sentences for returning or exchanging a product or complaining in Hungarian, politely and firmly, with warranty and receipt words and a pointer to official sources."
+  },
+  {
+   "slug": "hungarian-cafes-pubs-ordering-drinks",
+   "title": "المقاهي والحانات بالهنغارية: كيف نطلب القهوة والمشروبات",
+   "description": "كلمات وجمل لطلب القهوة والمشروبات الباردة والمعجنات في المقهى والكوكتيل بار، مع بدائل للمشروبات الكحولية وطريقة طلب الحساب.",
+   "titleEn": "Cafés and pubs in Hungarian: how to order coffee and drinks",
+   "descriptionEn": "Words and sentences for ordering coffee, cold drinks and pastries in a café or pub, with non alcoholic options and how to ask for the bill."
+  },
+  {
+   "slug": "hungarian-festivals-markets-events-words",
+   "title": "المهرجانات والأسواق والفعاليات في المجر: كلمات للخروج والمشاركة",
+   "description": "كلمات وجمل للفعاليات في المجر: المهرجانات والحفلات والأسواق الموسمية، وكيف نسأل عن الموعد والمكان والتذكرة، مع التنبيه للتحقق من المواعيد.",
+   "titleEn": "Festivals, markets and events in Hungary: words for going out",
+   "descriptionEn": "Words and sentences for events in Hungary: festivals, concerts and seasonal markets, and how to ask about the time, place and ticket, with a reminder to check dates."
+  },
+  {
+   "slug": "budapest-sights-vocabulary-hungarian-names",
+   "title": "معالم بودابست بالهنغارية: أسماؤها ونطقها وكيف نسأل عنها",
+   "description": "أسماء أشهر معالم بودابست بالهنغارية ونطقها، وجمل للسؤال عن الطريق والزيارة، وتمييز Buda وPest، مع تمرين لتخطيط يوم سياحي.",
+   "titleEn": "Budapest sights in Hungarian: names and how to ask about them",
+   "descriptionEn": "Hungarian names of Budapest's best known sights and how to say them, with sentences for asking the way, Buda versus Pest, and a practice plan for a day out."
+  },
+  {
+   "slug": "lake-balaton-travel-words-hungarian",
+   "title": "بحيرة بالاتون بالهنغارية: كلمات للسفر والسباحة والرحلات",
+   "description": "كلمات وجمل لزيارة بحيرة بالاتون الهنغارية: الشاطئ والقارب والأكل والإقامة والقطار، مع أسماء بلداتها الشهيرة وخطة رحلة قصيرة.",
+   "titleEn": "Lake Balaton in Hungarian: travel, swimming and trip words",
+   "descriptionEn": "Words and sentences for visiting Lake Balaton in Hungary: beach, boat, food, accommodation and trains, with famous town names and a short trip plan."
+  },
+  {
+   "slug": "hungarian-nature-animals-countryside-words",
+   "title": "الطبيعة والحيوانات بالهنغارية: كلمات للريف والرحلات والحديقة",
+   "description": "كلمات الطبيعة والحيوانات في الهنغارية: الغابة والنهر والحيوانات الأليفة والبرية، مع قاعدة الاسم المفرد بعد الرقم وجمل لنزهة في الريف.",
+   "titleEn": "Nature and animals in Hungarian: countryside and trip words",
+   "descriptionEn": "Nature and animal vocabulary in Hungarian: forest, river, pets and wild animals, with the singular noun after numbers rule and sentences for a countryside walk."
+  },
+  {
+   "slug": "hungarian-weekend-plans-and-invitations",
+   "title": "خطط نهاية الأسبوع والدعوات بالهنغارية: كيف ندعو ونقبل ونعتذر",
+   "description": "جمل لدعوة صديق وقبول الدعوة والاعتذار بلطف وترتيب الموعد بالهنغارية، مع الأدب المناسب وأخطاء العرب في الرفض المباشر.",
+   "titleEn": "Weekend plans and invitations in Hungarian: invite, accept, decline",
+   "descriptionEn": "Sentences for inviting a friend, accepting, declining kindly and arranging a time in Hungarian, with the right politeness and the mistake of a blunt refusal."
+  },
+  {
+   "slug": "hungarian-flashcards-spaced-repetition",
+   "title": "بطاقات الكلمات والتكرار المتباعد: كيف نبني بطاقات هنغارية فعالة",
+   "description": "كيف نصنع بطاقات مراجعة للهنغارية: الجمل بدل الكلمات المنفردة، وبطاقات اللواحق، والصوت، والتكرار المتباعد، مع أخطاء شائعة وخطة يومية قصيرة.",
+   "titleEn": "Flashcards and spaced repetition for Hungarian: cards that work",
+   "descriptionEn": "How to make review cards for Hungarian: sentences instead of single words, suffix cards, audio and spaced repetition, with common mistakes and a short daily plan."
+  },
+  {
+   "slug": "learn-hungarian-from-tv-series-and-youtube",
+   "title": "تعلم الهنغارية من التلفزيون والمسلسلات ويوتيوب: كيف نشاهد بذكاء",
+   "description": "طريقة عملية لتعلم الهنغارية من التلفزيون والمقاطع القصيرة: اختيار المواد، واستعمال الترجمة بالتدريج، وجمع الجمل، وتجنب المشاهدة السلبية.",
+   "titleEn": "Learning Hungarian from TV, series and YouTube: how to watch smartly",
+   "descriptionEn": "A practical way to learn Hungarian from TV and short clips: choosing material, using subtitles step by step, collecting sentences and avoiding passive watching."
+  },
+  {
+   "slug": "hungarian-oral-exam-preparation-speaking-tasks",
+   "title": "التحضير للامتحان الشفهي بالهنغارية: مهام الكلام وجمل تكسب الوقت",
+   "description": "كيف نستعد للجزء الشفهي من امتحان الهنغارية: التعريف بالنفس ووصف الصورة والحوار، مع جمل تربط الأفكار وتكسب الوقت، ونصيحة لمراجعة نماذج الجهة المنظمة.",
+   "titleEn": "Hungarian oral exam preparation: speaking tasks and useful phrases",
+   "descriptionEn": "How to prepare for the speaking part of a Hungarian exam: self introduction, picture description and dialogue, with useful phrases and a tip to use official samples."
+  },
+  {
+   "slug": "hungarian-university-exams-grades-credits-vocabulary",
+   "title": "كلمات الامتحانات والدرجات والساعات المعتمدة في الجامعة الهنغارية",
+   "description": "مفردات حياة الجامعة المتعلقة بالامتحانات: الفصل والمادة والكريدت والواجب والدرجات من 1 إلى 5 وإعادة الامتحان، مع جمل لسؤال الأساتذة والمكتب.",
+   "titleEn": "University exams, grades and credits in Hungarian: the vocabulary you need",
+   "descriptionEn": "Vocabulary for university life around exams: semester, subject, credit, assignment, grades from 1 to 5 and retakes, with sentences for asking lecturers and the office."
+  },
+  {
+   "slug": "stipendium-hungaricum-first-semester-routine-and-words",
+   "title": "روتين الفصل الأول في منحة Stipendium Hungaricum: كلمات وعادات تساعدك",
+   "description": "كيف ننظم الأسابيع الأولى لطالب منحة Stipendium Hungaricum: كلمات المكتب الدولي والسكن والتسجيل، وروتين هنغاري يومي، مع الإحالة إلى المصادر الرسمية للإجراءات.",
+   "titleEn": "Stipendium Hungaricum first semester: words and a routine",
+   "descriptionEn": "How to organise your first weeks on Stipendium Hungaricum: office, housing and registration words and a daily Hungarian routine, with official sources for procedures."
+  },
+  {
+   "slug": "hungarian-spelling-and-writing-mistakes-beginners",
+   "title": "أخطاء الكتابة والإملاء الشائعة بالهنغارية للمبتدئين",
+   "description": "أخطاء كتابية يقع فيها المتعلمون العرب في الهنغارية: الأحرف الكبيرة، وعلامات ö وő، ونهايات val وvel، وترتيب التاريخ، والفاصلة، ولوحة المفاتيح.",
+   "titleEn": "Common spelling and writing mistakes in Hungarian for beginners",
+   "descriptionEn": "Writing mistakes Arabic speakers often make in Hungarian: capital letters, ö and ő marks, val and vel endings, date order, commas and the keyboard."
+  },
+  {
+   "slug": "hungarian-market-bakery-butcher-greengrocer-words",
+   "title": "السوق والمخبز والجزار وبائع الخضار بالهنغارية: كلمات الأسواق الصغيرة",
+   "description": "كلمات وجمل للتسوق من السوق الشعبي والمخبز والجزار وبائع الخضار في المجر، مع الأوزان والتذوق واللطف في الطلب وأشهر المخبوزات.",
+   "titleEn": "Market, bakery and butcher words in Hungarian",
+   "descriptionEn": "Words and sentences for shopping at the market, bakery, butcher and greengrocer in Hungary, with weights, tasting, polite requests and famous baked goods."
+  },
+  {
+   "slug": "hungarian-thermal-baths-spa-pool-words",
+   "title": "الحمامات الحرارية والسباحة بالهنغارية: كلمات للحمام والمسبح",
+   "description": "كلمات وجمل لزيارة الحمامات الحرارية والمسابح في المجر: التذكرة وغرفة الملابس والقواعد العامة والجمل المفيدة، مع التنبيه لمراجعة الموقع الرسمي لكل حمام.",
+   "titleEn": "Thermal baths and pools in Hungarian: spa and swimming words",
+   "descriptionEn": "Words and sentences for thermal baths and swimming pools in Hungary: ticket, changing room, general rules, with a reminder to check each bath's official site."
+  },
+  {
+   "slug": "hungarian-library-campus-student-services-words",
+   "title": "المكتبة والحرم الجامعي بالهنغارية: كلمات للاستعارة والقاعات والخدمات",
+   "description": "كلمات وجمل للمكتبة والحرم الجامعي في المجر: الاستعارة والتمديد والقاعات والطوابق والمطعم الجامعي والمشرف والرسالة، مع تمرين على السؤال عن الأماكن.",
+   "titleEn": "Library and campus words in Hungarian: borrowing and rooms",
+   "descriptionEn": "Words and sentences for the library and campus in Hungary: borrowing, renewing, rooms, floors, canteen, supervisor and thesis, with a practice task."
   }
  ],
  "/learn-arabic": [
@@ -1474,6 +2104,321 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "ليس في العربية فعل بمعنى أنا وهو وهي في الحاضر، وتعبّر عن الملكية بحرف جر. تعلّم الاثنين مع أمثلة من الفصحى والمصرية.",
    "titleEn": "To be and to have in Arabic: no verb for is, and how to say I have",
    "descriptionEn": "Arabic has no verb for am, is or are in the present, and expresses having with a preposition. Learn both, with Fusha and Egyptian examples."
+  },
+  {
+   "slug": "arabic-form-one-verbs-vowel-patterns",
+   "title": "أفعال الوزن الأول: حركات العين التي لا يخبرك بها أحد",
+   "description": "لماذا يصير «كَتَبَ» «يَكْتُبُ» ويصير «شَرِبَ» «يَشْرَبُ»؟ كيف يختار الفعل الثلاثي المجرد حركته، وكيف تحفظها بلا ارتباك.",
+   "titleEn": "Arabic Form I verbs: the vowel patterns that nobody tells you about",
+   "descriptionEn": "Why كَتَبَ gives يَكْتُبُ but شَرِبَ gives يَشْرَبُ. How Form I verbs choose their vowels, and how to learn them without panic."
+  },
+  {
+   "slug": "arabic-verb-forms-ii-and-iii",
+   "title": "الوزنان الثاني والثالث في العربية: تضعيف العين وإضافة ألف المدّ",
+   "description": "الوزن الثاني يضعّف عين الفعل والثالث يمدّ بعد الفاء. تعرّف على معنى كل منهما بأمثلة واضحة وفكرة للتدريب.",
+   "titleEn": "Arabic verb Forms II and III: doubling the letter and adding a long vowel",
+   "descriptionEn": "Form II doubles the middle letter and Form III adds a long aa. Learn what each does to meaning, with clear examples and a practice idea."
+  },
+  {
+   "slug": "arabic-form-iv-verbs-af3ala",
+   "title": "الوزن الرابع في العربية (أَفْعَلَ): الإرسال والإخراج وجعل الشيء يحدث",
+   "description": "يبدأ الوزن الرابع بهمزة وكثيرًا ما يفيد التعدية. كيف تتعرف عليه وبماذا يختلف عن الثاني وكيف تتجنب الأخطاء.",
+   "titleEn": "Arabic Form IV verbs (أَفْعَلَ): sending, taking out and making happen",
+   "descriptionEn": "Form IV starts with a hamza and often means to cause something. How to recognise it, how it differs from Form II, and how to avoid common slips."
+  },
+  {
+   "slug": "arabic-verb-forms-v-and-vi",
+   "title": "الوزنان الخامس والسادس: التعلّم بنفسك والفعل المشترك",
+   "description": "الخامس يزيد تاءً على الثاني والسادس يزيد تاءً على الثالث. تعرّف على معانيهما وعلى العامية المصرية وعلى ما يجب تجنبه.",
+   "titleEn": "Arabic verb Forms V and VI: learning for yourself and doing it together",
+   "descriptionEn": "Form V adds ta- to Form II and Form VI adds ta- to Form III. See what they mean, how Egyptian Arabic handles them, and what to avoid."
+  },
+  {
+   "slug": "arabic-verb-forms-vii-and-viii",
+   "title": "الوزنان السابع والثامن: ما يحدث من تلقاء نفسه والتاء في وسط الفعل",
+   "description": "السابع يدل غالبًا على الانفعال والثامن يضع تاء داخل الجذر. معانيهما وأمثلتهما ومزالق الكتابة.",
+   "titleEn": "Arabic verb Forms VII and VIII: it happened, and the infixed ta",
+   "descriptionEn": "Form VII often means something got done to itself, Form VIII hides a ta inside the root. Meanings, examples and spelling traps explained."
+  },
+  {
+   "slug": "arabic-verb-forms-ix-and-x",
+   "title": "الوزنان التاسع والعاشر: أن تحمرّ وأن تطلب شيئًا",
+   "description": "التاسع نادر ويدل على الألوان والعيوب، والعاشر شائع جدًا ويدل على الطلب والاعتبار. شرح واضح بأمثلة.",
+   "titleEn": "Arabic verb Forms IX and X: turning red and asking for something",
+   "descriptionEn": "Form IX is rare and means turning a colour or defect, while Form X is everywhere and means asking for or considering. A clear guide."
+  },
+  {
+   "slug": "arabic-imperative-giving-commands",
+   "title": "فعل الأمر في العربية: كيف تعطي الأوامر بأدب وصواب",
+   "description": "ابنِ الأمر من المضارع: اكتب، اجلس، اشرب، تعال. المؤنث والجمع والنهي واللطف في الطلب.",
+   "titleEn": "The Arabic imperative: how to give commands politely and correctly",
+   "descriptionEn": "Build Arabic commands from the present tense: write, sit, drink, come. Covers feminine and plural forms, negative commands and politeness."
+  },
+  {
+   "slug": "arabic-subjunctive-and-jussive-moods",
+   "title": "النصب والجزم في المضارع: لماذا يتغير آخر الفعل؟",
+   "description": "بعد «أنْ» و«لنْ» ينتهي المضارع بفتحة وبعد «لمْ» بسكون. خريطة واضحة للحالات الثلاث وقاعدة حذف النون.",
+   "titleEn": "Arabic subjunctive and jussive: why the present verb changes its ending",
+   "descriptionEn": "After أنْ and لنْ the present verb takes a fatha, after لمْ it takes a sukun. A clear map of the three moods with the n-dropping rule."
+  },
+  {
+   "slug": "arabic-passive-voice-explained",
+   "title": "المبني للمجهول في العربية: كُتِبَ ويُكْتَبُ وكيف يقوله المصريون",
+   "description": "كيف تبني العربية المبني للمجهول بتغيير الحركات فقط، ولماذا يقلّ استعماله عن الإنجليزية، وكيف تؤديه العامية المصرية.",
+   "titleEn": "The Arabic passive voice: kutiba, yuktabu and how Egyptians say it",
+   "descriptionEn": "How Arabic forms the passive by changing vowels only, why it is used less than in English, and how Egyptian Arabic does it with it- verbs."
+  },
+  {
+   "slug": "arabic-conditional-sentences-idha-in-law",
+   "title": "الجملة الشرطية في العربية: إِذا وإِنْ ولَوْ ومتى تستعمل كلًّا منها",
+   "description": "للعربية ثلاث أدوات رئيسة للشرط. تعلّم الفرق بين الشرط الواقع والمحتمل والممتنع بأمثلة واضحة.",
+   "titleEn": "Arabic conditional sentences: إِذا, إِنْ and لَوْ and when to use each",
+   "descriptionEn": "Arabic has three main words for if. Learn the difference between real, uncertain and impossible conditions with clear examples."
+  },
+  {
+   "slug": "arabic-relative-pronouns-alladhi",
+   "title": "الأسماء الموصولة في العربية: الَّذي والَّتي وقاعدة المعرفة",
+   "description": "من وما وماذا في العربية: صيغ الَّذي ومتى تُستعمل ولماذا يعود الضمير في الجملة، وطريقة المصريين المختصرة «اللي».",
+   "titleEn": "Arabic relative pronouns: الَّذي, الَّتي and the rule about definite nouns",
+   "descriptionEn": "Who, which and that in Arabic: forms of الَّذي, when you use them, why the pronoun comes back in the clause, and the Egyptian shortcut اللي."
+  },
+  {
+   "slug": "arabic-demonstratives-this-and-that",
+   "title": "هذا وذلك وهؤلاء وأولئك: أسماء الإشارة في الفصحى والمصرية",
+   "description": "هَذا وهَذِهِ وذَلِكَ وتِلْكَ وأُولئِكَ: مكان اسم الإشارة وكيف يتفق، وكيف تقولها العامية المصرية بـ «ده» و«دي».",
+   "titleEn": "This, that, these and those in Arabic: Fusha and Egyptian",
+   "descriptionEn": "هَذا, هَذِهِ, ذَلِكَ, تِلْكَ and أُولئِكَ explained. Where the demonstrative goes, how it agrees, and how Egyptian Arabic says it with دَهْ and دي."
+  },
+  {
+   "slug": "arabic-numbers-11-to-100-and-ordinals",
+   "title": "الأعداد من 11 إلى 100 والأعداد الترتيبية: الأول والثاني وما بعدهما",
+   "description": "كيف تقول 11 إلى 19 والعقود و21 إلى 99 و100، وبأي صيغة يأتي المعدود، وكيف تبني الأول والثاني والثالث وما بعدها.",
+   "titleEn": "Arabic numbers 11 to 100 and ordinals: first, second, third",
+   "descriptionEn": "How to say 11 to 19, the tens, 21 to 99 and 100, which noun form follows, and how to build first, second, third and later ordinals."
+  },
+  {
+   "slug": "arabic-comparatives-and-superlatives",
+   "title": "أفعل التفضيل في العربية: أكبر وأجمل وأحسن من",
+   "description": "ابنِ أَكْبَر وأَجْمَل وأَحْسَن على وزن أَفْعَل، واستعمل «من» للمقارنة، وكوّن التفضيل المطلق بطريقتين بسيطتين.",
+   "titleEn": "Comparatives and superlatives in Arabic: bigger, biggest and better than",
+   "descriptionEn": "Build أَكْبَر, أَجْمَل and أَحْسَن from the أَفْعَل pattern, use مِنْ for than, and form the superlative in two simple ways."
+  },
+  {
+   "slug": "kaana-and-her-sisters-arabic",
+   "title": "كانَ وأخواتها: كيف تغيّر الجملة الاسمية بعد كانَ ولَيْسَ وأَصْبَحَ",
+   "description": "مجموعة أفعال تُبقي المبتدأ مرفوعًا وتنصب الخبر. تعلّم كانَ ولَيْسَ وأَصْبَحَ وصارَ وما زالَ.",
+   "titleEn": "Kaana and her sisters: the ending after كانَ, لَيْسَ and أَصْبَحَ",
+   "descriptionEn": "A group of verbs keeps the subject nominative and puts the predicate in the accusative. Learn كانَ, لَيْسَ, أَصْبَحَ, صارَ and ما زالَ."
+  },
+  {
+   "slug": "inna-and-her-sisters-arabic",
+   "title": "إِنَّ وأخواتها: إِنَّ وأَنَّ ولَكِنَّ ولَيْتَ ولَعَلَّ",
+   "description": "ست أدوات صغيرة تنصب المبتدأ. تعرّف على معنى كل منها ومتى تختار إِنَّ أو أَنَّ وكيف تتصل بالضمائر.",
+   "titleEn": "Inna and her sisters: إِنَّ, أَنَّ, لَكِنَّ, لَيْتَ and لَعَلَّ",
+   "descriptionEn": "Six small particles that put the subject in the accusative. Learn what each means, when to choose إِنَّ or أَنَّ, and how they attach to pronouns."
+  },
+  {
+   "slug": "arabic-case-endings-irab-basics",
+   "title": "الإعراب للمبتدئين: ماذا تعني الضمة والفتحة والكسرة في آخر الكلمة",
+   "description": "لماذا تختلف الطالِبُ والطالِبَ والطالِبِ في الحركة الأخيرة فقط. خريطة للمبتدئ للرفع والنصب والجر وكم تحتاج منها.",
+   "titleEn": "Arabic case endings (i'rab) for beginners: what u, a and i mean",
+   "descriptionEn": "Why الطالِبُ, الطالِبَ and الطالِبِ differ only in the last vowel. A beginner map of nominative, accusative and genitive, and how much you need."
+  },
+  {
+   "slug": "arabic-definite-article-and-nunation",
+   "title": "أل التعريف والتنوين: لماذا لا يجتمعان",
+   "description": "تدل العربية على التعريف بوسيلتين: «ال» في الأول أو التنوين في الآخر. تعلّم لماذا لا يجتمعان وكيف تتبعهما الإضافة والصفة.",
+   "titleEn": "The definite article and nunation: الـ versus the double vowel at the end",
+   "descriptionEn": "Arabic marks definiteness in two ways: الـ in front or tanwin at the end. Learn why you cannot use both, and how idafa and adjectives follow the rule."
+  },
+  {
+   "slug": "arabic-verb-agreement-dual-and-plural-subjects",
+   "title": "مطابقة الفعل للفاعل في العربية: لماذا يبقى الفعل مفردًا قبل الفاعل الجمع",
+   "description": "يطابق الفعل فاعله تمامًا إذا تأخر عنه، ويبقى مفردًا إذا تقدّم. تعلّم نهايات المثنى والجمع وقاعدة الترتيب.",
+   "titleEn": "Arabic verb agreement: why the verb stays singular before the subject",
+   "descriptionEn": "Arabic verbs agree fully when the subject comes first, but stay singular when the verb comes first. Learn dual and plural verb endings and the order rule."
+  },
+  {
+   "slug": "arabic-handwriting-naskh-and-ruqah-practice",
+   "title": "الكتابة اليدوية بالعربية: دليل عملي للنسخ والرقعة للمتعلمين",
+   "description": "كيف تمسك القلم وأين تضع النقاط وكيف تصل الحروف، ولماذا يكتب أكثر الناس بخط الرقعة. روتين يومي من عشر دقائق.",
+   "titleEn": "Handwriting Arabic: a practical guide to naskh and ruq'ah for learners",
+   "descriptionEn": "How to hold the pen, where to put the dots, how to join letters, and why most people write ruq'ah by hand. A daily 10 minute handwriting routine."
+  },
+  {
+   "slug": "reading-arabic-without-diacritics-strategies",
+   "title": "قراءة العربية بلا تشكيل: ست استراتيجيات تنفع",
+   "description": "أغلب النصوص العربية بلا حركات قصيرة. تعلّم كيف تتوقع الكلمات من الجذور والأوزان والسياق وكيف تبني العادة خطوة خطوة.",
+   "titleEn": "Reading Arabic without diacritics: 6 strategies that work",
+   "descriptionEn": "Most Arabic text has no short vowels. Learn how to predict words from roots, patterns and context, and how to build the habit step by step."
+  },
+  {
+   "slug": "common-arabic-spelling-mistakes",
+   "title": "أشيع الأخطاء الإملائية عند متعلمي العربية وكيف تصححها",
+   "description": "التاء المربوطة أم الهاء، والألف المقصورة أم الياء، والألف الساكنة، واللام، وفخاخ أخرى بأمثلة وقائمة مراجعة.",
+   "titleEn": "Common Arabic spelling mistakes learners make, and how to fix them",
+   "descriptionEn": "Taa marbuta or haa, alif maqsura or yaa, the silent alif, lil and other spelling traps explained with examples and a self-check list."
+  },
+  {
+   "slug": "arabic-food-and-cooking-vocabulary",
+   "title": "مفردات الطعام والطبخ بالعربية: من السوق إلى المائدة",
+   "description": "الكلمات التي تحتاجها لتتسوق وتطبخ وتتحدث عن الطعام بالعربية، مع فروق المصرية والفصحى وبعض الفخاخ للمبتدئين.",
+   "titleEn": "Food and cooking vocabulary in Arabic: from the market to the table",
+   "descriptionEn": "The words you need to shop, cook and talk about food in Arabic, with Egyptian and Fusha differences and a few traps for beginners."
+  },
+  {
+   "slug": "arabic-body-parts-and-health-vocabulary",
+   "title": "أعضاء الجسم وكلمات الصحة بالعربية: تعلمها قبل أن تحتاجها",
+   "description": "تعلّم كلمات الجسم والألم والمشكلات الصحية اليومية بالعربية مع جمل طبيعية وأخطاء يقع فيها المتعلمون.",
+   "titleEn": "Body parts and health words in Arabic you should know before you need them",
+   "descriptionEn": "Learn the Arabic words for the body, pain and everyday health problems, with natural sentences and the mistakes learners often make."
+  },
+  {
+   "slug": "arabic-clothes-and-shopping-vocabulary",
+   "title": "الملابس بالعربية: مفردات الخزانة والسوق والخياط",
+   "description": "أسماء الملابس والمقاسات والعبارات اللازمة لتجربة ما تشتريه، مع شرح محترم للأزياء التقليدية.",
+   "titleEn": "Clothes in Arabic: vocabulary for the wardrobe, the market and the tailor",
+   "descriptionEn": "Names of clothes, colours of fabric, sizes and the phrases to try something on, with traditional garments explained respectfully."
+  },
+  {
+   "slug": "arabic-house-and-furniture-vocabulary",
+   "title": "مفردات البيت بالعربية: الغرف والأثاث واستئجار شقة",
+   "description": "تعلّم كلمات الغرف والأثاث ومشكلات البيت بالعربية لتصف بيتك وتتعامل مع مالك الشقة.",
+   "titleEn": "Home vocabulary in Arabic: rooms, furniture and renting a flat",
+   "descriptionEn": "Learn the Arabic words for rooms, furniture and household problems, so you can describe your home and deal with a landlord."
+  },
+  {
+   "slug": "arabic-workplace-and-office-vocabulary",
+   "title": "مفردات المكتب وأماكن العمل بالعربية: الوظائف والاجتماعات والمهام اليومية",
+   "description": "مفردات عربية مفيدة للمكتب: المسميات الوظيفية والاجتماعات والمواعيد النهائية وعبارات مهذبة مع الزملاء والمديرين.",
+   "titleEn": "Office and workplace Arabic: words for jobs, meetings and daily tasks",
+   "descriptionEn": "Useful Arabic vocabulary for the office: job titles, meetings, deadlines and polite phrases to use with colleagues and managers."
+  },
+  {
+   "slug": "arabic-school-and-university-vocabulary",
+   "title": "مفردات المدرسة والجامعة بالعربية للطلاب وأولياء الأمور",
+   "description": "مفردات عربية للفصول والامتحانات والواجبات والحياة الجامعية، مع ملاحظات على كلمات المدارس المصرية التي ستسمعها.",
+   "titleEn": "School and university words in Arabic for students and parents",
+   "descriptionEn": "Arabic vocabulary for classes, exams, homework and campus life, with notes on the Egyptian school system words you will hear."
+  },
+  {
+   "slug": "arabic-weather-and-seasons-vocabulary",
+   "title": "الطقس والفصول بالعربية: الحديث عن السماء والحر وفصول السنة",
+   "description": "كلمات الطقس والحرارة والفصول بالعربية مع عبارات مصرية ونصائح لحديث قصير يبدو طبيعيًا.",
+   "titleEn": "Weather and seasons in Arabic: talking about the sky and the heat",
+   "descriptionEn": "Words for weather, temperature and seasons in Arabic, with Egyptian phrases and tips for small talk that actually works."
+  },
+  {
+   "slug": "arabic-animals-and-nature-vocabulary",
+   "title": "الحيوانات والطبيعة بالعربية: كلمات وأصوات وأقوال",
+   "description": "تعلّم أسماء الحيوانات والنباتات والمناظر الطبيعية بالعربية وبعض التعابير الحيوانية في الكلام اليومي.",
+   "titleEn": "Animals and nature in Arabic: words, sounds and sayings",
+   "descriptionEn": "Learn Arabic names for common animals, plants and landscapes, plus animal expressions that show up in everyday speech."
+  },
+  {
+   "slug": "arabic-airport-train-and-transport-vocabulary",
+   "title": "مفردات السفر بالعربية: المطار والقطار والحافلة والتذاكر",
+   "description": "المفردات التي تحتاجها للتنقل بين المدن في بلد عربي: المطار والقطار والحافلة والتذكرة وعبارات التأخير.",
+   "titleEn": "Travel words in Arabic: airports, trains, buses and tickets",
+   "descriptionEn": "The vocabulary you need to move between cities in an Arabic speaking country: airport, train, bus, ticket and delay phrases."
+  },
+  {
+   "slug": "arabic-banks-and-money-vocabulary",
+   "title": "المال والبنوك بالعربية: كلمات النقد والبطاقات والأسعار والأوراق",
+   "description": "تعلّم الكلمات التي تحتاجها في البنك وعند الصراف الآلي وعند الدفع، وكيف يقول الناس الأسعار بالمصرية.",
+   "titleEn": "Banks and money in Arabic: words for cash, cards, prices and paperwork",
+   "descriptionEn": "Learn the Arabic words you need at the bank, at an ATM and when paying, including how people say prices in Egyptian Arabic."
+  },
+  {
+   "slug": "mosque-and-religious-vocabulary-for-learners",
+   "title": "مفردات المسجد والحياة الدينية: كلمات محترمة يعرفها كل متعلم",
+   "description": "كلمات عربية شائعة عن المسجد والصلاة والحياة الدينية، مشروحة بموضوعية ليتكلم الزائر والمتعلم باحترام.",
+   "titleEn": "Mosque and religious vocabulary: respectful words for learners",
+   "descriptionEn": "Common Arabic words about the mosque, prayer and religious life, explained factually so visitors and learners can speak respectfully."
+  },
+  {
+   "slug": "eid-celebrations-and-traditions-in-arabic",
+   "title": "العيد في العالم العربي: التهاني والعادات والكلمات المحيطة به",
+   "description": "ماذا يقول الناس ويفعلون في عيد الفطر وعيد الأضحى، مع تهاني وعادات عائلية ومفردات للمتعلمين.",
+   "titleEn": "Eid in the Arab world: greetings, traditions and the words around them",
+   "descriptionEn": "What people say and do at Eid al-Fitr and Eid al-Adha, with greetings, family customs and vocabulary for learners."
+  },
+  {
+   "slug": "ramadan-traditions-and-daily-life",
+   "title": "تقاليد رمضان والحياة اليومية: كيف يبدو الشهر وما حوله من كلمات",
+   "description": "كيف يشكل رمضان الحياة اليومية في البلاد الناطقة بالعربية، مع مفردات السحور والإفطار والفانوس والزيارات المسائية.",
+   "titleEn": "Ramadan traditions: what the month looks like and the words around it",
+   "descriptionEn": "How Ramadan shapes daily life in Arabic speaking countries, with vocabulary for suhoor, iftar, lanterns and evening visits."
+  },
+  {
+   "slug": "arabic-wedding-and-family-occasions-vocabulary",
+   "title": "الأعراس والمناسبات العائلية بالعربية: التهاني والتعازي والعادات",
+   "description": "العبارات والكلمات التي تحتاجها للأفراح والمواليد والتخرج وللمواقف الحزينة، لتعرف ماذا تقول.",
+   "titleEn": "Weddings and family occasions in Arabic: what to say and when",
+   "descriptionEn": "The phrases and words you need for weddings, births, graduations and also for sad moments, so you know what to say."
+  },
+  {
+   "slug": "arabic-names-and-their-meanings",
+   "title": "الأسماء العربية ومعانيها: دليل المتعلم لفهم من هو من",
+   "description": "كثير من الأسماء العربية كلمات عادية. تعلّم كيف تُبنى الأسماء ومعانيها الشائعة وكيف تخاطب الناس بأدب.",
+   "titleEn": "Arabic names and their meanings: a learner's guide",
+   "descriptionEn": "Many Arabic names are ordinary words. Learn how names are built, common meanings and how to address people politely."
+  },
+  {
+   "slug": "arabic-proverbs-for-learners",
+   "title": "أمثال عربية للمتعلمين: أقوال قصيرة تعلّم النحو والثقافة",
+   "description": "مجموعة من الأمثال العربية المعروفة ومعانيها وكيف تستعملها لتتعلم المفردات وتبدو طبيعيًا.",
+   "titleEn": "Arabic proverbs for learners: short sayings, big lessons",
+   "descriptionEn": "A handful of well known Arabic proverbs, what they mean, and how to use them to learn vocabulary and sound natural."
+  },
+  {
+   "slug": "podcasts-and-youtube-for-learning-arabic",
+   "title": "البودكاست ويوتيوب لتعلم العربية: كيف تستمع ليفيدك الاستماع فعلًا",
+   "description": "كيف تختار المواد الصوتية والمرئية العربية بحسب مستواك وتستعمل الترجمة بذكاء وتحول الاستماع السلبي إلى تقدم حقيقي.",
+   "titleEn": "Podcasts and YouTube for learning Arabic: listen so it helps",
+   "descriptionEn": "How to choose Arabic audio and video by level, use subtitles wisely and turn passive listening into real progress."
+  },
+  {
+   "slug": "arabic-flashcards-and-spaced-repetition-apps",
+   "title": "البطاقات التعليمية وتطبيقات التكرار المتباعد للعربية",
+   "description": "كيف تساعدك البطاقات التعليمية وتطبيقات التكرار المتباعد على تذكّر الكلمات العربية، وكيف تصنع بطاقات جيدة بالصوت والسياق.",
+   "titleEn": "Flashcards and apps for Arabic: spaced repetition done well",
+   "descriptionEn": "How flashcards and spaced repetition apps can help you remember Arabic words, and how to make good cards that include sound and context."
+  },
+  {
+   "slug": "finding-an-arabic-language-partner",
+   "title": "إيجاد شريك لغوي للعربية: أين تبحث وماذا تقول وكيف تستمر",
+   "description": "كيف تجد شريك محادثة للعربية وتتفق على تبادل عادل وتتجنب المشكلات المعتادة التي تنهي الشراكة مبكرًا.",
+   "titleEn": "Finding an Arabic language partner: where to look and what to say",
+   "descriptionEn": "How to find a conversation partner for Arabic, set up a fair exchange and avoid the usual problems that end partnerships early."
+  },
+  {
+   "slug": "arabic-for-medical-staff-and-patients",
+   "title": "العربية للعاملين في المجال الطبي: السؤال والشرح والاحترام",
+   "description": "عربية عملية للممرضين والأطباء ومقدمي الرعاية الذين يعملون مع مرضى ناطقين بالعربية: الأسئلة والتعليمات والرعاية الثقافية.",
+   "titleEn": "Arabic for medical staff: asking, explaining, showing respect",
+   "descriptionEn": "Practical Arabic for nurses, doctors and carers working with Arabic speaking patients: questions, instructions and cultural care."
+  },
+  {
+   "slug": "arabic-for-ngo-and-humanitarian-work",
+   "title": "العربية للعمل الإنساني والتنموي: الإنصات أولًا والكلام بكرامة",
+   "description": "عربية أساسية لعاملي الإغاثة والتنمية: التعارف وأسئلة تقييم الاحتياجات واللغة المحترمة وأي عربية تقدّم.",
+   "titleEn": "Arabic for NGO work: listening first, speaking with dignity",
+   "descriptionEn": "Core Arabic for aid and development workers: introductions, needs assessment questions, respectful language and which Arabic to prioritise."
+  },
+  {
+   "slug": "arabic-business-meetings-and-emails",
+   "title": "العربية للاجتماعات والمراسلات التجارية: النبرة والمجاملة",
+   "description": "كيف تفتح اجتماعًا وتختمه وتكتب بريدًا مهذبًا وتفاوض بلطف بالعربية، بصيغ فصحى وعبارات مصرية منطوقة.",
+   "titleEn": "Arabic for business meetings and emails: tone and courtesy",
+   "descriptionEn": "How to open and close a meeting, write a polite email and negotiate gently in Arabic, with Fusha formulas and Egyptian spoken phrases."
+  },
+  {
+   "slug": "building-a-weekly-arabic-study-routine",
+   "title": "ابنِ روتينًا أسبوعيًا لدراسة العربية تستطيع الالتزام به",
+   "description": "خطة أسبوعية واقعية لتعلم العربية: جلسات قصيرة ومهارات متنوعة وكيف تختار الفصحى أو العامية بحسب هدفك.",
+   "titleEn": "Build a weekly Arabic study routine you can actually keep",
+   "descriptionEn": "A realistic weekly plan for learning Arabic: short sessions, mixed skills, and how to choose Fusha or dialect for your own goal."
   }
  ]
 };

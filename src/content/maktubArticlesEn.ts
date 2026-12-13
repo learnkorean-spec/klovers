@@ -2879,5 +2879,1966 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "arabic-form-one-verbs-vowel-patterns": {
+  "title": "Arabic Form I verbs: the vowel patterns that nobody tells you about",
+  "description": "Why كَتَبَ gives يَكْتُبُ but شَرِبَ gives يَشْرَبُ. How Form I verbs choose their vowels, and how to learn them without panic.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Most Arabic textbooks introduce Form I as the simple verb and move on quickly. The catch is that Form I is the only form whose vowels are not fully predictable. Forms II to X follow their patterns with almost no surprises, but with Form I you have to learn two vowels per verb: the vowel on the middle letter in the past, and the vowel on the middle letter in the present. Nobody can guess them from the root alone, so it is better to meet this fact early than to discover it after months of mistakes."
+    ]
+   },
+   {
+    "heading": "The three past patterns",
+    "paragraphs": [
+     "In the past tense the middle letter of a Form I verb carries one of three vowels. The most common pattern is فَعَلَ (fa'ala) with fatha: كَتَبَ (kataba), he wrote; دَرَسَ (darasa), he studied; ذَهَبَ (dhahaba), he went. The second is فَعِلَ (fa'ila) with kasra: شَرِبَ (shariba), he drank; فَهِمَ (fahima), he understood; سَمِعَ (sami'a), he heard. The third is فَعُلَ (fa'ula) with damma: كَبُرَ (kabura), he grew big; صَغُرَ (saghura), he was small. This last pattern is rare and is used almost only for qualities and states, never for actions.",
+     "Notice that the pattern with kasra is very often a verb of feeling, knowing or drinking and eating. That is a tendency, not a rule, but it gives you a first guess when you meet a new verb."
+    ]
+   },
+   {
+    "heading": "The three present patterns",
+    "paragraphs": [
+     "The present tense also has three possibilities for the middle letter: يَفْعُلُ (yaf'ulu), يَفْعِلُ (yaf'ilu) and يَفْعَلُ (yaf'alu). So كَتَبَ becomes يَكْتُبُ (yaktubu), he writes, with damma. جَلَسَ (jalasa), he sat, becomes يَجْلِسُ (yajlisu) with kasra. And شَرِبَ becomes يَشْرَبُ (yashrabu) with fatha. The past and present vowels do not follow each other automatically: fatha in the past can give damma, kasra or fatha in the present.",
+     "There is one helpful pattern. When the second or third root letter is a throat letter such as ه ع ح خ غ or ء, the present very often takes fatha: ذَهَبَ gives يَذْهَبُ (yadhhabu), قَرَأَ (qara'a) gives يَقْرَأُ (yaqra'u), فَتَحَ (fataha) gives يَفْتَحُ (yaftahu), سَأَلَ (sa'ala) gives يَسْأَلُ (yas'alu). It is not exceptionless, but it covers a lot of common verbs."
+    ]
+   },
+   {
+    "heading": "How to learn them and the usual mistakes",
+    "paragraphs": [
+     "Arabic dictionaries list every Form I verb with both vowels, for example كَتَبَ ـ يَكْتُبُ, so you can always check. The best habit is to learn the pair together from the beginning. Do not write 'write: kataba' in your notebook. Write 'كَتَبَ يَكْتُبُ' and say both aloud. The noun of action, the masdar, is also unpredictable for Form I: كِتابة (kitaaba), writing; دِراسة (diraasa), study; دُخول (dukhuul), entering; قِراءة (qiraa'a), reading.",
+     "The most frequent mistake is to copy the past vowel into the present: saying yashribu instead of yashrabu, or yadrisu instead of yadrusu. Native speakers will understand you, but it marks a learner. Egyptian Arabic has the same variety, just with different surface vowels: كتب يكتب becomes katab yiktib, and شرب becomes shirib yishrab. So the effort pays off in both registers."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Take ten Form I verbs you already know and write them in two columns, past and present, with full vowels from a dictionary. Group them into three lists by present vowel: damma, kasra and fatha. After a week you will have your own pattern bank, and you will notice that new verbs start to feel familiar. Then test yourself by covering the present column and saying it from memory.",
+     "A teacher can correct your vowels on the spot, which is hard to do alone. If you would like to try it, book a free trial lesson with maktub and bring a list of verbs you are unsure about."
+    ]
+   }
+  ]
+ },
+ "arabic-verb-forms-ii-and-iii": {
+  "title": "Arabic verb Forms II and III: doubling the letter and adding a long vowel",
+  "description": "Form II doubles the middle letter and Form III adds a long aa. Learn what each does to meaning, with clear examples and a practice idea.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Forms II and III are the first two derived forms, and they are the easiest ones to start with because you can see them on the page. Form II doubles the middle root letter with a shadda. Form III stretches the sound after the first root letter with a long alif. If you can spot a shadda in the middle of a verb, or an alif after the first letter, you already know which form you are looking at."
+    ]
+   },
+   {
+    "heading": "Form II: فَعَّلَ",
+    "paragraphs": [
+     "Form II very often adds an idea of making someone do something, or doing something intensively. From عَلِمَ ('alima), he knew, comes عَلَّمَ ('allama), he taught, literally he made someone know. From فَرِحَ (fariha), he was happy, comes فَرَّحَ (farraha), he made someone happy. From كَسَرَ (kasara), he broke, comes كَسَّرَ (kassara), he smashed to pieces. From كَبُرَ (kabura), he grew big, comes كَبَّرَ (kabbara), he made bigger, and also he said Allahu akbar.",
+     "Many Form II verbs are simply learned as they are: دَرَّسَ (darrasa), he taught, a subject or a class; سَجَّلَ (sajjala), he recorded or registered; كَلَّمَ (kallama), he talked to someone. The present tense has a damma on the prefix and a kasra on the last vowel: يُدَرِّسُ (yudarrisu), he teaches. The noun of action follows a regular pattern, تَفْعيل: تَدْريس (tadriis), teaching; تَعْليم (ta'liim), education."
+    ]
+   },
+   {
+    "heading": "Form III: فاعَلَ",
+    "paragraphs": [
+     "Form III usually means doing something to or with another person, trying to do it, or doing it in the direction of someone. كاتَبَ (kaataba) means he wrote to someone and received writing back, which is why it is used for corresponding. ساعَدَ (saa'ada) is he helped someone. شاهَدَ (shaahada) is he watched. قاتَلَ (qaatala) is he fought. جالَسَ (jaalasa) is he sat with someone. سافَرَ (saafara), he travelled, is a very common Form III verb that has no obvious other person, so remember it as an exception to the tendency.",
+     "The present is يُساعِدُ (yusaa'idu) and يُسافِرُ (yusaafiru). The noun of action is often مُفاعَلة, for example مُساعَدة (musaa'ada), help, and مُشاهَدة (mushaahada), watching, but some Form III verbs use فِعال instead, as in قِتال (qitaal), fighting, so check a dictionary."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "Learners often confuse Form II with Form V, because Form V is Form II with ta- in front, as in عَلَّمَ (taught) and تَعَلَّمَ (learned). The shadda is in both, so look at the first letter. Another mistake is dropping the long vowel in Form III when writing, especially in the present: يُساعِدُ needs its alif, and without it you have written a different word.",
+     "A third mistake is assuming that every Form II verb means make someone. Some are intensive, some are causative, and some are just new words. Treat the meaning as a hint and always confirm it in a dictionary."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Take the roots ع ل م, ك ت ب and س ف ر and write every Form I, II and III verb you can find with its meaning. Then write one sentence for each, for example عَلَّمَ المُعَلِّمُ الطُلّابَ (the teacher taught the students) and ساعَدَ الطالِبُ صَديقَهُ (the student helped his friend).",
+     "If you want a teacher to listen to your shadda and your long vowels, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-form-iv-verbs-af3ala": {
+  "title": "Arabic Form IV verbs (أَفْعَلَ): sending, taking out and making happen",
+  "description": "Form IV starts with a hamza and often means to cause something. How to recognise it, how it differs from Form II, and how to avoid common slips.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Form IV is easy to spot in the past tense because it begins with a hamza and a fatha followed by the three root letters, with a sukun on the first: أَفْعَلَ (af'ala). It is one of the most useful forms for a beginner, because it gives you many everyday verbs and because it works with Form I to double your vocabulary. Think of it as the form that often turns a verb about you into a verb about what you do to something else."
+    ]
+   },
+   {
+    "heading": "What Form IV usually means",
+    "paragraphs": [
+     "The most common meaning is causative: making someone or something do the Form I action. خَرَجَ (kharaja), he went out, gives أَخْرَجَ (akhraja), he took something out. دَخَلَ (dakhala), he entered, gives أَدْخَلَ (adkhala), he put something in. نَزَلَ (nazala), he came down, gives أَنْزَلَ (anzala), he brought down or sent down. جَلَسَ (jalasa), he sat, gives أَجْلَسَ (ajlasa), he made someone sit.",
+     "Some Form IV verbs have no everyday Form I partner, and you simply learn them: أَرْسَلَ (arsala), he sent; أَحَبَّ (ahabba), he loved; أَخْبَرَ (akhbara), he informed; أَسْلَمَ (aslama), he became Muslim, or surrendered. Some others change meaning slightly: قامَ (qaama), he stood up, gives أَقامَ (aqaama), he stayed or lived somewhere, as in أَقامَ في القاهِرَة (he lived in Cairo)."
+    ]
+   },
+   {
+    "heading": "The present tense and the hamza",
+    "paragraphs": [
+     "The hamza of Form IV is a hamza of cutting, written and pronounced in all situations in the past tense. In the present tense it disappears and the prefix takes a damma: يُخْرِجُ (yukhriju), he takes out; يُدْخِلُ (yudkhilu), he puts in; يُرْسِلُ (yursilu), he sends. This damma is the clue that tells you the verb is Form IV or Form II, which also has a damma prefix. You separate them by the shadda: Form II doubles the middle letter, Form IV does not.",
+     "The noun of action is إِفْعال: إِخْراج (ikhraaj), taking out or directing a film; إِدْخال (idkhaal), inserting; إِرْسال (irsaal), sending. These words are very common in news and on forms."
+    ]
+   },
+   {
+    "heading": "Form IV or Form II",
+    "paragraphs": [
+     "Both forms can be causative, so learners ask which is correct. There is no rule that lets you create one from the other. Some roots use both with different meanings: خَرَجَ gives أَخْرَجَ, he took out, and خَرَّجَ (kharraja), he graduated students, or he trained. The only safe approach is to learn each verb as a separate entry.",
+     "The most common mistake is making a Form IV verb out of a Form I verb by instinct, for example saying أَذْهَبَ for he took someone, which exists in the sense of making something go away but not in the everyday sense of taking someone there. The ordinary verb for taking someone is أَخَذَ with a preposition or وَصَّلَ (wassala), he drove someone to a place."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Make a table with two columns. In the first put six Form I verbs you know: خَرَجَ, دَخَلَ, نَزَلَ, جَلَسَ, رَجَعَ, وَصَلَ. In the second, look up the Form IV partner in a dictionary and note whether it exists and what it means. Then say each pair in a sentence: خَرَجَ الوَلَدُ مِنَ البَيْتِ and أَخْرَجَ الأَبُ السَيّارَةَ مِنَ المَرْآب.",
+     "If you want a teacher to check your table and give you more examples, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-verb-forms-v-and-vi": {
+  "title": "Arabic verb Forms V and VI: learning for yourself and doing it together",
+  "description": "Form V adds ta- to Form II and Form VI adds ta- to Form III. See what they mean, how Egyptian Arabic handles them, and what to avoid.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Forms V and VI are the ta- forms. Form V is Form II with a ta- in front, تَفَعَّلَ (tafa''ala), and Form VI is Form III with a ta- in front, تَفاعَلَ (tafaa'ala). That makes them easy to build once you know Forms II and III, and it also explains their meanings: they often express a result or a reflexive idea, the thing that happens to the subject itself, or an action done between people."
+    ]
+   },
+   {
+    "heading": "Form V: the result of Form II",
+    "paragraphs": [
+     "Form II often means to make someone do something, and Form V often means the subject does it for itself, or it becomes the case. عَلَّمَ ('allama) is he taught, and تَعَلَّمَ (ta'allama) is he learned, literally he made himself know. كَسَّرَ (kassara), he smashed, gives تَكَسَّرَ (takassara), it was smashed. قَدَّمَ (qaddama), he presented or moved forward, gives تَقَدَّمَ (taqaddama), he advanced.",
+     "Many common verbs are Form V: تَكَلَّمَ (takallama), he spoke; تَفَكَّرَ (tafakkara), he thought; تَزَوَّجَ (tazawwaja), he got married; تَدَرَّبَ (tadarraba), he trained. The present tense keeps the ta- and puts a fatha before the last vowel: يَتَعَلَّمُ (yata'allamu), he learns; يَتَكَلَّمُ (yatakallamu), he speaks. The noun of action is تَفَعُّل: تَعَلُّم (ta'allum), learning; تَقَدُّم (taqaddum), progress."
+    ]
+   },
+   {
+    "heading": "Form VI: doing it with each other",
+    "paragraphs": [
+     "Form VI most often means that two or more people do the Form III action to each other. كاتَبَ (kaataba) is he wrote to someone, and تَكاتَبا (takaatabaa) is they wrote to each other. قابَلَ (qaabala), he met someone, gives تَقابَلوا (taqaabaluu), they met each other. تَعاوَنَ (ta'aawana) is they cooperated, and تَبادَلَ (tabaadala) is they exchanged something.",
+     "A second use of Form VI is pretending: تَمارَضَ (tamaarada) means he pretended to be ill, from مَرِضَ (marida), he was ill. This use is less common, but you will meet it in stories. The present is يَتَعاوَنُ (yata'aawanu), and the noun of action is تَفاعُل, as in تَعاوُن (ta'aawun), cooperation."
+    ]
+   },
+   {
+    "heading": "Egyptian Arabic and common mistakes",
+    "paragraphs": [
+     "In Egyptian Arabic these forms begin with it- instead of ta-: اتعلّم (it'allim), he learned; اتكلّم (itkallim), he spoke; اتقابلنا (itqaabilna), we met each other. The idea is the same, and the it- prefix also does the work of a passive, so اتكتب means it was written. That means that learning Forms V and VI gives you the spoken forms almost for free.",
+     "The usual mistakes are confusing the two forms, since both begin with ta- and the shadda belongs to Form V only, and forgetting that Form VI needs at least two people: تَقابَلَ أَحْمَدُ is incomplete unless you say with whom, or use a plural subject. Another mistake is dropping the ta- in the present, saying يَعَلَّمُ instead of يَتَعَلَّمُ."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Take the pairs عَلَّمَ and تَعَلَّمَ, قابَلَ and تَقابَلَ, كاتَبَ and تَكاتَبَ, and write a short sentence for each. Then change the subject: I learned, we met each other, they wrote to each other.",
+     "A teacher can quickly show which mix works for the verb you want. Book a free trial lesson with maktub and bring a few verbs you often get wrong."
+    ]
+   }
+  ]
+ },
+ "arabic-verb-forms-vii-and-viii": {
+  "title": "Arabic verb Forms VII and VIII: it happened, and the infixed ta",
+  "description": "Form VII often means something got done to itself, Form VIII hides a ta inside the root. Meanings, examples and spelling traps explained.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Forms VII and VIII are the forms that begin with a hamza of connection, written as a plain alif without a hamza sign: اِنْفَعَلَ (infa'ala) and اِفْتَعَلَ (ifta'ala). They are less frequent than Forms II, III and X in conversation, but they are everywhere in newspapers, in formal speech and in reading, so a learner who wants to read Arabic needs to recognise them."
+    ]
+   },
+   {
+    "heading": "Form VII: it happened",
+    "paragraphs": [
+     "Form VII is formed by adding in- before the root letters, and it nearly always has an intransitive, almost passive feeling: the thing is affected without mentioning who did it. كَسَرَ (kasara), he broke, gives اِنْكَسَرَ (inkasara), it broke or it got broken. فَتَحَ (fataha), he opened, gives اِنْفَتَحَ (infataha), it opened. قَطَعَ (qata'a), he cut, gives اِنْقَطَعَ (inqata'a), it was cut off, as in اِنْقَطَعَ الكَهْرَباء (the electricity went off). سَحَبَ (sahaba), he pulled, gives اِنْسَحَبَ (insahaba), he withdrew.",
+     "Form VII almost always comes from a transitive Form I verb. It is rarely made from verbs whose first root letter is ر, ل, و, ن or ي. The present is يَنْكَسِرُ (yankasiru), it breaks, and the noun of action is اِنْفِعال, as in اِنْقِطاع (inqitaa'), interruption, and اِنْسِحاب (insihaab), withdrawal. In Egyptian Arabic the it- form اتكسر is more common, but انكسر is also heard."
+    ]
+   },
+   {
+    "heading": "Form VIII: the ta in the middle",
+    "paragraphs": [
+     "Form VIII puts a ta after the first root letter, and the first letter carries a sukun. جَمَعَ (jama'a), he gathered, gives اِجْتَمَعَ (ijtama'a), they met or gathered. قَرُبَ (qaruba), he was near, gives اِقْتَرَبَ (iqtaraba), he came close. نَظَرَ (nazara), he looked, gives اِنْتَظَرَ (intazara), he waited. These verbs often express doing something for oneself, with effort, or as a reflexive.",
+     "Others have to be learned individually: اِحْتَرَمَ (ihtarama), he respected; اِشْتَرى (ishtaraa), he bought; اِعْتَمَدَ (i'tamada), he depended on. اِسْتَمَعَ looks similar but is Form X, so do not confuse them. When the first root letter is a و or أ, the ta changes: وَصَلَ (wasala) gives اِتَّصَلَ (ittasala), he contacted, and أَخَذَ (akhadha) gives اِتَّخَذَ (ittakhadha), he took or adopted. The present is يَجْتَمِعُ (yajtami'u) and the noun of action is اِفْتِعال, as in اِجْتِماع (ijtimaa'), a meeting, and اِتِّصال (ittisaal), contact."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The first mistake is to treat the infixed ta as part of the root, so that a learner looking up اِجْتَمَعَ under the letter ت finds nothing. Remove the ta and the prefix and you get ج م ع. The second mistake is writing a hamza on the alif of Forms VII and VIII. In the past tense the alif is a connecting alif, and it is silent when a word comes before it: وَاجْتَمَعوا is read wajtama'uu with no hamza sound.",
+     "A third mistake is using Form VII with a person as the subject who is clearly doing the action. You say اِنْكَسَرَ الزُجاج (the glass broke) but not اِنْكَسَرَ أَحْمَدُ الزُجاج. If someone did it, use Form I."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Collect five Form VII and five Form VIII verbs from a news site. Write the root, the Form I verb if there is one, and the meaning. Notice how often Form VII verbs appear next to electricity, roads, talks, ties and things that break or stop. Then write the present tense of each and say it aloud.",
+     "A teacher can help you build this list from real texts at your level. Book a free trial lesson with maktub and bring a headline you could not decode."
+    ]
+   }
+  ]
+ },
+ "arabic-verb-forms-ix-and-x": {
+  "title": "Arabic verb Forms IX and X: turning red and asking for something",
+  "description": "Form IX is rare and means turning a colour or defect, while Form X is everywhere and means asking for or considering. A clear guide.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Form IX and Form X could not be more different in how often you will meet them. Form IX is a small, specialised pattern that you can learn in five minutes. Form X is one of the most productive and common patterns in all of Arabic, and a learner who understands it can read a large number of verbs they have never seen."
+    ]
+   },
+   {
+    "heading": "Form IX: becoming a colour",
+    "paragraphs": [
+     "Form IX is اِفْعَلَّ (if'alla), with the last root letter doubled. It is almost only used for colours and physical defects, and it means to become or turn that colour. أَحْمَر (ahmar), red, gives اِحْمَرَّ (ihmarra), he or it turned red or blushed. أَزْرَق (azraq), blue, gives اِزْرَقَّ (izraqqa). أَسْوَد (aswad), black, gives اِسْوَدَّ (iswadda). أَبْيَض (abyad), white, gives اِبْيَضَّ (ibyadda). أَصْفَر (asfar), yellow, gives اِصْفَرَّ (isfarra), he turned yellow, a word used for a face that turned pale.",
+     "The present is يَحْمَرُّ (yahmarru), and the form is intransitive. You will see it in descriptions: اِحْمَرَّ وَجْهُهُ (his face turned red). That is really all you need. You can recognise a Form IX verb by the doubled final letter and the adjective of colour it comes from."
+    ]
+   },
+   {
+    "heading": "Form X: asking for, seeking, considering",
+    "paragraphs": [
+     "Form X is اِسْتَفْعَلَ (istaf'ala), and the sa and ta in front are never part of the root. Its central meaning is to ask for, seek or consider something to be so. غَفَرَ (ghafara), he forgave, gives اِسْتَغْفَرَ (istaghfara), he asked for forgiveness. فَهِمَ (fahima), he understood, gives اِسْتَفْهَمَ (istafhama), he asked for clarification. قَبِلَ (qabila), he accepted, gives اِسْتَقْبَلَ (istaqbala), he received a guest or welcomed. عَمِلَ ('amila), he worked, gives اِسْتَعْمَلَ (isti'mala), he used.",
+     "Many Form X verbs have a meaning that is only loosely related to the root, so recognise the form and then confirm: اِسْتَخْدَمَ (istakhdama), he used; اِسْتَمَعَ (istama'a), he listened; اِسْتَقَرَّ (istaqarra), he settled; اِسْتَفادَ (istafaada), he benefited; اِسْتَمْتَعَ (istamta'a), he enjoyed; اِسْتَقالَ (istaqaala), he resigned. The present is يَسْتَخْدِمُ (yastakhdimu) and the noun of action is اِسْتِفْعال: اِسْتِخْدام (istikhdaam), use; اِسْتِقْبال (istiqbaal), reception; اِسْتِفادة (istifaada), benefit."
+    ]
+   },
+   {
+    "heading": "How to find the root",
+    "paragraphs": [
+     "To look up a Form X verb, remove the three letters اِسْتَ and read the rest. In اِسْتَخْدَمَ you are left with خ د م, the root of service and employing, so using something is putting it into service. In اِسْتَقْبَلَ you get ق ب ل, the root of receiving and facing. This habit of stripping the prefix solves most dictionary problems in minutes.",
+     "In Egyptian Arabic Form X is just as common: استخدم, استفاد, استقبل, استنّى (istanna, he waited, a very common verb). A frequent learner mistake is to count the sin and ta as root letters and so to search under س."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write ten Form X verbs on cards. On the back, strip the prefix, write the root and guess the meaning before you check it. Then add two Form IX verbs for colours and make one sentence each. Forms beyond X exist in grammar books, but they are very rare, so you can ignore them for now.",
+     "If you would like a teacher to build this deck with you and check your pronunciation of the s-t- cluster, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-imperative-giving-commands": {
+  "title": "The Arabic imperative: how to give commands politely and correctly",
+  "description": "Build Arabic commands from the present tense: write, sit, drink, come. Covers feminine and plural forms, negative commands and politeness.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Commands are some of the first things you need in a classroom or a taxi: sit, write, come, wait, open. The Arabic imperative is formed from the present tense, which makes it very regular once you see the method. It also has three common forms, for a man, for a woman and for a group, so a learner has to listen to who is being spoken to."
+    ]
+   },
+   {
+    "heading": "The method: from present to command",
+    "paragraphs": [
+     "Start with the present tense of the person you address: تَكْتُبُ (taktubu), you write. Drop the prefix ta- and the final vowel: كْتُبْ. This begins with two consonants, which Arabic does not allow at the start of a word, so you add a connecting hamza with a vowel that matches the vowel of the present verb. For يَكْتُبُ with damma, you get اُكْتُبْ (uktub), write. For يَجْلِسُ with kasra, you get اِجْلِسْ (ijlis), sit. For يَشْرَبُ with fatha, the added vowel is still kasra: اِشْرَبْ (ishrab), drink. Likewise اِفْتَحْ (iftah), open, and اِفْهَمْ (ifham), understand.",
+     "A verb whose last root letter is a hamza simply keeps it: اِقْرَأْ (iqra'), read. A few very common verbs are irregular and need to be memorised: خُذْ (khudh), take; كُلْ (kul), eat; قُلْ (qul), say; كُنْ (kun), be."
+    ]
+   },
+   {
+    "heading": "Feminine, plural and the other forms",
+    "paragraphs": [
+     "For a woman, add a long ii: اُكْتُبي (uktubii). For a group of three or more men, add a long uu with a silent alif: اُكْتُبوا (uktubuu). For two people, add aa: اُكْتُبا (uktubaa). For a group of women, add na: اُكْتُبْنَ (uktubna). Learners nearly always need only the first three.",
+     "Derived forms need no hamza of connection when the present already starts with a vowel after the prefix. Form II gives دَرِّسْ (darris), teach. Form III gives ساعِدْ (saa'id), help. Form V gives تَعَلَّمْ (ta'allam), learn. Form X gives اِسْتَخْدِمْ (istakhdim), use. Form IV keeps its hamza of cutting: أَخْرِجْ (akhrij), take out."
+    ]
+   },
+   {
+    "heading": "Politeness and negative commands",
+    "paragraphs": [
+     "A bare command can sound abrupt, so Arabic speakers soften it: تَفَضَّلْ (tafaddal), please, go ahead, to a man, and تَفَضَّلي to a woman; or لَوْ سَمَحْتَ (law samahta), please, before the command: لَوْ سَمَحْتَ، اِجْلِسْ. To say don't, the verb is not an imperative at all. Use لا (laa) with the jussive present: لا تَكْتُبْ (laa taktub), don't write; لا تَذْهَبي (laa tadhhabii), don't go, to a woman.",
+     "In Egyptian Arabic, commands are similar: اكتب (iktib), اشرب (ishrab), اقعد (u'ud), sit, and تعالى (ta'aala), come, for a man and تعالي (ta'aali) for a woman. The word خد (khud) is take, and كُل (kul) is eat."
+    ]
+   },
+   {
+    "heading": "Common mistakes and a practice idea",
+    "paragraphs": [
+     "The usual mistakes are to use the present tense instead of the command, saying تَكْتُبُ, which is a statement; to forget the feminine ending when talking to a woman; and to put the wrong vowel on the connecting hamza. Another mistake is to use the imperative with someone older without a softener.",
+     "Practice by giving eight commands to an imaginary classroom: to a man, to a woman and to a group. Then give each a polite version. A teacher can role-play the classroom with you. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-subjunctive-and-jussive-moods": {
+  "title": "Arabic subjunctive and jussive: why the present verb changes its ending",
+  "description": "After أنْ and لنْ the present verb takes a fatha, after لمْ it takes a sukun. A clear map of the three moods with the n-dropping rule.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The Arabic present tense has three moods, and the ending of the verb changes depending on which word comes before it. This is part of what is called i'rab, and learners often find it the most confusing part of verbs. The good news is that there are only a handful of particles to remember, and in speech, especially in Egyptian Arabic, most of these endings are not pronounced at all. They matter in reading, in writing and in formal speech."
+    ]
+   },
+   {
+    "heading": "The three moods",
+    "paragraphs": [
+     "The basic present is called the indicative, and it ends in a damma: يَكْتُبُ (yaktubu), he writes. After certain particles it changes to the subjunctive, which ends in a fatha: يَكْتُبَ (yaktuba). After others it becomes the jussive, which ends in a sukun: يَكْتُبْ (yaktub). The verb itself is the same; only the final vowel changes, and the particle decides which one you need.",
+     "The meaning also changes with the particle, which is what makes this useful and not just decoration. The indicative describes a plain fact: هُوَ يَكْتُبُ. The other two moods are used for wishes, aims, denials and negatives."
+    ]
+   },
+   {
+    "heading": "Subjunctive: أَنْ, لَنْ, كَيْ, لِـ, حَتّى",
+    "paragraphs": [
+     "The most important subjunctive particles are أَنْ (an), that or to; لَنْ (lan), will not; كَيْ (kay) and لِـ (li), in order to; and حَتّى (hattaa), until or so that. أُريدُ أَنْ أَكْتُبَ (uriidu an aktuba), I want to write. لَنْ يَذْهَبَ (lan yadhhaba), he will not go. دَرَسَ لِيَنْجَحَ (darasa li-yanjaha), he studied in order to succeed. اِنْتَظَرْتُ حَتّى يَصِلَ (intazartu hattaa yasila), I waited until he arrived.",
+     "Notice that أَنْ with the subjunctive is how Arabic says to do something after a verb of wanting, trying or being able: أَسْتَطيعُ أَنْ أَتَكَلَّمَ (I can speak)."
+    ]
+   },
+   {
+    "heading": "Jussive: لَمْ, لا of prohibition, and commands with لِـ",
+    "paragraphs": [
+     "The jussive follows لَمْ (lam), which negates the past: لَمْ يَكْتُبْ (lam yaktub), he did not write. Notice that the verb after lam is a present form with a past meaning, so do not write لَمْ كَتَبَ. It also follows the لا of prohibition: لا تَكْتُبْ (laa taktub), don't write, and the لِـ of command: لِيَكْتُبْ (li-yaktub), let him write. In conditional sentences with إِنْ, both verbs are jussive.",
+     "In a hollow verb the jussive shortens the long vowel: يَقولُ (yaquulu) becomes لَمْ يَقُلْ (lam yaqul), he did not say, and يَكونُ becomes لَمْ يَكُنْ (lam yakun), he was not."
+    ]
+   },
+   {
+    "heading": "The dropped nun, mistakes and practice",
+    "paragraphs": [
+     "The forms for they, you plural and you feminine singular end in a nun in the indicative: يَكْتُبونَ (yaktubuuna), يَكْتُبينَ. In the subjunctive and jussive this nun falls: لَنْ يَكْتُبوا (lan yaktubuu) and لَمْ يَكْتُبوا (lam yaktubuu). Keeping the nun is the commonest learner mistake and it is easy to spot in writing.",
+     "Other frequent mistakes are mixing up لَمْ and لَنْ, using the past tense after لَمْ, and forgetting that the dual forms drop their nun too. Practice with a small sheet: take five verbs and write each after أَنْ, لَنْ and لَمْ. In Egyptian Arabic you can skip these endings completely, since the same ideas are expressed with ما...ش and مش هـ. A teacher can help you move between both. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-passive-voice-explained": {
+  "title": "The Arabic passive voice: kutiba, yuktabu and how Egyptians say it",
+  "description": "How Arabic forms the passive by changing vowels only, why it is used less than in English, and how Egyptian Arabic does it with it- verbs.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "English uses the passive constantly: the book was written, the door was opened, the meeting was cancelled. Arabic has a true passive too, but it is built differently, it is used less often, and in ordinary unvowelled texts it can be hard to see at all. Understanding it saves you from misreading news headlines and from making odd sentences of your own."
+    ]
+   },
+   {
+    "heading": "How the passive is built: only the vowels change",
+    "paragraphs": [
+     "The Arabic passive changes the vowels and leaves the letters alone. In the past tense, the first letter gets a damma and the vowel before the last letter is a kasra: كَتَبَ (kataba), he wrote, becomes كُتِبَ (kutiba), it was written. فَتَحَ (fataha), he opened, becomes فُتِحَ (futiha), it was opened. أَكَلَ (akala), he ate, becomes أُكِلَ (ukila), it was eaten. In the present, the prefix has a damma and the vowel before the last letter is a fatha: يَكْتُبُ (yaktubu) becomes يُكْتَبُ (yuktabu), it is written. يَفْتَحُ becomes يُفْتَحُ (yuftahu), it is opened.",
+     "The thing that was done to becomes the subject and takes the nominative: كُتِبَ الكِتابُ (kutiba al-kitaabu), the book was written. The doer is normally not mentioned. Arabic does not like to add by him: if the doer matters, Arabic prefers the active sentence."
+    ]
+   },
+   {
+    "heading": "Common passive verbs and frozen phrases",
+    "paragraphs": [
+     "Some passives are very common in everyday formal Arabic. وُلِدَ (wulida), he was born: وُلِدْتُ في القاهِرَة (I was born in Cairo). يُقالُ (yuqaalu), it is said. يُعْرَفُ (yu'rafu), it is known. يُمْكِنُ (yumkinu) is not a passive but a Form IV verb meaning it is possible, and it is worth learning together with these. أُغْلِقَ (ughliqa), it was closed, and نُشِرَ (nushira), it was published, are headline words.",
+     "In modern media, writers often use the verb تَمَّ (tamma), it was completed, plus a noun of action instead of the passive: تَمَّ إِنْجازُ المَشروعِ (the project was completed). This is a real feature of contemporary Arabic that learners notice in news and official letters."
+    ]
+   },
+   {
+    "heading": "Egyptian Arabic and the problem of unvowelled text",
+    "paragraphs": [
+     "In Egyptian Arabic, the passive is not formed by vowels. It uses verbs with the prefixes in- or it-: اتكتب (itkatab), it was written; اتفتح (itfatah), it opened; اتعمل (it'amal), it was done. So for speaking Egyptian you do not need the vowel passive at all, but you do need it for reading.",
+     "In normal text without vowel marks, كُتِبَ and كَتَبَ look exactly the same: كتب. Only the context tells you which is which. This is why readers learn to check whether there is an obvious doer: if the sentence has a noun in the nominative right after the verb and no object, it is probably passive."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "Learners often translate English passive sentences literally and add مِنْ قِبَل (min qibali), by, which is correct but heavy. Another mistake is to put the object of a passive in the accusative, saying كُتِبَ الكِتابَ. The noun becomes the subject, so it is nominative. A third is to confuse the passive with Form VII.",
+     "Try this: take five active sentences like كَتَبَ الطالِبُ الدَرْسَ and rewrite them as passive sentences, then say the Egyptian version. A teacher can point out where the passive is natural and where it is not. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-conditional-sentences-idha-in-law": {
+  "title": "Arabic conditional sentences: إِذا, إِنْ and لَوْ and when to use each",
+  "description": "Arabic has three main words for if. Learn the difference between real, uncertain and impossible conditions with clear examples.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "English says if for everything, from if it rains tomorrow to if I were a bird. Arabic uses three main words for if, and the choice tells the listener how likely the speaker thinks the situation is. A learner who uses the right one sounds much more natural, and also understands formal texts and news more easily."
+    ]
+   },
+   {
+    "heading": "إِذا: a real situation, likely to happen",
+    "paragraphs": [
+     "إِذا (idhaa) is for conditions that are real and expected, things that normally happen or probably will. It is followed by a past tense verb, even though the meaning is about the present or future: إِذا دَرَسْتَ نَجَحْتَ (idhaa darasta najahta), if you study, you will succeed. إِذا وَصَلْتُ سَأَتَّصِلُ بِكَ (idhaa wasaltu sa-attasilu bika), when I arrive I will call you. The English word when often translates it best.",
+     "The second half, the result, can be a past verb, a present verb with سَـ or سَوْفَ for the future, or a command. When the result is a command or a nominal sentence, Fusha adds فَـ (fa) in front: إِذا تَعِبْتَ فَاِسْتَرِحْ (if you are tired, rest)."
+    ]
+   },
+   {
+    "heading": "إِنْ: an open possibility",
+    "paragraphs": [
+     "إِنْ (in) is the old, shorter and more formal word. It suggests that the condition is uncertain, and it makes both verbs jussive: إِنْ تَدْرُسْ تَنْجَحْ (in tadrus tanjah), if you study, you succeed. This is the form used in proverbs and in older texts, such as إِنْ شاءَ اللهُ (in shaa'a llaah), if God wills. Modern writers use إِنْ less often in everyday prose, but you will see it in contracts and in religious language.",
+     "If the verb is in the past tense after إِنْ, it still counts as jussive in meaning, even though the form does not show it: إِنْ ذَهَبْتَ ذَهَبْتُ. In practice, you can recognise إِنْ by the fact that it does not mean when."
+    ]
+   },
+   {
+    "heading": "لَوْ: something impossible or imagined",
+    "paragraphs": [
+     "لَوْ (law) is for conditions that are unreal, that did not happen, or that are very unlikely. It is followed by a past verb, and the result usually begins with لَـ (la): لَوْ دَرَسْتَ لَنَجَحْتَ (law darasta lanajahta), if you had studied, you would have succeeded. لَوْ كُنْتُ غَنِيًّا لَاشْتَرَيْتُ بَيْتًا (if I were rich, I would buy a house). The la is dropped in many modern texts, and in the negative the result often uses ما or لَمْ without it.",
+     "A frequent related pattern is لَوْلا (lawlaa), if it were not for: لَوْلا المَطَرُ لَخَرَجْنا (if it were not for the rain, we would have gone out)."
+    ]
+   },
+   {
+    "heading": "Egyptian Arabic, mistakes and practice",
+    "paragraphs": [
+     "Egyptian Arabic simplifies everything: إِذا becomes لو or اذا, with ordinary verbs: لو ذاكرت هتنجح (law zakart hatngah), if you study you will pass. لو is also used for the unreal: لو كنت غني كنت اشتريت بيت. And لو سمحت (law samaht), please, literally if you allow.",
+     "Common mistakes are to use a present tense verb after إِذا or لَوْ, which is wrong in Fusha, to use لَوْ for real situations, saying لَوْ for a real, planned event, such as an appointment tomorrow, when إِذا is needed, and to forget the فَـ before a command. Practice by finishing each of these three beginnings with your own idea: إِذا كانَ الطَقْسُ جَميلًا, لَوْ كُنْتُ في مِصْرَ, إِنْ تَجْتَهِدْ. A teacher can listen and tell you which one fits. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-relative-pronouns-alladhi": {
+  "title": "Arabic relative pronouns: الَّذي, الَّتي and the rule about definite nouns",
+  "description": "Who, which and that in Arabic: forms of الَّذي, when you use them, why the pronoun comes back in the clause, and the Egyptian shortcut اللي.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "A relative clause is the part of a sentence that says which one: the book that I read, the woman who lives next door. Arabic has a set of relative pronouns that agree with the noun in gender and number, and one rule that surprises English speakers: you use them only after a definite noun. Understanding that rule removes most mistakes at once."
+    ]
+   },
+   {
+    "heading": "The forms",
+    "paragraphs": [
+     "The singular masculine is الَّذي (alladhii), the singular feminine is الَّتي (allatii). The plural is الَّذينَ (alladhiina) for men or mixed groups and اللَّواتي or اللّائي (allawaatii) for women. The dual has special forms: اللَّذانِ and اللَّتانِ in the nominative and اللَّذَيْنِ and اللَّتَيْنِ in the other cases. For beginners, the singular forms and الَّذينَ cover almost everything.",
+     "Examples: الرَّجُلُ الَّذي يَسْكُنُ بِجانِبي طَبيبٌ (the man who lives next to me is a doctor). المَرْأَةُ الَّتي رَأَيْتُها مُهَنْدِسَةٌ (the woman whom I saw is an engineer). الطُّلّابُ الَّذينَ دَرَسوا نَجَحوا (the students who studied passed). The pronoun agrees with the noun it describes, not with the verb that follows."
+    ]
+   },
+   {
+    "heading": "The rule about definite nouns",
+    "paragraphs": [
+     "Arabic uses الَّذي only after a definite noun, one with الـ, a name, or a possessive phrase. If the noun is indefinite, the clause simply follows with no pronoun. Compare: الكِتابُ الَّذي قَرَأْتُهُ جَميلٌ (the book that I read is beautiful) and هذا كِتابٌ قَرَأْتُهُ (this is a book I read, or this is a book that I read). English can say that in both, but Arabic uses a pronoun word only in the first.",
+     "A second surprise is the returning pronoun. In الكِتابُ الَّذي قَرَأْتُهُ, the ending -hu on the verb refers back to the book. In Fusha, if the relative pronoun is the object, you normally repeat it as a pronoun ending: الكِتابُ الَّذي قَرَأْتُهُ. If the pronoun is the subject, you do not repeat it: الرَّجُلُ الَّذي يَسْكُنُ. This returning pronoun is called the aa'id."
+    ]
+   },
+   {
+    "heading": "Non-human plurals and Egyptian Arabic",
+    "paragraphs": [
+     "A small trap: plurals of things take the feminine singular. So الكُتُبُ الَّتي قَرَأْتُها is the books that I read, with الَّتي and a feminine ending, even though the books are plural. Beginners often write الَّذينَ here, which is used for people only.",
+     "Egyptian Arabic makes everything easier with one word, اللي (illi), for all genders and numbers: الراجل اللي ساكن جنبي, الكتب اللي قريتها. The returning pronoun stays in Egyptian too: in الكتاب اللي قريته, the final ـه is the it."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The most common errors are using الَّذي after an indefinite noun, using the wrong gender, forgetting the returning pronoun in Fusha, and using الَّذينَ for objects. A helpful memory aid: ask yourself whether the noun before the clause has الـ. If yes, add the pronoun.",
+     "Practice by joining two short sentences: جاءَ الرَّجُلُ and الرَّجُلُ يَعْمَلُ مَعي become جاءَ الرَّجُلُ الَّذي يَعْمَلُ مَعي. Do it with five pairs, with a woman, with a group, and with a thing. A teacher can check each one. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-demonstratives-this-and-that": {
+  "title": "This, that, these and those in Arabic: Fusha and Egyptian",
+  "description": "هَذا, هَذِهِ, ذَلِكَ, تِلْكَ and أُولئِكَ explained. Where the demonstrative goes, how it agrees, and how Egyptian Arabic says it with دَهْ and دي.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Demonstratives are the pointing words: this, that, these, those. You use them from your first lesson, in sentences like what is this or I want that one. Arabic demonstratives agree with the noun in gender, and they have a position rule that is different from English. They also have a spelling quirk that surprises every beginner, so they are worth learning properly."
+    ]
+   },
+   {
+    "heading": "Near and far, masculine and feminine",
+    "paragraphs": [
+     "For things near you, Arabic has هَذا (haadhaa), this, for masculine, and هَذِهِ (haadhihi), this, for feminine. For things far away there is ذَلِكَ (dhaalika), that, masculine, and تِلْكَ (tilka), that, feminine. The plural for people is هَؤُلاءِ (haa'ulaa'i), these, and أُولئِكَ (ulaa'ika), those. The dual has هَذانِ and هَذَيْنِ for masculine and هاتانِ and هاتَيْنِ for feminine, but the dual is rare in everyday use.",
+     "The spelling quirk is that in هَذا, ذَلِكَ and لَكِنْ the long vowel aa is not written with an alif in the standard spelling: you write هذا and ذلك. The alif is a small mark that normally appears only in fully vowelled texts. Learners who write هاذا are making a typical mistake, and it is easy to correct once you know it."
+    ]
+   },
+   {
+    "heading": "Where the demonstrative goes in Fusha",
+    "paragraphs": [
+     "In Fusha the demonstrative comes before the noun, and the noun has الـ. هَذا الكِتابُ جَميلٌ (haadhaa al-kitaabu jamiilun) means this book is beautiful. The adjective جَميلٌ has no الـ, which tells you the sentence is complete: this book is beautiful. But هَذا الكِتابُ الجَميلُ, with الـ on the adjective too, is a phrase and means this beautiful book. Whether the adjective has الـ is how you tell a sentence from a phrase.",
+     "If the noun does not have الـ, the demonstrative is a pronoun: هَذا كِتابٌ means this is a book. Likewise هَذِهِ سَيّارَةٌ, this is a car. And the feminine goes with feminine nouns: هَذِهِ المَدْرَسَةُ كَبيرَةٌ, this school is big."
+    ]
+   },
+   {
+    "heading": "Things in the plural, and Egyptian Arabic",
+    "paragraphs": [
+     "For plurals of things, Arabic uses the feminine singular, not the plural: هَذِهِ الكُتُبُ جَديدَةٌ, these books are new. هَؤُلاءِ and أُولئِكَ are for people: هَؤُلاءِ الطُّلّابُ, these students.",
+     "Egyptian Arabic puts the demonstrative after the noun and uses much shorter forms: الكتاب ده (this book), البنت دي (this girl), الناس دول (these people). On their own they work as pronouns: ده كتاب, دي مدرسة. The same short words serve for near and far in most speech, and context makes the meaning clear."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The most common mistakes are putting the demonstrative after the noun in Fusha, using هَذا for feminine nouns, using plural forms for things, and forgetting الـ after the demonstrative. Another mistake is confusing هَذا الكِتابُ جَميلٌ with the phrase this beautiful book, which needs الـ on both words.",
+     "Practice by pointing at five things in your room and saying a full sentence for each in Fusha, then in Egyptian. Look at gender before you choose. A teacher can listen and fix your habits early. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-numbers-11-to-100-and-ordinals": {
+  "title": "Arabic numbers 11 to 100 and ordinals: first, second, third",
+  "description": "How to say 11 to 19, the tens, 21 to 99 and 100, which noun form follows, and how to build first, second, third and later ordinals.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Once you can count to ten, the next step is the numbers that give learners trouble: eleven to a hundred, and the ordinal numbers like first and second. The words themselves are regular. The difficulty is in what happens to the noun after the number, and that is exactly the part this article explains, with the Egyptian shortcut at the end."
+    ]
+   },
+   {
+    "heading": "Eleven to nineteen",
+    "paragraphs": [
+     "The numbers 11 to 19 are made of two words: the unit and عَشَرَ ('ashara), ten. أَحَدَ عَشَرَ (ahada 'ashara) is 11, اِثْنا عَشَرَ (ithnaa 'ashara) is 12, ثَلاثَةَ عَشَرَ (thalaathata 'ashara) is 13, up to تِسْعَةَ عَشَرَ (tis'ata 'ashara), 19. The noun after them is singular, not plural: أَحَدَ عَشَرَ كِتابًا (eleven books, literally eleven a book), with the ending -an of the accusative.",
+     "For 13 to 19 there is the well-known gender reversal: the unit takes the opposite gender of the noun, while the ten agrees with it. So ثَلاثَةَ عَشَرَ رَجُلًا, 13 men, but ثَلاثَ عَشْرَةَ اِمْرَأَةً, 13 women. For learners, the useful rule is: use singular after 11 and above."
+    ]
+   },
+   {
+    "heading": "The tens, 21 to 99 and 100",
+    "paragraphs": [
+     "The tens are عِشْرون ('ishruun), 20; ثَلاثون (thalaathuun), 30; أَرْبَعون (arba'uun), 40; خَمْسون (khamsuun), 50; سِتّون (sittuun), 60; سَبْعون (sab'uun), 70; ثَمانون (thamaanuun), 80; تِسْعون (tis'uun), 90. They are the same for masculine and feminine. The noun after them is also singular: ثَلاثونَ يَوْمًا (thirty days).",
+     "In between, the unit comes first and then و (wa), and: خَمْسَةٌ وَثَلاثونَ (khamsa wa thalaathuun), literally five and thirty, is 35. The noun after is singular again, in the accusative: خَمْسَةٌ وَثَلاثونَ طالِبًا. For 100, مِئَة (mi'a), the noun after it is singular in the genitive, as in an idafa: مِئَةُ كِتابٍ (a hundred books). In Egyptian Arabic these tens sound like تلاتين, اربعين, خمسين, and 100 is ميّة (miyya)."
+    ]
+   },
+   {
+    "heading": "Ordinals: first to tenth",
+    "paragraphs": [
+     "Ordinals work like adjectives and agree with the noun. The masculine forms are أَوَّل (awwal), first; ثانٍ (thaanin), second; ثالِث (thaalith), third; رابِع (raabi'), fourth; خامِس (khaamis), fifth; سادِس (saadis), sixth; سابِع (saabi'), seventh; ثامِن (thaamin), eighth; تاسِع (taasi'), ninth; عاشِر ('aashir), tenth. Feminine adds the ta marbuta: الأولى, الثانِيَة, الثالِثَة, الرابِعَة.",
+     "Use them after the noun with الـ on both: اليَوْمُ الأَوَّلُ (the first day), المَرْحَلَةُ الثانِيَةُ (the second stage), الطابِقُ الخامِسُ (the fifth floor). For 11 and 12, the form is الحادي عَشَرَ and الثاني عَشَرَ, both parts. Egyptian uses the same ordinals for dates and floors, but often replaces them by cardinals in speech."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The most common mistakes are using the plural after 11, such as أَحَدَ عَشَرَ كُتُبًا; applying the gender reversal to the tens; and forgetting that ordinals follow the noun. Another is saying first as واحد instead of أَوَّل.",
+     "Practice by reading your own phone number, the date, your floor and the page you are on. Then say five sentences with ordinals. A teacher can listen for the endings. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-comparatives-and-superlatives": {
+  "title": "Comparatives and superlatives in Arabic: bigger, biggest and better than",
+  "description": "Build أَكْبَر, أَجْمَل and أَحْسَن from the أَفْعَل pattern, use مِنْ for than, and form the superlative in two simple ways.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In English you add -er or put more in front of an adjective: bigger, more beautiful. Arabic uses a single pattern for both, and it has no separate word for more. The pattern is أَفْعَل (af'al), and once you know it you can compare almost anything. It is one of the most satisfying structures for beginners, because it is regular and you can start using it immediately."
+    ]
+   },
+   {
+    "heading": "Making the comparative",
+    "paragraphs": [
+     "Take the three root letters of the adjective and put them in the pattern أَفْعَل. كَبير (kabiir), big, gives أَكْبَر (akbar), bigger. صَغير (saghiir), small, gives أَصْغَر (asghar), smaller. جَميل (jamiil), beautiful, gives أَجْمَل (ajmal), more beautiful. سَهْل (sahl), easy, gives أَسْهَل (ashal), easier. قَريب (qariib), near, gives أَقْرَب (aqrab), nearer.",
+     "The word than is مِنْ (min): البَيْتُ أَكْبَرُ مِنَ الشَّقَّةِ (the house is bigger than the flat). هُوَ أَطْوَلُ مِنْ أَخيهِ (he is taller than his brother). This form does not change for gender or number in the comparative: هِيَ أَجْمَلُ مِنْها, she is more beautiful than her, with the same أَجْمَل. It also does not take the nunation, so you write أَكْبَرُ and never أَكْبَرٌ."
+    ]
+   },
+   {
+    "heading": "Irregular and tricky comparatives",
+    "paragraphs": [
+     "A few very common ones are short: حَسَن (hasan), good, gives أَحْسَن (ahsan), better, and خَيْر (khayr) is also used for better; سَيِّئ gives أَسْوَأ (aswa'), worse; كَثير gives أَكْثَر (akthar), more; قَليل gives أَقَلّ (aqall), less. Roots with a doubled letter write the doubling out: عَزيز gives أَعَزّ, and حارّ gives أَحَرّ. Learn أَكْثَر and أَقَلّ well, because they also mean more and less before nouns: أَكْثَرُ مِنْ عَشَرَةٍ, more than ten.",
+     "Colours and defects have no أَفْعَل comparative because that pattern is already used for the adjective itself: أَحْمَر is red. To say redder you use أَشَدُّ حُمْرَةً (ashaddu humratan), literally stronger in redness. Another way is أَكْثَرُ حُمْرَةً."
+    ]
+   },
+   {
+    "heading": "The superlative",
+    "paragraphs": [
+     "There are two simple ways to form the superlative. The first is to add الـ to the pattern: هُوَ الأَكْبَرُ (the biggest, masculine), هِيَ الكُبْرى (the biggest, feminine). Here the feminine does change: الكُبْرى, الصُغْرى, الأُولى. The second is to use the pattern before a noun in an idafa: أَكْبَرُ مَدينَةٍ (the biggest city), with a singular indefinite noun; or before a definite plural: أَكْبَرُ المُدُنِ (the biggest of the cities).",
+     "In Egyptian Arabic, comparatives are the same shape and the same use of من: أكبر من, أحسن من, أجمل من, and also the superlative with a singular noun, as in أحسن حاجة (the best thing), أكبر مدينة (the biggest city)."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The typical mistakes are saying أَكْثَر with an adjective, as in أَكْثَر كَبير, instead of أَكْبَر; using من after an adjective that has no comparative meaning; and adding nunation or feminine endings to the comparative. Another is to forget that for the superlative you need a noun or الـ.",
+     "Practice by comparing five pairs: two cities, two foods, two family members, two apps, two seasons. Then name the biggest thing in each group. A teacher can correct the pattern in real time. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "kaana-and-her-sisters-arabic": {
+  "title": "Kaana and her sisters: the ending after كانَ, لَيْسَ and أَصْبَحَ",
+  "description": "A group of verbs keeps the subject nominative and puts the predicate in the accusative. Learn كانَ, لَيْسَ, أَصْبَحَ, صارَ and ما زالَ.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In the present, an Arabic sentence can say the weather is nice with no verb: الجَوُّ جَميلٌ (al-jawwu jamiilun). Both words are in the nominative. But when you add the verb كانَ (kaana), was, something changes: كانَ الجَوُّ جَميلًا (kaana l-jawwu jamiilan). The second word now ends with -an, the accusative. This is the famous rule of كانَ and her sisters, and it is easier than its reputation."
+    ]
+   },
+   {
+    "heading": "The rule",
+    "paragraphs": [
+     "In a simple nominal sentence, the first part is the subject and the second the predicate, and both are nominative. After كانَ, the subject stays nominative and is called the ism of kaana, and the predicate becomes accusative and is called the khabar of kaana. البَيْتُ كَبيرٌ (the house is big) becomes كانَ البَيْتُ كَبيرًا (the house was big). If the predicate is a prepositional phrase it does not change: كانَ الكِتابُ عَلى الطاوِلَةِ.",
+     "The verb itself is conjugated like any verb, so you say كانَتِ المَدينَةُ جَميلَةً (the city was beautiful), كُنْتُ طالِبًا (I was a student), كانوا سُعَداءَ (they were happy). With a verb after كانَ it means a habit: كانَ يَدْرُسُ (he used to study, he was studying)."
+    ]
+   },
+   {
+    "heading": "The sisters",
+    "paragraphs": [
+     "Several verbs behave the same way. صارَ (saara) means became: صارَ الطالِبُ طَبيبًا (the student became a doctor). أَصْبَحَ (asbaha) also means became, from the morning, and is common in news: أَصْبَحَ الجَوُّ بارِدًا (the weather became cold). لَيْسَ (laysa) means is not, and it is the negative of the present: لَيْسَ البَيْتُ كَبيرًا (the house is not big). ظَلَّ (zalla) and بَقِيَ (baqiya) mean remained. ما زالَ (maa zaala) means still: ما زالَ الطالِبُ نائِمًا (the student is still asleep). ما دامَ (maa daama) means as long as.",
+     "In Egyptian Arabic you keep the verbs but not the endings: كان, بقى (he became), صبح, لسه (still) and مش for not. So بقى دكتور means he became a doctor. Because endings are not pronounced, you need this rule mainly for reading and writing."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The commonest mistake is leaving the predicate in the nominative, writing كانَ البَيْتُ كَبيرٌ, which is the same as forgetting that the second word needs -an. In unvowelled text the correct form shows as an extra alif at the end: كبيرا. Another mistake is using لَيْسَ with a past meaning. Use لَمْ يَكُنْ for the past negative.",
+     "A third mistake is applying the accusative to the subject. The subject remains nominative, because the sisters of كانَ change only the second element."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Take five simple nominal sentences you know, such as الطَقْسُ حارٌّ, and rewrite each with كانَ, then with لَيْسَ, then with أَصْبَحَ. Check that the predicate has its -an. Then say what the same sentences would be in Egyptian Arabic.",
+     "A teacher can read your sentences aloud and point out the endings you missed. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "inna-and-her-sisters-arabic": {
+  "title": "Inna and her sisters: إِنَّ, أَنَّ, لَكِنَّ, لَيْتَ and لَعَلَّ",
+  "description": "Six small particles that put the subject in the accusative. Learn what each means, when to choose إِنَّ or أَنَّ, and how they attach to pronouns.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In the previous grammar topic we saw verbs that change the second word of a nominal sentence. Here is the mirror image: a group of particles that change the first word. They are إِنَّ and her sisters, and they are very common in formal Arabic, news, speeches and religious texts. If you read the Quran or a newspaper, you meet them every few lines."
+    ]
+   },
+   {
+    "heading": "The rule",
+    "paragraphs": [
+     "In a basic nominal sentence both parts are nominative: الطالِبُ مُجْتَهِدٌ (the student is hardworking). After إِنَّ (inna), the subject becomes accusative and is called the ism of inna, while the predicate stays nominative and is called the khabar: إِنَّ الطالِبَ مُجْتَهِدٌ (inna t-taaliba mujtahidun). It means indeed the student is hardworking. Compare: after كانَ the second word changed, here the first word changes.",
+     "If the subject is a pronoun, it attaches to the particle as a suffix: إِنَّني (innanii) or إِنّي (innii), indeed I; إِنَّكَ (innaka), indeed you; إِنَّهُ (innahu), indeed he or it. So إِنَّني طالِبٌ means indeed I am a student. The suffix is already accusative in form, so no extra change is needed."
+    ]
+   },
+   {
+    "heading": "The six particles and their meanings",
+    "paragraphs": [
+     "إِنَّ (inna) emphasises or opens a statement: indeed, truly. أَنَّ (anna) means that and joins a clause to a verb: عَلِمْتُ أَنَّ الطالِبَ مُجْتَهِدٌ (I knew that the student is hardworking). لَكِنَّ (laakinna) means but: النَّاسُ سُعَداءُ لَكِنَّ الطَقْسَ سَيِّئٌ. كَأَنَّ (ka'anna) means as if or it seems that. لَيْتَ (layta) expresses a wish: لَيْتَ الصَيْفَ قَريبٌ (if only summer were near). لَعَلَّ (la'alla) means perhaps or hopefully, with a hope: لَعَلَّ الطَرِيقَ قَريبٌ.",
+     "In Egyptian Arabic these are used less, but you still hear إنه and إنها after verbs of saying and knowing: قال إنه تعبان (he said that he is tired), and لكن and ليت in more formal speech. Egyptians say يمكن or يا ريت for perhaps and I wish."
+    ]
+   },
+   {
+    "heading": "إِنَّ or أَنَّ: which one",
+    "paragraphs": [
+     "This is the learner question. Use إِنَّ at the beginning of a sentence or clause, and after قالَ: قالَ إِنَّهُ مَريضٌ (he said that he is ill). Use أَنَّ in the middle of a sentence, when what follows is the object or part of the sentence, after verbs such as عَلِمَ, ظَنَّ, أَعْلَنَ, سَمِعَ: سَمِعْتُ أَنَّهُ سافَرَ (I heard that he travelled). A useful test: if you can replace the clause with a noun such as the fact, use أَنَّ.",
+     "Notice that after قالَ English says that, but Arabic does not use أَنَّ, it uses إِنَّ."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The typical mistakes are keeping the subject nominative, as in إِنَّ الطالِبُ, instead of إِنَّ الطالِبَ; confusing إِنَّ and أَنَّ; and writing the pronoun suffix separately. Another is to forget that the predicate stays nominative after these particles.",
+     "Practice by taking five facts about your day, such as الطَقْسُ حارٌّ, and starting each with إِنَّ, then with عَلِمْتُ أَنَّ, then with لَيْتَ. A teacher can read your endings and show you where the news uses them. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-case-endings-irab-basics": {
+  "title": "Arabic case endings (i'rab) for beginners: what u, a and i mean",
+  "description": "Why الطالِبُ, الطالِبَ and الطالِبِ differ only in the last vowel. A beginner map of nominative, accusative and genitive, and how much you need.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "In formal Arabic, the last vowel of a noun tells you what job it does in the sentence. This system is called إعراب (i'raab), and it is the reason Arabic students spend years on grammar. The good news is that for a beginner the core is small: three vowels, three jobs. And in Egyptian Arabic, and in most spoken Arabic, these endings are simply dropped, so you can learn the idea gradually."
+    ]
+   },
+   {
+    "heading": "The three cases",
+    "paragraphs": [
+     "There are three cases, and each has a vowel. The nominative, called مَرْفوع (marfuu'), ends in damma: it is used for the subject. الطالِبُ يَدْرُسُ (the student studies). The accusative, called مَنْصوب (mansuub), ends in fatha: it is used for the object and after many particles. رَأَيْتُ الطالِبَ (I saw the student). The genitive, called مَجْرور (majruur), ends in kasra: it is used after a preposition and for the second word of an idafa. في البَيْتِ (in the house), كِتابُ الطالِبِ (the student's book).",
+     "So the same word can be الطالِبُ, الطالِبَ or الطالِبِ, with only the last vowel different. In normal unvowelled text all three are written الطالب, and the reader must supply the ending from the sentence."
+    ]
+   },
+   {
+    "heading": "Indefinite nouns and the other endings",
+    "paragraphs": [
+     "An indefinite noun carries a double vowel called tanwin: كِتابٌ (kitaabun), كِتابًا (kitaaban), كِتابٍ (kitaabin). The accusative one is written with an extra alif: كتابا. The dual nouns and the sound masculine plural show the case with letters instead of short vowels: الطالِبانِ (nominative dual) and الطالِبَيْنِ (accusative and genitive), المُعَلِّمونَ and المُعَلِّمينَ.",
+     "Some nouns, called diptotes, do not take the tanwin or the kasra: أَحْمَدُ, مَرْيَمُ, مَساجِدُ. Do not worry about these now; just notice that some words have a fatha where you expect a kasra."
+    ]
+   },
+   {
+    "heading": "How much do you need to know",
+    "paragraphs": [
+     "If your goal is spoken Egyptian Arabic, you can almost ignore i'raab. If your goal is reading, listening to news or the Quran, or passing a formal test, learn to recognise the three jobs: subject, object, and after a preposition or in an idafa. You do not need to produce perfect endings in speech from the beginning. Even educated native speakers drop them in conversation, pronouncing the last letter with a sukun, a style called waqf.",
+     "Add endings only for the structures you are studying. For example, when you learn كانَ, learn that the predicate is accusative. When you learn prepositions, learn that the noun is genitive. This way each rule has a place to live in your memory."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The usual mistakes are treating the ending as part of the stem, so that a learner thinks الطالِبُ and الطالِبَ are different words; using the nominative after a preposition; and writing the accusative tanwin without the alif. Another is trying to pronounce every ending too early, which slows speech down.",
+     "Practice by taking a short news sentence and underlining the subject, the object and the words after a preposition. Add the vowels in pencil and then check them. A teacher can check your guesses and explain the reasons. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-definite-article-and-nunation": {
+  "title": "The definite article and nunation: الـ versus the double vowel at the end",
+  "description": "Arabic marks definiteness in two ways: الـ in front or tanwin at the end. Learn why you cannot use both, and how idafa and adjectives follow the rule.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "English has two small words, the and a, to show whether a noun is specific. Arabic has only one, the definite article الـ (al-), and it shows indefiniteness in a different way: by putting a double vowel called tanwin or nunation on the end of the noun. These two systems are partners. A noun can have الـ or it can have tanwin, but not both. Once you see this, a large piece of Arabic grammar falls into place."
+    ]
+   },
+   {
+    "heading": "Two ways, one meaning each",
+    "paragraphs": [
+     "Compare كِتابٌ (kitaabun), a book, with الكِتابُ (al-kitaabu), the book. The first ends with tanwin, the second starts with الـ and has a single vowel at the end. The accusative and genitive follow the same logic: كِتابًا and الكِتابَ, كِتابٍ and الكِتابِ. Notice that the nunation is the sound -un, -an or -in, which is why it is called nunation: the n sound is added to the vowel. In writing it is a doubled mark.",
+     "The article has a small technical feature: its alif is a connecting alif, so after a vowel it is not pronounced. جاءَ الطالِبُ is read jaa'a t-taalibu. With the one-letter preposition بِـ the article is written in full: بِالقَلَمِ (with the pen). With لِـ, the alif of the article drops out in writing: لِلطالِبِ (for the student)."
+    ]
+   },
+   {
+    "heading": "What does not take either",
+    "paragraphs": [
+     "Proper names are definite already, so they do not take الـ. Some names show an ordinary ending, as in مُحَمَّدٌ (Muhammad), where the tanwin does not make the name indefinite, while diptote names such as مَرْيَمُ (Maryam) or أَحْمَدُ (Ahmad) take no tanwin at all. Some place names take الـ, such as القاهِرَة (Cairo, the victorious) and العِراق (Iraq), while others do not, like مِصْر and دِمَشْق. You learn these name by name.",
+     "The first word of an idafa also loses both. In كِتابُ الطالِبِ, the first word كِتابُ has neither tanwin nor الـ, but it is definite because of the second word. If you write الكِتابُ الطالِبِ or كِتابٌ الطالِبِ, native speakers will notice immediately. This single rule is the one that learners break most in their first writing."
+    ]
+   },
+   {
+    "heading": "Adjectives follow the noun",
+    "paragraphs": [
+     "An adjective copies the noun, including its definiteness. With an indefinite noun the adjective is indefinite: بَيْتٌ كَبيرٌ (a big house). With a definite noun the adjective takes الـ: البَيْتُ الكَبيرُ (the big house). If the adjective has no الـ after a definite noun, you have a full sentence: البَيْتُ كَبيرٌ (the house is big).",
+     "Spoken Arabic does not use tanwin, except in a handful of adverbs and expressions that you will hear all the time: شُكْرًا (shukran), thanks; أَهْلًا (ahlan), welcome; عَفْوًا ('afwan), you are welcome; جِدًّا (jiddan), very. These end in -an, the accusative tanwin, and they are worth learning as fixed words."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The usual mistakes are putting الـ on the first word of an idafa, putting both الـ and tanwin on the same noun, and forgetting the adjective's الـ with a definite noun. Many learners also forget that the tanwin in the accusative needs an alif when written.",
+     "Practice by taking five nouns and writing them four ways: indefinite, definite, as the first word of an idafa, and with an adjective. For example بَيْتٌ, البَيْتُ, بَيْتُ الأُسْتاذِ, البَيْتُ الجَديدُ. A teacher can check your endings. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-verb-agreement-dual-and-plural-subjects": {
+  "title": "Arabic verb agreement: why the verb stays singular before the subject",
+  "description": "Arabic verbs agree fully when the subject comes first, but stay singular when the verb comes first. Learn dual and plural verb endings and the order rule.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "One of the surprises of Fusha is that the same verb can be singular or plural depending on whether it comes before or after its subject. A beginner who learns from an English perspective expects the verb to agree with the subject every time. In Arabic, word order changes the answer. It is a short rule, but it affects almost every written sentence."
+    ]
+   },
+   {
+    "heading": "Verb first: the verb stays singular",
+    "paragraphs": [
+     "When the sentence begins with the verb, the verb agrees with the subject only in gender, not in number. ذَهَبَ الطُلّابُ إِلى المَدْرَسَةِ (dhahaba t-tullaabu ilaa l-madrasati), the students went to the school: the verb ذَهَبَ is singular masculine even though the students are many. If the subject is feminine, so is the verb: ذَهَبَتِ الطالِباتُ (the female students went).",
+     "The same rule applies to the dual: ذَهَبَ الطالِبانِ (the two students went), and the verb is singular. This is the default order in written Arabic, especially in news and stories."
+    ]
+   },
+   {
+    "heading": "Subject first: full agreement",
+    "paragraphs": [
+     "When the subject comes first, the verb must agree in gender and number. الطُلّابُ ذَهَبوا إِلى المَدْرَسَةِ (the students, they went to the school), with the plural ending -uu. الطالِبانِ ذَهَبا (the two students, they two went), with the dual ending -aa. الطالِباتُ ذَهَبْنَ with -na for a group of women.",
+     "This order is used when you want to emphasise the subject, and it is the order of spoken Arabic. It is also the order of Egyptian Arabic, where the verb agrees fully: الطلبة راحوا المدرسة, and where the dual verb ending is not used. In Egyptian, two people take the plural verb: الاتنين راحوا."
+    ]
+   },
+   {
+    "heading": "Dual verb endings",
+    "paragraphs": [
+     "Fusha has special dual endings. In the past, the third person dual is كَتَبا (katabaa) for two men and كَتَبَتا (katabataa) for two women. The second person dual, for both genders, is كَتَبْتُما (katabtumaa), you two wrote. In the present, يَكْتُبانِ (yaktubaani) for two men or تَكْتُبانِ for two women, and يَكْتُبا after أَنْ or لَنْ, because the nun falls. There is no dual for I or we.",
+     "Dual verbs are rare in conversation, but common in formal writing and in the Quran. Recognising the ending -aa or -aani at the end of a verb tells you that the subject is two people."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "The usual mistakes are making the verb plural before a plural subject, as in ذَهَبوا الطُلّابُ, which is a typical English influence; forgetting the feminine ending when the subject is feminine; and using dual verbs in Egyptian speech. Another mistake is adding the silent alif after the waw in nouns such as أَبو, where none belongs; it is written only after the plural -uu of verbs.",
+     "Practice by writing four sentences with the verb first and four with the subject first, using a group of men, a group of women and two people. Then compare the endings. A teacher can listen for which order sounds natural. Book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-handwriting-naskh-and-ruqah-practice": {
+  "title": "Handwriting Arabic: a practical guide to naskh and ruq'ah for learners",
+  "description": "How to hold the pen, where to put the dots, how to join letters, and why most people write ruq'ah by hand. A daily 10 minute handwriting routine.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Learners often type Arabic from the first week and never write it by hand. That is a mistake, because handwriting is where letter shapes really stay in your memory, and it is where mistakes with joining and dots become visible. This article is a practical guide, different from the general survey of calligraphy styles: how to actually sit down and write."
+    ]
+   },
+   {
+    "heading": "Naskh and ruq'ah: which one to copy",
+    "paragraphs": [
+     "Two styles matter for daily life. Naskh, نَسْخ, is the clear, rounded style used in printed books, newspapers and on most websites. Its letters are fully formed and easy to read, so it is the best style to copy from at the beginning. Ruq'ah, رُقْعة, is the style most Arabs use in ordinary handwriting: compact, fast and simple, with short straight strokes and few curves. School notebooks, shopping lists and notes on a board are mostly in ruq'ah.",
+     "A sensible plan is to learn naskh first, because it is what you read, and then to move gradually toward a simple ruq'ah as you write faster. You do not have to choose one forever. Many people write in a mix."
+    ]
+   },
+   {
+    "heading": "The rules of writing",
+    "paragraphs": [
+     "Write from right to left, on a line. Most letters sit on the baseline, and a few go below it: ج ح خ ع غ ق ي and ر ز و ن dip down in some positions. Write a whole connected word first, without lifting your pen except to start a letter that does not connect, and put the dots and marks after finishing the word. This is the habit that makes your writing look natural. Dots before the word is finished, in the middle, make writing slow and messy.",
+     "Remember that six letters do not connect to the next letter: ا د ذ ر ز و. After them, start the next part of the word as a fresh piece. Writing ر as connecting to the next letter is the most common mistake in a beginner's hand."
+    ]
+   },
+   {
+    "heading": "A short daily routine",
+    "paragraphs": [
+     "Ten minutes is enough. In the first three minutes, write one letter in its four shapes, initial, medial, final and isolated, five times each. In the next four, copy five words from a book, slowly and carefully, with a pencil, then check them letter by letter. In the last three, write one sentence from memory, such as اسمي سارة وأنا أتعلم العربية (my name is Sara and I am learning Arabic).",
+     "Use lined paper, and keep a consistent letter height. The alif should be tall and straight, clearly taller than the other letters. The loops of و and م should be closed, and the teeth of س and ش should be clearly separate, not blurred into a line."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "Frequent mistakes include writing the letters separately, as in print, instead of connecting them; dotting in the wrong place, which turns ب into ت or ن; and making ه look like ة. Another is to practise only single letters, never whole words. Take one handwritten page per week and look at it on the next day with fresh eyes.",
+     "A teacher can watch your hand and your stroke order in a live lesson, which is hard to get from a video. Book a free trial lesson with maktub and bring a page of your handwriting."
+    ]
+   }
+  ]
+ },
+ "reading-arabic-without-diacritics-strategies": {
+  "title": "Reading Arabic without diacritics: 6 strategies that work",
+  "description": "Most Arabic text has no short vowels. Learn how to predict words from roots, patterns and context, and how to build the habit step by step.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Textbooks give you fully vowelled Arabic, with every fatha, damma and kasra marked. Then you open a news website and all of those marks have disappeared. The words look like a row of consonants, and you wonder how anyone reads them. The answer is that nobody reads letter by letter. Skilled readers predict, and prediction can be trained. This article gives you a method, different from the general overview of diacritics."
+    ]
+   },
+   {
+    "heading": "Strategy one and two: roots and patterns",
+    "paragraphs": [
+     "First, find the root. Most words in a text are built from three root letters, so look for them and ask what the idea is. The letters ك ت ب suggest writing. Second, spot the pattern. If you see مَكْتَب with the letters م and ب around ك ت, the pattern مَفْعَل often means a place. So مَكْتَب is the place of writing, an office. مَدْرَسة is the place of studying, a school. مَطْبَخ is a kitchen. The pattern gives you the vowels almost for free.",
+     "Learning the main patterns, as in the verb forms and the pattern for the doer فاعِل, such as كاتِب (writer) and طالِب (student), gives you a map of where the vowels go in a long word."
+    ]
+   },
+   {
+    "heading": "Strategy three and four: grammar and context",
+    "paragraphs": [
+     "Third, use grammar. Look at what comes before and after: after a preposition the noun is genitive; after الـ the next word is a noun or adjective; a word starting with يـ is often a present verb (though not in names like يوسف). These clues narrow the options enormously. Fourth, use context. The unvowelled word كتب could be كَتَبَ (he wrote), كُتُبٌ (books), or كُتِبَ (it was written). A sentence like قَرَأَ الطالِبُ الكُتُبَ... leaves only one option.",
+     "Some pairs are always ambiguous out of context: عِلْم (knowledge) and عَلَم (flag); ذَهَبَ (he went) and ذَهَب (gold). This is normal, and native readers resolve them in a fraction of a second by reading the whole sentence."
+    ]
+   },
+   {
+    "heading": "Strategy five and six: reading aloud and building",
+    "paragraphs": [
+     "Fifth, read aloud. Say the word with vowels, even if you guess, then check. Your ear learns which combinations sound right. Sixth, build in stages: begin with fully vowelled text, then text with only the ambiguous words marked, then children's stories, then short news headlines, then ordinary articles. Headlines are good practice because the vocabulary is repeated: حُكومة, رَئيس, وِزارة, اِجْتِماع.",
+     "Do not stop at every unknown word. Read to the end of the sentence first and then look back. Mark unknown words, finish the paragraph, and look up five or six at the end."
+    ]
+   },
+   {
+    "heading": "Mistakes and practice",
+    "paragraphs": [
+     "Learners usually make three mistakes: pronouncing every letter as a separate sound, reaching for a dictionary at the first unknown word, and giving up on texts with no vowels because they feel too hard. The fix is to practise a little every day with the same type of text.",
+     "A good exercise: take one short paragraph, write the vowels yourself in pencil, read it aloud, and then check it with a vowelled version. A teacher can show you which clues to follow in a real article. Book a free trial lesson with maktub and bring a news headline."
+    ]
+   }
+  ]
+ },
+ "common-arabic-spelling-mistakes": {
+  "title": "Common Arabic spelling mistakes learners make, and how to fix them",
+  "description": "Taa marbuta or haa, alif maqsura or yaa, the silent alif, lil and other spelling traps explained with examples and a self-check list.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Arabic spelling is very regular compared with English, but learners still make the same mistakes again and again, mostly because Arabic speech and Arabic writing do not match perfectly. This guide collects the most common traps and gives you a short rule for each. Hamza has its own article, so we leave it aside here."
+    ]
+   },
+   {
+    "heading": "Taa marbuta and haa",
+    "paragraphs": [
+     "The taa marbuta ة appears at the end of many feminine nouns, as in مَدْرَسَة (school) and مَدينة (city). In pausing it sounds like a soft h, or nothing, and it is easy to write it as ه. The rule: if the word is a feminine noun that becomes ـت when you add an idafa, it is a taa marbuta. مَدْرَسَةُ الطُلّابِ shows the t, so مدرسة is correct and مدرسه is wrong. A real final haa, as in وَجْه (face) or the pronoun suffix in كِتابُهُ (his book), stays a haa.",
+     "Remember also that a taa marbuta cannot be followed by a connecting letter and that, with tanwin, you write the fathatan on the ta marbuta itself: مَدينَةً, with no extra alif."
+    ]
+   },
+   {
+    "heading": "Alif maqsura, yaa, and silent letters",
+    "paragraphs": [
+     "Words ending in the sound aa are sometimes written with a dotless yaa ى called alif maqsura, as in عَلى (on), إِلى (to), مَتى (when), and sometimes with alif, as in أَبَدًا. The difference is not predictable by ear, so learn each frequent word with its spelling. The common ones are عَلى, إِلى, حَتّى, مَتى, مُسْتَشْفى. Another confusion is ى versus ي: with the dots it is the letter yaa, without them it is the alif maqsura. Egyptians often write final yaa without dots, but standard spelling keeps the difference.",
+     "In verbs, the plural ending -uu is written with a silent alif after the waw: كَتَبوا (they wrote), يَكْتُبوا (that they write). In nouns there is no such alif: أَبو. Some words are pronounced with a long aa but written without alif: هذا, ذلك, لكن, الله."
+    ]
+   },
+   {
+    "heading": "Joined words, lil and other small traps",
+    "paragraphs": [
+     "When لِـ (for, to) is added before a word with الـ, the alif of the article falls out and you write two lams together: لِلطالِبِ (for the student), لِلمَدْرَسَةِ. If the noun itself begins with lam, you get three: لِلَّيْلِ. Also, the combination of lam and alif is always written as لا, never ل ا. The phrase إِنْ شاءَ اللهُ is written as three separate words: إن شاء الله, not as one.",
+     "Last, the sun letters are written with الـ even though the l is not pronounced: الشَّمْس, not اشمس. And similar sounds cause confusion: ذ and ز, ض and ظ, س and ص, ت and ط, ق and ك. Check difficult words in a dictionary once, and write the correct spelling in your vocabulary list."
+    ]
+   },
+   {
+    "heading": "A self-check and practice",
+    "paragraphs": [
+     "Keep a small list called my spelling traps. Every time a teacher or a native friend corrects a word, add it. Once a week, dictate ten words from the list to yourself, write them, and check. Most learners find that the same five words cause most of their mistakes.",
+     "A teacher can read your writing and mark patterns in your mistakes, which is much more useful than correcting one word at a time. Book a free trial lesson with maktub and bring a page of your own writing."
+    ]
+   }
+  ]
+ },
+ "arabic-food-and-cooking-vocabulary": {
+  "title": "Food and cooking vocabulary in Arabic: from the market to the table",
+  "description": "The words you need to shop, cook and talk about food in Arabic, with Egyptian and Fusha differences and a few traps for beginners.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Food is one of the friendliest ways into a language. Everyone eats, everyone has opinions about it, and Arabic speakers love to talk about meals. Learn a small set of food words well and you can shop, cook with a friend, and take part in the long conversations that happen around any table."
+    ]
+   },
+   {
+    "heading": "Basic ingredients",
+    "paragraphs": [
+     "Start with the staples. خبز (khubz) is bread in Fusha, but in Egypt bread is عيش (3eesh), which literally means life. أرز (aruzz) is rice, and Egyptians say رز (ruzz). لحم (lahm) is meat, دجاج (dajaaj) is chicken, and in Egyptian Arabic you will hear فراخ (faraakh). سمك (samak) is fish, بيض (bayd) is eggs, جبن (jubn) is cheese, and Egyptians say جبنة (gibna).",
+     "For vegetables and fruit, خضار (khudaar) and فاكهة (faakiha) are the general words. Useful singular items are طماطم (tamaatim) tomatoes, بصل (basal) onion, ثوم (toom) garlic, بطاطس (baTaaTis) potatoes and ليمون (laymoon) lemon. A small trap: لبن (laban) means milk in Egypt but yogurt in the Levant, so check which one you are being offered."
+    ]
+   },
+   {
+    "heading": "In the kitchen",
+    "paragraphs": [
+     "The kitchen is مطبخ (maTbakh). Tools you will meet quickly: سكين (sikkiina) knife, ملعقة (mal3aqa) spoon, شوكة (shooka) fork, طبق (Tabaq) plate, كوب (koob) cup and حلة (Hilla) cooking pot. A frying pan is طاسة (Taasa) in Egyptian Arabic and مقلاة (miqlaah) in Fusha.",
+     "Fresh food is طازج (Taazig). If a shopkeeper tells you هذا طازج النهارده, he means it is fresh today. Learn also كيلو (keeloo) and نص كيلو (nuSS keeloo), half a kilo, because you will use them every time you buy anything by weight."
+    ]
+   },
+   {
+    "heading": "Cooking verbs",
+    "paragraphs": [
+     "Verbs make your Arabic come alive. يطبخ (yaTbukh) means to cook, يقلي (yaqli) to fry, يشوي (yashwi) to grill, يغلي (yaghli) to boil, يخبز (yakhbiz) to bake and يقطّع (yuqaTTi3) to chop. In Egyptian Arabic the present tense often starts with بـ: بيطبخ (biyiTbukh), he cooks, بتقلي (bitu2li), she fries.",
+     "A good first sentence is ببدأ بتقطيع البصل (babda2 bitaT3eeT il-basal), I start by chopping the onion. Link steps with وبعدين (wi ba3deen), and then, and the cooking talk begins."
+    ]
+   },
+   {
+    "heading": "Tastes and common mistakes",
+    "paragraphs": [
+     "Taste words are practical: حلو (Hilw) sweet or nice, مالح (maaliH) salty, حار (Haar) spicy or hot, مر (murr) bitter and لذيذ (laziiz) delicious. A common mistake is saying the food is hot when you mean spicy, or the reverse. Another is using حلو for everything, which is fine in Egypt but can confuse a Fusha listener, where جميل or لذيذ sounds more natural for food.",
+     "Learners also forget gender. A dish called وجبة (wagba) is feminine, so you say الوجبة لذيذة (il-wagba laziiza). And do not translate English phrases word for word: I am full is شبعان (shab3aan), not a phrase with the word full."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Pick one recipe you already know, such as rice with vegetables, and write its ingredients and five steps in Arabic. Say them aloud while you cook. Then record a thirty second voice note explaining it as if to a friend, and listen for words you hesitated on. Add those to your next list.",
+     "If you would like a teacher to listen to your recipe and correct it kindly, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-body-parts-and-health-vocabulary": {
+  "title": "Body parts and health words in Arabic you should know before you need them",
+  "description": "Learn the Arabic words for the body, pain and everyday health problems, with natural sentences and the mistakes learners often make.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Nobody plans to be ill abroad, but nearly everyone needs to say my head hurts or I need medicine at some point. Body vocabulary is also a gentle topic for beginners, because you can point at things, which makes it easy to practise with a teacher or a friend."
+    ]
+   },
+   {
+    "heading": "The body, from head to foot",
+    "paragraphs": [
+     "Start with رأس (ra's), the head, which Egyptians pronounce راس (raas). Be careful: دماغ (dimaagh) is the brain, not the head. Then عين (3ayn) eye, أذن (udhun) ear, أنف (anf) nose, فم (fam) mouth, سن (sinn) tooth and رقبة (ra2aba) neck. Moving down: ظهر (Zahr) back, بطن (baTn) stomach, يد (yad) hand, رجل (rigl) leg or foot and ركبة (rukba) knee.",
+     "Notice that many body parts that come in pairs, like eyes and hands, are feminine in Arabic. We say عيني (3eeni) my eye and عيونها (3iyoonha) her eyes. This matters later when you add adjectives, because the adjective must agree."
+    ]
+   },
+   {
+    "heading": "Saying where it hurts",
+    "paragraphs": [
+     "The simplest pattern in Egyptian Arabic is the body part plus the word وجعني (wag3ani) or بيوجعني (biyewga3ni): راسي بتوجعني (raasi bitewga3ni), my head hurts. A very common alternative is عندي ألم في (3andi alam fi): عندي ألم في ظهري (3andi alam fi Dahri), I have pain in my back. In Fusha you can say أشعر بألم في معدتي (ash3ur bi-alam fi ma3idati), I feel pain in my stomach.",
+     "Another everyday word is تعبان (ta3baan), tired or unwell, and for a woman تعبانة (ta3baana). It is used for both mild tiredness and being ill, so add detail: تعبان وعندي حرارة (ta3baan wi 3andi Haraara), I am unwell and have a fever."
+    ]
+   },
+   {
+    "heading": "Common health words",
+    "paragraphs": [
+     "Useful words include صداع (Sudaa3) headache, برد (bard) a cold, كحة (koHHa) cough, حرارة (Haraara) fever, دوخة (dooxa) dizziness and حساسية (Hassaasiyya) allergy. At the chemist you ask for دواء (dawaa2) or أدوية (adwiya), medicine, and the pharmacy is صيدلية (Saydaliyya).",
+     "Remember that صحة (SiHHa) means health and is also the word for cheers and bless you in some expressions. Egyptians say حمد لله على السلامة (Hamdillaah 3ala s-salaama) to someone recovering or returning from a trip, and ألف سلامة (alf salaama) to someone who is ill."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most frequent mistake is saying أنا مريض (ana mareeD) for every small problem. In many places, saying I am sick this way sounds serious, like a diagnosed illness. A cold or a mild stomach ache is better described with تعبان or with the specific body part. Another mistake is forgetting the pronoun ending, so learners say الرأس يوجع instead of راسي بتوجعني. Always attach my, your or his to the body part.",
+     "Learners also mix ع and ا in words like عين and أين. If you mispronounce, the doctor may hear where instead of eye, so practise the throaty ayn slowly with a teacher."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Touch each body part and say it with my: يدي، رجلي، راسي. Then add a feeling: يدي تعبانة. After that, write three short messages to a friend explaining a small ailment. Keep it light and real.",
+     "A teacher can role play a pharmacy visit with you in a free trial lesson at maktub, so these words are ready when you need them."
+    ]
+   }
+  ]
+ },
+ "arabic-clothes-and-shopping-vocabulary": {
+  "title": "Clothes in Arabic: vocabulary for the wardrobe, the market and the tailor",
+  "description": "Names of clothes, colours of fabric, sizes and the phrases to try something on, with traditional garments explained respectfully.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Talking about clothes opens doors: to shops, to compliments, and to conversations about different customs. Here is a practical set of words you can use in a market, at a tailor or when someone asks about what you are wearing."
+    ]
+   },
+   {
+    "heading": "Everyday clothing",
+    "paragraphs": [
+     "The general word for clothes is ملابس (malaabis) or, in Egyptian, هدوم (hudoom). A shirt is قميص (qamiiS), trousers are بنطلون (banTaloon), a dress is فستان (fustaan), a skirt is جيبة (gooba) in Egyptian and تنورة (tannuura) in Fusha. A jacket is جاكيت (jaakit), shoes are حذاء (hidhaa2) in Fusha and جزمة (gazma) in Egyptian, and a hat or cap is قبعة (qubba3a) or كاب (kaab).",
+     "Notice how many words are borrowed from French and English. In Egyptian you will hear بنطلون, جاكيت and تي شيرت (tee-shirt). This helps beginners, because you recognise them quickly, but check the pronunciation, since Arabic stress and vowels differ."
+    ]
+   },
+   {
+    "heading": "Traditional garments",
+    "paragraphs": [
+     "Across the Arab world you will meet traditional clothes, and it is respectful to learn their names. A long loose robe is جلابية (galaabiyya) in Egypt, ثوب (thawb) in the Gulf and دشداشة (dishdaasha) in some countries. The headscarf worn by many women is حجاب (Hijaab), and the Gulf men's headcloth is غترة (ghutra). In the Maghreb, the hooded robe is جلابة (jellaaba) or djellaba.",
+     "Different countries use the same word differently, so ask politely when you are unsure: ما اسم هذا؟ (ma ismu haadha?), what is this called? People are usually happy to explain their clothes."
+    ]
+   },
+   {
+    "heading": "In the shop and at the tailor",
+    "paragraphs": [
+     "Useful sentences: أريد أن أجرب هذا (uriid an ujarrib haadha), I want to try this. In Egyptian, عايز أجرب ده (3aayiz agarrab da). Where is the fitting room? فين أوضة القياس؟ (feen oodit il-qiyaas?). Ask for a size with مقاس (maqaas): عندكم مقاس أكبر؟ (3andukum maqaas akbar?), do you have a bigger size?",
+     "Adjectives help you describe what you want: ضيق (Dayyiq) tight, واسع (waasi3) loose, طويل (Tawiil) long, قصير (qaSiir) short, جديد (gadiid) new. A tailor is خياط (khayyaaT), and in Egypt the shop is often a ترزي (tarzi). You can say قصّر الكم (qaSSar il-kumm), shorten the sleeve."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A frequent mistake is using the masculine form for everything. Clothes words have their own grammatical gender: القميص جديد (il-qamiiS gadiid), the shirt is new, and الفستان جديد is also correct because فستان is grammatically masculine even though women wear it. The word for clothes in general takes a feminine singular adjective: الملابس جديدة (il-malaabis gadiida). Learners also forget that بنطلون is one item, so one pair of trousers is بنطلون, not two.",
+     "Another trap is commenting too freely on what other people wear. A simple compliment such as الفستان جميل (il-fustaan gamiil), the dress is beautiful, is safe and kind, while remarks about modesty or religion are best left alone."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Look at what you are wearing and write six sentences: لابس قميص أزرق (laabis qamiiS azraq), I am wearing a blue shirt. Add a colour and an adjective each time. Then imagine a shop and ask for another size and a different colour.",
+     "If you want to try this out loud with a teacher, a free trial lesson with maktub is a friendly place to begin."
+    ]
+   }
+  ]
+ },
+ "arabic-house-and-furniture-vocabulary": {
+  "title": "Home vocabulary in Arabic: rooms, furniture and renting a flat",
+  "description": "Learn the Arabic words for rooms, furniture and household problems, so you can describe your home and deal with a landlord.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The house is where you spend your day, so house vocabulary is some of the most useful you will learn. It also helps if you live in an Arabic speaking country and need to explain a problem to a landlord or neighbour."
+    ]
+   },
+   {
+    "heading": "Rooms and parts of the home",
+    "paragraphs": [
+     "The house is بيت (bayt), the apartment is شقة (shaqqa) and the building is عمارة (3imaara) in Egyptian or مبنى (mabna) in Fusha. A room is غرفة (ghurfa) in Fusha and أوضة (ooDa) in Egyptian. Then: غرفة النوم (ghurfat in-noom) bedroom, غرفة المعيشة (ghurfat il-ma3iisha) living room, المطبخ (il-maTbakh) kitchen, الحمام (il-Hammaam) bathroom, البلكونة (il-balakoona) balcony and السطح (is-saTH) roof.",
+     "Many Egyptians live in apartment buildings, so you will also hear the floor words: الدور الأول (id-door il-awwal), first floor, and الأسانسير (il-asansayr), the lift."
+    ]
+   },
+   {
+    "heading": "Furniture and objects",
+    "paragraphs": [
+     "Common furniture words: سرير (sariir) bed, كرسي (kursi) chair, طاولة (Taawila) or ترابيزة (tarabeeza) table, أريكة (areeka) or كنبة (kanaba) sofa, خزانة (khizaana) wardrobe or cupboard, مكتب (maktab) desk, ستارة (sitaara) curtain and سجادة (siggaada) carpet.",
+     "Appliances: ثلاجة (tallaaga) fridge, غسالة (ghassaala) washing machine, مكيف (mukayyif) air conditioner, مروحة (marwaHa) fan and سخان (sakhkhaan) water heater. The last one is worth remembering when you rent a flat."
+    ]
+   },
+   {
+    "heading": "Talking to a landlord",
+    "paragraphs": [
+     "Describe problems simply. The pattern is المشكلة (il-mushkila), the problem, plus a short description. المياه مقطوعة (il-miyaah ma2tooa3a), the water is cut off. التكييف لا يعمل (at-takyiif laa ya3mal), the air conditioner does not work. In Egyptian, الكهربا قطعت (il-kahraba 2aT3it), the electricity is out.",
+     "Polite requests help: ممكن تصلح ده؟ (mumkin tiSalla7 da?), could you fix this? And asking about the contract: الإيجار شهري؟ (il-iigaar shahri?), is the rent monthly? Both are enough to start a useful conversation."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A very common mistake is confusing شقة and غرفة, because in English one might say a room in a flat for either. Keep them apart: a شقة contains several غرف. Another mistake is forgetting the word for flat is feminine, so you say الشقة كبيرة (ish-shaqqa kibiira), the flat is big, with a feminine adjective.",
+     "Learners often say أنا في بيتي when they mean at home, and that is fine, but in Egyptian people more often say في البيت (fil-bayt). Remember too that بيت also means a line of poetry, so do not be surprised by context in literature. If you rent, also learn الإيجار (il-iigaar), the rent, and مفتاح (miftaaH), the key: ممكن نسخة تانية من المفتاح؟ (mumkin nuskha tanya min il-miftaaH?), could I have a second copy of the key? Neighbours are جيران (giiraan), and greeting them on the stairs with صباح الخير is the best start to a good relationship."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Walk through your home and name five things in each room, saying their gender: الكرسي (masculine), الطاولة (feminine). Then describe your room in four sentences. Finally, record a call to an imaginary landlord about one problem.",
+     "If you would like to role play a flat visit with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-workplace-and-office-vocabulary": {
+  "title": "Office and workplace Arabic: words for jobs, meetings and daily tasks",
+  "description": "Useful Arabic vocabulary for the office: job titles, meetings, deadlines and polite phrases to use with colleagues and managers.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "If you work with Arabic speaking colleagues, you do not need perfect grammar to be useful. You need the right fifty words and a polite tone. This guide gives you a working office vocabulary, with Egyptian and Fusha forms side by side."
+    ]
+   },
+   {
+    "heading": "Jobs and places",
+    "paragraphs": [
+     "The office is مكتب (maktab) and the company is شركة (sharika). A manager is مدير (mudiir), and a female manager is مديرة (mudiira). A colleague is زميل (zamiil) or زميلة (zamiila), an employee is موظف (muwaZZaf) and a client is عميل (3amiil). The department is قسم (qism), and the meeting room is قاعة الاجتماعات (qaa3at al-igtimaa3aat) or أوضة الاجتماعات (oodit il-igtimaa3aat) in Egyptian.",
+     "Notice the feminine endings. In Arabic the job title changes with the person: مهندس (muhandis) and مهندسة (muhandisa), محاسب (muHaasib) and محاسبة (muHaasiba) accountant. Using the correct form is a small sign of respect."
+    ]
+   },
+   {
+    "heading": "Daily tasks",
+    "paragraphs": [
+     "Common verbs: يكتب (yaktub) to write, يرسل (yursil) to send, يتصل (yattaSil) to call, يجتمع (yagtami3) to meet, يراجع (yuraaji3) to review and ينجز (yungiz) to complete. In Egyptian, بيبعت (biyib3at) is send and بيراجع (biyiraagi3) is review. A report is تقرير (taqriir), an email is إيميل (imeel) or بريد إلكتروني (bariid iliktrooni) in Fusha, a file is ملف (malaff), and a deadline is موعد نهائي (maw3id nihaa2i) or ديدلاين (deedlayn) in speech.",
+     "A typical sentence: أرسلت لك التقرير أمس (arsaltu laka t-taqriir ams), I sent you the report yesterday. In Egyptian: بعتلك التقرير إمبارح (ba3atlak it-taqriir imbaariH)."
+    ]
+   },
+   {
+    "heading": "Polite workplace phrases",
+    "paragraphs": [
+     "Politeness carries a lot of weight. Start with صباح الخير (SabaaH il-khayr) and ask about the person before work: عامل إيه؟ (3aamil eeh?). For requests, use ممكن (mumkin), possible: ممكن تبعتلي الملف؟ (mumkin tiba3atli l-malaff?), could you send me the file? When you agree, say تمام (tamaam) or حاضر (Haadir), meaning at once.",
+     "To say you will do something, use إن شاء الله (in shaa2 allaah) naturally, but know that its meaning depends on context. It often just means I will try, while a clear commitment is usually stated with the time: هبعته الساعة تلاتة (habba3tu is-saa3a talaata), I will send it at three."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "Learners often mix يوم العمل and عمل. عمل is work or a job, but a working day is يوم عمل. Another mistake is forgetting that you address a male manager as أستاذ (ustaaz) in Egypt and a woman as أستاذة (ustaaza), and doctors, engineers and others by their titles: دكتور (duktoor), مهندس (muhandis). Skipping the title can sound abrupt.",
+     "English speakers also reach for a verb meaning is. In Arabic you can simply say الاجتماع الساعة عشرة (il-igtimaa3 is-saa3a 3ashra), the meeting is at ten, without any verb."
+    ]
+   },
+   {
+    "heading": "A short practice",
+    "paragraphs": [
+     "Write a three line email in Arabic to a colleague: greeting, request and thanks. Example: صباح الخير، ممكن تبعتلي التقرير؟ شكرا. Then read it aloud. Next week, add one meeting phrase.",
+     "If you work in an Arabic speaking team and want a teacher to correct your real messages, ask for a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-school-and-university-vocabulary": {
+  "title": "School and university words in Arabic for students and parents",
+  "description": "Arabic vocabulary for classes, exams, homework and campus life, with notes on the Egyptian school system words you will hear.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Students, parents and anyone who plans to study in an Arab country will meet the same set of words again and again. Learning them early makes enrolment, class and campus life much less confusing."
+    ]
+   },
+   {
+    "heading": "School words",
+    "paragraphs": [
+     "School is مدرسة (madrasa). A teacher is معلم (mu3allim) and a female teacher معلمة (mu3allima); in Egypt people say مدرس (mudarris) and مدرسة. A student is طالب (Taalib) and a female student طالبة (Taaliba). Class is فصل (faSl), the classroom is also فصل in Egypt, and the lesson is درس (dars). Homework is واجب (waagib) and an exam is امتحان (imtiHaan) or اختبار (ikhtibaar) in Fusha.",
+     "Subjects: رياضيات (riyaaDiyyaat) maths, علوم (3uluum) science, تاريخ (taariikh) history, جغرافيا (jughraafya) geography, لغة إنجليزية (lugha ingliiziyya) English and تربية دينية (tarbiya diiniyya) religious education."
+    ]
+   },
+   {
+    "heading": "University life",
+    "paragraphs": [
+     "University is جامعة (gaami3a) and a faculty is كلية (kulliyya): كلية الطب (kulliyyat iT-Tibb), the faculty of medicine. A professor is أستاذ (ustaaz) or دكتور (duktoor), and a lecture is محاضرة (muHaaDra). A degree is شهادة (shahaada), and a bachelor's degree is بكالوريوس (bakaaloryoos) or ليسانس (liisaans) in Egypt, depending on the field. Master's is ماجستير (maagistiir) and doctorate دكتوراه (duktooraah).",
+     "Student words you will hear on campus: تسجيل (tasgiil) registration, جدول (gadwal) timetable, مصروفات (maSruufaat) fees and سكن الطلبة (sakan iT-Talaba) student housing."
+    ]
+   },
+   {
+    "heading": "Phrases for class",
+    "paragraphs": [
+     "Learn to speak up. ممكن أسأل؟ (mumkin as2al?), may I ask? ما فهمتش (ma fihmtish), I did not understand. ممكن تعيد؟ (mumkin ti3iid?), could you repeat? ما معنى هذه الكلمة؟ (maa ma3na haadhihi l-kalima?), what does this word mean?",
+     "In Egyptian classrooms, you will often hear يلا (yalla), come on, and حاضر. When the teacher calls your name, say حاضر or أيوه (aywa), here or yes. Learning these makes you feel part of the room. Parents also need a few words: ولي الأمر (waliyy il-amr), the guardian, اجتماع أولياء الأمور (igtimaa3 awliyaa2 il-umuur), parents' meeting, and شهادة (shahaada) for the report or certificate. If you can say ابني في الصف الثالث (ibni fiS-Saff it-taalit), my son is in the third grade, you can already join the conversation at the school gate."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A very common mistake is using مدرسة for university, since in English school can be vague. In Arabic, مدرسة is for pupils from primary to secondary, and جامعة is for university. Another mistake is mixing معلم and أستاذ. In Egypt, تقول أستاذ to show respect to any adult male teacher, even at school.",
+     "Learners also say أدرس في الجامعة for I study at the university, and that is right, but they often forget the preposition and say أدرس الجامعة. Use في or في كلية: أدرس في كلية الهندسة, I study at the engineering faculty."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Describe your own week as a student: عندي محاضرة يوم الأحد (3andi muHaaDra yoom il-aHad), I have a lecture on Sunday. Write five lines with different days and subjects. Say them aloud, then change one detail each time.",
+     "A free trial lesson with maktub is a calm place to practise asking questions in a class setting before you do it for real."
+    ]
+   }
+  ]
+ },
+ "arabic-weather-and-seasons-vocabulary": {
+  "title": "Weather and seasons in Arabic: talking about the sky and the heat",
+  "description": "Words for weather, temperature and seasons in Arabic, with Egyptian phrases and tips for small talk that actually works.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Weather is the classic small talk topic in every language, and Arabic is no exception. In many Arab countries it is also a surprisingly rich topic, because summers are very hot and winters can be cold, wet or even snowy in the mountains."
+    ]
+   },
+   {
+    "heading": "The seasons and the sky",
+    "paragraphs": [
+     "The four seasons are الصيف (aS-Sayf) summer, الشتاء (ish-shitaa) winter, الربيع (ir-rabii3) spring and الخريف (il-khariif) autumn. In Egypt many people talk mainly about the hot months and the cooler ones. The weather is الجو (il-gaw) in Egyptian and الطقس (aT-Taqs) in Fusha.",
+     "The sky and the elements: سماء (samaa2) sky, شمس (shams) sun, قمر (qamar) moon, سحابة (saHaaba) cloud, مطر (maTar) rain, ريح (riiH) wind and ثلج (thalg) snow. A sandstorm is عاصفة رملية (3aaSifa ramliyya), and the dust in the air is غبار (ghubaar)."
+    ]
+   },
+   {
+    "heading": "Describing the day",
+    "paragraphs": [
+     "The most useful sentences are short. الجو حر (il-gaw Harr), it is hot. الجو بارد (il-gaw baarid), it is cold. الجو جميل النهارده (il-gaw gamiil inn-nahaarda), the weather is nice today. In Fusha you say الطقس حار اليوم (aT-Taqs Haarr al-yawm). To say it is raining, Egyptians say الدنيا بتمطر (id-dunya bitmaTTar), and in Fusha you say تمطر السماء (tumTir as-samaa2).",
+     "Temperature comes with درجة (daraga), degree: الحرارة ثلاثين درجة (il-Haraara talaatiin daraga), the temperature is thirty degrees. Humidity is الرطوبة (ir-ruTuuba), a word that becomes very real in the Egyptian coast in summer."
+    ]
+   },
+   {
+    "heading": "Small talk that works",
+    "paragraphs": [
+     "People enjoy a short exchange. One says الجو حر أوي النهارده! (il-gaw Harr awi inn-nahaarda), it is very hot today. The other answers ربنا يستر (rabbina yistur), may God protect us, or يا رب يعدي الصيف (ya rabb ya3di S-Sayf), let us hope the summer passes. People often say الدنيا حر (id-dunya Harr) too, using الدنيا for the world around us.",
+     "If it is cold, you can say الجو برد (il-gaw bard). You can add الدنيا برد أوي (id-dunya bard awi), it is very cold. Short, natural phrases like these sound far better than long textbook sentences."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most common mistake is saying أنا حار (ana Haarr) for I am hot. This means I am spicy or even something else. Instead, say أنا حران (ana Harraan), and for a woman أنا حرانة (ana Harraana). Another mistake is saying البرد for both cold weather and a cold illness: برد (bard) works for both, but context matters, so say عندي برد (3andi bard), I have a cold.",
+     "A third problem is the word الجو. It is masculine, so the adjective stays masculine: الجو جميل. Learners also forget that الدنيا is feminine: الدنيا حلوة (id-dunya Hilwa)."
+    ]
+   },
+   {
+    "heading": "Practice",
+    "paragraphs": [
+     "Every morning, look out of the window and write one sentence: الجو حر. Then add a second: وأنا لابس قميص خفيف. After a week you will have seven days of real vocabulary. Add a question to a friend: الجو عندك إيه؟ (il-gaw 3andak eeh?), how is the weather there?",
+     "If you would like a teacher to practise small talk with you, a free trial lesson at maktub is a nice place to start."
+    ]
+   }
+  ]
+ },
+ "arabic-animals-and-nature-vocabulary": {
+  "title": "Animals and nature in Arabic: words, sounds and sayings",
+  "description": "Learn Arabic names for common animals, plants and landscapes, plus animal expressions that show up in everyday speech.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Animals and nature words are among the first ones children learn, and they are great for adults too: they are concrete, easy to picture and full of colourful expressions. They also show you how Arabic speakers see the world around them."
+    ]
+   },
+   {
+    "heading": "Common animals",
+    "paragraphs": [
+     "Start with the animals you will see or hear about. قطة (qiTTa) cat, كلب (kalb) dog, حصان (HiSaan) horse, جمل (gamal) camel, حمار (Himaar) donkey, بقرة (baqara) cow, خروف (kharuuf) sheep, عصفور (3uSfuur) bird, سمكة (samaka) fish and أسد (asad) lion. In rural Egypt you will also hear جاموسة (gaamuusa), water buffalo.",
+     "Remember that animal names have gender: قطة is feminine and قط (qiTT) is a male cat. Most animal nouns have a masculine and a feminine form like this, and Arabic often uses the feminine ending ـة to make the female."
+    ]
+   },
+   {
+    "heading": "Nature and landscape",
+    "paragraphs": [
+     "Landscape words: صحراء (SaHraa2) desert, جبل (gabal) mountain, نهر (nahr) river, بحر (baHr) sea, شاطئ (shaaTi2) beach, واحة (waaHa) oasis, شجرة (shagara) tree, زهرة (zahra) flower and عشب (3ushb) grass. In Egypt the Nile is النيل (in-niil) and the traditional sailing boat on it is فلوكة (falooka), the felucca.",
+     "Remember that rivers and seas are masculine in Arabic, while trees and flowers are feminine. This matters when you describe them: النهر طويل (an-nahr Tawiil), the river is long, الشجرة كبيرة (ish-shagara kibiira), the tree is big."
+    ]
+   },
+   {
+    "heading": "Animals in everyday sayings",
+    "paragraphs": [
+     "Arabic uses animals in expressions. جمل (gamal) is a camel, and the idea of patience is linked with it: الصبر جميل (iS-Sabr gamiil), patience is beautiful. Egyptians may say يا حمار (ya Himaar), you donkey, as a joke or scolding between close friends, but it is an insult to anyone else, so as a learner it is best only to recognise it.",
+     "A kinder phrase is عصفورة صغيرة (3uSfuura Sughayyara), a little bird, used affectionately. When you hear an animal word in conversation and it does not seem to fit, ask: ده بيقصد إيه؟ (da biyi2Sud eeh?), what does he mean? Many are figures of speech, not facts about animals."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A frequent mistake is mixing ع and غ, or ح and خ, in animal and nature words. For example, خروف (kharuuf), sheep, is not حروف (Huruuf), letters, and غزال (ghazaal), gazelle, is not the same as عزال. Listen for the throat sounds carefully and ask a teacher to repeat them.",
+     "Another mistake is forgetting that many animal names have a collective plural, like سمك (samak), fish, which is used for fish in general, and سمكة (samaka) for one fish. Learners sometimes try to invent a plural such as سموك, but the ordinary word is enough. Say اشتريت سمك (ishtareet samak), I bought fish."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Take a walk or look at photos, and name ten animals or natural things in Arabic. Add a verb: القطة تنام (il-qiTTa tanaam), the cat sleeps. Then write a six line description of a place you love, such as a beach or a mountain village.",
+     "If you want a teacher to make this lively with pictures and conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-airport-train-and-transport-vocabulary": {
+  "title": "Travel words in Arabic: airports, trains, buses and tickets",
+  "description": "The vocabulary you need to move between cities in an Arabic speaking country: airport, train, bus, ticket and delay phrases.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Travel Arabic is different from asking the way in a street. It is the language of counters, announcements and tickets, and it is full of short fixed phrases. Learn them once and you will use them every trip."
+    ]
+   },
+   {
+    "heading": "At the airport",
+    "paragraphs": [
+     "The airport is مطار (maTaar) and the plane is طائرة (Taa2ira) or طيارة (Tayyaara) in Egyptian. A flight is رحلة (riHla), a ticket is تذكرة (tazkara), a passport is جواز سفر (gawaaz safar), luggage is شنطة (shanTa) or حقيبة (Haqiiba) in Fusha, and a boarding gate is بوابة (bawwaaba). Departures is المغادرة (al-mughaadara) and arrivals is الوصول (al-wuSuul).",
+     "Useful questions: فين بوابة الرحلة؟ (feen bawwabit ir-riHla?), where is the gate? الرحلة متأخرة؟ (ir-riHla mit2akhkhara?), is the flight delayed? Passport control is مراقبة الجوازات (muraaqabat il-gawaazaat), and customs is الجمارك (il-gamaarik)."
+    ]
+   },
+   {
+    "heading": "Trains and buses",
+    "paragraphs": [
+     "The train is قطار (qiTaar) and the station is محطة (maHaTTa). In Egypt, the famous train line along the Nile connects Cairo, Luxor and Aswan. Ask: القطر رايح أسوان؟ (il-2aTr raayiH aswaan?), is the train going to Aswan? The bus is أتوبيس (utubiis) in Egyptian and حافلة (Haafila) in Fusha, and a minibus is ميكروباص (mikrobaas).",
+     "Tickets and classes: تذكرة ذهاب (tazkarit dahaab) a one way ticket, ذهاب وعودة (dahaab wi 3awda) return, درجة أولى (daraga uula) first class. Ask the price: بكام التذكرة؟ (bikaam it-tazkara?)."
+    ]
+   },
+   {
+    "heading": "Problems and delays",
+    "paragraphs": [
+     "Delays are part of travel, so learn the words. تأخير (ta2khiir) is delay, ملغاة (mulghaa) is cancelled, and ضاعت شنطتي (Daa3it shanTiti) is my bag is lost. To ask for help: ممكن تساعدني؟ (mumkin tisaa3idni?), could you help me? And to say something calmly: أنا محتاج أغير الحجز (ana miHtaag aghayyar il-Hagz), I need to change my booking.",
+     "A useful phrase for being patient is معلش (ma3lish), never mind or sorry, which Egyptians use for delays and small problems. It softens the situation and keeps the tone friendly."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A frequent mistake is asking is this the train to Cairo with a verb for is. Instead, say ده قطر القاهرة؟ (da 2aTr il-qaahira?), or just الرحلة دي للقاهرة؟ Another mistake is mixing ticket words. تذكرة is a ticket for travel, while حجز is a booking or reservation, and a seat is مقعد (maq3ad). If you say أريد حجز you will be understood, but add what you want.",
+     "Learners also forget to ask about the platform: أي رصيف؟ (ayy raSiif?), which platform? Also, remember that dialect words for luggage and tickets can differ from country to country, so ask kindly if a word is new to you."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write a short dialogue at a counter, with three lines for you and three for the clerk: where, when, how much. Say both parts out loud. Then look at a real timetable and read the Arabic names of cities.",
+     "A role play with a teacher in a free trial lesson at maktub is a very effective way to practise this before a trip."
+    ]
+   }
+  ]
+ },
+ "arabic-banks-and-money-vocabulary": {
+  "title": "Banks and money in Arabic: words for cash, cards, prices and paperwork",
+  "description": "Learn the Arabic words you need at the bank, at an ATM and when paying, including how people say prices in Egyptian Arabic.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Money vocabulary is practical from day one: you need it to pay for a taxi, to open an account, or to understand what something costs. This guide covers the basic words and the usual traps."
+    ]
+   },
+   {
+    "heading": "Money and payment words",
+    "paragraphs": [
+     "Money is فلوس (fuluus) in Egyptian and مال (maal) or نقود (nuquud) in Fusha. Cash is كاش (kaash) or نقدا (naqdan). A card is كارت (kaart) or بطاقة (biTaaqa), a bank is بنك (bank) or مصرف (maSraf) in Fusha, and an ATM is ماكينة الصرف (makiinit iS-Sarf) or ATM in speech. The currency in Egypt is الجنيه (il-guneeh), pounds, and small change is فكة (fakka).",
+     "Everyday questions: ممكن أدفع بالكارت؟ (mumkin adfa3 bil-kaart?), can I pay by card? عندك فكة؟ (3andak fakka?), do you have change? And the answer is often مفيش فكة (mafeesh fakka), no change, which is a very common situation."
+    ]
+   },
+   {
+    "heading": "Saying prices",
+    "paragraphs": [
+     "Prices use بـ (bi) or بكام (bikaam), how much. It is common to say الكيلو بخمسين جنيه (il-keeloo bi-khamsiin guneeh), fifty pounds a kilo. In Fusha you say كم يكلف هذا؟ (kam yukallif haadha?), how much does this cost?",
+     "You will often meet price words like غالي (ghaali), expensive, رخيص (rakhiiS), cheap, and تمن (taman), price, which is the Egyptian pronunciation of ثمن. A fair price is سعر معقول (si3r ma3quul). Numbers are essential here, so practise them out loud. In Egypt, small prices are often said in a short way, for example خمسة جنيه (khamsa guneeh) for five pounds, and many people drop the word for pound in speech and just say the number."
+    ]
+   },
+   {
+    "heading": "At the bank",
+    "paragraphs": [
+     "The bank vocabulary includes حساب (Hisaab), account, فتح حساب (fataH Hisaab), to open an account, تحويل (taHwiil), transfer, إيداع (iidaa3), deposit, سحب (saHb), withdrawal and رصيد (raSiid), balance. A loan is قرض (qarD) and interest is فائدة (faa2ida).",
+     "Interest has religious significance for many Muslims, so some banks offer Islamic banking products. Learn the neutral phrase البنك الإسلامي (al-bank il-islaami) and listen to how staff describe what they offer, without judging. For personal documents, you will need بطاقة الهوية (biTaaqit il-huwiyya) or جواز السفر (gawaaz is-safar), the passport."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most frequent mistake is mixing مال and فلوس. Both are correct, but مال is formal and فلوس is the everyday word in Egypt. Another mistake is the word order of the question. Learners say بكام هذا, but Egyptians say ده بكام؟ (da bikaam?), putting how much at the end.",
+     "Also, avoid assuming that a bank clerk speaks English. Learn four sentences: I want to open an account, I want to withdraw, I want to transfer money, and where is the ATM. That small set solves most banking problems."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Make a price list of five things you buy each week and say the prices aloud in Arabic. Then write a dialogue at a bank desk. Use your own real needs.",
+     "If you want to practise with someone patient, book a free trial lesson with maktub, and ask for a banking role play."
+    ]
+   }
+  ]
+ },
+ "mosque-and-religious-vocabulary-for-learners": {
+  "title": "Mosque and religious vocabulary: respectful words for learners",
+  "description": "Common Arabic words about the mosque, prayer and religious life, explained factually so visitors and learners can speak respectfully.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Religion is part of daily life for many Arabic speakers, and religious words appear in everyday conversation, in street signs and in the media. This article explains the common ones neutrally, so a learner of any background can understand them and use them respectfully."
+    ]
+   },
+   {
+    "heading": "Places and times of prayer",
+    "paragraphs": [
+     "The mosque is مسجد (masjid) and in Egypt also جامع (gaami3). Muslims pray five times a day: الفجر (al-fagr), dawn, الظهر (aZ-Zuhr), noon, العصر (al-3aSr), afternoon, المغرب (al-maghrib), sunset and العشاء (al-3ishaa2), night. The call to prayer is الأذان (al-adhaan) and the person who calls it is المؤذن (al-mu2adhdhin).",
+     "Friday is يوم الجمعة (yoom il-gum3a) and the Friday prayer is صلاة الجمعة (Salaat al-gum3a), with a sermon called الخطبة (al-khuTba). Many shops and offices change their hours on Friday, so this is practical vocabulary too."
+    ]
+   },
+   {
+    "heading": "Words you will hear",
+    "paragraphs": [
+     "Some words appear in everyday talk. صلاة (Salaa) is prayer, وضوء (wuDoo2) is the washing before prayer, صيام (Siyaam) is fasting, زكاة (zakaa) is charity and حج (Hajj) is the pilgrimage to Mecca. The Quran is القرآن (al-qur2aan), and a short religious reminder or lesson is درس (dars). Mecca is مكة (makka) and Medina is المدينة (al-madiina).",
+     "In ordinary speech, people say الحمد لله (al-Hamdu lillaah), praise God, to answer how are you, and بسم الله (bismillaah), in the name of God, before eating or starting something. You will hear إن شاء الله (in shaa2 allaah) and ما شاء الله (maa shaa2 allaah) all the time. These are cultural phrases for many people, said in a warm way."
+    ]
+   },
+   {
+    "heading": "Visiting a mosque respectfully",
+    "paragraphs": [
+     "If you are a visitor, ask first whether non Muslims may enter at that time, because rules vary. Dress modestly, covering shoulders and knees, and many women cover their hair when entering. Take off your shoes at the entrance and carry them with you or leave them on the shelf. Avoid visiting at prayer times unless you are invited, and speak quietly.",
+     "A polite question to a guard is: ممكن أدخل؟ (mumkin adkhul?), may I enter? And to thank them, شكرا جزيلا (shukran gaziilan), thank you very much. If someone offers to show you around, accept with thanks and listen."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A common mistake is using religious phrases without feeling for their meaning. Do not say إن شاء الله as a way to avoid a commitment, because people may find it rude. Another mistake is confusing جامع and جامعة (university): they are written with the same root, but جامع is a mosque and جامعة is a university, so check the ending. Learners also say Allah in the English way and forget the throaty ع or ح sounds in words such as الحمد.",
+     "Be careful not to joke about sacred things, and ask your teacher when you are unsure whether a phrase fits a situation. Religious vocabulary also appears among Christian communities in the Arab world, with words like كنيسة (kaniisa), church, and أحد (aHad), Sunday, so avoid assuming that every Arabic speaker is Muslim."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Make a card for each prayer time and a card for each expression above. Learn five of them each week. Listen to the call to prayer as an audio exercise, noticing the sounds, and try to repeat one word clearly.",
+     "If you wish to learn more in a respectful way, a free trial lesson with maktub is a good place to ask questions."
+    ]
+   }
+  ]
+ },
+ "eid-celebrations-and-traditions-in-arabic": {
+  "title": "Eid in the Arab world: greetings, traditions and the words around them",
+  "description": "What people say and do at Eid al-Fitr and Eid al-Adha, with greetings, family customs and vocabulary for learners.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "There are two main Eids in the Muslim calendar, and both are happy family occasions. If you are learning Arabic, Eid is a perfect moment to use real phrases, because everyone around you will be greeting each other."
+    ]
+   },
+   {
+    "heading": "The two Eids",
+    "paragraphs": [
+     "عيد الفطر (3iid il-fiTr) comes after the month of Ramadan and celebrates the end of fasting. عيد الأضحى (3iid il-aDHa) comes later in the year, during the pilgrimage season, and is also called العيد الكبير (il-3iid il-kibiir) in Egypt. Dates follow the Hijri calendar, so they move earlier each year compared with the Gregorian calendar.",
+     "On the day, many people go to the Eid prayer in the morning, then visit family. Children often receive money, called عيدية (3iidiyya), which is one of the most loved parts of the day."
+    ]
+   },
+   {
+    "heading": "Greetings you can use",
+    "paragraphs": [
+     "The classic greeting is عيد مبارك (3iid mubaarak), a blessed Eid. People answer وأنتم بخير (wa antum bikhayr), and you too. A very common Egyptian wish is كل سنة وأنت طيب (kull sana wi inta Tayyib), may every year find you well. For a woman, say وأنتِ طيبة (wi inti Tayyiba).",
+     "Another common phrase is تقبل الله طاعتكم (taqabbala allaahu Taa3atakum), may God accept your devotion, said especially after Ramadan. Many people also send message cards, so these phrases are good to recognise in writing."
+    ]
+   },
+   {
+    "heading": "Food and family",
+    "paragraphs": [
+     "Eid is a time for visiting, and the food is part of that. After Ramadan, people eat sweets such as كحك العيد (kaHk il-3iid), Eid biscuits in Egypt, filled with dates or nuts, and many families make them together. At Eid al-Adha many families share meat, and some give a portion to neighbours and those in need.",
+     "Visiting is called زيارة (ziyaara) and a guest is ضيف (Dayf). When you arrive, greet the elders first, then the rest, and bring a small gift such as sweets. Learn to say كل عام وأنتم بخير (kull 3aam wa antum bikhayr), every year and you are well, which is used in many Arab countries."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "Learners often say عيد سعيد (3iid sa3iid) and are understood, and it is also used, but عيد مبارك is the more traditional form. Another mistake is replying with only شكرا when someone greets you. Prefer a return greeting, such as وأنتم بخير. A third mistake is assuming that Eid means the same as Christmas. For many families it combines prayer, visits and generosity, so ask questions and listen.",
+     "Dates can differ slightly from one country to another, because they depend on moon sighting. Do not assume a day without checking, and be flexible if your friends start on a different day."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write five short Eid messages to different people: a friend, a teacher, an older neighbour, a colleague and a child. Change the wording for each. Say them aloud and check the pronunciation of ع and ك.",
+     "A free trial lesson with maktub is a nice time to practise these greetings with a teacher."
+    ]
+   }
+  ]
+ },
+ "ramadan-traditions-and-daily-life": {
+  "title": "Ramadan traditions: what the month looks like and the words around it",
+  "description": "How Ramadan shapes daily life in Arabic speaking countries, with vocabulary for suhoor, iftar, lanterns and evening visits.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Ramadan is the ninth month of the Islamic calendar, when Muslims fast from dawn to sunset. For a learner living in or visiting an Arab country, it changes the rhythm of the whole day, and it brings a lot of vocabulary you will hear around you. This article is a simple, respectful introduction."
+    ]
+   },
+   {
+    "heading": "The rhythm of the day",
+    "paragraphs": [
+     "The pre-dawn meal is سحور (suHuur) and the meal that breaks the fast at sunset is إفطار (ifTaar). The call to prayer at sunset tells people it is time, and many families wait for it together. In big cities, shops open late, working hours are shorter and the evenings are lively.",
+     "A common question is صايم؟ (Saayim?), are you fasting? Answer with a simple نعم (na3am) or أيوه (aywa). If you are not fasting, you do not need to explain. It is polite to avoid eating or drinking in front of people who are fasting, if you can."
+    ]
+   },
+   {
+    "heading": "Traditions you will notice",
+    "paragraphs": [
+     "In Egypt, the فانوس (fanuus) lantern is the symbol of Ramadan. Children carry them, shops hang them and streets are decorated. Another tradition is المسحراتي (il-musaHHaraati), a person who walks through the streets before dawn calling people to wake for suhoor, though in many places this is now more of a cultural memory than a daily practice.",
+     "Charity is a big part of the month. You may see موائد الرحمن (mawaa2id ir-raHmaan), tables of mercy, where free iftar meals are offered to anyone. Families also prepare special foods and sweets such as قطايف (qaTaayif) and كنافة (kunaafa), and drinks like قمر الدين (qamar id-diin), an apricot drink."
+    ]
+   },
+   {
+    "heading": "Greetings and phrases",
+    "paragraphs": [
+     "The main greeting is رمضان كريم (ramaDaan kariim), generous Ramadan. The usual answer is الله أكرم (allaahu akram), God is more generous. Another is رمضان مبارك (ramaDaan mubaarak), a blessed Ramadan. When people sit down to eat, you can say بالهنا والشفا (bil-hana wish-shifa), enjoy and be healthy.",
+     "A useful phrase for invitations is أنت معزوم على الإفطار (inta ma3zuum 3ala l-ifTaar), you are invited to iftar. Accept warmly with الله يكرمك (allaah yikrimak), may God be generous to you. If you cannot go, say it kindly and with thanks."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A frequent mistake is saying عيد مبارك during Ramadan. That greeting belongs to Eid, not to the month. Another is asking someone who is fasting why they do not eat. Instead, ask something open, such as كيف يومك؟ (kayfa yawmuk?), how was your day? Learners also forget that business hours change, and may arrive at offices that are closed or open late.",
+     "Another small mistake is to assume that everyone in an Arab country fasts. Many Christians and people of other faiths live there, so be sensitive, and ask politely before assuming."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write a short message inviting a friend to iftar, and another accepting an invitation. Use رمضان كريم at the start and thank them at the end. Read aloud and check your pronunciation of الإفطار and السحور.",
+     "If you want a teacher to guide you with a real conversation, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-wedding-and-family-occasions-vocabulary": {
+  "title": "Weddings and family occasions in Arabic: what to say and when",
+  "description": "The phrases and words you need for weddings, births, graduations and also for sad moments, so you know what to say.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Family occasions are where Arabic speakers show how much they care, and where a few well chosen phrases make a big difference. If you are invited to a wedding or to a home after a loss, knowing what to say will help you feel at ease."
+    ]
+   },
+   {
+    "heading": "Weddings",
+    "paragraphs": [
+     "A wedding is زواج (zawaag) or in speech فرح (faraH), a word that also means joy. The groom is عريس (3ariis) and the bride is عروسة (3aruusa) in Egyptian and عروس (3aruus) in Fusha. The engagement is خطوبة (khuTuuba) and the party before the wedding in some countries is حنة (Hinna), henna night. An invitation is دعوة (da3wa) or كارت دعوة.",
+     "To congratulate, say مبروك (mabruuk), and for more warmth ألف مبروك (alf mabruuk), a thousand congratulations. For a bride and groom, say الله يتمم لكم على خير (allaah yitimm lukum 3ala khayr), may God bring it to a good end, or بالرفاء والبنين (bir-rifaa2 wal-baniin) in a traditional Fusha form, which wishes the couple harmony and children."
+    ]
+   },
+   {
+    "heading": "Births, graduations and achievements",
+    "paragraphs": [
+     "For a new baby, you say مبروك المولود (mabruuk il-mawluud) or الحمد لله على السلامة (il-Hamdu lillaah 3ala s-salaama) to the mother. A common wish is يتربى في عزكم (yitrabba fi 3izzukum), may he grow up in your honour. For a graduation or a job, مبروك التخرج (mabruuk it-takharruj) and مبروك الوظيفة (mabruuk il-waZiifa) work well.",
+     "For success, say ربنا يوفقك (rabbina yiwaffa2ak), may God grant you success, and عقبالك (3o2baalak), may it be your turn next, said warmly to someone who is still single or waiting for a happy event, so use it only with people you know well."
+    ]
+   },
+   {
+    "heading": "Condolences",
+    "paragraphs": [
+     "After a death, the customary phrase is البقاء لله (al-baqaa2 lillaah), permanence belongs to God, or عظم الله أجركم (3aZZama allaahu ajrakum), may God increase your reward. Another traditional phrase is أحسن الله عزاءكم (aHsana allaahu 3azaa2akum), may God give you comfort. The condolence is عزاء (3azaa2), and the funeral is جنازة (ganaaza). Visits for condolence are short and quiet.",
+     "If you are unsure, say it simply and sincerely, and listen. Do not make jokes. It is better to say something short and respectful than to try to find perfect words in a language that is not yet yours."
+    ]
+   },
+   {
+    "heading": "Customs and common mistakes",
+    "paragraphs": [
+     "Customs differ by country, family and religion, so watch others and follow them. At many weddings, guests dress smartly, a gift or money is given, and the party can start late and last long. A common mistake is arriving at the exact hour and expecting a quick program.",
+     "Another frequent mistake is saying مبروك at a sad event, or using the wedding blessing at a condolence by mistake. Keep two short phrase sets in your memory. Learners also forget gender: عروس and عريس, and you can use مبروك for both men and women."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Create two lists in your notebook: five happy phrases and three sad ones. Then write a short card to a friend who has a baby, and another to a friend who has lost a relative. Ask a teacher to check them.",
+     "If you would like to practise these moments with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-names-and-their-meanings": {
+  "title": "Arabic names and their meanings: a learner's guide",
+  "description": "Many Arabic names are ordinary words. Learn how names are built, common meanings and how to address people politely.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "One of the pleasant surprises when you learn Arabic is that most names are real words with meanings. Once you know them, a name stops being a sound and becomes a small piece of vocabulary. This guide gives a general picture, and remember that families choose names for many reasons."
+    ]
+   },
+   {
+    "heading": "Names that are ordinary words",
+    "paragraphs": [
+     "Many names come from nature, qualities and hopes. نور (nuur) means light, قمر (qamar) moon, ورد (ward) roses, ياسمين (yaasamiin) jasmine, سلمى (salma) peaceful and أمل (amal) hope. Male names include كريم (kariim) generous, حكيم (Hakiim) wise, طارق (Taariq), meaning one who comes at night or knocks, and سامي (saami) high or lofty. Names like جميل (gamiil) beautiful and سعيد (sa3iid) happy are also common.",
+     "A learner gains a lot by noticing these. When you read الجميلة (al-gamiila), the beautiful one, you see both a name and an adjective. Many names that look foreign to you are everyday words in Arabic."
+    ]
+   },
+   {
+    "heading": "Religious and traditional names",
+    "paragraphs": [
+     "Names of prophets and religious figures are common in the Arab world among Muslims and Christians: محمد (muHammad), أحمد (aHmad), مريم (maryam), يوسف (yuusuf) and عيسى (3iisa). Names with عبد (3abd), servant of, are followed by one of the names of God, as in عبد الله (3abdullaah), servant of God, and عبد الرحمن (3abd ir-raHmaan). They are written as two parts but treated as one name.",
+     "Many families name children after grandparents or relatives, which keeps the same names alive for generations. In some families the first son is called after his grandfather, and parents may be called by the first child's name: أبو أحمد (abu aHmad), father of Ahmad, and أم أحمد (umm aHmad), mother of Ahmad. This is called a كنية (kunya)."
+    ]
+   },
+   {
+    "heading": "How names are built and used",
+    "paragraphs": [
+     "An Arabic full name often includes the person's name, the father's name and the family name: أحمد محمد علي (aHmad muHammad 3ali), Ahmad, son of Muhammad, from the family of Ali. The word بن (ibn) or ابن means son of and بنت (bint) means daughter of, as in many traditional names. In Egypt, people often use only the given name plus the father's name in daily life.",
+     "Women usually keep their own family name after marriage in most Arab countries, a point that can surprise learners. To address someone politely, use the title with the first name: أستاذ أحمد (ustaaz aHmad), دكتورة سلمى (duktoora salma), or حاج (Haagg) for an older man, a respectful title often used for someone who has made the pilgrimage and also for elders in general."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The first mistake is spelling and pronunciation. Names with ع, ح, خ and ق are hard, and a foreigner may say حسن (Hasan) as if it were with an English h. Practise the sounds slowly with a teacher. Another mistake is treating the article ال as part of the name. In names such as عبد الله, ال becomes part of the second word, and you pronounce it together: 3abdullaah.",
+     "Learners also assume that the first name is the family name. Check by asking: ما اسمك؟ (maa ismak?), what is your name? or ما اسم عائلتك؟ (maa ism 3aa2iltak?), what is your family name? Also, do not guess a person's religion or country from a name, because many names are shared."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Make a list of ten Arabic names of people you know and write what each one means. Ask the person, if you can: معنى اسمك إيه؟ (ma3na ismak eeh?), what does your name mean? It is a lovely conversation starter, and most people enjoy answering.",
+     "If you would like to explore this with a teacher, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-proverbs-for-learners": {
+  "title": "Arabic proverbs for learners: short sayings, big lessons",
+  "description": "A handful of well known Arabic proverbs, what they mean, and how to use them to learn vocabulary and sound natural.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Proverbs are the pearls of a language. They are short, rhythmic and easy to remember, and when you use one at the right moment, people smile. For a learner, they are also a good way to meet grammar and culture at the same time."
+    ]
+   },
+   {
+    "heading": "Proverbs about patience and effort",
+    "paragraphs": [
+     "الصبر مفتاح الفرج (iS-Sabr miftaaH il-faraag), patience is the key to relief. It is used to encourage someone who is waiting for good news. Another is من جد وجد (man gadda wagada), whoever strives will find, which is said to praise hard work.",
+     "Another well known saying is العلم في الصغر كالنقش على الحجر (il-3ilm fiS-Sighar ka-n-naqsh 3ala l-Hagar), learning in youth is like carving in stone. It is often said to encourage children, but adult learners can enjoy it too."
+    ]
+   },
+   {
+    "heading": "Proverbs about friends and family",
+    "paragraphs": [
+     "الصاحب ساحب (iS-Saahib saaHib), a friend draws you, meaning friends influence you. People say الجار قبل الدار (il-gaar 2abl id-daar), the neighbour before the house, to say that a good neighbour matters as much as a good home.",
+     "Another is اللي ملوش كبير يشتري له كبير (illi malush kibiir yishtiri lu kibiir), whoever has no elder should buy one, which values the guidance of older people. Do not try to use every proverb you learn. Pick two or three that you like and use them naturally."
+    ]
+   },
+   {
+    "heading": "How proverbs teach language",
+    "paragraphs": [
+     "Proverbs often use short parallel phrases and rhyme, which makes them good memory tools. من جد وجد has two verbs, جد (strove) and وجد (found), that sound almost the same and sit side by side, which makes it easy to remember. Many proverbs use this kind of sound play. In الجار قبل الدار, the two nouns جار and دار rhyme, which makes the sentence easy to remember.",
+     "Some proverbs use older forms, so Fusha and dialect appear together. A good approach is to learn the meaning first, then the sentence, then a situation where you could use it. Ask a native speaker: هل تقال هذه الجملة عندكم؟ (hal tuqaal haadhihi l-jumla 3indakum?), is this said in your country? because proverbs differ by region."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most common mistake is saying a proverb in the wrong situation. A proverb about patience will not help when someone is grieving, so listen first. Another mistake is translating an English proverb word for word, which makes no sense in Arabic. Learners also change a word and lose the rhyme, so say the proverb exactly as you heard it.",
+     "A third mistake is using too many. Native speakers use proverbs sparingly, usually one at the end of a story or as a comment, and people hear that as wisdom. If you overdo it, it sounds like a recital."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Choose three proverbs and for each write the meaning in your own words and one situation. Use them in a short story. For example: قررت أذاكر كل يوم، ومن جد وجد. Then ask a friend what proverb they would say in the same situation.",
+     "A free trial lesson with maktub can include a proverb or two, if you ask your teacher to share some favourites."
+    ]
+   }
+  ]
+ },
+ "podcasts-and-youtube-for-learning-arabic": {
+  "title": "Podcasts and YouTube for learning Arabic: listen so it helps",
+  "description": "How to choose Arabic audio and video by level, use subtitles wisely and turn passive listening into real progress.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Listening is the skill most learners say they want to improve, and podcasts and videos make it easy to practise anywhere. But listening to Arabic all day without a plan often leads to a pleasant feeling of being busy and not much progress. Here is how to use audio so it helps."
+    ]
+   },
+   {
+    "heading": "Choose the right level and variety",
+    "paragraphs": [
+     "First decide which Arabic you want to hear. For Fusha, news channels, documentaries and children's educational programmes speak clearly and slowly. For dialect, look for videos by creators from the country you care about, such as Egypt, because everyday speech is much faster than a lesson. Beginner channels made for learners are a good start because they speak slowly and explain words.",
+     "Choose something slightly above your level, so that you understand about half. If you understand nothing, it is noise. If you understand everything, you are not learning. Short items of three to ten minutes are easier to repeat than hour-long episodes."
+    ]
+   },
+   {
+    "heading": "Use subtitles in stages",
+    "paragraphs": [
+     "Subtitles are useful, but they can become a crutch. A good method is three passes. First, listen without subtitles and note what you catch. Second, watch with Arabic subtitles, if they exist, and notice the words you only heard. Third, use your own language subtitles, if necessary, to check the meaning, and then listen again without any.",
+     "Be aware that auto generated Arabic subtitles are often wrong, especially for dialect, so treat them as a guide and not as a truth. If you can find the same clip with a transcript made by a person, use that."
+    ]
+   },
+   {
+    "heading": "Active listening techniques",
+    "paragraphs": [
+     "Listening becomes learning when you do something with it. Shadowing means repeating a sentence right after the speaker, copying rhythm and tone, which is excellent for pronunciation. Dictation means writing a short sentence you hear. Another useful habit is keeping a note called words I heard, with five new words from each episode and the sentence where you heard them.",
+     "For example, if you hear كان عندي موعد مهم (kaan 3andi maw3id muhimm), I had an important appointment, write the whole sentence and learn كان عندي as a unit, not only the word موعد. This helps you absorb real phrasing."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most common mistake is only passive listening: playing Arabic in the background while doing other things. It helps with the sound of the language, but it will not teach you vocabulary. Another mistake is jumping between many sources, so you never hear the same words twice. Choose two or three channels and return to them.",
+     "Learners also expect to understand fast speech too soon, or give up when they cannot follow a news broadcast. News Arabic is hard even for many native speakers in terms of vocabulary. Start with something simpler and move up."
+    ]
+   },
+   {
+    "heading": "A weekly routine",
+    "paragraphs": [
+     "Choose one three minute clip and work with it for a week. Day one, listen. Day two, read the transcript. Day three, shadow it. Day four, write five words. Day five, say a summary aloud. Day six, record yourself. Day seven, rest or listen again for pleasure.",
+     "A teacher can recommend clips for your level and goals, and practise them with you. Ask for a free trial lesson at maktub and bring a clip you enjoyed."
+    ]
+   }
+  ]
+ },
+ "arabic-flashcards-and-spaced-repetition-apps": {
+  "title": "Flashcards and apps for Arabic: spaced repetition done well",
+  "description": "How flashcards and spaced repetition apps can help you remember Arabic words, and how to make good cards that include sound and context.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Many learners use flashcard apps because they work: seeing a word just before you forget it is one of the most effective ways to memorise. But Arabic has some special challenges, and a badly made deck can waste a lot of time. This article focuses on how to build and use cards well."
+    ]
+   },
+   {
+    "heading": "What spaced repetition does",
+    "paragraphs": [
+     "Spaced repetition apps show you a card, you say whether it was easy or hard, and the app decides when to show it again. Easy cards come back after a long gap, hard ones soon. The idea is that you review each word just before you would forget it. The method has been used for many years, and many learners find it helpful, though how fast you progress depends on you.",
+     "Some well known apps let you build your own decks and add pictures, audio and example sentences. Others come with ready made decks. Both can work, but making your own cards from words you really met is usually better, because you remember what is connected to your life."
+    ]
+   },
+   {
+    "heading": "Make good Arabic cards",
+    "paragraphs": [
+     "Rules for Arabic cards: always include the vowel marks on difficult words so that you learn the pronunciation, for example كَتَبَ, and later remove them as you improve. Put a sentence on the back, not only a translation: كتبت رسالة (katabtu risaala), I wrote a letter. Add the plural of nouns, because plurals are often irregular. For example, كتاب and كتب. And mark gender on the card, so you do not learn a word without knowing if it is masculine or feminine.",
+     "If the app allows audio, record or paste a native speaker, so that your ear learns the sound along with the shape. For verbs, put the past and present together: كتب، يكتب. This saves you from learning verbs in a form you cannot use."
+    ]
+   },
+   {
+    "heading": "Fusha or dialect on the same deck",
+    "paragraphs": [
+     "Be clear about which Arabic each card belongs to. If you put كيف حالك (kayfa Haaluk), the Fusha how are you, and إزيك (izzayyak), the Egyptian one, in one deck without labels, you will confuse yourself. Use a tag such as Fusha or Egyptian. A simple system is one deck for each.",
+     "Also avoid putting too many new cards each day. Ten new cards a day, for example, quickly becomes hundreds of reviews. Choose a number you can keep, even on a bad day, because consistency matters more than a large number."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The first mistake is learning single words without context. A card that says كتاب = book will not tell you how to use it. Add a short phrase. The second mistake is copying a ready made deck with words you do not need, such as rare words, and then feeling discouraged. The third is skipping reviews for a week and then facing a mountain. A short daily review of ten minutes is better than a long weekly one.",
+     "Learners also forget that apps do not replace speaking. Cards help you recognise words, but you also need to say them, in sentences, to a person. Use your deck as a base for conversation, not as the whole course."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Choose twenty words from this week's lessons. Make a card for each with a sentence, gender, plural and audio if possible. Review them for ten minutes a day, and at the end of the week, write a short paragraph using as many as you can.",
+     "If you want help choosing which words matter most for your goals, book a free trial lesson with maktub and ask your teacher to guide your list."
+    ]
+   }
+  ]
+ },
+ "finding-an-arabic-language-partner": {
+  "title": "Finding an Arabic language partner: where to look and what to say",
+  "description": "How to find a conversation partner for Arabic, set up a fair exchange and avoid the usual problems that end partnerships early.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "A language partner is someone who speaks the language you are learning and wants to practise yours. Done well, it gives you real conversation at no cost beyond time, and a friend. Done badly, it ends after two meetings. Here is how to make it work."
+    ]
+   },
+   {
+    "heading": "Where to find one",
+    "paragraphs": [
+     "Look where learners and speakers meet. Language exchange websites and apps let you search for people who speak Arabic and want to learn English or another language. Local cultural centres, universities with Arabic speaking students and community groups also help. If you live near an Arabic speaking community, a mosque, church or cultural event may introduce you to people, but be respectful and ask whether they would like to practise.",
+     "Be clear about what you want. A profile that says I am a beginner, I want to practise Egyptian Arabic for thirty minutes a week, and I can help with English gets more replies than a message that says hi. Mention your time zone and when you are free."
+    ]
+   },
+   {
+    "heading": "The first conversation",
+    "paragraphs": [
+     "Prepare a few sentences in advance. أهلا، أنا اسمي سارة (ahlan, ana ismi saara), hello, my name is Sara. أنا أتعلم العربية من شهرين (ana at3allam il-3arabiyya min shahreen), I have been learning Arabic for two months. ممكن نتكلم بالعربي شوية؟ (mumkin nitkallim bil-3arabi shwayya?), can we speak Arabic a little? أنا آسف، مش فاهم (ana aasif, mish faahim), I am sorry, I do not understand.",
+     "Agree on a structure. A common one is half the time in Arabic, half in your language, with a short list of topics. Also agree how to correct mistakes: some people like to be corrected at once, others at the end. Ask your partner: تحب أصحح لك الغلط؟ (tiHibb aSaHHaH lak il-ghalaT?), do you want me to correct your mistakes?"
+    ]
+   },
+   {
+    "heading": "Keeping it going",
+    "paragraphs": [
+     "Set a regular day and time, for example Thursday at six, and keep it short. Thirty minutes twice a week is more sustainable than two hours once. Bring something to talk about each time: a photo, a news item, a question about their country. Keep a list of new words after each meeting, and next time use five of them.",
+     "Be generous and patient. Your partner is not a teacher, and may not be able to explain grammar, but can tell you if something sounds natural. Thank them: شكرا على وقتك (shukran 3ala waqtak), thank you for your time."
+    ]
+   },
+   {
+    "heading": "Common mistakes and limits",
+    "paragraphs": [
+     "The most frequent mistake is expecting a free teacher. A partner is a conversation friend, not a course. Another mistake is always switching to English because it is easier. Agree on a rule, such as ten minutes of Arabic before any English. A third is talking only about the weather and your job. Try stories, opinions and plans.",
+     "Take care of your safety. Meet online first, keep personal details private until you trust the person, and choose public places if you meet face to face. Respect cultural differences, and be careful with topics such as religion and politics until you know each other well. If a person makes you uncomfortable, end the conversation politely."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write a short message to a possible partner in Arabic, and ask a teacher to check it before you send it. Prepare five questions about their daily life.",
+     "If you want to practise before meeting a partner, or you prefer a structured start, book a free trial lesson with maktub."
+    ]
+   }
+  ]
+ },
+ "arabic-for-medical-staff-and-patients": {
+  "title": "Arabic for medical staff: asking, explaining, showing respect",
+  "description": "Practical Arabic for nurses, doctors and carers working with Arabic speaking patients: questions, instructions and cultural care.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "If you work in a clinic or hospital with Arabic speaking patients, a few well chosen phrases can build trust faster than anything else. This guide is not a replacement for a professional interpreter in serious situations. It gives you everyday language to greet, ask, explain and show care."
+    ]
+   },
+   {
+    "heading": "Greeting and asking",
+    "paragraphs": [
+     "Begin with the greeting and the patient's name: السلام عليكم، أنا الدكتورة ليلى (as-salaamu 3alaykum, ana id-duktoora layla), hello, I am Dr Layla. Then ask: إيه اللي تعبك؟ (eeh illi ta3abak?), what is bothering you? In Fusha, ما الذي يؤلمك؟ (maa lladhi yu2limuk?), what is hurting you?",
+     "Useful questions: من متى؟ (min imta?), since when? فين بيوجعك؟ (feen biyewga3ak?), where does it hurt? عندك حساسية من أي دواء؟ (3andak Hasaasiyya min ayy dawa?), do you have an allergy to any medicine? بتاخد أدوية؟ (bitaakhud adwiya?), do you take medicines?"
+    ]
+   },
+   {
+    "heading": "Instructions and explanations",
+    "paragraphs": [
+     "Keep instructions short. تنفس بعمق (tanaffas bi-3umq), breathe deeply. افتح بقك (iftaH bu22ak), open your mouth. اقعد هنا (u2ud hina), sit here. For medicine: قرص (qurS), tablet, مرتين في اليوم (marritayn fil-yoom), twice a day, بعد الأكل (ba3d il-akl), after food. For results, نتيجة (natiiga), and for tests, تحليل (taHliil) and أشعة (ash3a), x-ray.",
+     "Explain what you are doing before you do it: هقيس الضغط (ha2iis iD-Daghf), I will measure your blood pressure. This reduces fear and shows respect, especially when you examine someone."
+    ]
+   },
+   {
+    "heading": "Cultural care and respect",
+    "paragraphs": [
+     "Be aware that some patients prefer a doctor or nurse of the same gender, and modesty is important. Ask politely about preferences when you can: تفضل دكتورة؟ (tfaDDal duktoora?), would you prefer a female doctor? Offer to explain procedures and wait for consent. Family members often accompany patients, and may speak for them, so ask who the patient wants in the room.",
+     "During Ramadan, some patients fast. Ask kindly about timing of medicine, and do not assume. Use the greeting الف سلامة (alf salaama) when someone is ill. Many patients appreciate hearing ربنا يشفيك (rabbina yishfiik), may God heal you, though offer it only if it feels natural to you."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "A frequent mistake is speaking too fast or using English medical terms without checking understanding. Ask: فاهم؟ (faahim?), do you understand? and then ask the patient to repeat the instruction: قولّي هتاخد الدوا إزاي (2ullili hatakhud id-dawa izzaay), tell me how you will take the medicine. Another is mixing Fusha and dialect for symptoms. Some patients know Fusha medical terms from writing but speak dialect, so choose simple words.",
+     "Learners also forget that body part and pain words need the pronoun ending: بطني (baTni), my stomach, not البطن. Also note that ألم (alam) is the formal word for pain and وجع (waga3) is the common word in dialect."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write a short history checklist of ten questions in Arabic and practise reading it aloud. Then role play with a colleague or a teacher: one as the patient and one as the nurse.",
+     "A free trial lesson with maktub can focus on your workplace situations, so tell your teacher what you need."
+    ]
+   }
+  ]
+ },
+ "arabic-for-ngo-and-humanitarian-work": {
+  "title": "Arabic for NGO work: listening first, speaking with dignity",
+  "description": "Core Arabic for aid and development workers: introductions, needs assessment questions, respectful language and which Arabic to prioritise.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Working with communities in an Arabic speaking region means that language is part of your professional duty. Many organisations use interpreters, and that is often the right choice for formal assessments. But every worker who can greet, ask simple questions and listen builds trust. This article is about the everyday Arabic that supports your work, not about replacing professional interpreters."
+    ]
+   },
+   {
+    "heading": "Introductions and trust",
+    "paragraphs": [
+     "Start with who you are and why you are there, slowly and clearly. أنا من منظمة (ana min munaZZama), I am from an organisation. جئت لأسمع منكم (gi2tu li-asma3 minkum), I came to listen to you. In Egyptian, جيت أسمع منكم (git asma3 minkum). Always ask permission: ممكن أسألك شوية أسئلة؟ (mumkin as2alak shwayyit as2ila?), may I ask you a few questions?",
+     "Use titles. An older man may be عم (3amm), uncle, or حاج (Haagg) and an older woman may be خالة (khaala), aunt, or حاجة (Haagga) in Egyptian speech. These are warm forms of respect, not literal family terms. In Fusha, السيد (as-sayyid), Mr, and السيدة (as-sayyida), Mrs, are safe."
+    ]
+   },
+   {
+    "heading": "Needs assessment questions",
+    "paragraphs": [
+     "Keep your questions open and short. إيه أكتر حاجة محتاجينها؟ (eeh aktar Haaga miHtaagiinha?), what do you need most? كام فرد في الأسرة؟ (kaam fard fil-usra?), how many people are in the family? عندكم مية؟ (3andukum maya?), do you have water? عندكم كهرباء؟ (3andukum kahraba?), do you have electricity? ساكنين هنا من إمتى؟ (saakniin hina min imta?), how long have you lived here?",
+     "Useful words: أسرة (usra) family, طفل (Tifl) child, مدرسة (madrasa) school, مأوى (ma2wa) shelter, غذاء (ghidhaa2) food, مياه (miyaah) water and صحة (SiHHa) health. Learn them first, because they show up in nearly every assessment."
+    ]
+   },
+   {
+    "heading": "Language that respects dignity",
+    "paragraphs": [
+     "Choose words that do not shame. Say الأسر المحتاجة (al-usar al-muHtaaga), families in need, rather than words that sound like pity. Avoid asking questions in public about private matters such as income, health or loss. Ask: تحب نتكلم على جنب؟ (tHibb nitkallim 3ala ganb?), would you like to talk privately? Always thank the person and explain what will happen with the information.",
+     "Listening matters as much as speaking. Learn to say فهمت (fihimt), I understand, and لو سمحت ممكن تعيد؟ (law samaHt mumkin ti3iid?), please could you repeat? Show that you do not assume. Respect silences, and do not interrupt."
+    ]
+   },
+   {
+    "heading": "Which Arabic should you learn?",
+    "paragraphs": [
+     "It depends on where you work. Fusha helps you read documents, forms and signs, and talk with officials. The local dialect helps you talk to families and community members. For Egypt, Egyptian Arabic is useful, and for other regions you may want a different dialect. A teacher can build a plan that includes both.",
+     "A common mistake is learning only Fusha and then being unable to follow village speech, or learning only dialect and struggling with official letters. Another mistake is using phrases that are too formal for ordinary people. Observe how local colleagues speak and copy them."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write a five question interview in Arabic for a pretend visit, with a greeting and a thanks. Practise it aloud with a colleague or teacher. Then write down three words you heard that you do not know.",
+     "A free trial lesson with maktub can help you plan which Arabic matches your region and role."
+    ]
+   }
+  ]
+ },
+ "arabic-business-meetings-and-emails": {
+  "title": "Arabic for business meetings and emails: tone and courtesy",
+  "description": "How to open and close a meeting, write a polite email and negotiate gently in Arabic, with Fusha formulas and Egyptian spoken phrases.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "Business in the Arab world runs on relationships. Before numbers and contracts, people want to know who you are and whether you can be trusted. A few polite formulas in Arabic, used correctly, can change the whole tone of a meeting. This article is about how to speak and write, not about specific industries."
+    ]
+   },
+   {
+    "heading": "Opening a meeting",
+    "paragraphs": [
+     "Start with greetings and a short exchange: السلام عليكم، أهلا وسهلا (as-salaamu 3alaykum, ahlan wa sahlan). Ask about the person before business: كيف حالك؟ كيف الأهل؟ (kayfa Haaluk? kayfa l-ahl?), how are you? how is the family? Expect tea or coffee, and accept it. In Egypt you might hear نورتنا (nawwartina), you lit up our place, as a welcome.",
+     "Do not rush to the agenda. It is normal to spend ten minutes on small talk. When the host starts business, say شكرا على الدعوة (shukran 3ala d-da3wa), thank you for the invitation, and then introduce your topic: النهاردة حابب أتكلم معاكم عن (in-nahaarda Haabib atkallim ma3aakum 3an), today I would like to talk with you about."
+    ]
+   },
+   {
+    "heading": "Writing a polite email",
+    "paragraphs": [
+     "A Fusha email usually starts with تحية طيبة وبعد (taHiyya Tayyiba wa ba3d), greetings and then, and the name with a title: السيد أحمد المحترم (as-sayyid aHmad al-muHtaram), Mr Ahmad, the respected. Then the purpose: أود أن أستفسر عن (awaddu an astafsir 3an), I would like to enquire about. Close with وتفضلوا بقبول فائق الاحترام (wa tafaDDalu bi-qabuul faa2iq il-iHtiraam), please accept my highest respect, and your name.",
+     "For a quick message to a colleague you know, Egyptian is fine: أهلا أستاذ أحمد، ممكن أعرف رأيك في العرض؟ شكرا. If unsure, use a formal opening and a shorter, warmer ending. Never write all in capital letters in English mixed with Arabic, and check that the right to left direction does not break your punctuation."
+    ]
+   },
+   {
+    "heading": "Negotiating gently",
+    "paragraphs": [
+     "Directness is less valued than courtesy. Instead of saying no, people soften: هنفكر في الموضوع (hanfakkar fil-mawDuu3), we will think about it. Learn to hear this kindly. It may mean no, it may mean maybe. Ask a follow up: إمتى نرجع نتكلم؟ (imta nirga3 nitkallim?), when shall we talk again?",
+     "Use إن شاء الله sincerely and note that it does not fix a time. If you need a commitment, ask for a date: ممكن نتفق على موعد؟ (mumkin nittifiq 3ala maw3id?), can we agree a date? Thank the person at the end: شكرا لوقتكم (shukran li-waqtikum)."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The most frequent mistake is jumping straight to business. Another is using a very formal Fusha letter for a friendly colleague, which can sound cold, or Egyptian slang in a formal email, which can sound careless. Match the tone to the relationship. Another is forgetting titles: أستاذ (ustaaz), دكتور (duktoor), مهندس (muhandis), and الحاج (il-Haagg) for older men.",
+     "Learners also forget to ask about family and to wait for the host. Do not insist on a quick yes, and avoid pressure. Also check dates, because working days vary, and Friday is a weekend day in many countries, with Saturday or Sunday as the other, depending on the country."
+    ]
+   },
+   {
+    "heading": "A practice idea",
+    "paragraphs": [
+     "Write two versions of the same email: one formal Fusha and one spoken style for a friendly colleague. Compare the openings and closings. Read both aloud.",
+     "If you prepare for a real meeting, a free trial lesson with maktub is a good chance to rehearse the first five minutes with a teacher."
+    ]
+   }
+  ]
+ },
+ "building-a-weekly-arabic-study-routine": {
+  "title": "Build a weekly Arabic study routine you can actually keep",
+  "description": "A realistic weekly plan for learning Arabic: short sessions, mixed skills, and how to choose Fusha or dialect for your own goal.",
+  "sections": [
+   {
+    "heading": "",
+    "paragraphs": [
+     "The best study plan is the one you still follow in the fourth week. Many learners start with energy, plan two hours a day, and stop after ten days. A smaller routine that fits real life will take you much further. This article gives a simple structure that you can adapt."
+    ]
+   },
+   {
+    "heading": "Start with your goal",
+    "paragraphs": [
+     "Before you plan the week, name your goal in one sentence. If you want to talk with family or friends, or live in a country such as Egypt, put spoken dialect in the middle of your week. If you want to read news, study religious texts or work formally, put Fusha first. If you want both, choose one for the first months and add the other later, rather than splitting everything in half.",
+     "Also write what you will not study yet. A beginner who wants to talk about daily life does not need a long grammar book in week two. Saying no to extra material protects your time."
+    ]
+   },
+   {
+    "heading": "A simple weekly shape",
+    "paragraphs": [
+     "Try five short sessions of twenty to thirty minutes and two rest days. For example: Monday, new words and sounds. Tuesday, listening to a short clip. Wednesday, grammar point with ten example sentences you write yourself. Thursday, speaking practice, with a teacher or recorded alone. Friday, review of everything from the week with flashcards. Weekend, rest, or watch something in Arabic for pleasure.",
+     "Keep one session live if you can. A live lesson gives you correction, which no routine can replace. Use your solo sessions to prepare for it and to practise what the teacher corrected."
+    ]
+   },
+   {
+    "heading": "Mix the four skills",
+    "paragraphs": [
+     "Each week should include some listening, speaking, reading and writing, even in small amounts. Listening: three minutes of audio. Speaking: say five sentences aloud. Reading: one short text or sign. Writing: three lines in a notebook. Over a month, these small pieces build a balanced ability.",
+     "Reading Arabic with vowel marks in the first months helps you connect sounds to letters. Later, move to text without them. Also revisit the alphabet every week for the first month, because it is the foundation."
+    ]
+   },
+   {
+    "heading": "Common mistakes",
+    "paragraphs": [
+     "The first mistake is planning too much. If a plan requires perfect days, it will fail. Plan a minimum, for example ten minutes, so a bad day still counts. The second is changing materials every week. Pick one main course and one listening source and stay with them for a month. The third is avoiding speaking until you feel ready. You will not feel ready, so start with short sentences from the first week.",
+     "Another trap is measuring progress only by the number of words. Ask instead: what can I do now that I could not do a month ago? For example, introduce myself, order food, read a street sign. Write these small wins down."
+    ]
+   },
+   {
+    "heading": "A review habit and a next step",
+    "paragraphs": [
+     "At the end of each week, spend ten minutes asking three questions: what worked, what was too hard, and what do I change? Adjust one thing only. After a month, look back at your notes and notice how much more you understand.",
+     "A teacher can build this routine around your goals and check it with you every few weeks. If you want help, book a free trial lesson with maktub and bring your weekly plan."
+    ]
+   }
+  ]
  }
 };
