@@ -8,6 +8,7 @@ import {
   buildLangArticleRoutes,
   buildArticleBody,
   moreArticles,
+  buildIndexBody,
 } from "./lib/lang-article-pages.mjs";
 
 const BASE = "https://kloversegy.com";
@@ -173,5 +174,18 @@ describe("LANG_ARTICLE_IMAGES", async () => {
         if (pics.thumb) expect(existsSync(`public${pics.thumb}`)).toBe(true);
       }
     }
+  });
+});
+
+describe("Arabic Buda index has text of its own", () => {
+  const buda = LANG_BRANDS.find((b) => b.key === "buda");
+  const voca = LANG_BRANDS.find((b) => b.key === "voca");
+  it("shows the Arabic note only on the Arabic Buda index, identical to the React page", async () => {
+    const { readFileSync } = await import("fs");
+    expect(buda.hubNoteAr).toMatch(/[؀-ۿ]/);
+    expect(buildIndexBody(buda, [article(1)], "ar")).toContain(buda.hubNoteAr);
+    expect(buildIndexBody(buda, [article(1)], "en")).not.toContain(buda.hubNoteAr);
+    expect(buildIndexBody(voca, [article(1)], "ar")).not.toContain(buda.hubNoteAr);
+    expect(readFileSync("src/pages/LangArticlesPages.tsx", "utf8")).toContain(buda.hubNoteAr);
   });
 });
