@@ -68,6 +68,7 @@ const AdminExchangeReportsPage = lazy(() => import("./pages/AdminExchangeReports
 const World2Page = lazy(() => import("./world2/World2Page"));
 const HangulA0AudioPage = lazy(() => import("./pages/HangulA0AudioPage"));
 const Book1AudioPage = lazy(() => import("./pages/Book1AudioPage"));
+const BudaListenPage = lazy(() => import("./pages/BudaListenPage"));
 const KoreanPlacementPage = lazy(() => import("./pages/KoreanPlacementPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const LanguageExchangePage = lazy(() => import("./pages/LanguageExchangePage"));
@@ -377,6 +378,8 @@ const App = () => (
                 {/* Korean Book 1 audio: same library, opened by the QR code at the start of Book 1. */}
                 <Route path="/b1" element={<AuthProtectedRoute><Book1AudioPage /></AuthProtectedRoute>} />
                 <Route path="/b1/:page" element={<AuthProtectedRoute><Book1AudioPage /></AuthProtectedRoute>} />
+                <Route path="/hu/listen" element={<AuthProtectedRoute><BudaListenPage /></AuthProtectedRoute>} />
+                <Route path="/hu/listen/:id" element={<AuthProtectedRoute><BudaListenPage /></AuthProtectedRoute>} />
                 <Route path="/admin/today" element={<ProtectedRoute><AdminToday /></ProtectedRoute>} />
                 {/* Must sit BEFORE /admin — /admin is exact-match in v6, so the
                     order is not load-bearing, but keeping the specific paths

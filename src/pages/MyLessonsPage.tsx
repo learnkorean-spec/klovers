@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CalendarDays, Clock, Loader2, Video, AlertTriangle, Wallet } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import SavedAudioCard from "@/components/SavedAudioCard";
 import ExchangeAnnouncement from "@/components/exchange/ExchangeAnnouncement";
 import { formatMoney } from "@/types/students";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
@@ -363,6 +364,8 @@ const MyLessonsPage = () => {
         <div className="max-w-2xl mx-auto space-y-5">
 
           <ExchangeAnnouncement isAr={isAr} isId={isId} surface="english_dashboard" />
+
+          <SavedAudioCard />
 
           {inWorld ? (
             <div className="space-y-2">

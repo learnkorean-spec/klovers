@@ -50,6 +50,7 @@ import KloverIcon from "@/components/KloverIcon";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import ExchangeEntryCard from "@/components/exchange/ExchangeEntryCard";
 import ExchangeAnnouncement from "@/components/exchange/ExchangeAnnouncement";
+import SavedAudioCard from "@/components/SavedAudioCard";
 import A0AudioEntryCard from "@/components/A0AudioEntryCard";
 import { Input } from "@/components/ui/input";
 import { toast, useToast } from "@/hooks/use-toast";
@@ -1086,6 +1087,8 @@ const StudentDashboard = () => {
                 <ExploreDoors onSeeAll={() => changeTab("explore")} />
               </>
             )}
+
+            <SavedAudioCard />
 
             <ClarityPulse onVote={(clear) => dashEvent({ name: clear ? "dashboard_clear_yes" : "dashboard_clear_no", tab, starter })} />
           </TabsContent>
