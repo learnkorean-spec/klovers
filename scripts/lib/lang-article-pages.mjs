@@ -33,7 +33,17 @@
 
 export const LANG_BRANDS = [
   { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
-  { key: "buda", name: "Buda", path: "/learn-hungarian", langAr: "المجرية", langEn: "Hungarian" },
+  {
+    key: "buda",
+    name: "Buda",
+    path: "/learn-hungarian",
+    langAr: "المجرية",
+    langEn: "Hungarian",
+    // 14 Dec 2026: Google folded /ar/learn-hungarian/articles into the English hub as a duplicate
+    // (the cards were the only difference). A real paragraph of its own tells them apart.
+    // Keep identical to BUDA_BRAND.hubNoteAr in src/pages/LangArticlesPages.tsx.
+    hubNoteAr: "تتعلّم المجرية انطلاقًا من العربية؟ كُتبت هذه المقالات بعين المتعلّم العربي الذي يستعدّ للدراسة في المجر بمنحة Stipendium Hungaricum، أو للعيش في بودابست، أو للتعامل مع أسرة مجرية. نبدأ بالشهر الأول وبسؤال: هل المجرية صعبة فعلًا؟ ثم الأبجدية والنطق، وأول العبارات والفرق بين te و ön، ثم الحالات النحوية وترتيب الجملة، وننتهي بما تحتاجه من اللغة في الحياة اليومية.",
+  },
   // maktub moved in from mkatub.kloversegy.com on 10 Dec 2026. Its booking widget is #trial-booking,
   // and its readers are learning Arabic, so the Arabic copy does not say "explained in Arabic".
   { key: "maktub", name: "maktub", path: "/learn-arabic", langAr: "العربية", langEn: "Arabic", trial: "#trial-booking", forArabicLearners: true },
@@ -132,6 +142,7 @@ export function buildIndexBody(brand, articles, lang = "ar") {
     `<div id="lang-articles-prerendered" ${wrapAttrs(lang)}><main>` +
     `<h1>${esc(c.indexH1(brand))}</h1>` +
     `<p>${esc(c.indexIntro(articles.length, brand))}</p>` +
+    (lang === "ar" && brand.hubNoteAr ? `<p>${esc(brand.hubNoteAr)}</p>` : "") +
     `<ul>${items}</ul>` +
     `<p><a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `</main></div>`

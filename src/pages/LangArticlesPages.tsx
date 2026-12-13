@@ -44,6 +44,8 @@ interface Brand {
   trial?: string;
   /** The readers are learning Arabic, so the Arabic copy never says "explained in Arabic". */
   forArabicLearners?: boolean;
+  /** Extra Arabic paragraph on the Arabic articles index. Same text as hubNoteAr in scripts/lib/lang-article-pages.mjs. */
+  hubNoteAr?: string;
 }
 
 export const VOCA_BRAND: Brand = {
@@ -66,6 +68,8 @@ export const BUDA_BRAND: Brand = {
   langAr: "المجرية",
   langEn: "Hungarian",
   path: "/learn-hungarian",
+  hubNoteAr:
+    "تتعلّم المجرية انطلاقًا من العربية؟ كُتبت هذه المقالات بعين المتعلّم العربي الذي يستعدّ للدراسة في المجر بمنحة Stipendium Hungaricum، أو للعيش في بودابست، أو للتعامل مع أسرة مجرية. نبدأ بالشهر الأول وبسؤال: هل المجرية صعبة فعلًا؟ ثم الأبجدية والنطق، وأول العبارات والفرق بين te و ön، ثم الحالات النحوية وترتيب الجملة، وننتهي بما تحتاجه من اللغة في الحياة اليومية.",
   ink: "#0C1D2E",
   paper: "#F5F0E6",
   signal: "#D9A648",
@@ -180,6 +184,9 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                   : `${brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
               )}
             </p>
+            {isAr && brand.hubNoteAr && (
+              <p className="mt-3 max-w-2xl text-white/80 leading-relaxed">{brand.hubNoteAr}</p>
+            )}
           </div>
         </section>
         <section className="py-14" style={{ backgroundColor: brand.paper }}>
