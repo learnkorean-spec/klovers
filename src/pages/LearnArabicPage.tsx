@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
+import { useTrialCtaTracking } from "@/hooks/useTrialCtaTracking";
 import { useSEO } from "@/hooks/useSEO";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -219,6 +220,7 @@ const LearnArabicPage = () => {
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
+  useTrialCtaTracking("maktub", "landing");
 
   useSEO({
     title: isAr

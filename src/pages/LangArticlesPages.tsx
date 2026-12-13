@@ -15,6 +15,7 @@
  * redirects here.
  */
 import { Link, useParams } from "react-router-dom";
+import { useTrialCtaTracking } from "@/hooks/useTrialCtaTracking";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -152,6 +153,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
 };
 
 const ArticlesIndex = ({ brand }: { brand: Brand }) => {
+  useTrialCtaTracking(brand.key, "articles");
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
   useSEO({
     title: isAr
@@ -225,6 +227,7 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
 };
 
 const ArticleView = ({ brand }: { brand: Brand }) => {
+  useTrialCtaTracking(brand.key, "articles");
   const { slug } = useParams();
   const i = brand.articles.findIndex((a) => a.slug === slug);
   const a = i >= 0 ? brand.articles[i] : undefined;

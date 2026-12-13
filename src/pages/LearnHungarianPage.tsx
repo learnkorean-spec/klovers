@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
+import { useTrialCtaTracking } from "@/hooks/useTrialCtaTracking";
 import { useSEO } from "@/hooks/useSEO";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -163,6 +164,7 @@ const LearnHungarianPage = () => {
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
+  useTrialCtaTracking("buda", "landing");
 
   useSEO({
     title: isAr
