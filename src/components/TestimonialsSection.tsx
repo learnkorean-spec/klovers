@@ -216,33 +216,31 @@ const ScrollRow = ({
   items,
   isAr,
   isId,
-  started,
   paused,
 }: {
   items: (typeof reviews)[0][];
   isAr: boolean;
   isId?: boolean;
-  started: boolean;
   paused: boolean;
 }) => {
   // One half of the loop must be wider than the screen, or a gap slides in on
   // large monitors. So each half is the reviews twice, and the track is two
   // identical halves (translateX(-50%) lands exactly on the start).
   const half = [...items, ...items];
-  const track = started ? [...half, ...half] : items;
+  const track = [...half, ...half];
 
   return (
     // dir="ltr": the track slides leftwards; each card sets its own direction.
-    <div dir="ltr" className={`relative ${started ? "overflow-hidden" : "overflow-x-auto"}`}>
+    <div dir="ltr" className="relative overflow-hidden">
       {/* fade edges */}
       <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-10 bg-gradient-to-r from-background to-transparent md:w-24" />
       <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-10 bg-gradient-to-l from-background to-transparent md:w-24" />
 
       {/* The class names must stay whole strings: a composed
           `motion-safe:${...}` is invisible to Tailwind, which is why this rail
-          sat still in production. Reduced motion is handled by `started`. */}
+          sat still in production. */}
       <div
-        className={`flex w-max py-3 ${started ? "animate-scroll-left hover:[animation-play-state:paused]" : "px-4"}`}
+        className="flex w-max py-3 animate-scroll-left hover:[animation-play-state:paused]"
         style={{
           animationDuration: `${half.length * 7}s`,
           ...(paused ? { animationPlayState: "paused" } : {}),
@@ -269,13 +267,10 @@ const TestimonialsSection = () => {
   // longer than five seconds needs a mechanism to stop it. Hover alone is not
   // that mechanism - a keyboard or touch reader never hovers - so this is a
   // real control, next to the heading it belongs to.
-  // A reader who asked for less motion starts on a still, scrollable row and
-  // can press Play; nothing moves for them unless they ask.
-  const [reducedMotion] = useState(
-    () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [paused, setPaused] = useState(reducedMotion);
-  const [started, setStarted] = useState(!reducedMotion);
+  // Re's call (14 Dec 2026): the rail moves for everyone, including devices
+  // with animation effects turned off, where it looked broken. The Pause
+  // button and hover pause are how a reader stops it.
+  const [paused, setPaused] = useState(false);
 
   return (
     <section className="py-20 md:py-28 bg-background overflow-hidden">
@@ -350,10 +345,7 @@ const TestimonialsSection = () => {
 
         <button
           type="button"
-          onClick={() => {
-            setStarted(true);
-            setPaused((p) => !p);
-          }}
+          onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
@@ -365,7 +357,7 @@ const TestimonialsSection = () => {
       </div>
 
       {/* One rail, in the reader's language. */}
-      <ScrollRow items={shown} isAr={isAr} isId={isId} started={started} paused={paused} />
+      <ScrollRow items={shown} isAr={isAr} isId={isId} paused={paused} />
     </section>
   );
 };
