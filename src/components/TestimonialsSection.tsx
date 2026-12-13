@@ -166,12 +166,10 @@ const ReviewCard = ({
   review,
   isAr,
   isId,
-  "aria-hidden": ariaHidden,
 }: {
   review: (typeof reviews)[0];
   isAr: boolean;
   isId?: boolean;
-  "aria-hidden"?: boolean;
 }) => {
   const initials = review.name
     .split(" ")
@@ -181,91 +179,81 @@ const ReviewCard = ({
     .toUpperCase();
 
   return (
-    <div
-      className="flex-shrink-0 w-72 bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow"
+    <figure
+      className="flex h-full w-80 flex-col rounded-3xl border border-border border-t-4 border-t-klovers-yellow bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
       dir={review.lang === "ar" ? "rtl" : "ltr"}
-      aria-hidden={ariaHidden}
     >
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-klovers-yellow flex items-center justify-center text-charcoal font-bold text-sm flex-shrink-0 border border-charcoal/10">
-            {initials}
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-sm text-foreground truncate">{review.name}</span>
-            </div>
-            {/* What Facebook shows beside the name. Not a rating — see the
-                block comment at the top of this file. */}
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <KloverIcon name="badge-blossom" className="h-4 w-4" />
-              <span className="text-xs font-semibold text-foreground/80">
-                {isAr ? "توصية" : isId ? "Merekomendasikan" : "Recommends"}
-              </span>
-              <span className="text-xs text-muted-foreground">· {isAr ? arDate(review.date) : review.date}</span>
-            </div>
-            {/* 25 Sep 2026 (QA): the "Verified Student · N months · Level X → Y"
-                line is gone. It was our badge, not the reviewer's words, and
-                nothing on Facebook verifies it (decision 23 Sep: never invent
-                reviews). `duration` and `level` stay in the data, unrendered. */}
+      <div className="mb-3 flex items-center justify-between">
+        <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-klovers-yellow text-3xl font-extrabold leading-none text-charcoal">
+          <span className="translate-y-1.5">{review.lang === "ar" ? "\u201D" : "\u201C"}</span>
+        </span>
+        <span className="text-xs font-semibold text-muted-foreground">{isAr ? "فيسبوك" : "Facebook"}</span>
+      </div>
+      <blockquote className="flex-1 text-[15px] leading-relaxed text-foreground">{noEmoji(review.text)}</blockquote>
+      <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-charcoal/10 bg-klovers-yellow text-sm font-bold text-charcoal">
+          {initials}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-sm font-bold text-foreground">{review.name}</div>
+          {/* What Facebook shows beside the name. Not a rating — see the
+              block comment at the top of this file. Source as a word, not a
+              third-party logo (brand guard). */}
+          <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
+            <KloverIcon name="badge-blossom" className="h-4 w-4" />
+            <span className="font-semibold text-foreground/80">
+              {isAr ? "توصية" : isId ? "Merekomendasikan" : "Recommends"}
+            </span>
+            <span>· {isAr ? arDate(review.date) : review.date}</span>
           </div>
         </div>
-        {/* Source as a word, not a third-party logo (brand guard). */}
-        <span className="text-[11px] font-semibold text-muted-foreground flex-shrink-0 mt-0.5">
-          {isAr ? "فيسبوك" : isId ? "Facebook" : "Facebook"}
-        </span>
-      </div>
-      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">{noEmoji(review.text)}</p>
-    </div>
+      </figcaption>
+    </figure>
   );
 };
 
 const ScrollRow = ({
   items,
-  direction,
   isAr,
   isId,
+  started,
   paused,
 }: {
   items: (typeof reviews)[0][];
-  direction: "left" | "right";
   isAr: boolean;
   isId?: boolean;
+  started: boolean;
   paused: boolean;
 }) => {
-  const doubled = [...items, ...items]; // duplicate for seamless loop
+  // One half of the loop must be wider than the screen, or a gap slides in on
+  // large monitors. So each half is the reviews twice, and the track is two
+  // identical halves (translateX(-50%) lands exactly on the start).
+  const half = [...items, ...items];
+  const track = started ? [...half, ...half] : items;
 
   return (
-    <div className="overflow-hidden relative">
+    // dir="ltr": the track slides leftwards; each card sets its own direction.
+    <div dir="ltr" className={`relative ${started ? "overflow-hidden" : "overflow-x-auto"}`}>
       {/* fade edges */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10" />
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10" />
+      <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-10 bg-gradient-to-r from-background to-transparent md:w-24" />
+      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-10 bg-gradient-to-l from-background to-transparent md:w-24" />
 
-      {/* `motion-safe:` and not a bare animation class - this rail starts on
-          its own and never stops, which is exactly the motion
-          `prefers-reduced-motion: reduce` is asking us not to start. The
-          reader who asked for less motion gets the same six cards, laid out
-          as a plain scrollable row, with nothing moving.
-
-          `animationPlayState` is what the Pause control drives. Hover-pause
-          alone would not be enough: a keyboard or touch user never hovers. */}
+      {/* The class names must stay whole strings: a composed
+          `motion-safe:${...}` is invisible to Tailwind, which is why this rail
+          sat still in production. Reduced motion is handled by `started`. */}
       <div
-        className={`flex gap-4 w-max motion-safe:${
-          direction === "left" ? "animate-scroll-left" : "animate-scroll-right"
-        }`}
-        style={paused ? { animationPlayState: "paused" } : undefined}
+        className={`flex w-max py-3 ${started ? "animate-scroll-left hover:[animation-play-state:paused]" : "px-4"}`}
+        style={{
+          animationDuration: `${half.length * 7}s`,
+          ...(paused ? { animationPlayState: "paused" } : {}),
+        }}
       >
-        {doubled.map((r, i) => (
-          // The second half exists only to make the loop seamless, so it is
-          // the same six reviews again. Without this a screen reader announces
-          // every review twice, verbatim.
-          <ReviewCard
-            key={i}
-            review={r}
-            isAr={isAr}
-            isId={isId}
-            aria-hidden={i >= items.length ? true : undefined}
-          />
+        {track.map((r, i) => (
+          // Copies exist only for the loop; hide them from screen readers.
+          // Spacing is padding, not `gap`, so both halves are equal width.
+          <div key={i} className="flex-shrink-0 pr-5" aria-hidden={i >= items.length ? true : undefined}>
+            <ReviewCard review={r} isAr={isAr} isId={isId} />
+          </div>
         ))}
       </div>
     </div>
@@ -281,7 +269,13 @@ const TestimonialsSection = () => {
   // longer than five seconds needs a mechanism to stop it. Hover alone is not
   // that mechanism - a keyboard or touch reader never hovers - so this is a
   // real control, next to the heading it belongs to.
-  const [paused, setPaused] = useState(false);
+  // A reader who asked for less motion starts on a still, scrollable row and
+  // can press Play; nothing moves for them unless they ask.
+  const [reducedMotion] = useState(
+    () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [paused, setPaused] = useState(reducedMotion);
+  const [started, setStarted] = useState(!reducedMotion);
 
   return (
     <section className="py-20 md:py-28 bg-background overflow-hidden">
@@ -332,7 +326,7 @@ const TestimonialsSection = () => {
             stats beside them, and both need to change together the day either
             platform's number moves. `ratingSuffix` and `badge` are left in
             translations.ts, unused. */}
-        <div className="flex items-center justify-center gap-2 mt-4">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <KloverIcon name="badge-blossom" className="h-6 w-6" />
           {/* Both numbers read from FACEBOOK_RECOMMENDATIONS. The percentage
               was typed as a literal "100%"/"١٠٠٪" while the count beside it
@@ -356,7 +350,10 @@ const TestimonialsSection = () => {
 
         <button
           type="button"
-          onClick={() => setPaused((p) => !p)}
+          onClick={() => {
+            setStarted(true);
+            setPaused((p) => !p);
+          }}
           aria-pressed={paused}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
@@ -368,7 +365,7 @@ const TestimonialsSection = () => {
       </div>
 
       {/* One rail, in the reader's language. */}
-      <ScrollRow items={shown} direction="left" isAr={isAr} isId={isId} paused={paused} />
+      <ScrollRow items={shown} isAr={isAr} isId={isId} started={started} paused={paused} />
     </section>
   );
 };
