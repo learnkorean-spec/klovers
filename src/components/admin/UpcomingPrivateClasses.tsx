@@ -1,10 +1,12 @@
 /**
  * The next seven days of private lessons as a timetable: one column per day,
- * each lesson shown by student name at its time. Read-only on purpose; answering
+ * each lesson shown by student name at its time. Students taught together (same
+ * meeting link, same day and time) share one card with all their names, even
+ * though each keeps her own bundle and session row. Read-only on purpose; answering
  * for a lesson stays in the confirm queue on My Students.
  */
 import { useMemo } from "react";
-import { CalendarClock, Plus } from "lucide-react";
+import { CalendarClock, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ADD_STUDENT_EVENT } from "@/lib/adminEvents";
 import { Badge } from "@/components/ui/badge";
@@ -57,6 +59,11 @@ const UpcomingPrivateClasses = () => {
     return map;
   }, [students]);
 
+  const meetingUrl = useMemo(
+    () => new Map(students.map(s => [s.id, s.meeting_url])),
+    [students],
+  );
+
   const todayKey = localDateKey(new Date(), TIMEZONE);
   const teacherTz = getAdminTimezone();
 
@@ -83,7 +90,22 @@ const UpcomingPrivateClasses = () => {
     return (id: string) => map.get(id) ?? STUDENT_TONES[0];
   }, [sessions]);
 
-  const total = days.reduce((n, d) => n + (byDay.get(d)?.length ?? 0), 0);
+  /** One entry per lesson actually taught: classmates' rows are folded together. */
+  const lessonsByDay = useMemo(() => {
+    const result = new Map<string, StudentClassSession[][]>();
+    for (const [date, rows] of byDay) {
+      const lessons = new Map<string, StudentClassSession[]>();
+      for (const row of rows) {
+        const room = meetingUrl.get(row.student_id);
+        const key = room ? `${row.start_time.slice(0, 5)}|${room}` : row.id;
+        lessons.set(key, [...(lessons.get(key) ?? []), row]);
+      }
+      result.set(date, [...lessons.values()]);
+    }
+    return result;
+  }, [byDay, meetingUrl]);
+
+  const total = days.reduce((n, d) => n + (lessonsByDay.get(d)?.length ?? 0), 0);
 
   return (
     <Card className="mb-6">
@@ -116,7 +138,7 @@ const UpcomingPrivateClasses = () => {
           <div className="overflow-x-auto -mx-1 px-1 pb-1">
           <div className="grid grid-cols-7 gap-2 min-w-[790px]">
             {days.map(date => {
-              const rows = byDay.get(date) ?? [];
+              const lessons = lessonsByDay.get(date) ?? [];
               const isToday = date === todayKey;
               return (
                 <div key={date} className="min-w-[110px] space-y-1.5">
@@ -127,10 +149,12 @@ const UpcomingPrivateClasses = () => {
                   >
                     {dayLabel(date)}
                   </p>
-                  {rows.length === 0 ? (
+                  {lessons.length === 0 ? (
                     <p className="text-xs text-muted-foreground/60">—</p>
                   ) : (
-                    rows.map(row => {
+                    lessons.map(lesson => {
+                      const row = lesson[0];
+                      const isGroup = lesson.length > 1;
                       const sourceTz = classTimezone.get(row.class_id ?? "") ?? TIMEZONE;
                       const local = convertDateTimeToTimezone(
                         date,
@@ -143,10 +167,15 @@ const UpcomingPrivateClasses = () => {
                           key={row.id}
                           className={`rounded-md border-l-4 px-2 py-1.5 ${toneFor(row.student_id)}`}
                         >
-                          <p className="text-[11px] text-muted-foreground">{local.timeFormatted}</p>
-                          <p className="text-sm font-medium text-foreground truncate">
-                            {studentName.get(row.student_id) ?? "Unknown"}
+                          <p className="text-[11px] text-muted-foreground flex items-center justify-between gap-1">
+                            {local.timeFormatted}
+                            {isGroup && <Users className="h-3.5 w-3.5 shrink-0" aria-label="Group class" />}
                           </p>
+                          {lesson.map(r => (
+                            <p key={r.id} className="text-sm font-medium text-foreground truncate">
+                              {studentName.get(r.student_id) ?? "Unknown"}
+                            </p>
+                          ))}
                         </div>
                       );
                     })
