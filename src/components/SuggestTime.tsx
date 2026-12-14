@@ -100,7 +100,7 @@ const SuggestTime = ({ source, className }: Props) => {
     setBusy(false);
     if (e) {
       const known = ERRORS[e.message];
-      setError(known ? tr(...known) : tr("Couldn't send. Try again.", "تعذر الإرسال. حاولي مرة أخرى.", "Gagal mengirim. Coba lagi."));
+      setError(known ? tr(...known) : tr("Couldn't send. Try again.", "تعذر الإرسال. حاول مرة أخرى.", "Gagal mengirim. Coba lagi."));
       if (e.message === "time_taken") { setPicked(""); void load(); }
       return;
     }
@@ -121,7 +121,7 @@ const SuggestTime = ({ source, className }: Props) => {
           <DialogHeader>
             <DialogTitle>{tr("Suggest a time", "اقتراح موعد", "Usulkan waktu")}</DialogTitle>
             <DialogDescription>
-              {tr("Pick one of the teacher's free hours. It is booked only after she confirms.", "اختاري من الأوقات المتاحة للمعلمة. يتأكد الموعد بعد موافقتها.", "Pilih dari jam kosong guru. Jadwal pasti setelah dikonfirmasi.")}
+              {tr("Pick one of the teacher's free hours. It is booked only after she confirms.", "اختر من الأوقات المتاحة للمعلمة. يتأكد الموعد بعد موافقتها.", "Pilih dari jam kosong guru. Jadwal pasti setelah dikonfirmasi.")}
             </DialogDescription>
           </DialogHeader>
           {sent ? (
