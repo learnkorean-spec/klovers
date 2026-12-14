@@ -240,7 +240,7 @@ export default function ClassRooms() {
             names: people,
             countWord: "seated",
             showsBookedToo: false,
-            fixHref: "/admin?tab=groups",
+            fixHref: "/admin?tab=scheduling&section=groups",
           };
         });
 

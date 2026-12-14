@@ -2115,7 +2115,10 @@ const TrialBookingsManager = () => {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const SchedulingManager = () => {
-  const [activeTab, setActiveTab] = useState("packages");
+  // `?section=groups` lets a link (e.g. "No link yet" on Today) open a sub-tab.
+  const [activeTab, setActiveTab] = useState(
+    () => new URLSearchParams(window.location.search).get("section") || "packages",
+  );
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab}>
       <TabsList className="mb-4">
