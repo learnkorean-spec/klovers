@@ -74,8 +74,8 @@ export const HU_LEVELS: HuLevel[] = [
       ar: ["تشارك في النقاش وتدافع عن رأيك", "تتابع الأخبار وكثيرًا من برامج التلفزيون", "تكتب رسائل وتقارير واضحة", "تحادث أهل اللغة بجهد أقل"],
     },
     learn: {
-      en: ["Word order and focus", "Reported speech", "Making someone do something (-tat, -tet)", "Can and may (-hat, -het)", "Participles"],
-      ar: ["ترتيب الكلمات والتركيز", "الكلام المنقول", "صيغة جعل غيرك يفعل (-tat, -tet)", "الإمكان والجواز (-hat, -het)", "أسماء الفاعل والمفعول"],
+      en: ["Word order and focus", "Reported speech", "Making someone do something (\u2066-tat, -tet\u2069)", "Can and may (\u2066-hat, -het\u2069)", "Participles"],
+      ar: ["ترتيب الكلمات والتركيز", "الكلام المنقول", "صيغة جعل غيرك يفعل (\u2066-tat, -tet\u2069)", "الإمكان والجواز (\u2066-hat, -het\u2069)", "أسماء الفاعل والمفعول"],
     },
     example: { hu: "Azt mondta, hogy holnap nem tud jönni.", en: "He said he cannot come tomorrow.", ar: "قال إنه لا يستطيع المجيء غدًا." },
     ecl: true,
