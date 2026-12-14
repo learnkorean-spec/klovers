@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BudaTrackCard from "@/components/BudaTrackCard";
 import BudaProgressCard from "@/components/BudaProgressCard";
@@ -18,6 +18,13 @@ export default function BudaListenPage() {
   const { saved, save, remove, error, ready } = useSavedAudio();
   const [onlySaved, setOnlySaved] = useState(false);
   const buda = useBudaProgress();
+  // 14 Dec 2026: the database stopped answering for a few minutes and the progress
+  // card and hearts just vanished. Say so, and offer a retry.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSlow(true), 10000);
+    return () => window.clearTimeout(t);
+  }, []);
   const byId = new Map(saved.map((s) => [s.item_id, s]));
   const list = current ? [current] : BUDA_TRACKS.filter((t) => !onlySaved || byId.has(t.id));
 
@@ -45,6 +52,12 @@ export default function BudaListenPage() {
         )}
         {!current && buda.ready && (
           <BudaProgressCard progress={buda.progress} total={BUDA_TRACKS.length} saved={saved.length} onToggle={buda.toggleClass} />
+        )}
+        {slow && (!ready || !buda.ready) && (
+          <p role="alert" className="rounded-xl bg-white p-3 text-sm">
+            تعذر تحميل تقدمك والمحفوظات الآن. التسجيلات تعمل.{" "}
+            <button type="button" onClick={() => window.location.reload()} className="font-bold underline">حاول مرة أخرى</button>
+          </p>
         )}
         {buda.error && <p role="alert" className="rounded-xl bg-white p-3 text-sm">لم يتم حفظ تقدمك. تأكد من الاتصال وحاول مرة أخرى.</p>}
         {!current && ready && (
