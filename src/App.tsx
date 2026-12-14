@@ -20,6 +20,7 @@ import LanguageUrlSync from "./components/LanguageUrlSync";
 // Route guards — kept eager (tiny, needed immediately)
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import AuthProtectedRoute from "./components/AuthProtectedRoute";
+import ConfirmHost from "@/components/ConfirmHost";
 
 // Lazy-loaded pages — each becomes its own JS chunk
 const Index = lazy(() => import("./pages/Index"));
@@ -215,6 +216,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner position="bottom-center" />
+        <ConfirmHost />
         <AppInner />
         <WhatsAppButton />
         <BrowserRouter>

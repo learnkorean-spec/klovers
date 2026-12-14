@@ -19,6 +19,9 @@ const AdminWeek = () => (
   <AdminShell activeId="week">
     <div id="main-content">
       <div className="mx-auto w-full max-w-6xl px-5 py-8">
+        <p dir="rtl" lang="ar" className="mb-4 text-sm text-muted-foreground">
+          جدول التدريس للأسبوع: راجعيه قبل ما تنقلي حصة أو تضيفي تجربة أو تبعتي دعوة.
+        </p>
         <WeekTimetable />
       </div>
     </div>

@@ -26,6 +26,7 @@ import AdminAttendancePanel from "@/components/admin/AdminAttendancePanel";
 import type { AttendanceRow, AttendanceReq, GroupMember, OverviewRow } from "@/types/admin";
 import { formatTime, getAttendanceStatusColor as statusColor, convertSlotToTimezone } from "@/lib/admin-utils";
 import { getAdminTimezone } from "@/lib/viewerTimezone";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 interface GroupPackageInfo {
   package_id: string | null;
@@ -662,7 +663,7 @@ const GroupAttendanceManager = ({
   };
 
   const handleDeleteGroup = async (groupId: string) => {
-    if (!confirm("Delete this group? This cannot be undone.")) return;
+    if (!await confirmDialog("Delete this group? This cannot be undone.")) return;
     const { error } = await supabase.from("student_groups").delete().eq("id", groupId);
     if (error) {
       toast({ title: "Error deleting group", description: error.message, variant: "destructive" });

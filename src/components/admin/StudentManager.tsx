@@ -1026,7 +1026,7 @@ const StudentManager = () => {
               <label htmlFor="sm-pkg-name" className="text-sm font-medium text-foreground">Package Name</label>
               <Input id="sm-pkg-name" value={packageForm.package_name} onChange={(e) => setPackageForm(f => ({ ...f, package_name: e.target.value }))} placeholder="Auto-filled from bundle" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label htmlFor="sm-pkg-total-classes" className="text-sm font-medium text-foreground">Total Classes</label>
                 <Input id="sm-pkg-total-classes" type="number" min={0} value={packageForm.total_classes} onChange={(e) => setPackageForm(f => ({ ...f, total_classes: Number(e.target.value) }))} />
@@ -1105,7 +1105,7 @@ const StudentManager = () => {
                           <CalendarDays className="h-3.5 w-3.5 mr-1" /> Dates
                         </Button>
                       </div>
-                      <div className="grid grid-cols-4 gap-2 text-sm">
+                      <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
                         <div>
                           <span className="text-xs text-muted-foreground">Total</span>
                           <p className="font-medium text-foreground">{pkg.total_classes}</p>

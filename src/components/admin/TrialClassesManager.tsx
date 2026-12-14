@@ -1,3 +1,4 @@
+import { Input } from "@/components/ui/input";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -187,6 +188,7 @@ const TrialClassesManager = () => {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [languageFilter, setLanguageFilter] = useState<LanguageFilter>("all");
+  const [bookingSearch, setBookingSearch] = useState("");
   // Which order the "Booked" column sorts each session's rows in. Defaults
   // to oldest-first: the pilot list is defined by signup date, and nothing
   // else in this view sorted by it before this.
@@ -734,7 +736,13 @@ const TrialClassesManager = () => {
     return d;
   }, []);
   const filtered = useMemo(() => {
+    const q = bookingSearch.trim().toLowerCase();
     return bookings.filter((b) => {
+      if (q) {
+        // A search looks across every date and status: the person searched for
+        // is often the one the current filters are hiding.
+        return [b.name, b.email, b.phone].some((v) => v?.toLowerCase().includes(q));
+      }
       if (statusFilter !== "all" && b.status !== statusFilter) return false;
       if (languageFilter !== "all" && (b.class_language ?? null) !== languageFilter) return false;
       if (timeFilter === "all" && b.trial_date && !isTbaBooking(b) && new Date(`${b.trial_date}T00:00:00`) < startOfToday) return false;
@@ -747,7 +755,7 @@ const TrialClassesManager = () => {
       }
       return true;
     });
-  }, [bookings, statusFilter, languageFilter, timeFilter, startOfToday]);
+  }, [bookings, statusFilter, languageFilter, timeFilter, startOfToday, bookingSearch]);
 
   // ── Group by exact session (trial_date + start_time). TBA rows fold into a
   // single synthetic session so admins see one "Unscheduled" card.
@@ -1144,6 +1152,13 @@ const TrialClassesManager = () => {
           </h3>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Input
+            value={bookingSearch}
+            onChange={(e) => setBookingSearch(e.target.value)}
+            placeholder="Search name, email or phone"
+            aria-label="Search trial bookings by name, email or phone"
+            className="h-8 w-[210px] text-xs"
+          />
           <Select value={timeFilter} onValueChange={(v) => setTimeFilter(v as TimeFilter)}>
             <SelectTrigger className="h-8 w-[130px] text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>

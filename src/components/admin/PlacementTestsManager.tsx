@@ -45,6 +45,7 @@ const PlacementTestsManager = () => {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [visible, setVisible] = useState(50);
 
   const fetchTests = async () => {
     setLoading(true);
@@ -146,7 +147,7 @@ const PlacementTestsManager = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((t) => {
+                {filtered.slice(0, visible).map((t) => {
                   const levelObj = getLevelByKey(t.level);
                   return (
                     <TableRow key={t.id}>
@@ -172,6 +173,13 @@ const PlacementTestsManager = () => {
                 })}
               </TableBody>
             </Table>
+            {filtered.length > visible && (
+              <div className="py-3 text-center">
+                <Button variant="outline" size="sm" onClick={() => setVisible((v) => v + 50)}>
+                  عرض المزيد ({filtered.length - visible})
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </CardContent>

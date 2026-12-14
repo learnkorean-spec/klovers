@@ -28,6 +28,7 @@ import JoinLinkButton from "./JoinLinkButton";
 import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import { sendTrialConfirmationEmail } from "@/lib/trialConfirmationEmail";
 import type { PkgGroup } from "@/types/admin";
+import { confirmDialog } from "@/lib/confirmDialog";
 const LEVELS = LEVEL_KEYS;
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -316,7 +317,7 @@ const PackagesManager = ({ onSwitchToGroups }: { onSwitchToGroups?: () => void }
 
   const handleDeletePackage = async (p: Package) => {
     const lcl = convertSlotToTimezone(p.day_of_week, p.start_time, p.timezone, ADMIN_TIMEZONE);
-    if (!confirm(`Delete this slot? (${getLevelShortLabel(p.level)} – ${lcl.weekday} ${lcl.timeFormatted} ${ADMIN_TIMEZONE})\n\nThis will also deactivate any groups linked to it.`)) return;
+    if (!await confirmDialog(`Delete this slot? (${getLevelShortLabel(p.level)} – ${lcl.weekday} ${lcl.timeFormatted} ${ADMIN_TIMEZONE})\n\nThis will also deactivate any groups linked to it.`)) return;
     // Deactivate linked groups first
     await supabase.from("pkg_groups").update({ is_active: false }).eq("package_id", p.id);
     const { error } = await supabase.from("schedule_packages").delete().eq("id", p.id);
@@ -883,7 +884,7 @@ const GroupsManager = () => {
 
   // Delete group
   const handleDeleteGroup = async (g: EnrichedGroup) => {
-    if (!confirm(`Delete group "${g.name}"?\n\nThis will remove all ${g.members.length} member(s) from this group.`)) return;
+    if (!await confirmDialog(`Delete group "${g.name}"?\n\nThis will remove all ${g.members.length} member(s) from this group.`)) return;
     // Delete members first
     await supabase.from("pkg_group_members").delete().eq("group_id", g.id);
     // Deactivate (soft-delete) the group

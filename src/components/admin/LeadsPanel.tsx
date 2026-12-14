@@ -33,6 +33,7 @@ import { useScheduleWeekdays } from "@/hooks/admin/useScheduleWeekdays";
 import type { Lead } from "@/types/admin";
 import { ACTIVE_TRIAL_STATUS_LIST } from "@/constants/trialStatus";
 import { fetchAllPages } from "@/lib/fetchAllPages";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 // "churned" sits after "enrolled" because that is the order it happens in: a
 // student who paid, attended and then stopped. It is NOT "lost", which in
@@ -147,7 +148,7 @@ const LeadsPanel: React.FC = () => {
       toast({ title: "No duplicates", description: "All leads are unique." });
       return;
     }
-    if (!window.confirm(`Delete ${dupeIds.length} duplicate lead(s)? This cannot be undone.`)) {
+    if (!await confirmDialog(`Delete ${dupeIds.length} duplicate lead(s)? This cannot be undone.`)) {
       return;
     }
     const { error } = await supabase.from("leads").delete().in("id", dupeIds);

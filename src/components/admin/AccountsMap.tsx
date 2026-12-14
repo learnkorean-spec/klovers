@@ -11,6 +11,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import LoadError from "@/components/admin/LoadError";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 /**
  * Admin → Connectors (the accounts map).
@@ -191,7 +192,7 @@ export default function AccountsMap() {
 
   const remove = async () => {
     if (!editing?.id) return;
-    if (!window.confirm(`Remove ${editing.service} from the map?`)) return;
+    if (!await confirmDialog(`Remove ${editing.service} from the map?`)) return;
     setSaving(true);
     const { error } = await db.from("admin_accounts_map").delete().eq("id", editing.id);
     setSaving(false);

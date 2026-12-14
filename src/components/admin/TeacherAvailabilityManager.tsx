@@ -40,6 +40,7 @@ import { AlertTriangle, Clock, Loader2, Pause, Play, Plus, Trash2 } from "lucide
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import LoadError from "@/components/admin/LoadError";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -358,7 +359,7 @@ const TeacherAvailabilityManager = () => {
   };
 
   const remove = async (slot: Slot) => {
-    if (!window.confirm("Remove this hour? Students will no longer be able to pick it.")) return;
+    if (!await confirmDialog("Remove this hour? Students will no longer be able to pick it.")) return;
     setBusyId(slot.id);
     try {
       const { error } = await supabase.from("teacher_availability").delete().eq("id", slot.id);

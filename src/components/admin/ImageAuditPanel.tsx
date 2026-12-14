@@ -222,7 +222,7 @@ function DebugInfo({ group }: { group: ParityGroup }) {
             <div className="truncate">AR image: <span className="text-green-600" title={group.hero_image_ar}>{group.hero_image_ar}</span></div>
           )}
           {!group.images_match && group.hero_image_en && group.hero_image_ar && (
-            <div className="text-yellow-600">⚠ Hero images differ between EN and AR versions</div>
+            <div className="text-yellow-700">⚠ Hero images differ between EN and AR versions</div>
           )}
         </div>
       )}
@@ -410,12 +410,12 @@ function ImageAuditPanel() {
           {[
             { label: "Total", value: summary.total_posts, color: "" },
             { label: "Errors", value: summary.posts_with_errors, color: "text-red-600" },
-            { label: "Warnings", value: summary.posts_with_warnings, color: "text-yellow-600" },
+            { label: "Warnings", value: summary.posts_with_warnings, color: "text-yellow-700" },
             { label: "OK", value: summary.posts_ok, color: "text-green-600" },
             { label: "No Image", value: summary.missing_images, color: "text-red-600" },
             { label: "No Alt Text", value: summary.missing_alt_text, color: "text-red-600" },
             { label: "Wrong Lang", value: summary.wrong_language_alt, color: "text-orange-600" },
-            { label: "Unpaired", value: summary.unpaired_posts, color: "text-yellow-600" },
+            { label: "Unpaired", value: summary.unpaired_posts, color: "text-yellow-700" },
           ].map(({ label, value, color }) => (
             <Card key={label} className="rounded-xl">
               <CardContent className="pt-3 pb-2">

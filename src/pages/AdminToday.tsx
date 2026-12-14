@@ -412,6 +412,7 @@ const AdminToday = () => {
               <CardContent className="p-5 text-sm">
                 <span className="font-semibold text-destructive">Could not load the summary.</span>{" "}
                 <span className="text-muted-foreground">{error}</span>
+                <Button variant="outline" size="sm" className="ml-3" onClick={() => window.location.reload()}>Try again</Button>
               </CardContent>
             </Card>
           )}

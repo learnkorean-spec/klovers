@@ -16,6 +16,7 @@ import {
 import { BookOpen, Plus, Trash2, Search, Clock, CheckCircle2, Lock, Download, ExternalLink, Upload, Loader2 } from "lucide-react";
 import { BOOKS, BOOK_COVERS, type BookId } from "@/constants/books";
 import LoadError from "@/components/admin/LoadError";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 /**
  * Admin → Books.
@@ -300,7 +301,7 @@ const BookAssignmentManager = () => {
   };
 
   const handleRemove = async (id: string, bookId: string, name: string | null | undefined) => {
-    if (!confirm(`Remove ${bookLabel(bookId)} from ${name ?? "this student"}?`)) return;
+    if (!await confirmDialog(`Remove ${bookLabel(bookId)} from ${name ?? "this student"}?`)) return;
     const { error } = await supabase.from("book_assignments").delete().eq("id", id);
     if (error) toast({ title: "Error", description: error.message, variant: "destructive" });
     else { toast({ title: "Assignment removed" }); fetchData(); }

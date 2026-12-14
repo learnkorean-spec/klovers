@@ -89,6 +89,10 @@ export default function PictureLibrary() {
         </Badge>
       </div>
 
+      {showing === 0 && (
+        <p role="status" className="py-6 text-center text-sm text-muted-foreground">No pictures match this search.</p>
+      )}
+
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

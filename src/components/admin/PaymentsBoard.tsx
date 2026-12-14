@@ -204,6 +204,10 @@ export default function PaymentsBoard() {
     );
   }
 
+  if (data.length === 0) {
+    return <p dir="rtl" lang="ar" role="status" className="p-8 text-center text-sm text-muted-foreground">مفيش طلاب نشطين دلوقتي.</p>;
+  }
+
   const t = boardTiles(data);
   const max = Math.max(1, ...data.map((r) => r.total));
   const updated = dataUpdatedAt

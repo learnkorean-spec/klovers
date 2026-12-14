@@ -15,6 +15,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Trash2, Plus, Tag, Copy } from "lucide-react";
 import LoadError from "@/components/admin/LoadError";
+import { confirmDialog } from "@/lib/confirmDialog";
 
 interface PromoCode {
   id: string;
@@ -107,7 +108,7 @@ const PromoCodesManager = () => {
   };
 
   const deleteCode = async (id: string, code: string) => {
-    if (!window.confirm(`Delete promo code "${code}"?`)) return;
+    if (!await confirmDialog(`Delete promo code "${code}"?`)) return;
     const { error } = await supabase.from("promo_codes").delete().eq("id", id);
     if (error) {
       toast({ title: "Delete failed", description: error.message, variant: "destructive" });

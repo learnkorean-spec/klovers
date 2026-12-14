@@ -202,14 +202,14 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
             <div className="flex items-center gap-2 mb-3">
               <Grid3X3 className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm font-medium text-foreground">Instagram Profile Grid</span>
-              <Badge variant="outline" className="text-[10px]">{display.length} posts</Badge>
+              <Badge variant="outline" className="text-[11px]">{display.length} posts</Badge>
             </div>
             {/* Mock IG profile header */}
             <div className="bg-card border rounded-t-xl p-3 flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">K</div>
               <div>
                 <p className="text-xs font-bold text-foreground">klovers_academy</p>
-                <p className="text-[10px] text-muted-foreground">{display.length} posts • 1.2K followers</p>
+                <p className="text-[11px] text-muted-foreground">{display.length} posts • 1.2K followers</p>
               </div>
             </div>
             <div
@@ -224,7 +224,7 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
                 />
               ))}
             </div>
-            <p className="text-[10px] text-muted-foreground text-center mt-2">1080×1080 — {display.length} posts — How your grid looks on Instagram</p>
+            <p className="text-[11px] text-muted-foreground text-center mt-2">1080×1080 — {display.length} posts — How your grid looks on Instagram</p>
           </CardContent>
         </Card>
       </TabsContent>
@@ -241,24 +241,24 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
               {display.slice(0, 4).map((post, i) => (
                 <div key={post.id} className="bg-card border rounded-xl overflow-hidden">
                   <div className="flex items-center gap-2 p-2.5">
-                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-[10px]">K</div>
+                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-[11px]">K</div>
                     <div>
-                      <p className="text-[10px] font-semibold text-foreground">Klovers Academy</p>
-                      <p className="text-[9px] text-muted-foreground">Sponsored · 🌐</p>
+                      <p className="text-[11px] font-semibold text-foreground">Klovers Academy</p>
+                      <p className="text-[11px] text-muted-foreground">Sponsored · 🌐</p>
                     </div>
                   </div>
-                  {post.subtitle && <p className="text-[10px] text-foreground px-2.5 pb-1">{post.subtitle}</p>}
+                  {post.subtitle && <p className="text-[11px] text-foreground px-2.5 pb-1">{post.subtitle}</p>}
                   <canvas
                     ref={el => { fbRefs.current[i] = el; }}
                     className="w-full aspect-[1200/630]"
                   />
-                  <div className="flex items-center justify-between px-2.5 py-1.5 border-t text-[9px] text-muted-foreground">
+                  <div className="flex items-center justify-between px-2.5 py-1.5 border-t text-[11px] text-muted-foreground">
                     <span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span>
                   </div>
                 </div>
               ))}
             </div>
-            <p className="text-[10px] text-muted-foreground text-center mt-2">1200×630 — Facebook timeline preview</p>
+            <p className="text-[11px] text-muted-foreground text-center mt-2">1200×630 — Facebook timeline preview</p>
           </CardContent>
         </Card>
       </TabsContent>
@@ -280,13 +280,13 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
                       className="w-full aspect-[9/16]"
                     />
                   </div>
-                  <p className="text-[9px] text-muted-foreground text-center truncate w-20">
+                  <p className="text-[11px] text-muted-foreground text-center truncate w-20">
                     {post.mainText.slice(0, 12) || `Story ${i + 1}`}
                   </p>
                 </div>
               ))}
             </div>
-            <p className="text-[10px] text-muted-foreground text-center mt-2">1080×1920 — Swipeable story sequence</p>
+            <p className="text-[11px] text-muted-foreground text-center mt-2">1080×1920 — Swipeable story sequence</p>
           </CardContent>
         </Card>
       </TabsContent>
@@ -311,7 +311,7 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
                 />
               ))}
             </div>
-            <p className="text-[10px] text-muted-foreground text-center mt-2">1080×1920 — TikTok profile grid view</p>
+            <p className="text-[11px] text-muted-foreground text-center mt-2">1080×1920 — TikTok profile grid view</p>
           </CardContent>
         </Card>
       </TabsContent>
@@ -370,8 +370,8 @@ function AllTemplateCards({ post, theme, format, active, onSelect, bgImage }: {
 
   return (
     <div className="space-y-2">
-      <h3 className="text-[10px] font-bold uppercase tracking-wider text-primary">All Templates ({TEMPLATE_CARDS.length})</h3>
-      <div className="grid grid-cols-5 gap-2">
+      <h3 className="text-[11px] font-bold uppercase tracking-wider text-primary">All Templates ({TEMPLATE_CARDS.length})</h3>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
         {TEMPLATE_CARDS.map((tpl, i) => {
           const meta = TEMPLATE_LABELS[tpl];
           const isActive = active === tpl;
@@ -391,7 +391,7 @@ function AllTemplateCards({ post, theme, format, active, onSelect, bgImage }: {
               />
               <div className="px-2 py-1.5 bg-card">
                 <p className="text-[11px] font-bold text-foreground leading-none">{meta.label}</p>
-                <p className="text-[9px] text-muted-foreground mt-0.5">{meta.desc}</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5">{meta.desc}</p>
               </div>
             </button>
           );
@@ -812,7 +812,7 @@ export default function CreatorHub() {
               style={{ maxHeight: 560 }}
             />
           </div>
-          <p className="text-[10px] text-muted-foreground text-center">
+          <p className="text-[11px] text-muted-foreground text-center">
             {FORMATS[format].w}×{FORMATS[format].h} — {FORMATS[format].label}
           </p>
 
@@ -841,7 +841,7 @@ export default function CreatorHub() {
               bgImage={bgImage}
             />
             <div>
-              <h3 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Other Templates</h3>
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2">Other Templates</h3>
               <div className="grid grid-cols-2 gap-2">
                 {TEMPLATE_META.filter(t => !t.isKlovers).map(t => (
                   <button
@@ -855,7 +855,7 @@ export default function CreatorHub() {
                     }`}
                   >
                     <span className="font-medium text-foreground block text-xs">{t.label}</span>
-                    <span className="text-muted-foreground text-[10px]">{t.desc}</span>
+                    <span className="text-muted-foreground text-[11px]">{t.desc}</span>
                   </button>
                 ))}
               </div>
@@ -876,7 +876,7 @@ export default function CreatorHub() {
                   }`}
                 >
                   <div className="w-6 h-6 rounded-full border border-border" style={{ backgroundColor: val.dot }} />
-                  <span className="text-[10px] text-foreground">{val.label}</span>
+                  <span className="text-[11px] text-foreground">{val.label}</span>
                 </button>
               ))}
             </div>
@@ -894,7 +894,7 @@ export default function CreatorHub() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-center py-1">
-                    <span className="text-[10px] text-yellow-300 font-medium">Photo background active</span>
+                    <span className="text-[11px] text-yellow-300 font-medium">Photo background active</span>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -931,7 +931,7 @@ export default function CreatorHub() {
                 </Button>
                 <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-xl p-4 cursor-pointer hover:border-primary/50 hover:bg-accent/30 transition-colors">
                   <Upload className="h-4 w-4 text-muted-foreground" />
-                  <p className="text-[10px] text-muted-foreground">Or upload your own photo</p>
+                  <p className="text-[11px] text-muted-foreground">Or upload your own photo</p>
                   <input type="file" accept="image/*" className="hidden" onChange={handleBgUpload} />
                 </label>
               </div>
@@ -991,7 +991,7 @@ export default function CreatorHub() {
                   }`}
                 >
                   <span className="text-xs font-medium text-foreground block">{val.label}</span>
-                  <span className="text-[10px] text-muted-foreground">{val.w}×{val.h}</span>
+                  <span className="text-[11px] text-muted-foreground">{val.w}×{val.h}</span>
                 </button>
               ))}
             </div>
@@ -1042,10 +1042,10 @@ export default function CreatorHub() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Bulk Upload</h3>
             <label className="flex flex-col items-center gap-1 border-2 border-dashed border-border rounded-lg p-3 cursor-pointer hover:border-muted-foreground/40 transition-colors">
               <Upload className="h-4 w-4 text-muted-foreground" />
-              <span className="text-[10px] text-muted-foreground">Upload CSV or TXT</span>
+              <span className="text-[11px] text-muted-foreground">Upload CSV or TXT</span>
               <input type="file" accept=".csv,.txt" className="hidden" onChange={handleBulkUpload} />
             </label>
-            <p className="text-[10px] text-muted-foreground mt-1">Format: main text, subtitle, extra (one post per line)</p>
+            <p className="text-[11px] text-muted-foreground mt-1">Format: main text, subtitle, extra (one post per line)</p>
           </div>
         </div>
       </div>
@@ -1055,10 +1055,10 @@ export default function CreatorHub() {
         <div className="flex flex-wrap items-center justify-between mb-3 gap-2">
           <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Grid3X3 className="h-4 w-4" /> Platform Grid Preview
-            <Badge variant="outline" className="text-[10px]">{posts.length} posts</Badge>
+            <Badge variant="outline" className="text-[11px]">{posts.length} posts</Badge>
           </h2>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Grid Style</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Grid Style</span>
             <Select value={gridPattern} onValueChange={v => setGridPattern(v as GridPattern)}>
               <SelectTrigger className="h-7 w-36 text-xs"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -1113,7 +1113,7 @@ export default function CreatorHub() {
             >
               <span className="text-lg block">{c.icon}</span>
               <p className="text-xs font-semibold text-foreground mt-1">{c.name}</p>
-              <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{c.description}</p>
+              <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">{c.description}</p>
             </button>
           ))}
         </div>
@@ -1165,11 +1165,11 @@ export default function CreatorHub() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1 flex-wrap">
-                      <Badge variant="secondary" className="text-[10px] font-bold">Day {draft.day}</Badge>
-                      <Badge variant="outline" className="text-[10px] capitalize">{draft.postType.replace(/_/g, " ")}</Badge>
-                      {draft.isReel && <Badge className="text-[10px] bg-red-500 text-white border-0">🎬 Reel</Badge>}
+                      <Badge variant="secondary" className="text-[11px] font-bold">Day {draft.day}</Badge>
+                      <Badge variant="outline" className="text-[11px] capitalize">{draft.postType.replace(/_/g, " ")}</Badge>
+                      {draft.isReel && <Badge className="text-[11px] bg-red-500 text-white border-0">🎬 Reel</Badge>}
                     </div>
-                    <span className="text-[10px] text-muted-foreground">{draft.scheduledDate}</span>
+                    <span className="text-[11px] text-muted-foreground">{draft.scheduledDate}</span>
                   </div>
                   <p className="text-xs text-muted-foreground line-clamp-2">{draft.caption}</p>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -1311,7 +1311,7 @@ export default function CreatorHub() {
                             className="w-full aspect-[9/16] object-cover"
                             loading="lazy"
                           />
-                          <span className="absolute top-1.5 right-1.5 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded">
+                          <span className="absolute top-1.5 right-1.5 bg-black/70 text-white text-[11px] px-1.5 py-0.5 rounded">
                             {v.duration}s
                           </span>
                           {reelPickedVideoId === v.id && (
@@ -1332,7 +1332,7 @@ export default function CreatorHub() {
                       Composing reel — {Math.round(reelProgress * 100)}%
                     </div>
                     <Progress value={reelProgress * 100} />
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-[11px] text-muted-foreground">
                       Keep this tab focused. Output will auto-download when ready.
                     </p>
                   </div>
