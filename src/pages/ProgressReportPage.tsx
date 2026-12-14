@@ -17,6 +17,7 @@ interface ReportData {
   sessionsRemaining: number;
   weeklyXp: number;
   placementScore: number | null;
+  placementMax: number | null;
   placementLevel: string | null;
   joinedAt: string;
 }
@@ -45,7 +46,7 @@ const ProgressReportPage = () => {
         supabase.from("enrollments").select("sessions_remaining, created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle(),
         supabase.from("group_attendance").select("id").eq("user_id", uid).eq("status", "present"),
         supabase.from("student_xp").select("xp_earned").eq("user_id", uid),
-        supabase.from("placement_test_results").select("score, level, created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+        supabase.from("placement_tests").select("score, max_score, level, created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle(),
       ]).catch(() => Array(5).fill({ data: null, error: true }));
 
       const totalXp = Array.isArray(xpRes?.data)
@@ -60,7 +61,8 @@ const ProgressReportPage = () => {
         attendance: attendRes.data?.length || 0,
         sessionsRemaining: enrollRes.data?.sessions_remaining || 0,
         weeklyXp: totalXp,
-        placementScore: (ptRes.data as any)?.score || null,
+        placementScore: (ptRes.data as any)?.score ?? null,
+        placementMax: (ptRes.data as any)?.max_score ?? null,
         placementLevel: (ptRes.data as any)?.level || null,
         joinedAt: profileRes.data?.created_at || new Date().toISOString(),
       });
@@ -143,7 +145,7 @@ const ProgressReportPage = () => {
           <div style={{ background: "#FFF9EC", border: "2px solid #FFFF00", borderRadius: 10, padding: "16px 20px", marginBottom: 24 }}>
             <p style={{ margin: "0 0 4px", fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: "#2E2E2E" }}>{isAr ? "المستوى الحالي" : isId ? "Level Saat Ini" : "Current Level"}</p>
             <p style={{ margin: 0, fontSize: 20, fontWeight: 800, color: "#2E2E2E" }}>{getLevelShortLabel(data.level, isAr ? "ar" : "en") || data.level}</p>
-            {data.placementScore && <p style={{ margin: "4px 0 0", color: "rgba(46,46,46,0.7)", fontSize: 13 }}>{isAr ? "اختبار تحديد المستوى:" : isId ? "Tes penempatan:" : "Placement test:"} {data.placementScore}/100 · {data.placementLevel}</p>}
+            {data.placementScore !== null && <p style={{ margin: "4px 0 0", color: "rgba(46,46,46,0.7)", fontSize: 13 }}>{isAr ? "اختبار تحديد المستوى:" : isId ? "Tes penempatan:" : "Placement test:"} {data.placementScore}{data.placementMax ? `/${data.placementMax}` : ""} · {data.placementLevel?.replace(/_/g, " ")}</p>}
           </div>
 
           {/* Message */}

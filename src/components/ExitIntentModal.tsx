@@ -28,11 +28,12 @@ const ExitIntentModal = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user || cancelled) return;
 
-      // Admin check — presence in admin_users table
+      // Admin check: RLS on user_roles only returns rows to admins
       const { data: adminRow } = await supabase
-        .from("admin_users")
+        .from("user_roles")
         .select("user_id")
         .eq("user_id", user.id)
+        .eq("role", "admin")
         .maybeSingle();
 
       if (adminRow) {
