@@ -121,7 +121,7 @@ const LockedCard = ({ reason }: { reason?: "unpaid" | "limit" }) => {
         <Button onClick={() => navigate(isLimit ? "/courses" : "/enroll-now")}>
           {isLimit ? tr("Renew Package", "جدّد الباقة", "Perpanjang Paket") : tr("Enroll Now", "سجّل الآن", "Daftar Sekarang")}
         </Button>
-        <Button variant="outline" onClick={() => navigate("/student")}>{tr("View My Enrollments", "عرض تسجيلاتي", "Lihat Pendaftaran Saya")}</Button>
+        <Button variant="outline" onClick={() => navigate("/dashboard")}>{tr("View My Enrollments", "عرض تسجيلاتي", "Lihat Pendaftaran Saya")}</Button>
       </CardContent>
     </Card>
   );
