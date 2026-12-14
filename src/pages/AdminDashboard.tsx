@@ -93,6 +93,43 @@ const TAB_LABELS: Record<string, string> = Object.fromEntries(
   [...ADMIN_NAV.primary, ...ADMIN_NAV.secondary, ...ADMIN_NAV.folded.flatMap((g) => g.items)].map((i) => [i.id, i.label]),
 );
 
+// One plain line per screen: what it is for and what to do there.
+const TAB_HINTS: Record<string, string> = {
+  "students": "كل الناس المسجلة. دوري بالاسم أو الإيميل وافتحي الطالب تشوفي بياناته.",
+  "enrollments": "طلبات التسجيل والدفع. ابدئي باللي مستني مراجعة: شوفي الإيصال ووافقي أو ارفضي.",
+  "leads": "ناس سألت ولسه ما اشتركتش. تابعيهم من هنا.",
+  "trials": "الحصص التجريبية: مين حاجز وإمتى ومين حضر.",
+  "personal-trials": "مواعيد وحجوزات حصصك الخاصة (هنغاري وعربي وإنجليزي).",
+  "lead-funnel": "الزوار وصلوا لحد فين: من الزيارة لحد التسجيل.",
+  "sales": "المبيعات والإيرادات.",
+  "promos": "أكواد الخصم: اعملي كود أو وقفيه.",
+  "manage": "شاشة الطلاب القديمة (إضافة وتعديل وباقات).",
+  "my-students": "طلابك اللي بتدرسيهم: الحصص اللي خلصت والباقية.",
+  "payments-board": "مين دفع ومين عليه فلوس وكام حصة باقية.",
+  "placement-tests": "نتايج اختبار تحديد المستوى.",
+  "preferences": "الأيام والمواعيد اللي الطلاب طالبينها.",
+  "availability": "المواعيد اللي إنتي فاضية فيها للتدريس.",
+  "teacher-onboarding": "المدرسين وخطوات تجهيز كل واحد.",
+  "group-matcher": "تجميع الطلاب في جروبات حسب المستوى والميعاد.",
+  "group-attendance": "حضور الجروبات وأعضاء كل جروب.",
+  "session-attendance": "تسجيل الحضور حصة حصة.",
+  "league-users": "ترتيب الطلاب في الدوري.",
+  "blog": "مقالات الموقع: كتابة وتعديل ونشر.",
+  "seo-orchestration": "تحسين ظهور المقالات في جوجل.",
+  "image-audit": "مراجعة وصف الصور بالعربي والإنجليزي.",
+  "campaigns": "إيميلات لمجموعة طلاب مرة واحدة.",
+  "books": "مين عنده أنهي كتاب.",
+  "trial-books": "كتب الحصة التجريبية.",
+  "book-plan": "خطة الكتب واللي ناقص فيها.",
+  "pictures": "مكتبة صور الكتب.",
+  "brand": "الألوان واللوجو وقواعد الشكل.",
+  "conversation-audio": "صوت المحادثات في الكتب.",
+  "notifications": "تنبيهات النظام. الأحمر معناه حاجة محتاجة تصليح.",
+  "scheduling": "الباقات والمواعيد والجروبات.",
+  "settings": "إعدادات حسابك.",
+  "connectors": "أنهي حساب بيفتح أنهي منصة.",
+};
+
 // Error boundary for lazy-loaded tab components
 class TabErrorBoundary extends Component<
   { name: string; children: ReactNode },
@@ -1360,6 +1397,10 @@ const AdminDashboard = () => {
                 )}
               </TabsList>
             </div>
+
+            {TAB_HINTS[adminTab] && (
+              <p dir="rtl" lang="ar" className="mt-3 px-1 text-sm text-muted-foreground">{TAB_HINTS[adminTab]}</p>
+            )}
 
             {/* STUDENTS TAB */}
             <TabsContent value="students">
