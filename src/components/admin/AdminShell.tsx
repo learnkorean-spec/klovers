@@ -60,41 +60,30 @@ export const ADMIN_NAV: {
     { id: "trials", label: "Trials", to: "/admin?tab=trials", icon: CalendarDays },
     { id: "enrollments", label: "Enrollments", to: "/admin?tab=enrollments", icon: GraduationCap },
     { id: "leads", label: "Leads", to: "/admin?tab=leads", icon: Users },
+    { id: "my-students", label: "My students", to: "/admin?tab=my-students", icon: LayoutDashboard },
+    { id: "payments-board", label: "Payments & classes", to: "/admin/payments", icon: LayoutDashboard },
   ],
   secondary: [
-    // Language Exchange (/exchange) moderation queue. Added 5 Nov 2026 after
-    // a safety audit found exchange_reports had no admin screen at all — see
-    // AdminExchangeReportsPage.tsx's own header comment.
-    { id: "exchange-reports", label: "Exchange reports", to: "/admin/exchange-reports", icon: ShieldAlert },
     // Not a `?tab=` deep link — a route of its own (/admin/week), because the
     // timetable is not a screen inside AdminDashboard.tsx. It reads the four
     // scheduling tables live; see WeekTimetable.tsx.
     { id: "week", label: "The week", to: "/admin/week", icon: CalendarRange },
-    // Re, 1 Oct 2026: the Sending guide slot now holds Connectors — the map of
-    // which login opens which platform. The guide explained trial batches that
-    // no longer exist; /admin/guide stays reachable from the Trials page links.
-    { id: "connectors", label: "Connectors", to: "/admin?tab=connectors", icon: Lock },
+    { id: "availability", label: "Availability", to: "/admin?tab=availability", icon: Clock },
+    { id: "scheduling", label: "Scheduling", to: "/admin?tab=scheduling", icon: CalendarDays },
+    { id: "placement-tests", label: "Placement tests", to: "/admin?tab=placement-tests", icon: ClipboardCheck },
+    // Reham's own personal 1:1 lessons (Hungarian, Arabic-for-foreigners,
+    // English) — a separate, lighter booking system from the Korean trials
+    // above; see PersonalTrialManager.tsx.
+    { id: "personal-trials", label: "Personal Trials", to: "/admin?tab=personal-trials", icon: CalendarPlus },
+    // Teacher roster + per-course onboarding checklist. Separate from
+    // Availability (one current teacher's hours) and My Students (one
+    // teacher's own students) — this is about growing the teacher roster.
+    { id: "teacher-onboarding", label: "Teacher Onboarding", to: "/admin?tab=teacher-onboarding", icon: UserPlus },
     // One free-text letter to one student, from the Klovers address. Listed
     // here rather than folded because the whole point of building it was that
     // there was no way to send such a letter without an engineer — a screen
     // nobody can find would not have fixed that.
     { id: "message", label: "Write a letter", to: "/admin/message", icon: Mail },
-    { id: "my-students", label: "My students", to: "/admin?tab=my-students", icon: LayoutDashboard },
-    { id: "payments-board", label: "Payments & classes", to: "/admin/payments", icon: LayoutDashboard },
-    { id: "placement-tests", label: "Placement tests", to: "/admin?tab=placement-tests", icon: ClipboardCheck },
-    { id: "availability", label: "Availability", to: "/admin?tab=availability", icon: Clock },
-    // Teacher roster + per-course onboarding checklist. Separate from
-    // Availability (one current teacher's hours) and My Students (one
-    // teacher's own students) — this is about growing the teacher roster.
-    { id: "teacher-onboarding", label: "Teacher Onboarding", to: "/admin?tab=teacher-onboarding", icon: UserPlus },
-    // Reham's own personal 1:1 lessons (Hungarian, Arabic-for-foreigners,
-    // English) — a separate, lighter booking system from the Korean trials
-    // above; see PersonalTrialManager.tsx.
-    { id: "personal-trials", label: "Personal Trials", to: "/admin?tab=personal-trials", icon: CalendarPlus },
-    { id: "email", label: "Email delivery", to: "/admin/email", icon: Mail },
-    // Historical students 2022-2025, admin only. Rendered by AdminEntry (not
-    // AdminDashboard) as its own screen with sub-tabs; see LegacyDataPanel.tsx.
-    { id: "legacy", label: "Legacy Data", to: "/admin?tab=legacy", icon: Archive },
   ],
   folded: [
     {
@@ -128,8 +117,19 @@ export const ADMIN_NAV: {
       label: "Setup",
       items: [
         { id: "notifications", label: "Notifications", to: "/admin?tab=notifications" },
-        { id: "scheduling", label: "Scheduling", to: "/admin?tab=scheduling" },
         { id: "settings", label: "Settings", to: "/admin?tab=settings" },
+        // Language Exchange (/exchange) moderation queue. Added 5 Nov 2026 after
+        // a safety audit found exchange_reports had no admin screen at all — see
+        // AdminExchangeReportsPage.tsx's own header comment.
+        { id: "exchange-reports", label: "Exchange reports", to: "/admin/exchange-reports", icon: ShieldAlert },
+        // Re, 1 Oct 2026: the Sending guide slot now holds Connectors — the map of
+        // which login opens which platform. The guide explained trial batches that
+        // no longer exist; /admin/guide stays reachable from the Trials page links.
+        { id: "connectors", label: "Connectors", to: "/admin?tab=connectors", icon: Lock },
+        { id: "email", label: "Email delivery", to: "/admin/email", icon: Mail },
+        // Historical students 2022-2025, admin only. Rendered by AdminEntry (not
+        // AdminDashboard) as its own screen with sub-tabs; see LegacyDataPanel.tsx.
+        { id: "legacy", label: "Legacy Data", to: "/admin?tab=legacy", icon: Archive },
         { id: "league-users", label: "Leagues", to: "/admin?tab=league-users" },
         { id: "promos", label: "Promo codes", to: "/admin?tab=promos" },
         { id: "lead-funnel", label: "Lead funnel", to: "/admin?tab=lead-funnel" },
@@ -180,9 +180,15 @@ const NavRow = ({
   );
 };
 
-const FoldedGroup = ({ label, items }: { label: string; items: NavItem[] }) => {
-  const [open, setOpen] = useState(false);
+const FoldedGroup = ({
+  label, items, current, badges,
+}: { label: string; items: NavItem[]; current?: string; badges: Badges }) => {
   const visible = items.filter(i => !i.hidden);
+  // Open on arrival when the screen being viewed lives in here, so the sidebar
+  // always shows where you are.
+  const [open, setOpen] = useState(() => visible.some(i => i.id === current));
+  // A count folded out of sight still has to be seen.
+  const waiting = visible.reduce((n, i) => n + (badges[i.id] ?? 0), 0);
   return (
     <div>
       <button
@@ -193,18 +199,15 @@ const FoldedGroup = ({ label, items }: { label: string; items: NavItem[] }) => {
       >
         {label === "Content" ? <FileText className="h-[18px] w-[18px]" /> : <Settings className="h-[18px] w-[18px]" />}
         <span className="flex-1 text-left">{label}</span>
+        {!open && waiting > 0 && (
+          <span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-primary">{waiting}</span>
+        )}
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div className="mt-1 flex flex-col gap-0.5 pl-8">
           {visible.map(i => (
-            <Link
-              key={i.id}
-              to={i.to}
-              className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              {i.label}
-            </Link>
+            <NavRow key={i.id} item={i} active={current === i.id} badge={badges[i.id]} />
           ))}
         </div>
       )}
@@ -321,7 +324,7 @@ const AdminShell = ({
 
           <div className="flex flex-col gap-0.5">
             {ADMIN_NAV.folded.map(g => (
-              <FoldedGroup key={g.id} label={g.label} items={g.items} />
+              <FoldedGroup key={g.id} label={g.label} items={g.items} current={current} badges={badges} />
             ))}
           </div>
         </nav>
@@ -409,6 +412,13 @@ const AdminShell = ({
 
         {/* Below lg the sidebar is gone; the daily screens stay one tap away. */}
         <div className="flex gap-2 overflow-x-auto border-b px-4 py-2 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="shrink-0 rounded-lg border bg-muted px-3 py-1.5 text-sm font-semibold"
+          >
+            All screens
+          </button>
           {[
             { id: "today", label: "Today", to: "/admin/today" },
             { id: "activity", label: "Last 7 days", to: "/admin/activity" },
@@ -423,6 +433,9 @@ const AdminShell = ({
               }`}
             >
               {i.label}
+              {(badges[i.id] ?? 0) > 0 && (
+                <span className="ms-1.5 rounded-full bg-foreground px-1.5 text-[11px] font-bold text-primary">{badges[i.id]}</span>
+              )}
             </Link>
           ))}
         </div>
