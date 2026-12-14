@@ -7,7 +7,7 @@
  * phase and will extend `MyStudent` rather than replace it.
  */
 
-export const STUDENT_SUBJECTS = ["korean", "english"] as const;
+export const STUDENT_SUBJECTS = ["korean", "english", "hungarian"] as const;
 export type StudentSubject = (typeof STUDENT_SUBJECTS)[number];
 
 export const STUDENT_STATUSES = ["active", "paused", "ended"] as const;
@@ -59,6 +59,7 @@ export const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as co
 export const SUBJECT_LABEL: Record<StudentSubject, string> = {
   korean: "Learning Korean",
   english: "Learning English",
+  hungarian: "Learning Hungarian",
 };
 
 export const STATUS_LABEL: Record<StudentStatus, string> = {

@@ -64,6 +64,7 @@ import { useTelegramLinks } from "@/hooks/admin/useTelegramLinks";
 const SUBJECT_BADGE: Record<StudentSubject, string> = {
   korean: "bg-yellow-100 text-yellow-900 border-yellow-300",
   english: "bg-sky-100 text-sky-900 border-sky-300",
+  hungarian: "bg-rose-100 text-rose-900 border-rose-300",
 };
 
 const STATUS_BADGE: Record<StudentStatus, string> = {
