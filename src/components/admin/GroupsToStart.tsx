@@ -1206,24 +1206,24 @@ export default function GroupsToStart() {
                     ? <Radio className="h-4 w-4 shrink-0 text-mint-strong" />
                     : <CalendarClock className="h-4 w-4 shrink-0 text-muted-foreground" />}
                   <span className="text-sm font-semibold">{g.title}</span>
-                  <Badge className={`text-[10px] ${LIFECYCLE_BADGE[phase]}`}>
+                  <Badge className={`text-[11px] ${LIFECYCLE_BADGE[phase]}`}>
                     {phase === "running" ? "Running" : phase === "paused" ? "Paused" : "Waiting"}
                     {phase === "waiting" && needed > 0 && ` · needs ${needed} more`}
                   </Badge>
-                  <Badge variant="secondary" className="text-[10px]">{g.language}</Badge>
+                  <Badge variant="secondary" className="text-[11px]">{g.language}</Badge>
                   <JoinLinkButton level={g.level} dayOfWeek={g.dayOfWeek} />
                   {live && (
-                    <Badge className="bg-mint-strong text-charcoal hover:bg-mint-strong text-[10px]">
+                    <Badge className="bg-mint-strong text-charcoal hover:bg-mint-strong text-[11px]">
                       in class now
                     </Badge>
                   )}
                   {soon && (
-                    <Badge variant="outline" className="border-mint-strong text-[10px] text-charcoal">
+                    <Badge variant="outline" className="border-mint-strong text-[11px] text-charcoal">
                       today · {untilLabel(clock.minutesUntil ?? 0)}
                     </Badge>
                   )}
                   {phase === "waiting" && !g.isActive && (
-                    <Badge variant="outline" className="text-[10px] text-amber-600 border-amber-300">
+                    <Badge variant="outline" className="text-[11px] text-amber-600 border-amber-300">
                       not active yet
                     </Badge>
                   )}
@@ -1495,7 +1495,7 @@ export default function GroupsToStart() {
                       })()}
                     </div>
 
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-[11px] text-muted-foreground">
                       Time above is Cairo, same as the rest of the schedule. Day, time, level and track live on this
                       group's own schedule slot; name, capacity and the meeting link live on the group. Existing
                       members and their dates aren't touched.
@@ -1537,15 +1537,15 @@ export default function GroupsToStart() {
                             <span className="truncate">{c.name} <span className="text-muted-foreground">· {c.email}</span></span>
                             <span className="flex shrink-0 gap-1">
                               {g.level && normalizeLevel(c.level ?? "") === normalizeLevel(g.level) && (
-                                <Badge variant="secondary" className="text-[9px]">level match</Badge>
+                                <Badge variant="secondary" className="text-[11px]">level match</Badge>
                               )}
                               {c.currentGroupId && (
-                                <Badge variant="outline" className="text-[9px] text-blue-600 border-blue-300">
+                                <Badge variant="outline" className="text-[11px] text-blue-600 border-blue-300">
                                   in {c.currentGroupTitle} · click to move
                                 </Badge>
                               )}
                               {!c.enrollmentId && (
-                                <Badge variant="outline" className="text-[9px] text-amber-600 border-amber-300">
+                                <Badge variant="outline" className="text-[11px] text-amber-600 border-amber-300">
                                   no enrolment
                                 </Badge>
                               )}
@@ -1556,7 +1556,7 @@ export default function GroupsToStart() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-6 shrink-0 px-1.5 text-[10px] text-destructive hover:text-destructive"
+                              className="h-6 shrink-0 px-1.5 text-[11px] text-destructive hover:text-destructive"
                               disabled={removingUserId === c.userId}
                               title={`Take ${c.name} out of ${c.currentGroupTitle} without seating her here`}
                               onClick={() => void unassign(c)}
@@ -1594,7 +1594,7 @@ export default function GroupsToStart() {
                         <span className="truncate">
                           {m.name} <span className="text-muted-foreground">· {m.email}</span>
                           {!m.enrollmentId && (
-                            <Badge variant="outline" className="ml-2 text-[9px] text-amber-600 border-amber-300">
+                            <Badge variant="outline" className="ml-2 text-[11px] text-amber-600 border-amber-300">
                               no enrolment
                             </Badge>
                           )}
@@ -1612,7 +1612,7 @@ export default function GroupsToStart() {
                         </Button>
                       </div>
                     ))}
-                    <p className="pt-1 text-[10px] text-muted-foreground">
+                    <p className="pt-1 text-[11px] text-muted-foreground">
                       Removing just unseats her — to move her to a specific group, it's usually quicker to open
                       that group's "Add student" instead and pick her straight from there; she'll show up badged
                       with wherever she currently sits, with an Unassign beside her if you only want her out.

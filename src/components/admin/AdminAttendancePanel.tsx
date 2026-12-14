@@ -443,21 +443,21 @@ const AdminAttendancePanel = ({
         {stats && enrollment && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="rounded-lg bg-muted/50 border border-border p-3 text-center">
-              <span className="text-[10px] text-muted-foreground">Package</span>
+              <span className="text-[11px] text-muted-foreground">Package</span>
               <p className="text-lg font-bold text-foreground">{stats.packageSize}</p>
             </div>
             <div className="rounded-lg bg-muted/50 border border-border p-3 text-center">
-              <span className="text-[10px] text-muted-foreground">Used</span>
+              <span className="text-[11px] text-muted-foreground">Used</span>
               <p className="text-lg font-bold text-foreground">{stats.totalUsed}</p>
             </div>
             <div className={`rounded-lg border p-3 text-center ${stats.remaining >= 0 ? "bg-muted/50 border-border" : "bg-destructive/10 border-destructive/30"}`}>
-              <span className="text-[10px] text-muted-foreground">{stats.remaining >= 0 ? "Remaining" : "Extra"}</span>
+              <span className="text-[11px] text-muted-foreground">{stats.remaining >= 0 ? "Remaining" : "Extra"}</span>
               <p className={`text-lg font-bold ${stats.remaining >= 0 ? "text-foreground" : "text-destructive"}`}>
                 {stats.remaining >= 0 ? stats.remaining : stats.extra}
               </p>
             </div>
             <div className={`rounded-lg border p-3 text-center ${stats.balance > 0 ? "bg-destructive/10 border-destructive/30" : "bg-muted/50 border-border"}`}>
-              <span className="text-[10px] text-muted-foreground">Balance Due</span>
+              <span className="text-[11px] text-muted-foreground">Balance Due</span>
               <p className={`text-lg font-bold ${stats.balance > 0 ? "text-destructive" : "text-foreground"}`}>
                 {currLabel}{Math.round(stats.balance).toLocaleString()}
               </p>
@@ -652,12 +652,12 @@ const AdminAttendancePanel = ({
                       {new Date(r.session_date + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                     </span>
                   )}
-                  <Badge variant={sourceBadgeVariant(r.source)} className="text-[10px] px-1.5 py-0">
+                  <Badge variant={sourceBadgeVariant(r.source)} className="text-[11px] px-1.5 py-0">
                     {r.source === "Group" ? "Group" : r.source === "Admin" ? "Admin" : "Self"}
                   </Badge>
                   {r.group_name && <span className="text-xs text-muted-foreground">{r.group_name}</span>}
                   {duplicates.includes(r.session_date) && (
-                    <Badge variant="destructive" className="text-[10px] px-1 py-0">DUP</Badge>
+                    <Badge variant="destructive" className="text-[11px] px-1 py-0">DUP</Badge>
                   )}
                 </div>
                 {editingDate !== `${r.source}-${r.id}` && (

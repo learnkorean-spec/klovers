@@ -91,7 +91,7 @@ export default function BookPlanBoard() {
                   </div>
                 )}
                 <CardContent className="flex min-w-0 flex-col gap-1.5 p-3">
-                  <Badge className={`w-fit gap-1 text-[10px] ${STATE_STYLE[b.state]}`}>
+                  <Badge className={`w-fit gap-1 text-[11px] ${STATE_STYLE[b.state]}`}>
                     <Icon className="h-3 w-3" /> {b.statusAr}
                   </Badge>
                   <div className="text-sm font-extrabold leading-snug">{b.titleAr}</div>
@@ -129,7 +129,7 @@ export default function BookPlanBoard() {
                   </td>
                   <td className="whitespace-nowrap p-2.5 tabular-nums">{ar(l.classes)}</td>
                   <td className="whitespace-nowrap p-2.5">
-                    <Badge className={`text-[10px] ${STATE_STYLE[l.state]}`}>{l.statusAr}</Badge>
+                    <Badge className={`text-[11px] ${STATE_STYLE[l.state]}`}>{l.statusAr}</Badge>
                   </td>
                 </tr>
               ))}

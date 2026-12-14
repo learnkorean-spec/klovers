@@ -379,7 +379,7 @@ const AdminShell = ({
               <Bell className="h-[18px] w-[18px]" />
               {bellCount > 0 && (
                 <span
-                  className={`absolute -right-1.5 -top-1.5 rounded-full border-2 border-background px-1.5 text-[10px] font-bold leading-4 ${
+                  className={`absolute -right-1.5 -top-1.5 rounded-full border-2 border-background px-1.5 text-[11px] font-bold leading-4 ${
                     // Red means something is wrong. Ordinary unread activity —
                     // a new booking, a new enrollment — stays grey, because a
                     // bell that is always red is a bell you stop looking at,

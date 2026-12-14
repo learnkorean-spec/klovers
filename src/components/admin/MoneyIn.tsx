@@ -249,7 +249,7 @@ const MoneyIn = () => {
                       <span className="text-2xl font-extrabold leading-none tracking-tight tabular-nums">
                         {formatMoney(c.total)}
                       </span>
-                      <span className="rounded border border-input bg-muted px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-muted-foreground">
+                      <span className="rounded border border-input bg-muted px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-muted-foreground">
                         {c.currency}
                       </span>
                     </div>

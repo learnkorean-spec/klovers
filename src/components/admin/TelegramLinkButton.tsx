@@ -30,7 +30,7 @@ export const TelegramLinkButton = ({
     return (
       <Badge
         variant="outline"
-        className="text-[10px] bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/30 dark:text-sky-200"
+        className="text-[11px] bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/30 dark:text-sky-200"
         title={link.tg_username ? `@${link.tg_username}` : "Linked to Telegram"}
       >
         <Send className="h-3 w-3 mr-1" /> Telegram ✓

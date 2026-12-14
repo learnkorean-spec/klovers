@@ -657,7 +657,7 @@ const BlogManager = () => {
                     <Button variant="outline" size="icon" asChild className="relative" disabled={uploading}>
                       <label>
                         <Upload className="h-4 w-4" />
-                        <input type="file" accept="image/*" className="sr-only" onChange={(e) => handleImageUpload(e, 1)} />
+                        <input type="file" accept="image/*" className="sr-only" aria-label="Upload hero image 1" onChange={(e) => handleImageUpload(e, 1)} />
                       </label>
                     </Button>
                   </div>
@@ -696,7 +696,7 @@ const BlogManager = () => {
                     <Button variant="outline" size="icon" asChild className="relative" disabled={uploading2}>
                       <label>
                         <Upload className="h-4 w-4" />
-                        <input type="file" accept="image/*" className="sr-only" onChange={(e) => handleImageUpload(e, 2)} />
+                        <input type="file" accept="image/*" className="sr-only" aria-label="Upload hero image 2" onChange={(e) => handleImageUpload(e, 2)} />
                       </label>
                     </Button>
                   </div>

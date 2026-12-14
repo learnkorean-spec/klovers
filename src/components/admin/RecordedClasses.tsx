@@ -133,7 +133,7 @@ const RecordedClasses = ({ limit = 6 }: RecordedClassesProps) => {
               <span className="w-24 text-muted-foreground">{formatSessionDate(s.session_date)}</span>
               <span className="font-medium">{nameById.get(s.student_id) ?? "—"}</span>
               <span className="text-muted-foreground">{hhmm(s.start_time)}</span>
-              <Badge variant={s.counted ? "secondary" : "outline"} className="text-[10px]">
+              <Badge variant={s.counted ? "secondary" : "outline"} className="text-[11px]">
                 {s.counted ? "counted" : "no credit"}
               </Badge>
               {s.note && (

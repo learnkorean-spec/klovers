@@ -1087,12 +1087,12 @@ const TrialClassesManager = () => {
                               <>
                                 <div className="font-mono font-medium">{cairo.label}</div>
                                 {cairo.authoredDiffers && (
-                                  <div className="text-muted-foreground/70 text-[10px] font-mono">
+                                  <div className="text-muted-foreground/70 text-[11px] font-mono">
                                     authored {s.trial_date !== cairo.dateStr ? `${s.trial_date} ` : ""}{s.start_time} {s.timezone.replace(/_/g, " ")}
                                   </div>
                                 )}
                                 {cairo.asiaLabel && (
-                                  <div className="text-muted-foreground/70 text-[10px] font-mono">
+                                  <div className="text-muted-foreground/70 text-[11px] font-mono">
                                     ≈ {cairo.asiaLabel} {getAdminTimezone().split("/").pop()!.replace(/_/g, " ")}
                                   </div>
                                 )}
@@ -1101,7 +1101,7 @@ const TrialClassesManager = () => {
                               <span className="font-mono">{s.start_time} ({s.timezone}) · {DAY_NAMES[s.day_of_week]}</span>
                             )}
                             {s.rollover_skipped_at && (
-                              <div className="text-destructive text-[10px] font-medium flex items-center gap-1 mt-0.5" title={s.rollover_skip_reason ?? undefined}>
+                              <div className="text-destructive text-[11px] font-medium flex items-center gap-1 mt-0.5" title={s.rollover_skip_reason ?? undefined}>
                                 <AlertTriangle className="h-3 w-3 shrink-0" />
                                 didn't auto-advance
                               </div>
@@ -1227,15 +1227,15 @@ const TrialClassesManager = () => {
                     <CardTitle className="text-sm">
                       {formatSessionLabel(session.date, session.time, session.dow, session.items[0]?.timezone)}
                     </CardTitle>
-                    {past && <Badge variant="outline" className="text-[10px]">past</Badge>}
+                    {past && <Badge variant="outline" className="text-[11px]">past</Badge>}
                     {!isTbaSession && isLegacySlot(session.time) && (
-                      <Badge variant="outline" className="text-[10px]">legacy slot</Badge>
+                      <Badge variant="outline" className="text-[11px]">legacy slot</Badge>
                     )}
                     {sessionLanguage === "arabic" && (
-                      <Badge className="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-100">Arabic</Badge>
+                      <Badge className="text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-100">Arabic</Badge>
                     )}
                     {sessionLanguage === "english" && (
-                      <Badge className="text-[10px] bg-blue-100 text-blue-800 border border-blue-300 hover:bg-blue-100">English</Badge>
+                      <Badge className="text-[11px] bg-blue-100 text-blue-800 border border-blue-300 hover:bg-blue-100">English</Badge>
                     )}
                   </div>
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -1309,11 +1309,11 @@ const TrialClassesManager = () => {
                                         </span>
                                         <span className="flex items-center gap-1 shrink-0">
                                           {lang === "ar" && b.class_language !== "arabic" && (
-                                            <Badge variant="outline" className="text-[9px] px-1 py-0" title="English class, but an Egyptian number - the letter is written in Arabic">
+                                            <Badge variant="outline" className="text-[11px] px-1 py-0" title="English class, but an Egyptian number - the letter is written in Arabic">
                                               EG number
                                             </Badge>
                                           )}
-                                          <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium leading-none ${lang === "ar" ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}`}>
+                                          <span className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-medium leading-none ${lang === "ar" ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}`}>
                                             {lang === "ar" ? "AR" : "EN"}
                                           </span>
                                         </span>
@@ -1415,7 +1415,7 @@ const TrialClassesManager = () => {
                             <div className="flex items-center gap-1 flex-wrap">
                               <span>{b.name || "—"}</span>
                               {isRepeat(b) && (
-                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0">repeat</Badge>
+                                <Badge variant="secondary" className="text-[11px] px-1.5 py-0">repeat</Badge>
                               )}
                             </div>
                             {b.goal && (
@@ -1442,7 +1442,7 @@ const TrialClassesManager = () => {
                                 {STATUS_LABELS[b.status] || (b.status || "unknown")}
                               </span>
                               {b.status === "confirmed_attendance" && b.attendance_confirmed_at && (
-                                <span className="text-[10px] text-muted-foreground">
+                                <span className="text-[11px] text-muted-foreground">
                                   Confirmed {new Date(b.attendance_confirmed_at).toLocaleDateString()}
                                 </span>
                               )}
@@ -1454,12 +1454,12 @@ const TrialClassesManager = () => {
                           <TableCell className="text-xs text-muted-foreground whitespace-nowrap align-top">
                             <div>{new Date(b.created_at).toLocaleDateString()}</div>
                             {b.changed_at && (
-                              <div className="text-[10px] text-muted-foreground/80">
+                              <div className="text-[11px] text-muted-foreground/80">
                                 moved {formatDateTime(b.changed_at)}
                               </div>
                             )}
                             {b.cancelled_at && (
-                              <div className="text-[10px] text-destructive/90">
+                              <div className="text-[11px] text-destructive/90">
                                 cancelled {formatDateTime(b.cancelled_at)}
                                 {b.cancel_reason ? ` · ${b.cancel_reason.replace(/_/g, " ")}` : ""}
                               </div>
@@ -1470,7 +1470,7 @@ const TrialClassesManager = () => {
                               {isTbaSession && (
                                 <>
                                   {b.rebook_email_sent_at && (
-                                    <Badge variant="secondary" className="text-[10px]" title={`Sent ${new Date(b.rebook_email_sent_at).toLocaleString()}`}>
+                                    <Badge variant="secondary" className="text-[11px]" title={`Sent ${new Date(b.rebook_email_sent_at).toLocaleString()}`}>
                                       email sent {Math.max(0, Math.floor((Date.now() - new Date(b.rebook_email_sent_at).getTime()) / 86400000))}d ago
                                     </Badge>
                                   )}
@@ -1486,7 +1486,7 @@ const TrialClassesManager = () => {
                                       <Mail className="h-3.5 w-3.5 mr-1" />
                                       Resend with new dates
                                     </Button>
-                                    <span className="text-[10px] text-muted-foreground">Invite students to choose a new trial date</span>
+                                    <span className="text-[11px] text-muted-foreground">Invite students to choose a new trial date</span>
                                   </div>
                                 </>
                               )}
@@ -1522,13 +1522,13 @@ const TrialClassesManager = () => {
                                       already given is the whole reason to
                                       press this button or leave it alone. */}
                                   {b.attendance_response === "yes" && (
-                                    <span className="text-[10px] text-emerald-700">Said yes</span>
+                                    <span className="text-[11px] text-emerald-700">Said yes</span>
                                   )}
                                   {b.attendance_response === "no" && (
-                                    <span className="text-[10px] text-destructive">Said no</span>
+                                    <span className="text-[11px] text-destructive">Said no</span>
                                   )}
                                   {!b.attendance_response && b.attendance_email_sent_at && (
-                                    <span className="text-[10px] text-muted-foreground">Asked, no reply</span>
+                                    <span className="text-[11px] text-muted-foreground">Asked, no reply</span>
                                   )}
                                 </div>
                               )}
@@ -1554,7 +1554,7 @@ const TrialClassesManager = () => {
                                         {slots.map((s) => (
                                           <SelectItem key={s.value} value={s.value} className="text-xs">
                                             <span className="flex items-center gap-1.5">
-                                              <span className={`inline-block px-1 py-0.5 rounded text-[10px] font-medium leading-none ${s.class_language === "arabic" ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}`}>
+                                              <span className={`inline-block px-1 py-0.5 rounded text-[11px] font-medium leading-none ${s.class_language === "arabic" ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}`}>
                                                 {s.class_language === "arabic" ? "AR" : "EN"}
                                               </span>
                                               {s.label}
@@ -1661,7 +1661,7 @@ const TrialClassesManager = () => {
                                 <span className="text-muted-foreground block truncate">{p.email}</span>
                               </span>
                               {p.already_answered && (
-                                <Badge variant="outline" className="text-[9px] px-1 py-0 shrink-0">
+                                <Badge variant="outline" className="text-[11px] px-1 py-0 shrink-0">
                                   already said {p.already_answered}
                                 </Badge>
                               )}

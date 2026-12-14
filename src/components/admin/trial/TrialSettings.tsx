@@ -209,7 +209,7 @@ export default function TrialSettingsPanel({
                   <td className="px-3 py-2">{lcl.weekday}</td>
                   <td className="px-3 py-2 font-mono">
                     {lcl.timeFormatted} · {s.duration_min}m · {adminTz}
-                    <div className="text-[10px] text-muted-foreground">src: {s.start_time} {s.timezone}</div>
+                    <div className="text-[11px] text-muted-foreground">src: {s.start_time} {s.timezone}</div>
                   </td>
                   <td className="px-3 py-2 capitalize">{s.class_language ?? '—'}</td>
                   <td className="px-3 py-2 capitalize">{s.session_period ?? '—'}</td>

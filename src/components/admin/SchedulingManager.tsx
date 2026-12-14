@@ -479,14 +479,14 @@ const PackagesManager = ({ onSwitchToGroups }: { onSwitchToGroups?: () => void }
                   <TableCell><Badge variant={p.course_type === "private" ? "destructive" : "secondary"}>{p.course_type || "group"}</Badge></TableCell>
                   <TableCell>
                     <div>{local.weekday}</div>
-                    <div className="text-[10px] text-muted-foreground/70">({DAY_NAMES[p.day_of_week]} Cairo)</div>
+                    <div className="text-[11px] text-muted-foreground/70">({DAY_NAMES[p.day_of_week]} Cairo)</div>
                   </TableCell>
                   <TableCell>
                     <div>{local.timeFormatted}</div>
-                    <div className="text-[10px] text-muted-foreground/70">({formatTime(p.start_time)} Cairo)</div>
+                    <div className="text-[11px] text-muted-foreground/70">({formatTime(p.start_time)} Cairo)</div>
                   </TableCell>
                   <TableCell>{p.duration_min}min</TableCell>
-                  <TableCell className="text-xs text-muted-foreground">{ADMIN_TIMEZONE.replace(/_/g, " ")}<br/><span className="text-[10px] opacity-70">src: {p.timezone.replace(/_/g, " ")}</span></TableCell>
+                  <TableCell className="text-xs text-muted-foreground">{ADMIN_TIMEZONE.replace(/_/g, " ")}<br/><span className="text-[11px] opacity-70">src: {p.timezone.replace(/_/g, " ")}</span></TableCell>
                   <TableCell>
                     <span className="font-mono text-sm">{p.member_count ?? 0}/{p.total_capacity ?? p.capacity}</span>
                   </TableCell>
@@ -1928,7 +1928,7 @@ const TrialBookingsManager = () => {
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <CardTitle className="text-sm">{formatSessionLabel(session.date, session.time)}</CardTitle>
-              {legacy && <Badge variant="outline" className="text-[10px]">legacy slot</Badge>}
+              {legacy && <Badge variant="outline" className="text-[11px]">legacy slot</Badge>}
             </div>
             <div className="text-xs text-muted-foreground">
               {session.items.length} booking{session.items.length === 1 ? "" : "s"} · {activeCount} active
@@ -1958,7 +1958,7 @@ const TrialBookingsManager = () => {
                       <div className="flex items-center gap-1">
                         <span>{b.name || "—"}</span>
                         {isRepeat(b) && (
-                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0">repeat</Badge>
+                          <Badge variant="secondary" className="text-[11px] px-1.5 py-0">repeat</Badge>
                         )}
                       </div>
                     </TableCell>
@@ -2050,7 +2050,7 @@ const TrialBookingsManager = () => {
                         <li key={st.id} className="flex items-center gap-2 text-xs">
                           <Users className="h-3 w-3 text-muted-foreground shrink-0" />
                           <span className="font-medium truncate flex-1">{st.name || "—"}</span>
-                          <span className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium ${TRIAL_STATUS_COLORS[st.status] || "bg-gray-100 text-gray-600"}`}>
+                          <span className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-medium ${TRIAL_STATUS_COLORS[st.status] || "bg-gray-100 text-gray-600"}`}>
                             {st.status.replace("_", " ")}
                           </span>
                         </li>

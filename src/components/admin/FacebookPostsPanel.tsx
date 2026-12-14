@@ -130,7 +130,7 @@ export default function FacebookPostsPanel() {
                     <td className="py-1.5 pr-3">
                       <span>{preview(r.message)}</span>
                       {r.utm_content ? (
-                        <span className="ml-1.5 rounded bg-muted px-1 text-[10px] text-muted-foreground">{r.utm_content}</span>
+                        <span className="ml-1.5 rounded bg-muted px-1 text-[11px] text-muted-foreground">{r.utm_content}</span>
                       ) : null}
                       {r.permalink_url ? (
                         <a href={r.permalink_url} target="_blank" rel="noreferrer" className="ml-1.5 inline-flex align-middle text-muted-foreground hover:text-foreground" aria-label="Open post">

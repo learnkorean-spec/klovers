@@ -84,7 +84,7 @@ export default function SuggestedSlots({
                 <div className="flex items-baseline justify-between">
                   <div className="text-base font-semibold">
                     {lcl.weekday} · {lcl.timeFormatted}
-                    <div className="text-[10px] font-normal text-muted-foreground">src: {s.day_name} {s.start_time} {s.timezone}</div>
+                    <div className="text-[11px] font-normal text-muted-foreground">src: {s.day_name} {s.start_time} {s.timezone}</div>
                   </div>
                   <span
                     className="rounded-full bg-white/70 px-2 py-0.5 text-xs font-medium tabular-nums dark:bg-white/10"

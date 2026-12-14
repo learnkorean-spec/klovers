@@ -458,7 +458,7 @@ const AdminToday = () => {
                         <span className="flex min-w-0 flex-wrap items-center gap-2">
                           <span className="truncate font-medium">{r.name?.trim() || r.email || "—"}</span>
                           {r.class_language && (
-                            <Badge variant="secondary" className="capitalize text-[10px]">
+                            <Badge variant="secondary" className="capitalize text-[11px]">
                               {r.class_language}
                             </Badge>
                           )}

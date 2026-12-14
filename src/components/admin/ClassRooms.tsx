@@ -358,14 +358,14 @@ export default function ClassRooms() {
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="text-sm font-semibold text-foreground">{r.title}</span>
                     {!r.showsBookedToo && r.confirmed > 0 && (
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-[11px]">
                         {r.confirmed} {r.countWord}
                       </Badge>
                     )}
                     {/* A booking is a ceiling, not a turnout. The gap between
                         the two numbers is the thing worth acting on. */}
                     {r.showsBookedToo && (
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-[11px] text-muted-foreground">
                         {r.people === 0 ? "nobody booked yet" : `${r.people} booked`}
                       </span>
                     )}

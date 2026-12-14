@@ -229,9 +229,9 @@ export default function TrialSessionsToOpen() {
                     ? <DoorOpen className="h-4 w-4 shrink-0 text-muted-foreground" />
                     : <DoorClosed className="h-4 w-4 shrink-0 text-destructive" />}
                   <span className="text-sm font-semibold">{prettyDate(s.date)} · {s.time}</span>
-                  <Badge variant="secondary" className="text-[10px]">{s.language}</Badge>
+                  <Badge variant="secondary" className="text-[11px]">{s.language}</Badge>
                   {!s.hasRoom && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-destructive">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-destructive">
                       <VideoOff className="h-3 w-3" /> no room link
                     </span>
                   )}

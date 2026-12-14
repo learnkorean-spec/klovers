@@ -217,7 +217,7 @@ const NewTraffic = () => {
                         <span className="text-muted-foreground block truncate">{b.email}</span>
                       </span>
                       <span className="flex items-center gap-2 shrink-0 text-muted-foreground">
-                        {b.class_language && <Badge variant="outline" className="text-[10px]">{b.class_language}</Badge>}
+                        {b.class_language && <Badge variant="outline" className="text-[11px]">{b.class_language}</Badge>}
                         {fmt(b.created_at)}
                       </span>
                     </div>
@@ -311,8 +311,8 @@ const NewTraffic = () => {
                       <span className="text-muted-foreground block truncate">{l.email}</span>
                     </span>
                     <span className="flex items-center gap-2 shrink-0 text-muted-foreground">
-                      <Badge variant="secondary" className="text-[10px]">{l.utm_source ? l.utm_source : "organic"}</Badge>
-                      <Badge variant="outline" className="text-[10px]">{sourceLabel(l.source)}</Badge>
+                      <Badge variant="secondary" className="text-[11px]">{l.utm_source ? l.utm_source : "organic"}</Badge>
+                      <Badge variant="outline" className="text-[11px]">{sourceLabel(l.source)}</Badge>
                       {l.country && <span>{l.country}</span>}
                       {fmt(l.created_at)}
                     </span>

@@ -215,20 +215,20 @@ export function FunnelBadges({ status }: { status: FunnelStatus | undefined }) {
   const stage = status.paid ? "paid" : status.enrolled ? "enrolled" : status.signed_up ? "signed up" : null;
   return (
     <>
-      {status.tg_linked && <Badge variant="outline" className="text-[10px]">on bot</Badge>}
+      {status.tg_linked && <Badge variant="outline" className="text-[11px]">on bot</Badge>}
       {status.joined_at ? (
-        <Badge variant="outline" className="text-[10px] border-green-500 text-green-700 dark:text-green-400">
+        <Badge variant="outline" className="text-[11px] border-green-500 text-green-700 dark:text-green-400">
           joined {status.invite_chat ?? "group"}
         </Badge>
       ) : status.invite_sent_at ? (
-        <Badge variant="outline" className="text-[10px] border-amber-500 text-amber-700 dark:text-amber-400">
+        <Badge variant="outline" className="text-[11px] border-amber-500 text-amber-700 dark:text-amber-400">
           invited, not joined
         </Badge>
       ) : null}
       {stage && (
         <Badge
           variant="outline"
-          className={`text-[10px] ${status.paid ? "border-green-500 text-green-700 dark:text-green-400" : ""}`}
+          className={`text-[11px] ${status.paid ? "border-green-500 text-green-700 dark:text-green-400" : ""}`}
         >
           {stage}
         </Badge>

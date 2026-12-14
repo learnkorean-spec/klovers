@@ -779,7 +779,7 @@ const GroupAttendanceManager = ({
                           return (
                             <SelectItem key={g.id} value={g.id}>
                               <span className="font-medium">{g.name}</span>
-                              {g.level && <Badge variant="secondary" className="ml-2 text-[10px] py-0">{g.level}</Badge>}
+                              {g.level && <Badge variant="secondary" className="ml-2 text-[11px] py-0">{g.level}</Badge>}
                               {schedule && <span className="text-muted-foreground ml-2 text-xs">({schedule})</span>}
                             </SelectItem>
                           );
@@ -911,7 +911,7 @@ const GroupAttendanceManager = ({
                               </AvatarFallback>
                             </Avatar>
                           </div>
-                          <span className="text-[10px] text-muted-foreground max-w-[60px] truncate text-center">
+                          <span className="text-[11px] text-muted-foreground max-w-[60px] truncate text-center">
                             {row.student_name?.split(" ")[0] || "—"}
                           </span>
                           {row.status === "present" ? (
@@ -1192,9 +1192,9 @@ const GroupAttendanceManager = ({
                               <p className="font-semibold text-foreground truncate">{g.name}</p>
                               <div className="flex flex-wrap items-center gap-1.5 mt-1">
                                 {g.level && (
-                                  <Badge variant="secondary" className="text-[10px]">{getLevelShortLabel(g.level)}</Badge>
+                                  <Badge variant="secondary" className="text-[11px]">{getLevelShortLabel(g.level)}</Badge>
                                 )}
-                                <Badge variant={g.course_type === "private" ? "destructive" : "outline"} className="text-[10px]">
+                                <Badge variant={g.course_type === "private" ? "destructive" : "outline"} className="text-[11px]">
                                   {g.course_type}
                                 </Badge>
                                 <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -1239,7 +1239,7 @@ const GroupAttendanceManager = ({
                             ) : (
                               <>
                                 {/* Header row */}
-                                <div className="grid grid-cols-[1fr_auto] gap-2 px-3 py-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                                <div className="grid grid-cols-[1fr_auto] gap-2 px-3 py-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                                   <span>Student</span>
                                   <span className="flex gap-4 justify-end">
                                     <span className="w-16 text-center">Attended</span>
@@ -1254,7 +1254,7 @@ const GroupAttendanceManager = ({
                                     <div key={m.user_id} className="grid grid-cols-[1fr_auto] gap-2 items-center px-3 py-2 rounded-md bg-muted/20 hover:bg-muted/40 transition-colors">
                                       <div className="flex items-center gap-2 min-w-0">
                                         <Avatar className="h-7 w-7 shrink-0">
-                                          <AvatarFallback className="bg-muted text-foreground text-[10px] font-semibold">
+                                          <AvatarFallback className="bg-muted text-foreground text-[11px] font-semibold">
                                             {(m.name || "?").slice(0, 2).toUpperCase()}
                                           </AvatarFallback>
                                         </Avatar>
@@ -1265,10 +1265,10 @@ const GroupAttendanceManager = ({
                                       </div>
                                       <div className="flex gap-4 items-center justify-end">
                                         <span className="w-16 text-center">
-                                          <Badge variant="outline" className="text-[10px]">{m.attendance_count}</Badge>
+                                          <Badge variant="outline" className="text-[11px]">{m.attendance_count}</Badge>
                                         </span>
                                         <span className="w-16 text-center">
-                                          <Badge variant={m.sessions_remaining <= 0 ? "destructive" : "secondary"} className="text-[10px]">
+                                          <Badge variant={m.sessions_remaining <= 0 ? "destructive" : "secondary"} className="text-[11px]">
                                             {m.sessions_remaining}
                                           </Badge>
                                         </span>
@@ -1276,7 +1276,7 @@ const GroupAttendanceManager = ({
                                           {currLabel}{m.amount_paid.toLocaleString()}
                                         </span>
                                         <span className="w-16 text-center">
-                                          <Badge variant={m.member_status === "active" ? "secondary" : "outline"} className="text-[10px]">
+                                          <Badge variant={m.member_status === "active" ? "secondary" : "outline"} className="text-[11px]">
                                             {m.member_status}
                                           </Badge>
                                         </span>

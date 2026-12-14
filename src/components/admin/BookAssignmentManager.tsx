@@ -101,7 +101,7 @@ function Chip({ tone, children }: { tone: "live" | "wait" | "plain"; children: R
     : tone === "wait" ? "border-klovers-yellow bg-klovers-yellow text-charcoal"
     : "border-border bg-muted text-muted-foreground";
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${cls}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${cls}`}>
       {tone === "live" && <span className="h-1.5 w-1.5 rounded-full bg-klovers-green" aria-hidden="true" />}
       {children}
     </span>

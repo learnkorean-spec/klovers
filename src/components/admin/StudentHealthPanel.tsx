@@ -118,7 +118,7 @@ const StudentHealthPanel = ({ overviewRows }: Props) => {
                         <span className="text-muted-foreground truncate block">{r.email}</span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <Badge className={`text-[10px] border ${badgeClass}`}>
+                        <Badge className={`text-[11px] border ${badgeClass}`}>
                           {r.sessions_remaining} left
                         </Badge>
                         <a

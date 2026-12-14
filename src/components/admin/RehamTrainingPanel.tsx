@@ -1888,7 +1888,7 @@ export default function RehamTrainingPanel() {
               >
                 <span className="text-lg">{field.icon}</span>
                 <span className="text-xs font-semibold">{field.label}</span>
-                <span className="text-[10px] text-muted-foreground">{field.labelKr}</span>
+                <span className="text-[11px] text-muted-foreground">{field.labelKr}</span>
               </button>
             ))}
           </div>
@@ -1971,7 +1971,7 @@ export default function RehamTrainingPanel() {
                     <Badge
                       variant="secondary"
                       className={cn(
-                        "mt-1 shrink-0 text-[10px] font-medium",
+                        "mt-1 shrink-0 text-[11px] font-medium",
                         SECTION_COLORS[line.section] ?? "",
                       )}
                     >
@@ -2148,7 +2148,7 @@ export default function RehamTrainingPanel() {
                           : "hover:bg-accent/50"
                       }`}
                     >
-                      <span className={`inline-flex items-center justify-center h-5 w-5 rounded-full text-[10px] font-bold shrink-0 ${
+                      <span className={`inline-flex items-center justify-center h-5 w-5 rounded-full text-[11px] font-bold shrink-0 ${
                         i === currentIndex
                           ? "bg-primary text-primary-foreground"
                           : completed.has(ex.id)
@@ -2156,7 +2156,7 @@ export default function RehamTrainingPanel() {
                           : "bg-muted text-muted-foreground"
                       }`}>{i + 1}</span>
                       <span className="truncate flex-1" lang="ko">{ex.interviewer.korean}</span>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{ex.topic}</span>
+                      <span className="text-[11px] text-muted-foreground shrink-0">{ex.topic}</span>
                       {completed.has(ex.id) && <CheckCircle2 className="h-3 w-3 text-green-500 shrink-0" />}
                     </button>
                   ))}
@@ -2187,7 +2187,7 @@ export default function RehamTrainingPanel() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate" lang="ko">{ex.interviewer.korean}</p>
                     <p className="text-xs text-muted-foreground truncate">{ex.interviewer.english}</p>
-                    <Badge variant="outline" className="mt-1 text-[10px]">{ex.topic}</Badge>
+                    <Badge variant="outline" className="mt-1 text-[11px]">{ex.topic}</Badge>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     {completed.has(ex.id) && (
@@ -2291,7 +2291,7 @@ export default function RehamTrainingPanel() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <Badge variant="outline" className="text-[10px]">{ex.topic}</Badge>
+                              <Badge variant="outline" className="text-[11px]">{ex.topic}</Badge>
                               <Button
                                 size="sm"
                                 variant="ghost"
@@ -2622,7 +2622,7 @@ export default function RehamTrainingPanel() {
                     <div className="space-y-2">
                       {KEY_METRICS.map((m, i) => (
                         <div key={i} className="flex items-center gap-3 p-2 rounded-lg border hover:bg-accent/30 transition-colors">
-                          <Badge variant="secondary" className="text-[10px] shrink-0 w-40 justify-center">{m.label}</Badge>
+                          <Badge variant="secondary" className="text-[11px] shrink-0 w-40 justify-center">{m.label}</Badge>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium" lang="ko">{m.korean}</p>
                             <p className="text-xs text-muted-foreground">{m.english}</p>
@@ -2734,7 +2734,7 @@ export default function RehamTrainingPanel() {
                               </button>
                               <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium" lang="ko">{w.korean}</p>
-                                <p className="text-[10px] text-muted-foreground italic">{w.romanization}</p>
+                                <p className="text-[11px] text-muted-foreground italic">{w.romanization}</p>
                                 <p className="text-xs text-muted-foreground">{w.english}</p>
                               </div>
                               <PlayBtn onClick={() => speakKorean(w.korean)} variant="kr" disabled={isSpeaking} />
@@ -2807,7 +2807,7 @@ export default function RehamTrainingPanel() {
                   >
                     {fcLevel === 0 && <span className="mr-1 opacity-60">{cat.level}급</span>}
                     {cat.category.split("(")[0].trim()}
-                    <Badge variant="secondary" className="ml-1 text-[10px] h-4">
+                    <Badge variant="secondary" className="ml-1 text-[11px] h-4">
                       {cat.words.filter((w) => fcMastered.has(w.korean)).length}/{cat.words.length}
                     </Badge>
                   </Button>
@@ -2855,7 +2855,7 @@ export default function RehamTrainingPanel() {
                 <div className="absolute top-3 left-3">
                   <Badge
                     variant="outline"
-                    className={cn("text-[10px]", fcMastered.has(fcCurrent.korean)
+                    className={cn("text-[11px]", fcMastered.has(fcCurrent.korean)
                       ? "bg-green-100 text-green-700 border-green-300"
                       : fcSeen.has(fcCurrent.korean)
                         ? "bg-amber-100 text-amber-700 border-amber-300"
@@ -2865,7 +2865,7 @@ export default function RehamTrainingPanel() {
                   </Badge>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-[11px]">
                     {fcFlipped ? "Click to flip back" : "Click to reveal"}
                   </Badge>
                 </div>
@@ -3105,7 +3105,7 @@ export default function RehamTrainingPanel() {
                               <Badge
                                 variant="secondary"
                                 className={cn(
-                                  "mt-1 shrink-0 text-[10px] font-medium",
+                                  "mt-1 shrink-0 text-[11px] font-medium",
                                   SECTION_COLORS[line.section] ?? "",
                                 )}
                               >
@@ -3141,7 +3141,7 @@ export default function RehamTrainingPanel() {
                               <CardContent className="p-3 space-y-2">
                                 <div className="flex items-start justify-between gap-2">
                                   <div className="flex-1 min-w-0">
-                                    <Badge variant="outline" className="text-[10px] mb-1">{ex.topic}</Badge>
+                                    <Badge variant="outline" className="text-[11px] mb-1">{ex.topic}</Badge>
                                     <div className="p-2 rounded bg-blue-50 dark:bg-blue-950/30 space-y-1">
                                       <p className="text-xs font-medium" lang="ko">{ex.interviewer.korean}</p>
                                       <p className="text-xs text-muted-foreground">{ex.interviewer.english}</p>

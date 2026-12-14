@@ -157,7 +157,7 @@ export default function RequestsTable({ bookings }: { bookings: AdminTrialBookin
                     return (
                       <>
                         {lcl.weekday || b.day_name}, {lcl.dateStr} · {lcl.timeFormatted}
-                        <div className="text-[10px] text-muted-foreground">src: {b.day_name}, {b.trial_date} {b.start_time} {srcTz}</div>
+                        <div className="text-[11px] text-muted-foreground">src: {b.day_name}, {b.trial_date} {b.start_time} {srcTz}</div>
                       </>
                     );
                   })()}
@@ -226,7 +226,7 @@ export default function RequestsTable({ bookings }: { bookings: AdminTrialBookin
                 <td className="px-3 py-2 text-xs text-muted-foreground">
                   <div>{formatDateTime(b.cancelled_at)}</div>
                   {b.cancel_reason && (
-                    <div className="text-[10px] text-muted-foreground/80">{b.cancel_reason.replace(/_/g, ' ')}</div>
+                    <div className="text-[11px] text-muted-foreground/80">{b.cancel_reason.replace(/_/g, ' ')}</div>
                   )}
                 </td>
               </tr>

@@ -165,6 +165,7 @@ const PersonalTrialManager = () => {
   };
 
   const removeSlot = async (slot: SlotRow) => {
+    if (!window.confirm("Remove this hour? Students will no longer be able to pick it.")) return;
     setBusyId(slot.id);
     try {
       const { error } = await supabase.from("personal_trial_slots").delete().eq("id", slot.id);

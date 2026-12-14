@@ -1155,7 +1155,7 @@ const AdminDashboard = () => {
                           )}
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent side="bottom" className="text-[10px]">
+                      <TooltipContent side="bottom" className="text-[11px]">
                         Alt+{idx + 1}
                       </TooltipContent>
                     </Tooltip>
@@ -1196,7 +1196,7 @@ const AdminDashboard = () => {
                     <FileCheck className="h-3.5 w-3.5" /> Enrollments
                     {actionableEnrollments > 0 && (
                       <span className="relative inline-flex">
-                        <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{actionableEnrollments}</Badge>
+                        <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[11px] rounded-full">{actionableEnrollments}</Badge>
                         <span className="absolute inset-0 rounded-full bg-destructive/60 animate-ping" />
                       </span>
                     )}
@@ -1206,7 +1206,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="leads" className={tabCls("leads")}>
                     <Users className="h-3.5 w-3.5" /> New Leads
                     {newLeadsCount > 0 && (
-                      <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{newLeadsCount}</Badge>
+                      <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[11px] rounded-full">{newLeadsCount}</Badge>
                     )}
                   </TabsTrigger>
                 )}
@@ -1214,7 +1214,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="trials" className={tabCls("trials")}>
                     <Users className="h-3.5 w-3.5" /> Trial Classes
                     {trialStats.pending > 0 && (
-                      <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{trialStats.pending}</Badge>
+                      <Badge variant="secondary" className="h-4 min-w-4 px-1 text-[11px] rounded-full">{trialStats.pending}</Badge>
                     )}
                   </TabsTrigger>
                 )}
@@ -1278,7 +1278,7 @@ const AdminDashboard = () => {
                   <TabsTrigger value="group-attendance" className={tabCls("group-attendance")}>
                     <Users className="h-3.5 w-3.5" /> Groups
                     {pendingAttendance > 0 && (
-                      <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[9px] rounded-full">{pendingAttendance}</Badge>
+                      <Badge variant="destructive" className="h-4 min-w-4 px-1 text-[11px] rounded-full">{pendingAttendance}</Badge>
                     )}
                   </TabsTrigger>
                 )}
@@ -1826,18 +1826,18 @@ const AdminDashboard = () => {
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-lg bg-muted/50 px-3 py-2 text-center">
                   <p className="text-lg font-bold text-foreground">{referralStats.total}</p>
-                  <p className="text-[10px] text-muted-foreground">Friends Enrolled</p>
-                  <p className="text-[10px] text-green-600 dark:text-green-400 font-medium">+{REFERRAL_CONVERSION_BONUS_PCT}% each</p>
+                  <p className="text-[11px] text-muted-foreground">Friends Enrolled</p>
+                  <p className="text-[11px] text-green-600 dark:text-green-400 font-medium">+{REFERRAL_CONVERSION_BONUS_PCT}% each</p>
                 </div>
                 <div className="rounded-lg bg-muted/50 px-3 py-2 text-center">
                   <p className="text-lg font-bold text-foreground">{Math.max(0, referralStats.totalClicks - referralStats.total)}</p>
-                  <p className="text-[10px] text-muted-foreground">Link-Only Visitors</p>
-                  <p className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">+{REFERRAL_CLICK_BONUS_PCT}% each</p>
+                  <p className="text-[11px] text-muted-foreground">Link-Only Visitors</p>
+                  <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">+{REFERRAL_CLICK_BONUS_PCT}% each</p>
                 </div>
                 <div className="rounded-lg bg-muted/50 px-3 py-2 text-center">
                   <p className="text-lg font-bold text-foreground">{referralStats.perUser.length}</p>
-                  <p className="text-[10px] text-muted-foreground">Active Referrers</p>
-                  <p className="text-[10px] text-muted-foreground">max {REFERRAL_MAX_BONUS_PCT}% bonus</p>
+                  <p className="text-[11px] text-muted-foreground">Active Referrers</p>
+                  <p className="text-[11px] text-muted-foreground">max {REFERRAL_MAX_BONUS_PCT}% bonus</p>
                 </div>
               </div>
 
@@ -1871,7 +1871,7 @@ const AdminDashboard = () => {
                       </tbody>
                     </table>
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-2 italic">
+                  <p className="text-[11px] text-muted-foreground mt-2 italic">
                     Formula: (enrolled x {REFERRAL_CONVERSION_BONUS_PCT}%) + (click-only visitors x {REFERRAL_CLICK_BONUS_PCT}%), capped at {REFERRAL_MAX_BONUS_PCT}%. Stacks with the 20% promo code for up to {REFERRAL_MAX_BONUS_PCT + 20}% total.
                   </p>
                 </div>

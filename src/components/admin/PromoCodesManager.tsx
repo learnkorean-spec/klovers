@@ -286,21 +286,21 @@ const PromoCodesManager = () => {
                     <TableCell className="text-xs">{c.currency ?? "Any"}</TableCell>
                     <TableCell className="text-xs">
                       {c.uses_count}{c.max_uses ? ` / ${c.max_uses}` : ""}
-                      {exhausted && <Badge className="ml-1 text-[10px] bg-destructive/10 text-destructive border-destructive/20">Exhausted</Badge>}
+                      {exhausted && <Badge className="ml-1 text-[11px] bg-destructive/10 text-destructive border-destructive/20">Exhausted</Badge>}
                     </TableCell>
                     <TableCell className="text-xs">
                       {c.expires_at
                         ? <>
                             {new Date(c.expires_at).toLocaleDateString()}
-                            {expired && <Badge className="ml-1 text-[10px] bg-muted text-muted-foreground">Expired</Badge>}
+                            {expired && <Badge className="ml-1 text-[11px] bg-muted text-muted-foreground">Expired</Badge>}
                           </>
                         : "Never"}
                     </TableCell>
                     <TableCell>
                       {c.active && !expired && !exhausted ? (
-                        <Badge className="text-[10px] bg-green-100 text-green-700 border-green-200">Active</Badge>
+                        <Badge className="text-[11px] bg-green-100 text-green-700 border-green-200">Active</Badge>
                       ) : (
-                        <Badge className="text-[10px] bg-muted text-muted-foreground">Inactive</Badge>
+                        <Badge className="text-[11px] bg-muted text-muted-foreground">Inactive</Badge>
                       )}
                     </TableCell>
                     <TableCell>

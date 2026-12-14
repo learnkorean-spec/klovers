@@ -547,7 +547,7 @@ export default function TrialAttendanceRoster() {
                                   type="button"
                                   size="sm"
                                   variant="ghost"
-                                  className="h-5 px-1 text-[10px] shrink-0"
+                                  className="h-5 px-1 text-[11px] shrink-0"
                                   disabled={markingId === s.id}
                                   onClick={() => markChased(s)}
                                   title="I chased this one myself — WhatsApp, a call. Record it here so nobody chases them twice."

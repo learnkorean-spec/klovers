@@ -570,12 +570,12 @@ const TrialAttendance = ({ days = 14 }: TrialAttendanceProps) => {
               <span className="flex items-center gap-2 text-xs font-semibold">
                 {label}
                 {s.language && (
-                  <Badge variant="secondary" className="text-[10px] capitalize">
+                  <Badge variant="secondary" className="text-[11px] capitalize">
                     {s.language}
                   </Badge>
                 )}
                 {locked && (
-                  <Badge variant="outline" className="text-[10px]">confirmed</Badge>
+                  <Badge variant="outline" className="text-[11px]">confirmed</Badge>
                 )}
               </span>
 
@@ -668,7 +668,7 @@ const TrialAttendance = ({ days = 14 }: TrialAttendanceProps) => {
                       <span className="text-[11px] text-muted-foreground">said she couldn't</span>
                     )}
                     {r.attended_letter_sent_at && (
-                      <Badge variant="outline" className="text-[10px]">letter sent</Badge>
+                      <Badge variant="outline" className="text-[11px]">letter sent</Badge>
                     )}
                     <FunnelBadges status={funnel?.get(r.id)} />
                   </span>

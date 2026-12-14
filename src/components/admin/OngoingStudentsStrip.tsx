@@ -288,13 +288,13 @@ function SortablePrivateRow({
         </span>
         {classmate && (
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${classmate.color.bg} ${classmate.color.text}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${classmate.color.bg} ${classmate.color.text}`}
           >
             Group
           </span>
         )}
         {paused && (
-          <Badge variant="outline" className="text-[10px] border-pink-400 text-pink-600">
+          <Badge variant="outline" className="text-[11px] border-pink-400 text-pink-600">
             Paused
           </Badge>
         )}
@@ -584,12 +584,12 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
               <span className="text-xs font-normal text-muted-foreground">({total})</span>
             )}
             {needsAttention > 0 && (
-              <Badge variant="destructive" className="text-[10px]">
+              <Badge variant="destructive" className="text-[11px]">
                 {needsAttention} need{needsAttention === 1 ? "s" : ""} attention
               </Badge>
             )}
             {pausedCount > 0 && (
-              <Badge variant="outline" className="text-[10px] border-pink-400 text-pink-600">
+              <Badge variant="outline" className="text-[11px] border-pink-400 text-pink-600">
                 {pausedCount} paused
               </Badge>
             )}
@@ -626,7 +626,7 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
             {legendEntries.map(({ label, color }) => (
               <span
                 key={label}
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${color.bg} ${color.text}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${color.bg} ${color.text}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${color.dot}`} aria-hidden="true" />
                 {label}
@@ -722,13 +722,13 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="text-sm font-medium text-foreground">{s.name}</span>
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${color.bg} ${color.text}`}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${color.bg} ${color.text}`}
                         >
                           <span className={`h-1.5 w-1.5 rounded-full ${color.dot}`} aria-hidden="true" />
                           {s.groupName}
                         </span>
                         {!s.started && (
-                          <Badge variant="outline" className="text-[10px] text-amber-600 border-amber-300">
+                          <Badge variant="outline" className="text-[11px] text-amber-600 border-amber-300">
                             class not started
                           </Badge>
                         )}

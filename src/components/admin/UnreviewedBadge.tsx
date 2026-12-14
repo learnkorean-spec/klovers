@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { ShieldAlert } from "lucide-react";
 
 export const UnreviewedBadge = ({ className = "" }: { className?: string }) => (
-  <Badge variant="outline" className={`text-[10px] border-amber-400 text-amber-700 ${className}`}>
+  <Badge variant="outline" className={`text-[11px] border-amber-400 text-amber-700 ${className}`}>
     <ShieldAlert className="h-3 w-3 mr-1" /> start date not reviewed
   </Badge>
 );

@@ -77,7 +77,7 @@ const LifecycleFunnel = ({ pendingCount }: FunnelProps) => {
                       <Icon className={`h-4 w-4 ${stage.text}`} aria-hidden="true" />
                     </div>
                     {hasPending && (
-                      <span className="text-[9px] font-bold bg-klovers-yellow text-charcoal rounded-full px-1.5 py-0.5 leading-none shrink-0">
+                      <span className="text-[11px] font-bold bg-klovers-yellow text-charcoal rounded-full px-1.5 py-0.5 leading-none shrink-0">
                         +{pendingCount}
                       </span>
                     )}
@@ -92,7 +92,7 @@ const LifecycleFunnel = ({ pendingCount }: FunnelProps) => {
                   </p>
                   {/* Leads is the denominator; "100% of leads" under it says nothing. */}
                   {stage.key !== "leads" && count !== undefined && (
-                    <p className="text-[10px] mt-0.5 font-semibold text-muted-foreground">{pct}% of leads</p>
+                    <p className="text-[11px] mt-0.5 font-semibold text-muted-foreground">{pct}% of leads</p>
                   )}
                 </div>
               </CardContent>

@@ -188,22 +188,22 @@ function EnrollmentCardInner(props: EnrollmentCardProps) {
               <div className="flex items-center gap-2 flex-wrap">
                 <p className="font-semibold text-foreground">{e.profiles?.name || "Unknown"} — {e.profiles?.email}</p>
                 {e.negative_since && (
-                  <Badge variant="destructive" className="text-[10px] h-5 px-1.5 shrink-0">
+                  <Badge variant="destructive" className="text-[11px] h-5 px-1.5 shrink-0">
                     Overdue {overdueDays}d
                   </Badge>
                 )}
                 {waitingDays > 0 && (
-                  <Badge variant="outline" className="text-[10px] h-5 px-1.5 shrink-0 border-amber-400 text-amber-700 bg-amber-50 dark:text-amber-400 dark:border-amber-600 dark:bg-amber-950/20">
+                  <Badge variant="outline" className="text-[11px] h-5 px-1.5 shrink-0 border-amber-400 text-amber-700 bg-amber-50 dark:text-amber-400 dark:border-amber-600 dark:bg-amber-950/20">
                     Waiting {waitingDays}d
                   </Badge>
                 )}
                 {noClassLinkDays >= 3 && (
-                  <Badge variant="outline" className="text-[10px] h-5 px-1.5 shrink-0 border-red-400 text-red-700 bg-red-50 dark:text-red-400 dark:border-red-600 dark:bg-red-950/20">
+                  <Badge variant="outline" className="text-[11px] h-5 px-1.5 shrink-0 border-red-400 text-red-700 bg-red-50 dark:text-red-400 dark:border-red-600 dark:bg-red-950/20">
                     No link! {noClassLinkDays}d
                   </Badge>
                 )}
                 {(e.id === "4d2d9f54-1848-4ba5-b3ba-07235aa81fa2" || e.id === "e50c8646-7187-48ee-a3d1-e4f2c64c72f2") && (
-                  <Badge variant="outline" className="text-[10px] h-5 px-1.5 shrink-0 border-slate-400 text-slate-700 bg-slate-50 dark:text-slate-400 dark:border-slate-600 dark:bg-slate-950/20">
+                  <Badge variant="outline" className="text-[11px] h-5 px-1.5 shrink-0 border-slate-400 text-slate-700 bg-slate-50 dark:text-slate-400 dark:border-slate-600 dark:bg-slate-950/20">
                     TBA
                   </Badge>
                 )}

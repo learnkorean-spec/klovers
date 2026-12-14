@@ -354,6 +354,7 @@ const TeacherAvailabilityManager = () => {
   };
 
   const remove = async (slot: Slot) => {
+    if (!window.confirm("Remove this hour? Students will no longer be able to pick it.")) return;
     setBusyId(slot.id);
     try {
       const { error } = await supabase.from("teacher_availability").delete().eq("id", slot.id);
@@ -477,7 +478,7 @@ const TeacherAvailabilityManager = () => {
                   <div className="flex items-baseline justify-between border-b px-2.5 py-1.5">
                     <span className="text-xs font-semibold">{SHORT[d]}</span>
                     {list.length > 0 && (
-                      <span className="text-[10px] tabular-nums text-muted-foreground">{list.length}</span>
+                      <span className="text-[11px] tabular-nums text-muted-foreground">{list.length}</span>
                     )}
                   </div>
 
@@ -539,18 +540,18 @@ const TeacherAvailabilityManager = () => {
                               </span>
                             </div>
 
-                            <p className="text-[10px] leading-tight text-muted-foreground">
+                            <p className="text-[11px] leading-tight text-muted-foreground">
                               {there.text} {ZONES[otherKey].short}
                             </p>
 
                             {bad ? (
-                              <p className="mt-1 flex items-start gap-1 text-[10px] leading-tight text-destructive">
+                              <p className="mt-1 flex items-start gap-1 text-[11px] leading-tight text-destructive">
                                 <AlertTriangle className="mt-px h-2.5 w-2.5 shrink-0" />
                                 <span className="truncate">{clashes[0]}</span>
                               </p>
                             ) : (
                               !slot.is_available && (
-                                <p className="mt-1 text-[10px] leading-tight text-muted-foreground">paused</p>
+                                <p className="mt-1 text-[11px] leading-tight text-muted-foreground">paused</p>
                               )
                             )}
                           </div>

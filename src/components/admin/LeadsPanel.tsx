@@ -451,25 +451,25 @@ const LeadsPanel: React.FC = () => {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <div className="bg-background border border-border rounded-lg px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Sent</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Sent</p>
                 <p className="text-lg font-bold">{recoveryKpi.total_sent}</p>
               </div>
               <div className="bg-background border border-border rounded-lg px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Opened</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Opened</p>
                 <p className="text-lg font-bold">{recoveryKpi.leads_opened}</p>
-                <p className="text-[10px] text-muted-foreground">{recoveryKpi.open_rate_pct}%</p>
+                <p className="text-[11px] text-muted-foreground">{recoveryKpi.open_rate_pct}%</p>
               </div>
               <div className="bg-background border border-border rounded-lg px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Clicked</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Clicked</p>
                 <p className="text-lg font-bold">{recoveryKpi.leads_clicked}</p>
-                <p className="text-[10px] text-muted-foreground">{recoveryKpi.click_rate_pct}%</p>
+                <p className="text-[11px] text-muted-foreground">{recoveryKpi.click_rate_pct}%</p>
               </div>
               <div className="bg-background border border-border rounded-lg px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Booked</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Booked</p>
                 <p className="text-lg font-bold text-green-700 dark:text-green-400">{recoveryKpi.leads_converted}</p>
               </div>
               <div className="bg-background border border-border rounded-lg px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Recovery</p>
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground">Recovery</p>
                 <p className="text-lg font-bold">{recoveryKpi.recovery_rate_pct}%</p>
               </div>
             </div>

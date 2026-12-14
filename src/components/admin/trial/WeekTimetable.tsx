@@ -482,7 +482,7 @@ const WeekTimetable = () => {
                 return (
                   <span
                     key={t}
-                    className="absolute right-2 -translate-y-1/2 text-[10px] tabular-nums text-muted-foreground"
+                    className="absolute right-2 -translate-y-1/2 text-[11px] tabular-nums text-muted-foreground"
                     style={{ top: (t - bounds.lo) * PX }}
                   >
                     {label(t)}

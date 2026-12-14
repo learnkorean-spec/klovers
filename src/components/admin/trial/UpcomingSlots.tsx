@@ -142,12 +142,12 @@ export default function UpcomingSlots({
                 >
                   <td className="px-3 py-2 font-mono tabular-nums">
                     {lcl.dateStr}
-                    <div className="text-[10px] text-muted-foreground">({s.occurrence_date} src)</div>
+                    <div className="text-[11px] text-muted-foreground">({s.occurrence_date} src)</div>
                   </td>
                   <td className="px-3 py-2">{lcl.weekday || s.day_name}</td>
                   <td className="px-3 py-2 font-mono">
                     {lcl.timeFormatted} <span className="text-muted-foreground">({adminTz})</span>
-                    <div className="text-[10px] text-muted-foreground">{s.start_time} {s.timezone}</div>
+                    <div className="text-[11px] text-muted-foreground">{s.start_time} {s.timezone}</div>
                   </td>
                   <td className="px-3 py-2">{s.duration_min} min</td>
                   <td className="px-3 py-2 text-right tabular-nums">{s.capacity}</td>

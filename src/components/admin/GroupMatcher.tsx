@@ -1274,13 +1274,13 @@ const GroupMatcher = () => {
                           <div className="flex flex-wrap items-center gap-1 mt-1">
                             <span className="text-xs text-muted-foreground">Preferred days:</span>
                             {m.preferred_days.map(d => (
-                              <Badge key={d} variant="outline" className="text-[10px] bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-700">{d}</Badge>
+                              <Badge key={d} variant="outline" className="text-[11px] bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-700">{d}</Badge>
                             ))}
                           </div>
                         ) : m.preferred_day ? (
                           <div className="flex flex-wrap items-center gap-1 mt-1">
                             <span className="text-xs text-muted-foreground">Preferred day:</span>
-                            <Badge variant="outline" className="text-[10px] bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-700">{m.preferred_day}</Badge>
+                            <Badge variant="outline" className="text-[11px] bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-700">{m.preferred_day}</Badge>
                           </div>
                         ) : null}
 
@@ -1304,7 +1304,7 @@ const GroupMatcher = () => {
                             <div className="mt-1 flex flex-wrap items-center gap-1">
                               <span className="text-xs font-semibold text-green-700 dark:text-green-400">✓ Recommended slots:</span>
                               {matches.slice(0, 5).map((s, i) => (
-                                <Badge key={i} className="text-[10px] bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-700">
+                                <Badge key={i} className="text-[11px] bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-700">
                                   {s.day} {s.time}
                                 </Badge>
                               ))}
@@ -1432,7 +1432,7 @@ const GroupMatcher = () => {
                             <div className="flex items-center gap-1.5 shrink-0">
                               <Badge
                                 variant={isFullReject ? "destructive" : "secondary"}
-                                className="text-[10px]"
+                                className="text-[11px]"
                               >
                                 {isFullReject ? "Enrollment rejected" : "Slot rejected"}
                               </Badge>
@@ -1454,8 +1454,8 @@ const GroupMatcher = () => {
                             </div>
                           </div>
                           <div className="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
-                            <Badge variant="outline" className="text-[10px]">{m.plan_type}</Badge>
-                            {m.level && <Badge variant="outline" className="text-[10px]">{getLevelShortLabel(m.level)}</Badge>}
+                            <Badge variant="outline" className="text-[11px]">{m.plan_type}</Badge>
+                            {m.level && <Badge variant="outline" className="text-[11px]">{getLevelShortLabel(m.level)}</Badge>}
                             {m.slot_rejection_at && (
                               <span>Rejected {new Date(m.slot_rejection_at).toLocaleString()}</span>
                             )}

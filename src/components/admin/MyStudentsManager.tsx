@@ -179,7 +179,7 @@ function earliestBundleToFix(bundles: StudentBundle[]): StudentBundle | null {
 /** "Start date filled in automatically — check it": the marker an auto-filled
  * coverage_start must always carry until Re has actually reviewed it. */
 const UnreviewedBadge = ({ className = "" }: { className?: string }) => (
-  <Badge variant="outline" className={`text-[10px] border-amber-400 text-amber-700 ${className}`}>
+  <Badge variant="outline" className={`text-[11px] border-amber-400 text-amber-700 ${className}`}>
     <ShieldAlert className="h-3 w-3 mr-1" /> start date not reviewed
   </Badge>
 );
@@ -417,7 +417,7 @@ const BundleBox = ({
         <div className="flex flex-wrap gap-1.5">
           {unreviewed && <UnreviewedBadge />}
           {activeBundle && !activeBundle.paid_on && (
-            <Badge variant="outline" className="text-[10px] border-destructive/60 text-destructive">
+            <Badge variant="outline" className="text-[11px] border-destructive/60 text-destructive">
               <Wallet className="h-3 w-3 mr-1" /> unpaid
             </Badge>
           )}
@@ -653,13 +653,13 @@ const BundleManager = ({
                     Bundle {bundleNumbers.get(b.id)} — {b.label}
                     <span className="text-muted-foreground"> · {formatMoney(b.total_price, b.currency)} · {b.total_classes} classes</span>
                   </span>
-                  <Badge variant="outline" className="text-[10px] shrink-0">
+                  <Badge variant="outline" className="text-[11px] shrink-0">
                     {b.status === "active" ? "Active" : b.status === "completed" ? "Finished" : "Cancelled"}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {remaining < 0 ? (
-                    <Badge dir="ltr" className="bg-destructive text-destructive-foreground text-[10px]">
+                    <Badge dir="ltr" className="bg-destructive text-destructive-foreground text-[11px]">
                       {Math.abs(remaining)} over
                     </Badge>
                   ) : (
@@ -755,8 +755,8 @@ const SessionLedger = ({
               <span className="text-muted-foreground w-24">{formatSessionDate(x.session_date)}</span>
               <span>{x.start_time.slice(0, 5)}</span>
               {x.counted
-                ? <Badge variant="outline" className="text-[10px]">1 credit</Badge>
-                : <Badge variant="outline" className="text-[10px] text-muted-foreground">not held</Badge>}
+                ? <Badge variant="outline" className="text-[11px]">1 credit</Badge>
+                : <Badge variant="outline" className="text-[11px] text-muted-foreground">not held</Badge>}
             </span>
             <Button variant="ghost" size="sm" disabled={undoing} onClick={() => onUndo(x.id)}>
               Undo
@@ -1756,7 +1756,7 @@ const MyStudentsManager = () => {
                     {SUBJECT_LABEL[student.subject]}
                   </Badge>
                   {student.country && (
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-[11px]">
                       {student.country}
                       {student.currency ? ` · ${student.currency}` : ""}
                     </Badge>
@@ -1767,7 +1767,7 @@ const MyStudentsManager = () => {
                   {(classmatesByStudent.get(student.id)?.length ?? 0) > 0 && (
                     <Badge
                       variant="outline"
-                      className="text-[10px] bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/30 dark:text-sky-200"
+                      className="text-[11px] bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/30 dark:text-sky-200"
                       title="Same class, same meeting link"
                     >
                       <Users className="h-3 w-3 mr-1" />
@@ -1863,12 +1863,12 @@ const MyStudentsManager = () => {
                         {crossesMidnight(trimSeconds(c.start_time), c.duration_minutes) && (
                           // One class, one row. The badge explains the "+1 day" above
                           // so it never reads as two separate classes.
-                          <Badge variant="outline" className="text-[10px]">runs past midnight</Badge>
+                          <Badge variant="outline" className="text-[11px]">runs past midnight</Badge>
                         )}
                         {/* Surfaced here, not only inside the dialog — a wrong start
                             date silently empties the confirm strip, so it has to be
                             visible at a glance rather than found by opening Edit. */}
-                        <Badge variant="outline" className="text-[10px] text-muted-foreground">
+                        <Badge variant="outline" className="text-[11px] text-muted-foreground">
                           since {formatSessionDate(c.effective_from)}
                         </Badge>
                       </span>
@@ -1948,11 +1948,11 @@ const MyStudentsManager = () => {
                     <div className="min-w-[10rem] flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <h3 className="font-semibold text-base leading-tight truncate">{gs.full_name}</h3>
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-[11px]">
                           <Users className="h-3 w-3 mr-1" /> Group
                         </Badge>
                         {gs.level && (
-                          <Badge variant="outline" className="text-[10px]">{getLevelShortLabel(gs.level)}</Badge>
+                          <Badge variant="outline" className="text-[11px]">{getLevelShortLabel(gs.level)}</Badge>
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground flex items-center gap-1.5">

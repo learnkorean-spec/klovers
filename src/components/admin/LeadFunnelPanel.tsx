@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RefreshCw, TrendingUp, MousePointerClick, Users, UserPlus, Eye, ChevronLeft, ChevronRight, Download, Mail } from "lucide-react";
+import { RefreshCw, TrendingUp, MousePointerClick, Users, UserPlus, Eye, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import BookingSources from "@/components/admin/BookingSources";
 import EnrollSteps from "@/components/admin/EnrollSteps";
@@ -40,7 +40,6 @@ interface FunnelRow {
   clicked_free_trial: boolean | null;
   started_placement: boolean | null;
   viewed_pricing_cta: boolean | null;
-  received_broadcast: boolean | null;
   user_id: string | null;
   signup_completed: boolean | null;
 }
@@ -97,6 +96,7 @@ const LeadFunnelPanel: React.FC = () => {
   const {
     data: events = [],
     isLoading: eventsLoading,
+    isError: eventsFailed,
     refetch: refetchEvents,
   } = useQuery({
     queryKey: ["lead_events", range],
@@ -116,6 +116,7 @@ const LeadFunnelPanel: React.FC = () => {
   const {
     data: funnelRows = [],
     isLoading: funnelLoading,
+    isError: funnelFailed,
     refetch: refetchFunnel,
   } = useQuery({
     queryKey: ["lead_funnel", range],
@@ -146,7 +147,7 @@ const LeadFunnelPanel: React.FC = () => {
       if (!prevRangeDate || !rangeDate) return [];
       const { data } = await supabase
         .from("lead_funnel")
-        .select("clicked_whatsapp, clicked_free_trial, started_placement, viewed_pricing_cta, received_broadcast, signup_completed")
+        .select("clicked_whatsapp, clicked_free_trial, started_placement, viewed_pricing_cta, signup_completed")
         .gte("first_seen", prevRangeDate)
         .lt("first_seen", rangeDate)
         .limit(5000);
@@ -234,7 +235,6 @@ const LeadFunnelPanel: React.FC = () => {
     const trial = funnelRows.filter((r) => r.clicked_free_trial).length;
     const placement = funnelRows.filter((r) => r.started_placement).length;
     const pricing = funnelRows.filter((r) => r.viewed_pricing_cta).length;
-    const broadcast = funnelRows.filter((r) => r.received_broadcast).length;
     const signups = funnelRows.filter((r) => r.signup_completed).length;
 
     const prevTotal = prevFunnelRows.length;
@@ -242,25 +242,23 @@ const LeadFunnelPanel: React.FC = () => {
     const prevTrial = (prevFunnelRows as typeof funnelRows).filter((r) => r.clicked_free_trial).length;
     const prevPlacement = (prevFunnelRows as typeof funnelRows).filter((r) => r.started_placement).length;
     const prevPricing = (prevFunnelRows as typeof funnelRows).filter((r) => r.viewed_pricing_cta).length;
-    const prevBroadcast = (prevFunnelRows as typeof funnelRows).filter((r) => r.received_broadcast).length;
     const prevSignups = (prevFunnelRows as typeof funnelRows).filter((r) => r.signup_completed).length;
 
     const delta = (cur: number, prev: number) =>
       prev === 0 ? null : Math.round(((cur - prev) / prev) * 100);
 
     return {
-      total, wa, trial, placement, pricing, broadcast, signups,
+      total, wa, trial, placement, pricing, signups,
       deltas: {
         total: delta(total, prevTotal),
         wa: delta(wa, prevWa),
         trial: delta(trial, prevTrial),
         placement: delta(placement, prevPlacement),
         pricing: delta(pricing, prevPricing),
-        broadcast: delta(broadcast, prevBroadcast),
         signups: delta(signups, prevSignups),
       },
     };
-  }, [funnelRows]);
+  }, [funnelRows, prevFunnelRows]);
 
   // Source breakdown for the "sources" tab
   const sourceBreakdown = useMemo(() => {
@@ -368,6 +366,12 @@ const LeadFunnelPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {(eventsFailed || funnelFailed) && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          <span>Could not load the funnel data, so the numbers below may be empty or incomplete.</span>
+          <Button size="sm" variant="outline" onClick={() => { refetchEvents(); refetchFunnel(); }}>Retry</Button>
+        </div>
+      )}
       {/* Header row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Lead Funnel Analytics</h2>
@@ -395,14 +399,13 @@ const LeadFunnelPanel: React.FC = () => {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           { label: "Sessions", value: stats.total, icon: Eye, color: "text-slate-600", deltaKey: "total" as const },
           { label: "WhatsApp Clicks", value: stats.wa, icon: MousePointerClick, color: "text-green-600", deltaKey: "wa" as const },
           { label: "Placement Starts", value: stats.placement, icon: TrendingUp, color: "text-purple-600", deltaKey: "placement" as const },
           { label: "Free Trial Clicks", value: stats.trial, icon: MousePointerClick, color: "text-blue-600", deltaKey: "trial" as const },
           { label: "Pricing Views", value: stats.pricing, icon: Eye, color: "text-amber-600", deltaKey: "pricing" as const },
-          { label: "Broadcast Sent", value: stats.broadcast, icon: Mail, color: "text-indigo-600", sub: pct(stats.broadcast, stats.total), deltaKey: "broadcast" as const },
           { label: "Signups", value: stats.signups, icon: UserPlus, color: "text-rose-600", sub: pct(stats.signups, stats.total), deltaKey: "signups" as const },
         ].map((kpi) => {
           const d = stats.deltas?.[kpi.deltaKey] ?? null;
@@ -422,7 +425,7 @@ const LeadFunnelPanel: React.FC = () => {
                     {kpi.sub && <span className="text-xs font-normal text-muted-foreground ml-1">({kpi.sub})</span>}
                   </div>
                   {d !== null && range !== "all" && (
-                    <div className={`text-[10px] font-medium mt-0.5 ${d >= 0 ? "text-green-600" : "text-red-500"}`}>
+                    <div className={`text-[11px] font-medium mt-0.5 ${d >= 0 ? "text-green-600" : "text-red-500"}`}>
                       {d >= 0 ? "▲" : "▼"} {Math.abs(d)}% vs prev
                     </div>
                   )}
@@ -510,7 +513,7 @@ const LeadFunnelPanel: React.FC = () => {
                         <TableCell>
                           <div className="flex flex-wrap gap-1">
                             {(r.touchpoints ?? []).map((t) => (
-                              <Badge key={t} variant="outline" className={`text-[10px] px-1.5 py-0 ${SOURCE_COLORS[t] ?? ""}`}>
+                              <Badge key={t} variant="outline" className={`text-[11px] px-1.5 py-0 ${SOURCE_COLORS[t] ?? ""}`}>
                                 {t}
                               </Badge>
                             ))}
@@ -522,7 +525,7 @@ const LeadFunnelPanel: React.FC = () => {
                         <TableCell className="text-center">{r.viewed_pricing_cta ? "✓" : ""}</TableCell>
                         <TableCell className="text-center">
                           {r.signup_completed ? (
-                            <Badge className="bg-green-600 text-white text-[10px] px-1.5 py-0">Yes</Badge>
+                            <Badge className="bg-green-600 text-white text-[11px] px-1.5 py-0">Yes</Badge>
                           ) : ""}
                         </TableCell>
                       </TableRow>
@@ -580,7 +583,7 @@ const LeadFunnelPanel: React.FC = () => {
                       <TableRow key={e.id}>
                         <TableCell className="text-xs whitespace-nowrap">{fmt(e.created_at)}</TableCell>
                         <TableCell>
-                          <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${SOURCE_COLORS[e.source_type] ?? ""}`}>
+                          <Badge variant="outline" className={`text-[11px] px-1.5 py-0 ${SOURCE_COLORS[e.source_type] ?? ""}`}>
                             {e.source_type}
                           </Badge>
                         </TableCell>
@@ -648,7 +651,7 @@ const LeadFunnelPanel: React.FC = () => {
                   {sourceBreakdown.map((s) => (
                     <TableRow key={s.type}>
                       <TableCell>
-                        <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${SOURCE_COLORS[s.type] ?? ""}`}>
+                        <Badge variant="outline" className={`text-[11px] px-1.5 py-0 ${SOURCE_COLORS[s.type] ?? ""}`}>
                           {s.type}
                         </Badge>
                       </TableCell>
@@ -657,10 +660,10 @@ const LeadFunnelPanel: React.FC = () => {
                       <TableCell className="text-xs max-w-[200px]">
                         <div className="flex flex-wrap gap-1">
                           {s.labels.slice(0, 5).map((l) => (
-                            <span key={l} className="bg-muted px-1.5 py-0.5 rounded text-[10px]">{l}</span>
+                            <span key={l} className="bg-muted px-1.5 py-0.5 rounded text-[11px]">{l}</span>
                           ))}
                           {s.labels.length > 5 && (
-                            <span className="text-muted-foreground text-[10px]">+{s.labels.length - 5}</span>
+                            <span className="text-muted-foreground text-[11px]">+{s.labels.length - 5}</span>
                           )}
                         </div>
                       </TableCell>
@@ -772,7 +775,7 @@ const LeadFunnelPanel: React.FC = () => {
                     enrollmentSourceBreakdown.map((s) => (
                       <TableRow key={s.source}>
                         <TableCell>
-                          <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${SOURCE_COLORS[s.source] ?? "bg-gray-100 text-gray-700"}`}>
+                          <Badge variant="outline" className={`text-[11px] px-1.5 py-0 ${SOURCE_COLORS[s.source] ?? "bg-gray-100 text-gray-700"}`}>
                             {s.source}
                           </Badge>
                         </TableCell>
@@ -791,7 +794,7 @@ const LeadFunnelPanel: React.FC = () => {
                                 style={{ width: `${pct(s.total, enrollments.length)}` }}
                               />
                             </div>
-                            <span className="text-[10px] text-muted-foreground tabular-nums">
+                            <span className="text-[11px] text-muted-foreground tabular-nums">
                               {pct(s.total, enrollments.length)}
                             </span>
                           </div>

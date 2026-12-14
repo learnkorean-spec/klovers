@@ -436,7 +436,7 @@ export default function TeacherOnboardingManager() {
           <TabsTrigger value="applications" className="gap-1.5">
             <ClipboardList className="h-3.5 w-3.5" /> Applications
             {pendingApplicationCount > 0 && (
-              <Badge variant="outline" className="ml-1 h-4 min-w-4 px-1 text-[10px] bg-amber-100 text-amber-800 border-amber-300">
+              <Badge variant="outline" className="ml-1 h-4 min-w-4 px-1 text-[11px] bg-amber-100 text-amber-800 border-amber-300">
                 {pendingApplicationCount}
               </Badge>
             )}
@@ -479,14 +479,14 @@ export default function TeacherOnboardingManager() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium text-sm truncate">{t.full_name}</span>
-                    <Badge variant="outline" className={`text-[10px] shrink-0 ${STATUS_BADGE[t.status]}`}>
+                    <Badge variant="outline" className={`text-[11px] shrink-0 ${STATUS_BADGE[t.status]}`}>
                       {TEACHER_STATUS_LABEL[t.status]}
                     </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground truncate">{t.email}</p>
                   <div className="mt-1.5 flex items-center gap-2">
                     <Progress value={pct} className="h-1.5 flex-1" />
-                    <span className="text-[10px] text-muted-foreground shrink-0">{done}/{total}</span>
+                    <span className="text-[11px] text-muted-foreground shrink-0">{done}/{total}</span>
                   </div>
                 </button>
               );
@@ -506,7 +506,7 @@ export default function TeacherOnboardingManager() {
                 <div>
                   <CardTitle className="flex items-center gap-2 text-base">
                     {selected.full_name}
-                    <Badge variant="outline" className={`text-[10px] ${STATUS_BADGE[selected.status]}`}>
+                    <Badge variant="outline" className={`text-[11px] ${STATUS_BADGE[selected.status]}`}>
                       {TEACHER_STATUS_LABEL[selected.status]}
                     </Badge>
                   </CardTitle>
@@ -596,7 +596,7 @@ export default function TeacherOnboardingManager() {
                               <div className="flex flex-1 items-center justify-between gap-2 pr-2">
                                 <span className="font-medium text-sm">{getLevelShortLabel(courseKey)}</span>
                                 <div className="flex items-center gap-2">
-                                  <Badge variant="outline" className={`text-[10px] ${COURSE_STATUS_BADGE[cp.status]}`}>
+                                  <Badge variant="outline" className={`text-[11px] ${COURSE_STATUS_BADGE[cp.status]}`}>
                                     {COURSE_PROGRESS_STATUS_LABEL[cp.status]}
                                   </Badge>
                                   <span className="text-[11px] text-muted-foreground">{done}/{total}</span>
@@ -691,7 +691,7 @@ export default function TeacherOnboardingManager() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-sm">{app.full_name}</span>
-                        <Badge variant="outline" className={`text-[10px] ${APPLICATION_STATUS_BADGE[app.status]}`}>
+                        <Badge variant="outline" className={`text-[11px] ${APPLICATION_STATUS_BADGE[app.status]}`}>
                           {app.status}
                         </Badge>
                       </div>
@@ -720,7 +720,7 @@ export default function TeacherOnboardingManager() {
                   {app.course_levels.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {sortByLevelOrder(app.course_levels).map((k) => (
-                        <Badge key={k} variant="outline" className="text-[10px]">{getLevelShortLabel(k)}</Badge>
+                        <Badge key={k} variant="outline" className="text-[11px]">{getLevelShortLabel(k)}</Badge>
                       ))}
                     </div>
                   )}
