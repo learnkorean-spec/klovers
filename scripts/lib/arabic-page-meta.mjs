@@ -69,5 +69,8 @@ export const ARABIC_TWIN_PATHS = ARABIC_PAGE_META.map((p) => p.path);
  */
 export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian|learn-arabic)\/articles(\/[a-z0-9-]+)?$/;
 
+/** The Hungarian level pages (14 Dec 2026), paired like the articles. */
+export const HU_LEVEL_PATH_RE = /^\/learn-hungarian\/levels(\/(a1|a2|b1|b2|c1|c2))?$/;
+
 export const arabicTwinOf = (path) =>
-  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) ? "/ar" + path : null;
+  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) || HU_LEVEL_PATH_RE.test(path) ? "/ar" + path : null;

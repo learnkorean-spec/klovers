@@ -94,6 +94,16 @@ const STATIC_PAGES = [
   // scripts/lib/lang-articles.mjs, checked against src/content/*Articles.ts by
   // scripts/lang-articles.test.mjs. 10 Dec 2026: English at the plain URL,
   // Arabic under /ar, each listed with the en/ar pair.
+  // The Hungarian level pages (14 Dec 2026), English and Arabic.
+  ...["", "/a1", "/a2", "/b1", "/b2", "/c1", "/c2"].flatMap((level) => {
+    const path = `/learn-hungarian/levels${level}`;
+    return [path, `/ar${path}`].map((loc) => ({
+      loc,
+      priority: "0.6",
+      changefreq: "monthly",
+      alternates: { en: path, ar: `/ar${path}` },
+    }));
+  }),
   ...LANG_ARTICLE_PATHS.flatMap((path) => {
     const page = {
       priority: path.endsWith("/articles") ? "0.6" : "0.5",

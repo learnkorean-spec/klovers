@@ -12,6 +12,7 @@ import ArticlesTeaser from "@/components/ArticlesTeaser";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
 import fishermansBastionPhoto from "@/assets/hungarian-fishermans-bastion.jpg";
 import StoryMoment from "@/components/StoryMoment";
+import { HU_LEVELS, HU_LEVELS_PATH } from "@/content/hungarianLevels";
 import JourneyMap from "@/components/journey/JourneyMap";
 import { HUNGARY_H, HUNGARY_HOME, HUNGARY_OTHER, HUNGARY_PLACES, HUNGARY_W } from "@/components/journey/data/hungary";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
@@ -108,6 +109,7 @@ const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
     { href: "#journey", label: tr("Journey", "الرحلة") },
     { href: "#who-its-for", label: tr("Who it's for", "لمن هذه الدروس") },
     { href: "#how-it-works", label: tr("How it works", "كيف تسير الدروس") },
+    { href: "#levels", label: tr("Levels", "المستويات") },
     { href: "#pricing", label: tr("Pricing", "الأسعار") },
     { href: "#faq", label: tr("FAQ", "الأسئلة الشائعة") },
     { href: "/learn-hungarian/articles", label: tr("Articles", "المقالات") },
@@ -349,6 +351,29 @@ const LearnHungarianPage = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* The six levels, each with its own page (14 Dec 2026). */}
+        <section className="py-20 border-b scroll-mt-24" id="levels">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground" style={displayFont}>
+              {tr("Hungarian levels", "مستويات المجرية")}
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {HU_LEVELS.map((l) => (
+                <li key={l.id}>
+                  <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}/${l.id}`} className="block h-full rounded-2xl border border-border p-5 hover:border-foreground">
+                    <span className="inline-block rounded-lg px-3 py-1 font-bold" style={{ backgroundColor: DANUBE, color: GOLD }}>{l.id.toUpperCase()}</span>
+                    <span className="ms-2 font-bold text-foreground">{l.name[isAr ? "ar" : "en"]}</span>
+                    <span className="mt-3 block text-sm leading-relaxed text-foreground/70">{l.summary[isAr ? "ar" : "en"]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}`} className="mt-6 inline-block font-semibold underline text-foreground">
+              {tr("Compare all levels", "قارن بين كل المستويات")}
+            </Link>
           </div>
         </section>
 

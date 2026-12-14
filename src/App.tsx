@@ -97,6 +97,7 @@ const LearnKoreanArabicSpeakersPage = lazy(() => import("./pages/LearnKoreanArab
 const TopikExamPage = lazy(() => import("./pages/TopikExamPage"));
 const KDramaLearningPage = lazy(() => import("./pages/KDramaLearningPage"));
 const LearnHungarianPage = lazy(() => import("./pages/LearnHungarianPage"));
+const HungarianLevelsPage = lazy(() => import("./pages/HungarianLevelsPage"));
 const LearnArabicPage = lazy(() => import("./pages/LearnArabicPage"));
 const LearnEnglishPage = lazy(() => import("./pages/LearnEnglishPage"));
 // Article libraries for Voca (English) and Buda (Hungarian), 18 Nov 2026.
@@ -250,6 +251,8 @@ const App = () => (
                 <Route path="/ar/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/ar/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/ar/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/ar/learn-hungarian/levels" element={<HungarianLevelsPage />} />
+                <Route path="/ar/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/ar/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/ar/learn-english" element={<LearnEnglishPage />} />
                 <Route path="/ar/learn-english/articles" element={<VocaArticlesIndexPage />} />
@@ -338,6 +341,8 @@ const App = () => (
                 <Route path="/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/learn-hungarian/levels" element={<HungarianLevelsPage />} />
+                <Route path="/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/learn-english" element={<LearnEnglishPage />} />
                 <Route path="/learn-english/articles" element={<VocaArticlesIndexPage />} />

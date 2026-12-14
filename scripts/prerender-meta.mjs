@@ -1331,6 +1331,48 @@ async function loadLangArticles(file, exportName, kind = "list") {
   console.log(`Added ${langRoutes.length} Voca/Buda/maktub article routes (index + articles).`);
 }
 
+// The Hungarian level pages (14 Dec 2026): the overview and A1 to C2, both languages.
+{
+  const load = (name, kind) => loadLangArticles("hungarianLevels.ts", name, kind);
+  const levels = await load("HU_LEVELS");
+  const meta = await load("HU_LEVELS_META", "map");
+  const labels = await load("HU_LEVEL_LABELS", "map");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const ul = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  for (const lang of ["en", "ar"]) {
+    const L = labels[lang];
+    const at = (p) => (lang === "ar" ? `/ar${p}` : p);
+    const base = "/learn-hungarian/levels";
+    const page = (path, title, description, inner, crumbs) =>
+      MARKETING_ROUTES.push({
+        path: at(path),
+        lang,
+        title,
+        description,
+        body: `<div id="hu-levels-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p>${esc(meta[lang].note)}</p><p><a href="${at("/learn-hungarian#trial")}">${esc(L.trial)}</a></p></main></div>`,
+        alternates: { en: path, ar: `/ar${path}` },
+        articleLd: false,
+        published: "2026-12-14",
+        modified: "2026-12-14",
+        breadcrumb: [{ name: "Buda", item: `${BASE_URL}${at("/learn-hungarian")}` }, ...crumbs],
+      });
+    page(base, meta[lang].title, meta[lang].description,
+      `<h1>${esc(meta[lang].h1)}</h1><p>${esc(meta[lang].intro)}</p><ul>${levels
+        .map((l) => `<li><a href="${at(`${base}/${l.id}`)}">${l.id.toUpperCase()} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])} ${esc(l.hours[lang])}</li>`)
+        .join("")}</ul>`, []);
+    for (const l of levels) {
+      const code = l.id.toUpperCase();
+      page(`${base}/${l.id}`,
+        lang === "ar" ? `المجرية ${code} (${l.name.ar}): ماذا تتعلم | Buda` : `Hungarian ${code} (${l.name.en}): what you learn | Buda`,
+        lang === "ar" ? `${l.summary.ar} ساعات الدراسة من الصفر: ${l.hours.ar}.` : `${l.summary.en} Study hours from zero: ${l.hours.en}.`,
+        `<p><a href="${at(base)}">${esc(L.all)}</a></p><h1>${code} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p><p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` +
+          `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
+          `<h2>${esc(L.example)}</h2><p lang="hu" dir="ltr">${esc(l.example.hu)}</p><p>${esc(l.example[lang])}</p><p>${esc(l.ecl ? L.ecl : L.noEcl)}</p>`,
+        [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
+    }
+  }
+}
+
 const routes = [...MARKETING_ROUTES, ...blogRoutes];
 
 // Slug bases, used to decide whether an EN<->AR partner really exists.
