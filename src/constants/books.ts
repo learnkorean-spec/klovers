@@ -150,8 +150,8 @@ export const BOOKS = {
     badge: "A1",
     titleAr: "دليل قواعد المجرية: المستوى A1",
     titleEn: "Hungarian Grammar Guide, A1 units 1-5 (Arabic)",
-    subtitleAr: "١٠ حصص · نصف ساعة للحصة",
-    subtitleEn: "10 classes of 30 minutes · 85 pages",
+    subtitleAr: "١٠ حصص · نصف ساعة للحصة · ٩٦ صفحة",
+    subtitleEn: "10 classes of 30 minutes · 96 pages",
   },
   "topik-i-91-reading": {
     use: "topik",
