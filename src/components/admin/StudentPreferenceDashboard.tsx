@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { BarChart3, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import LoadError from "@/components/admin/LoadError";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const DAY_LABELS: { [key: number]: string } = {
@@ -22,6 +23,7 @@ const StudentPreferenceDashboard = () => {
   const { toast } = useToast();
   const [trends, setTrends] = useState<PreferenceTrend[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [daysBack, setDaysBack] = useState(30);
 
@@ -32,6 +34,7 @@ const StudentPreferenceDashboard = () => {
   const fetchTrends = async () => {
     try {
       setLoading(true);
+      setLoadError(null);
       const { data, error } = await supabase
         .rpc("get_student_preference_trends", {
           days_back: daysBack,
@@ -47,6 +50,7 @@ const StudentPreferenceDashboard = () => {
       }
     } catch (error) {
       console.error("Error fetching trends:", error);
+      setLoadError((error as { message?: string })?.message ?? "Failed to load preference data");
       toast({
         title: "Error",
         description: "Failed to load preference data",
@@ -202,6 +206,8 @@ const StudentPreferenceDashboard = () => {
             <div className="text-center text-muted-foreground">Loading preference data...</div>
           </CardContent>
         </Card>
+      ) : loadError ? (
+        <LoadError message={loadError} onRetry={() => void fetchTrends()} />
       ) : filteredTrends.length === 0 ? (
         <Card>
           <CardContent className="py-8">

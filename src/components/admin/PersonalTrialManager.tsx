@@ -23,6 +23,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { CalendarPlus, Loader2, Mail, Phone, Plus, Trash2 } from "lucide-react";
+import LoadError from "@/components/admin/LoadError";
 
 interface SlotRow {
   id: string;
@@ -65,6 +66,7 @@ const PersonalTrialManager = () => {
   const [slots, setSlots] = useState<SlotRow[]>([]);
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -75,6 +77,7 @@ const PersonalTrialManager = () => {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const today = new Date().toISOString().slice(0, 10);
       const [slotsRes, bookingsRes] = await Promise.all([
@@ -95,6 +98,7 @@ const PersonalTrialManager = () => {
       setSlots((slotsRes.data ?? []) as SlotRow[]);
       setBookings((bookingsRes.data ?? []) as BookingRow[]);
     } catch (err) {
+      setLoadError((err as { message?: string })?.message ?? "Try again in a moment.");
       toast({
         title: "Couldn't load personal trial lessons",
         description: err instanceof Error ? err.message : "Try again in a moment.",
@@ -234,6 +238,8 @@ const PersonalTrialManager = () => {
             <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground" role="status">
               <Loader2 className="h-4 w-4 animate-spin" /> Loading…
             </div>
+          ) : loadError ? (
+            <LoadError message={loadError} onRetry={() => void load()} />
           ) : slots.length === 0 ? (
             <div className="rounded-lg border border-dashed py-8 text-center">
               <p className="text-sm font-medium">No upcoming slots</p>

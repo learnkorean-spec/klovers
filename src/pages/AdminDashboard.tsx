@@ -195,6 +195,7 @@ import { EnrollmentsTab } from "@/components/admin/tabs/EnrollmentsTab";
 import { useStudentOverview, buildOverviewByEmail } from "@/hooks/admin/useStudentOverview";
 import { useLeads } from "@/hooks/admin/useLeads";
 import { useEnrollments } from "@/hooks/admin/useEnrollments";
+import LoadError from "@/components/admin/LoadError";
 import { useAttendanceRequests } from "@/hooks/admin/useAttendanceRequests";
 import { useReferralStats } from "@/hooks/admin/useReferralStats";
 import { useTrialStats } from "@/hooks/admin/useTrialStats";
@@ -226,7 +227,7 @@ const AdminDashboard = () => {
   }, [overviewRows]);
 
   const { data: leads = [], isLoading: leadsLoading, error: leadsQueryError } = useLeads({ overviewByEmail });
-  const { data: enrollments = [], isLoading: enrollmentsLoading } = useEnrollments({ profileMap });
+  const { data: enrollments = [], isLoading: enrollmentsLoading, error: enrollmentsError, refetch: refetchEnrollments } = useEnrollments({ profileMap });
   const { data: attendanceReqs = [], isLoading: attendanceLoading } = useAttendanceRequests({ profileMap, overviewRows });
   const { data: referralStats = { total: 0, thisMonth: 0, totalClicks: 0, clicksThisMonth: 0, perUser: [] } } = useReferralStats();
   const { data: trialStats = { pending: 0, upcoming: 0, thisWeek: 0, total: 0 } } = useTrialStats();
@@ -1438,6 +1439,11 @@ const AdminDashboard = () => {
             {/* ENROLLMENTS TAB */}
             <TabsContent value="enrollments">
               <TabErrorBoundary name="Enrollments">
+              {enrollmentsError && (
+                <div className="mb-3">
+                  <LoadError message={enrollmentsError.message} onRetry={() => void refetchEnrollments()} />
+                </div>
+              )}
               <EnrollmentsTab
                 enrollments={enrollments}
                 loading={loading}

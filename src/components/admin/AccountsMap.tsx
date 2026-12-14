@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import LoadError from "@/components/admin/LoadError";
 
 /**
  * Admin → Connectors (the accounts map).
@@ -73,6 +74,7 @@ const EMPTY: Omit<AccountRow, "id" | "updated_at"> = {
 export default function AccountsMap() {
   const [rows, setRows] = useState<AccountRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [missingTable, setMissingTable] = useState(false);
   const [editing, setEditing] = useState<(Omit<AccountRow, "id" | "updated_at"> & { id?: string }) | null>(null);
   const [saving, setSaving] = useState(false);
@@ -82,6 +84,7 @@ export default function AccountsMap() {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const { data, error } = await db
       .from("admin_accounts_map")
       .select("*")
@@ -90,7 +93,10 @@ export default function AccountsMap() {
     if (error) {
       const code = (error as { code?: string }).code;
       if (code === "42P01" || code === "PGRST205") setMissingTable(true);
-      else toast({ title: "Could not load the accounts map", description: error.message, variant: "destructive" });
+      else {
+        setLoadError(error.message);
+        toast({ title: "Could not load the accounts map", description: error.message, variant: "destructive" });
+      }
       setRows([]);
     } else {
       setMissingTable(false);
@@ -196,6 +202,10 @@ export default function AccountsMap() {
     setEditing(null);
     void load();
   };
+
+  if (loadError && !loading) {
+    return <LoadError message={loadError} onRetry={() => void load()} />;
+  }
 
   if (loading) {
     return (

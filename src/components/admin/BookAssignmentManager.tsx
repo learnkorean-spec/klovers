@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table";
 import { BookOpen, Plus, Trash2, Search, Clock, CheckCircle2, Lock, Download, ExternalLink, Upload, Loader2 } from "lucide-react";
 import { BOOKS, BOOK_COVERS, type BookId } from "@/constants/books";
+import LoadError from "@/components/admin/LoadError";
 
 /**
  * Admin → Books.
@@ -148,6 +149,7 @@ const BookAssignmentManager = () => {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [showDialog, setShowDialog] = useState(false);
   const [search, setSearch] = useState("");
@@ -186,12 +188,15 @@ const BookAssignmentManager = () => {
 
   const fetchData = async () => {
     setLoading(true);
+    setLoadError(null);
     const [assignRes, profileRes] = await Promise.all([
       supabase.from("book_assignments").select("*").order("assigned_at", { ascending: false }),
       supabase.from("profiles").select("user_id, name, email").order("name"),
     ]);
     if (assignRes.error) toast({ title: "Error loading assignments", description: assignRes.error.message, variant: "destructive" });
     if (profileRes.error) toast({ title: "Error loading users", description: profileRes.error.message, variant: "destructive" });
+
+    setLoadError(assignRes.error?.message ?? profileRes.error?.message ?? null);
 
     const profileMap = new Map((profileRes.data ?? []).map((p: Profile) => [p.user_id, p]));
     const enriched = (assignRes.data ?? []).map((a: Assignment) => ({
@@ -443,6 +448,8 @@ const BookAssignmentManager = () => {
       {/* Table */}
       {loading ? (
         <div className="text-xs text-muted-foreground py-8 text-center" role="status">Loading…</div>
+      ) : loadError ? (
+        <LoadError message={loadError} onRetry={() => void fetchData()} />
       ) : filtered.length === 0 ? (
         <div className="text-xs text-muted-foreground py-8 text-center">
           {search ? "No matches found." : "No books assigned yet. They appear here when a Hangul group starts."}

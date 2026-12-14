@@ -39,6 +39,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Clock, Loader2, Pause, Play, Plus, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import LoadError from "@/components/admin/LoadError";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -206,6 +207,7 @@ const TeacherAvailabilityManager = () => {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [commitments, setCommitments] = useState<Commitment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [zone, setZone] = useState<ZoneKey>("thailand");
@@ -215,6 +217,7 @@ const TeacherAvailabilityManager = () => {
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
+    setLoadError(null);
     try {
       const [own, week] = await Promise.all([
         supabase.from("teacher_availability")
@@ -227,6 +230,7 @@ const TeacherAvailabilityManager = () => {
       setSlots((own.data ?? []) as Slot[]);
       setCommitments(week);
     } catch (err) {
+      setLoadError((err as { message?: string })?.message ?? "Try again in a moment.");
       toast({
         title: "Couldn't load your availability",
         description: err instanceof Error ? err.message : "Try again in a moment.",
@@ -461,6 +465,8 @@ const TeacherAvailabilityManager = () => {
           <div className="flex items-center gap-2 py-10 text-sm text-muted-foreground" role="status">
             <Loader2 className="h-4 w-4 animate-spin" /> Loading…
           </div>
+        ) : loadError ? (
+          <LoadError message={loadError} onRetry={() => void load()} />
         ) : rows.length === 0 ? (
           <div className="rounded-lg border border-dashed py-10 text-center">
             <p className="text-sm font-medium">No hours offered yet</p>

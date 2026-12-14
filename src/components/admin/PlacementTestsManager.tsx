@@ -11,6 +11,7 @@ import { toast } from "@/hooks/use-toast";
 import { Search, Download } from "lucide-react";
 import { getLevelByKey } from "@/constants/levels";
 import { exportCSV as exportCSVUtil } from "@/lib/admin-utils";
+import LoadError from "@/components/admin/LoadError";
 
 /**
  * The denominator a row is read against.
@@ -42,16 +43,19 @@ interface PlacementTestRow {
 const PlacementTestsManager = () => {
   const [tests, setTests] = useState<PlacementTestRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
   const fetchTests = async () => {
     setLoading(true);
+    setLoadError(null);
     const [testsRes, profilesRes] = await Promise.all([
       supabase.from("placement_tests").select("*").order("created_at", { ascending: false }),
       supabase.from("profiles").select("user_id, name, email"),
     ]);
 
     if (testsRes.error) {
+      setLoadError(testsRes.error.message);
       toast({ title: "Error loading placement tests", description: testsRes.error.message, variant: "destructive" });
       setLoading(false);
       return;
@@ -125,6 +129,8 @@ const PlacementTestsManager = () => {
       <CardContent className="pt-0">
         {loading ? (
           <p className="text-muted-foreground text-center py-8" role="status">Loading...</p>
+        ) : loadError ? (
+          <LoadError message={loadError} onRetry={() => void fetchTests()} />
         ) : filtered.length === 0 ? (
           <p className="text-muted-foreground text-center py-8" role="status">No placement tests found.</p>
         ) : (

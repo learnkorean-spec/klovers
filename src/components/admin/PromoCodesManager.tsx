@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
 import { Trash2, Plus, Tag, Copy } from "lucide-react";
+import LoadError from "@/components/admin/LoadError";
 
 interface PromoCode {
   id: string;
@@ -42,17 +43,20 @@ const EMPTY_FORM = {
 const PromoCodesManager = () => {
   const [codes, setCodes] = useState<PromoCode[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [showForm, setShowForm] = useState(false);
 
   const fetchCodes = async () => {
     setLoading(true);
+    setLoadError(null);
     const { data, error } = await supabase
       .from("promo_codes")
       .select("*")
       .order("created_at", { ascending: false });
     if (error) {
+      setLoadError(error.message);
       toast({ title: "Error loading codes", description: error.message, variant: "destructive" });
     } else {
       setCodes((data as PromoCode[]) || []);
@@ -244,6 +248,8 @@ const PromoCodesManager = () => {
         <div className="flex justify-center py-10">
           <div className="w-6 h-6 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
+      ) : loadError ? (
+        <LoadError message={loadError} onRetry={() => void fetchCodes()} />
       ) : codes.length === 0 ? (
         <div className="text-center py-10 text-muted-foreground text-sm">
           No promo codes yet. Create one above.

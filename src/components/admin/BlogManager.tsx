@@ -23,6 +23,7 @@ import { toast } from "@/hooks/use-toast";
 import { Plus, Pencil, Trash2, Eye, EyeOff, Search, Upload, Sparkles, TrendingUp, Languages } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
+import LoadError from "@/components/admin/LoadError";
 
 interface BlogPost {
   id: string;
@@ -194,6 +195,7 @@ const getSeoLabel = (score: number) => {
 const BlogManager = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Partial<BlogPost>>(emptyPost());
@@ -212,13 +214,15 @@ const BlogManager = () => {
   // fetching it on every admin page load was the single largest contributor
   // to Supabase egress overage. Content loads on demand in openEdit instead.
   const fetchPosts = async () => {
-    const { data } = await supabase
+    setLoadError(null);
+    const { data, error } = await supabase
       .from("blog_posts")
       .select(
         "id,title,slug,description,keywords,article_type,hero_image,hero_alt,hero_caption,hero_image_2,hero_alt_2,hero_caption_2,cta_text,cta_url,author,lang,published,published_at,created_at,updated_at,seo_score"
       )
       .order("created_at", { ascending: false });
-    setPosts((data as BlogPost[]) || []);
+    if (error) setLoadError(error.message);
+    else setPosts((data as BlogPost[]) || []);
     setLoading(false);
   };
 
@@ -457,6 +461,8 @@ const BlogManager = () => {
 
       {loading ? (
         <p className="text-muted-foreground text-center py-8" role="status">Loading...</p>
+      ) : loadError ? (
+        <LoadError message={loadError} onRetry={() => void fetchPosts()} />
       ) : filtered.length === 0 ? (
         <p className="text-muted-foreground text-center py-8" role="status">No posts found.</p>
       ) : (

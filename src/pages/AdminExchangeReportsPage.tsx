@@ -26,6 +26,7 @@ import {
 import { Loader2, ShieldAlert, ShieldCheck, ShieldOff } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { REPORT_REASONS } from "@/constants/languageExchange";
+import LoadError from "@/components/admin/LoadError";
 
 interface ReportRow {
   id: string;
@@ -49,12 +50,14 @@ const AdminExchangeReportsPage = () => {
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [profiles, setProfiles] = useState<Map<string, ProfileLite>>(new Map());
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [disableTarget, setDisableTarget] = useState<{ reportId: string; userId: string; name: string; nextVisible: boolean } | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const { data: reportRows, error } = await supabase
       .from("exchange_reports" as any)
       .select("*")
@@ -62,6 +65,7 @@ const AdminExchangeReportsPage = () => {
       .order("created_at", { ascending: false });
 
     if (error) {
+      setLoadError(error.message);
       toast({ title: "Couldn't load reports", description: error.message, variant: "destructive" });
       setLoading(false);
       return;
@@ -163,6 +167,8 @@ const AdminExchangeReportsPage = () => {
           <div className="flex justify-center py-16">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
+        ) : loadError ? (
+          <LoadError message={loadError} onRetry={() => void load()} />
         ) : visibleReports.length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center text-muted-foreground">
