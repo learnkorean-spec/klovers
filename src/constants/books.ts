@@ -142,6 +142,17 @@ export const BOOKS = {
     subtitleAr: "قصة وتلوين للأعمار ٤–٧ · ١٥ صفحة",
     subtitleEn: "Story colouring book, ages 4–7 · 15 pages",
   },
+  "buda-hu-a1": {
+    use: "teaching",
+    lang: "ar",
+    path: "books/buda-hu-a1.pdf",
+    fileName: "Klovers-Hungarian-A1-Arabic.pdf",
+    badge: "A1",
+    titleAr: "دليل قواعد المجرية: المستوى A1",
+    titleEn: "Hungarian Grammar Guide, A1 units 1-5 (Arabic)",
+    subtitleAr: "١٠ حصص · نصف ساعة للحصة",
+    subtitleEn: "10 classes of 30 minutes · 85 pages",
+  },
   "topik-i-91-reading": {
     use: "topik",
     lang: "ko",
@@ -207,6 +218,7 @@ export const BOOK_COVERS: Record<BookId, string> = {
   // Colouring books: covers shipped with the site.
   "cluby-coloring-1": "/book-covers/cluby-coloring-1.webp",
   // TOPIK past papers: plain Klovers thumbnails shipped with the site.
+  "buda-hu-a1": "/book-covers/buda-hu-a1.webp",
   "topik-i-91-reading": "/book-covers/topik-i-91.webp",
   "topik-i-96-reading": "/book-covers/topik-i-96.webp",
   "topik-i-102-reading": "/book-covers/topik-i-102.webp",
