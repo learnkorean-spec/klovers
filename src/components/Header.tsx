@@ -326,7 +326,12 @@ const Header = () => {
             Review) was the worst of them at 36px - three 36px targets in a
             grid, which is the arrangement a thumb misses most often. */}
         {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border animate-in slide-in-from-top-2 duration-200">
+          /* The header is fixed, so scrolling the page never moves this menu: it
+             has to scroll inside itself or the language buttons at the bottom
+             stay off screen (seen in the installed app on iPhone, 14 Dec 2026).
+             dvh follows Safari's toolbar; the bottom padding clears the
+             WhatsApp bubble. */
+          <nav className="lg:hidden max-h-[calc(100vh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] border-t border-border animate-in slide-in-from-top-2 duration-200">
             <div className="flex flex-col gap-1">
               <Link
                 to="/world"
