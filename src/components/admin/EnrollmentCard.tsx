@@ -1,5 +1,7 @@
 import { memo, useState, useCallback, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,6 +53,34 @@ function paymentMethodLabel(method: string | null | undefined): string {
   if (method === "instapay") return "InstaPay";
   if (method === "bank_transfer") return "Bank Transfer";
   return method;
+}
+
+/**
+ * A renewal is a student who already holds a group seat, so the matcher never
+ * places her new enrollment and Approve stayed disabled. admin_confirm_receipt
+ * approves it and moves her seat onto the new bundle.
+ */
+function ConfirmRenewalButton({ enrollmentId }: { enrollmentId: string }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const confirm = async () => {
+    if (!window.confirm("Confirm this payment and open the new bundle on her current group seat?")) return;
+    setBusy(true);
+    const { data, error } = await supabase.rpc("admin_confirm_receipt" as any, { _enrollment_id: enrollmentId });
+    setBusy(false);
+    if (error) {
+      toast({ title: "Could not confirm", description: error.message, variant: "destructive" });
+      return;
+    }
+    const r = (data || {}) as { sessions_remaining?: number; sessions_total?: number };
+    toast({ title: "Renewal confirmed", description: `Bundle open: ${r.sessions_remaining} of ${r.sessions_total} classes.` });
+    qc.invalidateQueries({ queryKey: ["admin"] });
+  };
+  return (
+    <Button size="sm" disabled={busy} onClick={confirm}>
+      <Check className="h-4 w-4 mr-1" /> Approve renewal
+    </Button>
+  );
 }
 
 function EnrollmentCardInner(props: EnrollmentCardProps) {
@@ -116,14 +146,30 @@ function EnrollmentCardInner(props: EnrollmentCardProps) {
   const isManualPayment = e.payment_provider === "egypt_manual" || e.payment_provider === "manual";
   const hasReceipt = !!e.receipt_url && e.receipt_url.trim() !== "" && e.receipt_url !== "manual";
   const approveBlockedNoReceipt = isManualPayment && !hasReceipt;
-  const approveBlockedNoPlacement = !e.matched_at;
-  const canApprove = !approveBlockedNoReceipt && !approveBlockedNoPlacement;
+  const canApprove = !approveBlockedNoReceipt;
+
+  // Is this an unplaced, receipted payment from someone already in a group?
+  const needsSeatLookup = isActionableStatus && e.plan_type === "group" && isManualPayment && hasReceipt && !e.matched_at;
+  const [isRenewal, setIsRenewal] = useState(false);
+  useEffect(() => {
+    if (!needsSeatLookup) { setIsRenewal(false); return; }
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from("pkg_group_members")
+        .select("group_id")
+        .eq("user_id", e.user_id)
+        .eq("member_status", "active")
+        .limit(1);
+      if (error) console.error("Failed to check for a current seat:", error);
+      if (!cancelled) setIsRenewal(!!data?.length);
+    })();
+    return () => { cancelled = true; };
+  }, [needsSeatLookup, e.user_id]);
 
   const approveBlockReason = approveBlockedNoReceipt
     ? "Receipt required — ask the student to upload their payment receipt first."
-    : approveBlockedNoPlacement
-      ? "Run the Matcher tab to assign this student to a class slot first."
-      : undefined;
+    : undefined;
 
   const waitingDays =
     !e.matched_at && e.payment_status === "PAID" && e.payment_email_sent_at
@@ -331,14 +377,16 @@ function EnrollmentCardInner(props: EnrollmentCardProps) {
                   <Button size="sm" variant="outline" onClick={() => onStartEditPrice(e)}>
                     <Pencil className="h-4 w-4 mr-1" /> Edit
                   </Button>
-                  {e.plan_type === "group" ? (
+                  {needsSeatLookup && isRenewal ? (
+                    <ConfirmRenewalButton enrollmentId={e.id} />
+                  ) : e.plan_type === "group" ? (
                     <Button
                       size="sm"
                       disabled={!canApprove}
                       title={approveBlockReason}
                       onClick={() => onApproveAndMatch(e)}
                     >
-                      <Check className="h-4 w-4 mr-1" /> Approve & Match
+                      <Check className="h-4 w-4 mr-1" /> Approve
                     </Button>
                   ) : (
                     <Button

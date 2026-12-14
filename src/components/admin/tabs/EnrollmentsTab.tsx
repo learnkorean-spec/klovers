@@ -42,7 +42,7 @@ interface Props {
   sendingResend: Set<string>;
   onResendPaymentEmail: (e: Enrollment) => Promise<void>;
   onResendApprovalEmail: (e: Enrollment) => Promise<void>;
-  onEnrollmentAction: (e: Enrollment, action: "APPROVED" | "REJECTED") => Promise<boolean | void>;
+  onEnrollmentAction: (e: Enrollment, action: "APPROVED" | "REJECTED") => Promise<boolean | "needs-match" | void>;
   onReject: (e: Enrollment) => void;
   onRevert: (e: Enrollment) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
@@ -308,7 +308,7 @@ export const EnrollmentsTab = memo(function EnrollmentsTab({
                           onSendPaymentMethodReminder={onSendPaymentMethodReminder}
                           resolvedLevelFallback={resolvedLevelFallback}
                           onApprove={(en) => onEnrollmentAction(en, "APPROVED")}
-                          onApproveAndMatch={async (en) => { const ok = await onEnrollmentAction(en, "APPROVED"); if (ok !== false) setAdminTab("group-matcher"); }}
+                          onApproveAndMatch={async (en) => { const ok = await onEnrollmentAction(en, "APPROVED"); if (ok === "needs-match") setAdminTab("group-matcher"); }}
                           onReject={onReject}
                           onRevert={onRevert}
                           onDelete={onDelete}

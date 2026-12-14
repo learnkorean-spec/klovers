@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import "@/i18n/config";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { pickClassSlot } from "@/lib/pickClassSlot";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -750,20 +751,30 @@ const AdminDashboard = () => {
 
   // Resolves true only when the change was actually saved, so callers never
   // email a student or navigate on the strength of a failed update.
-  const handleEnrollmentAction = async (enrollment: Enrollment, action: "APPROVED" | "REJECTED"): Promise<boolean> => {
+  const seatInBookedClass = async (enrollment: Enrollment): Promise<string | null> => {
+    const { data: slots, error } = await supabase
+      .from("schedule_packages")
+      .select("id, level, day_of_week, start_time")
+      .eq("is_active", true);
+    const slot = error ? null : pickClassSlot(enrollment, slots ?? []);
+    if (!slot) return null;
+    const { data, error: seatError } = await supabase.rpc("assign_student_to_group", {
+      _package_id: slot.id,
+      _user_id: enrollment.user_id,
+      _enrollment_id: enrollment.id,
+    });
+    const seat = data as { status?: string; group_name?: string } | null;
+    if (seatError || (seat?.status !== "assigned" && seat?.status !== "already_assigned")) return null;
+    const { error: matchError } = await supabase
+      .from("enrollments")
+      .update({ matched_at: new Date().toISOString(), slot_id: slot.id })
+      .eq("id", enrollment.id);
+    return matchError ? null : seat.group_name ?? "Placed in her class";
+  };
+
+  const handleEnrollmentAction = async (enrollment: Enrollment, action: "APPROVED" | "REJECTED"): Promise<boolean | "needs-match"> => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return false;
-
-    // Block approval until matcher has placed the student (matched_at is set by the
-    // matcher functions and is the authoritative signal that placement is complete).
-    if (action === "APPROVED" && !enrollment.matched_at) {
-      toast({
-        title: "Cannot approve yet",
-        description: "Assign the student to a class slot first (run the Matcher tab), then approve.",
-        variant: "destructive",
-      });
-      return false;
-    }
 
     // Block approval for manual/Egypt payments that have no receipt on file.
     const isManualPayment = enrollment.payment_provider === "egypt_manual" || enrollment.payment_provider === "manual";
@@ -828,6 +839,17 @@ const AdminDashboard = () => {
     } else {
       const { error } = await supabase.from("enrollments").update(updates).eq("id", enrollment.id);
       if (error) { toast({ title: "Error", description: "Failed to update enrollment.", variant: "destructive" }); return false; }
+    }
+
+    // A new group student is seated straight away when her booking points to
+    // exactly one class; otherwise the admin picks one in the Matcher.
+    if (action === "APPROVED" && enrollment.plan_type === "group" && !enrollment.matched_at) {
+      const groupName = await seatInBookedClass(enrollment);
+      toast(groupName
+        ? { title: "Approved and placed", description: groupName }
+        : { title: "Approved", description: "Choose her class in the Matcher." });
+      invalidateAll();
+      return groupName ? true : "needs-match";
     }
 
     toast({ title: `Enrollment ${action.toLowerCase()}` });
