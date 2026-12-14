@@ -31,6 +31,7 @@ import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { useSearchParams } from "react-router-dom";
+import { scrollToAdminTabs } from "@/lib/admin/scrollToAdminTabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { AdminKpiStrip } from "@/components/admin/AdminKpiStrip";
@@ -1210,7 +1211,7 @@ const AdminDashboard = () => {
               <div className="divide-y divide-amber-400/20">
                 <button
                   type="button"
-                  onClick={() => { setAdminTab("enrollments"); setTabGroup("ops"); }}
+                  onClick={() => { setAdminTab("enrollments"); setTabGroup("ops"); scrollToAdminTabs("enrollments"); }}
                   className="w-full flex items-center gap-3 px-4 py-2.5 text-start hover:bg-amber-100/60 dark:hover:bg-amber-900/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <FileCheck className="h-4 w-4 text-amber-600 shrink-0" />
