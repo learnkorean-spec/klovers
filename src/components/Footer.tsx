@@ -3,6 +3,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL } from "@/lib/siteConfig";
 import { toArabicDigits } from "@/lib/trustFigures";
+import InstallAppButton from "@/components/InstallAppButton";
 
 const TiktokIcon = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
@@ -63,6 +64,7 @@ const Footer = () => {
             <p className="text-background/70 text-sm leading-relaxed mb-4">
               {t("footer", "tagline")}
             </p>
+            <InstallAppButton />
             <div className="space-y-1.5 text-background/70 text-sm">
               <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-2 py-1 hover:text-primary transition-colors">
                 <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {CONTACT_EMAIL}

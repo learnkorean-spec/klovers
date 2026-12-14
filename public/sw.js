@@ -170,7 +170,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || "Klovers", {
       body: data.body || "",
-      icon: "/klovers-logo.jpg",
+      icon: "/icons/icon-192.png",
       badge: "/favicon.ico",
       tag: data.tag || "klovers-notification",
       data: { url: data.url || "/" },
