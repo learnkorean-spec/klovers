@@ -327,6 +327,35 @@ const SlotFullPanel = ({ notification, onGroupCreated }: SlotFullPanelProps) => 
   );
 };
 
+/** A paid student asked to move to another class time: approve or decline here. */
+const ClassChangeButtons = ({ notification, onDone }: { notification: Notification; onDone: () => void }) => {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState("");
+
+  const resolve = async (approve: boolean) => {
+    setBusy(true);
+    const { data, error } = await (supabase as any).rpc("admin_resolve_class_change", {
+      _user_id: notification.related_user_id,
+      _approve: approve,
+    });
+    setBusy(false);
+    if (error) {
+      toast({ title: "Couldn't update the class change", description: error.message, variant: "destructive" });
+      return;
+    }
+    setResult(data === "approved" ? "Moved to the new class" : data === "declined" ? "Declined" : "Already resolved");
+    onDone();
+  };
+
+  if (result) return <p className="mt-2 text-xs font-medium text-primary">{result}</p>;
+  return (
+    <div className="mt-2 flex flex-wrap gap-2">
+      <Button size="sm" disabled={busy} onClick={() => resolve(true)}>Approve move</Button>
+      <Button size="sm" variant="outline" disabled={busy} onClick={() => resolve(false)}>Decline</Button>
+    </div>
+  );
+};
+
 /**
  * Re, 2 Nov 2026: "when they confirm must be confirmed on dashboard, with
  * adding a way that admin can edit and fix". A Telegram attendance claim
@@ -1124,6 +1153,10 @@ const AdminNotifications = () => {
                         right here instead of sending Re to another screen. */}
                     {(n.type === "attendance_claim" || n.type === "attendance_claim_negative") && (
                       <AttendanceClaimPanel notification={n} />
+                    )}
+
+                    {n.type === "class_change_request" && (
+                      <ClassChangeButtons notification={n} onDone={() => { if (!n.read) markRead(n.id); }} />
                     )}
 
                     {(n.type === "payment_submitted" || n.type === "new_enrollment" || n.type === "payment_received") && (

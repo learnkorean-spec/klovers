@@ -45,7 +45,7 @@ const DailyBonusCard = lazy(() =>
 const DiscoverKoreaGallery = lazy(() =>
   import("@/components/student-dashboard/DiscoverKoreaGallery").then(m => ({ default: m.DiscoverKoreaGallery }))
 );
-import { AlertCircle, AlertTriangle, Package, CalendarCheck, Users, GraduationCap, RotateCcw, ChevronDown, Pencil, Check, X, Download, Copy } from "lucide-react";
+import { RefreshCw, AlertCircle, AlertTriangle, Package, CalendarCheck, Users, GraduationCap, RotateCcw, ChevronDown, Pencil, Check, X, Download, Copy } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import ExchangeEntryCard from "@/components/exchange/ExchangeEntryCard";
@@ -798,6 +798,12 @@ const StudentDashboard = () => {
   // A private student's lessons come from her roster row and bundle. An old
   // enrollments row (e.g. from the site's enrol flow) must not replace them
   // with a package count that is never deducted.
+  const changeClassButton = (
+    <Button variant="outline" className="w-full min-h-11" onClick={() => navigate("/dashboard/schedule?change=1")}>
+      <RefreshCw className="h-4 w-4 me-1.5" aria-hidden="true" />
+      {language === "ar" ? "تغيير موعد الحصة" : language === "id" ? "Ganti kelas" : "Change my class"}
+    </Button>
+  );
   const classBlock = isPrivate ? (
     <section aria-labelledby="dash-private-title" className="min-w-0 space-y-3">
       <h2 id="dash-private-title" className="sr-only">{dc("nextClassTitle")}</h2>
@@ -818,6 +824,7 @@ const StudentDashboard = () => {
         pendingEnrollments={pendingEnrollments}
         checklistItems={checklistItems}
       />
+      {changeClassButton}
       <MyTrialClassCard />
     </section>
   ) : pendingLatest && isPaymentDue(pendingLatest) && pendingLatest.approval_status === "APPROVED" ? (
@@ -834,6 +841,7 @@ const StudentDashboard = () => {
           </p>
         </CardContent>
       </Card>
+      {changeClassButton}
       {attendanceDates.length > 0 && <AttendanceHistoryCard dates={attendanceDates} />}
     </div>
   ) : pendingLatest ? (() => {
@@ -861,6 +869,7 @@ const StudentDashboard = () => {
               </p>
             </CardContent>
           </Card>
+          {changeClassButton}
           {attendanceDates.length > 0 && <AttendanceHistoryCard dates={attendanceDates} />}
         </div>
       );

@@ -63,6 +63,11 @@ const HOLD_COPY_EN = {
   couldNotHold: "Couldn't hold your place",
   group_full: "This class time is full. Pick the other day for your level.",
   paid_elsewhere: "You have already paid for a different class time. Message us and we will move you.",
+  changeToThis: "Change to this class",
+  requestSent: "Change request sent",
+  requestSentDesc: "Your current class stays until we approve the change. Your remaining classes move with you.",
+  requestPending: "Waiting for approval to move to:",
+  other_level: "You can only move to another time of your current level. Message us for a level change.",
 };
 
 const HOLD_COPY_AR = {
@@ -73,6 +78,11 @@ const HOLD_COPY_AR = {
   couldNotHold: "تعذّر حجز المقعد",
   group_full: "هذا الموعد مكتمل. يمكن اختيار اليوم الآخر المتاح للمستوى نفسه.",
   paid_elsewhere: "تم الدفع بالفعل لموعد آخر. يمكن مراسلتنا لنقل الحجز.",
+  changeToThis: "الانتقال إلى هذا الموعد",
+  requestSent: "تم إرسال طلب التغيير",
+  requestSentDesc: "يبقى موعدك الحالي حتى تتم الموافقة، وتنتقل حصصك المتبقية معك.",
+  requestPending: "في انتظار الموافقة على الانتقال إلى:",
+  other_level: "يمكن الانتقال إلى موعد آخر من نفس المستوى فقط. لتغيير المستوى راسلينا.",
 };
 
 import { formatTime, convertSlotToTimezone } from "@/lib/admin-utils";
@@ -134,6 +144,8 @@ const MySchedulePage = () => {
   const [selectedCourseType, setSelectedCourseType] = useState<"group" | "private" | null>(null);
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
   const [selectedPackageLabel, setSelectedPackageLabel] = useState<string>("");
+  const [pendingChange, setPendingChange] = useState<PackageDetails | null>(null);
+  const [paidLevel, setPaidLevel] = useState("");
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -156,9 +168,20 @@ const MySchedulePage = () => {
       const level = (profile as any)?.course_level_key || (profile as any)?.level || "";
       setUserLevel(level);
 
-      const { data: enr } = await supabase.from("enrollments").select("timezone").eq("user_id", session.user.id).eq("approval_status", "APPROVED").eq("payment_status", "PAID").order("created_at", { ascending: false }).limit(1).maybeSingle();
+      const { data: enr } = await supabase.from("enrollments").select("timezone, package_id").eq("user_id", session.user.id).eq("approval_status", "APPROVED").eq("payment_status", "PAID").order("created_at", { ascending: false }).limit(1).maybeSingle();
       setIsPaid(!!enr);
       if ((enr as any)?.timezone) setUserTimezone((enr as any).timezone);
+
+      // A paid student moves between times of the level she paid for.
+      if ((enr as any)?.package_id) {
+        const { data: paidPkg } = await (supabase as any).from("schedule_packages").select("level").eq("id", (enr as any).package_id).maybeSingle();
+        setPaidLevel(paidPkg?.level || "");
+      }
+      const { data: change } = await (supabase as any).from("class_change_requests").select("to_package_id").eq("user_id", session.user.id).eq("status", "pending").maybeSingle();
+      if (change) {
+        const { data: toPkg } = await (supabase as any).from("schedule_packages").select("*").eq("id", change.to_package_id).maybeSingle();
+        setPendingChange(toPkg || null);
+      }
 
       // Load package preference
       const { data: pref } = await (supabase as any).from("student_package_preferences").select("package_id, level").eq("user_id", session.user.id).maybeSingle();
@@ -230,6 +253,13 @@ const MySchedulePage = () => {
 
       setLoading(false);
 
+      // "Change my class" on the dashboard lands here with ?change=1.
+      if (new URLSearchParams(window.location.search).get("change") === "1") {
+        setShowPicker(true);
+        setSelectedCourseType("group");
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+
       // Auto-open picker if redirected from email
       const autoOpen = new URLSearchParams(window.location.search).get("autoOpen");
       if (autoOpen === "private" || autoOpen === "group") {
@@ -257,33 +287,31 @@ const MySchedulePage = () => {
     if (!selectedPackageId || !userId) return;
     setAssigning(true);
 
-    // One call, because seating a student is four writes that must agree: the
-    // enrolment, the seat, the preference the picker reads back, and releasing
-    // whatever seat she held before -- a level's two days are alternatives, not
-    // both. Doing them from here is how a student ended up with a preference and
-    // no class.
-    const { data: held, error } = await (supabase as any).rpc("hold_my_seat", { _package_id: selectedPackageId });
+    // One call: the server decides whether she moves now (unpaid seat) or
+    // files a request (paid seat), and writes the admin notice either way.
+    const { data: held, error } = await (supabase as any).rpc("change_my_class", { _package_id: selectedPackageId });
 
     if (error) {
       const description =
         error.message === "group_full"
           ? HOLD_COPY.group_full
-          : error.message === "paid_elsewhere"
-            ? HOLD_COPY.paid_elsewhere
-            : error.message;
+          : error.message === "other_level"
+            ? HOLD_COPY.other_level
+            : error.message === "paid_elsewhere"
+              ? HOLD_COPY.paid_elsewhere
+              : error.message;
       toast({ variant: "destructive", title: HOLD_COPY.couldNotHold, description });
       setAssigning(false);
       return;
     }
 
-    // Re still needs to know someone booked.
-    const { data: { session } } = await supabase.auth.getSession();
-    const userName = session?.user?.user_metadata?.name || session?.user?.email || t("mySchedule.aStudent");
-    await (supabase as any).from("admin_notifications").insert({
-      message: t("mySchedule.changedScheduleAdminMsg").replace("{name}", userName).replace("{label}", selectedPackageLabel),
-      type: "STUDENT_CHANGED_SLOT",
-      related_user_id: userId,
-    });
+    if ((held as any)?.status === "requested") {
+      toast({ title: HOLD_COPY.requestSent, description: HOLD_COPY.requestSentDesc });
+      setShowPicker(false);
+      setAssigning(false);
+      window.setTimeout(() => window.location.reload(), 2500);
+      return;
+    }
 
     const groupName = (held as any)?.group_name || selectedPackageLabel;
     toast({
@@ -426,6 +454,18 @@ const MySchedulePage = () => {
             </Card>
           )}
 
+          {pendingChange && (() => {
+            const tz = getUserTimezone();
+            const l = convertSlotToTimezone(pendingChange.day_of_week, pendingChange.start_time, pendingChange.timezone, tz);
+            return (
+              <Card className="border-2 border-klovers-yellow" role="status">
+                <CardContent className="pt-6 text-sm text-foreground">
+                  {HOLD_COPY.requestPending} <strong>{DAY_NAMES[l.dayIndex] ?? DAY_NAMES[pendingChange.day_of_week]} · <bdi>{localClock(l.timeFormatted, language)}</bdi></strong> ({tzLabel(tz, language)})
+                </CardContent>
+              </Card>
+            );
+          })()}
+
           {/* Assignment Status */}
           <Card>
             <CardHeader className="pb-3">
@@ -555,13 +595,13 @@ const MySchedulePage = () => {
                 <SchedulePicker
                   courseType={selectedCourseType}
                   userTimezone={userTimezone}
-                  selectedLevel={userLevel}
+                  selectedLevel={paidLevel || userLevel}
                   onSelect={handlePickerSelect}
                 />
                 {selectedPackageId && (
                   <Button className="w-full" disabled={assigning} onClick={handleConfirmChange}>
                     {assigning ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                    {HOLD_COPY.holdMyPlace}
+                    {isPaid ? HOLD_COPY.changeToThis : HOLD_COPY.holdMyPlace}
                   </Button>
                 )}
               </>
