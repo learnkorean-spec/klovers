@@ -1,3 +1,4 @@
+import SuggestTime from "@/components/SuggestTime";
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, Download, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -311,6 +312,8 @@ const PersonalTrialBooking = ({
             )}
           </p>
         )}
+
+        <SuggestTime source={`personal_trial_${language}`} className="mt-6" />
 
         <div className="mt-6 pt-6 border-t text-center">
           <p className="text-sm text-foreground/60 mb-3">

@@ -45,6 +45,7 @@
  * brand palette (see reference/BRAND_PALETTE_REFERENCE.md — yellow #FFFF00,
  * charcoal #2E2E2E, ivory #FFF9EC, plus the functional correct/wrong tokens).
  */
+import SuggestTime from "@/components/SuggestTime";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -472,6 +473,8 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               )}
             </div>
           )}
+
+          <SuggestTime source="private_student" />
 
           {toConfirm.length === 0 ? (
             <p className="text-sm text-muted-foreground">

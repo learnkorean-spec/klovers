@@ -1,3 +1,4 @@
+import SuggestTime from "@/components/SuggestTime";
 import { useState, useMemo, useEffect, useRef } from "react";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import { useSearchParams } from "react-router-dom";
@@ -1303,6 +1304,8 @@ const EnrollNowPage = () => {
                   </div>
                 )}
               </div>
+
+              <SuggestTime source="enroll" />
 
               <p className="text-xs text-muted-foreground text-center">
                 {t("enrollNow.scheduleConfirmNote")}

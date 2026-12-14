@@ -1,3 +1,4 @@
+import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -277,6 +278,8 @@ const ResubmitSchedulePage = () => {
                 )}
               </div>
             )}
+
+            <SuggestTime source="resubmit_schedule" />
 
             <Button
               className="w-full"

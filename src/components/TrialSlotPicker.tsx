@@ -1,3 +1,4 @@
+import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -168,6 +169,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
 
     return (
       <div className="text-center py-8 space-y-4">
+        <SuggestTime source="free_trial" />
         <KloverIcon name="calendar-blossom" className="h-14 w-14 mx-auto" />
         <p className="text-sm font-semibold text-foreground">
           {tr("All sessions are currently full", "جميع الحصص مكتملة حاليًا", "Semua kelas sedang penuh")}
@@ -306,6 +308,8 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
       <p className="text-xs text-muted-foreground text-center">
         {tr("All times shown in your local time zone", "جميع الأوقات معروضة بالتوقيت المحلي", "Semua waktu ditampilkan sesuai zona waktu lokalmu")} (<span dir="ltr">{userTz.replace(/_/g, " ")}</span>)
       </p>
+
+      <SuggestTime source="free_trial" />
 
       {/* Alternative path for a student who wants a time outside the four
           fixed group slots — a paid private class instead of a free trial. */}

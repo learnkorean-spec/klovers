@@ -1,3 +1,4 @@
+import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -541,6 +542,8 @@ const MySchedulePage = () => {
             </CardContent>
           </Card>
 
+          <SuggestTime source="my_schedule" />
+
           {/* Change Schedule Button */}
           {packageDetails && (
             <Button variant="outline" onClick={() => setShowPicker(true)} className="w-full">
@@ -598,6 +601,7 @@ const MySchedulePage = () => {
                   selectedLevel={paidLevel || userLevel}
                   onSelect={handlePickerSelect}
                 />
+                <SuggestTime source="change_class" />
                 {selectedPackageId && (
                   <Button className="w-full" disabled={assigning} onClick={handleConfirmChange}>
                     {assigning ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
