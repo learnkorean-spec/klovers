@@ -23,7 +23,7 @@ export default function BudaListenPage() {
         <div className="mx-auto flex max-w-xl flex-wrap items-center gap-3">
           <b className="flex-1">Buda · اسمع وكرر</b>
           {current && <Link to="/hu/listen" className="text-sm underline">كل التسجيلات</Link>}
-          <Link to="/dashboard" className="text-sm underline">الداشبورد</Link>
+          <Link to="/dashboard" className="text-sm underline">لوحة الطالب</Link>
         </div>
       </header>
       <main className="mx-auto max-w-xl space-y-3 px-4 py-4">
@@ -37,8 +37,8 @@ export default function BudaListenPage() {
             ))}
           </div>
         )}
-        {error && <p role="alert" className="rounded-xl bg-white p-3 text-sm">في مشكلة في الحفظ دلوقتي. الصوت شغال، وجرب القلب تاني بعد شوية.</p>}
-        {!list.length && <p className="text-sm">لسه مفيش تسجيلات محفوظة. دوس على القلب جنب أي تسجيل.</p>}
+        {error && <p role="alert" className="rounded-xl bg-white p-3 text-sm">توجد مشكلة في الحفظ حاليًا. الصوت يعمل، فجرّب زر القلب مرة أخرى بعد قليل.</p>}
+        {!list.length && <p className="text-sm">لا توجد تسجيلات محفوظة بعد. اضغط على القلب بجانب أي تسجيل.</p>}
         {list.map((t) => (
           <BudaTrackCard key={t.id} track={t} saved={byId.get(t.id)} onSave={save} onRemove={remove} showText={!!current} canSave={ready} />
         ))}

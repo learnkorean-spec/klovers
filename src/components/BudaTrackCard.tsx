@@ -20,7 +20,7 @@ export default function BudaTrackCard({ track, saved, onSave, onRemove, showText
 
   const toggle = () => {
     if (!saved) { void onSave(track.id, ""); return; }
-    if (saved.note && !window.confirm("هيتمسح التسجيل من المحفوظات ومعاه ملاحظتك. متأكد؟")) return;
+    if (saved.note && !window.confirm("سيُحذف التسجيل من المحفوظات مع ملاحظتك. هل أنت متأكد؟")) return;
     void onRemove(track.id);
   };
 
@@ -28,7 +28,7 @@ export default function BudaTrackCard({ track, saved, onSave, onRemove, showText
     <article dir="rtl" className="rounded-2xl border border-[#0C1D2E]/20 bg-white p-4 text-[#0C1D2E]">
       <div className="flex items-start gap-3">
         <h2 className="flex-1 text-base font-extrabold">{track.title}</h2>
-        {canSave && <button type="button" onClick={toggle} aria-pressed={!!saved} aria-label={saved ? "شيل من المحفوظات" : "احفظ"}
+        {canSave && <button type="button" onClick={toggle} aria-pressed={!!saved} aria-label={saved ? "إزالة من المحفوظات" : "احفظ"}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0C1D2E] bg-[#FFFF00]">
           <Heart className="h-5 w-5" fill={saved ? "#0C1D2E" : "none"} />
         </button>}
@@ -50,7 +50,7 @@ export default function BudaTrackCard({ track, saved, onSave, onRemove, showText
             className="mt-1 w-full rounded-xl border border-[#0C1D2E]/30 p-2 text-sm" />
           <div className="mt-1 flex items-center gap-3">
             <button type="button" disabled={note === saved.note}
-              onClick={async () => setStatus((await onSave(track.id, note)) ? "اتحفظت" : "ما اتحفظتش، جرب تاني")}
+              onClick={async () => setStatus((await onSave(track.id, note)) ? "تم الحفظ" : "لم يتم الحفظ، حاول مرة أخرى")}
               className="rounded-full bg-[#0C1D2E] px-4 py-1.5 text-sm font-bold text-[#FFFF00] disabled:opacity-40">
               احفظ الملاحظة
             </button>
