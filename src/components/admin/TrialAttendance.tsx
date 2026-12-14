@@ -165,9 +165,9 @@ const ENROLL_NOW_LINK = "https://kloversegy.com/enroll-now";
 function cameWhatsAppMessage(name: string | null, isAr: boolean): string {
   const first = (name || "").trim().split(" ")[0];
   return isAr
-    ? `هاي ${first || "يا قمر"} \u{1F44B} سعيدين إنك جيتِ التراير!\n\n` +
-      `انضمي لجروب كلوفرز على تيليجرام عشان توصلك كل حاجة جديدة:\n${TELEGRAM_COMMUNITY_LINK}\n\n` +
-      `وعشان تثبتي مكانك وتكملي الكورس:\n${ENROLL_NOW_LINK}`
+    ? `مرحباً${first ? " " + first : ""} \u{1F44B} سعداء بحضورك الحصة التجريبية!\n\n` +
+      `انضم إلى مجموعة كلوفرز على تيليجرام ليصلك كل جديد:\n${TELEGRAM_COMMUNITY_LINK}\n\n` +
+      `ولتثبيت مقعدك ومتابعة الدورة:\n${ENROLL_NOW_LINK}`
     : `Hi ${first || "there"} \u{1F44B} so glad you made it to the trial!\n\n` +
       `Join the Klovers Telegram group to keep up with everything:\n${TELEGRAM_COMMUNITY_LINK}\n\n` +
       `And to lock in your seat and continue the course:\n${ENROLL_NOW_LINK}`;

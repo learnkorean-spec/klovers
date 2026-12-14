@@ -886,7 +886,7 @@ const TrialBookingPage = () => {
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {language === "ar"
-                          ? "افتحي البوت واضغطي Start، وهنبعتلك اللينك قبل الحصة."
+                          ? "افتح البوت واضغط Start، وسنرسل إليك الرابط قبل الحصة."
                           : isId
                           ? "Buka bot dan tekan Start, kami akan kirim link sebelum kelas."
                           : "Open the bot and press Start. We'll send the link before class."}

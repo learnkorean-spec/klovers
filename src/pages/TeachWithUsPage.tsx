@@ -41,7 +41,7 @@ const TeachWithUsPage = () => {
   useSEO({
     title: isAr ? "التدريس مع كلوفرز" : isId ? "Mengajar Bersama Klovers" : "Teach With Klovers",
     description: isAr
-      ? "انضم أو انضمي لفريق تدريس اللغة الكورية في كلوفرز. قدّم طلبك الآن عبر كل المستويات من الهانغول حتى المستوى السادس."
+      ? "انضم إلى فريق تدريس اللغة الكورية في كلوفرز. قدّم طلبك الآن عبر كل المستويات من الهانغول حتى المستوى السادس."
       : isId
       ? "Bergabunglah dengan tim pengajar bahasa Korea di Klovers. Lamar sekarang untuk mengajar level apa pun, dari Hangul hingga Level 6."
       : "Join the Korean teaching team at Klovers. Apply to teach any level, from Hangul through Level 6.",

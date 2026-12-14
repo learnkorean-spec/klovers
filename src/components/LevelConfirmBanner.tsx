@@ -196,7 +196,7 @@ const LevelConfirmBanner = () => {
             ) : (
               <div className="flex-1">
                 <p className="font-semibold">
-                  {isAr ? "أكّدي مستواكِ" : isId ? "Konfirmasi levelmu" : "Confirm your level"}
+                  {isAr ? "أكّد مستواك" : isId ? "Konfirmasi levelmu" : "Confirm your level"}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isAr
