@@ -77,6 +77,13 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => { root.style.overflow = ""; };
+  }, [isMenuOpen]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/");
@@ -326,13 +333,31 @@ const Header = () => {
             Review) was the worst of them at 36px - three 36px targets in a
             grid, which is the arrangement a thumb misses most often. */}
         {isMenuOpen && (
-          /* The header is fixed, so scrolling the page never moves this menu: it
-             has to scroll inside itself or the language buttons at the bottom
-             stay off screen (seen in the installed app on iPhone, 14 Dec 2026).
-             dvh follows Safari's toolbar; the bottom padding clears the
-             WhatsApp bubble. */
-          <nav className="lg:hidden max-h-[calc(100vh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] border-t border-border animate-in slide-in-from-top-2 duration-200">
+/* A panel pinned from the header to the bottom of the screen, with its
+             own scroll and the page behind it locked. A max-height list was
+             still stuck in the installed app on iPhone (14 Dec 2026). The
+             language buttons sit first so they never depend on scrolling. */
+          <nav className="lg:hidden fixed inset-x-0 top-[65px] bottom-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] bg-background px-4 pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] animate-in slide-in-from-top-2 duration-200">
             <div className="flex flex-col gap-1">
+              <div className="flex items-center gap-1.5 min-h-11">
+                <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
+                {([
+                  ["en", "English"],
+                  ["ar", "العربية"],
+                  ["id", "Bahasa"],
+                ] as const).map(([code, label]) => (
+                  <Button
+                    key={code}
+                    variant={language === code ? "secondary" : "ghost"}
+                    size="sm"
+                    className="h-8 px-2 text-xs"
+                    onClick={() => selectLanguage(code)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
+
               <Link
                 to="/world"
                 state={{ from: location.pathname }}
@@ -366,25 +391,6 @@ const Header = () => {
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                 {theme === "dark" ? (isAr ? "الوضع النهاري" : isId ? "Mode Terang" : "Light Mode") : (isAr ? "الوضع الليلي" : isId ? "Mode Gelap" : "Dark Mode")}
               </Button>
-              <div className="flex items-center gap-1.5 min-h-11">
-                <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
-                {([
-                  ["en", "English"],
-                  ["ar", "العربية"],
-                  ["id", "Bahasa"],
-                ] as const).map(([code, label]) => (
-                  <Button
-                    key={code}
-                    variant={language === code ? "secondary" : "ghost"}
-                    size="sm"
-                    className="h-8 px-2 text-xs"
-                    onClick={() => selectLanguage(code)}
-                  >
-                    {label}
-                  </Button>
-                ))}
-              </div>
-
               {user ? (
                 <>
                   <Button variant="outline" asChild className="min-h-11 w-full" onClick={() => setIsMenuOpen(false)}>
