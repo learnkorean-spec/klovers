@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { homeFor } from "@/lib/learning";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
 import LevelConfirmBanner from "@/components/LevelConfirmBanner";
@@ -33,6 +35,9 @@ const MyLessonsPage = lazy(() => import("./MyLessonsPage"));
 const DashboardRouter = () => {
   const [track, setTrack] = useState<"korean" | "english" | null>(null);
 
+  // Where a new account that chose another language belongs.
+  const [elsewhere, setElsewhere] = useState<string | null>(null);
+
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
@@ -46,6 +51,18 @@ const DashboardRouter = () => {
         if (sessionError) throw sessionError;
         const session = sessionData.session;
         if (!session) { if (!cancelled) setTrack("korean"); return; }
+
+        // Only someone with no enrollment is moved: an existing Korean student
+        // keeps her dashboard whatever she answered.
+        const home = homeFor(session.user.user_metadata?.learning_language);
+        if (home !== "/dashboard") {
+          const { count, error: countError } = await withTimeout(
+            supabase.from("enrollments").select("id", { count: "exact", head: true }).eq("user_id", session.user.id),
+            8000,
+            "enrollment count",
+          );
+          if (!countError && count === 0) { if (!cancelled) setElsewhere(home); return; }
+        }
 
         const { data, error } = await withTimeout(
           supabase
@@ -79,6 +96,8 @@ const DashboardRouter = () => {
       <span className="sr-only">Loading…</span>
     </div>
   );
+
+  if (elsewhere) return <Navigate to={elsewhere} replace />;
 
   if (track === null) return spinner;
 

@@ -18,11 +18,12 @@ import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { track } from "@/lib/tracking";
 import { LEVEL_SELECT_OPTIONS } from "@/constants/levels";
-import { rememberRedirect, withRedirect } from "@/lib/authRedirect";
+import { rememberRedirect, safeRedirect, withRedirect } from "@/lib/authRedirect";
 import { countryFromTimezone } from "@/lib/stripePrices";
 import { trustCopy } from "@/lib/trustFigures";
 import KloverIcon from "@/components/KloverIcon";
 import { withTimeout, isServiceOutage } from "@/lib/withTimeout";
+import { LEARNING_LANGUAGES, homeFor } from "@/lib/learning";
 
 /** Icons for the three benefit pills, in the order of the pill labels. */
 const PILL_ICONS = ["growth-chart", "game-crown", "books-stack"] as const;
@@ -41,6 +42,10 @@ const SignUpPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get("redirect");
+  // Preselected only when the link itself says the language (a Buda recording, a Korean trial).
+  const [learning, setLearning] = useState<string>(
+    redirectTo?.startsWith("/hu") ? "hungarian" : redirectTo === "/trial-booking" ? "korean" : "",
+  );
   // Capture referrer ID from URL param or localStorage (set by free-trial page)
   const referrerId = searchParams.get("ref") ?? localStorage.getItem("referrer_id");
   // 27 Sep 2026: this ran on EVERY render, so each keystroke in the form
@@ -74,10 +79,16 @@ const SignUpPage = () => {
       toast({ title: t("auth.passwordTooShort") || "Password must be at least 6 characters", variant: "destructive" });
       return;
     }
+    if (!learning) {
+      toast({ title: isAr ? "اختر اللغة التي تريد أن تتعلمها" : isId ? "Pilih bahasa yang ingin kamu pelajari" : "Choose the language you want to learn", variant: "destructive" });
+      return;
+    }
+    // An explicit ?redirect wins (she scanned a recording); otherwise the chosen language's home.
+    const landing = safeRedirect(redirectTo) ?? homeFor(learning);
     setLoading(true);
 
     // Treat "not_sure" as no level — we'll prompt again on the trial booking page.
-    const persistedLevel = level && level !== "not_sure" ? level : "";
+    const persistedLevel = learning === "korean" && level && level !== "not_sure" ? level : "";
 
     let signUpResult: Awaited<ReturnType<typeof supabase.auth.signUp>>;
     try {
@@ -97,10 +108,9 @@ const SignUpPage = () => {
           // out in Arabic — including to students on the English track.
           // handle_new_user accepts 'ar' and 'en' only.
           language,
+          learning_language: learning,
         },
-        emailRedirectTo: redirectTo
-          ? `${window.location.origin}${redirectTo}`
-          : `${window.location.origin}/dashboard`,
+        emailRedirectTo: `${window.location.origin}${landing}`,
       },
       }), 20_000, "signup");
     } catch (err) {
@@ -129,8 +139,8 @@ const SignUpPage = () => {
     }
 
     // Save redirect for after login
-    if (redirectTo) {
-      localStorage.setItem("enroll_redirect", redirectTo);
+    if (landing !== "/dashboard") {
+      localStorage.setItem("enroll_redirect", landing);
     }
 
     // Persist Korean level to profile when we have a session (auto-confirm path).
@@ -216,8 +226,7 @@ const SignUpPage = () => {
 
     // Auto-confirmed: redirect immediately
     if (data.session) {
-      const finalRedirect = redirectTo || "/dashboard";
-      navigate(finalRedirect);
+      navigate(landing);
     } else {
       navigate(redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : "/login");
     }
@@ -275,10 +284,12 @@ const SignUpPage = () => {
             )}
             <CardTitle className="text-2xl">{t("auth.createAccount") || "Create Account"}</CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              {t("auth.signUpSubtitle") || "Join Klovers and start learning Korean today"}
+              {learning && learning !== "korean" || redirectTo?.startsWith("/hu")
+                ? (isAr ? "حساب مجاني واحد لتبدأ التعلم" : isId ? "Satu akun gratis untuk mulai belajar" : "One free account to start learning")
+                : t("auth.signUpSubtitle") || "Join Klovers and start learning Korean today"}
             </p>
             {/* Benefit pills */}
-            <div className="flex flex-wrap justify-center gap-2 pt-3">
+            <div className={`flex-wrap justify-center gap-2 pt-3 ${learning && learning !== "korean" || redirectTo?.startsWith("/hu") ? "hidden" : "flex"}`}>
               {(isAr ? ["اختبار مستوى مجاني", "ألعاب تعليمية تفاعلية", "كتاب دراسي كامل"] : isId ? ["Tes penempatan gratis", "Game belajar interaktif", "Akses buku pelajaran lengkap"] : ["Free placement test", "Interactive learning games", "Full textbook access"]).map((b, i) => {
                 const pillIcon = PILL_ICONS[i] ?? "growth-chart";
                 return (
@@ -369,7 +380,17 @@ const SignUpPage = () => {
                 maxLength={30}
                 className="text-start"
               />
-              {redirectTo !== "/trial-booking" && (
+              <Select value={learning} onValueChange={setLearning}>
+                <SelectTrigger aria-required="true" aria-label={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : "Which language do you want to learn?"}>
+                  <SelectValue placeholder={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : "Which language do you want to learn?"} />
+                </SelectTrigger>
+                <SelectContent>
+                  {LEARNING_LANGUAGES.map((l) => (
+                    <SelectItem key={l.value} value={l.value}>{l[language as "en" | "ar" | "id"] ?? l.en}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {redirectTo !== "/trial-booking" && learning === "korean" && (
                 <Select value={level} onValueChange={setLevel}>
                   <SelectTrigger aria-label={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"}>
                     <SelectValue placeholder={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"} />

@@ -10,10 +10,11 @@ type Props = {
   onRemove: (id: string) => Promise<void>;
   showText?: boolean;
   canSave?: boolean;
+  onPlayed?: (id: string) => void;
 };
 
 /** One recording: normal and slow players, the heart, and a private note once hearted. */
-export default function BudaTrackCard({ track, saved, onSave, onRemove, showText = true, canSave = true }: Props) {
+export default function BudaTrackCard({ track, saved, onSave, onRemove, showText = true, canSave = true, onPlayed }: Props) {
   const [note, setNote] = useState(saved?.note ?? "");
   const [status, setStatus] = useState("");
   useEffect(() => setNote(saved?.note ?? ""), [saved?.note]);
@@ -34,9 +35,9 @@ export default function BudaTrackCard({ track, saved, onSave, onRemove, showText
         </button>}
       </div>
       <p className="mt-2 text-sm">سرعة عادية</p>
-      <audio controls preload="none" className="w-full" src={`/hu/audio/${track.id}.mp3`} />
+      <audio controls preload="none" className="w-full" src={`/hu/audio/${track.id}.mp3`} onPlay={() => onPlayed?.(track.id)} />
       <p className="mt-2 text-sm">ببطء</p>
-      <audio controls preload="none" className="w-full" src={`/hu/audio/${track.id}-slow.mp3`} />
+      <audio controls preload="none" className="w-full" src={`/hu/audio/${track.id}-slow.mp3`} onPlay={() => onPlayed?.(track.id)} />
       {showText && (
         <ul dir="ltr" lang="hu" className="mt-3 space-y-1 text-left">
           {track.lines.map((l, i) => <li key={i} className="rounded-lg bg-[#FFF9EC] px-3 py-1.5">{l}</li>)}

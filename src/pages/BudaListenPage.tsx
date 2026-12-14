@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BudaTrackCard from "@/components/BudaTrackCard";
+import BudaProgressCard from "@/components/BudaProgressCard";
+import { useBudaProgress } from "@/lib/budaProgress";
+import { LEARNING_LANGUAGES } from "@/lib/learning";
 import { BUDA_TRACKS } from "@/constants/budaGuideAudio";
 import { useSavedAudio } from "@/lib/savedAudio";
 
@@ -14,6 +17,7 @@ export default function BudaListenPage() {
   const current = BUDA_TRACKS.find((t) => t.id === id);
   const { saved, save, remove, error, ready } = useSavedAudio();
   const [onlySaved, setOnlySaved] = useState(false);
+  const buda = useBudaProgress();
   const byId = new Map(saved.map((s) => [s.item_id, s]));
   const list = current ? [current] : BUDA_TRACKS.filter((t) => !onlySaved || byId.has(t.id));
 
@@ -21,12 +25,28 @@ export default function BudaListenPage() {
     <div dir="rtl" className="min-h-screen bg-[#FFF9EC] text-[#0C1D2E]">
       <header className="border-b-4 border-[#FFFF00] bg-[#0C1D2E] px-4 py-4 text-white">
         <div className="mx-auto flex max-w-xl flex-wrap items-center gap-3">
-          <b className="flex-1">Buda · اسمع وكرر</b>
+          <b className="flex-1">Buda · لوحتي</b>
           {current && <Link to="/hu/listen" className="text-sm underline">كل التسجيلات</Link>}
-          <Link to="/dashboard" className="text-sm underline">لوحة الطالب</Link>
+          <Link to="/ar/learn-hungarian" className="text-sm underline">موقع Buda</Link>
         </div>
       </header>
       <main className="mx-auto max-w-xl space-y-3 px-4 py-4">
+        {/* Google sign in skips the sign up form, so the question is asked here once. */}
+        {buda.ready && !buda.language && (
+          <section className="rounded-2xl border-2 border-[#FFFF00] bg-white p-4">
+            <h2 className="font-extrabold">أي لغة تريد أن تتعلم؟</h2>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {LEARNING_LANGUAGES.map((l) => (
+                <button key={l.value} type="button" onClick={() => void buda.chooseLanguage(l.value)}
+                  className="rounded-full border-2 border-[#0C1D2E] px-4 py-1.5 text-sm font-bold">{l.ar}</button>
+              ))}
+            </div>
+          </section>
+        )}
+        {!current && buda.ready && (
+          <BudaProgressCard progress={buda.progress} total={BUDA_TRACKS.length} saved={saved.length} onToggle={buda.toggleClass} />
+        )}
+        {buda.error && <p role="alert" className="rounded-xl bg-white p-3 text-sm">لم يتم حفظ تقدمك. تأكد من الاتصال وحاول مرة أخرى.</p>}
         {!current && ready && (
           <div className="flex gap-2">
             {[false, true].map((v) => (
@@ -40,7 +60,7 @@ export default function BudaListenPage() {
         {error && <p role="alert" className="rounded-xl bg-white p-3 text-sm">توجد مشكلة في الحفظ حاليًا. الصوت يعمل، فجرّب زر القلب مرة أخرى بعد قليل.</p>}
         {!list.length && <p className="text-sm">لا توجد تسجيلات محفوظة بعد. اضغط على القلب بجانب أي تسجيل.</p>}
         {list.map((t) => (
-          <BudaTrackCard key={t.id} track={t} saved={byId.get(t.id)} onSave={save} onRemove={remove} showText={!!current} canSave={ready} />
+          <BudaTrackCard key={t.id} track={t} saved={byId.get(t.id)} onSave={save} onRemove={remove} showText={!!current} canSave={ready} onPlayed={buda.markHeard} />
         ))}
       </main>
     </div>
