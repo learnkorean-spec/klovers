@@ -231,6 +231,7 @@ const AdminShell = ({
   badges = {
     trials: fetched?.trials,
     enrollments: fetched?.enrollments,
+    "payments-board": fetched?.unpaid,
     "teacher-onboarding": fetched?.teacherOnboarding,
     "exchange-reports": fetched?.exchangeReports,
     ...badges,
