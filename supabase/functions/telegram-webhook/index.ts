@@ -177,12 +177,12 @@ async function handleGroupAttendanceTap(
     .maybeSingle();
 
   if (!session) {
-    await answerCallbackQuery(cfg.bot_token, cb.id, "الحصة دي مش لاقيها.");
+    await answerCallbackQuery(cfg.bot_token, cb.id, "لم نعثر على هذه الحصة.");
     return;
   }
 
   if (tapperId == null) {
-    await answerCallbackQuery(cfg.bot_token, cb.id, "مش قادرين نتأكد مين بيضغط، جربي تاني.");
+    await answerCallbackQuery(cfg.bot_token, cb.id, "تعذّر التحقق من هوية الضاغط، حاول مرة أخرى.");
     return;
   }
 
@@ -194,7 +194,7 @@ async function handleGroupAttendanceTap(
     .maybeSingle();
 
   if (!link) {
-    await answerCallbackQuery(cfg.bot_token, cb.id, "حسابك مش مربوط بالجروب ده. دوسي لينكك الشخصي الأول.");
+    await answerCallbackQuery(cfg.bot_token, cb.id, "حسابك غير مرتبط بهذه المجموعة. اضغط رابطك الشخصي أولاً.");
     return;
   }
   const userId = link.user_id as string;
@@ -214,7 +214,7 @@ async function handleGroupAttendanceTap(
   if (rpcError) {
     console.error("telegram_confirm_group_session failed", rpcError);
     await answerCallbackQuery(cfg.bot_token, cb.id,
-      lang === "en" ? "Something went wrong, try again later." : "في مشكلة، جربي تاني بعدين.");
+      lang === "en" ? "Something went wrong, try again later." : "حدثت مشكلة، حاول لاحقاً.");
     return;
   }
 
@@ -224,13 +224,13 @@ async function handleGroupAttendanceTap(
         ? `Got it, we recorded that ${name || "the student"} attended ✅ (the teacher will confirm).`
         : `Got it, we recorded that ${name || "the student"} didn't attend ❌`)
     : (yes
-        ? `تمام، سجّلنا إن ${name || "الطالبة"} حضرت ✅ (هتتأكد من المدرّسة).`
-        : `تمام، سجّلنا إن ${name || "الطالبة"} ماحضرتش ❌`);
+        ? `تم تسجيل حضور ${name || "الطالب"} ✅ (بانتظار تأكيد المعلّم).`
+        : `تم تسجيل غياب ${name || "الطالب"} ❌`);
   await editMessageText(cfg.bot_token, chatId, messageId, confirmText);
   await sendMessage(cfg.bot_token, cfg.admin_chat_id,
     yes
-      ? `📋 ${name || "طالبة"} قالت إنها حضرت جروب يوم ${dateLabel} (عبر تيليجرام) — أكدي في اللوحة`
-      : `⚠️ ${name || "طالبة"} قالت إنها ماحضرتش جروب يوم ${dateLabel} (عبر تيليجرام) — راجعيها`);
+      ? `📋 أفاد ${name || "طالب"} بحضور حصة المجموعة يوم ${dateLabel} (عبر تيليجرام). يُرجى التأكيد في اللوحة`
+      : `⚠️ أفاد ${name || "طالب"} بعدم حضور حصة المجموعة يوم ${dateLabel} (عبر تيليجرام). يُرجى المراجعة`);
 }
 
 Deno.serve(async (req) => {
@@ -317,7 +317,7 @@ Deno.serve(async (req) => {
           const { data: booking } = await supabase.from("trial_bookings")
             .select("name").eq("id", tt.booking_id).maybeSingle();
           await sendMessage(cfg.bot_token, cfg.admin_chat_id,
-            `✅ ${booking?.name || "طالبة التراير"} دخلت جروب "${member.chat.title ?? ""}".`);
+            `✅ ${booking?.name || "طالب الحصة التجريبية"} دخلت جروب "${member.chat.title ?? ""}".`);
         }
       }
       return new Response("ok");
@@ -372,7 +372,7 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
       if (!session) {
-        await answerCallbackQuery(cfg.bot_token, cb.id, "الحصة دي مش لاقيها.");
+        await answerCallbackQuery(cfg.bot_token, cb.id, "لم نعثر على هذه الحصة.");
         return new Response("ok");
       }
 
@@ -383,7 +383,7 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
       if (!link || link.chat_id !== chatId) {
-        await answerCallbackQuery(cfg.bot_token, cb.id, "اللينك ده مش شغال.");
+        await answerCallbackQuery(cfg.bot_token, cb.id, "هذا الرابط لا يعمل.");
         return new Response("ok");
       }
 
@@ -410,7 +410,7 @@ Deno.serve(async (req) => {
           cfg.bot_token, cb.id,
           lang === "en"
             ? `This button is only for ${name || "that student"} to answer.`
-            : `الزرار ده مخصص لـ ${name || "الطالبة"} بس 🙏`,
+            : `هذا الزر مخصص لـ ${name || "الطالب"} فقط 🙏`,
         );
         return new Response("ok");
       }
@@ -424,7 +424,7 @@ Deno.serve(async (req) => {
         if (rpcError) {
           console.error("telegram_confirm_private_session failed", rpcError);
           await answerCallbackQuery(cfg.bot_token, cb.id,
-            lang === "en" ? "Something went wrong, try again later." : "في مشكلة، جربي تاني بعدين.");
+            lang === "en" ? "Something went wrong, try again later." : "حدثت مشكلة، حاول لاحقاً.");
           return new Response("ok");
         }
 
@@ -434,13 +434,13 @@ Deno.serve(async (req) => {
               ? `Got it, we recorded that ${name || "the student"} attended ✅ (the teacher will confirm).`
               : `Got it, we recorded that ${name || "the student"} didn't attend ❌`)
           : (yes
-              ? `تمام، سجّلنا إن ${name || "الطالبة"} حضرت ✅ (هتتأكد من المدرّسة).`
-              : `تمام، سجّلنا إن ${name || "الطالبة"} ماحضرتش ❌`);
+              ? `تم تسجيل حضور ${name || "الطالب"} ✅ (بانتظار تأكيد المعلّم).`
+              : `تم تسجيل غياب ${name || "الطالب"} ❌`);
         await editMessageText(cfg.bot_token, chatId, messageId, confirmText);
         await sendMessage(cfg.bot_token, cfg.admin_chat_id,
           yes
-            ? `📋 ${name || "طالبة"} قالت إنها حضرت حصة ${dateLabel} (عبر تيليجرام) — أكدي في اللوحة`
-            : `⚠️ ${name || "طالبة"} قالت إنها ماحضرتش حصة ${dateLabel} (عبر تيليجرام) — راجعيها`);
+            ? `📋 أفاد ${name || "طالب"} بحضور حصة ${dateLabel} (عبر تيليجرام). يُرجى التأكيد في اللوحة`
+            : `⚠️ أفاد ${name || "طالب"} بعدم حضور حصة ${dateLabel} (عبر تيليجرام). يُرجى المراجعة`);
         return new Response("ok");
       }
 
@@ -448,7 +448,7 @@ Deno.serve(async (req) => {
       // yes/no RSVP to a proposed time, not an attendance claim -- nothing
       // to count via telegram_confirm_private_session. Just log the reply
       // on the session and tell Re.
-      const noteLine = `[telegram ${new Date().toISOString()}] ${name || "الطالبة"} ${yes ? "وافقت على" : "معندهاش في"} ميعاد ${dateLabel}`;
+      const noteLine = `[telegram ${new Date().toISOString()}] ${name || "الطالب"} ${yes ? "وافق على" : "ليس لديه"} موعد ${dateLabel}`;
       await supabase.from("student_class_sessions")
         .update({ note: session.note ? `${session.note}\n${noteLine}` : noteLine })
         .eq("id", sessionId);
@@ -456,13 +456,13 @@ Deno.serve(async (req) => {
       await answerCallbackQuery(cfg.bot_token, cb.id);
       await editMessageText(
         cfg.bot_token, chatId, messageId,
-        yes ? `تمام، سجّلنا موافقة ${name || "الطالبة"} على حصة ${dateLabel} ✅`
-            : `تمام، سجّلنا إن ${name || "الطالبة"} معندهاش في ${dateLabel} ❌`,
+        yes ? `تم تسجيل موافقة ${name || "الطالب"} على حصة ${dateLabel} ✅`
+            : `تم تسجيل أن ${name || "الطالب"} ليس لديه حصة في ${dateLabel} ❌`,
       );
       await sendMessage(cfg.bot_token, cfg.admin_chat_id,
         yes
-          ? `✅ ${name || "طالبة"} أكدت حصة ${dateLabel} (عبر تيليجرام)`
-          : `⚠️ ${name || "طالبة"} قالت معندهاش في ${dateLabel} — راجعيها`);
+          ? `✅ أكّد ${name || "طالب"} حصة ${dateLabel} (عبر تيليجرام)`
+          : `⚠️ أفاد ${name || "طالب"} بعدم وجود حصة له في ${dateLabel}. يُرجى المراجعة`);
       return new Response("ok");
     }
 
@@ -487,9 +487,9 @@ Deno.serve(async (req) => {
       for (const member of msg.new_chat_members) {
         if (member.is_bot) continue;
         const name = displayName(member);
-        const greeting = name ? `أهلاً بيكي ${name}` : "أهلاً بيكي";
+        const greeting = name ? `أهلاً بك ${name}` : "أهلاً بك";
         await sendMessage(cfg.bot_token, chatId,
-          `${greeting} في عيلة Klovers 🇰🇷🌸\nهنا هتلاقي كل جديد عن الكورسات، مقالات تساعدك تتعلمي، وعروض من وقت للتاني.\nابدئي بحصة تجريبية مجانية من هنا:\n👉 https://kloversegy.com/free-trial`);
+          `${greeting} في عيلة Klovers 🇰🇷🌸\nستجد هنا كل جديد عن الدورات، ومقالات تساعدك على التعلم، وعروضاً من وقت لآخر.\nابدأ بحصة تجريبية مجانية من هنا:\n👉 https://kloversegy.com/free-trial`);
       }
       return new Response("ok");
     }
@@ -522,7 +522,7 @@ Deno.serve(async (req) => {
         ? `⚠️ معرفتش أسجل جروب "${msg.chat.title ?? ""}".`
         : row.can_invite
           ? `✅ جروب "${row.title ?? ""}" اتسجل، والبوت يقدر يعمل لينكات دعوة فيه.`
-          : `✅ جروب "${row.title ?? ""}" اتسجل، بس البوت لسه مش أدمن بصلاحية "Invite Users via Link" — خليه أدمن عشان يقدر يعمل لينكات دعوة.`);
+          : `✅ تم تسجيل مجموعة "${row.title ?? ""}"، لكن البوت لم يحصل بعد على صلاحية "Invite Users via Link". امنحه الصلاحية ليتمكن من إنشاء روابط الدعوة.`);
       return new Response("ok");
     }
 
@@ -581,13 +581,13 @@ Deno.serve(async (req) => {
         }
         if (!candidates || candidates.length === 0) {
           await sendMessage(cfg.bot_token, chatId,
-            `⚠️ مش لاقية طالبة اسمها "${studentNameQuery}" مربوطة بتيليجرام.`);
+            `⚠️ لم أعثر على طالب باسم "${studentNameQuery}" مرتبط بتيليجرام.`);
           return new Response("ok");
         }
         if (candidates.length > 1) {
           const names = candidates.map((c: { full_name: string }) => c.full_name).join("، ");
           await sendMessage(cfg.bot_token, chatId,
-            `⚠️ في أكتر من طالبة اسمها شبيه: ${names}. اكتبي الاسم بالكامل.`);
+            `⚠️ يوجد أكثر من طالب باسم مشابه: ${names}. يُرجى كتابة الاسم كاملاً.`);
           return new Response("ok");
         }
 
@@ -617,7 +617,7 @@ Deno.serve(async (req) => {
         if (student.chat_id && student.meeting_url) {
           const studentText = lang === "en"
             ? `Hi ${student.full_name} 👋\nYour class today is set -- here's the link:\n${student.meeting_url}`
-            : `هاي ${student.full_name} 👋\nحصتك النهاردة جاهزة، اتفضلي اللينك:\n${student.meeting_url}`;
+            : `مرحباً ${student.full_name} 👋\nحصتك اليوم جاهزة، وهذا رابطها:\n${student.meeting_url}`;
           await sendMessage(cfg.bot_token, student.chat_id, studentText);
           await supabase.from("student_class_sessions")
             .update({ telegram_reminder_sent_at: new Date().toISOString() })
@@ -628,8 +628,8 @@ Deno.serve(async (req) => {
         await sendMessage(cfg.bot_token, chatId,
           `✅ اتسجلت حصة استثنائية لـ ${student.full_name} يوم ${dateLabel} الساعة ${startTime} (توقيت بانكوك).` +
           (studentNotified
-            ? "\nاتبعتلها اللينك دلوقتي، وهيتبعتلها سؤال الحضور تلقائي بعد الحصة."
-            : "\n⚠️ معندهاش رابط ميتنج محفوظ أو مش مربوطة بتيليجرام -- ابعتيلها اللينك بنفسك، وسؤال الحضور هيتبعت تلقائي بعد الحصة."));
+            ? "\nتم إرسال الرابط إليه الآن، وسيصله سؤال الحضور تلقائياً بعد الحصة."
+            : "\n⚠️ لا يوجد له رابط اجتماع محفوظ أو أنه غير مرتبط بتيليجرام. يُرجى إرسال الرابط يدوياً، وسيُرسل سؤال الحضور تلقائياً بعد الحصة."));
         return new Response("ok");
       }
 
@@ -656,7 +656,7 @@ Deno.serve(async (req) => {
           .maybeSingle();
 
         if (!link) {
-          await sendMessage(cfg.bot_token, chatId, "اللينك ده مش شغال 🙏 اطلب من المدرّسة لينك ربط جديد.");
+          await sendMessage(cfg.bot_token, chatId, "هذا الرابط لا يعمل 🙏 اطلب من المعلّم رابط ربط جديداً.");
           return new Response("ok");
         }
 
@@ -679,12 +679,12 @@ Deno.serve(async (req) => {
         if (error) throw error;
 
         await sendMessage(cfg.bot_token, chatId,
-          `تم ربط جروب "${msg.chat.title ?? "الجروب"}" بحساب ${studentName || "الطالبة"} في Klovers بنجاح ✅\nهتوصل هنا مواعيد الحصص والتنبيهات المهمة.`);
+          `تم ربط جروب "${msg.chat.title ?? "الجروب"}" بحساب ${studentName || "الطالب"} في Klovers بنجاح ✅\nستصل هنا مواعيد الحصص والتنبيهات المهمة.`);
 
         if (!alreadySameChat) {
           await sendMessage(cfg.bot_token, cfg.admin_chat_id,
             `🔗 ${studentName || "طالب"} ربط جروب "${msg.chat.title ?? ""}" على تيليجرام` +
-            (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مربوط بحساب تاني قبل كده، واتنقل للجروب الجديد." : ""));
+            (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مرتبطاً بحساب آخر، وتم نقله إلى المجموعة الجديدة." : ""));
         }
       }
       return new Response("ok");
@@ -711,8 +711,8 @@ Deno.serve(async (req) => {
           .from("trial_telegram").select("booking_id").eq("chat_id", chatId).limit(1);
         const existing = (studentRows?.length ?? 0) > 0 || (trialRows?.length ?? 0) > 0;
         await sendMessage(cfg.bot_token, chatId, existing
-          ? "أهلاً بيك تاني في Klovers 👋 حسابك مربوط بالفعل، وهتوصلك هنا مواعيد الحصص والتنبيهات المهمة."
-          : "أهلاً بيك في Klovers 👋\nعشان نربط حسابك، افتح لينك الربط الخاص بيك اللي بعتتهولك المدرّسة واضغط Start.");
+          ? "أهلاً بك مجدداً في Klovers 👋 حسابك مرتبط بالفعل، وستصلك هنا مواعيد الحصص والتنبيهات المهمة."
+          : "أهلاً بك في Klovers 👋\nلربط حسابك، افتح رابط الربط الخاص بك الذي أرسله إليك المعلّم واضغط Start.");
         return new Response("ok");
       }
 
@@ -751,18 +751,18 @@ You're connected to Klovers ✅
 We'll send your trial class link here before it starts, and you can write to us here any time.`
             : `أهلاً ${booking?.name || tgName} 👋
 اتربطتي بـ Klovers ✅
-هنبعتلك هنا لينك حصة التراير قبل ما تبدأ، وتقدري تكتبيلنا هنا في أي وقت.`);
+سنرسل إليك هنا رابط الحصة التجريبية قبل بدايتها، ويمكنك مراسلتنا هنا في أي وقت.`);
 
           if (firstTime) {
             const handle = from?.username ? ` (@${from.username})` : "";
             await sendMessage(cfg.bot_token, cfg.admin_chat_id,
-              `🔗 ${booking?.name || "طالبة تراير"} (تراير) ربطت تيليجرام${handle}`);
+              `🔗 ربط ${booking?.name || "طالب"} (حصة تجريبية) حسابه بتيليجرام${handle}`);
           }
           return new Response("ok");
         }
 
         await sendMessage(cfg.bot_token, chatId,
-          "اللينك ده مش شغال 🙏 اطلب من المدرّسة لينك ربط جديد.");
+          "هذا الرابط لا يعمل 🙏 اطلب من المعلّم رابط ربط جديداً.");
         return new Response("ok");
       }
 
@@ -790,13 +790,13 @@ We'll send your trial class link here before it starts, and you can write to us 
       if (error) throw error;
 
       await sendMessage(cfg.bot_token, chatId,
-        `أهلاً ${studentName || tgName} 👋\nتم ربط حسابك في Klovers بنجاح ✅\nهتوصلك هنا مواعيد الحصص والتنبيهات المهمة.`);
+        `أهلاً ${studentName || tgName} 👋\nتم ربط حسابك في Klovers بنجاح ✅\nستصلك هنا مواعيد الحصص والتنبيهات المهمة.`);
 
       if (!alreadySameChat) {
         const handle = from?.username ? ` (@${from.username})` : "";
         await sendMessage(cfg.bot_token, cfg.admin_chat_id,
           `🔗 ${studentName || "طالب"} ربط تيليجرام${handle}` +
-          (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مربوط بحساب تيليجرام تاني قبل كده، واتنقل للحساب الجديد." : ""));
+          (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مرتبطاً بحساب تيليجرام آخر، وتم نقله إلى الحساب الجديد." : ""));
       }
       return new Response("ok");
     }
@@ -845,7 +845,7 @@ We'll send your trial class link here before it starts, and you can write to us 
 
     const body = text || "(رسالة بدون نص — صورة أو ملف أو فويس)";
     await sendMessage(cfg.bot_token, cfg.admin_chat_id,
-      `📩 ${who}${linked ? "" : isTrialLead ? " (تراير)" : " (مش مربوط)"}${from?.username ? ` @${from.username}` : ""}:\n${body}`);
+      `📩 ${who}${linked ? "" : isTrialLead ? " (تجريبي)" : " (غير مرتبط)"}${from?.username ? ` @${from.username}` : ""}:\n${body}`);
   } catch (e) {
     console.error("telegram-webhook error", e);
   }

@@ -74,7 +74,7 @@ export function buildCourseWelcomeEmail(payload: EmailPayload) {
         <div style="margin: 24px 0; text-align: center;">
           ${brandButton("رابط الحصة", room)}
         </div>
-        <p style="color: ${BRAND_MUTED}; font-size: 13px;">نفس الرابط كل أسبوع، احفظيه عندكِ: <a href="${room}" style="color: ${BRAND_DARK};">${room}</a></p>` : ""}
+        <p style="color: ${BRAND_MUTED}; font-size: 13px;">نفس الرابط كل أسبوع، احفظه لديك: <a href="${room}" style="color: ${BRAND_DARK};">${room}</a></p>` : ""}
 
         ${book ? `
         <h2 style="color: ${BRAND_DARK}; font-size: 17px; margin-top: 28px;">كتاب الكورس</h2>
@@ -86,12 +86,12 @@ export function buildCourseWelcomeEmail(payload: EmailPayload) {
         <h2 style="color: ${BRAND_DARK}; font-size: 17px; margin-top: 28px;">متابعة كل حاجة من مكان واحد</h2>
         <p>في لوحة الطالب:</p>
         <ul style="color: ${BRAND_TEXT}; font-size: 14px; padding-right: 18px; margin: 8px 0 0;">
-          <li style="margin-bottom: 6px;">مواعيد حصصكِ وحالة المجموعة</li>
+          <li style="margin-bottom: 6px;">مواعيد حصصك وحالة المجموعة</li>
           <li style="margin-bottom: 6px;">الحضور — كل حصة حضرتيها وكل حصة غبتي فيها</li>
           <li style="margin-bottom: 6px;">حالة الدفع — المدفوع والمستحق ومواعيده</li>
         </ul>
         <div style="margin: 20px 0; text-align: center;">
-          ${brandButton("افتحي لوحة الطالب", DASHBOARD_URL)}
+          ${brandButton("افتح لوحة الطالب", DASHBOARD_URL)}
         </div>
 
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">أي سؤال قبل الحصة؟ راسلينا على واتساب.</p>

@@ -456,7 +456,7 @@ export function buildTrialAttendanceConfirmationEmail(p: EmailPayload) {
   // link under the Meet button, so it never competes with "Confirm".
   const telegramSection = p.telegram_url && /^https:\/\/t\.me\//.test(p.telegram_url)
     ? (isAr
-        ? `<p style="margin: 0 0 20px; text-align: center; font-size: 13px; color: ${BRAND_MUTED};">تحبي يوصلك لينك الحصة على تيليجرام كمان؟ <a href="${p.telegram_url}" style="color: ${BRAND_DARK} !important; font-weight: bold; text-decoration: underline;">افتحي البوت واضغطي Start</a></p>`
+        ? `<p style="margin: 0 0 20px; text-align: center; font-size: 13px; color: ${BRAND_MUTED};">هل تريد استلام رابط الحصة على تيليجرام أيضاً؟ <a href="${p.telegram_url}" style="color: ${BRAND_DARK} !important; font-weight: bold; text-decoration: underline;">افتح البوت واضغط Start</a></p>`
         : `<p style="margin: 0 0 20px; text-align: center; font-size: 13px; color: ${BRAND_MUTED};">Want the class link on Telegram too? <a href="${p.telegram_url}" style="color: ${BRAND_DARK} !important; font-weight: bold; text-decoration: underline;">Open the bot and press Start</a></p>`)
     : "";
 

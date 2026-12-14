@@ -76,9 +76,9 @@ export function firstName(name: string | null | undefined): string {
 export function cameMessage(name: string | null, isAr: boolean, groupLink: string): string {
   const first = firstName(name);
   return isAr
-    ? `هاي ${first || "يا قمر"} \u{1F44B} سعيدين إنك جيتِ التراير!\n\n` +
-      `ده لينك جروب الكلاس على تيليجرام، ادخلي منه:\n${groupLink}\n\n` +
-      `وعشان تثبتي مكانك وتكملي الكورس:\n${ENROLL_NOW_LINK}`
+    ? `مرحباً${first ? " " + first : ""} \u{1F44B} سعداء بحضورك الحصة التجريبية!\n\n` +
+      `هذا رابط مجموعة الفصل على تيليجرام، انضم من هنا:\n${groupLink}\n\n` +
+      `ولتثبيت مقعدك ومتابعة الدورة:\n${ENROLL_NOW_LINK}`
     : `Hi ${first || "there"} \u{1F44B} so glad you made it to the trial!\n\n` +
       `Here is your class group on Telegram, tap to join:\n${groupLink}\n\n` +
       `And to lock in your seat and continue the course:\n${ENROLL_NOW_LINK}`;

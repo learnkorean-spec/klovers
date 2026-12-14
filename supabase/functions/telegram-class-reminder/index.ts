@@ -104,8 +104,8 @@ async function sendReminder(
         ? `Hi ${studentName} 👋\nYour class starts in 15 minutes (around ${whenLabel}).\nClass link:\n${meetingUrl}`
         : `Your class starts in 15 minutes (around ${whenLabel}) 👋\nClass link:\n${meetingUrl}`)
     : (studentName
-        ? `هاي ${studentName} 👋\nحصتك هتبدأ خلال 15 دقيقة (الساعة ${whenLabel}).\nلينك الحصة:\n${meetingUrl}`
-        : `حصتك هتبدأ خلال 15 دقيقة (الساعة ${whenLabel}) 👋\nلينك الحصة:\n${meetingUrl}`);
+        ? `مرحباً ${studentName} 👋\nستبدأ حصتك خلال 15 دقيقة (الساعة ${whenLabel}).\nرابط الحصة:\n${meetingUrl}`
+        : `ستبدأ حصتك خلال 15 دقيقة (الساعة ${whenLabel}) 👋\nرابط الحصة:\n${meetingUrl}`);
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

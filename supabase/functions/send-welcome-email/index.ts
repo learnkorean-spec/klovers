@@ -82,22 +82,22 @@ function buildEmail(name: string, lang: "ar" | "en", unsubToken: string | undefi
     <h1 style="color: ${BRAND_DARK}; font-size: 22px;">أهلاً بك في عائلة KLovers${safeName ? `، ${safeName}` : ""}! 🎉</h1>
     <p>تم تسجيلك بنجاح.</p>
     ${trialBlock(true, next)}
-    <p>وهذه خطوتان تانيين مفيدين:</p>
+    <p>وهاتان خطوتان مفيدتان أيضاً:</p>
     <div style="background-color: ${BRAND_GRAY}; border-right: 4px solid #FFD700; border-radius: 4px; padding: 14px 18px; margin: 16px 0;">
       <p style="margin: 0 0 8px; color: ${BRAND_TEXT}; font-size: 14px;">1️⃣ اعرفي مستواك الحقيقي قبل أي شيء.</p>
-      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">2️⃣ تصفحي الدورات واختاري ما يناسبك.</p>
+      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">2️⃣ تصفح الدورات واختر ما يناسبك.</p>
     </div>
     <div style="margin: 20px 0; text-align: center;">
-      ${brandButton("ابدئي اختبار تحديد المستوى", PLACEMENT_TEST_URL(true))}
+      ${brandButton("ابدأ اختبار تحديد المستوى", PLACEMENT_TEST_URL(true))}
     </div>
     <div style="margin: 16px 0; text-align: center;">
-      ${brandButton("تصفحي الدورات", COURSES_URL(true))}
+      ${brandButton("تصفح الدورات", COURSES_URL(true))}
     </div>
-    <p style="color: ${BRAND_TEXT}; font-size: 15px; margin-top: 28px;">وانضمي لمجتمعنا على تيليجرام. فيه تحديثات وتذكيرات وطلاب زيك بيتعلموا الكورية:</p>
+    <p style="color: ${BRAND_TEXT}; font-size: 15px; margin-top: 28px;">وانضم إلى مجتمعنا على تيليجرام، ففيه تحديثات وتذكيرات وطلاب مثلك يتعلمون الكورية:</p>
     <div style="margin: 12px 0; text-align: center;">
       ${telegramButton(true)}
     </div>
-    <p style="color: ${BRAND_MUTED}; font-size: 13px; margin-top: 24px;">وإذا احتجتي أي مساعدة في أي وقت، إحنا على واتساب:</p>
+    <p style="color: ${BRAND_MUTED}; font-size: 13px; margin-top: 24px;">وإذا احتجت إلى أي مساعدة في أي وقت، فنحن على واتساب:</p>
     <div style="margin: 12px 0; text-align: center;">
       ${whatsappButton(true)}
     </div>

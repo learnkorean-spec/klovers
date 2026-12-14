@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
     const amountLine = row.total_price != null
       ? `\nقيمة الباقة الجاية: ${row.total_price} ${row.currency}.`
       : "";
-    const text = `هاي ${row.full_name} 👋\nده آخر حصة ليكي في الباقة الحالية (${row.total_classes} حصص).${amountLine}\nكلمي المدرّسة عشان تجددي الباقة 🙏`;
+    const text = `مرحباً ${row.full_name} 👋\nهذه آخر حصة لك في الباقة الحالية (${row.total_classes} حصص).${amountLine}\nتواصل مع المعلّم لتجديد الباقة 🙏`;
     const sentOk = await sendMessage(cfg.bot_token, row.chat_id, text);
     if (sentOk) {
       const { error: updErr } = await supabase

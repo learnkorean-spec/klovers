@@ -190,7 +190,7 @@ function highlightBlock(highlight: string | undefined, align: string): string {
  */
 function ctaBlock(url: string | null, label: string | undefined, isAr: boolean): string {
   if (!url) return "";
-  const text = escapeHtml((label || "").trim() || (isAr ? "احجزي مكانك" : "Book your place"));
+  const text = escapeHtml((label || "").trim() || (isAr ? "احجز مكانك" : "Book your place"));
   return `
     <div style="text-align:center;margin:8px 0 24px;">
       <a href="${escapeHtml(url)}" style="display:inline-block;background-color:${BRAND_YELLOW} !important;color:${BRAND_BLACK} !important;padding:14px 32px;border-radius:8px;text-decoration:none;font-size:16px;font-weight:bold;border:2px solid ${BRAND_BLACK} !important;">${text}</a>

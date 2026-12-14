@@ -98,7 +98,7 @@ async function sendGroupReminder(
 ): Promise<{ ok: true } | { ok: false; reason: string }> {
   const text = lang === "en"
     ? `Hi everyone 👋\nClass starts in 15 minutes (around ${whenLabel}).\nClass link:\n${meetingUrl}`
-    : `هاي يا بنات 👋\nالحصة هتبدأ خلال 15 دقيقة (الساعة ${whenLabel}).\nلينك الحصة:\n${meetingUrl}`;
+    : `مرحباً بالجميع 👋\nستبدأ الحصة خلال 15 دقيقة (الساعة ${whenLabel}).\nرابط الحصة:\n${meetingUrl}`;
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -168,13 +168,13 @@ Deno.serve(async (req) => {
       // Added 4 Dec 2026: a deleted group and a student who blocked the bot
       // both failed here silently, and Re only found out when nobody got the
       // link. Tell her on Telegram, in time to send the link by hand.
-      const names = group.map((r) => r.full_name || "طالبة").join("، ");
+      const names = group.map((r) => r.full_name || "طالب").join("، ");
       await fetch(`https://api.telegram.org/bot${cfg.bot_token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: cfg.admin_chat_id,
-          text: `\u26A0\uFE0F تذكير الحصة ما وصلش (${whenLabel}) لـ ${names}\nالسبب: ${result.reason}\nابعتي لينك الحصة بنفسك:\n${first.meeting_url}`,
+          text: `\u26A0\uFE0F لم يصل تذكير الحصة (${whenLabel}) إلى ${names}\nالسبب: ${result.reason}\nيُرجى إرسال رابط الحصة يدوياً:\n${first.meeting_url}`,
           disable_web_page_preview: true,
         }),
       }).catch((e) => console.error("failed to alert admin about reminder failure", e));

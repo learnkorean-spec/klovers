@@ -27,7 +27,7 @@ interface ReminderPayload extends EmailPayload {
 
 function whatsappBlock(isAr: boolean): string {
   return `
-    <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "لن تتمكني من الحضور، أو عندك سؤال؟ راسلينا على واتساب." : "Can't make it, or have a question? Message us on WhatsApp."}</p>
+    <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "لن تتمكن من الحضور، أو لديك سؤال؟ راسلنا على واتساب." : "Can't make it, or have a question? Message us on WhatsApp."}</p>
     <div style="margin: 20px 0; text-align: center;">
       <a href="${WA_URL}" style="display: inline-block; background-color: #25D366 !important; color: #ffffff !important; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">💬 ${isAr ? "واتساب" : "WhatsApp"}</a>
     </div>`;
@@ -56,7 +56,7 @@ export function buildClassReminderEmail(payload: EmailPayload) {
           ${box("المستوى:", level)}
         </div>
         <div style="margin: 24px 0; text-align: center;">
-          ${brandButton("ادخلي الحصة", link)}
+          ${brandButton("ادخل الحصة", link)}
         </div>
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">هذا هو نفس رابط مجموعتك كل أسبوع: <a href="${link}" style="color: ${BRAND_DARK};">${link}</a></p>
         ${whatsappBlock(true)}

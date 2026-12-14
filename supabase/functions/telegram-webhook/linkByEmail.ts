@@ -46,7 +46,7 @@ export async function handleJoinStart(
       .select("user_id").eq("tg_user_id", from.id).not("user_id", "is", null).limit(1);
     if (linked?.[0]) {
       await send(botToken, chatId,
-        `أهلاً ${name} 👋 حسابك مربوط بالفعل، وهتوصلك هنا مواعيد الحصص والتنبيهات المهمة.`);
+        `أهلاً ${name} 👋 حسابك مرتبط بالفعل، وستصلك هنا مواعيد الحصص والتنبيهات المهمة.`);
       return;
     }
     await supabase.from("telegram_group_joins").upsert({
@@ -60,9 +60,9 @@ export async function handleJoinStart(
   }
   const register = await registerLinkFor(supabase, from?.id);
   await send(botToken, chatId,
-    `أهلاً ${name || "بيكي"} في Klovers 👋\n` +
-    `عشان أربط تيليجرامك بحسابك وتوصلك هنا مواعيد الحصص ولينك الكلاس، ابعتيلي هنا الإيميل اللي سجلتي بيه على الموقع.\n\n` +
-    `لو لسه ما سجلتيش، سجلي الأول من هنا وبعدين ابعتيلي الإيميل:\n👉 ${register}`);
+    `أهلاً ${name || "بك"} في Klovers 👋\n` +
+    `لربط تيليجرام بحسابك واستلام مواعيد الحصص ورابط الفصل هنا، أرسل البريد الإلكتروني الذي سجّلت به في الموقع.\n\n` +
+    `إذا لم تسجّل بعد، فسجّل أولاً من هنا ثم أرسل البريد الإلكتروني:\n👉 ${register}`);
 }
 
 /**
@@ -88,8 +88,8 @@ export async function handleEmailLink(
   if (!prof) {
     const register = await registerLinkFor(supabase, from.id);
     await send(botToken, chatId,
-      `مش لاقية حساب بالإيميل ده 🙏\n` +
-      `اتأكدي إنه نفس الإيميل اللي سجلتي بيه، أو سجلي من هنا وبعدين ابعتيهولي تاني:\n👉 ${register}`);
+      `لم نعثر على حساب بهذا البريد 🙏\n` +
+      `تأكد أنه البريد نفسه الذي سجّلت به، أو سجّل من هنا ثم أرسله مرة أخرى:\n👉 ${register}`);
     return true;
   }
 
@@ -98,10 +98,10 @@ export async function handleEmailLink(
 
   if (link?.chat_id && link.chat_id !== chatId && link.tg_user_id != null && link.tg_user_id !== from.id) {
     await send(botToken, chatId,
-      `الحساب ده مربوط بحساب تيليجرام تاني. المدرّسة هتكلمك تظبطه 🙏`);
+      `هذا الحساب مرتبط بحساب تيليجرام آخر. سيتواصل معك المعلّم لتصحيحه 🙏`);
     await send(botToken, adminChatId,
-      `⚠️ ${name || "حد"}${from.username ? ` (@${from.username})` : ""} بعت إيميل ${email} عشان يربط تيليجرام، ` +
-      `بس حساب ${prof.name || email} مربوط بحساب تيليجرام تاني. ما غيرتش حاجة، راجعيه.`);
+      `⚠️ ${name || "شخص"}${from.username ? ` (@${from.username})` : ""} أرسل البريد ${email} لربط تيليجرام، ` +
+      `بس حساب ${prof.name || email} مرتبط بحساب تيليجرام آخر. لم أغيّر شيئاً، ويُرجى المراجعة.`);
     return true;
   }
 
@@ -118,7 +118,7 @@ export async function handleEmailLink(
     : await supabase.from("telegram_links").insert({ user_id: prof.user_id, ...fields });
   if (error) {
     console.error("telegram_links link by email failed", error);
-    await send(botToken, chatId, "في مشكلة، جربي تاني بعد شوية 🙏");
+    await send(botToken, chatId, "حدثت مشكلة، حاول بعد قليل 🙏");
     return true;
   }
 
@@ -131,7 +131,7 @@ export async function handleEmailLink(
 
   await send(botToken, chatId,
     `تمام يا ${prof.name || name} ✅ اتربط تيليجرامك بحسابك في Klovers.\n` +
-    `من دلوقتي هتوصلك هنا مواعيد الحصص ولينك الكلاس وسؤال الحضور.`);
+    `من الآن ستصلك هنا مواعيد الحصص ورابط الفصل وسؤال الحضور.`);
   await send(botToken, adminChatId,
     `🔗 ${prof.name || name}${from.username ? ` (@${from.username})` : ""} ربطت تيليجرام بحسابها عن طريق الإيميل ${email}.`);
   return true;

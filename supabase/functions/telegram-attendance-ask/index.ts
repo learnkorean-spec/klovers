@@ -62,8 +62,8 @@ async function askAttendance(
         ? `Hi ${studentName} 👋\nYour class today has finished.\nDid you attend?`
         : "Hi 👋\nYour class today has finished.\nDid you attend?")
     : (studentName
-        ? `هاي ${studentName} 👋\nحصتك النهاردة خلصت وقتها.\nهل حضرتِ الحصة؟`
-        : "هاي 👋\nحصتك النهاردة خلصت وقتها.\nهل حضرتِ الحصة؟");
+        ? `مرحباً ${studentName} 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟`
+        : "مرحباً 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟");
   const yesLabel = lang === "en" ? "✅ Yes, I attended" : "✅ آه، حضرت";
   const noLabel = lang === "en" ? "❌ No, I didn't" : "❌ لأ، ماحضرتش";
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

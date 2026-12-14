@@ -292,7 +292,7 @@ export function buildPlacementResultEmail(payload: PlacementResultPayload): { su
     <div style="background-color:${BRAND_GRAY};border-right:4px solid ${BRAND_BLACK};border-radius:0 8px 8px 0;padding:16px 18px;margin:0 0 22px;">
       <p style="margin:0 0 6px;font-weight:bold;color:${BRAND_DARK};">وإذا لم يكن هذا المستوى مقنعًا؟</p>
       <p style="margin:0 0 8px;color:${BRAND_MUTED};font-size:14px;">الاختبار تقدير مبدئي فقط، والحصة الأولى هي التي تؤكد المستوى فعلًا. وإن لم يكن مناسبًا، <strong>فالنقل إلى مجموعة أخرى متاح دون أي تكلفة</strong>.</p>
-      <p style="margin:0;color:${BRAND_MUTED};font-size:14px;">ولو الأفضل التأكد قبل الحجز — <a href="${askUrl}" style="color:${BRAND_DARK};font-weight:bold;">كلمة سريعة مع ريهام على الواتساب</a>، والمستوى يتظبط سوا.</p>
+      <p style="margin:0;color:${BRAND_MUTED};font-size:14px;">وإذا كنت تفضّل التأكد قبل الحجز — <a href="${askUrl}" style="color:${BRAND_DARK};font-weight:bold;">تواصل سريع مع ريهام على واتساب</a>، ونحدد المستوى معاً.</p>
     </div>`;
 
     const groupBlock = hasGroup

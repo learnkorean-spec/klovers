@@ -69,13 +69,13 @@ export function buildTrialReminderEmail(payload: EmailPayload) {
              </div>`
           : ""}
         <div style="margin: 24px 0; text-align: center;">
-          ${brandButton("ادخلي الحصة", meetingUrl)}
+          ${brandButton("ادخل الحصة", meetingUrl)}
         </div>
-        <p style="color: ${BRAND_MUTED}; font-size: 13px;">افتحي الرابط قبل الموعد بخمس دقائق من الهاتف أو الحاسوب. لا يحتاج تحميل أي برنامج.</p>
+        <p style="color: ${BRAND_MUTED}; font-size: 13px;">افتح الرابط قبل الموعد بخمس دقائق من الهاتف أو الحاسوب. لا يحتاج تحميل أي برنامج.</p>
         ${guideUrl
-          ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">ومعك كتاب الحصة إن أردت مراجعته قبلها: <a href="${guideUrl}" style="color: ${BRAND_DARK};">افتحي الكتاب</a></p>`
+          ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">ومعك كتاب الحصة إن أردت مراجعته قبلها: <a href="${guideUrl}" style="color: ${BRAND_DARK};">افتح الكتاب</a></p>`
           : ""}
-        <p style="color: ${BRAND_MUTED}; font-size: 13px;">إن حدث ظرف ولم تستطيعي الحضور، ردّي على هذه الرسالة ونرتّب لك موعدًا آخر.</p>
+        <p style="color: ${BRAND_MUTED}; font-size: 13px;">إن حدث ظرف ولم تستطع الحضور، رد على هذه الرسالة ونرتّب لك موعدًا آخر.</p>
         ${whatsappBlock(true)}
         ${unsubscribeFooter(p.unsubscribe_token, true)}
       `, true),

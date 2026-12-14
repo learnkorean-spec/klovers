@@ -61,9 +61,9 @@ export function buildTrialGuideEmail(payload: EmailPayload) {
                <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">موعد حصتك: <strong>${when}</strong></p>
              </div>`
           : ""}
-        <p>افتحي الكتاب قبل الحصة — أربع صفحات فيها ما سنبدأ به، ومسار المستويات من الصفر إلى TOPIK.</p>
+        <p>افتح الكتاب قبل الحصة — أربع صفحات فيها ما سنبدأ به، ومسار المستويات من الصفر إلى TOPIK.</p>
         <div style="margin: 24px 0; text-align: center;">
-          ${brandButton("افتحي الكتاب", guideUrl)}
+          ${brandButton("افتح الكتاب", guideUrl)}
         </div>
         ${meetingUrl
           ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">رابط الحصة: <a href="${meetingUrl}" style="color: ${BRAND_DARK};">${meetingUrl}</a></p>`

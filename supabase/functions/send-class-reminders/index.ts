@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
         const { error: sendErr } = await supabase.functions.invoke("send-confirmation-email", {
           body: {
             email: r.email,
-            name: (r.name || "").trim() || (isAr ? "طالبتنا العزيزة" : "there"),
+            name: (r.name || "").trim() || (isAr ? "طالبنا العزيز" : "there"),
             language: isAr ? "ar" : "en",
             template: "class_reminder",
             level: r.level,

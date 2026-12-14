@@ -157,10 +157,10 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
         <p style="margin-bottom: 4px;"><strong>طريقة الدفع</strong></p>
         <p>فودافون كاش أو فوري على <strong dir="ltr">${PAY_NUMBER}</strong>. ولمن يفضّل التحويل البنكي، تُرسل البيانات عند التواصل عبر واتساب.</p>
 
-        <p><strong>بعد التحويل</strong> ادخلي صفحتك وارفعي صورة الإيصال، وهأكّد استلام المبلغ أول ما أشوفه.</p>
+        <p><strong>بعد التحويل</strong> ادخل صفحتك وارفع صورة الإيصال، وسأؤكد استلام المبلغ فور مراجعته.</p>
 
         <div style="margin: 24px 0; text-align: center;">
-          ${brandButton("ارفعي صورة الإيصال", DASHBOARD_URL)}
+          ${brandButton("ارفع صورة الإيصال", DASHBOARD_URL)}
         </div>
 
         ${whatsappLine(true)}

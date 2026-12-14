@@ -119,34 +119,34 @@ export async function handleClassGroupJoin(
         joined_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }, { onConflict: "tg_user_id" });
-      gaps.push("مش مربوطة بأي حساب على الموقع (البوت مش عارف هي مين)");
+      gaps.push("غير مرتبط بأي حساب على الموقع (لا يعرف البوت هويته)");
     } else {
       const { data: seat } = await supabase.from("pkg_group_members")
         .select("member_status").eq("group_id", groupId).eq("user_id", userId).maybeSingle();
-      if (!seat || seat.member_status !== "active") gaps.push("مش متسجلة في الجروب ده على الموقع");
+      if (!seat || seat.member_status !== "active") gaps.push("غير مسجّل في هذه المجموعة على الموقع");
 
       const { data: tl } = await supabase.from("telegram_links")
         .select("chat_id").eq("user_id", userId).maybeSingle();
-      if (!tl?.chat_id) gaps.push("مش مربوطة بالبوت (مش هتوصلها تنبيهات الحصص)");
+      if (!tl?.chat_id) gaps.push("غير مرتبط بالبوت (لن تصله تنبيهات الحصص)");
 
       const { data: enr } = await supabase.from("enrollments")
         .select("payment_status")
         .eq("user_id", userId).is("deleted_at", null).eq("enrollment_status", "active")
         .order("created_at", { ascending: false }).limit(1);
       if (!enr?.[0]) gaps.push("مالهاش تسجيل (enrollment) شغال");
-      else if (enr[0].payment_status !== "PAID") gaps.push("لسه ما دفعتش");
+      else if (enr[0].payment_status !== "PAID") gaps.push("لم يدفع بعد");
     }
 
     const needsSignup = !userId || gaps.some((g) => g.includes("الجروب") || g.includes("تسجيل"));
-    const hello = name ? `أهلاً بيكي ${name}` : "أهلاً بيكي";
+    const hello = name ? `أهلاً بك ${name}` : "أهلاً بك";
     await sendMessage(botToken, chatId, needsSignup
       ? `${hello} في جروب ${chatTitle} 🇰🇷🌸\n` +
-        `عشان مكانك في الكلاس يتثبت وتوصلك مواعيد الحصص ولينك الحصة والكتاب، سجلي من هنا:\n` +
+        `لتثبيت مقعدك في الفصل واستلام مواعيد الحصص ورابط الحصة والكتاب، سجّل من هنا:\n` +
         `👉 ${joinLink}\n` +
-        `الكلاس هيكون متختار جاهز: ${classLabel}.\n\n` +
-        `وبعد ما تسجلي، دوسي هنا واضغطي Start عشان توصلك مواعيد الحصص ولينك الكلاس على تيليجرام:\n` +
+        `سيكون الفصل محدداً لك مسبقاً: ${classLabel}.\n\n` +
+        `وبعد التسجيل اضغط هنا ثم اضغط Start لتصلك مواعيد الحصص ورابط الفصل على تيليجرام:\n` +
         `👉 ${BOT_JOIN_LINK}\n\n` +
-        `لو عندك أي سؤال اكتبيه هنا.`
+        `إذا كان لديك أي سؤال فاكتبه هنا.`
       : `${hello} في جروب ${chatTitle} 🇰🇷🌸 نورتي!`);
 
     await sendMessage(botToken, adminChatId,

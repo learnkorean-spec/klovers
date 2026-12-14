@@ -100,8 +100,8 @@ function stage1(a: StageArgs): StageEmail {
 
 function stage2(a: StageArgs): StageEmail {
   return a.isAr
-    ? letter(a, "KLovers — التسجيل مفتوح لمستواكِ",
-        ["التسجيل في مجموعات الكوري مفتوح الآن، ومكانك متاح.", "يمكنكِ اختيار الموعد المناسب وإكمال التسجيل من هنا."],
+    ? letter(a, "KLovers — التسجيل مفتوح لمستواك",
+        ["التسجيل في مجموعات الكوري مفتوح الآن، ومكانك متاح.", "يمكنك اختيار الموعد المناسب وإكمال التسجيل من هنا."],
         "إكمال التسجيل")
     : letter(a, "KLovers — enrolment is open for your level",
         ["Enrolment in the Korean groups is open, and your place is available.", "You can pick the time that suits you and finish here."],
@@ -111,7 +111,7 @@ function stage2(a: StageArgs): StageEmail {
 function stage3(a: StageArgs): StageEmail {
   return a.isAr
     ? letter(a, "KLovers — مجموعات جديدة متاحة",
-        ["مجموعات الكوري الجديدة متاحة للتسجيل.", "لو محتاجة مساعدة في اختيار المستوى المناسب، نسعد بمساعدتك."],
+        ["مجموعات الكوري الجديدة متاحة للتسجيل.", "إذا احتجت إلى مساعدة في اختيار المستوى المناسب، نسعد بمساعدتك."],
         "عرض المجموعات")
     : letter(a, "KLovers — new groups are available",
         ["New Korean groups are open for enrolment.", "If you would like help choosing the right level, we are happy to help."],

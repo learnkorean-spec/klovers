@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
       const isAr = r.class_language !== "english";
       const first = firstName(r.name);
       const text = isAr
-        ? `هاي ${first || "يا قمر"} \u{1F44B}\nحصة التراير بتاعتك قربت، الساعة ${cairoClock(r.starts_at, true)}.\nلينك الحصة:\n${r.meeting_url}`
+        ? `مرحباً${first ? " " + first : ""} \u{1F44B}\nاقترب موعد حصتك التجريبية، الساعة ${cairoClock(r.starts_at, true)}.\nرابط الحصة:\n${r.meeting_url}`
         : `Hi ${first || "there"} \u{1F44B}\nYour trial class is coming up at ${cairoClock(r.starts_at, false)}.\nClass link:\n${r.meeting_url}`;
       const sent = await sendText(cfg.bot_token, r.chat_id, text);
       if (!sent.ok) continue;
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
       const isAr = r.class_language !== "english";
       const first = firstName(r.name);
       const text = isAr
-        ? `هاي ${first || "يا قمر"} \u{1F33F}\nمبسوطين إنك جربتي الحصة معانا. لو حابة تكملي، مكانك لسه متاح، سجلي من هنا:\n${ENROLL_NOW_LINK}\n\nولو عندك أي سؤال اكتبيه هنا وهنرد عليكي.`
+        ? `مرحباً${first ? " " + first : ""} \u{1F33F}\nسعدنا بحضورك الحصة التجريبية. إذا أردت المتابعة فمقعدك ما زال متاحاً، سجّل من هنا:\n${ENROLL_NOW_LINK}\n\nوإذا كان لديك أي سؤال فاكتبه هنا وسنجيبك.`
         : `Hi ${first || "there"} \u{1F33F}\nWe loved having you in the trial. If you'd like to continue, your seat is still open:\n${ENROLL_NOW_LINK}\n\nAny question, just write it here and we'll answer.`;
       const sent = await sendText(cfg.bot_token, r.chat_id, text);
       if (!sent.ok) continue;
@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
         .update({ enroll_nudge_sent_at: new Date().toISOString() })
         .eq("booking_id", r.booking_id);
       await sendText(cfg.bot_token, cfg.admin_chat_id,
-        `\u{1F4E8} البوت فكّر ${r.name || "طالبة"} بلينك التسجيل (حضرت التراير ومسجلتش لسه).`);
+        `\u{1F4E8} أرسل البوت رابط التسجيل إلى ${r.name || "طالب"} (حضر الحصة التجريبية ولم يسجّل بعد).`);
       out.enroll_nudges++;
     }
   }
@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
         related_user_id: r.user_id,
       });
       await sendText(cfg.bot_token, cfg.admin_chat_id,
-        `\u{26A0}\u{FE0F} ${r.full_name} غابت 3 حصص ورا بعض في ${r.group_name} (آخرها ${r.last_session_date}) — كلميها.`);
+        `\u{26A0}\u{FE0F} ${r.full_name} تغيّب عن 3 حصص متتالية في ${r.group_name} (آخرها ${r.last_session_date}). يُرجى التواصل معه.`);
       out.absence_alerts++;
     }
   }

@@ -510,12 +510,12 @@ export function buildGroupFormingEmail(p: EmailPayload) {
           <p style="margin: 0; font-size: 14px;">📧 بمجرد تجهيز مجموعتك، ستتلقى بريداً إلكترونياً فوراً يتضمن رابط الانضمام.</p>
         </div>
         <p>شكراً لصبرك — نقدّره كثيراً!</p>
-        <p style="color: ${BRAND_MUTED}; font-size: 13px;">عندك أسئلة؟ تواصل معنا عبر واتساب.</p>
+        <p style="color: ${BRAND_MUTED}; font-size: 13px;">لديك أسئلة؟ تواصل معنا عبر واتساب.</p>
         <div style="margin: 20px 0; text-align: center;">
           <a href="${waUrl}" style="display: inline-block; background-color: #25D366 !important; color: #ffffff !important; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">💬 واتساب</a>
         </div>
         <div style="background-color: ${BRAND_GRAY}; border-radius: 6px; padding: 14px 18px; margin-top: 16px;">
-          <p style="margin: 0 0 6px; font-size: 13px; font-weight: bold; color: ${BRAND_DARK};">📚 ابدأ قبل ما تيجي الحصة الأولى</p>
+          <p style="margin: 0 0 6px; font-size: 13px; font-weight: bold; color: ${BRAND_DARK};">📚 ابدأ قبل موعد الحصة الأولى</p>
           <p style="margin: 0; font-size: 13px; color: ${BRAND_MUTED};">تعلم الأبجدية الكورية (هانغول) في 30 دقيقة — <a href="https://www.youtube.com/watch?v=s5aobqyEaMQ" style="color: ${BRAND_DARK}; font-weight: bold;">شاهد على يوتيوب ←</a></p>
         </div>
         ${unsubscribeFooter(p.unsubscribe_token, true)}
@@ -556,7 +556,7 @@ export function buildReceiptNudgeEmail(p: EmailPayload) {
         <h1 style="color: ${BRAND_DARK}; font-size: 22px;">مرحباً ${p.name}! ⚠️</h1>
         <p>لاحظنا أن تسجيلك لا يزال معلقاً لأننا لم نتلقَّ إيصال الدفع بعد.</p>
         <div style="background-color: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px 18px; margin: 16px 0;">
-          <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>المطلوب:</strong> قم برفع إيصال التحويل البنكي أو Vodafone Cash أو InstaPay من خلال لوحة التحكم الخاصة بك.</p>
+          <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>المطلوب:</strong> ارفع إيصال التحويل البنكي أو Vodafone Cash أو InstaPay من خلال لوحة التحكم الخاصة بك.</p>
         </div>
         <p>بمجرد التحقق من الدفع، سيتم قبول تسجيلك وتفعيل حسابك.</p>
         <div style="margin: 24px 0; text-align: center;">
@@ -670,7 +670,7 @@ export function buildGroupFormingEscalationEmail(p: EmailPayload) {
         <div style="background-color: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px 18px; margin: 16px 0;">
           <p style="margin: 0; color: #92400e; font-size: 13px;">⚡ ستتلقى بريداً إلكترونياً يتضمن رابط حصتك فور اكتمال تشكيل المجموعة.</p>
         </div>
-        <p>لو عندك أي سؤال أو قلق، كلمنا مباشرة على واتساب:</p>
+        <p>إذا كان لديك أي سؤال أو قلق، راسلنا مباشرة على واتساب:</p>
         <div style="margin: 20px 0; text-align: center;">
           <a href="${waUrl}" style="display: inline-block; background-color: #25D366 !important; color: #ffffff !important; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">💬 واتساب</a>
         </div>

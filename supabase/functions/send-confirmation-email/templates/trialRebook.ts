@@ -354,7 +354,7 @@ export function buildTrialRebookEmail(p: EmailPayload) {
    * of the channel it opens.
    */
   const contactLine = isAr
-    ? `<p style="color: ${BRAND_MUTED}; font-size: 13px; margin: 22px 0 10px;">أي استفسار؟ رد على الإيميل ده، أو تواصل معنا على واتساب:</p>
+    ? `<p style="color: ${BRAND_MUTED}; font-size: 13px; margin: 22px 0 10px;">أي استفسار؟ رد على هذه الرسالة، أو تواصل معنا على واتساب:</p>
       <div style="margin: 0 0 4px; text-align: center;">
         <a href="${waUrl}" style="display: inline-block; background-color: #25D366 !important; color: #ffffff !important; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">واتساب</a>
       </div>`

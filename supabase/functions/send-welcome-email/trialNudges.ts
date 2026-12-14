@@ -56,9 +56,9 @@ export function trialBlock(isAr: boolean, next: NextTrial): string {
   return isAr
     ? `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0; text-align: center;">
-      <p style="margin: 0 0 6px; color: ${BRAND_DARK}; font-size: 16px; font-weight: bold;">ابدئي بحصة تجريبية مجانية</p>
-      <p style="margin: 0 0 12px; color: ${BRAND_TEXT}; font-size: 14px;">30 دقيقة أونلاين مع المدرّسة، في مجموعة صغيرة، ومن غير أي دفع.${when ? `<br>أقرب حصة: <strong>${when}</strong>` : ""}</p>
-      ${brandButton("احجزي حصتك المجانية", url)}
+      <p style="margin: 0 0 6px; color: ${BRAND_DARK}; font-size: 16px; font-weight: bold;">ابدأ بحصة تجريبية مجانية</p>
+      <p style="margin: 0 0 12px; color: ${BRAND_TEXT}; font-size: 14px;">30 دقيقة أونلاين مع المعلّم، في مجموعة صغيرة، ودون أي دفع.${when ? `<br>أقرب حصة: <strong>${when}</strong>` : ""}</p>
+      ${brandButton("احجز حصتك المجانية", url)}
     </div>`
     : `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0; text-align: center;">
@@ -90,15 +90,15 @@ export function buildNudge(
   let body: string;
 
   if (step === 1) {
-    subject = isAr ? "حصتك الكورية المجانية مستنياكي" : "Your free Korean class is waiting";
+    subject = isAr ? "حصتك الكورية المجانية في انتظارك" : "Your free Korean class is waiting";
     body = isAr
       ? `
-      <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `هاي ${first}،` : "هاي،"}</h1>
-      <p style="color: ${BRAND_TEXT}; font-size: 15px;">سجلتي في KLovers من كام يوم. أسرع طريقة تبدئي بيها بجد هي حصة واحدة مباشرة مع مدرّسة.</p>
-      <p style="color: ${BRAND_TEXT}; font-size: 15px;">الحصة 30 دقيقة أونلاين، في مجموعة صغيرة، ومجانية تمامًا. من غير كارت ومن غير أي التزام.</p>
+      <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `مرحباً ${first}،` : "مرحباً،"}</h1>
+      <p style="color: ${BRAND_TEXT}; font-size: 15px;">سجّلت في KLovers منذ أيام. أسرع طريقة للبدء الحقيقي هي حصة مباشرة واحدة مع المعلّم.</p>
+      <p style="color: ${BRAND_TEXT}; font-size: 15px;">الحصة 30 دقيقة أونلاين، في مجموعة صغيرة، ومجانية تماماً، دون بطاقة دفع ودون أي التزام.</p>
       ${whenLineAr}
-      <div style="margin: 22px 0; text-align: center;">${brandButton("احجزي حصتي المجانية", url)}</div>
-      <p style="color: ${BRAND_MUTED}; font-size: 13px;">لو عندك أي سؤال، ردي على الإيميل ده وهنرد عليكي.</p>`
+      <div style="margin: 22px 0; text-align: center;">${brandButton("احجز حصتي المجانية", url)}</div>
+      <p style="color: ${BRAND_MUTED}; font-size: 13px;">إذا كان لديك أي سؤال، رد على هذه الرسالة وسنجيبك.</p>`
       : `
       <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `Hi ${first},` : "Hi,"}</h1>
       <p style="color: ${BRAND_TEXT}; font-size: 15px;">You signed up at KLovers a few days ago. The fastest way to really get started is one live class with a teacher.</p>
@@ -107,15 +107,15 @@ export function buildNudge(
       <div style="margin: 22px 0; text-align: center;">${brandButton("Book my free class", url)}</div>
       <p style="color: ${BRAND_MUTED}; font-size: 13px;">Got a question? Just reply to this email and we'll answer.</p>`;
   } else {
-    subject = isAr ? "لسه عايزة تتعلمي كوري؟ حصة مجانية واحدة" : "Still want to learn Korean? One free class";
+    subject = isAr ? "هل ما زلت تريد تعلم الكورية؟ حصة مجانية واحدة" : "Still want to learn Korean? One free class";
     body = isAr
       ? `
-      <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `هاي ${first}،` : "هاي،"}</h1>
-      <p style="color: ${BRAND_TEXT}; font-size: 15px;">الألعاب بداية حلوة. بس الحصة المباشرة هي المكان اللي بتبدئي تتكلمي فيه فعلًا، والمدرّسة بتسمعك وبتصلحلك.</p>
-      <p style="color: ${BRAND_TEXT}; font-size: 15px;">لسه ليكي حصة تجريبية مجانية عندنا.</p>
+      <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `مرحباً ${first}،` : "مرحباً،"}</h1>
+      <p style="color: ${BRAND_TEXT}; font-size: 15px;">الألعاب بداية جيدة، لكن الحصة المباشرة هي المكان الذي تبدأ فيه الحديث فعلاً، حيث يستمع إليك المعلّم ويصحح لك.</p>
+      <p style="color: ${BRAND_TEXT}; font-size: 15px;">ما زالت لك حصة تجريبية مجانية لدينا.</p>
       ${whenLineAr}
-      <div style="margin: 22px 0; text-align: center;">${brandButton("اختاري ميعادك", url)}</div>
-      <p style="color: ${BRAND_MUTED}; font-size: 13px;">دي آخر مرة هنفكرك بيها. حسابك وألعابك موجودين وقت ما تحبي.</p>`
+      <div style="margin: 22px 0; text-align: center;">${brandButton("اختر موعدك", url)}</div>
+      <p style="color: ${BRAND_MUTED}; font-size: 13px;">هذا آخر تذكير منا. حسابك وألعابك موجودة متى شئت.</p>`
       : `
       <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${first ? `Hi ${first},` : "Hi,"}</h1>
       <p style="color: ${BRAND_TEXT}; font-size: 15px;">The games are a good start. A live class is where you actually start speaking, with a teacher who listens and corrects you.</p>
