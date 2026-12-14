@@ -106,13 +106,6 @@ export const EnrollmentsTab = memo(function EnrollmentsTab({
 
   return (
     <>
-      {/* The people Re actually teaches every week. They are not enrollments —
-          the table requires an auth account and most of them have never made
-          one — so they sit above the list rather than inside it. Without this
-          the tab reports the size of the signup pipeline as if it were the
-          size of the business. */}
-      <OngoingStudentsStrip setAdminTab={setAdminTab} />
-
       {/* Scroll target for the dashboard tiles: see scrollToAdminTabs. */}
       <Card className="rounded-2xl scroll-mt-4" data-admin-focus="enrollments">
         <CardHeader className="pb-4">
@@ -349,6 +342,12 @@ export const EnrollmentsTab = memo(function EnrollmentsTab({
           )}
         </CardContent>
       </Card>
+
+      {/* The people Re actually teaches every week. They are not enrollments
+          (no auth account, mostly), so they get their own strip; without it the
+          tab reports the signup pipeline as if it were the whole business. Below
+          the list, so the requests waiting for a decision come first. */}
+      <OngoingStudentsStrip setAdminTab={setAdminTab} />
 
       {/* Sticky bulk action bar */}
       {selectedEnrollmentIds.size > 0 && (
