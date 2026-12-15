@@ -69,6 +69,8 @@ type Counts = {
   waitingEnglish: number;
   unlevelled: number;
   awaitingPayment: number;
+  /** Same rule as the admin "Action needed" banner and the Enrollments badge. */
+  toReview: number;
   /**
    * Unread business updates — the sidebar badge, and the number the empty
    * state quotes. It used to be every notification ever written, read or not,
@@ -195,6 +197,7 @@ const AdminToday = () => {
           waitingEn,
           unlevelled,
           payments,
+          toReview,
           notifications,
           notificationsToday,
           oldest,
@@ -218,6 +221,11 @@ const AdminToday = () => {
             // A cancelled enrollment is never going to pay. Without this the
             // card counted 2 of them and disagreed with the payments board.
             .eq("enrollment_status", "active")
+            .is("deleted_at", null),
+          supabase
+            .from("enrollments")
+            .select("*", { count: "exact", head: true })
+            .or("approval_status.in.(UNDER_REVIEW,PENDING_PAYMENT),and(approval_status.eq.PENDING,admin_review_required.is.true)")
             .is("deleted_at", null),
           // Unread business updates only. Without the two filters this counted
           // every row the table had ever held — a number that only grows — and
@@ -273,7 +281,7 @@ const AdminToday = () => {
         // Any failed request must surface as the banner. A rejected count
         // comes back as null, and `?? 0` below would present it as real data.
         const failed = [
-          waitingAll, waitingAr, waitingEn, unlevelled, payments,
+          waitingAll, waitingAr, waitingEn, unlevelled, payments, toReview,
           notifications, notificationsToday, oldest, slotRows, packagesRes, pkgGroupsRes,
           signupsToday,
         ].find((r) => r.error);
@@ -353,6 +361,7 @@ const AdminToday = () => {
           waitingEnglish: waitingEn.count ?? 0,
           unlevelled: unlevelled.count ?? 0,
           awaitingPayment: payments.count ?? 0,
+          toReview: toReview.count ?? 0,
           notifications: notifications.count ?? 0,
           notificationsToday: notificationsToday.count ?? 0,
           notificationsRecent: ((notificationsToday.data ?? []) as Array<{ message: string | null }>)
@@ -417,84 +426,6 @@ const AdminToday = () => {
             </Card>
           )}
 
-          {/* TRIAL SIGNUPS — TODAY
-              Re's own ask: show whoever booked a trial since local midnight
-              right here, newest first, with a one-tap WhatsApp button already
-              carrying her phone number — rather than her having to open
-              Trials and hunt for the number herself. Stays empty, not hidden,
-              on a day with no signups, since "nothing yet today" is itself an
-              answer to the question this section exists to answer. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                TRIAL SIGNUPS — TODAY
-              </h2>
-              <p className="text-xs text-muted-foreground">newest first · tap to message on WhatsApp</p>
-            </div>
-
-            {!todaySignups && !error ? (
-              <Skeleton className="h-20 rounded-lg" />
-            ) : todaySignups && todaySignups.length > 0 ? (
-              <Card>
-                <CardContent className="p-4 space-y-2">
-                  {todaySignups.map(r => {
-                    const waDigits = r.phone?.replace(/[^0-9]/g, "") ?? "";
-                    const hasPhone = waDigits.length >= 8;
-                    const firstName = (r.name ?? "").trim().split(/\s+/)[0] || "there";
-                    const waMsg = encodeURIComponent(
-                      `Hi ${firstName}! \u{1F44B} Thanks for booking a free trial with Klovers Korean \u{1F1F0}\u{1F1F7} — I'm Reham, happy to help with anything before your class.`
-                    );
-                    const waLink = hasPhone
-                      ? `https://wa.me/${waDigits}?text=${waMsg}`
-                      : `https://wa.me/?text=${waMsg}`;
-                    const signupTime = new Date(r.created_at).toLocaleTimeString("en-GB", {
-                      hour: "numeric",
-                      minute: "2-digit",
-                    });
-                    return (
-                      <div
-                        key={r.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted/40 px-3 py-2 text-sm"
-                      >
-                        <span className="flex min-w-0 flex-wrap items-center gap-2">
-                          <span className="truncate font-medium">{r.name?.trim() || r.email || "—"}</span>
-                          {r.class_language && (
-                            <Badge variant="secondary" className="capitalize text-[11px]">
-                              {r.class_language}
-                            </Badge>
-                          )}
-                          {r.level && (
-                            <span className="text-xs text-muted-foreground">
-                              {LEVEL_LABEL[r.level] ?? r.level}
-                            </span>
-                          )}
-                          <span className="text-xs text-muted-foreground">{signupTime}</span>
-                        </span>
-                        <Button
-                          asChild
-                          size="sm"
-                          variant={hasPhone ? "default" : "outline"}
-                          className="h-9 px-3 text-xs sm:h-7 sm:px-2"
-                        >
-                          <a href={waLink} target="_blank" rel="noopener noreferrer">
-                            <MessageCircle className="mr-1 h-3.5 w-3.5" />
-                            {hasPhone ? "WhatsApp" : "WhatsApp (no number)"}
-                          </a>
-                        </Button>
-                      </div>
-                    );
-                  })}
-                </CardContent>
-              </Card>
-            ) : todaySignups ? (
-              <Card>
-                <CardContent className="p-5 text-sm text-muted-foreground">
-                  No trial signups yet today.
-                </CardContent>
-              </Card>
-            ) : null}
-          </section>
-
           {/* NEEDS YOU */}
           <section className="space-y-3">
             <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">NEEDS YOU</h2>
@@ -505,6 +436,17 @@ const AdminToday = () => {
               </div>
             ) : counts ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                <ActionCard
+                  icon={<GraduationCap className="h-4 w-4" />}
+                  label="ENROLLMENTS"
+                  value={counts.toReview}
+                  unit="to review"
+                  urgent={counts.toReview > 0}
+                  body="Payments and sign-ups waiting for you to approve or reject."
+                  to="/admin?tab=enrollments"
+                  cta="Review"
+                />
 
                 <ActionCard
                   icon={<CalendarDays className="h-4 w-4" />}
@@ -595,6 +537,85 @@ const AdminToday = () => {
               </div>
             ) : null}
           </section>
+
+          {/* TRIAL SIGNUPS — TODAY
+              Re's own ask: show whoever booked a trial since local midnight
+              right here, newest first, with a one-tap WhatsApp button already
+              carrying her phone number — rather than her having to open
+              Trials and hunt for the number herself. Stays empty, not hidden,
+              on a day with no signups, since "nothing yet today" is itself an
+              answer to the question this section exists to answer. */}
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
+                TRIAL SIGNUPS — TODAY
+              </h2>
+              <p className="text-xs text-muted-foreground">newest first · tap to message on WhatsApp</p>
+            </div>
+
+            {!todaySignups && !error ? (
+              <Skeleton className="h-20 rounded-lg" />
+            ) : todaySignups && todaySignups.length > 0 ? (
+              <Card>
+                <CardContent className="p-4 space-y-2">
+                  {todaySignups.map(r => {
+                    const waDigits = r.phone?.replace(/[^0-9]/g, "") ?? "";
+                    const hasPhone = waDigits.length >= 8;
+                    const firstName = (r.name ?? "").trim().split(/\s+/)[0] || "there";
+                    const waMsg = encodeURIComponent(
+                      `Hi ${firstName}! \u{1F44B} Thanks for booking a free trial with Klovers Korean \u{1F1F0}\u{1F1F7} — I'm Reham, happy to help with anything before your class.`
+                    );
+                    const waLink = hasPhone
+                      ? `https://wa.me/${waDigits}?text=${waMsg}`
+                      : `https://wa.me/?text=${waMsg}`;
+                    const signupTime = new Date(r.created_at).toLocaleTimeString("en-GB", {
+                      hour: "numeric",
+                      minute: "2-digit",
+                    });
+                    return (
+                      <div
+                        key={r.id}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted/40 px-3 py-2 text-sm"
+                      >
+                        <span className="flex min-w-0 flex-wrap items-center gap-2">
+                          <span className="truncate font-medium">{r.name?.trim() || r.email || "—"}</span>
+                          {r.class_language && (
+                            <Badge variant="secondary" className="capitalize text-[11px]">
+                              {r.class_language}
+                            </Badge>
+                          )}
+                          {r.level && (
+                            <span className="text-xs text-muted-foreground">
+                              {LEVEL_LABEL[r.level] ?? r.level}
+                            </span>
+                          )}
+                          <span className="text-xs text-muted-foreground">{signupTime}</span>
+                        </span>
+                        <Button
+                          asChild
+                          size="sm"
+                          variant={hasPhone ? "default" : "outline"}
+                          className="h-9 px-3 text-xs sm:h-7 sm:px-2"
+                        >
+                          <a href={waLink} target="_blank" rel="noopener noreferrer">
+                            <MessageCircle className="mr-1 h-3.5 w-3.5" />
+                            {hasPhone ? "WhatsApp" : "WhatsApp (no number)"}
+                          </a>
+                        </Button>
+                      </div>
+                    );
+                  })}
+                </CardContent>
+              </Card>
+            ) : todaySignups ? (
+              <Card>
+                <CardContent className="p-5 text-sm text-muted-foreground">
+                  No trial signups yet today.
+                </CardContent>
+              </Card>
+            ) : null}
+          </section>
+
 
           {/* MONEY IN
               What has actually been collected, group and private side by side.
