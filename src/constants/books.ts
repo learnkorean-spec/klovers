@@ -153,6 +153,17 @@ export const BOOKS = {
     subtitleAr: "١٠ حصص · نصف ساعة للحصة · ١٠٢ صفحة",
     subtitleEn: "10 classes of 30 minutes · 102 pages",
   },
+  "buda-hu-a1-b1": {
+    use: "teaching",
+    lang: "ar",
+    path: "books/buda-hu-a1-b1.pdf",
+    fileName: "Buda-Hungarian-A1-Book-1-Arabic.pdf",
+    badge: "A1",
+    titleAr: "المجرية من الصفر: الكتاب الأول",
+    titleEn: "Hungarian from zero: book 1 (Arabic)",
+    subtitleAr: "الأبجدية و١٠ وحدات · ١٧٥ صفحة",
+    subtitleEn: "Alphabet and 10 units · 175 pages",
+  },
   "buda-hu-a1-c1": {
     use: "teaching",
     lang: "ar",
@@ -230,6 +241,7 @@ export const BOOK_COVERS: Record<BookId, string> = {
   "cluby-coloring-1": "/book-covers/cluby-coloring-1.webp",
   // TOPIK past papers: plain Klovers thumbnails shipped with the site.
   "buda-hu-a1": "/book-covers/buda-hu-a1.webp",
+  "buda-hu-a1-b1": "/book-covers/buda-hu-a1-b1.webp",
   "buda-hu-a1-c1": "/book-covers/buda-hu-a1-c1.webp",
   "topik-i-91-reading": "/book-covers/topik-i-91.webp",
   "topik-i-96-reading": "/book-covers/topik-i-96.webp",
