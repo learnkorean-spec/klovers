@@ -1002,17 +1002,12 @@ const TrialClassesManager = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-foreground">Trial Classes</h2>
-
       {/* Sessions the hourly job suggested because a language filled up. It
           renders nothing unless one is waiting, and it is the only place a
           suggestion can be turned into a real class — the email that announced
           it carries no button. */}
       {/* Fresh arrivals first: is new traffic coming in, and where does it stall? */}
       <NewTraffic />
-
-      {/* Which Facebook posts get seen and which bring trial bookings. */}
-      <FacebookPostsPanel />
 
       <TrialSlotProposals />
 
@@ -1150,6 +1145,16 @@ const TrialClassesManager = () => {
             All Trial Bookings
             <span className="ml-2 text-xs text-muted-foreground font-normal">({ongoingCount} ongoing · {pendingCount} pending · {bookings.length} all-time)</span>
           </h3>
+          {pendingCount > 0 && (
+            <Button
+              variant={statusFilter === "pending" ? "default" : "outline"}
+              size="sm"
+              className="h-7 text-xs"
+              onClick={() => setStatusFilter(statusFilter === "pending" ? "all" : "pending")}
+            >
+              {statusFilter === "pending" ? "Show all" : `Show pending (${pendingCount})`}
+            </Button>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Input
@@ -1637,6 +1642,9 @@ const TrialClassesManager = () => {
           );
         })
       )}
+
+      {/* Reach analytics: useful, but not a daily action, so it sits below the bookings. */}
+      <FacebookPostsPanel />
 
       {/* One dialog for the whole page, holding one date at a time. It opens on
           the dry run, so the list below is the function's own answer to "who
