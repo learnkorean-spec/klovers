@@ -71,6 +71,12 @@ export function buildTrialReminderEmail(payload: EmailPayload) {
         <div style="margin: 24px 0; text-align: center;">
           ${brandButton("ادخل الحصة", meetingUrl)}
         </div>
+        <p style="margin: 20px 0 6px; font-weight: bold; color: ${BRAND_DARK}; font-size: 14px;">ماذا سنفعل في الحصة؟</p>
+        <ul style="margin: 0 0 16px; padding: 0 20px 0 0; color: ${BRAND_TEXT}; font-size: 14px; line-height: 1.8;">
+          <li>تعارف سريع مع المعلمة.</li>
+          <li>أولى الكلمات والحروف الكورية بالنطق.</li>
+          <li>شرح بسيط لسير الدورة والخطوة التالية.</li>
+        </ul>
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">افتح الرابط قبل الموعد بخمس دقائق من الهاتف أو الحاسوب. لا يحتاج تحميل أي برنامج.</p>
         ${guideUrl
           ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">ومعك كتاب الحصة إن أردت مراجعته قبلها: <a href="${guideUrl}" style="color: ${BRAND_DARK};">افتح الكتاب</a></p>`
@@ -95,6 +101,12 @@ export function buildTrialReminderEmail(payload: EmailPayload) {
       <div style="margin: 24px 0; text-align: center;">
         ${brandButton("Join the class", meetingUrl)}
       </div>
+      <p style="margin: 20px 0 6px; font-weight: bold; color: ${BRAND_DARK}; font-size: 14px;">What we will do</p>
+      <ul style="margin: 0 0 16px; padding: 0 0 0 20px; color: ${BRAND_TEXT}; font-size: 14px; line-height: 1.8;">
+        <li>A quick hello with your teacher.</li>
+        <li>Your first Korean letters and words, out loud.</li>
+        <li>A short look at how the course works and what comes next.</li>
+      </ul>
       <p style="color: ${BRAND_MUTED}; font-size: 13px;">Open the link five minutes early, on a phone or a laptop. Nothing to install.</p>
       ${guideUrl
         ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">The class book is here too, if you want a look first: <a href="${guideUrl}" style="color: ${BRAND_DARK};">open the book</a></p>`
