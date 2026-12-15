@@ -54,12 +54,12 @@ describe("buildLangArticleRoutes", () => {
       expect(r.description.length).toBeGreaterThanOrEqual(5);
     }
     const en = routes.find((r) => r.path === "/learn-english/articles/slug-2");
-    expect(en.title).toBe("Title 2 | Voca");
+    expect(en.title).toBe("Title 2 | Klovers");
     expect(en.body).toContain('lang="en" dir="ltr"');
     expect(en.body).toContain("Paragraph 2");
     expect(en.body).not.toMatch(/[\u0600-\u06FF]/);
     const ar = routes.find((r) => r.path === "/ar/learn-english/articles/slug-2");
-    expect(ar.title).toBe("عنوان 2 | Voca");
+    expect(ar.title).toBe("عنوان 2 | Klovers");
     expect(ar.body).toContain('lang="ar" dir="rtl"');
   });
 
@@ -143,7 +143,7 @@ describe("maktub (moved in from mkatub.kloversegy.com)", () => {
     expect(en.alternates).toEqual({ en: "/learn-arabic/articles/slug-1", ar: "/ar/learn-arabic/articles/slug-1" });
     expect(en.body).toContain('href="/learn-arabic#trial-booking"');
     expect(ar.body).toContain('href="/ar/learn-arabic#trial-booking"');
-    expect(ar.title).toBe("عنوان 1 | maktub");
+    expect(ar.title).toBe("عنوان 1 | Klovers");
   });
 
   it("never says 'explained in Arabic' to people learning Arabic", () => {

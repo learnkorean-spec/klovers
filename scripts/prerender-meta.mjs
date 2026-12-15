@@ -404,6 +404,51 @@ const ERA_MODERN_KOREA_BODY = `<div id="era-prerendered" lang="en" dir="ltr">
       <p>Previous station: <a href="/journey/traditional-life">Traditional Life</a>.</p>
     </div>`;
 
+// ── Homepage FAQ (15 Dec 2026, GEO audit) ───────────────────────────────────
+// The same four Q&As HomeFAQ.tsx renders (pricingPage.faq1, 5, 6, 2), so the
+// raw HTML carries them as visible text AND as FAQPage JSON-LD. Before this
+// they existed only after JavaScript ran, which AI crawlers never do.
+// Keep identical to the pricingPage.faq*Q/A strings in src/i18n/translations.ts.
+const HOME_FAQ_EN = [
+  {
+    "q": "Do I need any experience to start?",
+    "a": "Absolutely not. We start from the very basics: Hangul letters, pronunciation, and everyday phrases. If you're a total beginner you'll be in the right place."
+  },
+  {
+    "q": "How many students are in a group class?",
+    "a": "Groups are kept small, so you still get personal attention and time to speak Korean in every session."
+  },
+  {
+    "q": "Which platform do the classes use?",
+    "a": "All live classes run on Google Meet. You'll receive the link before each session. No download required, you can join from any browser."
+  },
+  {
+    "q": "What if I miss a class?",
+    "a": "Group classes are recorded and shared with enrolled students. Private students can reschedule with 24h notice. No class is ever wasted."
+  }
+];
+const HOME_FAQ_AR = [
+  {
+    "q": "هل أحتاج خبرة سابقة للبدء؟",
+    "a": "بالتأكيد لا. نبدأ من الأساسيات: حروف الهانغول والنطق والعبارات اليومية. وهذا هو المكان الصحيح للمبتدئين تمامًا."
+  },
+  {
+    "q": "كم عدد الطلاب في الحصة الجماعية؟",
+    "a": "الحصص الجماعية صغيرة لضمان اهتمام شخصي ووقت للتحدث بالكورية في كل جلسة."
+  },
+  {
+    "q": "ما المنصة التي تُقام عليها الحصص؟",
+    "a": "جميع الحصص المباشرة تُقام على Google Meet، ويُرسل الرابط قبل كل جلسة. لا حاجة إلى تحميل أي برنامج، فالانضمام ممكن من أي متصفح."
+  },
+  {
+    "q": "ماذا إذا فوّتت حصة؟",
+    "a": "الحصص الجماعية تُسجَّل وتُشارَك مع الطلاب المسجلين. الطلاب في الحصص الخاصة يمكنهم إعادة الجدولة بإشعار قبل 24 ساعة. لا تضيع أي حصة."
+  }
+];
+const faqHtml = (items, heading) =>
+  `<h2>${heading}</h2>\n      ` +
+  items.map(({ q, a }) => `<h3>${q}</h3>\n      <p>${a}</p>`).join("\n      ");
+
 // ── Homepage body for crawlers without JavaScript ───────────────────────────
 // Same tradeoff as GAMES_BODY_HTML: this text is DUPLICATED from the app
 // (HeroSection, HowItWorks, MeetTeacher, MoreThanAClass). createRoot replaces
@@ -411,6 +456,7 @@ const ERA_MODERN_KOREA_BODY = `<div id="era-prerendered" lang="en" dir="ltr">
 // the page says. Keep it short and true - exactly one <h1>.
 const HOME_BODY_HTML = `<div id="home-prerendered" lang="en" dir="ltr">
       <h1>Start Speaking Korean From Your First Live Class</h1>
+      <p><strong>Klovers is an online Korean academy that teaches live classes with a real teacher, in small groups or one to one, in English or in Arabic.</strong> It was founded by Reham Elshrkawy, who has taught Korean for 13 years. Every learner starts with a free trial class and a free placement test.</p>
       <p>Live online Korean classes with a real teacher, in small groups, and a clear path from beginner to confident conversation. Classes are taught in English or in Arabic.</p>
       <p><a href="/free-trial">Book a free class</a> or <a href="/placement-test">take the free placement test</a> to find your level.</p>
       <p>Live group classes are priced in US dollars, at $60 a month for 4 live classes. Some countries have local pricing - Egypt is priced in Egyptian pounds - and <a href="/pricing">the pricing page</a> shows the price for your country.</p>
@@ -431,6 +477,7 @@ const HOME_BODY_HTML = `<div id="home-prerendered" lang="en" dir="ltr">
         <li><a href="/courses">Learning path</a> - Hangul, then Levels 1 to 6.</li>
         <li><a href="/blog">The Journal</a> - articles on Korean culture and study tips in English and Arabic.</li>
       </ul>
+      ${faqHtml(HOME_FAQ_EN, "Frequently asked questions")}
       <p><a href="/courses">Courses</a> · <a href="/pricing">Pricing</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/contact">Contact</a></p>
     </div>`;
 
@@ -441,6 +488,7 @@ const HOME_BODY_HTML = `<div id="home-prerendered" lang="en" dir="ltr">
 // on purpose, verified facts only, exactly one <h1>.
 const HOME_BODY_HTML_AR = `<div id="home-prerendered" lang="ar" dir="rtl">
       <h1>التحدث بالكورية من أول حصة مباشرة</h1>
+      <p><strong>كلوفرز أكاديمية كورية عبر الإنترنت تقدّم حصصًا مباشرة مع معلمة حقيقية، في مجموعات صغيرة أو فردية، بالعربية أو بالإنجليزية.</strong> أسّسَتها ريهام الشرقاوي التي تُدرّس الكورية منذ ١٣ عامًا. تبدأ الرحلة بحصة تجريبية مجانية واختبار تحديد مستوى مجاني.</p>
       <p>حصص لغة كورية مباشرة عبر الإنترنت مع معلمة حقيقية، في مجموعات صغيرة، ومسار واضح من البداية حتى التحدث بثقة. تُقدَّم الحصص بالعربية أو بالإنجليزية.</p>
       <p><a href="/ar/free-trial">حجز حصة مجانية</a> أو <a href="/ar/placement-test">إجراء اختبار تحديد المستوى المجاني</a> لمعرفة المستوى.</p>
       <p>أسعار الحصص الجماعية بالدولار الأمريكي: ٦٠ دولارًا شهريًا مقابل ٤ حصص مباشرة. بعض البلدان لها سعر محلي - ومصر سعرها بالجنيه المصري - و<a href="/ar/pricing">صفحة الأسعار</a> تعرض سعر بلدك.</p>
@@ -461,6 +509,7 @@ const HOME_BODY_HTML_AR = `<div id="home-prerendered" lang="ar" dir="rtl">
         <li><a href="/ar/courses">مسار التعلّم</a> - الهانغول، ثم المستويات من ١ إلى ٦.</li>
         <li><a href="/ar/blog">المجلة</a> - مقالات بالعربية عن الثقافة الكورية ونصائح للمذاكرة.</li>
       </ul>
+      ${faqHtml(HOME_FAQ_AR, "الأسئلة الشائعة")}
       <p><a href="/ar/courses">الدورات</a> · <a href="/ar/pricing">الأسعار</a> · <a href="/ar/about">من نحن</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/contact">التواصل</a></p>
     </div>`;
 
@@ -726,6 +775,7 @@ const MARKETING_ROUTES = [
     description:
       "Klovers: live, interactive Korean classes with a real teacher, in small groups or flexible 1:1. Free trial, placement test and gamified practice.",
     body: HOME_BODY_HTML,
+    faq: HOME_FAQ_EN,
     alternates: HOME_ALTERNATES,
     // The homepage shares as the Seoul skyline, not as the 1:1 logo. useSEO
     // already set this at runtime (DEFAULT_IMAGE in src/hooks/useSEO.ts), so a
@@ -757,6 +807,7 @@ const MARKETING_ROUTES = [
     description:
       "كلوفرز: حصص كورية مباشرة عبر الإنترنت مع معلمة حقيقية، في مجموعات صغيرة، بالعربية أو بالإنجليزية. حصة تجريبية مجانية واختبار تحديد مستوى مجاني.",
     body: HOME_BODY_HTML_AR,
+    faq: HOME_FAQ_AR,
     alternates: HOME_ALTERNATES,
     // Same skyline and dimensions as "/" above. Only the alt text is Arabic -
     // one language per page (Re, 27 Sep 2026).
@@ -1244,6 +1295,47 @@ const DEFAULT_PAGE_TYPE = {
   "/shop": "CollectionPage",
   "/journey": "CollectionPage",
 };
+// 15 Dec 2026 (GEO audit): /courses said CollectionPage and nothing about the
+// courses themselves. Each level is now a Course node with provider, language
+// and, for the group levels, the published $60 a month for 4 live classes.
+{
+  const provider = { "@type": "EducationalOrganization", "@id": `${BASE_URL}/#organization`, name: "Klovers" };
+  const course = (name, description, extra = {}) => ({
+    "@type": "Course",
+    name,
+    description,
+    provider,
+    inLanguage: ["en", "ar"],
+    educationalLevel: extra.level,
+    courseMode: "online",
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: extra.workload || "PT1H",
+      instructor: { "@type": "Person", name: "Reham Elshrkawy" },
+    },
+    ...(extra.offer ? { offers: { "@type": "Offer", category: "Group live classes, 4 classes per month", price: "60", priceCurrency: "USD", url: `${BASE_URL}/pricing` } } : {}),
+  });
+  const levels = [1, 2, 3, 4, 5, 6].map((n) =>
+    course(`Korean Level ${n}`, `Live online Korean, Level ${n} of 6. 24 live classes over 6 months, taught in English or Arabic in small groups.`, { level: `Level ${n}`, offer: true })
+  );
+  const coursesRoute = MARKETING_ROUTES.find((r) => r.path === "/courses");
+  if (coursesRoute && !coursesRoute.pageLd) {
+    coursesRoute.pageLd = {
+      "@type": "CollectionPage",
+      publisher: { "@id": `${BASE_URL}/#organization` },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: [
+          course("Hangul Foundation", "Four live classes that teach the Korean alphabet, pronunciation and first everyday phrases. Pre-A1.", { level: "Pre-A1" }),
+          ...levels,
+          course("TOPIK Exam Preparation", "Live preparation for the TOPIK Korean proficiency exam, for students who want it.", { level: "Exam preparation" }),
+        ].map((c, i) => ({ "@type": "ListItem", position: i + 1, item: c })),
+      },
+    };
+  }
+}
+
 for (const route of MARKETING_ROUTES) {
   if (route.pageLd || route.articleLd || route.faq || route.noindex) continue;
   if (route.path === "/" || route.homeTwin) continue;
@@ -1734,7 +1826,7 @@ function buildHeadTags(route) {
         "@type": "Article",
         "@id": url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
-        headline: route.title,
+        headline: route.headline || route.title,
         description,
         image: [image],
         inLanguage: route.lang === "ar" ? "ar" : "en",

@@ -157,8 +157,8 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   useSisterSiteFunnel(brand.key, "articles_index");
   useSEO({
     title: isAr
-      ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${brand.name}`
-      : `Articles on learning ${brand.langEn} | ${brand.name}`,
+      ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | Klovers`
+      : `Articles on learning ${brand.langEn} | Klovers`,
     description: isAr
       ? brand.forArabicLearners
         ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
@@ -235,7 +235,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
   useSEO({
-    title: t ? `${t.title} | ${brand.name}` : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
+    title: t ? `${t.title} | Klovers` : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
     canonical: `${BASE}${p(`${brand.path}/articles${a ? `/${a.slug}` : ""}`)}`,
     type: "article",

@@ -31,6 +31,9 @@
  * related-posts.mjs).
  */
 
+/** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
+export const TITLE_BRAND = "Klovers";
+
 export const LANG_BRANDS = [
   { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
   {
@@ -107,14 +110,14 @@ export const localPath = (lang, path) => (lang === "ar" ? `/ar${path}` : path);
 export function indexMeta(brand, count, lang = "ar") {
   if (lang === "en") {
     return {
-      title: `Articles on learning ${brand.langEn} | ${brand.name}`,
+      title: `Articles on learning ${brand.langEn} | ${TITLE_BRAND}`,
       description: brand.forArabicLearners
         ? `${count} practical articles on learning ${brand.langEn}: Fusha or Egyptian dialect, starting from zero, pronunciation, and learning with a tutor.`
         : `${count} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
     };
   }
   return {
-    title: `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${brand.name}`,
+    title: `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${TITLE_BRAND}`,
     description: brand.forArabicLearners
       ? `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
       : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
@@ -252,7 +255,8 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         routes.push({
           path: L(path),
           lang,
-          title: `${a.title} | ${brand.name}`,
+          title: `${a.title} | ${TITLE_BRAND}`,
+          headline: a.title,
           description: a.description,
           body: buildArticleBody(brand, a, next, moreArticles(list, i), lang, images),
           alternates: { en: path, ar: `/ar${path}` },

@@ -45,6 +45,13 @@ Key facts:
 - [Korean learning games](https://kloversegy.com/games)
 - [Journey through Korea's history](https://kloversegy.com/journey/before-korea): five illustrated chapters, from the first legend to modern Korea
 
+## Sister sites on the same domain
+
+- [Voca: learn English](https://kloversegy.com/learn-english): live English classes and about 50 articles (IELTS, TOEFL, speaking, grammar), by the same teacher team
+- [Buda: learn Hungarian](https://kloversegy.com/learn-hungarian): Hungarian explained in Arabic or English, levels A1 to C2
+- [maktub: learn Arabic](https://kloversegy.com/learn-arabic): Arabic for non-native learners
+- [Full version of this file](https://kloversegy.com/llms-full.txt): the facts above plus the common questions answered in full
+
 ## Blog
 
 - [The Klovers blog](https://kloversegy.com/blog): about 200 articles in English and Arabic on Korean grammar, vocabulary, TOPIK and Korean culture
