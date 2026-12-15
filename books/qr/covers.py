@@ -9,6 +9,10 @@ spec = importlib.util.spec_from_file_location("hu", REPO/"books/trial-guide-hu/b
 hu = importlib.util.module_from_spec(spec); spec.loader.exec_module(hu)
 S = "https://kloversegy.com"
 K = REPO/"public/assets/journey/korea"; J = hu.J
+HUCSS = """
+.cover{background:#0C1D2E!important}.cover .shade{background:linear-gradient(180deg,#0C1D2E 0,#0C1D2E 70mm,rgba(12,29,46,0) 82mm,rgba(12,29,46,0) 160mm,#0C1D2E 169mm,#0C1D2E 100%)!important}
+.cover .ttl .s{text-shadow:0 0 1mm #0C1D2E,0 0 2mm #0C1D2E!important}
+"""
 CSS = """
 html,body{width:148mm;height:210mm;overflow:hidden}.pg{page-break-after:auto}
 .q{position:absolute;left:6mm;bottom:8mm;width:27mm;background:#FFFF00;border:.4mm solid #1a1a1a;border-radius:3mm;padding:1.5mm;text-align:center;font-size:7.5pt;font-weight:700}
@@ -42,7 +46,7 @@ for kind, (pic, x, path, src, text) in BOOKS.items():
         brand = L["cover"]["brand"] if hun else ("كلوفرز" if ar else "Klovers")
         tag = L["tagline"] if hun else ("تعلّم الكورية. عِشها. أحبّها." if ar else "Learn Korean. Live Korean. Love Korean.")
         q = segno.make(url, error="m"); w_, h_ = q.symbol_size(4, 2); b = io.BytesIO()
-        q.save(b, kind="svg", border=2, scale=4, dark="#000", light="#fff", xmldecl=False)
+        q.save(b, kind="svg", border=2, scale=4, dark=("#0C1D2E" if hun else "#000"), light="#fff", xmldecl=False)
         svg = b.getvalue().decode().replace("<svg ", f'<svg viewBox="0 0 {w_} {h_}" ', 1)
         page = (f'<section class="pg cover"><img class="bg" src="{img}" style="object-position:{x}% center"><div class="shade"></div>'
                 f'<div class="top"><img src="{hu.LOGO}"><div class="b">{brand}</div></div><div class="free">{L["cover"]["free"]}</div>'
@@ -50,7 +54,7 @@ for kind, (pic, x, path, src, text) in BOOKS.items():
                 f'<div class="bot"><div class="p">{pill}</div><div class="t">{tag}</div></div>'
                 f'<div class="q">{svg}{"امسح واحجز" if ar else "Scan to book"}</div></section>')
         h = OUT/"cover.html"; pdf = OUT/"cover.pdf"
-        h.write_text(f'<!doctype html><html lang="{lang}" dir="{L["dir"]}" class="{lang}"><head><meta charset="utf-8"><style>{hu.CSS}{CSS}</style></head><body>{page}</body></html>', encoding="utf-8")
+        h.write_text(f'<!doctype html><html lang="{lang}" dir="{L["dir"]}" class="{lang}"><head><meta charset="utf-8"><style>{hu.CSS}{CSS}{HUCSS if hun else ''}</style></head><body>{page}</body></html>', encoding="utf-8")
         if not (OUT/"fonts").exists(): (OUT/"fonts").symlink_to(hu.FONTS)
         subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--no-pdf-header-footer",f"--print-to-pdf={pdf}",h.as_uri()], check=True, capture_output=True)
         w = PdfWriter(); w.add_page(PdfReader(str(pdf)).pages[0])

@@ -8,7 +8,7 @@ CSS = """
 .g .c .l{font-size:16pt}.card{padding:2.2mm 3mm;margin:1.8mm 0}
 .g{display:grid;gap:2mm;direction:ltr;margin-top:2mm}
 .g .c{border:.35mm solid #FFFF00;background:#fff;border-radius:2.5mm;text-align:center;padding:1.6mm .5mm}
-.c .l{font:700 17pt Poppins;line-height:1.2}.c .s{font-size:7.6pt;font-weight:700;line-height:1.35}.c .e{font:700 8.6pt Poppins;margin-top:.8mm}.c .m{font-size:7pt;color:#555;line-height:1.3}
+.c .l{font:700 17pt Poppins;line-height:1.2}.c .s{font-size:7.6pt;font-weight:700;line-height:1.35}.c .e{font:700 8.6pt Poppins;margin-top:.8mm}.c .m{font-size:7pt;color:#3A5668;line-height:1.3}
 h1{font-size:17pt}h2{margin:3.5mm 0 1mm}
 """
 # letter, English sound, Arabic sound, example, English meaning, Arabic meaning
