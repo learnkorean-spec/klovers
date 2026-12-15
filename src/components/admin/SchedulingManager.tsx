@@ -29,6 +29,7 @@ import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import { sendTrialConfirmationEmail } from "@/lib/trialConfirmationEmail";
 import type { PkgGroup } from "@/types/admin";
 import { confirmDialog } from "@/lib/confirmDialog";
+import LoadError from "@/components/admin/LoadError";
 const LEVELS = LEVEL_KEYS;
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -109,9 +110,12 @@ const PackagesManager = ({ onSwitchToGroups }: { onSwitchToGroups?: () => void }
   const [fActive, setFActive] = useState(true);
   const [fCourseType, setFCourseType] = useState("group");
 
+  const [loadError, setLoadError] = useState<string | null>(null);
   const fetchPackages = async () => {
     setLoading(true);
-    const { data: pkgs } = await supabase.from("schedule_packages").select("*").order("level").order("day_of_week");
+    setLoadError(null);
+    const { data: pkgs, error: pkgsErr } = await supabase.from("schedule_packages").select("*").order("level").order("day_of_week");
+    if (pkgsErr) { setLoadError(pkgsErr.message); setLoading(false); return; }
     const list: Package[] = pkgs || [];
 
     // Count members per package via groups
@@ -450,7 +454,9 @@ const PackagesManager = ({ onSwitchToGroups }: { onSwitchToGroups?: () => void }
         );
       })()}
 
-      {loading ? <p className="text-muted-foreground text-center py-8" role="status">Loading...</p> : (
+      {loading ? <p className="text-muted-foreground text-center py-8" role="status">Loading...</p> : loadError ? (
+        <LoadError message={loadError} onRetry={() => { void fetchPackages(); }} />
+      ) : (
         <div className="border rounded-xl overflow-auto">
           <Table>
             <TableHeader>

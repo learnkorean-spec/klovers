@@ -1,3 +1,4 @@
+import LoadError from "@/components/admin/LoadError";
 import { useState, useMemo, memo, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -131,7 +132,7 @@ const StudentManager = () => {
   const [newGroupName, setNewGroupName] = useState("");
 
   // ── Data layer: React Query (shared cache with AdminDashboard) ──
-  const { data: overviewRows = [], isLoading: overviewLoading } = useQuery<StatusOverviewRow[]>({
+  const { data: overviewRows = [], isLoading: overviewLoading, isError: overviewFailed, error: overviewErr, refetch: refetchOverview } = useQuery<StatusOverviewRow[]>({
     queryKey: ["admin", "student-status-overview"],
     queryFn: async () => {
       const { data, error } = await supabase.from("admin_student_status_overview").select("*");
@@ -144,7 +145,7 @@ const StudentManager = () => {
     staleTime: 60 * 1000,
   });
 
-  const { data: legacyStudents = [], isLoading: legacyLoading } = useQuery<LegacyStudent[]>({
+  const { data: legacyStudents = [], isLoading: legacyLoading, isError: legacyFailed, error: legacyErr, refetch: refetchLegacy } = useQuery<LegacyStudent[]>({
     queryKey: ["admin", "legacy-students"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -684,6 +685,8 @@ const StudentManager = () => {
 
           {overviewLoading ? (
             <p className="text-muted-foreground text-center py-8" role="status">Loading...</p>
+          ) : overviewFailed ? (
+            <LoadError message={(overviewErr as Error | null)?.message ?? "Could not load students."} onRetry={() => { void refetchOverview(); }} />
           ) : filteredOverview.length === 0 ? (
             <p className="text-muted-foreground text-center py-8" role="status">No students found.</p>
           ) : (
@@ -775,6 +778,8 @@ const StudentManager = () => {
 
           {legacyLoading || overviewLoading ? (
             <p className="text-muted-foreground text-center py-8" role="status">Loading...</p>
+          ) : legacyFailed || overviewFailed ? (
+            <LoadError message={((legacyErr ?? overviewErr) as Error | null)?.message ?? "Could not load students."} onRetry={() => { void refetchLegacy(); void refetchOverview(); }} />
           ) : (
             <div className="rounded-md border">
               <Table>
