@@ -1,3 +1,4 @@
+import LoadError from "@/components/admin/LoadError";
 import { Input } from "@/components/ui/input";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -206,7 +207,7 @@ const TrialClassesManager = () => {
   const [editingSlot, setEditingSlot] = useState<TrialSlotRow | null>(null);
   const allSlotsQ = useAllTrialSlots();
 
-  const { data: bookings = [], isLoading: loadingBookings } = useQuery<TrialBooking[]>({
+  const { data: bookings = [], isLoading: loadingBookings, isError: bookingsFailed, error: bookingsErr, refetch: refetchBookings } = useQuery<TrialBooking[]>({
     queryKey: ["admin", "trial-bookings"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -1205,7 +1206,9 @@ const TrialClassesManager = () => {
       </div>
 
       {/* Sessions */}
-      {sessions.length === 0 ? (
+      {bookingsFailed ? (
+        <LoadError message={(bookingsErr as Error | null)?.message ?? "Could not load trial bookings."} onRetry={() => { void refetchBookings(); }} />
+      ) : sessions.length === 0 ? (
         <p className="text-muted-foreground text-center py-8">No trial bookings match the current filters.</p>
       ) : (
         sessions.map((session) => {

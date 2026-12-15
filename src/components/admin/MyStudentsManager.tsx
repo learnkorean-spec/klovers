@@ -10,6 +10,7 @@
  * A class that runs past midnight is ONE class, stored as one row
  * (start + duration) and shown as one line. It is never split into two entries.
  */
+import LoadError from "@/components/admin/LoadError";
 import { ADD_STUDENT_EVENT } from "@/lib/adminEvents";
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
@@ -807,8 +808,8 @@ type StudentFilter = "all" | "unpaid" | "low" | "confirm";
 type StudentKind = "all" | "private" | "group";
 
 const MyStudentsManager = () => {
-  const { data: students = [], isLoading } = useMyStudents();
-  const { data: groupStudents = [], isLoading: isGroupLoading } = useGroupStudents();
+  const { data: students = [], isLoading, isError: studentsFailed, error: studentsErr, refetch: refetchStudents } = useMyStudents();
+  const { data: groupStudents = [], isLoading: isGroupLoading, isError: groupFailed, refetch: refetchGroup } = useGroupStudents();
   const { data: telegramLinks } = useTelegramLinks();
   const createStudent = useCreateStudent();
   const updateStudent = useUpdateStudent();
@@ -1620,7 +1621,14 @@ const MyStudentsManager = () => {
           </div>
         )}
 
-        {!isLoading && students.length === 0 && groupStudents.length === 0 && (
+        {(studentsFailed || groupFailed) && (
+          <LoadError
+            message={(studentsErr as Error | null)?.message ?? "Could not load students."}
+            onRetry={() => { void refetchStudents(); void refetchGroup(); }}
+          />
+        )}
+
+        {!isLoading && !studentsFailed && !groupFailed && students.length === 0 && groupStudents.length === 0 && (
           <p className="text-sm text-muted-foreground py-6">
             No students yet. Add one and their weekly classes will be kept clear of trials.
           </p>
