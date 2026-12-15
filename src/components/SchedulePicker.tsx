@@ -21,6 +21,10 @@ interface SchedulePackage {
   capacity: number;
   is_active: boolean;
   seats_left: number;
+  /** Group already has someone but is short of its minimum to start: show first. */
+  priority?: boolean;
+  /** How many more students the group needs before it can start. */
+  needs_more?: number;
 }
 
 interface SchedulePickerProps {
@@ -96,8 +100,9 @@ const SchedulePicker = ({
       // Get groups for these packages
       const { data: groups } = await (supabase as any)
         .from("pkg_groups")
-        .select("id, package_id, capacity")
-        .in("package_id", pkgIds);
+        .select("id, package_id, capacity, min_to_run")
+        .in("package_id", pkgIds)
+        .eq("is_active", true);
 
       const groupList = (groups as any[]) || [];
       const groupIds = groupList.map((g: any) => g.id);
@@ -122,13 +127,24 @@ const SchedulePicker = ({
         pkgMemberCount[g.package_id] = (pkgMemberCount[g.package_id] || 0) + (memberCounts[g.id] || 0);
       }
 
-      const enriched: SchedulePackage[] = (pkgs as any[]).map((p: any) => ({
-        ...p,
-        seats_left: Math.max(0, (p.capacity || 5) - (pkgMemberCount[p.id] || 0)),
-      }));
+      // A group that already has a student but is short of its minimum is the one
+      // to fill first, so it starts sooner. Re, 15 Dec 2026.
+      const pkgMinToRun: Record<string, number> = {};
+      for (const g of groupList) {
+        pkgMinToRun[g.package_id] = Math.max(pkgMinToRun[g.package_id] || 0, g.min_to_run ?? 3);
+      }
 
-      // Sort by day_of_week then time
+      const enriched: SchedulePackage[] = (pkgs as any[]).map((p: any) => {
+        const members = pkgMemberCount[p.id] || 0;
+        const minToRun = pkgMinToRun[p.id] ?? 3;
+        const seatsLeft = Math.max(0, (p.capacity || 5) - members);
+        const priority = members >= 1 && members < minToRun && seatsLeft > 0;
+        return { ...p, seats_left: seatsLeft, priority, needs_more: priority ? minToRun - members : 0 };
+      });
+
+      // Priority groups first, then by day and time
       enriched.sort((a, b) => {
+        if (!!a.priority !== !!b.priority) return a.priority ? -1 : 1;
         if (a.day_of_week !== b.day_of_week) return a.day_of_week - b.day_of_week;
         return a.start_time.localeCompare(b.start_time);
       });
@@ -470,6 +486,11 @@ const SchedulePicker = ({
                 </p>
                 {pkg.level && (
                   <Badge variant="outline" className="text-xs">{pkg.level}</Badge>
+                )}
+                {pkg.priority && (
+                  <Badge className="text-xs mt-1">
+                    Starts soon · needs {pkg.needs_more} more {pkg.needs_more === 1 ? "student" : "students"} / يبدأ قريباً
+                  </Badge>
                 )}
               </div>
               <Badge
