@@ -238,3 +238,7 @@ verify_jwt = false
 # default (verify_jwt = true) and rejects the cron call.
 [functions.facebook-post-insights]
 verify_jwt = false
+
+# Called by pg_cron with the service role key, which the function checks itself.
+[functions.facebook-telegram-sync]
+verify_jwt = false
