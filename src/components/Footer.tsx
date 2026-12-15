@@ -143,6 +143,21 @@ const Footer = () => {
                 </a>
               ))}
             </div>
+            {/* TeacherOn badge: also verifies the website link on Reham's TeacherOn profile */}
+            <a
+              href="https://www.teacheron.com/tutor/fiHa?r=fiHa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-4"
+            >
+              <img
+                src="https://www.teacheron.com/resources/assets/img/badges/writeToReview.png"
+                alt="Write a review for Reham on TeacherOn"
+                width={160}
+                height={68}
+                loading="lazy"
+              />
+            </a>
           </div>
         </div>
       </div>
