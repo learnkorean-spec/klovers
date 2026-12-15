@@ -12,7 +12,9 @@ export function pickClassSlot(
 ): ClassSlot | null {
   const day = DAYS.indexOf((booking.preferred_day || booking.preferred_days?.[0] || "").trim().toLowerCase());
   if (!booking.level || day < 0) return null;
-  let matches = slots.filter(s => s.level === booking.level && s.day_of_week === day);
+  // Classes store "l1", bookings store "level_1".
+  const key = (level: string) => level.replace(/^l(\d)$/, "level_$1");
+  let matches = slots.filter(s => key(s.level) === key(booking.level!) && s.day_of_week === day);
   const time = booking.preferred_time?.match(/^\d{1,2}:\d{2}/)?.[0].padStart(5, "0");
   if (time) matches = matches.filter(s => s.start_time.startsWith(time));
   return matches.length === 1 ? matches[0] : null;

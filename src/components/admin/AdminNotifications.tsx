@@ -930,7 +930,9 @@ const ConfirmReceiptButton = ({ notification, onConfirmed }: { notification: Not
       return;
     }
     const r = (data || {}) as any;
-    const msg = r.seated
+    const msg = r.placed
+      ? `Bundle open: ${r.sessions_remaining} classes. Placed in ${r.group_name}.`
+      : r.seated
       ? `Bundle open: ${r.sessions_remaining} of ${r.sessions_total} classes, on her group seat.`
       : `Paid and approved: ${r.sessions_remaining} classes. She has no group seat yet, place her in a group.`;
     toast({ title: `${studentName}: receipt confirmed`, description: msg });
@@ -961,7 +963,7 @@ const ConfirmReceiptButton = ({ notification, onConfirmed }: { notification: Not
             <AlertDialogDescription>
               {pending?.amount ?? "?"} {pending?.currency ?? ""} for {pending?.classes_included ?? "?"} classes. This marks it paid and
               approved and opens the bundle. If she is already in a group, her seat moves to this bundle and any classes left on (or taken past)
-              her old one are carried over. The student may get the usual approval email. You cannot undo this from here.
+              her old one are carried over. A new student is placed in the class they booked if it has a free seat. The student may get the usual approval email. You cannot undo this from here.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
