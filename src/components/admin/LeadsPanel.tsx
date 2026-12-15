@@ -193,6 +193,7 @@ const LeadsPanel: React.FC = () => {
   }, []);
 
   const handleSendNameCollectionEmails = useCallback(async () => {
+    if (!await confirmDialog("Send the name request email to every lead that has no name yet? Emails go out right away and cannot be recalled.")) return;
     setSendingNameEmails(true);
     try {
       const { data, error } = await supabase.functions.invoke("send-name-collection-email");
@@ -381,7 +382,7 @@ const LeadsPanel: React.FC = () => {
     <Card className="rounded-2xl">
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-base">Our Students</CardTitle>
+          <CardTitle className="text-base">Leads</CardTitle>
           <p className="text-xs text-muted-foreground">{filtered.length} lead{filtered.length !== 1 ? "s" : ""}</p>
         </div>
         <div className={`flex gap-2 ${isMobile ? "flex-col" : "flex-row"}`}>
@@ -422,7 +423,7 @@ const LeadsPanel: React.FC = () => {
             <Sparkles className="h-4 w-4" />
             {!isMobile && <span className="ml-1">Link All</span>}
           </Button>
-          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleSendNameCollectionEmails} disabled={sendingNameEmails}>
+          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleSendNameCollectionEmails} disabled={sendingNameEmails} title="Emails every lead without a name and asks for it" aria-label="Request names by email">
             <Mail className="h-4 w-4" />
             {!isMobile && <span className="ml-1">{sendingNameEmails ? "Sending…" : "Request Names"}</span>}
           </Button>
