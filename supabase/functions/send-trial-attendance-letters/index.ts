@@ -36,6 +36,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { FROM_EMAIL, REPLY_TO_EMAIL } from "../_shared/sender.ts";
+import { isCronOrAdmin } from "../_shared/cronAuth.ts";
+
+const COMMUNITY_URL = "https://t.me/+Fu5T7d4wLMsxNDY9";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -144,26 +147,28 @@ function cameLetter(name: string, isAr: boolean, unsubUrl: string) {
   if (isAr) {
     return {
       subject: "كلوفرز — مقعد في المجموعة",
-      text: `مرحباً ${who}،\n\nيسعدنا حضور الحصة معنا.\n\nالتسجيل مفتوح: اختيار المستوى والموعد المناسب من صفحة التسجيل:\n${ENROL_URL_AR}\n\nيُحجز المقعد من وقت التسجيل، والدفع بعد بداية المجموعة.\n\nإلغاء الاشتراك: ${unsubUrl}\nكلوفرز — kloversegy.com`,
+      text: `مرحباً ${who}،\n\nيسعدنا حضور الحصة معنا.\n\nالتسجيل مفتوح: اختيار المستوى والموعد المناسب من صفحة التسجيل:\n${ENROL_URL_AR}\n\nيُحجز المقعد من وقت التسجيل، والدفع بعد بداية المجموعة.\n\nانضم إلى مجتمعنا على تيليجرام:\n${COMMUNITY_URL}\n\nإلغاء الاشتراك: ${unsubUrl}\nكلوفرز — kloversegy.com`,
       html: wrap(
         `<h1 style="color:#2E2E2E;font-size:22px;margin:0 0 12px;">مرحباً ${who}،</h1>
          <p style="margin:0 0 6px;">يسعدنا حضور الحصة معنا.</p>
          <p style="margin:0;">التسجيل مفتوح: اختيار المستوى والموعد المناسب من صفحة التسجيل.</p>
          ${button("اختيار المجموعة", ENROL_URL_AR)}
-         <p style="margin:0;">يُحجز المقعد من وقت التسجيل، والدفع بعد بداية المجموعة.</p>`,
+         <p style="margin:0;">يُحجز المقعد من وقت التسجيل، والدفع بعد بداية المجموعة.</p>
+         <p style="margin:12px 0 0;"><a href="${COMMUNITY_URL}" style="color:#2E2E2E;font-weight:700;">انضم إلى مجتمعنا على تيليجرام</a></p>`,
         true, unsubUrl,
       ),
     };
   }
   return {
     subject: "KLovers — your place in the group",
-    text: `Hi ${who},\n\nIt was good to have you in the class.\n\nEnrolment is open — choose your level and a time that suits you:\n${ENROL_URL}\n\nYour seat is held from the moment you enrol, and payment comes after the group starts.\n\nUnsubscribe: ${unsubUrl}\nKLovers Academy — kloversegy.com`,
+    text: `Hi ${who},\n\nIt was good to have you in the class.\n\nEnrolment is open — choose your level and a time that suits you:\n${ENROL_URL}\n\nYour seat is held from the moment you enrol, and payment comes after the group starts.\n\nJoin our Telegram community:\n${COMMUNITY_URL}\n\nUnsubscribe: ${unsubUrl}\nKLovers Academy — kloversegy.com`,
     html: wrap(
       `<h1 style="color:#2E2E2E;font-size:22px;margin:0 0 12px;">Hi ${who},</h1>
        <p style="margin:0 0 6px;">It was good to have you in the class.</p>
        <p style="margin:0;">Enrolment is open — choose your level and a time that suits you.</p>
        ${button("Choose your group", ENROL_URL)}
-       <p style="margin:0;">Your seat is held from the moment you enrol, and payment comes after the group starts.</p>`,
+       <p style="margin:0;">Your seat is held from the moment you enrol, and payment comes after the group starts.</p>
+       <p style="margin:12px 0 0;"><a href="${COMMUNITY_URL}" style="color:#2E2E2E;font-weight:700;">Join our Telegram community</a></p>`,
       false, unsubUrl,
     ),
   };
@@ -216,35 +221,28 @@ serve(async (req) => {
   try {
     if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY not configured");
 
-    // ── Admin guard ───────────────────────────────────────────────────────────
-    const authHeader = req.headers.get("Authorization") ?? "";
-    const jwt = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
-    if (!jwt) return err("Unauthorized — admin JWT required", 401);
-
+    // ── Guard ─────────────────────────────────────────────────────────────────
+    // An admin pressing Confirm, or the hourly cron (auto mode).
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
-
-    const { data: { user }, error: authErr } = await supabase.auth.getUser(jwt);
-    if (authErr || !user) return err("Unauthorized", 401);
-
-    const { data: roleRow } = await supabase
-      .from("user_roles").select("role")
-      .eq("user_id", user.id).eq("role", "admin").maybeSingle();
-    if (!roleRow) return err("Forbidden — admin role required", 403);
+    if (!(await isCronOrAdmin(req, supabase))) return err("Unauthorized", 401);
 
     // ── Body ──────────────────────────────────────────────────────────────────
     const body = await req.json().catch(() => ({}));
+    // Auto mode writes only to students whose attendance the class link recorded,
+    // two hours to two days after the class. Older marks are never swept up.
+    const auto: boolean = body.auto === true;
     const dry_run: boolean = body.dry_run !== false;
     const trial_date: string | null = body.trial_date ?? null;
     const start_time: string | null = body.start_time ?? null;
     // Anything other than an explicit "missed"/"both" means the students who
     // came. The narrow reading of an unrecognised value is on purpose: a typo
     // must not widen who gets written to.
-    const letters: Selection =
+    const letters: Selection = auto ? "came" :
       body.letters === "missed" ? "missed" : body.letters === "both" ? "both" : "came";
-    if (!trial_date) return err("trial_date is required");
+    if (!trial_date && !auto) return err("trial_date is required");
 
     // ── The working set ───────────────────────────────────────────────────────
     // Marked, and not yet written to. An unmarked booking is NOT here: undecided
@@ -253,12 +251,19 @@ serve(async (req) => {
     let q = supabase
       .from("trial_bookings")
       .select("id, name, email, user_id, class_language, attended")
-      .eq("trial_date", trial_date)
       .neq("status", "cancelled")
       .not("attended", "is", null)
       .is("attended_letter_sent_at", null)
       .not("email", "is", null);
-    if (start_time) q = q.eq("start_time", start_time);
+    if (auto) {
+      q = q.eq("attendance_source", "join_link")
+        .eq("attended", true)
+        .gte("starts_at", new Date(Date.now() - 48 * 3600_000).toISOString())
+        .lte("starts_at", new Date(Date.now() - 2 * 3600_000).toISOString());
+    } else {
+      q = q.eq("trial_date", trial_date);
+      if (start_time) q = q.eq("start_time", start_time);
+    }
 
     const { data: rows, error: rowsErr } = await q;
     if (rowsErr) throw rowsErr;

@@ -45,6 +45,7 @@ const SignUpPage = lazy(() => import("./pages/SignUpPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const EnrollPage = lazy(() => import("./pages/EnrollPage"));
 const EnrollNowPage = lazy(() => import("./pages/EnrollNowPage"));
+const ClassJoinPage = lazy(() => import("./pages/ClassJoinPage"));
 const JoinSlotPage = lazy(() => import("./pages/JoinSlotPage"));
 // /dashboard is not one page: Klovers teaches Korean and English, and the
 // Korean dashboard is the wrong product for an English student. The router
@@ -298,6 +299,7 @@ const App = () => (
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
                 <Route path="/enroll" element={<EnrollPage />} />
                 <Route path="/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/class/:token" element={<ClassJoinPage />} />
                 <Route path="/join/:slug" element={<JoinSlotPage />} />
                 <Route path="/ar/join/:slug" element={<JoinSlotPage />} />
                 <Route path="/dashboard" element={<AuthProtectedRoute><DashboardRouter /></AuthProtectedRoute>} />

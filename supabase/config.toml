@@ -41,6 +41,9 @@ verify_jwt = false
 # telegram-trial-invite is called from the admin dashboard and checks the
 # caller is an admin itself (authorizeRequest). Declared here so the FIRST
 # deploy of each does not land on the platform default (verify_jwt = true).
+[functions.send-trial-attendance-letters]
+verify_jwt = false
+
 [functions.telegram-followups]
 verify_jwt = false
 

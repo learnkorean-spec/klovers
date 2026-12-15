@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
+import { useTrialJoinLink } from "../_shared/trialJoinLink.ts";
 import { levelLabel, type EmailLanguage } from "../_shared/levelLabel.ts";
 import { FROM_EMAIL, REPLY_TO_EMAIL } from "../_shared/sender.ts";
 
@@ -218,6 +219,7 @@ serve(async (req) => {
     }
 
     payload = await req.json();
+    if (payload) await useTrialJoinLink(authorization.serviceClient, payload as unknown as Record<string, unknown>);
 
     // The templates render `level` / `group_level` straight into the letter,
     // title-cased, which turned the canonical key `l1` into "L1" for every
