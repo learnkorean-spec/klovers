@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
-import PersonalLessonPricing from "@/components/PersonalLessonPricing";
+import HungarianPricing from "@/components/HungarianPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
 import fishermansBastionPhoto from "@/assets/hungarian-fishermans-bastion.jpg";
@@ -400,18 +400,14 @@ const LearnHungarianPage = () => {
           </div>
         </section>
 
-        {/* Pricing — added 24 Oct 2026, same tiers as Reham's private Korean
-            lessons (src/lib/stripePrices.ts), shared across maktub/Voca/Buda. */}
-        <PersonalLessonPricing
+        {/* Pricing: same card design as the Klovers pricing page, EGP for Egypt. */}
+        <HungarianPricing
           tr={tr}
           id="pricing"
           background={CREAM}
           ink={DANUBE}
-          signal={GOLD}
-          signalText="#111111"
           headingStyle={displayFont}
           trialHref="#trial"
-          monthlyOverrides={{ local: { private: 60, group: 32 } }}
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}

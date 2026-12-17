@@ -336,6 +336,7 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
         <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
       </ul>
+      <p>Students in Egypt pay in pounds: group 1,750 EGP a month, private 3,250 EGP a month, 4 lessons.</p>
       <p>Group days and times are set with you on the free call.</p>
       <h2>Not a textbook — a guide who's done this</h2>
       <p>Between Cairo and Budapest I spent years learning Hungarian the hard way, long before I taught it to anyone. I also worked for years doing Korean-Arabic interpreting and international operations, so I know what it means when a deadline or a document genuinely has to be right.</p>
