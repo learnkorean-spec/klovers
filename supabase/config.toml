@@ -53,6 +53,9 @@ verify_jwt = false
 [functions.submit-lead]
 verify_jwt = false
 
+[functions.submit-message]
+verify_jwt = false
+
 [functions.book-trial]
 verify_jwt = false
 
