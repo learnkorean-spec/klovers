@@ -120,6 +120,22 @@ const ContactPage = () => {
       });
       if (error) throw error;
 
+      // Best effort: also file it in the dashboard inbox (site_messages).
+      // submit-lead above stays the source of truth for success, so a failure
+      // here never turns a delivered message into an error for the visitor.
+      supabase.functions
+        .invoke("submit-message", {
+          body: {
+            name: form.name.trim(),
+            email: form.email.trim().toLowerCase(),
+            message: [form.subject.trim(), form.message.trim()].filter(Boolean).join("\n\n"),
+            cta: "contact_page",
+            language,
+            page_path: window.location.pathname,
+          },
+        })
+        .catch((e) => console.error("[contact] submit-message failed:", e));
+
       setSent(true);
       setForm({ name: "", email: "", subject: "", message: "" });
       toast({

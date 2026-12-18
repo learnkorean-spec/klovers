@@ -8,6 +8,7 @@ import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp, logLeadEvent } from "@/lib/leadTracking";
 import { COMMUNITY, RATING, STUDENTS_TAUGHT, toArabicDigits } from "@/lib/trustFigures";
 import PriceTeaser from "@/components/PriceTeaser";
+import { openMessageBox } from "@/lib/messageBox";
 
 /**
  * The last ask on the homepage.
@@ -230,6 +231,10 @@ const FinalCTA = () => {
                     <KloverIcon name="chat-annyeong" className="h-5 w-5" />
                     {isAr ? "أو التواصل عبر واتساب" : isId ? "atau hubungi kami di WhatsApp" : "or message us on WhatsApp"}
                   </a>
+                  <button type="button" onClick={() => openMessageBox("final_cta_homepage")} className={QUIET_LINK}>
+                    <KloverIcon name="chat-annyeong" className="h-5 w-5" />
+                    {isAr ? "أو اترك رسالة هنا" : isId ? "atau tinggalkan pesan di sini" : "or leave a message here"}
+                  </button>
                 </div>
 
                 {/* 30 minutes: typed, and it can diverge from the stub above.

@@ -30,6 +30,7 @@ import GroupsToStart from "@/components/admin/GroupsToStart";
 import TrialSessionsToOpen from "@/components/admin/TrialSessionsToOpen";
 import ClassRooms from "@/components/admin/ClassRooms";
 import MoneyIn from "@/components/admin/MoneyIn";
+import SiteMessagesInbox from "@/components/admin/SiteMessagesInbox";
 import LazyMount from "@/components/admin/LazyMount";
 import RenewalsSoon from "@/components/admin/RenewalsSoon";
 import GroupFillCard from "@/components/admin/GroupFillCard";
@@ -537,6 +538,9 @@ const AdminToday = () => {
               </div>
             ) : null}
           </section>
+
+          {/* MESSAGES: whatever visitors wrote in the site message box. */}
+          <SiteMessagesInbox />
 
           {/* TRIAL SIGNUPS — TODAY
               Re's own ask: show whoever booked a trial since local midnight

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { CONTACT_EMAIL } from "@/lib/siteConfig";
 import { toArabicDigits } from "@/lib/trustFigures";
 import InstallAppButton from "@/components/InstallAppButton";
+import { openMessageBox } from "@/lib/messageBox";
 
 const TiktokIcon = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
@@ -72,6 +73,14 @@ const Footer = () => {
               <a href="tel:+201010003084" className="flex items-center gap-2 py-1 hover:text-primary transition-colors">
                 <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> +201010003084
               </a>
+              <button
+                type="button"
+                onClick={() => openMessageBox("footer")}
+                className="flex min-h-11 items-center gap-2 py-1 font-semibold text-background hover:text-primary transition-colors"
+              >
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {isAr ? "راسلنا من هنا" : isId ? "Kirim pesan di sini" : "Send us a message"}
+              </button>
             </div>
           </div>
 

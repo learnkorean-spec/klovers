@@ -13,6 +13,7 @@ import { identify, trackPageView, capture } from "@/lib/analytics";
 import { installChunkReload } from "@/lib/chunk-reload";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import WhatsAppButton from "./components/WhatsAppButton";
+import MessageBoxHost from "./components/MessageBoxHost";
 import ServiceDownBanner from "./components/ServiceDownBanner";
 import CookieBanner from "./components/CookieBanner";
 import InstallPrompt from "./components/InstallPrompt";
@@ -222,6 +223,7 @@ const App = () => (
         <ConfirmHost />
         <AppInner />
         <WhatsAppButton />
+        <MessageBoxHost />
         <ServiceDownBanner />
         <BrowserRouter>
           <CookieBanner />
