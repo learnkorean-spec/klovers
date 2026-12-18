@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
+import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import cairoRooftop from "@/assets/arabic-cairo-rooftop.jpg";
@@ -593,6 +594,7 @@ const LearnArabicPage = () => {
                 ar: "مرحبًا، أرغب في حجز حصة عربية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
               }}
             />
+            <PrivateClassCalendar language="arabic" accentColor={KLOVERS_GREEN_DEEP} className="mt-8" />
           </div>
         </section>
 

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
+import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianPricing from "@/components/HungarianPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
@@ -571,6 +572,7 @@ const LearnHungarianPage = () => {
                   ar: "مرحبًا، أرغب في حجز حصة مجرية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
                 }}
               />
+              <PrivateClassCalendar language="hungarian" accentColor={DANUBE} className="mt-8" />
               {/* Free PDFs, built by books/qr/covers.py */}
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button asChild variant="outline" className="rounded-full">

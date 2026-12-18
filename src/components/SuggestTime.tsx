@@ -9,7 +9,7 @@ import { CalendarPlus, CheckCircle2, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /** Countries students actually come from, each with its usual time zone. */
-const COUNTRIES: [string, string][] = [
+export const COUNTRIES: [string, string][] = [
   ["EG", "Africa/Cairo"], ["SA", "Asia/Riyadh"], ["AE", "Asia/Dubai"], ["KW", "Asia/Kuwait"],
   ["QA", "Asia/Qatar"], ["BH", "Asia/Bahrain"], ["OM", "Asia/Muscat"], ["JO", "Asia/Amman"],
   ["LB", "Asia/Beirut"], ["PS", "Asia/Hebron"], ["SY", "Asia/Damascus"], ["IQ", "Asia/Baghdad"],

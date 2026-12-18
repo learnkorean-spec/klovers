@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
+import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
@@ -549,6 +550,7 @@ const LearnEnglishPage = () => {
                   ar: "مرحبًا، أرغب في حجز حصة إنجليزية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
                 }}
               />
+              <PrivateClassCalendar language="english" accentColor={INK} className="mt-8" />
             </div>
           </div>
         </section>
