@@ -103,8 +103,10 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
       Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(d));
     const sorted = [...(times ?? [])].sort((a, b) => a.getTime() - b.getTime());
     const morning = sorted.find((t) => hourOf(t) >= 6 && hourOf(t) < 12);
+    // No free morning in this time zone: offer the soonest daytime hour instead, so there are still two choices.
+    const afternoon = morning ? undefined : sorted.find((t) => hourOf(t) >= 12 && hourOf(t) < 18);
     const night = sorted.find((t) => hourOf(t) >= 18);
-    return { morning: morning?.toISOString(), night: night?.toISOString() };
+    return { morning: (morning ?? afternoon)?.toISOString(), isAfternoon: !morning && !!afternoon, night: night?.toISOString() };
   }, [times, tz]);
 
   // Start on the first month that has a free day.
@@ -277,7 +279,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
                   <div className="space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
                       {([
-                        { key: "morning", iso: quick.morning, label: tr("Morning", "صباحًا"), Icon: Sun },
+                        { key: "morning", iso: quick.morning, label: quick.isAfternoon ? tr("Daytime", "نهارًا") : tr("Morning", "صباحًا"), Icon: Sun },
                         { key: "night", iso: quick.night, label: tr("Night", "مساءً"), Icon: Moon },
                       ] as const).filter((o) => o.iso).map(({ key, iso, label, Icon }) => {
                         const on = picks.length === 1 && picks[0] === iso;
