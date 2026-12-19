@@ -155,7 +155,10 @@ const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
             className="hidden rounded-full font-semibold hover:brightness-95 sm:inline-flex"
             style={{ backgroundColor: GOLD, color: "#111111" }}
           >
-            <a href="#trial">{tr("Book a trial", "احجز حصة تجريبية")}</a>
+            <a href="#start">{tr("Start classes", "ابدأ الحصص")}</a>
+          </Button>
+          <Button size="sm" variant="outline" asChild className="hidden rounded-full font-semibold lg:inline-flex">
+            <a href="#trial">{tr("Free trial", "حصة تجريبية مجانية")}</a>
           </Button>
         </div>
       </div>
@@ -288,7 +291,15 @@ const LearnHungarianPage = () => {
                     className="rounded-full font-semibold hover:brightness-95"
                     style={{ backgroundColor: GOLD, color: "#111111" }}
                   >
-                    <a href="#trial">{tr("Book a trial lesson", "احجز حصة تجريبية")}</a>
+                    <a href="#start">{tr("Start classes now", "ابدأ الحصص الآن")}</a>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    asChild
+                    className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+                  >
+                    <a href="#trial">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
                   </Button>
                   <Button
                     size="lg"
@@ -407,26 +418,27 @@ const LearnHungarianPage = () => {
             </ul>
 
             <div
-              className="mt-10 flex flex-col items-start gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+              className="mt-10 rounded-2xl p-6 sm:p-8"
               style={{ backgroundColor: DANUBE, color: "#FFFFFF" }}
             >
-              <div>
-                <p className="text-xl font-semibold" style={displayFont}>
-                  {tr("Ready to start with a real teacher?", "جاهز تبدأ مع معلمة حقيقية؟")}
-                </p>
-                <p className="mt-1 text-sm text-white/75">
-                  {tr(
-                    "Pick a time that suits you. In the trial you speak your first Hungarian and get your level.",
-                    "اختر الوقت المناسب لك. في الحصة التجريبية تتكلم أولى جملك بالمجرية وتعرف مستواك."
-                  )}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-4">
+              <p className="text-xl font-semibold" style={displayFont}>
+                {tr("Ready to start with a real teacher?", "جاهز تبدأ مع معلمة حقيقية؟")}
+              </p>
+              <p className="mt-1 text-sm text-white/75">
+                {tr(
+                  "Already know you want Hungarian? Start your classes now. Want to see what a lesson feels like first? Take a free trial.",
+                  "تعرف أنك تريد المجرية؟ ابدأ حصصك الآن. تريد أن تجرّب أولًا؟ احجز حصة تجريبية مجانية."
+                )}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
                 <Button asChild size="lg" className="font-bold" style={{ backgroundColor: GOLD, color: "#111111" }}>
-                  <a href="#trial">
-                    {tr("Book a trial lesson", "احجز حصة تجريبية")}
+                  <a href="#start">
+                    {tr("Start classes now", "ابدأ الحصص الآن")}
                     <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                   </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="border-white/70 bg-transparent font-semibold text-white hover:bg-white/10 hover:text-white">
+                  <a href="#trial">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
                 </Button>
                 <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}`} className="text-sm font-semibold text-white/85 underline hover:text-white">
                   {tr("Compare all levels", "قارن بين كل المستويات")}
@@ -467,6 +479,7 @@ const LearnHungarianPage = () => {
           ink={DANUBE}
           headingStyle={displayFont}
           trialHref="#trial"
+          startHref="#start"
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}
@@ -603,6 +616,36 @@ const LearnHungarianPage = () => {
           </div>
         </section>
 
+        {/* Start classes directly (19 Dec 2026, Re: most people want to start straight away,
+            so this is its own door, separate from the free trial below). Private lessons
+            go through the live calendar; each pick is still confirmed by Re. */}
+        <section className="py-20 border-b scroll-mt-24" id="start">
+          <div className="container mx-auto px-4 max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-center" style={{ ...displayFont, color: DANUBE }}>
+              {tr("Start your classes now", "ابدأ حصصك الآن")}
+            </h2>
+            <p className="text-foreground/70 text-center mt-2">
+              {tr(
+                "Pick your class times below. Reham confirms each one with you. Prices are in the pricing section above.",
+                "اختر مواعيد حصصك أدناه، وستؤكد لك ريهام كل موعد. الأسعار في قسم الأسعار أعلاه."
+              )}
+            </p>
+            <div className="mt-8 rounded-xl bg-background p-6 sm:p-8 border border-border">
+              <PrivateClassCalendar language="hungarian" accentColor={DANUBE} />
+              <p className="mt-6 text-center text-sm text-foreground/70">
+                {tr("Want a group class instead? ", "تفضّل حصة جماعية؟ ")}
+                <Link to="/contact?subject=Hungarian+group+class" className="font-semibold underline text-foreground">
+                  {tr("Message us", "راسلنا")}
+                </Link>
+              </p>
+              <p className="mt-3 text-center text-sm text-foreground/70">
+                {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
+                <a href="#trial" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Trial booking — the second and last use of the bridge rule. */}
         <section className="py-20 border-b scroll-mt-24" style={{ backgroundColor: CREAM }} id="trial">
           <div className="container mx-auto px-4 max-w-2xl">
@@ -610,7 +653,7 @@ const LearnHungarianPage = () => {
               <BridgeRule />
               <div className="bg-background px-6 pt-10 pb-2 sm:px-10">
                 <h2 className="text-2xl sm:text-3xl font-semibold text-center" style={{ ...displayFont, color: DANUBE }}>
-                  {tr("Book your free trial lesson", "احجز حصتك التجريبية المجانية")}
+                  {tr("Not sure yet? Try a free trial lesson", "لست متأكدًا بعد؟ جرّب حصة تجريبية مجانية")}
                 </h2>
                 <p className="text-foreground/70 text-center mt-2">
                   {tr(
@@ -630,7 +673,6 @@ const LearnHungarianPage = () => {
                   ar: "مرحبًا، أرغب في حجز حصة مجرية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
                 }}
               />
-              <PrivateClassCalendar language="hungarian" accentColor={DANUBE} className="mt-8" />
               {/* Free PDFs, built by books/qr/covers.py */}
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button asChild variant="outline" className="rounded-full">
@@ -687,7 +729,7 @@ const LearnHungarianPage = () => {
                 className="rounded-full font-semibold hover:brightness-95"
                 style={{ backgroundColor: GOLD, color: "#111111" }}
               >
-                <a href="#trial">{tr("Book a trial lesson", "احجز حصة تجريبية")}</a>
+                <a href="#start">{tr("Start classes now", "ابدأ الحصص الآن")}</a>
               </Button>
               <Button
                 size="lg"
@@ -757,8 +799,11 @@ const LearnHungarianPage = () => {
             <a href="#faq" className="text-white/70 hover:text-white">
               {tr("FAQ", "الأسئلة الشائعة")}
             </a>
+            <a href="#start" className="text-white/70 hover:text-white">
+              {tr("Start classes", "ابدأ الحصص")}
+            </a>
             <a href="#trial" className="text-white/70 hover:text-white">
-              {tr("Book a trial", "احجز حصة تجريبية")}
+              {tr("Free trial", "حصة تجريبية مجانية")}
             </a>
           </div>
           <div className="flex flex-col gap-2 text-xs">

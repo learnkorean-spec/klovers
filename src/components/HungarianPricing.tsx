@@ -56,9 +56,11 @@ interface Props {
   ink: string;
   headingStyle?: React.CSSProperties;
   trialHref?: string;
+  /** Where "Start classes now" goes (19 Dec 2026: most people want to start directly, trial is a separate path). */
+  startHref?: string;
 }
 
-const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "#trial" }: Props) => {
+const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "#trial", startHref = "#start" }: Props) => {
   const [country, setCountry] = useState(seedCountry);
   const [classType, setClassType] = useState<ClassType>("group");
   const isAr = tr("en", "ar") === "ar";
@@ -187,8 +189,11 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
                     </div>
                   </div>
                   <Button asChild className="w-full" variant={active ? "default" : "outline"}>
-                    <a href={trialHref}>{tr("Book a free trial lesson", "احجز حصة تجريبية مجانية")}</a>
+                    <a href={startHref}>{tr("Start classes now", "ابدأ الحصص الآن")}</a>
                   </Button>
+                  <a href={trialHref} className="mt-3 block text-center text-sm font-semibold underline text-foreground/70 hover:text-foreground">
+                    {tr("Or try a free trial lesson first", "أو جرّب حصة تجريبية مجانية أولًا")}
+                  </a>
                 </CardContent>
               </Card>
             );
