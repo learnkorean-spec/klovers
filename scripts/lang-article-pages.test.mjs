@@ -3,6 +3,7 @@
  * not the generic SPA shell ("Klovers" / "Klovers." / empty body).
  */
 import { describe, it, expect } from "vitest";
+import { articleLead } from "./lib/article-lead.mjs";
 import {
   LANG_BRANDS,
   buildLangArticleRoutes,
@@ -187,5 +188,24 @@ describe("Arabic Buda index has text of its own", () => {
     expect(buildIndexBody(buda, [article(1)], "en")).not.toContain(buda.hubNoteAr);
     expect(buildIndexBody(voca, [article(1)], "ar")).not.toContain(buda.hubNoteAr);
     expect(readFileSync("src/pages/LangArticlesPages.tsx", "utf8")).toContain(buda.hubNoteAr);
+  });
+});
+
+describe("Arabic Buda index shows a lead from each article", () => {
+  const buda = LANG_BRANDS.find((b) => b.key === "buda");
+  const voca = LANG_BRANDS.find((b) => b.key === "voca");
+  const long = { slug: "x", title: "t", description: "d", sections: [{ paragraphs: [("كلمة ").repeat(80)] }] };
+  it("cuts at a word boundary and adds an ellipsis only when it cut", () => {
+    const lead = articleLead(long);
+    expect(lead.length).toBeLessThanOrEqual(172);
+    expect(lead.endsWith("…")).toBe(true);
+    expect(articleLead({ sections: [{ paragraphs: ["قصيرة"] }] })).toBe("قصيرة");
+    expect(articleLead({})).toBe("");
+  });
+  it("prints the lead on the Arabic Buda hub only", () => {
+    const lead = articleLead(long);
+    expect(buildIndexBody(buda, [long], "ar")).toContain(lead);
+    expect(buildIndexBody(buda, [long], "en")).not.toContain(lead);
+    expect(buildIndexBody(voca, [long], "ar")).not.toContain(lead);
   });
 });
