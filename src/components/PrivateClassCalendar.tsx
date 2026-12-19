@@ -97,17 +97,22 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
     return map;
   }, [times, tz]);
 
-  /** Soonest free morning (06 to 12) and soonest free night (18 to 24) in the visitor's time zone. */
+  /**
+   * The two weekly slots Re opened (19 Dec 2026): Wednesday 11:00 Cairo (morning) and
+   * Tuesday 18:00 Cairo (evening). Each card is the next such hour that is still free
+   * in her calendar, shown in the visitor's own time zone.
+   */
   const quick = useMemo(() => {
-    const hourOf = (d: Date) =>
-      Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(d));
+    const cairoParts = (d: Date) => {
+      const f = new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short", hour: "numeric", hourCycle: "h23", minute: "numeric" }).formatToParts(d);
+      const get = (t: string) => f.find((x) => x.type === t)?.value ?? "";
+      return { wd: get("weekday"), h: Number(get("hour")), m: Number(get("minute")) };
+    };
     const sorted = [...(times ?? [])].sort((a, b) => a.getTime() - b.getTime());
-    const morning = sorted.find((t) => hourOf(t) >= 6 && hourOf(t) < 12);
-    // No free morning in this time zone: offer the soonest daytime hour instead, so there are still two choices.
-    const afternoon = morning ? undefined : sorted.find((t) => hourOf(t) >= 12 && hourOf(t) < 18);
-    const night = sorted.find((t) => hourOf(t) >= 18);
-    return { morning: (morning ?? afternoon)?.toISOString(), isAfternoon: !morning && !!afternoon, night: night?.toISOString() };
-  }, [times, tz]);
+    const find = (wd: string, h: number) =>
+      sorted.find((t) => { const c = cairoParts(t); return c.wd === wd && c.h === h && c.m === 0; })?.toISOString();
+    return { morning: find("Wed", 11), night: find("Tue", 18) };
+  }, [times]);
 
   // Start on the first month that has a free day.
   useEffect(() => {
@@ -279,8 +284,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
                   <div className="space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
                       {([
-                        { key: "morning", iso: quick.morning, label: quick.isAfternoon ? tr("Daytime", "نهارًا") : tr("Morning", "صباحًا"), Icon: Sun },
-                        { key: "night", iso: quick.night, label: tr("Night", "مساءً"), Icon: Moon },
+                        { key: "morning", iso: quick.morning, label: tr("Morning", "صباحًا"), Icon: Sun },
+                        { key: "night", iso: quick.night, label: tr("Evening", "مساءً"), Icon: Moon },
                       ] as const).filter((o) => o.iso).map(({ key, iso, label, Icon }) => {
                         const on = picks.length === 1 && picks[0] === iso;
                         return (
@@ -296,6 +301,10 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
                             <span>
                               <span className="block text-sm font-bold">{label}</span>
                               <span className="block text-sm">{dateLabel(iso as string)}, {timeLabel(iso as string)}</span>
+                              <span className="block text-xs opacity-75">
+                                {tr("Cairo time: ", "بتوقيت القاهرة: ")}
+                                {new Date(iso as string).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" })}
+                              </span>
                             </span>
                           </button>
                         );
