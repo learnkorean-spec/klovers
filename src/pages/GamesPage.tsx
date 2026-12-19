@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import GameWorldsHub from "@/components/games/GameWorldsHub";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import GamesLeaderboard from "@/components/games/GamesLeaderboard";
+import { PostGameFreeClassOffer, NudgeFreeClassLink } from "@/components/games/PostGameFreeClassOffer";
 // Cluby follows the egg (story canon): he appears only once the dashboard
 // has marked him awake, and never for guests. Before that, the clover egg.
 import { isClubyAwake } from "@/lib/clubyAwake";
@@ -162,6 +163,7 @@ const GamesPage = () => {
   // logged-in player or a repeat guest ever sees. See the GameEventType note
   // in leadTracking.ts for the data that motivated this.
   const [showCompletionCta, setShowCompletionCta] = useState(false);
+  const [completionCount, setCompletionCount] = useState(0);
   // The last finished round, kept only so the completion modal can pick which
   // character to lead with. Not persisted and not read anywhere else.
   const [lastResult, setLastResult] = useState<{ score: number; total: number } | null>(null);
@@ -294,6 +296,9 @@ const GamesPage = () => {
     });
 
     setLastResult({ score, total: totalRounds });
+    // New key per completion, so each finished game gets its own
+    // post_game_cta_viewed and its own scroll to the offer.
+    setCompletionCount((n) => n + 1);
     // See the state declaration above: unconditional, every completion.
     setShowCompletionCta(true);
 
@@ -615,29 +620,14 @@ const GamesPage = () => {
               world content, so it sits outside the story-canon review this
               repo requires for reward/celebration surfaces. */}
           {showCompletionCta && lastResult && (
-            <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-border bg-muted/40 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-foreground text-center sm:text-start">
-                {isAr
-                  ? "عايز تتعلم أكتر؟ جرّب حصة مجانية مع معلمة حقيقية."
-                  : isId ? "Mau belajar lebih banyak? Coba kelas gratis bersama guru sungguhan." : "Want to learn more? Try a free class with a real teacher."}
-              </p>
-              <div className="flex items-center gap-2 shrink-0">
-                <Button
-                  asChild
-                  size="sm"
-                  onClick={() => void logGameEvent({ source_type: "post_game_cta_clicked", cta_label: activeGame })}
-                >
-                  <Link to="/free-trial">{isAr ? "حجز مجانًا" : isId ? "Pesan Kelas Gratis" : "Book Free Class"}</Link>
-                </Button>
-                <button
-                  onClick={() => setShowCompletionCta(false)}
-                  aria-label={isAr ? "إغلاق" : isId ? "Tutup" : "Dismiss"}
-                  className="p-1.5 rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <X className="h-4 w-4 text-muted-foreground" />
-                </button>
-              </div>
-            </div>
+            <PostGameFreeClassOffer
+              key={completionCount}
+              gameId={activeGame}
+              isAr={isAr}
+              isId={isId}
+              canScroll={!showSignupNudge}
+              onDismiss={() => setShowCompletionCta(false)}
+            />
           )}
         </div>
 
@@ -762,6 +752,11 @@ const GamesPage = () => {
                   {isAr ? "إنشاء حساب مجاني" : isId ? "Daftar Gratis" : "Sign Up Free"}
                 </a>
               </Button>
+              {/* Right under Sign Up, not at the bottom: on a phone the
+                  cookie bar covers the bottom of this modal on a first visit,
+                  and before 20 Dec the modal had no way to the free class at
+                  all, so it hid the banner under the game from every guest. */}
+              <NudgeFreeClassLink gameId={activeGame} isAr={isAr} isId={isId} />
               <Button variant="outline" className="w-full" asChild>
                 <a
                   href={`/login?redirect=${encodeURIComponent(window.location.pathname)}`}

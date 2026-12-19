@@ -59,7 +59,12 @@ export type GameEventType =
   // was ever offered.
   | "signup_nudge_shown"
   | "signup_nudge_clicked"
-  | "post_game_cta_clicked";
+  | "post_game_cta_clicked"
+  // 20 Dec 2026: the end-of-game free-class banner actually entered the
+  // viewport (60% visible), once per completion. Before this, "views" could
+  // only be assumed equal to completions, and on desktop the banner sat
+  // below the fold. metadata.placement on clicks says banner or signup_nudge.
+  | "post_game_cta_viewed";
 
 /**
  * Automatic engagement signals — things that happen TO a visitor rather than
