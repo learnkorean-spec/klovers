@@ -27,6 +27,7 @@ import { VOCA_ARTICLES_EN } from "@/content/vocaArticlesEn";
 import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
 import { MAKTUB_ARTICLES } from "@/content/maktubArticles";
 import { MAKTUB_ARTICLES_EN } from "@/content/maktubArticlesEn";
+import { articleLead } from "../../scripts/lib/article-lead.mjs";
 import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
 interface Brand {
@@ -212,7 +213,11 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                   />
                 )}
                 <h2 className="text-lg font-bold leading-snug" style={{ color: brand.ink }}>{text(a).title}</h2>
-                <p className="mt-2 flex-1 text-sm text-foreground/70 leading-relaxed">{text(a).description}</p>
+                <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{text(a).description}</p>
+                {isAr && brand.hubNoteAr && (
+                  <p className="mt-2 flex-1 text-sm text-foreground/60 leading-relaxed">{articleLead(a)}</p>
+                )}
+                {!(isAr && brand.hubNoteAr) && <span className="flex-1" />}
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground/60">
                   <Clock className="h-3.5 w-3.5" /> {tr(`${a.minutes} min read`, readAr(a.minutes))}
                 </span>

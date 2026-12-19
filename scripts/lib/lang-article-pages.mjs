@@ -30,6 +30,7 @@
  * cannot be imported from a test, so the logic lives here (same reason as
  * related-posts.mjs).
  */
+import { articleLead } from "./article-lead.mjs";
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
@@ -138,7 +139,9 @@ export function buildIndexBody(brand, articles, lang = "ar") {
     .map(
       (a) =>
         `<li><a href="${escAttr(L(`${brand.path}/articles/${a.slug}`))}"><h2>${esc(a.title)}</h2></a>` +
-        `<p>${esc(a.description)}</p></li>`
+        `<p>${esc(a.description)}</p>` +
+        (lang === "ar" && brand.hubNoteAr ? `<p>${esc(articleLead(a))}</p>` : "") +
+        `</li>`
     )
     .join("");
   return (
