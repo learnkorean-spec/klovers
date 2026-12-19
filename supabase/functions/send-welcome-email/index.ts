@@ -37,6 +37,7 @@ import {
   FUNCTION_BASE, brandWrapper, brandButton, unsubscribeFooter,
 } from "../send-confirmation-email/templates/common.ts";
 import { buildNudge, NUDGE_TEMPLATES, trialBlock, type NextTrial, type NudgeStep } from "./trialNudges.ts";
+import { buildSisterWelcome, sisterSiteOf, type SisterSite } from "./sisterSites.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -199,6 +200,25 @@ Deno.serve(async (req) => {
     };
     const nextTrial = { ar: await nextTrialFor("arabic"), en: await nextTrialFor("english") };
 
+    // Which site each account signed up on: /signup keeps the answer in
+    // user_metadata.learning_language (src/lib/learning.ts). Hungarian (Buda),
+    // Arabic (maktub) and English get their own welcome and none of the Korean
+    // free-trial reminders below. A failed lookup only means everyone gets the
+    // Korean email, exactly as before this existed.
+    const sisterOf = new Map<string, SisterSite>();
+    for (let page = 1; page <= 20; page++) {
+      const { data: list, error: listErr } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+      if (listErr) {
+        console.error("listUsers failed, learning_language unknown this run:", listErr.message);
+        break;
+      }
+      for (const u of list.users) {
+        const site = sisterSiteOf(u.user_metadata?.learning_language);
+        if (site) sisterOf.set(u.id, site);
+      }
+      if (list.users.length < 1000) break;
+    }
+
     if (testRun) {
       const { data: adminRows, error: adminErr } = await supabase
         .from("user_roles").select("user_id").eq("role", "admin").limit(1);
@@ -274,9 +294,13 @@ Deno.serve(async (req) => {
       }
 
       const lang: "ar" | "en" = profile.language === "en" ? "en" : "ar";
-      const { subject, html, unsubUrl } = buildEmail(
-        profile.name ?? "", lang, profile.unsubscribe_token ?? undefined, nextTrial[lang],
-      );
+      const site = sisterOf.get(profile.user_id);
+      const { subject, html, unsubUrl } = site
+        ? {
+          ...buildSisterWelcome(site, profile.name ?? "", lang === "ar", profile.unsubscribe_token ?? undefined),
+          unsubUrl: unsubscribeUrl(profile.unsubscribe_token ?? undefined, lang === "ar"),
+        }
+        : buildEmail(profile.name ?? "", lang, profile.unsubscribe_token ?? undefined, nextTrial[lang]);
 
       if (dryRun) { sent++; continue; }
 
@@ -299,7 +323,7 @@ Deno.serve(async (req) => {
         }
 
         sent++;
-        console.log(`Sent welcome email to user ${profile.user_id} (${lang})`);
+        console.log(`Sent welcome email to user ${profile.user_id} (${lang}, ${site ?? "korean"})`);
 
         // Stay within Resend rate limits, same as send-name-collection-email.
         await new Promise((r) => setTimeout(r, 1000));
@@ -371,6 +395,8 @@ Deno.serve(async (req) => {
         if (budget <= 0) break;
         const email = lower(c.email);
         if (hasTrial.has(email) || hasEnrolment.has(c.user_id)) continue;
+        // These reminders are about the Korean free class.
+        if (sisterOf.has(c.user_id)) continue;
         if (privateEmails.has(email) || privateIds.has(c.user_id) || adminIds.has(c.user_id)) continue;
 
         const first = sentAt.get(`${NUDGE_TEMPLATES[0]}|${email}`);

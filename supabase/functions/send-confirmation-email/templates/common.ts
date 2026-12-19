@@ -192,7 +192,7 @@ export function brandMark(size = 64): string {
  * The tagline is #9a9a9a, not #b8b8b8: on black that is a deliberate step
  * back so the wordmark leads. Both clear 4.5:1 against #000.
  */
-export function brandWrapper(content: string, isRtl: boolean) {
+export function brandWrapper(content: string, isRtl: boolean, subtitle = "Korean Language Academy") {
   const dir = isRtl ? 'direction: rtl; text-align: right;' : '';
   return `
   <div translate="no" class="notranslate" style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 14px; overflow: hidden;">
@@ -206,7 +206,7 @@ export function brandWrapper(content: string, isRtl: boolean) {
           <td width="12" style="width: 12px; font-size: 0; line-height: 0;">&nbsp;</td>
           <td align="left" valign="middle" style="text-align: left;">
             <div translate="no" class="notranslate" style="color: ${BRAND_YELLOW}; font-size: 23px; font-weight: 700; letter-spacing: 2.5px; line-height: 1.1;">KLOVERS</div>
-            <div style="color: #9a9a9a; font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; padding-top: 4px;">Korean Language Academy</div>
+            <div style="color: #9a9a9a; font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; padding-top: 4px;">${subtitle}</div>
           </td>
         </tr>
       </table>
