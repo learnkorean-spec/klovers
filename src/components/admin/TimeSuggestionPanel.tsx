@@ -1,0 +1,183 @@
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "@/hooks/use-toast";
+
+type Row = {
+  id: string; user_id: string | null; name: string; contact: string; source: string;
+  starts_at: string; duration_min: number; timezone: string; country: string;
+  note: string | null; status: "pending" | "confirmed" | "declined"; created_at: string;
+};
+
+const SOURCE_LABELS: Record<string, string> = {
+  personal_trial_hungarian: "Free trial: Hungarian",
+  personal_trial_arabic: "Free trial: Arabic",
+  personal_trial_english: "Free trial: English",
+  personal_trial_korean: "Free trial: Korean",
+  free_trial: "Free trial: Korean group",
+  enroll: "Enrolment",
+  my_schedule: "My schedule (student)",
+  change_class: "Change class (student)",
+  resubmit_schedule: "Resubmit schedule",
+  private_student: "Private student",
+};
+const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
+
+/** Personal trial classes are 45 minutes; other requests keep the stored length. */
+const lengthFor = (r: Pick<Row, "source" | "duration_min">) =>
+  r.source.startsWith("personal_trial_") ? 45 : r.duration_min;
+
+const fmt = (iso: string, tz: string, withDate = true) =>
+  new Date(iso).toLocaleString("en-GB", {
+    timeZone: tz, ...(withDate ? { weekday: "short", day: "numeric", month: "short" } : {}),
+    hour: "2-digit", minute: "2-digit", hour12: false,
+  });
+
+const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+
+/**
+ * A student suggested a class time from the free hours. Shows everything needed
+ * to decide: who, from where, the time in every zone that matters, whether it is
+ * still free, and other waiting requests for the same language at about the same
+ * time so they can be confirmed together as one group (same idea as the Klovers
+ * group matcher, without needing a new database function).
+ */
+export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone: () => void }) => {
+  const [row, setRow] = useState<Row | null>(null);
+  const [others, setOthers] = useState<Row[]>([]);
+  const [stillFree, setStillFree] = useState<boolean | null>(null);
+  const [linked, setLinked] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!id) return;
+    let live = true;
+    void (async () => {
+      const { data, error } = await (supabase as any).from("time_suggestions").select("*").eq("id", id).maybeSingle();
+      if (error) console.error("time suggestion:", error.message);
+      if (!live || !data) return;
+      setRow(data as Row);
+      const r = data as Row;
+
+      // Other waiting requests of the same kind, within an hour of this one.
+      const t = new Date(r.starts_at).getTime();
+      const { data: near } = await (supabase as any).from("time_suggestions").select("*")
+        .eq("status", "pending").eq("source", r.source).neq("id", r.id)
+        .gte("starts_at", new Date(t - 3_600_000).toISOString())
+        .lte("starts_at", new Date(t + 3_600_000).toISOString());
+      if (live) setOthers((near ?? []) as Row[]);
+
+      // Still free in Re's calendar and on the site?
+      const { data: free } = await (supabase as any).rpc("get_free_times");
+      if (live && Array.isArray(free)) {
+        setStillFree(free.some((f: string) => new Date(f).getTime() === t));
+      }
+
+      // Is this person already a student of hers?
+      if (r.contact.includes("@")) {
+        const { data: st } = await (supabase as any).from("teacher_students").select("full_name, subject")
+          .ilike("email", r.contact.trim()).limit(1);
+        if (live && st?.[0]) setLinked(`${st[0].full_name}${st[0].subject ? ` (${st[0].subject})` : ""}`);
+      }
+    })();
+    return () => { live = false; };
+  }, [id]);
+
+  const group = useMemo(() => (row ? [row, ...others] : []), [row, others]);
+
+  const resolve = async (ids: string[], confirm: boolean) => {
+    setBusy(true);
+    let last = "";
+    for (const one of ids) {
+      const { data, error } = await (supabase as any).rpc("admin_resolve_time_suggestion", { _id: one, _confirm: confirm });
+      if (error) {
+        setBusy(false);
+        toast({ title: "Couldn't update the request", description: error.message, variant: "destructive" });
+        return;
+      }
+      last = data;
+      if (one === row?.id) setRow((r) => (r ? { ...r, status: data } : r));
+    }
+    setBusy(false);
+    if (ids.length > 1) setOthers([]);
+    if (last) onDone();
+  };
+
+  if (!row) return null;
+  const len = lengthFor(row);
+  const start = new Date(row.starts_at);
+  const when = start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const reply = `Hi ${row.name}, your class time is confirmed: ${when} (${row.timezone}), ${len} minutes.`;
+  const isEmail = row.contact.includes("@");
+  const contactHref = isEmail
+    ? `mailto:${row.contact}?subject=${encodeURIComponent("Your class time")}&body=${encodeURIComponent(reply)}`
+    : `https://wa.me/${row.contact.replace(/\D/g, "")}?text=${encodeURIComponent(reply)}`;
+  const calendarHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Klovers class: ${row.name}`)}&dates=${stamp(start)}/${stamp(new Date(start.getTime() + len * 60_000))}`;
+
+  const line = "flex justify-between gap-3 border-b border-border/40 py-1 last:border-0";
+  return (
+    <div className="mt-2 space-y-3 rounded-md border bg-muted/30 p-3 text-xs">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold">{row.name}</span>
+        <Badge variant="secondary">{sourceLabel(row.source)}</Badge>
+        {row.user_id ? <Badge variant="outline">Signed in on the site</Badge> : <Badge variant="outline">Guest</Badge>}
+        {linked && <Badge variant="outline">Already your student: {linked}</Badge>}
+      </div>
+
+      <div>
+        <div className={line}><span className="text-muted-foreground">Contact</span><span dir="ltr">{row.contact}</span></div>
+        <div className={line}><span className="text-muted-foreground">Country</span><span>{row.country || "Not given"} · {row.timezone.replace(/_/g, " ")}</span></div>
+        <div className={line}><span className="text-muted-foreground">Their time</span><strong>{fmt(row.starts_at, row.timezone)}</strong></div>
+        <div className={line}><span className="text-muted-foreground">Cairo</span><span>{fmt(row.starts_at, "Africa/Cairo")}</span></div>
+        <div className={line}><span className="text-muted-foreground">You (Singapore)</span><strong>{fmt(row.starts_at, "Asia/Singapore")}</strong></div>
+        <div className={line}><span className="text-muted-foreground">Length</span><span>{len} minutes</span></div>
+        <div className={line}><span className="text-muted-foreground">Sent</span><span>{fmt(row.created_at, "Asia/Singapore")}</span></div>
+        {row.note && <div className={line}><span className="text-muted-foreground">Their note</span><span className="text-end">{row.note}</span></div>}
+      </div>
+
+      {row.status === "pending" && stillFree === false && (
+        <p className="rounded bg-destructive/10 p-2 font-medium text-destructive">
+          This time is no longer free: it now clashes with your calendar, a class or a trial on the site. Confirming it would double book you.
+        </p>
+      )}
+      {row.status === "pending" && stillFree === true && (
+        <p className="text-primary">Still free in your calendar and on the site.</p>
+      )}
+
+      {row.status === "pending" && others.length > 0 && (
+        <div className="space-y-2 rounded border border-primary/40 bg-background p-2">
+          <p className="font-medium">
+            {others.length} more waiting for {sourceLabel(row.source)} within an hour of this time. They can start as one group.
+          </p>
+          <ul className="space-y-1">
+            {others.map((o) => (
+              <li key={o.id} className="flex justify-between gap-3">
+                <span>{o.name} <span dir="ltr" className="text-muted-foreground">{o.contact}</span></span>
+                <span>{fmt(o.starts_at, "Asia/Singapore")} SG</span>
+              </li>
+            ))}
+          </ul>
+          <Button size="sm" disabled={busy || stillFree === false} onClick={() => resolve(group.map((g) => g.id), true)}>
+            Confirm all {group.length} together
+          </Button>
+        </div>
+      )}
+
+      {row.status === "pending" ? (
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" disabled={busy} onClick={() => resolve([row.id], true)}>Confirm time</Button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => resolve([row.id], false)}>Decline</Button>
+        </div>
+      ) : row.status === "confirmed" ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-medium text-primary">Confirmed</span>
+          <Button size="sm" variant="outline" asChild><a href={calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
+          <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
+        </div>
+      ) : (
+        <p className="font-medium">Declined</p>
+      )}
+    </div>
+  );
+};

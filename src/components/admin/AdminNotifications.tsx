@@ -24,6 +24,7 @@ import {
   BadgeCheck,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { TimeSuggestionPanel } from "@/components/admin/TimeSuggestionPanel";
 import { ReceiptModal } from "@/components/admin/dialogs/ReceiptModal";
 import {
   AlertDialog,
@@ -322,65 +323,6 @@ const SlotFullPanel = ({ notification, onGroupCreated }: SlotFullPanelProps) => 
             </div>
           )}
         </div>
-      )}
-    </div>
-  );
-};
-
-/** A student suggested a class time from the free hours: confirm or decline. */
-const TimeSuggestionPanel = ({ notification, onDone }: { notification: Notification; onDone: () => void }) => {
-  const [row, setRow] = useState<any>(null);
-  const [busy, setBusy] = useState(false);
-  const id = notification.related_user_id;
-
-  useEffect(() => {
-    if (!id) return;
-    void (supabase as any).from("time_suggestions").select("*").eq("id", id).maybeSingle()
-      .then(({ data, error }: any) => {
-        if (error) console.error("time suggestion:", error.message);
-        setRow(data);
-      });
-  }, [id]);
-
-  const resolve = async (confirm: boolean) => {
-    setBusy(true);
-    const { data, error } = await (supabase as any).rpc("admin_resolve_time_suggestion", { _id: id, _confirm: confirm });
-    setBusy(false);
-    if (error) {
-      toast({ title: "Couldn't update the request", description: error.message, variant: "destructive" });
-      return;
-    }
-    setRow((r: any) => ({ ...r, status: data }));
-    onDone();
-  };
-
-  if (!row) return null;
-  const start = new Date(row.starts_at);
-  const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
-  const when = start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  const reply = `Hi ${row.name}, your class time is confirmed: ${when} (${row.timezone}).`;
-  const isEmail = String(row.contact).includes("@");
-  const contactHref = isEmail
-    ? `mailto:${row.contact}?subject=${encodeURIComponent("Your class time")}&body=${encodeURIComponent(reply)}`
-    : `https://wa.me/${String(row.contact).replace(/\D/g, "")}?text=${encodeURIComponent(reply)}`;
-  const calendarHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Klovers class: ${row.name}`)}&dates=${stamp(start)}/${stamp(new Date(start.getTime() + row.duration_min * 60_000))}`;
-
-  return (
-    <div className="mt-2 space-y-2 text-xs">
-      <p className="text-muted-foreground">Contact: <span dir="ltr">{row.contact}</span> · from {row.source}{row.note ? ` · ${row.note}` : ""}</p>
-      {row.status === "pending" ? (
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" disabled={busy} onClick={() => resolve(true)}>Confirm time</Button>
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => resolve(false)}>Decline</Button>
-        </div>
-      ) : row.status === "confirmed" ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-primary">Confirmed</span>
-          <Button size="sm" variant="outline" asChild><a href={calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
-          <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
-        </div>
-      ) : (
-        <p className="font-medium">Declined</p>
       )}
     </div>
   );
@@ -1217,7 +1159,7 @@ const AdminNotifications = () => {
                     )}
 
                     {n.type === "time_suggestion" && (
-                      <TimeSuggestionPanel notification={n} onDone={() => { if (!n.read) markRead(n.id); }} />
+                      <TimeSuggestionPanel id={n.related_user_id} onDone={() => { if (!n.read) markRead(n.id); }} />
                     )}
 
                     {n.type === "class_change_request" && (
