@@ -163,18 +163,28 @@ const SuggestTime = ({ source, className }: Props) => {
                       {[...days].map(([k, d]) => <option key={k} value={k}>{d.label}</option>)}
                     </select>
                   </div>
-                  {days.get(day) && (
-                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                      {days.get(day)!.times.map((t) => {
-                        const iso = t.toISOString();
-                        return (
-                          <Button key={iso} type="button" variant={picked === iso ? "default" : "outline"} aria-pressed={picked === iso} className="min-h-11" onClick={() => setPicked(iso)}>
-                            {t.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: tz })}
-                          </Button>
-                        );
-                      })}
-                    </div>
-                  )}
+                  <div className="space-y-1">
+                    <Label htmlFor="st-time">{tr("Time", "الوقت", "Jam")}</Label>
+                    <select
+                      id="st-time"
+                      className={field}
+                      dir="ltr"
+                      value={picked}
+                      disabled={!days.get(day)}
+                      onChange={(e) => setPicked(e.target.value)}
+                    >
+                      <option value="">
+                        {days.get(day)
+                          ? tr("Choose a time", "اختيار الوقت", "Pilih jam")
+                          : tr("Choose a day first", "اختيار اليوم أولًا", "Pilih hari dulu")}
+                      </option>
+                      {(days.get(day)?.times ?? []).map((t) => (
+                        <option key={t.toISOString()} value={t.toISOString()}>
+                          {t.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: tz })}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                   {picked && (
                     <div className="space-y-3">
                       <div className="space-y-1">
