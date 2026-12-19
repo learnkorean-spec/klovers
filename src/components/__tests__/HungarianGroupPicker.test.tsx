@@ -11,8 +11,14 @@ const rpc = vi.fn(async (name: string, args?: any) => {
   if (name === "get_free_times") return { data: [], error: null };
   return { data: "abc123code", error: null };
 });
+let session: any = null;
+const profile = { name: "Reham", email: "reham@example.com", phone: "+201000000000", country: "Egypt" };
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { rpc: (n: string, a?: any) => rpc(n, a), auth: { getSession: async () => ({ data: { session: null } }) } },
+  supabase: {
+    rpc: (n: string, a?: any) => rpc(n, a),
+    auth: { getSession: async () => ({ data: { session } }) },
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: profile }) }) }) }),
+  },
 }));
 vi.mock("@/contexts/LanguageContext", () => ({ useLanguage: () => ({ language: "en" }) }));
 
@@ -38,6 +44,22 @@ describe("HungarianGroupPicker", () => {
     await waitFor(() => expect(screen.getByText(/Only 1 more needed to start/)).toBeTruthy());
     fireEvent.click(screen.getByRole("button", { name: /suggest a time/i }));
     await waitFor(() => expect(screen.getByText(/becomes a new weekly group class/)).toBeTruthy());
+  });
+
+  it("does not ask a signed-in student for name, contact or country again", async () => {
+    session = { user: { id: "u1", email: "reham@example.com", user_metadata: {} } };
+    overview = CORE;
+    rpc.mockClear();
+    render(<HungarianGroupPicker tr={tr} accentColor="#003" />);
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "Save my seat" }).length).toBeGreaterThan(0));
+    fireEvent.click(screen.getAllByRole("button", { name: "Save my seat" })[0]);
+    await waitFor(() => expect(screen.getByText(/Booking as Reham/)).toBeTruthy());
+    expect(screen.queryByLabelText("Name")).toBeNull();
+    const btns = screen.getAllByRole("button", { name: "Save my seat" });
+    fireEvent.click(btns[btns.length - 1]);
+    await waitFor(() => expect(screen.getByRole("link", { name: /Open Telegram/ })).toBeTruthy());
+    expect(rpc.mock.calls.find((c) => c[0] === "hu_reserve_seat")![1]).toMatchObject({ _name: "Reham", _contact: "+201000000000", _country: "Egypt" });
+    session = null;
   });
 
   it("hides 'suggest a time' while a student-suggested class is forming and shows it as a third class", async () => {

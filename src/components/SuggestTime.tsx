@@ -57,6 +57,8 @@ const SuggestTime = ({ source, className, description }: Props) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  /** Signed in with a name and contact on file: show them instead of asking again. */
+  const [known, setKnown] = useState(false);
 
   const regionNames = useMemo(() => new Intl.DisplayNames([locale], { type: "region" }), [locale]);
   const zones = useMemo<string[]>(() => {
@@ -75,10 +77,15 @@ const SuggestTime = ({ source, className, description }: Props) => {
     setSent(false);
     setError("");
     void load();
-    void supabase.auth.getSession().then(({ data: { session } }) => {
+    void supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return;
-      setName((n) => n || session.user.user_metadata?.name || "");
-      setContact((c) => c || session.user.email || "");
+      const { data: p } = await (supabase as any).from("profiles").select("name, email, phone")
+        .eq("user_id", session.user.id).maybeSingle();
+      const n = (p?.name || session.user.user_metadata?.name || "").trim();
+      const c = (p?.phone || p?.email || session.user.email || "").trim();
+      setName((x) => x || n);
+      setContact((x) => x || c);
+      if (n.length >= 2 && c.length >= 5) setKnown(true);
     });
   }, [open]);
 
@@ -215,6 +222,16 @@ const SuggestTime = ({ source, className, description }: Props) => {
                   </div>
                   {picked && (
                     <div className="space-y-3">
+                      {known ? (
+                        <div className="flex items-center justify-between gap-3 rounded-md border border-input bg-muted/40 p-3 text-sm">
+                          <div>
+                            <p className="font-medium">{tr("Sending as", "الإرسال باسم", "Dikirim sebagai")} {name}</p>
+                            <p className="text-xs text-muted-foreground" dir="ltr">{contact}</p>
+                          </div>
+                          <button type="button" className="text-xs underline" onClick={() => setKnown(false)}>{tr("Change", "تعديل", "Ubah")}</button>
+                        </div>
+                      ) : (
+                        <>
                       <div className="space-y-1">
                         <Label htmlFor="st-name">{tr("Your name", "الاسم", "Namamu")}</Label>
                         <Input id="st-name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -223,6 +240,8 @@ const SuggestTime = ({ source, className, description }: Props) => {
                         <Label htmlFor="st-contact">{tr("Email or WhatsApp number", "البريد الإلكتروني أو رقم واتساب", "Email atau nomor WhatsApp")}</Label>
                         <Input id="st-contact" dir="ltr" value={contact} onChange={(e) => setContact(e.target.value)} />
                       </div>
+                        </>
+                      )}
                       <div className="space-y-1">
                         <Label htmlFor="st-note">{tr("Note (optional)", "ملاحظة (اختياري)", "Catatan (opsional)")}</Label>
                         <Textarea id="st-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />

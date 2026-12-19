@@ -90,6 +90,24 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; }
   }, []);
 
+  // Signed-in students are not asked again for what the site already knows.
+  const [me, setMe] = useState<{ name: string; contact: string } | null>(null);
+  const [editMe, setEditMe] = useState(false);
+  useEffect(() => {
+    void supabase.auth.getSession().then(async ({ data }) => {
+      const user = data?.session?.user;
+      if (!user) return;
+      const { data: p } = await (supabase as any).from("profiles").select("name, email, phone, country")
+        .eq("user_id", user.id).maybeSingle();
+      const n = (p?.name || user.user_metadata?.name || user.user_metadata?.full_name || "").trim();
+      const c = (p?.phone || p?.email || user.email || "").trim();
+      if (n) setName(n);
+      if (c) setContact(c);
+      if (p?.country && COUNTRIES.includes(p.country)) setCountry(p.country);
+      if (n.length >= 2 && c.length >= 5) setMe({ name: n, contact: c });
+    });
+  }, []);
+
   const load = () => {
     void (supabase as any).rpc("hu_group_overview").then(({ data }: any) => setSlots((data ?? []) as Slot[]));
   };
@@ -224,14 +242,26 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-3">
-                <div className="space-y-1">
-                  <Label htmlFor="hg-name">{tr("Name", "الاسم")}</Label>
-                  <Input id="hg-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="hg-contact">{tr("WhatsApp number or email", "رقم واتساب أو البريد")}</Label>
-                  <Input id="hg-contact" dir="ltr" value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} />
-                </div>
+                {me && !editMe ? (
+                  <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/40 p-3 text-sm">
+                    <div>
+                      <p className="font-medium">{tr("Booking as", "الحجز باسم")} {name}</p>
+                      <p className="text-xs text-foreground/60" dir="ltr">{contact}</p>
+                    </div>
+                    <button type="button" className="text-xs underline" onClick={() => setEditMe(true)}>{tr("Change", "تعديل")}</button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="space-y-1">
+                      <Label htmlFor="hg-name">{tr("Name", "الاسم")}</Label>
+                      <Input id="hg-name" autoComplete="name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+                    </div>
+                    <div className="space-y-1">
+                      <Label htmlFor="hg-contact">{tr("WhatsApp number or email", "رقم واتساب أو البريد")}</Label>
+                      <Input id="hg-contact" autoComplete="tel" dir="ltr" value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} />
+                    </div>
+                  </>
+                )}
                 <div className="space-y-1">
                   <Label htmlFor="hg-country">{tr("Country", "البلد")}</Label>
                   <select id="hg-country" value={country} onChange={(e) => setCountry(e.target.value)}
