@@ -10,7 +10,8 @@
 //   4. Go-live links  the class is live: each active seat gets the class link once.
 //   5. Paid note      Re confirmed a payment (or Stripe did) before the class is
 //                     live: the student is told once. Marker: pay_due_at is
-//                     cleared (a paid seat has no further use for it).
+//                     cleared and pay_requested_at filled (a paid seat has no
+//                     further use for either).
 //   0. Expire         a student-suggested class still short of min_to_run after
 //                     14 days (expires_at) closes; seats are freed and each
 //                     student is offered a regular class or private.
@@ -117,10 +118,13 @@ Deno.serve(async (req) => {
     }
 
     // 5. Payment confirmed while the class is still forming: tell the student once.
-    for (const seat of seats.filter((s) => s.status === "paid" && s.pay_due_at && s.chat_id)) {
+    // Not sent yet = pay_due_at still set (asked, then paid) or pay_requested_at
+    // empty (Re confirmed before the bot ever asked). Both are cleared/set after.
+    for (const seat of seats.filter((s) => s.status === "paid" && s.chat_id && (s.pay_due_at || !s.pay_requested_at))) {
       const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat));
       if (r.ok) {
-        await supabase.from("hu_group_seats").update({ pay_due_at: null }).eq("id", seat.id).eq("status", "paid");
+        await supabase.from("hu_group_seats").update({ pay_due_at: null, pay_requested_at: seat.pay_requested_at ?? new Date().toISOString() })
+          .eq("id", seat.id).eq("status", "paid");
         out.paid_notes++;
       } else out.errors.push(`paid note ${seat.id}: ${r.description}`);
     }

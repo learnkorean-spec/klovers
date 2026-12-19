@@ -44,7 +44,8 @@ export async function handleHuSeatStart(
   } else if (s.status === "paid") {
     await send(token, chatId, `أهلاً ${s.name} 👋 دفعك اتأكد ✅ وهبعتلك رابط الحصة هنا أول ما المجموعة تبدأ.`);
     // Same note the 15-minute job would send: mark it sent (pay_due_at cleared).
-    await supabase.from("hu_group_seats").update({ pay_due_at: null }).eq("id", s.id).eq("status", "paid");
+    await supabase.from("hu_group_seats").update({ pay_due_at: null, pay_requested_at: (s as { pay_requested_at?: string | null }).pay_requested_at ?? new Date().toISOString() })
+      .eq("id", s.id).eq("status", "paid");
   } else {
     await send(token, chatId, confirmText(s, sl, count ?? 1));
   }
