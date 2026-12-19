@@ -35,7 +35,31 @@ export function huPayUrl(seat: HuSeat): string {
 
 export function isEgypt(seat: HuSeat): boolean {
   const c = (seat.country ?? "").toLowerCase();
-  return /egypt|مصر/.test(c) || /egp/i.test(seat.price_label ?? "");
+  return /egypt|مصر|cairo/.test(c) || /egp/i.test(seat.price_label ?? "");
+}
+
+// Group USD price per tier, same numbers as HUNGARIAN_USD in
+// src/components/HungarianPricing.tsx and the same countries as tierCountries
+// in src/lib/stripePrices.ts (plus the English names Intl.DisplayNames gives
+// for UAE, Korea and Turkey, which the suggest-a-time form stores).
+const HU_GROUP_USD = { local: 32, regional: 40, global: 60 } as const;
+const HU_TIER_COUNTRIES: Record<keyof typeof HU_GROUP_USD, string[]> = {
+  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
+  regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey", "Türkiye"],
+  global: ["UAE", "United Arab Emirates", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "Korea", "China"],
+};
+
+/** USD group price for a seat outside Egypt, from its country first (the
+ * label is sent by the browser), then from its "$NN" label. null when neither
+ * is known: the bot then says Re will send the method, as before. */
+export function huUsdPrice(seat: Pick<HuSeat, "country" | "price_label">): number | null {
+  const c = (seat.country ?? "").trim().toLowerCase();
+  for (const [tier, list] of Object.entries(HU_TIER_COUNTRIES)) {
+    if (list.some((x) => x.toLowerCase() === c)) return HU_GROUP_USD[tier as keyof typeof HU_GROUP_USD];
+  }
+  const m = /\$\s*(\d+)/.exec(seat.price_label ?? "");
+  const usd = m ? Number(m[1]) : NaN;
+  return (Object.values(HU_GROUP_USD) as number[]).includes(usd) ? usd : null;
 }
 
 export function confirmText(seat: HuSeat, slot: HuSlot, taken: number): string {
@@ -45,16 +69,25 @@ export function confirmText(seat: HuSeat, slot: HuSlot, taken: number): string {
 }
 
 export function paymentText(seat: HuSeat, slot: HuSlot): string {
-  const price = seat.price_label ? `المبلغ: ${seat.price_label} (4 حصص في الشهر)\n` : "";
-  const how = isEgypt(seat)
+  const egypt = isEgypt(seat);
+  const usd = egypt ? null : huUsdPrice(seat);
+  const label = egypt ? seat.price_label : usd ? `$${usd}` : seat.price_label;
+  const price = label ? `المبلغ: ${label} (4 حصص في الشهر)\n` : "";
+  const how = egypt
     ? `ادفع على فودافون كاش أو فوري أو إنستا باي على الرقم:\n${HU_PAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
-    : `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`;
+    : usd
+    ? `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`
+    : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;
   return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot)}\n\n${price}${how}\n\n` +
     `عندك 48 ساعة، وبعدها المقعد بيتحرر لحد تاني.`;
 }
 
 export function reminderText(seat: HuSeat): string {
-  return `تذكير بسيط ${seat.name} 🙏\nباقي حوالي 24 ساعة على تحرير مقعدك في مجموعة المجرية. لو دفعت ابعت صورة التحويل هنا، ولو عندك أي مشكلة اكتبلي.`;
+  const card = !isEgypt(seat) && huUsdPrice(seat) !== null;
+  return `تذكير بسيط ${seat.name} 🙏\nباقي حوالي 24 ساعة على تحرير مقعدك في مجموعة المجرية. ` +
+    (card
+      ? `تقدر تدفع بالكارت من هنا:\n${huPayUrl(seat)}\nولو عندك أي مشكلة اكتبلي.`
+      : `لو دفعت ابعت صورة التحويل هنا، ولو عندك أي مشكلة اكتبلي.`);
 }
 
 export function releasedText(seat: HuSeat): string {

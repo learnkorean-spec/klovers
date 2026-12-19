@@ -5,8 +5,8 @@
 // paid (stripe-webhook, product_type "hu_group"). Egypt pays manually instead.
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { huUsdPrice, isEgypt } from "../_shared/huGroup.ts";
 
-const ALLOWED_USD = new Set([32, 40, 60]); // HUNGARIAN_USD group prices
 const SITE = "https://kloversegy.com";
 
 function page(msg: string, status = 400) {
@@ -20,13 +20,15 @@ Deno.serve(async (req) => {
 
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: seat } = await supabase.from("hu_group_seats")
-    .select("id, name, status, price_label, slot_id").eq("link_code", code).maybeSingle();
+    .select("id, name, status, country, price_label, slot_id").eq("link_code", code).maybeSingle();
   if (!seat) return page("Invalid link.", 404);
   if (seat.status === "paid" || seat.status === "active") return page("This seat is already paid. Thank you!", 200);
   if (seat.status !== "payment_due") return page("This seat is not open for payment right now. Please message us on Telegram.", 409);
 
-  const usd = Number(/\$\s*(\d+)/.exec(seat.price_label ?? "")?.[1]);
-  if (!ALLOWED_USD.has(usd)) return page("We could not work out your price. Please message us on Telegram.", 409);
+  if (isEgypt(seat as any)) return page("Egypt pays by Vodafone Cash, Fawry or InstaPay. Please check the Telegram message.", 409);
+  // Country first (a suggested-class seat has no label), label second.
+  const usd = huUsdPrice(seat);
+  if (!usd) return page("We could not work out your price. Please message us on Telegram.", 409);
 
   const { data: slot } = await supabase.from("hu_group_slots").select("name").eq("id", seat.slot_id).maybeSingle();
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2025-08-27.basil" });
