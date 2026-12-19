@@ -171,7 +171,10 @@ const VocaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
             className="hidden rounded-full font-semibold hover:brightness-95 sm:inline-flex"
             style={{ backgroundColor: SIGNAL, color: "#111111" }}
           >
-            <a href="#trial">{tr("Book a trial", "احجز حصة تجريبية")}</a>
+            <a href="#start">{tr("Start lessons", "ابدأ الدروس")}</a>
+          </Button>
+          <Button size="sm" variant="outline" asChild className="hidden rounded-full font-semibold md:inline-flex">
+            <a href="#trial">{tr("Free trial", "تجربة مجانية")}</a>
           </Button>
         </div>
       </div>
@@ -303,13 +306,21 @@ const LearnEnglishPage = () => {
                     className="rounded-full font-semibold hover:brightness-95"
                     style={{ backgroundColor: SIGNAL, color: "#111111" }}
                   >
-                    <a href="#trial">{tr("Book a trial lesson", "احجز حصة تجريبية")}</a>
+                    <a href="#start">{tr("Start lessons now", "ابدأ الدروس الآن")}</a>
                   </Button>
                   <Button
                     size="lg"
                     variant="outline"
                     asChild
                     className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+                  >
+                    <a href="#trial">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="ghost"
+                    asChild
+                    className="rounded-full font-semibold text-white hover:bg-white/10 hover:text-white"
                   >
                     <Link to="/contact?subject=English+lessons" className="flex items-center gap-2">
                       {tr("Message me about lessons", "راسلني بخصوص الدروس")}
@@ -404,6 +415,7 @@ const LearnEnglishPage = () => {
           signalText="#111111"
           headingStyle={displayFont}
           trialHref="#trial"
+          startHref="#start"
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}
@@ -523,6 +535,29 @@ const LearnEnglishPage = () => {
           </div>
         </section>
 
+        {/* Start now (19 Dec 2026): the direct path, separate from the free trial. No group courses
+            in English yet, so the private calendar is the way to start. */}
+        <section className="py-20 border-b scroll-mt-24" id="start">
+          <div className="container mx-auto px-4 max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-center" style={{ ...displayFont, color: INK }}>
+              {tr("Start your lessons now", "ابدأ دروسك الآن")}
+            </h2>
+            <p className="text-foreground/70 text-center mt-2">
+              {tr(
+                "Choose your lesson times from the calendar. Prices are in the pricing section above.",
+                "اختر مواعيد دروسك من التقويم. الأسعار في قسم الأسعار أعلاه.",
+              )}
+            </p>
+            <div className="mt-8">
+              <PrivateClassCalendar language="english" accentColor={INK} standalone />
+              <p className="mt-3 text-center text-sm text-foreground/70">
+                {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
+                <a href="#trial" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Trial booking — the second and last use of the airmail rule. */}
         <section className="py-20 border-b scroll-mt-24" style={{ backgroundColor: PAPER }} id="trial">
           <div className="container mx-auto px-4 max-w-2xl">
@@ -530,7 +565,7 @@ const LearnEnglishPage = () => {
               <AirmailRule />
               <div className="bg-background px-6 pt-10 pb-2 sm:px-10">
                 <h2 className="text-2xl sm:text-3xl font-semibold text-center" style={{ ...displayFont, color: INK }}>
-                  {tr("Book your free trial lesson", "احجز حصتك التجريبية المجانية")}
+                  {tr("Not sure yet? Try a free trial lesson", "لست متأكدًا بعد؟ جرّب حصة تجريبية مجانية")}
                 </h2>
                 <p className="text-foreground/70 text-center mt-2">
                   {tr(
@@ -550,7 +585,6 @@ const LearnEnglishPage = () => {
                   ar: "مرحبًا، أرغب في حجز حصة إنجليزية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
                 }}
               />
-              <PrivateClassCalendar language="english" accentColor={INK} className="mt-8" />
             </div>
           </div>
         </section>
@@ -594,13 +628,21 @@ const LearnEnglishPage = () => {
                 className="rounded-full font-semibold hover:brightness-95"
                 style={{ backgroundColor: SIGNAL, color: "#111111" }}
               >
-                <a href="#trial">{tr("Book a trial lesson", "احجز حصة تجريبية")}</a>
+                <a href="#start">{tr("Start lessons now", "ابدأ الدروس الآن")}</a>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 asChild
                 className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+              >
+                <a href="#trial">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
+              </Button>
+              <Button
+                size="lg"
+                variant="ghost"
+                asChild
+                className="rounded-full font-semibold text-white hover:bg-white/10 hover:text-white"
               >
                 <Link to="/contact?subject=English+lessons" className="flex items-center gap-2">
                   {tr("Message me about lessons", "راسلني بخصوص الدروس")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />

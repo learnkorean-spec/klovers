@@ -152,7 +152,10 @@ const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; t
             className="hidden rounded-full font-semibold hover:brightness-95 sm:inline-flex"
             style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
           >
-            <a href="#trial-booking">{tr("Book a trial class", "احجز حصة تجريبية")}</a>
+            <a href="#start">{tr("Start lessons", "ابدأ الدروس")}</a>
+          </Button>
+          <Button size="sm" variant="outline" asChild className="hidden rounded-full font-semibold md:inline-flex">
+            <a href="#trial-booking">{tr("Free trial", "تجربة مجانية")}</a>
           </Button>
         </div>
       </div>
@@ -404,15 +407,23 @@ const LearnArabicPage = () => {
                   className="rounded-full font-semibold hover:brightness-95"
                   style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
                 >
-                  <Link to="#trial-booking">
-                    {tr("Book a trial class", "احجز حصة تجريبية")}
-                  </Link>
+                  <a href="#start">
+                    {tr("Start lessons now", "ابدأ الدروس الآن")}
+                  </a>
                 </Button>
                 <Button
                   size="lg"
                   asChild
                   variant="outline"
                   className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+                >
+                  <a href="#trial-booking">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
+                </Button>
+                <Button
+                  size="lg"
+                  asChild
+                  variant="ghost"
+                  className="rounded-full font-semibold text-white hover:bg-white/10 hover:text-white"
                 >
                   <Link to="/contact?subject=Arabic+lessons">
                     {tr("Message me about lessons", "راسلني بخصوص الدروس")}
@@ -519,6 +530,7 @@ const LearnArabicPage = () => {
           signalText="#1A1A1A"
           headingStyle={headingFont}
           trialHref="#trial-booking"
+          startHref="#start"
         />
 
         {/* Meet your tutor — dark forest panel, maktub's MeetTutor shape. */}
@@ -571,13 +583,34 @@ const LearnArabicPage = () => {
           </div>
         </section>
 
+        {/* Start now (19 Dec 2026): the direct path, separate from the free trial. No group courses
+            in Arabic yet, so the private calendar is the way to start. */}
+        <section id="start" className="py-20 border-b scroll-mt-24">
+          <div className="container mx-auto px-4 max-w-2xl">
+            <h2 className="text-2xl font-bold mb-2 text-foreground text-center" style={headingFont}>
+              {tr("Start your lessons now", "ابدأ دروسك الآن")}
+            </h2>
+            <p className="text-foreground/70 text-center mb-8">
+              {tr(
+                "Choose your lesson times from the calendar. Prices are in the pricing section above.",
+                "اختر مواعيد دروسك من التقويم. الأسعار في قسم الأسعار أعلاه.",
+              )}
+            </p>
+            <PrivateClassCalendar language="arabic" accentColor={KLOVERS_GREEN_DEEP} standalone />
+            <p className="mt-3 text-center text-sm text-foreground/70">
+              {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
+              <a href="#trial-booking" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>
+            </p>
+          </div>
+        </section>
+
         {/* Trial booking — id targeted by mkatub.kloversegy.com's "Book a
             trial class" CTAs (2026-10-20 linkup), so they deep-link straight
             to this real booking widget instead of a fake one. */}
         <section id="trial-booking" className="py-20 border-b scroll-mt-24">
           <div className="container mx-auto px-4 max-w-2xl">
             <h2 className="text-2xl font-bold mb-2 text-foreground text-center" style={headingFont}>
-              {tr("Book your free trial lesson", "احجز حصتك التجريبية المجانية")}
+              {tr("Not sure yet? Try a free trial lesson", "لست متأكدًا بعد؟ جرّب حصة تجريبية مجانية")}
             </h2>
             <p className="text-foreground/70 text-center mb-8">
               {tr(
@@ -594,7 +627,6 @@ const LearnArabicPage = () => {
                 ar: "مرحبًا، أرغب في حجز حصة عربية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
               }}
             />
-            <PrivateClassCalendar language="arabic" accentColor={KLOVERS_GREEN_DEEP} className="mt-8" />
           </div>
         </section>
 
@@ -637,15 +669,23 @@ const LearnArabicPage = () => {
                 className="rounded-full font-semibold hover:brightness-95"
                 style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
               >
-                <Link to="#trial-booking">
-                  {tr("Book a trial class", "احجز حصة تجريبية")}
-                </Link>
+                <a href="#start">
+                  {tr("Start lessons now", "ابدأ الدروس الآن")}
+                </a>
               </Button>
               <Button
                 size="lg"
                 asChild
                 variant="outline"
                 className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+              >
+                <a href="#trial-booking">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
+              </Button>
+              <Button
+                size="lg"
+                asChild
+                variant="ghost"
+                className="rounded-full font-semibold text-white hover:bg-white/10 hover:text-white"
               >
                 <Link to="/contact?subject=Arabic+lessons" className="flex items-center gap-2">
                   {tr("Message me about lessons", "راسلني بخصوص الدروس")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />

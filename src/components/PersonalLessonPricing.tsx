@@ -68,6 +68,8 @@ interface PersonalLessonPricingProps {
   highlightTier?: TierKey;
   /** Anchor href for the "Book a free trial" button below the prices. */
   trialHref?: string;
+  /** When set, the main button starts lessons now and the free trial becomes a smaller link under it. */
+  startHref?: string;
   /**
    * Per-page monthly price overrides (4 lessons), for a language whose
    * price differs from the canonical stripePrices table. Hungarian (Buda)
@@ -87,6 +89,7 @@ const PersonalLessonPricing = ({
   headingStyle,
   highlightTier = "local",
   trialHref = "#trial",
+  startHref,
   monthlyOverrides,
 }: PersonalLessonPricingProps) => {
   // Private and group are both offered in all four languages (confirmed 19 Nov
@@ -180,13 +183,30 @@ const PersonalLessonPricing = ({
           )}
         </p>
         <div className="mt-8">
-          <a
-            href={trialHref}
-            className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold hover:brightness-95"
-            style={{ backgroundColor: signal, color: signalText }}
-          >
-            {tr("Book a free trial lesson", "احجز حصة تجريبية مجانية")}
-          </a>
+          {startHref ? (
+            <>
+              <a
+                href={startHref}
+                className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold hover:brightness-95"
+                style={{ backgroundColor: signal, color: signalText }}
+              >
+                {tr("Start lessons now", "ابدأ الدروس الآن")}
+              </a>
+              <p className="mt-3 text-sm" style={{ color: `${ink}99` }}>
+                <a href={trialHref} className="font-semibold underline" style={{ color: ink }}>
+                  {tr("Or try a free trial lesson first", "أو جرّب حصة تجريبية مجانية أولًا")}
+                </a>
+              </p>
+            </>
+          ) : (
+            <a
+              href={trialHref}
+              className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold hover:brightness-95"
+              style={{ backgroundColor: signal, color: signalText }}
+            >
+              {tr("Book a free trial lesson", "احجز حصة تجريبية مجانية")}
+            </a>
+          )}
         </div>
       </div>
     </section>

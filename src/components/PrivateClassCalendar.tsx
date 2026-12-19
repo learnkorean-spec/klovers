@@ -31,6 +31,8 @@ interface Props {
   language: PrivateClassLanguage;
   accentColor?: string;
   className?: string;
+  /** True where there are no group courses (English, Arabic): the calendar is the main way to start. */
+  standalone?: boolean;
 }
 
 const ERRORS: Record<string, [string, string]> = {
@@ -41,7 +43,7 @@ const ERRORS: Record<string, [string, string]> = {
 
 const dayKey = (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz });
 
-const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: Props) => {
+const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false }: Props) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
@@ -198,10 +200,15 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
           {tr("Private lessons: choose from the calendar", "الحصص الخاصة: اختر من التقويم")}
         </h3>
         <p className="mt-1 text-sm text-foreground/70">
-          {tr(
-            "None of the class times suit you? Choose your own private lesson times from the teacher's free hours, shown in your time zone. The teacher confirms every time with you.",
-            "لا يناسبك أي موعد من مواعيد الدورات؟ اختر مواعيد حصصك الخاصة من ساعات المعلمة المتاحة بتوقيت بلدك. تؤكد لك المعلمة كل موعد.",
-          )}
+          {standalone
+            ? tr(
+                "Choose your own lesson times from the teacher's free hours, shown in your time zone. The teacher confirms every time with you.",
+                "اختر مواعيد حصصك من ساعات المعلمة المتاحة بتوقيت بلدك. تؤكد لك المعلمة كل موعد.",
+              )
+            : tr(
+                "None of the class times suit you? Choose your own private lesson times from the teacher's free hours, shown in your time zone. The teacher confirms every time with you.",
+                "لا يناسبك أي موعد من مواعيد الدورات؟ اختر مواعيد حصصك الخاصة من ساعات المعلمة المتاحة بتوقيت بلدك. تؤكد لك المعلمة كل موعد.",
+              )}
         </p>
 
         {sentCount > 0 && picks.length === 0 ? (
