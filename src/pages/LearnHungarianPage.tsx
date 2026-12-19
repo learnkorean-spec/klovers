@@ -234,7 +234,7 @@ const LearnHungarianPage = () => {
 
   const steps = [
     {
-      title: tr("A free 20-minute call", "مكالمة تعارف مجانية مدتها عشرون دقيقة"),
+      title: tr("A free 30-minute trial lesson", "حصة تجريبية مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about why you're learning Hungarian and where you're starting from: zero is completely fine.",
         "نتحدث عن سبب رغبتك في تعلّم المجرية ومستواك الحالي: البدء من الصفر أمر طبيعي تمامًا.",
@@ -630,7 +630,7 @@ const LearnHungarianPage = () => {
                 "اختر مواعيد حصصك أدناه، وستؤكد لك ريهام كل موعد. الأسعار في قسم الأسعار أعلاه."
               )}
             </p>
-            <div className="mt-8 rounded-xl bg-background p-6 sm:p-8 border border-border">
+            <div className="mt-8">
               <PrivateClassCalendar language="hungarian" accentColor={DANUBE} />
               <p className="mt-6 text-center text-sm text-foreground/70">
                 {tr("Want a group class instead? ", "تفضّل حصة جماعية؟ ")}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
+import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Loader2, Moon, Sun, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,7 @@ import { COUNTRIES } from "@/components/SuggestTime";
  * Group classes keep their fixed times; this is for private lessons only.
  */
 
+// Silent spam guard (each pick notifies Re). Only mentioned to the visitor when reached.
 const MAX_PICKS = 4;
 
 export type PrivateClassLanguage = "hungarian" | "english" | "arabic";
@@ -55,6 +56,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
   const [monthOffset, setMonthOffset] = useState(0);
   const [day, setDay] = useState("");
   const [picks, setPicks] = useState<string[]>([]);
+  /** 19 Dec 2026 (Re): offer two options first, one morning and one night; the full calendar is the fallback. */
+  const [mode, setMode] = useState<"quick" | "calendar">("quick");
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
@@ -92,6 +95,16 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
       map.get(k)!.push(t);
     }
     return map;
+  }, [times, tz]);
+
+  /** Soonest free morning (06 to 12) and soonest free night (18 to 24) in the visitor's time zone. */
+  const quick = useMemo(() => {
+    const hourOf = (d: Date) =>
+      Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(d));
+    const sorted = [...(times ?? [])].sort((a, b) => a.getTime() - b.getTime());
+    const morning = sorted.find((t) => hourOf(t) >= 6 && hourOf(t) < 12);
+    const night = sorted.find((t) => hourOf(t) >= 18);
+    return { morning: morning?.toISOString(), night: night?.toISOString() };
   }, [times, tz]);
 
   // Start on the first month that has a free day.
@@ -152,6 +165,11 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
     });
   };
 
+  const selectQuick = (iso: string) => {
+    setError("");
+    setPicks([iso]);
+  };
+
   const submit = async () => {
     setBusy(true);
     setError("");
@@ -199,8 +217,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
         </h3>
         <p className="mt-1 text-sm text-foreground/70">
           {tr(
-            `These are the teacher's free hours, shown in your time zone. Pick up to ${MAX_PICKS} times, for example the same day each week. Each one is confirmed by the teacher. Group classes run at fixed times.`,
-            `هذه ساعات المعلمة المتاحة بتوقيت بلدك. اختر حتى ${MAX_PICKS} مواعيد، مثلًا نفس اليوم كل أسبوع. تؤكد المعلمة كل موعد. الحصص الجماعية لها مواعيد ثابتة.`,
+            "Choose the time that suits you, in your time zone. The teacher confirms every time with you. Group classes run at fixed times.",
+            "اختر الموعد المناسب لك بتوقيت بلدك. تؤكد لك المعلمة كل موعد. الحصص الجماعية لها مواعيد ثابتة.",
           )}
         </p>
 
@@ -255,6 +273,42 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
               </p>
             ) : (
               <>
+                {mode === "quick" ? (
+                  <div className="space-y-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {([
+                        { key: "morning", iso: quick.morning, label: tr("Morning", "صباحًا"), Icon: Sun },
+                        { key: "night", iso: quick.night, label: tr("Night", "مساءً"), Icon: Moon },
+                      ] as const).filter((o) => o.iso).map(({ key, iso, label, Icon }) => {
+                        const on = picks.length === 1 && picks[0] === iso;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => selectQuick(iso as string)}
+                            className="flex min-h-20 items-center gap-3 rounded-xl border-2 p-4 text-start transition hover:bg-muted"
+                            style={on ? { backgroundColor: accentColor, color: "#fff", borderColor: accentColor } : undefined}
+                          >
+                            <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
+                            <span>
+                              <span className="block text-sm font-bold">{label}</span>
+                              <span className="block text-sm">{dateLabel(iso as string)}, {timeLabel(iso as string)}</span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <Button type="button" variant="outline" className="w-full min-h-11 font-semibold" onClick={() => { setPicks([]); setMode("calendar"); }}>
+                      <CalendarDays className="me-2 h-4 w-4" aria-hidden="true" />
+                      {tr("None of these suit me? Choose from the calendar", "لا يناسبني أي منهما؟ اختر من التقويم")}
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <button type="button" className="text-sm font-semibold underline text-foreground/80" onClick={() => { setPicks([]); setMode("quick"); }}>
+                      {tr("Back to the morning and night options", "العودة إلى خياري الصباح والمساء")}
+                    </button>
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <Button type="button" variant="ghost" size="icon" aria-label={tr("Previous month", "الشهر السابق")} disabled={monthOffset <= 0} onClick={() => setMonthOffset((o) => o - 1)}>
@@ -317,6 +371,14 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className }: 
                   </div>
                 )}
 
+                  </>
+                )}
+
+                {picks.length >= MAX_PICKS && mode === "calendar" && (
+                  <p className="text-sm text-foreground/70">
+                    {tr("That is enough for now. Remove one to add another.", "هذا يكفي الآن. احذف موعدًا لإضافة آخر.")}
+                  </p>
+                )}
                 {picks.length > 0 && (
                   <div className="space-y-3">
                     <ul className="flex flex-wrap gap-2" aria-label={tr("Your chosen times", "المواعيد التي اخترتها")}>
