@@ -16,10 +16,24 @@ type Seat = {
   chat_id: number | null; price_label: string | null; pay_due_at: string | null; created_at: string;
 };
 
+export type SwapHint = {
+  empty_slot: string; empty_day: number; empty_time: string;
+  suggested_slot: string; suggested_day: number; suggested_time: string;
+  suggested_taken: number; suggested_status: string;
+};
+
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const STATUS_LABEL: Record<string, string> = {
   reserved: "Reserved", payment_due: "Asked to pay", paid: "Paid", active: "In the group", released: "Released",
 };
+
+/** Re's rule: an empty regular class (4 weeks) gives way to a filled student class. */
+export function swapHintText(h: SwapHint): string {
+  const empty = `${DAYS[h.empty_day]} ${h.empty_time}`;
+  const student = `${DAYS[h.suggested_day]} ${h.suggested_time}`;
+  const filled = h.suggested_status === "live" ? "is live" : `filled (${h.suggested_taken} seats)`;
+  return `${empty} has had nobody for 4 weeks while ${student} (student time) ${filled}. Make ${DAYS[h.suggested_day]} a regular class and retire ${DAYS[h.empty_day]}?`;
+}
 
 /**
  * Hungarian group classes (same flow as the Korean groups): see who reserved a
@@ -30,16 +44,19 @@ const STATUS_LABEL: Record<string, string> = {
 export default function HungarianGroups() {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [seats, setSeats] = useState<Seat[]>([]);
+  const [hints, setHints] = useState<SwapHint[]>([]);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState<Record<string, { meeting: string; tg: string; start: string }>>({});
 
   const load = useCallback(async () => {
-    const [{ data: s }, { data: q }] = await Promise.all([
+    const [{ data: s }, { data: q }, { data: h }] = await Promise.all([
       (supabase as any).from("hu_group_slots").select("*").eq("is_active", true).order("day_of_week"),
       (supabase as any).from("hu_group_seats").select("*").neq("status", "released").order("created_at"),
+      (supabase as any).rpc("admin_hu_swap_hints"),
     ]);
     setSlots((s ?? []) as Slot[]);
     setSeats((q ?? []) as Seat[]);
+    setHints((h ?? []) as SwapHint[]);
   }, []);
   useEffect(() => { void load(); }, [load]);
 
@@ -57,7 +74,22 @@ export default function HungarianGroups() {
 
   if (slots.length === 0) return <p className="text-sm text-muted-foreground">No Hungarian classes set up yet.</p>;
 
+  // One hint per student class: the empty regular class that has waited longest.
+  const shownHints = hints.filter((h, i) => hints.findIndex((x) => x.suggested_slot === h.suggested_slot) === i);
+
   return (
+    <div className="space-y-3">
+    {shownHints.map((h) => (
+      <div key={`${h.empty_slot}-${h.suggested_slot}`} role="alert"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-400 bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+        <p className="min-w-0 flex-1">{swapHintText(h)}</p>
+        <Button size="sm" disabled={busy}
+          onClick={() => call("admin_hu_promote_suggested", { _empty: h.empty_slot, _suggested: h.suggested_slot },
+            `${DAYS[h.suggested_day]} ${h.suggested_time} is now a regular class; ${DAYS[h.empty_day]} ${h.empty_time} retired`)}>
+          Make it regular and retire {DAYS[h.empty_day]}
+        </Button>
+      </div>
+    ))}
     <div className="grid gap-3 md:grid-cols-2">
       {slots.map((slot) => {
         const mine = seats.filter((q) => q.slot_id === slot.id);
@@ -130,6 +162,7 @@ export default function HungarianGroups() {
           </div>
         );
       })}
+    </div>
     </div>
   );
 }
