@@ -29,6 +29,10 @@ export function slotWhen(slot: HuSlot): string {
   return `كل ${DAY_AR[slot.day_of_week]} ${clock} ${zone}، ${slot.duration_min} دقيقة`;
 }
 
+export function huPayUrl(seat: HuSeat): string {
+  return `https://ewtdgpbybkceokfohhyg.supabase.co/functions/v1/hu-group-checkout?c=${encodeURIComponent(seat.link_code)}`;
+}
+
 export function isEgypt(seat: HuSeat): boolean {
   const c = (seat.country ?? "").toLowerCase();
   return /egypt|مصر/.test(c) || /egp/i.test(seat.price_label ?? "");
@@ -44,7 +48,7 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
   const price = seat.price_label ? `المبلغ: ${seat.price_label} (4 حصص في الشهر)\n` : "";
   const how = isEgypt(seat)
     ? `ادفع على فودافون كاش أو فوري أو إنستا باي على الرقم:\n${HU_PAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
-    : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;
+    : `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`;
   return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot)}\n\n${price}${how}\n\n` +
     `عندك 48 ساعة، وبعدها المقعد بيتحرر لحد تاني.`;
 }

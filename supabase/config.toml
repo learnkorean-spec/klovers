@@ -251,3 +251,6 @@ verify_jwt = false
 
 [functions.hu-group-followups]
 verify_jwt = false
+
+[functions.hu-group-checkout]
+verify_jwt = false

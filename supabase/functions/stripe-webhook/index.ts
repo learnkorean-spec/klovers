@@ -175,6 +175,28 @@ serve(async (req) => {
       const session = event.data.object as Stripe.Checkout.Session;
       const meta = session.metadata;
 
+      // ── Hungarian group seat (card payment, students outside Egypt) ──
+      if (meta?.product_type === "hu_group" && meta?.hu_seat_id) {
+        if (session.payment_status === "paid") {
+          const { data: seat } = await supabaseAdmin.from("hu_group_seats")
+            .select("id, name, slot_id, status").eq("id", meta.hu_seat_id).maybeSingle();
+          if (seat && (seat.status === "reserved" || seat.status === "payment_due")) {
+            const { data: sl } = await supabaseAdmin.from("hu_group_slots").select("status").eq("id", seat.slot_id).maybeSingle();
+            await supabaseAdmin.from("hu_group_seats").update({
+              status: sl?.status === "live" ? "active" : "paid",
+              paid_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+            }).eq("id", seat.id);
+            await supabaseAdmin.from("admin_notifications").insert({
+              message: `Hungarian group: ${seat.name} paid by card (Stripe).`,
+              type: "payment_received",
+            });
+          }
+        }
+        return new Response(JSON.stringify({ received: true, type: "hu_group" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
       // ── Interview Training payment ──
       if (meta?.product_type === "interview_training" && meta?.interview_session_id) {
         const { error: itErr } = await supabaseAdmin
