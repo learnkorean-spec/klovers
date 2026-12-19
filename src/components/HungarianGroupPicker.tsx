@@ -1,0 +1,230 @@
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { normalizeCountry, tierCountries, type TierKey } from "@/lib/stripePrices";
+import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
+
+/**
+ * Buda group classes, the same idea as the Korean groups (Re, 19 Dec 2026):
+ * the student picks a weekly class and reserves a seat for free. The one-tap
+ * Telegram link shown right after lets the bot reach her. When 3 seats are
+ * taken the bot asks all of them to pay (48 hours); Re confirms payments and
+ * makes the group live; the class link then arrives on Telegram. Max 8.
+ */
+
+type Slot = {
+  id: string; name: string; day_of_week: number; start_time: string; timezone: string;
+  duration_min: number; capacity: number; min_to_run: number; status: string; taken: number;
+};
+
+const DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const BOT = "learnkoreanwithkloversbot";
+const TIERS: TierKey[] = ["local", "regional", "global"];
+const COUNTRIES = TIERS.flatMap((t) => tierCountries[t]).sort((a, b) => a.localeCompare(b));
+
+/** Offset (ms) of a time zone from UTC at a given instant. */
+function tzOffsetMs(at: number, tz: string): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+    }).formatToParts(new Date(at)).map((x) => [x.type, x.value]),
+  );
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - at;
+}
+
+/** The next time this weekly class starts, as an instant. */
+export function nextOccurrence(tz: string, dow: number, hhmm: string, from = new Date()): Date {
+  const [h, m] = hhmm.split(":").map(Number);
+  for (let d = 0; d < 8; d++) {
+    const probe = new Date(from.getTime() + d * 86_400_000);
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(probe).map((x) => [x.type, x.value]),
+    );
+    const day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
+    if (day.getUTCDay() !== dow) continue;
+    const guess = Date.UTC(+p.year, +p.month - 1, +p.day, h, m);
+    let at = guess - tzOffsetMs(guess, tz);
+    at = guess - tzOffsetMs(at, tz);
+    if (at > from.getTime()) return new Date(at);
+  }
+  return new Date(from.getTime() + 7 * 86_400_000);
+}
+
+const ERRORS: Record<string, [string, string]> = {
+  class_full: ["This class is full. Please pick the other one.", "هذه الحصة اكتملت. اختر الحصة الأخرى."],
+  already_reserved: ["You already have a seat in this class.", "لديك مقعد بالفعل في هذه الحصة."],
+  too_many: ["Too many requests today. Please try again tomorrow.", "طلبات كثيرة اليوم. حاول مرة أخرى غدًا."],
+  missing_details: ["Please enter your name and a WhatsApp number or email.", "أدخل اسمك ورقم واتساب أو بريدك."],
+};
+
+type Tr = (en: string, ar: string) => string;
+
+const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string }) => {
+  const isAr = tr("en", "ar") === "ar";
+  const [slots, setSlots] = useState<Slot[] | null>(null);
+  const [chosen, setChosen] = useState<Slot | null>(null);
+  const [name, setName] = useState("");
+  const [contact, setContact] = useState("");
+  const [country, setCountry] = useState(() => {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
+    return normalizeCountry("", tz) || "";
+  });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [code, setCode] = useState("");
+  const userTz = useMemo(() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; }
+  }, []);
+
+  const load = () => {
+    void (supabase as any).rpc("hu_group_overview").then(({ data }: any) => setSlots((data ?? []) as Slot[]));
+  };
+  useEffect(load, []);
+
+  const priceLabel = (): string | null => {
+    if (!country) return null;
+    if (country === "Egypt") return `${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP`;
+    const tier = TIERS.find((t) => tierCountries[t].includes(country));
+    return tier ? `$${HUNGARIAN_USD[tier].group}` : null;
+  };
+
+  const when = (s: Slot) => {
+    const at = nextOccurrence(s.timezone, s.day_of_week, s.start_time);
+    const locale = isAr ? "ar-EG-u-nu-latn" : "en-GB";
+    const cairo = at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: s.timezone });
+    const mine = new Intl.DateTimeFormat(locale, { weekday: "long", hour: "numeric", minute: "2-digit", timeZone: userTz }).format(at);
+    return { cairo, mine, differs: userTz !== s.timezone };
+  };
+
+  const reserve = async () => {
+    if (!chosen) return;
+    setBusy(true); setError("");
+    const { data, error: err } = await (supabase as any).rpc("hu_reserve_seat", {
+      _slot: chosen.id, _name: name, _contact: contact, _country: country, _timezone: userTz, _price_label: priceLabel(),
+    });
+    setBusy(false);
+    if (err) {
+      const key = Object.keys(ERRORS).find((k) => err.message?.includes(k));
+      setError(key ? tr(...ERRORS[key]) : tr("Something went wrong. Please try again.", "حدث خطأ. حاول مرة أخرى."));
+      return;
+    }
+    setCode(String(data));
+    load();
+  };
+
+  const close = () => { setChosen(null); setCode(""); setError(""); };
+  if (!slots || slots.length === 0) return null;
+
+  return (
+    <div className="mb-10" id="group-classes">
+      <h3 className="text-xl font-semibold text-center" style={{ color: accentColor }}>
+        {tr("Join a group class", "انضم إلى حصة جماعية")}
+      </h3>
+      <p className="mt-2 text-center text-sm text-foreground/70">
+        {tr(
+          "Pick a weekly class and save your seat for free. When 3 students have joined, we ask everyone to pay and the group starts.",
+          "اختر حصة أسبوعية واحجز مقعدك مجانًا. عند انضمام ٣ طلاب نطلب من الجميع الدفع وتبدأ المجموعة.",
+        )}
+      </p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {slots.map((s) => {
+          const w = when(s);
+          const full = s.taken >= s.capacity;
+          return (
+            <div key={s.id} className="rounded-xl border border-border bg-background p-4">
+              <p className="font-semibold">{isAr ? DAYS_AR[s.day_of_week] : DAYS_EN[s.day_of_week]}, {w.cairo}</p>
+              <p className="text-xs text-foreground/60">{tr("Cairo time", "بتوقيت القاهرة")} · {s.duration_min} {tr("minutes", "دقيقة")}</p>
+              {w.differs && <p className="mt-1 text-sm" dir="ltr">{tr("Your time: ", "بتوقيتك: ")}{w.mine}</p>}
+              <div className="mt-3">
+                <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                  <div className="h-full rounded-full" style={{ width: `${Math.min(100, (s.taken / s.min_to_run) * 100)}%`, backgroundColor: accentColor }} />
+                </div>
+                <p className="mt-1 text-xs text-foreground/70">
+                  {s.status === "live"
+                    ? tr(`Group running, ${s.capacity - s.taken} seats left`, `المجموعة بدأت، متبقي ${s.capacity - s.taken} مقاعد`)
+                    : s.taken >= s.min_to_run
+                      ? tr(`Group is full enough to start, ${s.capacity - s.taken} seats left`, `اكتمل العدد للبدء، متبقي ${s.capacity - s.taken} مقاعد`)
+                      : tr(`${s.taken} of ${s.min_to_run} students needed to start`, `${s.taken} من ${s.min_to_run} طلاب مطلوبين للبدء`)}
+                </p>
+              </div>
+              <Button className="mt-3 w-full" disabled={full} onClick={() => setChosen(s)} style={{ backgroundColor: accentColor, color: "#fff" }}>
+                {full ? tr("Full", "اكتملت") : tr("Save my seat", "احجز مقعدي")}
+              </Button>
+            </div>
+          );
+        })}
+      </div>
+
+      <Dialog open={!!chosen} onOpenChange={(o) => { if (!o) close(); }}>
+        <DialogContent className="max-w-md">
+          {code ? (
+            <>
+              <DialogHeader>
+                <DialogTitle>{tr("Your seat is saved", "تم حجز مقعدك")}</DialogTitle>
+                <DialogDescription>
+                  {tr(
+                    "One last step: open Telegram so we can reach you the moment the group is ready. Just press Start.",
+                    "خطوة أخيرة: افتح تيليجرام لنتواصل معك فور اكتمال المجموعة. اضغط Start فقط.",
+                  )}
+                </DialogDescription>
+              </DialogHeader>
+              <Button asChild className="w-full" style={{ backgroundColor: accentColor, color: "#fff" }}>
+                <a href={`https://t.me/${BOT}?start=${code}`} target="_blank" rel="noopener">{tr("Open Telegram and press Start", "افتح تيليجرام واضغط Start")}</a>
+              </Button>
+              <p className="text-xs text-foreground/60">
+                {tr("No Telegram? No problem, we will write to you on the contact you gave.", "ليس لديك تيليجرام؟ لا مشكلة، سنراسلك على وسيلة التواصل التي كتبتها.")}
+              </p>
+            </>
+          ) : (
+            <>
+              <DialogHeader>
+                <DialogTitle>{tr("Save your seat", "احجز مقعدك")}</DialogTitle>
+                <DialogDescription>
+                  {chosen && `${isAr ? DAYS_AR[chosen.day_of_week] : DAYS_EN[chosen.day_of_week]}, ${when(chosen).cairo} ${tr("Cairo time", "بتوقيت القاهرة")}. ${tr("Free to reserve. You pay only when the group is ready.", "الحجز مجاني. تدفع فقط عند اكتمال المجموعة.")}`}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <Label htmlFor="hg-name">{tr("Name", "الاسم")}</Label>
+                  <Input id="hg-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="hg-contact">{tr("WhatsApp number or email", "رقم واتساب أو البريد")}</Label>
+                  <Input id="hg-contact" dir="ltr" value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="hg-country">{tr("Country", "البلد")}</Label>
+                  <select id="hg-country" value={country} onChange={(e) => setCountry(e.target.value)}
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
+                    <option value="">{tr("Choose your country", "اختر بلدك")}</option>
+                    {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                    <option value="Other">{tr("Other", "أخرى")}</option>
+                  </select>
+                </div>
+                {priceLabel() && (
+                  <p className="text-sm text-foreground/70">
+                    {tr(`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
+                  </p>
+                )}
+                {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                <Button className="w-full" disabled={busy || name.trim().length < 2 || contact.trim().length < 5 || !country} onClick={reserve}
+                  style={{ backgroundColor: accentColor, color: "#fff" }}>
+                  {busy ? tr("Saving...", "جارٍ الحجز...") : tr("Save my seat", "احجز مقعدي")}
+                </Button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export default HungarianGroupPicker;

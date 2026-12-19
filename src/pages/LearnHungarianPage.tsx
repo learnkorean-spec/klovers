@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianPricing from "@/components/HungarianPricing";
+import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
 import fishermansBastionPhoto from "@/assets/hungarian-fishermans-bastion.jpg";
@@ -631,13 +632,11 @@ const LearnHungarianPage = () => {
               )}
             </p>
             <div className="mt-8">
+              <HungarianGroupPicker tr={tr} accentColor={DANUBE} />
+              <h3 className="text-xl font-semibold text-center mb-4" style={{ color: DANUBE }}>
+                {tr("Or book private lessons", "أو احجز حصصًا خاصة")}
+              </h3>
               <PrivateClassCalendar language="hungarian" accentColor={DANUBE} />
-              <p className="mt-6 text-center text-sm text-foreground/70">
-                {tr("Want a group class instead? ", "تفضّل حصة جماعية؟ ")}
-                <Link to="/contact?subject=Hungarian+group+class" className="font-semibold underline text-foreground">
-                  {tr("Message us", "راسلنا")}
-                </Link>
-              </p>
               <p className="mt-3 text-center text-sm text-foreground/70">
                 {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
                 <a href="#trial" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>

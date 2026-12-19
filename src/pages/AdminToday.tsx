@@ -27,6 +27,7 @@ import PrivateClassesToConfirm from "@/components/admin/PrivateClassesToConfirm"
 import RecordedClasses from "@/components/admin/RecordedClasses";
 import TrialAttendance from "@/components/admin/TrialAttendance";
 import GroupsToStart from "@/components/admin/GroupsToStart";
+import HungarianGroups from "@/components/admin/HungarianGroups";
 import TrialSessionsToOpen from "@/components/admin/TrialSessionsToOpen";
 import ClassRooms from "@/components/admin/ClassRooms";
 import MoneyIn from "@/components/admin/MoneyIn";
@@ -661,6 +662,15 @@ const AdminToday = () => {
               <p className="text-xs text-muted-foreground">sets the first class date and the payment deadline</p>
             </div>
             <LazyMount><GroupsToStart /></LazyMount>
+          </section>
+
+          {/* HUNGARIAN GROUPS (19 Dec 2026): seats reserved on learn-hungarian, payments, go live. */}
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">HUNGARIAN GROUPS</h2>
+              <p className="text-xs text-muted-foreground">the bot asks for payment at 3 seats and sends the class link when you go live</p>
+            </div>
+            <LazyMount><HungarianGroups /></LazyMount>
           </section>
 
           {/* PRIVATE CLASSES TO CONFIRM

@@ -86,7 +86,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 // column. Type-only: nothing about what runs has changed.
 // deno-lint-ignore no-explicit-any
 type Db = any;
-import { refreshChat } from "../_shared/telegram.ts";
+import { refreshChat, tg } from "../_shared/telegram.ts";
+import { handleHuSeatStart, huSeatLabel } from "./huSeatStart.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
 
@@ -723,6 +724,10 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
       if (!link) {
+        // A Hungarian group seat's code (one-tap link after reserving a seat)?
+        if (await handleHuSeatStart(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, code)) {
+          return new Response("ok");
+        }
         // Not an enrolled student's code. A trial booking's code?
         const { data: trial } = await supabase
           .from("trial_telegram")
@@ -843,9 +848,22 @@ We'll send your trial class link here before it starts, and you can write to us 
       }
     }
 
+    // A student holding a Hungarian group seat: name her, and pass on a
+    // payment receipt (photo or file) itself, not just a note that one came.
+    const huSeat = !linked && !isTrialLead ? await huSeatLabel(supabase, chatId) : null;
+    if (huSeat) {
+      who = huSeat.name;
+      if (msg.photo || msg.document) {
+        await tg(cfg.bot_token, "forwardMessage", { chat_id: cfg.admin_chat_id, from_chat_id: chatId, message_id: msg.message_id });
+        if (huSeat.status === "payment_due") {
+          await sendMessage(cfg.bot_token, chatId, "استلمت الصورة ✅ هنأكد الدفع وأبلغك هنا.");
+        }
+      }
+    }
+
     const body = text || "(رسالة بدون نص — صورة أو ملف أو فويس)";
     await sendMessage(cfg.bot_token, cfg.admin_chat_id,
-      `📩 ${who}${linked ? "" : isTrialLead ? " (تجريبي)" : " (غير مرتبط)"}${from?.username ? ` @${from.username}` : ""}:\n${body}`);
+      `📩 ${who}${linked ? "" : huSeat ? " (مجموعة المجرية)" : isTrialLead ? " (تجريبي)" : " (غير مرتبط)"}${from?.username ? ` @${from.username}` : ""}:\n${body}`);
   } catch (e) {
     console.error("telegram-webhook error", e);
   }
