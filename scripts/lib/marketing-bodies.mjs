@@ -318,7 +318,7 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
       </ul>
       <h2>How lessons work</h2>
       <ol>
-        <li><strong>A free 30-minute trial lesson</strong> — We talk about why you're learning Hungarian and where you're starting from — zero is completely fine.</li>
+        <li><strong>A free 45-minute trial lesson</strong> — We talk about why you're learning Hungarian and where you're starting from — zero is completely fine.</li>
         <li><strong>Lessons explained in Arabic or English</strong> — Hungarian grammar is unlike Arabic or English, so every rule is explained in a language you already think in — not in Hungarian itself.</li>
         <li><strong>Built around what you actually need</strong> — Scholarship paperwork, everyday survival phrases, or conversation with family — the lessons follow your actual situation, not a fixed textbook order.</li>
       </ol>

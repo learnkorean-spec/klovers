@@ -116,7 +116,7 @@ T = {
   dir="ltr", series="The Klovers Hungarian Book · Trial class", page="Page {n} of {m}",
   tagline="Learn Hungarian. Live Hungarian. Love Hungarian.",
   cover=dict(title="Your First<br>Hungarian Class", hu="Az első magyar órád", sub="What happens in your free trial lesson",
-             pill="Free live lesson: 30 minutes", free="FREE", brand="Klovers · Buda"),
+             pill="Free live lesson: 45 minutes", free="FREE", brand="Klovers · Buda"),
   p2=dict(h="About · Your teacher", pill="The lessons", title="About the Lessons", body=[
     "Buda is the Hungarian school of Klovers, the online academy that has taught Korean to students in more than fifteen countries since 2013.",
     "Lessons are live over video call. You can learn one to one, or in a small group with other beginners. Every rule is explained in English or Arabic first, because Hungarian grammar is unlike any language you already speak.",
@@ -127,7 +127,7 @@ T = {
     "Years of interpreting and international operations work",
     "Explains every rule in English or Arabic and corrects your pronunciation live"],
     tiles=[("Since 2013","Teaching online",True),("15+ countries","Klovers students",False),("1:1 or group","Live lessons",False),("Video call","From anywhere",False)]),
-  p3=dict(h="Your trial class", pill="Your trial", title="What happens in 30 minutes", steps=[
+  p3=dict(h="Your trial class", pill="Your trial", title="What happens in 45 minutes", steps=[
     ("Meet and set your goal", "A short hello, then why you want Hungarian and where you are starting. Starting from zero is completely fine."),
     ("Your first Hungarian", "A real mini lesson: the sounds that make Hungarian look scary, and your first greetings, with live pronunciation feedback."),
     ("Your next step", "You leave knowing your level, whether private or group lessons fit you better, and every question answered.")],
@@ -136,7 +136,7 @@ T = {
     "Use a laptop or phone with a working microphone. Camera is optional.",
     "Bring a notebook and pen: you will write your first Hungarian words.",
     "Think of one reason you want Hungarian. It shapes your whole plan."],
-    tiles=[("30 mins","Your trial lesson",True),("1:1 or group","Your choice",False),("English or Arabic","Explanations",False),("A1 to B2","Level path",False)]),
+    tiles=[("45 mins","Your trial lesson",True),("1:1 or group","Your choice",False),("English or Arabic","Explanations",False),("A1 to B2","Level path",False)]),
   p4=dict(h="Your first sounds", pill="Kiejtés · Pronunciation", title="Hungarian Looks Hard. It Isn't.",
     intro="Hungarian is written exactly as it is spoken. Learn these letter pairs once and you can read almost any word. The stress always falls on the first syllable.",
     th=("Letter","Sounds like","Example","Meaning"), rows=[
@@ -175,7 +175,7 @@ T = {
   dir="rtl", series="كتاب كلوفرز للمجرية · الحصة التجريبية", page="الصفحة {n} من {m}",
   tagline="تعلّم المجرية. عِش المجرية. أحبّ المجرية.",
   cover=dict(title="حصتك الأولى<br>في المجرية", hu="Az első magyar órád", sub="ماذا يحدث في حصتك التجريبية المجانية",
-             pill="حصة مباشرة مجانية: 30 دقيقة", free="مجانًا", brand="كلوفرز · Buda"),
+             pill="حصة مباشرة مجانية: 45 دقيقة", free="مجانًا", brand="كلوفرز · Buda"),
   p2=dict(h="عن الدروس · مدرّستك", pill="الدروس", title="عن الدروس", body=[
     "Buda هي مدرسة المجرية في كلوفرز، الأكاديمية الإلكترونية التي تُدرّس الكورية لطلاب في أكثر من خمس عشرة دولة منذ 2013.",
     "الدروس مباشرة عبر مكالمة فيديو. تستطيع أن تتعلم في حصص فردية، أو في مجموعة صغيرة مع مبتدئين آخرين. تُشرح كل قاعدة بالعربية أولًا، لأن قواعد المجرية لا تشبه أي لغة تعرفها.",
@@ -186,7 +186,7 @@ T = {
     "سنوات من العمل في الترجمة والعمليات الدولية",
     "تشرح كل قاعدة بالعربية وتصحح نطقك مباشرة أثناء الحصة"],
     tiles=[("منذ 2013","تدريس أونلاين",True),("أكثر من 15 دولة","طلاب كلوفرز",False),("فردي أو مجموعة","حصص مباشرة",False),("مكالمة فيديو","من أي مكان",False)]),
-  p3=dict(h="حصتك التجريبية", pill="حصتك التجريبية", title="ماذا يحدث في 30 دقيقة", steps=[
+  p3=dict(h="حصتك التجريبية", pill="حصتك التجريبية", title="ماذا يحدث في 45 دقيقة", steps=[
     ("نتعارف ونحدد هدفك", "تحية قصيرة، ثم لماذا تريد المجرية ومن أين تبدأ. البدء من الصفر أمر طبيعي تمامًا."),
     ("أول كلماتك المجرية", "درس صغير حقيقي: الأصوات التي تجعل المجرية تبدو صعبة، وأول تحيّاتك، مع تصحيح النطق مباشرة."),
     ("خطوتك التالية", "تخرج وأنت تعرف مستواك، وهل تناسبك الحصص الفردية أم المجموعة، وكل أسئلتك مُجاب عنها.")],
@@ -195,7 +195,7 @@ T = {
     "استخدم لابتوب أو موبايل فيه ميكروفون يعمل. الكاميرا اختيارية.",
     "أحضر كراسة وقلمًا: ستكتب أول كلماتك بالمجرية.",
     "فكّر في سبب واحد يجعلك تريد المجرية. هذا السبب يبني خطتك كلها."],
-    tiles=[("30 دقيقة","حصتك التجريبية",True),("فردي أو مجموعة","اختيارك",False),("بالعربية","الشرح",False),('من <bdi>A1</bdi> إلى <bdi>B2</bdi>',"مسار المستويات",False)]),
+    tiles=[("45 دقيقة","حصتك التجريبية",True),("فردي أو مجموعة","اختيارك",False),("بالعربية","الشرح",False),('من <bdi>A1</bdi> إلى <bdi>B2</bdi>',"مسار المستويات",False)]),
   p4=dict(h="أول الأصوات", pill="Kiejtés · النطق", title="المجرية تبدو صعبة. وهي ليست كذلك.",
     intro="المجرية تُكتب كما تُنطق تمامًا. تعلّم هذه الحروف مرة واحدة وستقرأ أغلب الكلمات. والضغط دائمًا على المقطع الأول.",
     th=("الحرف","المثال","يُنطق مثل","المعنى"), rows=[

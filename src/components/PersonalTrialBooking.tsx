@@ -213,10 +213,9 @@ const PersonalTrialBooking = ({
                 </a>
               </Button>
               <p className="mt-2 text-xs text-foreground/60">
-                {tr(
-                  "What happens in your 30 minutes and how to get ready.",
-                  "ماذا يحدث في الثلاثين دقيقة، وكيف تستعد للحصة.",
-                )}
+                {language === "hungarian"
+                  ? tr("What happens in your 45 minutes and how to get ready.", "ماذا يحدث في الخمس والأربعين دقيقة، وكيف تستعد للحصة.")
+                  : tr("What happens in your 30 minutes and how to get ready.", "ماذا يحدث في الثلاثين دقيقة، وكيف تستعد للحصة.")}
               </p>
             </div>
           )}
