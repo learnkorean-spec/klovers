@@ -8,7 +8,8 @@ import { toast } from "@/hooks/use-toast";
 type Slot = {
   id: string; name: string; day_of_week: number; start_time: string; timezone: string; duration_min: number;
   capacity: number; min_to_run: number; status: "forming" | "live" | "closed"; meeting_url: string | null;
-  telegram_invite_url: string | null; start_date: string | null;
+  telegram_invite_url: string | null; start_date: string | null; is_active: boolean;
+  kind?: "core" | "suggested"; expires_at?: string | null;
 };
 type Seat = {
   id: string; slot_id: string; name: string; contact: string; country: string | null; status: string;
@@ -34,7 +35,7 @@ export default function HungarianGroups() {
 
   const load = useCallback(async () => {
     const [{ data: s }, { data: q }] = await Promise.all([
-      (supabase as any).from("hu_group_slots").select("*").order("day_of_week"),
+      (supabase as any).from("hu_group_slots").select("*").eq("is_active", true).order("day_of_week"),
       (supabase as any).from("hu_group_seats").select("*").neq("status", "released").order("created_at"),
     ]);
     setSlots((s ?? []) as Slot[]);
@@ -70,10 +71,26 @@ export default function HungarianGroups() {
                 <p className="font-semibold">{DAYS[slot.day_of_week]} {slot.start_time.slice(0, 5)} Cairo</p>
                 <p className="text-xs text-muted-foreground">{slot.duration_min} min · {mine.length} of {slot.capacity} seats · starts at {slot.min_to_run}</p>
               </div>
-              <Badge variant={slot.status === "live" ? "default" : "secondary"}>{slot.status === "live" ? "Live" : "Forming"}</Badge>
+              <div className="flex items-center gap-1">
+                {slot.kind === "suggested" && <Badge variant="outline">Student's time</Badge>}
+                <Badge variant={slot.status === "live" ? "default" : "secondary"}>{slot.status === "live" ? "Live" : "Forming"}</Badge>
+              </div>
             </div>
+            {slot.kind === "suggested" && slot.status === "forming" && slot.expires_at && (
+              <p className="text-xs text-muted-foreground">
+                Closes {new Date(slot.expires_at).toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short" })} if fewer than {slot.min_to_run} join. The bot then offers them a regular class or private.
+              </p>
+            )}
 
-            {mine.length === 0 ? <p className="text-muted-foreground">Nobody yet.</p> : (
+            {mine.length === 0 ? (
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-muted-foreground">Nobody yet.</p>
+                <Button size="sm" variant="ghost" disabled={busy}
+                  onClick={() => { if (confirm(`Retire ${DAYS[slot.day_of_week]} ${slot.start_time.slice(0, 5)}? It disappears from the Buda page.`)) void call("admin_hu_retire_slot", { _slot: slot.id }, "Class retired"); }}>
+                  Retire this class
+                </Button>
+              </div>
+            ) : (
               <ul className="divide-y">
                 {mine.map((q) => (
                   <li key={q.id} className="flex flex-wrap items-center justify-between gap-2 py-2">

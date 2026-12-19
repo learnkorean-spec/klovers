@@ -8,6 +8,7 @@ type Row = {
   id: string; user_id: string | null; name: string; contact: string; source: string;
   starts_at: string; duration_min: number; timezone: string; country: string;
   note: string | null; status: "pending" | "confirmed" | "declined"; created_at: string;
+  hu_seat_id?: string | null;
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -21,12 +22,14 @@ const SOURCE_LABELS: Record<string, string> = {
   change_class: "Change class (student)",
   resubmit_schedule: "Resubmit schedule",
   private_student: "Private student",
+  hu_group: "Hungarian group: new class",
 };
 const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
 
-/** Personal trial classes are 45 minutes; other requests keep the stored length. */
+/** Personal trials and Hungarian group classes are 45 minutes; others keep the stored length. */
 const lengthFor = (r: Pick<Row, "source" | "duration_min">) =>
-  r.source.startsWith("personal_trial_") ? 45 : r.duration_min;
+  r.source.startsWith("personal_trial_") || r.source === "hu_group" ? 45 : r.duration_min;
+const BOT = "learnkoreanwithkloversbot";
 
 const fmt = (iso: string, tz: string, withDate = true) =>
   new Date(iso).toLocaleString("en-GB", {
@@ -48,6 +51,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
   const [others, setOthers] = useState<Row[]>([]);
   const [stillFree, setStillFree] = useState<boolean | null>(null);
   const [linked, setLinked] = useState<string | null>(null);
+  const [seatCode, setSeatCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -84,6 +88,21 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
     return () => { live = false; };
   }, [id]);
 
+  // Hungarian group: after confirming, the student's seat link for the bot.
+  useEffect(() => {
+    if (row?.source !== "hu_group" || row.status !== "confirmed") return;
+    void (async () => {
+      let seatId = row.hu_seat_id;
+      if (!seatId) {
+        const { data } = await (supabase as any).from("time_suggestions").select("hu_seat_id").eq("id", row.id).maybeSingle();
+        seatId = data?.hu_seat_id;
+      }
+      if (!seatId) return;
+      const { data: seat } = await (supabase as any).from("hu_group_seats").select("link_code").eq("id", seatId).maybeSingle();
+      if (seat?.link_code) setSeatCode(seat.link_code);
+    })();
+  }, [row?.id, row?.status, row?.source, row?.hu_seat_id]);
+
   const group = useMemo(() => (row ? [row, ...others] : []), [row, others]);
 
   const resolve = async (ids: string[], confirm: boolean) => {
@@ -108,7 +127,10 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
   const len = lengthFor(row);
   const start = new Date(row.starts_at);
   const when = start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  const reply = `Hi ${row.name}, your class time is confirmed: ${when} (${row.timezone}), ${len} minutes.`;
+  const isGroup = row.source === "hu_group";
+  const reply = isGroup
+    ? `Hi ${row.name}, your Hungarian group time is confirmed: every ${start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", hour: "2-digit", minute: "2-digit" })} (${row.timezone}), ${len} minutes, starting ${when}. Your seat is saved. The group starts when 3 students join and you pay only then. Open Telegram so we can reach you: ${seatCode ? `https://t.me/${BOT}?start=${seatCode}` : "kloversegy.com/learn-hungarian"}`
+    : `Hi ${row.name}, your class time is confirmed: ${when} (${row.timezone}), ${len} minutes.`;
   const isEmail = row.contact.includes("@");
   const contactHref = isEmail
     ? `mailto:${row.contact}?subject=${encodeURIComponent("Your class time")}&body=${encodeURIComponent(reply)}`
@@ -164,6 +186,15 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
         </div>
       )}
 
+      {isGroup && row.status === "pending" && (
+        <p className="rounded bg-primary/10 p-2">
+          Confirming creates a new weekly Hungarian group at this time (Cairo day and hour), with this student in seat 1. It is shown on the Buda page for 14 days; if 3 students have not joined by then, it closes and they are offered a regular class or private.
+        </p>
+      )}
+      {isGroup && row.status === "confirmed" && (
+        <p className="text-muted-foreground">New group created. Manage it under Hungarian groups on the Today page.</p>
+      )}
+
       {row.status === "pending" ? (
         <div className="flex flex-wrap gap-2">
           <Button size="sm" disabled={busy} onClick={() => resolve([row.id], true)}>Confirm time</Button>
@@ -172,7 +203,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       ) : row.status === "confirmed" ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium text-primary">Confirmed</span>
-          <Button size="sm" variant="outline" asChild><a href={calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
+          <Button size="sm" variant="outline" asChild><a href={isGroup ? `${calendarHref}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY")}` : calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
           <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
         </div>
       ) : (

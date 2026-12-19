@@ -1,16 +1,20 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
+const CORE = [
+  { id: "s1", name: "Mon", day_of_week: 1, start_time: "19:00", timezone: "Africa/Cairo", duration_min: 45, capacity: 8, min_to_run: 3, status: "forming", taken: 2, kind: "core" },
+  { id: "s2", name: "Wed", day_of_week: 3, start_time: "11:00", timezone: "Africa/Cairo", duration_min: 45, capacity: 8, min_to_run: 3, status: "forming", taken: 8, kind: "core" },
+];
+let overview: any[] = CORE;
 const rpc = vi.fn(async (name: string, args?: any) => {
-  if (name === "hu_group_overview") {
-    return { data: [
-      { id: "s1", name: "Mon", day_of_week: 1, start_time: "19:00", timezone: "Africa/Cairo", duration_min: 45, capacity: 8, min_to_run: 3, status: "forming", taken: 2 },
-      { id: "s2", name: "Wed", day_of_week: 3, start_time: "11:00", timezone: "Africa/Cairo", duration_min: 45, capacity: 8, min_to_run: 3, status: "forming", taken: 8 },
-    ] };
-  }
+  if (name === "hu_group_overview") return { data: overview };
+  if (name === "get_free_times") return { data: [], error: null };
   return { data: "abc123code", error: null };
 });
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc: (n: string, a?: any) => rpc(n, a) } }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { rpc: (n: string, a?: any) => rpc(n, a), auth: { getSession: async () => ({ data: { session: null } }) } },
+}));
+vi.mock("@/contexts/LanguageContext", () => ({ useLanguage: () => ({ language: "en" }) }));
 
 import HungarianGroupPicker, { nextOccurrence } from "../HungarianGroupPicker";
 
@@ -28,6 +32,24 @@ describe("nextOccurrence", () => {
 });
 
 describe("HungarianGroupPicker", () => {
+  it("offers 'suggest a time' for a new group when no student class is open, and marks the class closest to starting", async () => {
+    overview = CORE;
+    render(<HungarianGroupPicker tr={tr} accentColor="#003" />);
+    await waitFor(() => expect(screen.getByText(/Only 1 more needed to start/)).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: /suggest a time/i }));
+    await waitFor(() => expect(screen.getByText(/becomes a new weekly group class/)).toBeTruthy());
+  });
+
+  it("hides 'suggest a time' while a student-suggested class is forming and shows it as a third class", async () => {
+    overview = [...CORE, { id: "s3", name: "Tue (student time)", day_of_week: 2, start_time: "14:00", timezone: "Africa/Cairo", duration_min: 45,
+      capacity: 8, min_to_run: 3, status: "forming", taken: 1, kind: "suggested", expires_at: new Date(Date.now() + 10 * 86_400_000).toISOString() }];
+    render(<HungarianGroupPicker tr={tr} accentColor="#003" />);
+    await waitFor(() => expect(screen.getByText(/New time suggested by a student. Open for 10 more days/)).toBeTruthy());
+    expect(screen.queryByRole("button", { name: /suggest a time/i })).toBeNull();
+    expect(screen.getByText(/joining it is the fastest way to start/)).toBeTruthy();
+    overview = CORE;
+  });
+
   it("shows seat progress, disables a full class, reserves and offers the Telegram link", async () => {
     render(<HungarianGroupPicker tr={tr} accentColor="#003" />);
     await waitFor(() => expect(screen.getByText(/2 of 3 students needed to start/)).toBeTruthy());

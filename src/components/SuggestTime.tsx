@@ -27,15 +27,18 @@ const ERRORS: Record<string, [string, string, string]> = {
   time_taken: ["That time was just taken. Pick another.", "تم حجز هذا الوقت للتو. يمكن اختيار وقت آخر.", "Waktu itu baru saja terisi. Pilih yang lain."],
   too_many: ["You already have requests waiting for a reply.", "لديك طلبات في انتظار الرد بالفعل.", "Kamu sudah punya permintaan yang menunggu jawaban."],
   missing_details: ["Add your name and an email or WhatsApp number.", "يرجى كتابة الاسم والبريد الإلكتروني أو رقم واتساب.", "Isi nama dan email atau nomor WhatsApp."],
+  suggested_class_open: ["A student-suggested class is already forming. Please join one of the classes above.", "توجد بالفعل حصة مقترحة من طالب قيد التكوين. يمكنك الانضمام لإحدى الحصص أعلاه.", "Sudah ada kelas usulan siswa yang sedang dibentuk. Silakan gabung salah satu kelas di atas."],
 };
 
 interface Props {
   /** Which calendar the request came from, shown to Re. */
   source: string;
   className?: string;
+  /** Replaces the dialog's first line (e.g. for group classes). */
+  description?: string;
 }
 
-const SuggestTime = ({ source, className }: Props) => {
+const SuggestTime = ({ source, className, description }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string, id: string) => (isAr ? ar : language === "id" ? id : en);
@@ -111,7 +114,7 @@ const SuggestTime = ({ source, className }: Props) => {
     });
     setBusy(false);
     if (e) {
-      const known = ERRORS[e.message];
+      const known = ERRORS[Object.keys(ERRORS).find((k) => e.message?.includes(k)) ?? ""];
       setError(known ? tr(...known) : tr("Couldn't send. Try again.", "تعذر الإرسال. حاول مرة أخرى.", "Gagal mengirim. Coba lagi."));
       if (e.message === "time_taken") { setPicked(""); void load(); }
       return;
@@ -133,7 +136,7 @@ const SuggestTime = ({ source, className }: Props) => {
           <DialogHeader>
             <DialogTitle>{tr("Suggest a time", "اقتراح موعد", "Usulkan waktu")}</DialogTitle>
             <DialogDescription>
-              {tr("Pick one of the teacher's free hours. It is booked only after she confirms.", "اختر من الأوقات المتاحة للمعلمة. يتأكد الموعد بعد موافقتها.", "Pilih dari jam kosong guru. Jadwal pasti setelah dikonfirmasi.")}
+              {description ?? tr("Pick one of the teacher's free hours. It is booked only after she confirms.", "اختر من الأوقات المتاحة للمعلمة. يتأكد الموعد بعد موافقتها.", "Pilih dari jam kosong guru. Jadwal pasti setelah dikonfirmasi.")}
             </DialogDescription>
           </DialogHeader>
           {sent ? (

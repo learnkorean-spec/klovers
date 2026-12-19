@@ -8,10 +8,13 @@
 //   2. Reminder       about 24 hours left to pay: one nudge.
 //   3. Release        the 48 hours passed unpaid: the seat is freed and the student told.
 //   4. Go-live links  the class is live: each active seat gets the class link once.
+//   0. Expire         a student-suggested class still short of min_to_run after
+//                     14 days (expires_at) closes; seats are freed and each
+//                     student is offered a regular class or private.
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
-import { liveText, paymentText, releasedText, reminderText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
+import { liveText, paymentText, releasedText, reminderText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -33,7 +36,7 @@ Deno.serve(async (req) => {
     console.error(e);
     return new Response(JSON.stringify({ error: "config error" }), { status: 500 });
   }
-  const out = { asked: 0, reminded: 0, released: 0, links: 0, no_telegram: 0, errors: [] as string[] };
+  const out = { expired: 0, asked: 0, reminded: 0, released: 0, links: 0, no_telegram: 0, errors: [] as string[] };
   const now = Date.now();
 
   const { data: slots } = await supabase.from("hu_group_slots").select("*").eq("is_active", true);
@@ -41,6 +44,23 @@ Deno.serve(async (req) => {
     const { data: seatRows } = await supabase.from("hu_group_seats").select("*")
       .eq("slot_id", slot.id).in("status", ["reserved", "payment_due", "paid", "active"]);
     const seats = (seatRows ?? []) as (HuSeat & { pay_requested_at: string | null; pay_reminded_at: string | null; links_sent_at: string | null; payment_msg_sent_at: string | null })[];
+
+    // 0. A student-suggested class that did not fill in time closes.
+    if (slot.kind === "suggested" && slot.status === "forming" && slot.expires_at
+        && new Date(slot.expires_at).getTime() <= now && seats.length < slot.min_to_run) {
+      const { error } = await supabase.from("hu_group_slots").update({ is_active: false, status: "closed" })
+        .eq("id", slot.id).eq("status", "forming");
+      if (error) { out.errors.push(error.message); continue; }
+      await supabase.from("hu_group_seats").update({ status: "released", updated_at: new Date().toISOString() })
+        .eq("slot_id", slot.id).in("status", ["reserved", "payment_due"]);
+      for (const seat of seats) if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, suggestedClosedText(seat));
+      const names = seats.map((s) => `${s.name} (${s.contact})`).join("\n");
+      await sendText(cfg.bot_token, cfg.admin_chat_id,
+        `⌛ ${slot.name}: ما اكتملش (${seats.length} من ${slot.min_to_run}) في 14 يوم فاتقفل. عرضت عليهم موعد أساسي أو برايفت.` +
+        (names ? `\n${names}` : ""));
+      out.expired++;
+      continue;
+    }
 
     // 1. Ask to pay once the class has enough seats.
     if (slot.status === "forming" && seats.length >= slot.min_to_run) {

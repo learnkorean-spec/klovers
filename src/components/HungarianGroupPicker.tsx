@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { normalizeCountry, tierCountries, type TierKey } from "@/lib/stripePrices";
 import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
+import SuggestTime from "@/components/SuggestTime";
 
 /**
  * Buda group classes, the same idea as the Korean groups (Re, 19 Dec 2026):
@@ -13,11 +14,17 @@ import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
  * Telegram link shown right after lets the bot reach her. When 3 seats are
  * taken the bot asks all of them to pay (48 hours); Re confirms payments and
  * makes the group live; the class link then arrives on Telegram. Max 8.
+ *
+ * If neither regular class suits, the student suggests a time from Re's free
+ * hours. Once Re confirms, it becomes a third class ("suggested", seat 1 is
+ * theirs) shown to everyone for 14 days. Only one suggested class is open at a
+ * time, and the class closest to starting is listed first (hu_group_overview).
  */
 
 type Slot = {
   id: string; name: string; day_of_week: number; start_time: string; timezone: string;
   duration_min: number; capacity: number; min_to_run: number; status: string; taken: number;
+  kind?: "core" | "suggested"; expires_at?: string | null;
 };
 
 const DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -121,6 +128,8 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
 
   const close = () => { setChosen(null); setCode(""); setError(""); };
   if (!slots || slots.length === 0) return null;
+  const suggestedOpen = slots.some((s) => s.kind === "suggested" && s.status === "forming");
+  const almost = (s: Slot) => s.status === "forming" && s.taken > 0 && s.taken < s.min_to_run;
 
   return (
     <div className="mb-10" id="group-classes">
@@ -133,12 +142,23 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
           "اختر حصة أسبوعية واحجز مقعدك مجانًا. عند انضمام ٣ طلاب نطلب من الجميع الدفع وتبدأ المجموعة.",
         )}
       </p>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {slots.map((s) => {
+      <div className={`mt-5 grid gap-3 sm:grid-cols-2 ${slots.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+        {slots.map((s, i) => {
           const w = when(s);
           const full = s.taken >= s.capacity;
+          const daysLeft = s.expires_at ? Math.max(1, Math.ceil((new Date(s.expires_at).getTime() - Date.now()) / 86_400_000)) : null;
           return (
-            <div key={s.id} className="rounded-xl border border-border bg-background p-4">
+            <div key={s.id} className="rounded-xl border bg-background p-4" style={{ borderColor: i === 0 && almost(s) ? accentColor : undefined, borderWidth: i === 0 && almost(s) ? 2 : 1 }}>
+              {i === 0 && almost(s) && (
+                <p className="mb-1 text-xs font-semibold" style={{ color: accentColor }}>
+                  {tr(`Only ${s.min_to_run - s.taken} more needed to start`, `ينقصها ${s.min_to_run - s.taken} فقط لتبدأ`)}
+                </p>
+              )}
+              {s.kind === "suggested" && s.status === "forming" && (
+                <p className="mb-1 text-xs text-foreground/70">
+                  {tr(`New time suggested by a student. Open for ${daysLeft} more days.`, `موعد جديد اقترحه طالب. متاح ${daysLeft} أيام أخرى.`)}
+                </p>
+              )}
               <p className="font-semibold">{isAr ? DAYS_AR[s.day_of_week] : DAYS_EN[s.day_of_week]}, {w.cairo}</p>
               <p className="text-xs text-foreground/60">{tr("Cairo time", "بتوقيت القاهرة")} · {s.duration_min} {tr("minutes", "دقيقة")}</p>
               {w.differs && <p className="mt-1 text-sm" dir="ltr">{tr("Your time: ", "بتوقيتك: ")}{w.mine}</p>}
@@ -161,6 +181,19 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
           );
         })}
       </div>
+
+      {suggestedOpen ? (
+        <p className="mt-4 text-center text-xs text-foreground/60">
+          {tr("None suit you? A new student-suggested class is open above: joining it is the fastest way to start.",
+            "لا يناسبك أي موعد؟ يوجد أعلاه موعد جديد اقترحه طالب، والانضمام إليه أسرع طريقة للبدء.")}
+        </p>
+      ) : (
+        <SuggestTime source="hu_group" className="mt-4"
+          description={tr(
+            "Pick one of the teacher's free hours. Once she confirms, it becomes a new weekly group class with your seat saved, and other students can join it.",
+            "اختر من الأوقات المتاحة للمعلمة. بعد موافقتها يصبح موعدًا أسبوعيًا لمجموعة جديدة ومقعدك محجوز فيه، ويمكن لطلاب آخرين الانضمام.",
+          )} />
+      )}
 
       <Dialog open={!!chosen} onOpenChange={(o) => { if (!o) close(); }}>
         <DialogContent className="max-w-md">
