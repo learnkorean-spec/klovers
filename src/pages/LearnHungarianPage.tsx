@@ -355,26 +355,84 @@ const LearnHungarianPage = () => {
           </div>
         </section>
 
-        {/* The six levels, each with its own page (14 Dec 2026). */}
+        {/* The six levels, each with its own page (14 Dec 2026).
+            Reworked 19 Dec 2026 for booking: A1 marked "start here", study
+            hours on every card, and a trial CTA right under the grid instead
+            of a lone underlined link. Level pages stay a secondary action. */}
         <section className="py-20 border-b scroll-mt-24" id="levels">
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 className="text-2xl sm:text-3xl font-semibold text-foreground" style={displayFont}>
               {tr("Hungarian levels", "مستويات المجرية")}
             </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-foreground/70">
+              {tr(
+                "Not sure where you stand? You do not have to guess. Book a trial lesson and we will place you in the right level together.",
+                "لست متأكدًا من مستواك؟ لا داعي للتخمين. احجز حصة تجريبية وسنحدد معًا المستوى المناسب لك."
+              )}
+            </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {HU_LEVELS.map((l) => (
-                <li key={l.id}>
-                  <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}/${l.id}`} className="block h-full rounded-2xl border border-border p-5 hover:border-foreground">
-                    <span className="inline-block rounded-lg px-3 py-1 font-bold" style={{ backgroundColor: DANUBE, color: GOLD }}>{l.id.toUpperCase()}</span>
-                    <span className="ms-2 font-bold text-foreground">{l.name[isAr ? "ar" : "en"]}</span>
-                    <span className="mt-3 block text-sm leading-relaxed text-foreground/70">{l.summary[isAr ? "ar" : "en"]}</span>
-                  </Link>
-                </li>
-              ))}
+              {HU_LEVELS.map((l) => {
+                const start = l.id === "a1";
+                return (
+                  <li key={l.id}>
+                    <Link
+                      to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}/${l.id}`}
+                      className="group relative flex h-full flex-col rounded-2xl border-2 bg-background p-5 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                      style={{ borderColor: start ? DANUBE : "hsl(var(--border))" }}
+                    >
+                      {start && (
+                        <span
+                          className="absolute -top-3 end-4 rounded-full px-3 py-1 text-xs font-bold"
+                          style={{ backgroundColor: GOLD, color: DANUBE, border: `1px solid ${DANUBE}` }}
+                        >
+                          {tr("Start here", "ابدأ من هنا")}
+                        </span>
+                      )}
+                      <div className="flex items-center gap-2">
+                        <span className="inline-block rounded-lg px-3 py-1 font-bold" style={{ backgroundColor: DANUBE, color: GOLD }}>{l.id.toUpperCase()}</span>
+                        <span className="font-bold text-foreground">{l.name[isAr ? "ar" : "en"]}</span>
+                      </div>
+                      <span className="mt-3 block text-sm leading-relaxed text-foreground/75">{l.summary[isAr ? "ar" : "en"]}</span>
+                      <span className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
+                        <span className="text-foreground/60">{l.hours[isAr ? "ar" : "en"]}</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-foreground">
+                          {tr("What you learn", "ماذا تتعلم")}
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-            <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}`} className="mt-6 inline-block font-semibold underline text-foreground">
-              {tr("Compare all levels", "قارن بين كل المستويات")}
-            </Link>
+
+            <div
+              className="mt-10 flex flex-col items-start gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+              style={{ backgroundColor: DANUBE, color: "#FFFFFF" }}
+            >
+              <div>
+                <p className="text-xl font-semibold" style={displayFont}>
+                  {tr("Ready to start with a real teacher?", "جاهز تبدأ مع معلمة حقيقية؟")}
+                </p>
+                <p className="mt-1 text-sm text-white/75">
+                  {tr(
+                    "Pick a time that suits you. In the trial you speak your first Hungarian and get your level.",
+                    "اختر الوقت المناسب لك. في الحصة التجريبية تتكلم أولى جملك بالمجرية وتعرف مستواك."
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button asChild size="lg" className="font-bold" style={{ backgroundColor: GOLD, color: "#111111" }}>
+                  <a href="#trial">
+                    {tr("Book a trial lesson", "احجز حصة تجريبية")}
+                    <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+                  </a>
+                </Button>
+                <Link to={`${isAr ? "/ar" : ""}${HU_LEVELS_PATH}`} className="text-sm font-semibold text-white/85 underline hover:text-white">
+                  {tr("Compare all levels", "قارن بين كل المستويات")}
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
