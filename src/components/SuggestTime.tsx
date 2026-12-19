@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { ar as arLocale, id as idLocale, enUS } from "date-fns/locale";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CalendarPlus, CheckCircle2, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -44,6 +47,7 @@ const SuggestTime = ({ source, className }: Props) => {
   const [country, setCountry] = useState(() => COUNTRIES.find(([, z]) => z === Intl.DateTimeFormat().resolvedOptions().timeZone)?.[0] ?? "");
   const [day, setDay] = useState("");
   const [picked, setPicked] = useState<string>("");
+  const [month, setMonth] = useState<Date>(() => new Date());
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
@@ -85,6 +89,14 @@ const SuggestTime = ({ source, className }: Props) => {
     return map;
   }, [times, tz, locale]);
 
+  const dayPickerLocale = isAr ? arLocale : language === "id" ? idLocale : enUS;
+  const dayDate = (key: string) => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d); };
+  const selectedDate = day ? dayDate(day) : undefined;
+  const sortedKeys = useMemo(() => [...days.keys()].sort(), [days]);
+  const firstDate = sortedKeys.length ? dayDate(sortedKeys[0]) : undefined;
+  const lastDate = sortedKeys.length ? dayDate(sortedKeys[sortedKeys.length - 1]) : undefined;
+  useEffect(() => { if (firstDate) setMonth(firstDate); }, [firstDate?.getTime()]);
+
   const submit = async () => {
     setBusy(true);
     setError("");
@@ -117,7 +129,7 @@ const SuggestTime = ({ source, className }: Props) => {
         {tr("None of these times suit me: suggest a time", "لا يناسبني أي موعد: أقترح وقتًا", "Tidak ada yang cocok: usulkan waktu")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto" dir={isAr ? "rtl" : "ltr"}>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto" dir={isAr ? "rtl" : "ltr"}>
           <DialogHeader>
             <DialogTitle>{tr("Suggest a time", "اقتراح موعد", "Usulkan waktu")}</DialogTitle>
             <DialogDescription>
@@ -156,34 +168,47 @@ const SuggestTime = ({ source, className }: Props) => {
                 <p className="text-sm text-muted-foreground">{tr("No free times to show right now. Message us on WhatsApp.", "لا توجد أوقات متاحة للعرض حاليًا. يمكن مراسلتنا على واتساب.", "Belum ada waktu kosong. Hubungi kami lewat WhatsApp.")}</p>
               ) : (
                 <>
-                  <div className="space-y-1">
-                    <Label htmlFor="st-day">{tr("Day", "اليوم", "Hari")}</Label>
-                    <select id="st-day" className={field} value={day} onChange={(e) => { setDay(e.target.value); setPicked(""); }}>
-                      <option value="">{tr("Choose a day", "اختيار اليوم", "Pilih hari")}</option>
-                      {[...days].map(([k, d]) => <option key={k} value={k}>{d.label}</option>)}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <Label htmlFor="st-time">{tr("Time", "الوقت", "Jam")}</Label>
-                    <select
-                      id="st-time"
-                      className={field}
-                      dir="ltr"
-                      value={picked}
-                      disabled={!days.get(day)}
-                      onChange={(e) => setPicked(e.target.value)}
-                    >
-                      <option value="">
+                  <div className="grid gap-3 sm:grid-cols-[auto_1fr]">
+                    <div className="mx-auto rounded-md border border-input" dir="ltr">
+                      <Calendar
+                        mode="single"
+                        locale={dayPickerLocale}
+                        month={month}
+                        onMonthChange={setMonth}
+                        selected={selectedDate}
+                        onSelect={(d) => {
+                          if (!d) return;
+                          setDay(format(d, "yyyy-MM-dd"));
+                          setPicked("");
+                        }}
+                        fromDate={firstDate}
+                        toDate={lastDate}
+                        disabled={(d) => !days.has(format(d, "yyyy-MM-dd"))}
+                        modifiers={{ free: (d) => days.has(format(d, "yyyy-MM-dd")) }}
+                        modifiersClassNames={{ free: "font-semibold underline decoration-primary decoration-2 underline-offset-4" }}
+                        showOutsideDays={false}
+                      />
+                    </div>
+                    <div className="space-y-2" aria-live="polite">
+                      <p className="text-sm font-medium text-foreground">
                         {days.get(day)
-                          ? tr("Choose a time", "اختيار الوقت", "Pilih jam")
-                          : tr("Choose a day first", "اختيار اليوم أولًا", "Pilih hari dulu")}
-                      </option>
-                      {(days.get(day)?.times ?? []).map((t) => (
-                        <option key={t.toISOString()} value={t.toISOString()}>
-                          {t.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: tz })}
-                        </option>
-                      ))}
-                    </select>
+                          ? days.get(day)!.label
+                          : tr("Pick a day to see the free times", "اختيار يوم لعرض الأوقات المتاحة", "Pilih hari untuk melihat jam kosong")}
+                      </p>
+                      {days.get(day) && (
+                        <div className="grid max-h-64 grid-cols-2 gap-2 overflow-y-auto pe-1" dir="ltr">
+                          {days.get(day)!.times.map((t) => {
+                            const iso = t.toISOString();
+                            return (
+                              <Button key={iso} type="button" variant={picked === iso ? "default" : "outline"} aria-pressed={picked === iso} className="min-h-11" onClick={() => setPicked(iso)}>
+                                {t.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: tz })}
+                              </Button>
+                            );
+                          })}
+                        </div>
+                      )}
+                      <p className="text-xs text-muted-foreground" dir="ltr">{tz.replace(/_/g, " ")}</p>
+                    </div>
                   </div>
                   {picked && (
                     <div className="space-y-3">
