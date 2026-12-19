@@ -634,6 +634,13 @@ Deno.serve(async (req) => {
         return new Response("ok");
       }
 
+      // Re pressing Start on a Hungarian seat link from her own Telegram
+      // (testing the flow with her test account): link it like a student's.
+      const reStart = text.match(/^\/start(?:@\w+)?\s+([A-Za-z0-9_-]{1,64})$/);
+      if (reStart && await handleHuSeatStart(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, reStart[1])) {
+        return new Response("ok");
+      }
+
       // Anything else Re sends her own bot — nothing to do.
       return new Response("ok");
     }

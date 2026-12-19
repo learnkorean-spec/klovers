@@ -63,6 +63,10 @@ export function huUsdPrice(seat: Pick<HuSeat, "country" | "price_label">): numbe
 }
 
 export function confirmText(seat: HuSeat, slot: HuSlot, taken: number): string {
+  if (slot.status === "live" || taken >= slot.min_to_run) {
+    return `أهلاً ${seat.name} 👋\nحجزت مقعدك في مجموعة المجرية ✅\n${slotWhen(slot)}\n\n` +
+      `المجموعة مكتملة 🎉 هبعتلك هنا طريقة الدفع خلال ربع ساعة، فسيبك من الشات ده مفتوح 🙏`;
+  }
   return `أهلاً ${seat.name} 👋\nحجزت مقعدك في مجموعة المجرية ✅\n${slotWhen(slot)}\n\n` +
     `المجموعة بتبدأ لما نكون ${slot.min_to_run} طلاب. دلوقتي إحنا ${Math.min(taken, slot.min_to_run)} من ${slot.min_to_run}.\n` +
     `أول ما نكتمل هبعتلك هنا مباشرة طريقة الدفع، فسيبك من الشات ده مفتوح 🙏`;
@@ -80,6 +84,10 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
     : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;
   return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot)}\n\n${price}${how}\n\n` +
     `عندك 48 ساعة، وبعدها المقعد بيتحرر لحد تاني.`;
+}
+
+export function paidText(seat: HuSeat): string {
+  return `تم تأكيد دفعك يا ${seat.name} ✅ مقعدك في مجموعة المجرية محجوز.\nهبعتلك هنا رابط الحصة أول ما المجموعة تبدأ.`;
 }
 
 export function reminderText(seat: HuSeat): string {

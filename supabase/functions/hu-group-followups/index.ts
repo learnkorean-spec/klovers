@@ -8,13 +8,16 @@
 //   2. Reminder       about 24 hours left to pay: one nudge.
 //   3. Release        the 48 hours passed unpaid: the seat is freed and the student told.
 //   4. Go-live links  the class is live: each active seat gets the class link once.
+//   5. Paid note      Re confirmed a payment (or Stripe did) before the class is
+//                     live: the student is told once. Marker: pay_due_at is
+//                     cleared (a paid seat has no further use for it).
 //   0. Expire         a student-suggested class still short of min_to_run after
 //                     14 days (expires_at) closes; seats are freed and each
 //                     student is offered a regular class or private.
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
-import { liveText, paymentText, releasedText, reminderText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
+import { liveText, paidText, paymentText, releasedText, reminderText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -36,7 +39,7 @@ Deno.serve(async (req) => {
     console.error(e);
     return new Response(JSON.stringify({ error: "config error" }), { status: 500 });
   }
-  const out = { expired: 0, asked: 0, reminded: 0, released: 0, links: 0, no_telegram: 0, errors: [] as string[] };
+  const out = { expired: 0, asked: 0, reminded: 0, released: 0, links: 0, paid_notes: 0, no_telegram: 0, errors: [] as string[] };
   const now = Date.now();
 
   const { data: slots } = await supabase.from("hu_group_slots").select("*").eq("is_active", true);
@@ -62,8 +65,9 @@ Deno.serve(async (req) => {
       continue;
     }
 
-    // 1. Ask to pay once the class has enough seats.
-    if (slot.status === "forming" && seats.length >= slot.min_to_run) {
+    // 1. Ask to pay once the class has enough seats. A seat saved in a class
+    // that is already live is asked straight away (it used to wait forever).
+    if ((slot.status === "forming" && seats.length >= slot.min_to_run) || slot.status === "live") {
       const missing: string[] = [];
       let newlyAsked = 0;
       for (const seat of seats.filter((s) => s.status === "reserved")) {
@@ -86,7 +90,9 @@ Deno.serve(async (req) => {
       if (newlyAsked > 0) {
         out.no_telegram += missing.length;
         await sendText(cfg.bot_token, cfg.admin_chat_id,
-          `🇭🇺 ${slot.name}: وصلنا ${seats.length} طلاب، وطلبت منهم الدفع على تيليجرام (مهلة 48 ساعة).` +
+          (slot.status === "live"
+            ? `🇭🇺 ${slot.name} (شغالة): ${newlyAsked} طالب جديد حجز، وطلبت منه الدفع على تيليجرام (مهلة 48 ساعة).`
+            : `🇭🇺 ${slot.name}: وصلنا ${seats.length} طلاب، وطلبت منهم الدفع على تيليجرام (مهلة 48 ساعة).`) +
           (missing.length ? `\n⚠️ مش مربوطين بتيليجرام، ابعتي لهم يدوي:\n${missing.join("\n")}` : ""));
       }
     }
@@ -108,6 +114,15 @@ Deno.serve(async (req) => {
           out.reminded++;
         }
       }
+    }
+
+    // 5. Payment confirmed while the class is still forming: tell the student once.
+    for (const seat of seats.filter((s) => s.status === "paid" && s.pay_due_at && s.chat_id)) {
+      const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat));
+      if (r.ok) {
+        await supabase.from("hu_group_seats").update({ pay_due_at: null }).eq("id", seat.id).eq("status", "paid");
+        out.paid_notes++;
+      } else out.errors.push(`paid note ${seat.id}: ${r.description}`);
     }
 
     // 4. Live class: send each active student the class link once.
