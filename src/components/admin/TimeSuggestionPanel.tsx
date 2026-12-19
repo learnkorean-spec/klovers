@@ -3,12 +3,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
+import { buildNotice, noticeText } from "../../../supabase/functions/_shared/timeSuggestionNotice";
 
 type Row = {
   id: string; user_id: string | null; name: string; contact: string; source: string;
   starts_at: string; duration_min: number; timezone: string; country: string;
   note: string | null; status: "pending" | "confirmed" | "declined"; created_at: string;
   hu_seat_id?: string | null;
+  student_notified_at?: string | null; student_notified_via?: string | null;
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -29,7 +31,6 @@ const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
 /** Personal trials and Hungarian group classes are 45 minutes; others keep the stored length. */
 const lengthFor = (r: Pick<Row, "source" | "duration_min">) =>
   r.source.startsWith("personal_trial_") || r.source === "hu_group" ? 45 : r.duration_min;
-const BOT = "learnkoreanwithkloversbot";
 
 const fmt = (iso: string, tz: string, withDate = true) =>
   new Date(iso).toLocaleString("en-GB", {
@@ -105,9 +106,30 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
 
   const group = useMemo(() => (row ? [row, ...others] : []), [row, others]);
 
+  /**
+   * Re, 20 Dec 2026: the student hears about Confirm / Decline on their own,
+   * by email (contact is an email) and/or Telegram (the bot already has a chat
+   * with them). Nothing reaches a WhatsApp-only contact; "Tell the student"
+   * stays for that. The edge function never sends the same suggestion twice.
+   */
+  const notify = async (one: string): Promise<string[] | null> => {
+    let data: any = null;
+    try {
+      const res = await (supabase as any).functions.invoke("time-suggestion-notify", { body: { id: one } });
+      if (res.error) { console.error("time-suggestion-notify:", res.error.message); return null; }
+      data = res.data;
+    } catch (e) { console.error("time-suggestion-notify:", e); return null; }
+    const via: string[] = data?.via ?? [];
+    if (one === row?.id && via.length) {
+      setRow((r) => (r ? { ...r, student_notified_at: new Date().toISOString(), student_notified_via: via.join(",") } : r));
+    }
+    return via;
+  };
+
   const resolve = async (ids: string[], confirm: boolean) => {
     setBusy(true);
     let last = "";
+    let told = 0, notTold = 0;
     for (const one of ids) {
       const { data, error } = await (supabase as any).rpc("admin_resolve_time_suggestion", { _id: one, _confirm: confirm });
       if (error) {
@@ -117,8 +139,17 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       }
       last = data;
       if (one === row?.id) setRow((r) => (r ? { ...r, status: data } : r));
+      if (data === "confirmed" || data === "declined") {
+        const via = await notify(one);
+        if (via?.length) told += 1; else notTold += 1;
+      }
     }
     setBusy(false);
+    if (told || notTold) {
+      toast(notTold
+        ? { title: told ? `${told} told, ${notTold} not reached` : "Student not reached automatically", description: "No email or Telegram worked for them. Use \"Tell the student\"." , variant: "destructive" }
+        : { title: told > 1 ? `All ${told} students told` : "Student told", description: "Sent by email and/or Telegram." });
+    }
     if (ids.length > 1) setOthers([]);
     if (last) onDone();
   };
@@ -126,16 +157,31 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
   if (!row) return null;
   const len = lengthFor(row);
   const start = new Date(row.starts_at);
-  const when = start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   const isGroup = row.source === "hu_group";
-  const reply = isGroup
-    ? `Hi ${row.name}, your Hungarian group time is confirmed: every ${start.toLocaleString("en-GB", { timeZone: row.timezone, weekday: "long", hour: "2-digit", minute: "2-digit" })} (${row.timezone}), ${len} minutes, starting ${when}. Your seat is saved. The group starts when 3 students join and you pay only then. Open Telegram so we can reach you: ${seatCode ? `https://t.me/${BOT}?start=${seatCode}` : "kloversegy.com/learn-hungarian"}`
-    : `Hi ${row.name}, your class time is confirmed: ${when} (${row.timezone}), ${len} minutes.`;
+  // Same words the student was sent automatically (Arabic, then English).
+  const notice = buildNotice(row, seatCode);
+  const reply = noticeText(notice);
   const isEmail = row.contact.includes("@");
   const contactHref = isEmail
-    ? `mailto:${row.contact}?subject=${encodeURIComponent("Your class time")}&body=${encodeURIComponent(reply)}`
+    ? `mailto:${row.contact}?subject=${encodeURIComponent(notice.subject)}&body=${encodeURIComponent(reply)}`
     : `https://wa.me/${row.contact.replace(/\D/g, "")}?text=${encodeURIComponent(reply)}`;
   const calendarHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Klovers class: ${row.name}`)}&dates=${stamp(start)}/${stamp(new Date(start.getTime() + len * 60_000))}`;
+
+  const toldVia = (row.student_notified_via ?? "").split(",").filter(Boolean)
+    .map((v) => (v === "telegram" ? "Telegram" : v)).join(" and ");
+  const toldLine = row.status === "pending" ? null : row.student_notified_at ? (
+    <p className="text-primary">Student told automatically by {toldVia} ({fmt(row.student_notified_at, "Asia/Singapore")} SG).</p>
+  ) : (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-destructive">Not told automatically yet (no email, or no Telegram linked).</span>
+      <Button size="sm" variant="ghost" disabled={busy} onClick={async () => {
+        setBusy(true);
+        const via = await notify(row.id);
+        setBusy(false);
+        toast(via?.length ? { title: "Student told" } : { title: "Still not reached", description: "Use \"Tell the student\".", variant: "destructive" });
+      }}>Try again</Button>
+    </div>
+  );
 
   const line = "flex justify-between gap-3 border-b border-border/40 py-1 last:border-0";
   return (
@@ -207,8 +253,12 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
           <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
         </div>
       ) : (
-        <p className="font-medium">Declined</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-medium">Declined</span>
+          <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
+        </div>
       )}
+      {toldLine}
     </div>
   );
 };

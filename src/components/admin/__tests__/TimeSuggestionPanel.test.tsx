@@ -8,6 +8,7 @@ const row = (id: string, name: string) => ({
   status: "pending", created_at: "2026-12-19T12:52:30Z",
 });
 const resolveRpc = vi.fn(async () => ({ data: "confirmed", error: null }));
+const invoke = vi.fn(async (_name: string, _opts: any) => ({ data: { ok: true, via: ["telegram"] }, error: null }));
 
 vi.mock("@/integrations/supabase/client", () => {
   const table = (rows: any[]) => {
@@ -17,6 +18,7 @@ vi.mock("@/integrations/supabase/client", () => {
   };
   return { supabase: {
     from: () => table([row("a", "Yahya"), row("b", "Arwa")]),
+    functions: { invoke: (name: string, opts: any) => invoke(name, opts) },
     rpc: (name: string, args: any) => name === "get_free_times" ? Promise.resolve({ data: [start] }) : resolveRpc(args),
   } };
 });
@@ -37,5 +39,9 @@ describe("TimeSuggestionPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /Confirm all 2 together/ }));
     await waitFor(() => expect(resolveRpc).toHaveBeenCalledTimes(2));
     expect(done).toHaveBeenCalled();
+    // Each confirmed student is told automatically (Re, 20 Dec 2026).
+    expect(invoke).toHaveBeenCalledWith("time-suggestion-notify", { body: { id: "a" } });
+    expect(invoke).toHaveBeenCalledWith("time-suggestion-notify", { body: { id: "b" } });
+    await waitFor(() => expect(screen.getByText(/Student told automatically by Telegram/)).toBeTruthy());
   });
 });
