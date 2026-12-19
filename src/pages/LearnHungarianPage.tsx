@@ -627,14 +627,14 @@ const LearnHungarianPage = () => {
             </h2>
             <p className="text-foreground/70 text-center mt-2">
               {tr(
-                "Pick your class times below. Reham confirms each one with you. Prices are in the pricing section above.",
-                "اختر مواعيد حصصك أدناه، وستؤكد لك ريهام كل موعد. الأسعار في قسم الأسعار أعلاه."
+                "Pick a morning or an evening class and reserve your seat. If neither suits you, choose private lessons from the calendar below. Prices are in the pricing section above.",
+                "اختر دورة صباحية أو مسائية واحجز مقعدك. وإن لم تناسبك أي منهما، اختر حصصًا خاصة من التقويم أدناه. الأسعار في قسم الأسعار أعلاه."
               )}
             </p>
             <div className="mt-8">
               <HungarianGroupPicker tr={tr} accentColor={DANUBE} />
               <h3 className="text-xl font-semibold text-center mb-4" style={{ color: DANUBE }}>
-                {tr("Or book private lessons", "أو احجز حصصًا خاصة")}
+                {tr("None of these suit you? Book private lessons", "لا يناسبك أي موعد؟ احجز حصصًا خاصة")}
               </h3>
               <PrivateClassCalendar language="hungarian" accentColor={DANUBE} />
               <p className="mt-3 text-center text-sm text-foreground/70">
