@@ -217,6 +217,21 @@ jobs:
             done
             [ "$known" = "1" ] && continue
 
+            # A hand-deployed stub: one line importing THIS repo's own file at
+            # a fixed commit, e.g.
+            #   import "https://raw.githubusercontent.com/learnkorean-spec/klovers/<sha>/supabase/functions/<name>/index.ts";
+            # Sessions deploy these while Actions is unavailable (the Dec 2026
+            # billing lock). If <sha> is in this commit's history, the live code
+            # is an older repo version - a normal pending update, not an
+            # out-of-band edit - so deploy over it.
+            code_lines=$(printf '%s\n' "$live_n" | grep -Ev '^[[:space:]]*(//.*)?$' || true)
+            stub_sha=$(printf '%s\n' "$code_lines" | sed -n "s#^import \"https://raw.githubusercontent.com/learnkorean-spec/klovers/\([0-9a-f]\{40\}\)/supabase/functions/${name}/index.ts\";\$#\1#p")
+            if [ -n "$stub_sha" ] && [ "$(printf '%s\n' "$code_lines" | wc -l)" -eq 1 ] \
+               && git merge-base --is-ancestor "$stub_sha" HEAD 2>/dev/null; then
+              echo "Stub of repo commit ${stub_sha:0:7}: $name - deploying the repo copy."
+              continue
+            fi
+
             held="$held $name"
             echo "::warning::Function '${name}' was edited outside this repo - holding it back."
             {
