@@ -806,6 +806,46 @@ export function useSetGroupMemberStatus() {
   });
 }
 
+/** Active groups a student can be moved into, labelled by name. */
+export function useMovableGroups() {
+  return useQuery<{ id: string; name: string; level: string | null }[]>({
+    queryKey: ["admin", "movable-groups"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("pkg_groups")
+        .select("id, name, schedule_packages(level)")
+        .eq("is_active", true)
+        .order("name");
+      if (error) throw error;
+      return (data ?? []).map(g => ({
+        id: g.id,
+        name: g.name ?? g.id,
+        level: ((g.schedule_packages ?? null) as { level?: string } | null)?.level ?? null,
+      }));
+    },
+  });
+}
+
+/**
+ * Moves one student to another group. The database guard checks seats and the
+ * enrollment, and re-points the enrollment at the new group's class; it sends
+ * no email on a move (only a change of member_status does).
+ */
+export function useMoveGroupMember() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { from_group_id: string; to_group_id: string; user_id: string }) => {
+      const { error } = await supabase
+        .from("pkg_group_members")
+        .update({ group_id: input.to_group_id })
+        .eq("group_id", input.from_group_id)
+        .eq("user_id", input.user_id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin"] }),
+  });
+}
+
 export function useGroupStudents() {
   return useQuery<GroupStudent[]>({
     queryKey: ["admin", "group-students"],

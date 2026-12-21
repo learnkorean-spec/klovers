@@ -38,7 +38,7 @@ import {
 } from "lucide-react";
 import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import {
-  useMyStudents, useCreateStudent, useUpdateStudent, useSetGroupMemberStatus, useDeleteStudent,
+  useMyStudents, useCreateStudent, useUpdateStudent, useSetGroupMemberStatus, useMovableGroups, useMoveGroupMember, useDeleteStudent,
   useUpsertClass, useDeleteClass, checkClassConflicts, type ClassConflict,
   useBundleBalances, useRecentSessions, useAllStudentSessions, useStudentBundles,
   useAllBundles, useBundleEdits, useAddBundle, useUpdateBundle, useDeleteBundle,
@@ -814,6 +814,20 @@ const MyStudentsManager = () => {
   const createStudent = useCreateStudent();
   const updateStudent = useUpdateStudent();
   const setGroupMemberStatus = useSetGroupMemberStatus();
+  const { data: movableGroups = [] } = useMovableGroups();
+  const moveGroupMember = useMoveGroupMember();
+
+  const moveGroupStudent = async (gs: { group_id: string; user_id: string; full_name: string }, toId: string) => {
+    const target = movableGroups.find(g => g.id === toId);
+    if (!target || toId === gs.group_id) return;
+    if (!window.confirm(`Move ${gs.full_name} to "${target.name}"? She will not get an email about the move.`)) return;
+    try {
+      await moveGroupMember.mutateAsync({ from_group_id: gs.group_id, to_group_id: toId, user_id: gs.user_id });
+      toast({ title: `${gs.full_name} moved to ${target.name}` });
+    } catch (e) {
+      toast({ title: "Could not move student", description: (e as Error).message, variant: "destructive" });
+    }
+  };
 
   /** One-click Hold / Close / Reopen from the card; keeps every other field as it is. */
   const setPrivateStatus = async (student: MyStudentWithClasses, status: StudentStatus) => {
@@ -2015,11 +2029,23 @@ const MyStudentsManager = () => {
                     </div>
                     <div className="flex items-center gap-1 shrink-0 ml-auto">
                       {gs.member_status === "paused" ? (
-                        <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "active")}>Reopen</Button>
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => {
+                          if (window.confirm(`Reopen ${gs.full_name}? She will be emailed the class link again.`)) void setGroupStatus(gs, "active");
+                        }}>Reopen</Button>
                       ) : (
                         <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "paused")}>Hold</Button>
                       )}
                       <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "closed")}>Closed</Button>
+                      <Select value="" onValueChange={v => void moveGroupStudent(gs, v)}>
+                        <SelectTrigger className="h-8 w-[7.5rem]" aria-label={`Move ${gs.full_name} to another group`}>
+                          <SelectValue placeholder="Move to…" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {movableGroups.filter(g => g.id !== gs.group_id).map(g => (
+                            <SelectItem key={g.id} value={g.id}>{g.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <TelegramLinkButton
                         target={{ kind: "group", userId: gs.user_id }}
                         link={telegramLinks?.byUser.get(gs.user_id)}
@@ -2043,7 +2069,7 @@ const MyStudentsManager = () => {
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground">
-                    Group student — edit their class time or group from Scheduling or Group Attendance.
+                    Group student: Hold, Close or move them to another group here.
                   </p>
                 </article>
               ))}
