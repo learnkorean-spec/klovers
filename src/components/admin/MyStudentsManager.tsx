@@ -38,7 +38,7 @@ import {
 } from "lucide-react";
 import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import {
-  useMyStudents, useCreateStudent, useUpdateStudent, useDeleteStudent,
+  useMyStudents, useCreateStudent, useUpdateStudent, useSetGroupMemberStatus, useDeleteStudent,
   useUpsertClass, useDeleteClass, checkClassConflicts, type ClassConflict,
   useBundleBalances, useRecentSessions, useAllStudentSessions, useStudentBundles,
   useAllBundles, useBundleEdits, useAddBundle, useUpdateBundle, useDeleteBundle,
@@ -813,6 +813,35 @@ const MyStudentsManager = () => {
   const { data: telegramLinks } = useTelegramLinks();
   const createStudent = useCreateStudent();
   const updateStudent = useUpdateStudent();
+  const setGroupMemberStatus = useSetGroupMemberStatus();
+
+  /** One-click Hold / Close / Reopen from the card; keeps every other field as it is. */
+  const setPrivateStatus = async (student: MyStudentWithClasses, status: StudentStatus) => {
+    try {
+      await updateStudent.mutateAsync({
+        id: student.id,
+        full_name: student.full_name,
+        subject: student.subject,
+        status,
+        note: student.note ?? null,
+        meeting_url: student.meeting_url ?? null,
+        country: student.country ?? null,
+        currency: student.currency ?? null,
+      });
+      toast({ title: `${student.full_name}: ${STATUS_LABEL[status]}` });
+    } catch (e) {
+      toast({ title: "Could not change status", description: (e as Error).message, variant: "destructive" });
+    }
+  };
+
+  const setGroupStatus = async (gs: { group_id: string; user_id: string; full_name: string }, status: "active" | "paused" | "closed") => {
+    try {
+      await setGroupMemberStatus.mutateAsync({ group_id: gs.group_id, user_id: gs.user_id, status });
+      toast({ title: `${gs.full_name}: ${status === "active" ? "Active" : status === "paused" ? "On hold" : "Closed"}` });
+    } catch (e) {
+      toast({ title: "Could not change status", description: (e as Error).message, variant: "destructive" });
+    }
+  };
   const deleteStudent = useDeleteStudent();
   const upsertClass = useUpsertClass();
   const deleteClass = useDeleteClass();
@@ -1813,6 +1842,14 @@ const MyStudentsManager = () => {
                     </a>
                   </Button>
                 )}
+                {student.status === "active" ? (
+                  <>
+                    <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "paused")}>Hold</Button>
+                    <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "ended")}>Closed</Button>
+                  </>
+                ) : (
+                  <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "active")}>Reopen</Button>
+                )}
                 <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={`Edit ${student.full_name}`} onClick={() => openStudentEdit(student)}>
                   <Pencil className="h-3.5 w-3.5" />
                 </Button>
@@ -1963,6 +2000,9 @@ const MyStudentsManager = () => {
                         {gs.level && (
                           <Badge variant="outline" className="text-[11px]">{getLevelShortLabel(gs.level)}</Badge>
                         )}
+                        {gs.member_status === "paused" && (
+                          <Badge className={STATUS_BADGE.paused}>On hold</Badge>
+                        )}
                       </div>
                       <p className="text-sm text-muted-foreground flex items-center gap-1.5">
                         <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1974,6 +2014,12 @@ const MyStudentsManager = () => {
                       </p>
                     </div>
                     <div className="flex items-center gap-1 shrink-0 ml-auto">
+                      {gs.member_status === "paused" ? (
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "active")}>Reopen</Button>
+                      ) : (
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "paused")}>Hold</Button>
+                      )}
+                      <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "closed")}>Closed</Button>
                       <TelegramLinkButton
                         target={{ kind: "group", userId: gs.user_id }}
                         link={telegramLinks?.byUser.get(gs.user_id)}

@@ -783,6 +783,29 @@ export type GroupStudent = {
   member_status: string | null;
 };
 
+/**
+ * Hold / close / reopen one student inside a group. A held or closed member
+ * stops counting toward the group's active seats (everything else filters on
+ * member_status = "active"); a closed one also drops off this board.
+ */
+export function useSetGroupMemberStatus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { group_id: string; user_id: string; status: "active" | "paused" | "closed" }) => {
+      const { error } = await supabase
+        .from("pkg_group_members")
+        .update({ member_status: input.status })
+        .eq("group_id", input.group_id)
+        .eq("user_id", input.user_id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin", "group-students"] });
+      qc.invalidateQueries({ queryKey: ["admin"] });
+    },
+  });
+}
+
 export function useGroupStudents() {
   return useQuery<GroupStudent[]>({
     queryKey: ["admin", "group-students"],
@@ -799,7 +822,7 @@ export function useGroupStudents() {
         .from("pkg_group_members")
         .select("group_id, user_id, member_status")
         .in("group_id", groupIds)
-        .eq("member_status", "active");
+        .in("member_status", ["active", "paused"]);
       if (membersErr) throw membersErr;
       if (!members || members.length === 0) return [];
 

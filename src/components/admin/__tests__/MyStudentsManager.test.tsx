@@ -66,6 +66,7 @@ vi.mock("@/hooks/admin/useMyStudents", () => ({
   useMyStudents: () => ({ data: students, isLoading: false }),
   useCreateStudent: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpdateStudent: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useSetGroupMemberStatus: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useDeleteStudent: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useUpsertClass: () => ({ mutateAsync: upsertClassMutate, isPending: false }),
   useDeleteClass: () => ({ mutateAsync: vi.fn(), isPending: false }),

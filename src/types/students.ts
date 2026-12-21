@@ -64,8 +64,8 @@ export const SUBJECT_LABEL: Record<StudentSubject, string> = {
 
 export const STATUS_LABEL: Record<StudentStatus, string> = {
   active: "Active",
-  paused: "Paused",
-  ended: "Ended",
+  paused: "On hold",
+  ended: "Closed",
 };
 
 /** "23:00:00" or "23:00" -> minutes since midnight. */
