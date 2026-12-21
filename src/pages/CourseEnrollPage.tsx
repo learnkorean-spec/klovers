@@ -68,6 +68,8 @@ const CourseEnrollPage = () => {
 
   if (!course || !meta) return <Navigate to="/" replace />;
   const label = price ? packageLabel(price, months) : null;
+  const classesText = (n: number) => tr(`${n} classes`, `${n} ${n <= 10 ? "حصص" : "حصة"}`);
+  const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(`${d} months`, `${d} أشهر`));
   const money = (p: PackagePrice) =>
     p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} ${tr("EGP", "جنيه")}` : `$${p.amount}`;
 
@@ -129,8 +131,8 @@ const CourseEnrollPage = () => {
                       <button key={d} type="button" onClick={() => setMonths(d)}
                         className="rounded-xl border px-4 py-3 text-start"
                         style={months === d ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
-                        <div className="font-semibold">{d === 1 ? tr("1 month", "شهر واحد") : tr(`${d} months`, `${d} أشهر`)}</div>
-                        <div className="text-xs text-foreground/60">{tr(`${DURATION_CLASSES[d]} classes`, `${DURATION_CLASSES[d]} حصة`)}</div>
+                        <div className="font-semibold">{monthsText(d)}</div>
+                        <div className="text-xs text-foreground/60">{classesText(DURATION_CLASSES[d])}</div>
                         <div className="mt-1 font-bold">{p ? money(p) : "—"}</div>
                       </button>
                     );
@@ -152,7 +154,7 @@ const CourseEnrollPage = () => {
               <div>
                 <p className="text-sm text-foreground/60">{tr("Your package", "باقتك")}</p>
                 <p className="font-semibold">
-                  {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {label}
+                  {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {price && money(price)} · {monthsText(months)} ({classesText(DURATION_CLASSES[months])})
                 </p>
               </div>
               <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)}>
