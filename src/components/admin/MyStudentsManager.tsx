@@ -34,7 +34,7 @@ import { toast } from "@/hooks/use-toast";
 import { TelegramClaimBadge, TelegramQuickConfirmButton } from "@/components/admin/TelegramClaimBadge";
 import {
   Plus, Pencil, Trash2, Clock, Loader2, GraduationCap, AlertTriangle,
-  Video, Copy, Check, CalendarCheck, X, Wallet, History, Ban, ShieldAlert, Users,
+  Video, Copy, Check, CalendarCheck, X, Wallet, History, Ban, ShieldAlert, Users, ChevronDown,
 } from "lucide-react";
 import { ADMIN_TIMEZONE } from "@/constants/scheduling";
 import {
@@ -814,6 +814,16 @@ const MyStudentsManager = () => {
   const createStudent = useCreateStudent();
   const updateStudent = useUpdateStudent();
   const setGroupMemberStatus = useSetGroupMemberStatus();
+  // Cards open collapsed: name, next class and the buttons. Bundles and the
+  // weekly schedule show only when Re opens that student.
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const toggleExpanded = (id: string) =>
+    setExpandedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const { data: movableGroups = [] } = useMovableGroups();
   const moveGroupMember = useMoveGroupMember();
 
@@ -1801,7 +1811,7 @@ const MyStudentsManager = () => {
               >
                 {initialsOf(student.full_name)}
               </div>
-              <div className="min-w-[10rem] flex-1 space-y-1">
+              <div className="min-w-[10rem] flex-1 space-y-1 cursor-pointer" onClick={() => toggleExpanded(student.id)}>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <h3 className="font-semibold text-base leading-tight truncate">{student.full_name}</h3>
                   <Badge variant="outline" className={SUBJECT_BADGE[student.subject]}>
@@ -1842,6 +1852,15 @@ const MyStudentsManager = () => {
                 </p>
               </div>
               <div className="flex items-center gap-0.5 shrink-0 ml-auto">
+                <Button
+                  variant="ghost" size="sm" className="h-8 mr-1"
+                  aria-expanded={expandedIds.has(student.id)}
+                  aria-label={`${expandedIds.has(student.id) ? "Hide" : "Show"} details for ${student.full_name}`}
+                  onClick={() => toggleExpanded(student.id)}
+                >
+                  Details
+                  <ChevronDown className={`h-4 w-4 ml-1 transition-transform ${expandedIds.has(student.id) ? "rotate-180" : ""}`} aria-hidden="true" />
+                </Button>
                 <span className="mr-1">
                   <TelegramLinkButton
                     target={{ kind: "private", teacherStudentId: student.id }}
@@ -1892,6 +1911,7 @@ const MyStudentsManager = () => {
               </div>
             )}
 
+            {expandedIds.has(student.id) && (<>
             <BundleBox
               balance={balances?.get(student.id)}
               activeBundle={activeBundle}
@@ -1971,6 +1991,7 @@ const MyStudentsManager = () => {
                 </div>
               )}
             </div>
+            </>)}
           </article>
           );
         })}

@@ -194,11 +194,14 @@ const studentBundle = (over: Partial<StudentBundle> = {}): StudentBundle => ({
 
 const draw = () => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
+  const view = render(
     <QueryClientProvider client={qc}>
       <MyStudentsManager />
     </QueryClientProvider>,
   );
+  // Cards start collapsed; these tests are about what is inside them.
+  screen.queryAllByRole("button", { name: /^Show details for/ }).forEach(b => fireEvent.click(b));
+  return view;
 };
 
 /** fireEvent + flush, so a click's async mutation settles before assertions. */
