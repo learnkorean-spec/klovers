@@ -10,7 +10,7 @@
 export const STUDENT_SUBJECTS = ["korean", "english", "hungarian"] as const;
 export type StudentSubject = (typeof STUDENT_SUBJECTS)[number];
 
-export const STUDENT_STATUSES = ["active", "paused", "ended"] as const;
+export const STUDENT_STATUSES = ["active", "paused", "inactive"] as const;
 export type StudentStatus = (typeof STUDENT_STATUSES)[number];
 
 export interface MyStudent {
@@ -65,7 +65,7 @@ export const SUBJECT_LABEL: Record<StudentSubject, string> = {
 export const STATUS_LABEL: Record<StudentStatus, string> = {
   active: "Active",
   paused: "On hold",
-  ended: "Closed",
+  inactive: "Closed",
 };
 
 /** "23:00:00" or "23:00" -> minutes since midnight. */

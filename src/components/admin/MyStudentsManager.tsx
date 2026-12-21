@@ -71,7 +71,7 @@ const SUBJECT_BADGE: Record<StudentSubject, string> = {
 const STATUS_BADGE: Record<StudentStatus, string> = {
   active: "bg-green-100 text-green-800",
   paused: "bg-amber-100 text-amber-800",
-  ended: "bg-gray-100 text-gray-600",
+  inactive: "bg-gray-100 text-gray-600",
 };
 
 /** 30-minute options across the day, matching the trial grid. */
@@ -1845,7 +1845,7 @@ const MyStudentsManager = () => {
                 {student.status === "active" ? (
                   <>
                     <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "paused")}>Hold</Button>
-                    <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "ended")}>Closed</Button>
+                    <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "inactive")}>Closed</Button>
                   </>
                 ) : (
                   <Button variant="outline" size="sm" className="h-8 mr-1" onClick={() => setPrivateStatus(student, "active")}>Reopen</Button>
