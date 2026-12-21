@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { LEVELS } from "@/constants/levels";
 
-const sql = readFileSync("supabase/migrations/20261127120000_auto_level_progression.sql", "utf8");
+const sql = readFileSync("supabase/migrations/20261127102312_auto_level_progression.sql", "utf8");
 
 describe("level progression SQL mirrors levels.ts", () => {
   const ordered = [...LEVELS].sort((a, b) => a.order - b.order);

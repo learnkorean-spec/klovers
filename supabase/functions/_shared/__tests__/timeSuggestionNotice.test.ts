@@ -46,7 +46,7 @@ describe("time suggestion notice", () => {
 // The seat price for a suggested Hungarian group is set in SQL
 // (hu_group_price_label); it must match priceLabel() in HungarianGroupPicker.
 describe("hu_group_price_label matches the site prices", () => {
-  const sql = readFileSync(resolve(__dirname, "../../../migrations/20261220090000_time_suggestion_notify_and_seat_price.sql"), "utf8");
+  const sql = readFileSync(resolve(__dirname, "../../../migrations/20261219162403_time_suggestion_notify_and_seat_price.sql"), "utf8");
   it("Egypt is the EGP group price", () => {
     expect(sql).toContain(`when _country = 'Egypt' then '${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP'`);
   });
