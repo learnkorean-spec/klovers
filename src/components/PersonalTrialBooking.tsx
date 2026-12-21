@@ -34,6 +34,8 @@ type Slot = {
   duration_min: number;
   timezone: string;
   audience?: string | null;
+  /** Confirmed bookings; the most booked time comes first. */
+  booked?: number;
 };
 
 /**
@@ -280,6 +282,11 @@ const PersonalTrialBooking = ({
                           className="rounded-xl border px-4 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                           style={isSelected ? { borderColor: accentColor, backgroundColor: `${accentColor}1a` } : undefined}
                         >
+                          {(slot.booked ?? 0) > 0 && (
+                            <div className="mb-1 text-xs font-semibold" style={{ color: accentColor }}>
+                              {tr(`Most chosen: ${slot.booked} already booked`, `الأكثر اختيارًا: حجز ${slot.booked} بالفعل`)}
+                            </div>
+                          )}
                           <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>
                           <div className="text-sm text-foreground/70">
                             {formatSlotTime(slot, isAr)} {yourTime(isAr)}

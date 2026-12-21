@@ -74,6 +74,8 @@ type OpenSlot = {
   duration_min: number;
   timezone: string;
   audience: string | null;
+  /** Confirmed bookings so far; the most booked time is listed first (Re, 22 Dec 2026). */
+  booked: number;
 };
 
 function teacherNow(): { date: string; minutes: number } {
@@ -143,6 +145,7 @@ async function listOpenSlots(supabase: Db, language: string): Promise<OpenSlot[]
     .map((s: { id: string; slot_date: string; start_time: string; duration_min: number; timezone: string; audience: string | null }) => ({
       id: s.id,
       audience: s.audience,
+      booked: bookedCounts[s.id] ?? 0,
       date: s.slot_date,
       start_time: s.start_time,
       start_time_12h: formatTime12h(s.start_time),
@@ -320,7 +323,9 @@ Deno.serve(async (req) => {
       }
       for (const list of byAudience.values()) {
         const days = [...new Set(list.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
-        shownSlots.push(...list.filter((s) => days.includes(s.date)));
+        // Re, 22 Dec 2026: the time most people already booked goes first, so
+        // new students join it and the group starts sooner. Ties keep date order.
+        shownSlots.push(...list.filter((s) => days.includes(s.date)).sort((a, b) => b.booked - a.booked));
       }
 
       return new Response(JSON.stringify({ slots: shownSlots }), {

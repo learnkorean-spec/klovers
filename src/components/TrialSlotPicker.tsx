@@ -114,10 +114,22 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
   }, [classLanguage]);
 
   // RPC already filters full slots server-side; keep defensive client filter too.
-  const availableSlots = slots.filter((s) => {
-    const cap = s.capacity ?? DEFAULT_CAPACITY;
-    return s.booked_count < cap;
-  });
+  // Re, 22 Dec 2026: the session most people already booked is listed first
+  // and chosen by default, so new students join it and the group starts sooner.
+  // Ties keep the server's date order (Array.prototype.sort is stable).
+  const availableSlots = slots
+    .filter((s) => {
+      const cap = s.capacity ?? DEFAULT_CAPACITY;
+      return s.booked_count < cap;
+    })
+    .sort((a, b) => b.booked_count - a.booked_count);
+
+  // Choose the most booked session for the student, so the easy path is to join it.
+  useEffect(() => {
+    const top = availableSlots[0];
+    if (!selectedKey && top && top.booked_count > 0) setSelectedKey(keyFor(top));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slots]);
 
   if (loading) {
     return (
@@ -273,6 +285,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
 
   const selectedSlot = availableSlots.find((s) => keyFor(s) === selectedKey);
 
+
   const commit = () => {
     if (!selectedKey || !selectedSlot) return;
     // Read the day and time off the slot itself rather than re-parsing them
@@ -299,6 +312,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
             {availableSlots.map((s) => (
               <SelectItem key={keyFor(s)} value={keyFor(s)}>
                 {labelFor(s)}
+                {s.booked_count > 0 && tr(` · ${s.booked_count} already joined`, ` · انضم ${s.booked_count}`, ` · ${s.booked_count} sudah bergabung`)}
               </SelectItem>
             ))}
           </SelectContent>
