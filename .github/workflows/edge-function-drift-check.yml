@@ -136,7 +136,7 @@ jobs:
                 echo '  ```diff'
                 diff -u <(norm "$deployed_file") <(norm "$repo_file") \
                   --label "deployed/${name}" --label "repo/${name}" \
-                  | head -60 | sed 's/^/  /'
+                  | head -60 | sed 's/^/  /' || true
                 echo '  ```'
                 echo
                 echo '  </details>'
