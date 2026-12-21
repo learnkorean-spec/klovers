@@ -52,8 +52,8 @@ const SEND_UNTIL_HOUR = 22;
 //
 // Overridable by environment variable for the day the book moves to
 // kloversegy.com; a value set there is used as-is and NOT signed.
-const GUIDE_OBJECT_AR = "klovers-trial-guide-ar.pdf";
-const GUIDE_OBJECT_EN = "trial-guide-en.pdf";
+const GUIDE_OBJECT_AR = "books/trial-guide-ar.pdf";
+const GUIDE_OBJECT_EN = "books/trial-guide-en.pdf";
 const GUIDE_BUCKET = "student-materials";
 const SIGNED_URL_TTL_SECONDS = 7 * 24 * 60 * 60;
 const GUIDE_URL_OVERRIDE_AR = Deno.env.get("TRIAL_GUIDE_URL_AR") ?? "";

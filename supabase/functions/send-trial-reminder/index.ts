@@ -80,8 +80,8 @@ const isRateLimit = (msg: string) => /rate.?limit|\b429\b|too many requests/i.te
 // objects send-trial-guide uses. Optional here: this is a reminder, so if
 // signing fails the letter still goes with the room link and simply carries no
 // book button.
-const GUIDE_OBJECT_AR = "klovers-trial-guide-ar.pdf";
-const GUIDE_OBJECT_EN = "trial-guide-en.pdf";
+const GUIDE_OBJECT_AR = "books/trial-guide-ar.pdf";
+const GUIDE_OBJECT_EN = "books/trial-guide-en.pdf";
 const GUIDE_BUCKET = "student-materials";
 const SIGNED_URL_TTL_SECONDS = 24 * 60 * 60;
 const GUIDE_URL_OVERRIDE_AR = Deno.env.get("TRIAL_GUIDE_URL_AR") ?? "";

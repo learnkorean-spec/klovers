@@ -61,7 +61,7 @@ export function buildTrialGuideEmail(payload: EmailPayload) {
                <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">موعد حصتك: <strong>${when}</strong></p>
              </div>`
           : ""}
-        <p>افتح الكتاب قبل الحصة — أربع صفحات فيها ما سنبدأ به، ومسار المستويات من الصفر إلى TOPIK.</p>
+        <p>افتح الكتاب قبل الحصة: فيه ما سنبدأ به، ومسار المستويات من الصفر إلى TOPIK.</p>
         <div style="margin: 24px 0; text-align: center;">
           ${brandButton("افتح الكتاب", guideUrl)}
         </div>
@@ -85,7 +85,7 @@ export function buildTrialGuideEmail(payload: EmailPayload) {
              <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">Your class: <strong>${when}</strong></p>
            </div>`
         : ""}
-      <p>Open it before the class — four pages covering what we start with, and the level path from zero to TOPIK.</p>
+      <p>Open it before the class. It covers what we start with, and the level path from zero to TOPIK.</p>
       <div style="margin: 24px 0; text-align: center;">
         ${brandButton("Open the book", guideUrl)}
       </div>
