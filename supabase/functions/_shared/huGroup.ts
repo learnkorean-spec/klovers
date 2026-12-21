@@ -11,7 +11,7 @@ const DAY_AR = ["الأحد", "الاتنين", "التلات", "الأربع", 
 export type HuSlot = {
   id: string; name: string; day_of_week: number; start_time: string; timezone: string;
   duration_min: number; capacity: number; min_to_run: number; status: string;
-  kind?: string; expires_at?: string | null;
+  kind?: string; expires_at?: string | null; course_language?: string | null;
   meeting_url: string | null; telegram_invite_url: string | null; start_date: string | null;
 };
 export type HuSeat = {
@@ -19,6 +19,18 @@ export type HuSeat = {
   chat_id: number | null; status: string; price_label: string | null;
   pay_due_at: string | null; link_code: string; timezone?: string | null;
 };
+
+// Group classes run on this same system for Hungarian, English and Arabic
+// (Re, 21 Dec 2026). Arabic-course students are foreigners, so their bot
+// messages are in English; the other two stay in Egyptian Arabic.
+export type HuCourse = "hungarian" | "english" | "arabic";
+export function courseOf(slot?: Pick<HuSlot, "course_language"> | null): HuCourse {
+  const c = slot?.course_language;
+  return c === "english" || c === "arabic" ? c : "hungarian";
+}
+const GROUP_AR: Record<HuCourse, string> = { hungarian: "مجموعة المجرية", english: "مجموعة الإنجليزي", arabic: "مجموعة العربي" };
+const PAGE: Record<HuCourse, string> = { hungarian: "learn-hungarian", english: "learn-english", arabic: "learn-arabic" };
+const isEn = (slot?: HuSlot | null) => courseOf(slot) === "arabic";
 
 /** Offset (ms) of a time zone from UTC at an instant. */
 function tzOffsetMs(at: number, tz: string): number {
@@ -72,8 +84,13 @@ export function isEgypt(seat: HuSeat): boolean {
 // src/components/HungarianPricing.tsx and the same countries as tierCountries
 // in src/lib/stripePrices.ts (plus the English names Intl.DisplayNames gives
 // for UAE, Korea and Turkey, which the suggest-a-time form stores).
-const HU_GROUP_USD = { local: 32, regional: 40, global: 60 } as const;
-const HU_TIER_COUNTRIES: Record<keyof typeof HU_GROUP_USD, string[]> = {
+// English and Arabic groups use the canonical group prices in src/lib/stripePrices.ts.
+const GROUP_USD: Record<HuCourse, { local: number; regional: number; global: number }> = {
+  hungarian: { local: 32, regional: 40, global: 60 },
+  english: { local: 25, regional: 40, global: 60 },
+  arabic: { local: 25, regional: 40, global: 60 },
+};
+const HU_TIER_COUNTRIES: Record<"local" | "regional" | "global", string[]> = {
   local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
   regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey", "Türkiye"],
   global: ["UAE", "United Arab Emirates", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "Korea", "China"],
@@ -82,30 +99,53 @@ const HU_TIER_COUNTRIES: Record<keyof typeof HU_GROUP_USD, string[]> = {
 /** USD group price for a seat outside Egypt, from its country first (the
  * label is sent by the browser), then from its "$NN" label. null when neither
  * is known: the bot then says Re will send the method, as before. */
-export function huUsdPrice(seat: Pick<HuSeat, "country" | "price_label">): number | null {
+export function huUsdPrice(seat: Pick<HuSeat, "country" | "price_label">, course: HuCourse = "hungarian"): number | null {
+  const table = GROUP_USD[course];
   const c = (seat.country ?? "").trim().toLowerCase();
   for (const [tier, list] of Object.entries(HU_TIER_COUNTRIES)) {
-    if (list.some((x) => x.toLowerCase() === c)) return HU_GROUP_USD[tier as keyof typeof HU_GROUP_USD];
+    if (list.some((x) => x.toLowerCase() === c)) return table[tier as keyof typeof table];
   }
   const m = /\$\s*(\d+)/.exec(seat.price_label ?? "");
   const usd = m ? Number(m[1]) : NaN;
-  return (Object.values(HU_GROUP_USD) as number[]).includes(usd) ? usd : null;
+  return (Object.values(table) as number[]).includes(usd) ? usd : null;
+}
+
+/** Plain English weekly time for Arabic-course students. */
+function slotWhenEn(slot: HuSlot): string {
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  return `Every ${days[slot.day_of_week]} at ${slot.start_time.slice(0, 5)} Cairo time, ${slot.duration_min} minutes`;
 }
 
 export function confirmText(seat: HuSeat, slot: HuSlot, taken: number): string {
-  if (slot.status === "live" || taken >= slot.min_to_run) {
-    return `أهلاً ${seat.name} 👋\nحجزت مقعدك في مجموعة المجرية ✅\n${slotWhen(slot, seat.timezone)}\n\n` +
+  const ready = slot.status === "live" || taken >= slot.min_to_run;
+  if (isEn(slot)) {
+    return `Hi ${seat.name} 👋\nYour seat in the Arabic group is saved ✅\n${slotWhenEn(slot)}\n\n` +
+      (ready
+        ? `The group is full 🎉 I will send you how to pay here within 15 minutes.`
+        : `The group starts when we are ${slot.min_to_run} students. We are ${Math.min(taken, slot.min_to_run)} of ${slot.min_to_run} now.\nAs soon as it is full I will send you how to pay here.`);
+  }
+  const g = GROUP_AR[courseOf(slot)];
+  if (ready) {
+    return `أهلاً ${seat.name} 👋\nحجزت مقعدك في ${g} ✅\n${slotWhen(slot, seat.timezone)}\n\n` +
       `المجموعة مكتملة 🎉 هبعتلك هنا طريقة الدفع خلال ربع ساعة، فسيبك من الشات ده مفتوح 🙏`;
   }
-  return `أهلاً ${seat.name} 👋\nحجزت مقعدك في مجموعة المجرية ✅\n${slotWhen(slot, seat.timezone)}\n\n` +
+  return `أهلاً ${seat.name} 👋\nحجزت مقعدك في ${g} ✅\n${slotWhen(slot, seat.timezone)}\n\n` +
     `المجموعة بتبدأ لما نكون ${slot.min_to_run} طلاب. دلوقتي إحنا ${Math.min(taken, slot.min_to_run)} من ${slot.min_to_run}.\n` +
     `أول ما نكتمل هبعتلك هنا مباشرة طريقة الدفع، فسيبك من الشات ده مفتوح 🙏`;
 }
 
 export function paymentText(seat: HuSeat, slot: HuSlot): string {
+  const course = courseOf(slot);
   const egypt = isEgypt(seat);
-  const usd = egypt ? null : huUsdPrice(seat);
+  const usd = egypt ? null : huUsdPrice(seat, course);
   const label = egypt ? seat.price_label : usd ? `$${usd}` : seat.price_label;
+  if (isEn(slot)) {
+    const price = label ? `Price: ${label} (4 classes a month)\n` : "";
+    const how = usd
+      ? `Pay by card here (secure, through Stripe):\n${huPayUrl(seat)}\nYour seat is confirmed as soon as the payment goes through.`
+      : `I will send you the payment method for your country here shortly.`;
+    return `The group is full 🎉 (${slot.min_to_run} students)\n${slotWhenEn(slot)}\n\n${price}${how}\n\nYou have 48 hours, then the seat goes to someone else.`;
+  }
   const price = label ? `المبلغ: ${label} (4 حصص في الشهر)\n` : "";
   const how = egypt
     ? `ادفع على فودافون كاش أو فوري أو إنستا باي على الرقم:\n${HU_PAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
@@ -116,31 +156,48 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
     `عندك 48 ساعة، وبعدها المقعد بيتحرر لحد تاني.`;
 }
 
-export function paidText(seat: HuSeat): string {
-  return `تم تأكيد دفعك يا ${seat.name} ✅ مقعدك في مجموعة المجرية محجوز.\nهبعتلك هنا رابط الحصة أول ما المجموعة تبدأ.`;
+export function paidText(seat: HuSeat, slot?: HuSlot | null): string {
+  if (isEn(slot)) return `Payment confirmed, ${seat.name} ✅ Your seat in the Arabic group is yours.\nI will send the class link here as soon as the group starts.`;
+  return `تم تأكيد دفعك يا ${seat.name} ✅ مقعدك في ${GROUP_AR[courseOf(slot)]} محجوز.\nهبعتلك هنا رابط الحصة أول ما المجموعة تبدأ.`;
 }
 
-export function reminderText(seat: HuSeat): string {
-  const card = !isEgypt(seat) && huUsdPrice(seat) !== null;
-  return `تذكير بسيط ${seat.name} 🙏\nباقي حوالي 24 ساعة على تحرير مقعدك في مجموعة المجرية. ` +
+export function reminderText(seat: HuSeat, slot?: HuSlot | null): string {
+  const course = courseOf(slot);
+  const card = !isEgypt(seat) && huUsdPrice(seat, course) !== null;
+  if (isEn(slot)) {
+    return `A quick reminder, ${seat.name} 🙏\nAbout 24 hours are left before your seat in the Arabic group is released. ` +
+      (card ? `You can pay by card here:\n${huPayUrl(seat)}` : `If you have paid, send the receipt here.`);
+  }
+  return `تذكير بسيط ${seat.name} 🙏\nباقي حوالي 24 ساعة على تحرير مقعدك في ${GROUP_AR[course]}. ` +
     (card
       ? `تقدر تدفع بالكارت من هنا:\n${huPayUrl(seat)}\nولو عندك أي مشكلة اكتبلي.`
       : `لو دفعت ابعت صورة التحويل هنا، ولو عندك أي مشكلة اكتبلي.`);
 }
 
-export function releasedText(seat: HuSeat): string {
-  return `${seat.name}، مقعدك في مجموعة المجرية اتحرر لأن مهلة الدفع خلصت. لو لسه عايز تكمل ادخل على kloversegy.com/learn-hungarian واحجز تاني وهنرجعلك على طول.`;
+export function releasedText(seat: HuSeat, slot?: HuSlot | null): string {
+  const course = courseOf(slot);
+  if (isEn(slot)) return `${seat.name}, your seat in the Arabic group was released because the payment time ended. If you still want to join, book again at kloversegy.com/${PAGE[course]} and we will get back to you right away.`;
+  return `${seat.name}، مقعدك في ${GROUP_AR[course]} اتحرر لأن مهلة الدفع خلصت. لو لسه عايز تكمل ادخل على kloversegy.com/${PAGE[course]} واحجز تاني وهنرجعلك على طول.`;
 }
 
 export function liveText(seat: HuSeat, slot: HuSlot): string {
-  const start = slot.start_date ? `\nأول حصة: ${slot.start_date}` : "";
+  const start = slot.start_date ? (isEn(slot) ? `\nFirst class: ${slot.start_date}` : `\nأول حصة: ${slot.start_date}`) : "";
+  if (isEn(slot)) {
+    const group = slot.telegram_invite_url ? `\nGroup chat on Telegram:\n${slot.telegram_invite_url}` : "";
+    return `Payment confirmed, ${seat.name} ✅ and the group has started!\n${slotWhenEn(slot)}${start}\n\nClass link:\n${slot.meeting_url}${group}\n\nYou will get a reminder here before every class.`;
+  }
   const group = slot.telegram_invite_url ? `\nجروب المجموعة على تيليجرام:\n${slot.telegram_invite_url}` : "";
   return `تم تأكيد دفعك يا ${seat.name} ✅ والمجموعة بدأت!\n${slotWhen(slot, seat.timezone)}${start}\n\nرابط الحصة:\n${slot.meeting_url}${group}\n\nهيجيلك تذكير قبل كل حصة هنا.`;
 }
 
 // A student-suggested class that did not reach min_to_run within 14 days.
-export function suggestedClosedText(seat: HuSeat): string {
-  return `أهلاً ${seat.name} 🙏\nالموعد الجديد اللي اتقترح لمجموعة المجرية ما اكتملش عدده في الأسبوعين، فقفلناه.\n\n` +
-    `عندك اختيارين:\n1. تنضم لواحدة من مواعيد المجموعات الأساسية: kloversegy.com/learn-hungarian#start\n` +
+export function suggestedClosedText(seat: HuSeat, slot?: HuSlot | null): string {
+  const course = courseOf(slot);
+  if (isEn(slot)) {
+    return `Hi ${seat.name} 🙏\nThe new time suggested for the Arabic group did not fill in two weeks, so it is closed.\n\n` +
+      `You can join one of the regular group times: kloversegy.com/${PAGE[course]}#start\nor take private classes at a time that suits you. Write to me here.`;
+  }
+  return `أهلاً ${seat.name} 🙏\nالموعد الجديد اللي اتقترح لـ${GROUP_AR[course]} ما اكتملش عدده في الأسبوعين، فقفلناه.\n\n` +
+    `عندك اختيارين:\n1. تنضم لواحدة من مواعيد المجموعات الأساسية: kloversegy.com/${PAGE[course]}#start\n` +
     `2. تاخد حصص خاصة (Private) في الوقت اللي يناسبك.\n\nاكتبلي هنا اللي يناسبك وأنا أرتبهولك.`;
 }

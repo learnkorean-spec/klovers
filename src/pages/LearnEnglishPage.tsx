@@ -8,6 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
+import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
@@ -535,8 +536,8 @@ const LearnEnglishPage = () => {
           </div>
         </section>
 
-        {/* Start now (19 Dec 2026): the direct path, separate from the free trial. No group courses
-            in English yet, so the private calendar is the way to start. */}
+        {/* Start now (19 Dec 2026): the direct path, separate from the free trial. Group classes
+            (2 days per level) and the private calendar, same as Buda (21 Dec 2026). */}
         <section className="py-20 border-b scroll-mt-24" id="start">
           <div className="container mx-auto px-4 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-semibold text-center" style={{ ...displayFont, color: INK }}>
@@ -544,12 +545,16 @@ const LearnEnglishPage = () => {
             </h2>
             <p className="text-foreground/70 text-center mt-2">
               {tr(
-                "Choose your lesson times from the calendar. Prices are in the pricing section above.",
-                "اختر مواعيد دروسك من التقويم. الأسعار في قسم الأسعار أعلاه.",
+                "Pick a morning or an evening group class and reserve your seat. If neither suits you, choose private lessons from the calendar below. Prices are in the pricing section above.",
+                "اختر دورة جماعية صباحية أو مسائية واحجز مقعدك. وإن لم تناسبك أي منهما، اختر حصصًا خاصة من التقويم أدناه. الأسعار في قسم الأسعار أعلاه.",
               )}
             </p>
             <div className="mt-8">
-              <PrivateClassCalendar language="english" accentColor={INK} standalone />
+              <HungarianGroupPicker tr={tr} accentColor={INK} course="english" />
+              <h3 className="text-xl font-semibold text-center mb-4" style={{ color: INK }}>
+                {tr("None of these suit you? Book private lessons", "لا يناسبك أي موعد؟ احجز حصصًا خاصة")}
+              </h3>
+              <PrivateClassCalendar language="english" accentColor={INK} />
               <p className="mt-3 text-center text-sm text-foreground/70">
                 {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
                 <a href="#trial" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>

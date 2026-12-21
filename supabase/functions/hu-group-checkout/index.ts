@@ -5,7 +5,7 @@
 // paid (stripe-webhook, product_type "hu_group"). Egypt pays manually instead.
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
-import { huUsdPrice, isEgypt } from "../_shared/huGroup.ts";
+import { courseOf, huUsdPrice, isEgypt } from "../_shared/huGroup.ts";
 
 const SITE = "https://kloversegy.com";
 
@@ -27,10 +27,10 @@ Deno.serve(async (req) => {
 
   if (isEgypt(seat as any)) return page("Egypt pays by Vodafone Cash, Fawry or InstaPay. Please check the Telegram message.", 409);
   // Country first (a suggested-class seat has no label), label second.
-  const usd = huUsdPrice(seat);
+  const { data: slot } = await supabase.from("hu_group_slots").select("name, course_language").eq("id", seat.slot_id).maybeSingle();
+  const course = courseOf(slot);
+  const usd = huUsdPrice(seat, course);
   if (!usd) return page("We could not work out your price. Please message us on Telegram.", 409);
-
-  const { data: slot } = await supabase.from("hu_group_slots").select("name").eq("id", seat.slot_id).maybeSingle();
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2025-08-27.basil" });
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       price_data: {
         currency: "usd",
         unit_amount: usd * 100,
-        product_data: { name: `Klovers Hungarian group class (4 classes a month)${slot?.name ? `: ${slot.name}` : ""}` },
+        product_data: { name: `Klovers ${course === "hungarian" ? "Hungarian" : course === "english" ? "English" : "Arabic"} group class (4 classes a month)${slot?.name ? `: ${slot.name}` : ""}` },
       },
     }],
     metadata: { product_type: "hu_group", hu_seat_id: seat.id },

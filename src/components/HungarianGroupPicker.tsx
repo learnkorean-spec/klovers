@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { normalizeCountry, tierCountries, type TierKey } from "@/lib/stripePrices";
+import { normalizeCountry, tierCountries, tierPrices, type TierKey } from "@/lib/stripePrices";
 import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
 import SuggestTime from "@/components/SuggestTime";
 
@@ -72,7 +72,10 @@ const ERRORS: Record<string, [string, string]> = {
 
 type Tr = (en: string, ar: string) => string;
 
-const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string }) => {
+/** Course this picker books (Re, 21 Dec 2026: same group system for Hungarian, English and Arabic). */
+export type GroupCourse = "hungarian" | "english" | "arabic";
+
+const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian" }: { tr: Tr; accentColor: string; course?: GroupCourse }) => {
   const isAr = tr("en", "ar") === "ar";
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [chosen, setChosen] = useState<Slot | null>(null);
@@ -109,14 +112,15 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
   }, []);
 
   const load = () => {
-    void (supabase as any).rpc("hu_group_overview").then(({ data }: any) => setSlots((data ?? []) as Slot[]));
+    void (supabase as any).rpc("hu_group_overview", { _language: course }).then(({ data }: any) => setSlots((data ?? []) as Slot[]));
   };
-  useEffect(load, []);
+  useEffect(load, [course]);
 
   const priceLabel = (): string | null => {
     if (!country) return null;
-    if (country === "Egypt") return `${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP`;
     const tier = TIERS.find((t) => tierCountries[t].includes(country));
+    if (course !== "hungarian") return tier ? `$${tierPrices[tier].group[1]}` : null;
+    if (country === "Egypt") return `${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP`;
     return tier ? `$${HUNGARIAN_USD[tier].group}` : null;
   };
 
@@ -205,13 +209,13 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
           {tr("None suit you? A new student-suggested class is open above: joining it is the fastest way to start.",
             "لا يناسبك أي موعد؟ يوجد أعلاه موعد جديد اقترحه طالب، والانضمام إليه أسرع طريقة للبدء.")}
         </p>
-      ) : (
+      ) : course === "hungarian" ? (
         <SuggestTime source="hu_group" className="mt-4"
           description={tr(
             "Pick one of the teacher's free hours. Once she confirms, it becomes a new weekly group class with your seat saved, and other students can join it.",
             "اختر من الأوقات المتاحة للمعلمة. بعد موافقتها يصبح موعدًا أسبوعيًا لمجموعة جديدة ومقعدك محجوز فيه، ويمكن لطلاب آخرين الانضمام.",
           )} />
-      )}
+      ) : null}
 
       <Dialog open={!!chosen} onOpenChange={(o) => { if (!o) close(); }}>
         <DialogContent className="max-w-md">

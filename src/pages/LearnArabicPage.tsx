@@ -7,6 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
+import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import cairoRooftop from "@/assets/arabic-cairo-rooftop.jpg";
@@ -592,11 +593,15 @@ const LearnArabicPage = () => {
             </h2>
             <p className="text-foreground/70 text-center mb-8">
               {tr(
-                "Choose your lesson times from the calendar. Prices are in the pricing section above.",
-                "اختر مواعيد دروسك من التقويم. الأسعار في قسم الأسعار أعلاه.",
+                "Pick a morning or an evening group class and reserve your seat. If neither suits you, choose private lessons from the calendar below. Prices are in the pricing section above.",
+                "اختر دورة جماعية صباحية أو مسائية واحجز مقعدك. وإن لم تناسبك أي منهما، اختر حصصًا خاصة من التقويم أدناه. الأسعار في قسم الأسعار أعلاه.",
               )}
             </p>
-            <PrivateClassCalendar language="arabic" accentColor={KLOVERS_GREEN_DEEP} standalone />
+            <HungarianGroupPicker tr={tr} accentColor={KLOVERS_GREEN_DEEP} course="arabic" />
+              <h3 className="text-xl font-semibold text-center mb-4" style={{ color: KLOVERS_GREEN_DEEP }}>
+                {tr("None of these suit you? Book private lessons", "لا يناسبك أي موعد؟ احجز حصصًا خاصة")}
+              </h3>
+              <PrivateClassCalendar language="arabic" accentColor={KLOVERS_GREEN_DEEP} />
             <p className="mt-3 text-center text-sm text-foreground/70">
               {tr("Not sure yet? ", "لست متأكدًا بعد؟ ")}
               <a href="#trial-booking" className="font-semibold underline text-foreground">{tr("Try a free trial lesson first", "جرّب حصة تجريبية مجانية أولًا")}</a>

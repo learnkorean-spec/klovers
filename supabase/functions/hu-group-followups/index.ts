@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
       if (error) { out.errors.push(error.message); continue; }
       await supabase.from("hu_group_seats").update({ status: "released", updated_at: new Date().toISOString() })
         .eq("slot_id", slot.id).in("status", ["reserved", "payment_due"]);
-      for (const seat of seats) if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, suggestedClosedText(seat));
+      for (const seat of seats) if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, suggestedClosedText(seat, slot));
       const names = seats.map((s) => `${s.name} (${s.contact})`).join("\n");
       await sendText(cfg.bot_token, cfg.admin_chat_id,
         `⌛ ${slot.name}: ما اكتملش (${seats.length} من ${slot.min_to_run}) في 14 يوم فاتقفل. عرضت عليهم موعد أساسي أو برايفت.` +
@@ -92,8 +92,8 @@ Deno.serve(async (req) => {
         out.no_telegram += missing.length;
         await sendText(cfg.bot_token, cfg.admin_chat_id,
           (slot.status === "live"
-            ? `🇭🇺 ${slot.name} (شغالة): ${newlyAsked} طالب جديد حجز، وطلبت منه الدفع على تيليجرام (مهلة 48 ساعة).`
-            : `🇭🇺 ${slot.name}: وصلنا ${seats.length} طلاب، وطلبت منهم الدفع على تيليجرام (مهلة 48 ساعة).`) +
+            ? `👥 ${slot.name} (شغالة): ${newlyAsked} طالب جديد حجز، وطلبت منه الدفع على تيليجرام (مهلة 48 ساعة).`
+            : `👥 ${slot.name}: وصلنا ${seats.length} طلاب، وطلبت منهم الدفع على تيليجرام (مهلة 48 ساعة).`) +
           (missing.length ? `\n⚠️ مش مربوطين بتيليجرام، ابعتي لهم يدوي:\n${missing.join("\n")}` : ""));
       }
     }
@@ -106,10 +106,10 @@ Deno.serve(async (req) => {
           .eq("id", seat.id).eq("status", "payment_due");
         if (error) { out.errors.push(error.message); continue; }
         out.released++;
-        if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, releasedText(seat));
+        if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, releasedText(seat, slot));
         await sendText(cfg.bot_token, cfg.admin_chat_id, `⌛ مقعد ${seat.name} في ${slot.name} اتحرر (ما دفعش في 48 ساعة).`);
       } else if (left <= 24 * HOUR && !seat.pay_reminded_at && seat.chat_id) {
-        const r = await sendText(cfg.bot_token, seat.chat_id, reminderText(seat));
+        const r = await sendText(cfg.bot_token, seat.chat_id, reminderText(seat, slot));
         if (r.ok) {
           await supabase.from("hu_group_seats").update({ pay_reminded_at: new Date().toISOString() }).eq("id", seat.id);
           out.reminded++;
@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
     // Not sent yet = pay_due_at still set (asked, then paid) or pay_requested_at
     // empty (Re confirmed before the bot ever asked). Both are cleared/set after.
     for (const seat of seats.filter((s) => s.status === "paid" && s.chat_id && (s.pay_due_at || !s.pay_requested_at))) {
-      const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat));
+      const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat, slot));
       if (r.ok) {
         await supabase.from("hu_group_seats").update({ pay_due_at: null, pay_requested_at: seat.pay_requested_at ?? new Date().toISOString() })
           .eq("id", seat.id).eq("status", "paid");
