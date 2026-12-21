@@ -97,8 +97,8 @@ const HungarianGroupPicker = ({ tr, accentColor }: { tr: Tr; accentColor: string
     void supabase.auth.getSession().then(async ({ data }) => {
       const user = data?.session?.user;
       if (!user) return;
-      const { data: p } = await (supabase as any).from("profiles").select("name, email, phone, country")
-        .eq("user_id", user.id).maybeSingle();
+      const { data: p, error: pErr } = await (supabase as any).from("profiles").select("name, email, phone, country")
+        .eq("user_id", user.id).maybeSingle(); if (pErr) console.error("[HungarianGroupPicker] p:", pErr);
       const n = (p?.name || user.user_metadata?.name || user.user_metadata?.full_name || "").trim();
       const c = (p?.phone || p?.email || user.email || "").trim();
       if (n) setName(n);

@@ -79,8 +79,8 @@ const SuggestTime = ({ source, className, description }: Props) => {
     void load();
     void supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return;
-      const { data: p } = await (supabase as any).from("profiles").select("name, email, phone")
-        .eq("user_id", session.user.id).maybeSingle();
+      const { data: p, error: pErr } = await (supabase as any).from("profiles").select("name, email, phone")
+        .eq("user_id", session.user.id).maybeSingle(); if (pErr) console.error("[SuggestTime] p:", pErr);
       const n = (p?.name || session.user.user_metadata?.name || "").trim();
       const c = (p?.phone || p?.email || session.user.email || "").trim();
       setName((x) => x || n);

@@ -17,7 +17,7 @@ export function useSavedAudio() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session }, error: sessionErr } = await supabase.auth.getSession(); if (sessionErr) console.error("[savedAudio] session:", sessionErr);
       if (!session || cancelled) return;
       setUserId(session.user.id);
       const { data, error } = await table()

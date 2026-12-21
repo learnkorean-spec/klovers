@@ -15,10 +15,10 @@ export function useBudaProgress() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session }, error: sessionErr } = await supabase.auth.getSession(); if (sessionErr) console.error("[budaProgress] session:", sessionErr);
       if (!session || cancelled) return;
       // Ask the server, not the cached token: progress may come from another phone.
-      const { data } = await supabase.auth.getUser();
+      const { data, error: dataErr } = await supabase.auth.getUser(); if (dataErr) console.error("[budaProgress] data:", dataErr);
       if (cancelled || !data.user) return;
       const meta = data.user.user_metadata ?? {};
       latest.current = { done: meta.buda?.done ?? [], heard: meta.buda?.heard ?? [] };

@@ -25,7 +25,7 @@ const JoinSlotPage = () => {
       const dow = DAYS.indexOf(dayPart || "");
       let dest = "/enroll-now";
       if (level && dow >= 0) {
-        const { data } = await supabase
+        const { data, error: dataErr } = await supabase
           .from("schedule_packages")
           .select("id, level, day_of_week, timezone")
           .eq("level", level)
@@ -33,7 +33,7 @@ const JoinSlotPage = () => {
           .eq("is_active", true)
           .eq("course_type", "group")
           .order("created_at")
-          .limit(1);
+          .limit(1); if (dataErr) console.error("[JoinSlotPage] data:", dataErr);
         const row = (data as any[] | null)?.[0];
         if (row) {
           const q = new URLSearchParams({

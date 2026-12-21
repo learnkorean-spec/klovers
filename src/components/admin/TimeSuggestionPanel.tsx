@@ -67,22 +67,22 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
 
       // Other waiting requests of the same kind, within an hour of this one.
       const t = new Date(r.starts_at).getTime();
-      const { data: near } = await (supabase as any).from("time_suggestions").select("*")
+      const { data: near, error: nearErr } = await (supabase as any).from("time_suggestions").select("*")
         .eq("status", "pending").eq("source", r.source).neq("id", r.id)
         .gte("starts_at", new Date(t - 3_600_000).toISOString())
-        .lte("starts_at", new Date(t + 3_600_000).toISOString());
+        .lte("starts_at", new Date(t + 3_600_000).toISOString()); if (nearErr) console.error("[TimeSuggestionPanel] near:", nearErr);
       if (live) setOthers((near ?? []) as Row[]);
 
       // Still free in Re's calendar and on the site?
-      const { data: free } = await (supabase as any).rpc("get_free_times");
+      const { data: free, error: freeErr } = await (supabase as any).rpc("get_free_times"); if (freeErr) console.error("[TimeSuggestionPanel] free:", freeErr);
       if (live && Array.isArray(free)) {
         setStillFree(free.some((f: string) => new Date(f).getTime() === t));
       }
 
       // Is this person already a student of hers?
       if (r.contact.includes("@")) {
-        const { data: st } = await (supabase as any).from("teacher_students").select("full_name, subject")
-          .ilike("email", r.contact.trim()).limit(1);
+        const { data: st, error: stErr } = await (supabase as any).from("teacher_students").select("full_name, subject")
+          .ilike("email", r.contact.trim()).limit(1); if (stErr) console.error("[TimeSuggestionPanel] st:", stErr);
         if (live && st?.[0]) setLinked(`${st[0].full_name}${st[0].subject ? ` (${st[0].subject})` : ""}`);
       }
     })();
@@ -95,11 +95,11 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
     void (async () => {
       let seatId = row.hu_seat_id;
       if (!seatId) {
-        const { data } = await (supabase as any).from("time_suggestions").select("hu_seat_id").eq("id", row.id).maybeSingle();
+        const { data, error: dataErr } = await (supabase as any).from("time_suggestions").select("hu_seat_id").eq("id", row.id).maybeSingle(); if (dataErr) console.error("[TimeSuggestionPanel] data:", dataErr);
         seatId = data?.hu_seat_id;
       }
       if (!seatId) return;
-      const { data: seat } = await (supabase as any).from("hu_group_seats").select("link_code").eq("id", seatId).maybeSingle();
+      const { data: seat, error: seatErr } = await (supabase as any).from("hu_group_seats").select("link_code").eq("id", seatId).maybeSingle(); if (seatErr) console.error("[TimeSuggestionPanel] seat:", seatErr);
       if (seat?.link_code) setSeatCode(seat.link_code);
     })();
   }, [row?.id, row?.status, row?.source, row?.hu_seat_id]);

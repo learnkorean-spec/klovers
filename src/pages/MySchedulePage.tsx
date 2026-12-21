@@ -178,9 +178,9 @@ const MySchedulePage = () => {
         const { data: paidPkg } = await (supabase as any).from("schedule_packages").select("level").eq("id", (enr as any).package_id).maybeSingle();
         setPaidLevel(paidPkg?.level || "");
       }
-      const { data: change } = await (supabase as any).from("class_change_requests").select("to_package_id").eq("user_id", session.user.id).eq("status", "pending").maybeSingle();
+      const { data: change, error: changeErr } = await (supabase as any).from("class_change_requests").select("to_package_id").eq("user_id", session.user.id).eq("status", "pending").maybeSingle(); if (changeErr) console.error("[MySchedulePage] change:", changeErr);
       if (change) {
-        const { data: toPkg } = await (supabase as any).from("schedule_packages").select("*").eq("id", change.to_package_id).maybeSingle();
+        const { data: toPkg, error: toPkgErr } = await (supabase as any).from("schedule_packages").select("*").eq("id", change.to_package_id).maybeSingle(); if (toPkgErr) console.error("[MySchedulePage] toPkg:", toPkgErr);
         setPendingChange(toPkg || null);
       }
 
