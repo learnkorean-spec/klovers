@@ -236,12 +236,12 @@ async function rollForward(supabase: Db, language: string): Promise<void> {
   const horizon = addDays(now.date, TOP_UP_HORIZON_DAYS);
   const { data: rows, error } = await supabase
     .from("personal_trial_slots")
-    .select("slot_date, start_time, duration_min, timezone, capacity, audience, is_active")
+    .select("slot_date, start_time, duration_min, timezone, capacity, audience, is_active, meeting_url")
     .eq("course_language", language)
     .gte("slot_date", addDays(now.date, -14))
     .lte("slot_date", horizon);
   if (error) throw error;
-  type Row = { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number; audience: string | null; is_active: boolean };
+  type Row = { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number; audience: string | null; is_active: boolean; meeting_url: string | null };
   const all = (rows ?? []) as Row[];
   const key = (d: string, r: Row) => `${d}|${r.start_time.slice(0, 5)}|${r.audience ?? ""}`;
   const taken = new Set(all.map((r) => key(r.slot_date, r)));
@@ -256,6 +256,7 @@ async function rollForward(supabase: Db, language: string): Promise<void> {
       inserts.push({
         slot_date: d, start_time: r.start_time, duration_min: r.duration_min, timezone: r.timezone,
         capacity: r.capacity, audience: r.audience, course_language: language, is_active: true,
+        meeting_url: r.meeting_url,
       });
     }
   }
@@ -400,23 +401,23 @@ Deno.serve(async (req) => {
         });
       }
 
+      const { data: slotRow } = await supabase
+        .from("personal_trial_slots")
+        .select("slot_date, start_time, timezone, meeting_url")
+        .eq("id", slot_id)
+        .maybeSingle();
       // Best-effort admin visibility — same pattern as book-trial's error
       // alerts: informational, never blocks the response.
       try {
-        const { data: slotRow } = await supabase
-          .from("personal_trial_slots")
-          .select("slot_date, start_time, timezone")
-          .eq("id", slot_id)
-          .maybeSingle();
         await supabase.from("admin_notifications").insert({
-          message: `New personal trial booking (${language}): ${trimmedName} — ${slotRow?.slot_date ?? ""} ${slotRow?.start_time ?? ""} ${slotRow?.timezone ?? ""}${trimmedEmail ? ` — ${trimmedEmail}` : ""}${trimmedWhatsapp ? ` — WhatsApp: ${trimmedWhatsapp}` : ""}`,
+          message: `New personal trial booking (${language}): ${trimmedName} — ${slotRow?.slot_date ?? ""} ${slotRow?.start_time ?? ""} ${slotRow?.timezone ?? ""}${trimmedEmail ? ` — ${trimmedEmail}` : ""}${trimmedWhatsapp ? ` — WhatsApp: ${trimmedWhatsapp}` : ""}${slotRow?.meeting_url ? ` — room: ${slotRow.meeting_url}` : ""}`,
           type: "personal_trial_booking",
         });
       } catch (e) {
         console.warn("[book-personal-trial] admin_notifications insert failed:", e);
       }
 
-      return new Response(JSON.stringify({ success: true, booking_id: bookingId }), {
+      return new Response(JSON.stringify({ success: true, booking_id: bookingId, meeting_url: slotRow?.meeting_url ?? null }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

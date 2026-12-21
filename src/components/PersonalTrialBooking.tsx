@@ -126,6 +126,7 @@ const PersonalTrialBooking = ({
   const [whatsapp, setWhatsapp] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [booked, setBooked] = useState<Slot | null>(null);
+  const [meetingUrl, setMeetingUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,6 +196,7 @@ const PersonalTrialBooking = ({
       return;
     }
 
+    setMeetingUrl((data as { meeting_url?: string | null }).meeting_url ?? null);
     setBooked(slots?.find((s) => s.id === selectedSlotId) ?? null);
   };
 
@@ -212,6 +214,12 @@ const PersonalTrialBooking = ({
               `${formatSlotDate(booked, true)} الساعة ${formatSlotTime(booked, true)} (${yourTime(true)})`,
             )}
           </p>
+          {meetingUrl && (
+            <p className="mt-3 text-sm">
+              {tr("Your class link: ", "رابط الحصة: ")}
+              <a href={meetingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline" dir="ltr">{meetingUrl}</a>
+            </p>
+          )}
           <p className="mt-3 text-sm text-foreground/60">
             {tr(
               "We'll reach out by email or WhatsApp to confirm and send the class link.",
