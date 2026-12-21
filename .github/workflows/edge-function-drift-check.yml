@@ -72,6 +72,23 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install Supabase CLI
+        run: npx supabase@2.117.0 --version
+
+      - name: Download deployed functions
+        run: |
+          set -euo pipefail
+          mkdir -p deployed
+          npx supabase@2.117.0 functions download --use-api \
+            --project-ref "$PROJECT_REF" --workdir deployed
+          # This CLI writes to deployed/supabase/functions/<name>/ (not
+          # deployed/functions/<name>/). Normalise to one place for the compare.
+          if [ -d deployed/supabase/functions ] && [ ! -d deployed/functions ]; then
+            mv deployed/supabase/functions deployed/functions
+          fi
+          echo "Downloaded:"
+          find deployed -name 'index.ts' | sort | head -80 || true
+
       - name: Compare each function against the repo
         run: |
           set -euo pipefail
@@ -144,15 +161,3 @@ jobs:
 
           echo "## Result: no drift" >> "$GITHUB_STEP_SUMMARY"
           echo "No drift - every deployed function matches its source in supabase/functions/."
-
-      - name: Install Supabase CLI
-        run: npx supabase@2.117.0 --version
-
-      - name: Download deployed functions
-        run: |
-          set -euo pipefail
-          mkdir -p deployed
-          npx supabase@2.117.0 functions download --use-api \
-            --project-ref "$PROJECT_REF" --workdir deployed
-          echo "Downloaded:"
-          find deployed/functions -name '*.ts' | sort | head -80

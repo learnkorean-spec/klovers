@@ -260,6 +260,14 @@ jobs:
               END IF;
             END LOOP;
           END $$;
+          -- Supabase installs pgcrypto/uuid-ossp into the "extensions" schema,
+          -- and table defaults call them there (telegram_links.link_code uses
+          -- extensions.gen_random_bytes). Without this the CREATE TABLE fails,
+          -- the table and its rows never restore, and verification fails
+          -- (seen 21 Dec 2026). Both ship with the stock postgres:17 image.
+          CREATE SCHEMA IF NOT EXISTS extensions;
+          CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;
+          CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;
           SQL
 
           # ON_ERROR_STOP is off on purpose: Supabase-only extensions cannot

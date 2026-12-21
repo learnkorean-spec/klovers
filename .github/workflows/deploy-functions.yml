@@ -245,19 +245,25 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-          hold_dir="$(mktemp -d)"
-          restore() {
-            for n in $held; do
-              if [ -d "$hold_dir/$n" ]; then
-                rm -rf "supabase/functions/$n"
-                mv "$hold_dir/$n" "supabase/functions/$n"
-              fi
-            done
-          }
-          trap restore EXIT
-          for n in $held; do
-            if [ -d "supabase/functions/$n" ]; then mv "supabase/functions/$n" "$hold_dir/$n"; fi
+          # Deploy every function except the held ones, BY NAME. The held
+          # directories stay on disk: moving them aside (the previous approach)
+          # broke any function that imports a file from a held one - on
+          # 21 Dec 2026 holding send-confirmation-email made auth-email-hook
+          # fail to bundle ("Module not found .../send-confirmation-email/
+          # templates/common.ts") and the whole deploy stopped part-way.
+          to_deploy=""
+          for dir in supabase/functions/*/; do
+            name=$(basename "$dir")
+            [ "$name" = "_shared" ] && continue
+            [ -f "${dir}index.ts" ] || continue
+            case " $held " in *" $name "*) continue ;; esac
+            to_deploy="$to_deploy $name"
           done
 
           echo "Compared $compared live functions; holding back:${held:- none}"
-          npx supabase@2.117.0 functions deploy --project-ref "$SUPABASE_PROJECT_REF"
+          if [ -z "$to_deploy" ]; then
+            echo "Nothing to deploy - every function is held back."
+            exit 0
+          fi
+          # shellcheck disable=SC2086
+          npx supabase@2.117.0 functions deploy $to_deploy --project-ref "$SUPABASE_PROJECT_REF"
