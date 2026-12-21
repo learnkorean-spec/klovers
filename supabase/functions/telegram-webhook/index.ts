@@ -90,6 +90,7 @@ import { refreshChat, tg } from "../_shared/telegram.ts";
 import { handleHuSeatStart, huSeatLabel } from "./huSeatStart.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
+import { askForEmailIfNoAccount, handleLogin, handleStudentAccountEmail } from "./studentAccount.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -810,6 +811,19 @@ We'll send your trial class link here before it starts, and you can write to us 
           `🔗 ${studentName || "طالب"} ربط تيليجرام${handle}` +
           (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مرتبطاً بحساب تيليجرام آخر، وتم نقله إلى الحساب الجديد." : ""));
       }
+      if (link.teacher_student_id) {
+        await askForEmailIfNoAccount(supabase, cfg.bot_token, sendMessage, chatId, link.teacher_student_id);
+      }
+      return new Response("ok");
+    }
+
+    // /login, or an email from a linked private student who has no site
+    // account yet: the bot makes her account and sends a sign-in link
+    // (studentAccount.ts).
+    if (await handleLogin(supabase, cfg.bot_token, sendMessage, chatId, from, text)) {
+      return new Response("ok");
+    }
+    if (await handleStudentAccountEmail(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, text)) {
       return new Response("ok");
     }
 
