@@ -34,6 +34,21 @@ const KEY = ["admin", "telegram-links"] as const;
 export const telegramStartUrl = (code: string) =>
   `https://t.me/${TELEGRAM_BOT_USERNAME}?start=${code}`;
 
+const COURSE_AR: Record<string, string> = {
+  korean: "اللغة الكورية",
+  english: "اللغة الإنجليزية",
+  hungarian: "اللغة المجرية",
+};
+
+/** The welcome message Re pastes to a new student: course, bot link, next steps. */
+export const telegramInviteMessage = (name: string, subject: string, url: string) =>
+  `أهلا ${name} 🌸\n` +
+  `أنا ريهام من Klovers، سعيدة إنك قررتي تبدأي معانا ${COURSE_AR[subject] ?? "الكورس"}.\n\n` +
+  `علشان نبدأ، اضغطي على اللينك ده وبعدها اضغطي Start على تيليجرام:\n${url}\n\n` +
+  `من خلاله هتوصلك مواعيد الحصص ولينك الحصة والتذكير قبل كل حصة.\n` +
+  `بعد ما تضغطي Start هبعتلك تفاصيل الموعد والدفع هناك.\n\n` +
+  `لو احتجتي أي حاجة ابعتيلي في أي وقت.`;
+
 /** All link rows, indexed for O(1) lookup per student card. */
 export function useTelegramLinks() {
   return useQuery({

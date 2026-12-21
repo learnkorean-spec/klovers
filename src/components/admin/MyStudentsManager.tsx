@@ -60,6 +60,7 @@ import {
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
+import { telegramInviteMessage, telegramStartUrl, useTelegramLinkCode } from "@/hooks/admin/useTelegramLinks";
 import { useTelegramLinks } from "@/hooks/admin/useTelegramLinks";
 
 const SUBJECT_BADGE: Record<StudentSubject, string> = {
@@ -812,6 +813,8 @@ const MyStudentsManager = () => {
   const { data: groupStudents = [], isLoading: isGroupLoading, isError: groupFailed, refetch: refetchGroup } = useGroupStudents();
   const { data: telegramLinks } = useTelegramLinks();
   const createStudent = useCreateStudent();
+  const telegramCode = useTelegramLinkCode();
+  const [invite, setInvite] = useState<{ name: string; text: string } | null>(null);
   const updateStudent = useUpdateStudent();
   const setGroupMemberStatus = useSetGroupMemberStatus();
   // Cards open collapsed: name, next class and the buttons. Bundles and the
@@ -1170,8 +1173,23 @@ const MyStudentsManager = () => {
     };
     try {
       if (studentDraft.id) await updateStudent.mutateAsync({ id: studentDraft.id, ...payload });
-      else await createStudent.mutateAsync(payload);
-      toast({ title: studentDraft.id ? "Student updated" : "Student added" });
+      else {
+        const created = await createStudent.mutateAsync(payload);
+        toast({ title: "Student added" });
+        // New student: make her personal Telegram link now and show the
+        // welcome message, so Re only types a name and a course.
+        try {
+          const code = await telegramCode.mutateAsync({ kind: "private", teacherStudentId: created.id });
+          setInvite({
+            name: payload.full_name.trim(),
+            text: telegramInviteMessage(payload.full_name.trim(), payload.subject, telegramStartUrl(code)),
+          });
+          return;
+        } catch (e) {
+          toast({ title: "Student saved, but the Telegram link failed", description: (e as Error).message, variant: "destructive" });
+        }
+      }
+      if (studentDraft.id) toast({ title: "Student updated" });
       setStudentDraft(null);
     } catch (e) {
       toast({ title: "Could not save student", description: (e as Error).message, variant: "destructive" });
@@ -2171,7 +2189,7 @@ const MyStudentsManager = () => {
       </AlertDialog>
 
       {/* Student dialog */}
-      <Dialog open={!!studentDraft} onOpenChange={o => !o && setStudentDraft(null)}>
+      <Dialog open={!!studentDraft} onOpenChange={o => { if (!o) { setStudentDraft(null); setInvite(null); } }}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{studentDraft?.id ? "Edit student" : "Add student"}</DialogTitle>
@@ -2179,7 +2197,38 @@ const MyStudentsManager = () => {
               Country sets the default prices and currency when you add a bundle.
             </DialogDescription>
           </DialogHeader>
-          {studentDraft && (
+          {studentDraft && invite && (
+            <div className="space-y-3">
+              <p className="text-sm">
+                {invite.name} is saved. Send her this message. It flips to "Telegram ✓" on her card once she presses Start.
+              </p>
+              <textarea
+                readOnly value={invite.text} dir="rtl" rows={11}
+                className="w-full rounded-md border bg-background p-3 text-sm"
+                onFocus={e => e.currentTarget.select()}
+              />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(invite.text);
+                      toast({ title: "Message copied" });
+                    } catch {
+                      toast({ title: "Could not copy", description: "Select the text and copy it by hand.", variant: "destructive" });
+                    }
+                  }}
+                >
+                  <Copy className="h-4 w-4 mr-1" /> Copy message
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href={`https://wa.me/?text=${encodeURIComponent(invite.text)}`} target="_blank" rel="noreferrer">
+                    Open in WhatsApp
+                  </a>
+                </Button>
+              </div>
+            </div>
+          )}
+          {studentDraft && !invite && (
             <div className="space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="student-name">Name</Label>
@@ -2278,11 +2327,17 @@ const MyStudentsManager = () => {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setStudentDraft(null)}>Cancel</Button>
-            <Button onClick={saveStudent} disabled={createStudent.isPending || updateStudent.isPending}>
-              {(createStudent.isPending || updateStudent.isPending) && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
-              Save
-            </Button>
+            {invite ? (
+              <Button onClick={() => { setInvite(null); setStudentDraft(null); }}>Done</Button>
+            ) : (
+              <>
+                <Button variant="outline" onClick={() => setStudentDraft(null)}>Cancel</Button>
+                <Button onClick={saveStudent} disabled={createStudent.isPending || updateStudent.isPending || telegramCode.isPending}>
+                  {(createStudent.isPending || updateStudent.isPending || telegramCode.isPending) && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
+                  {studentDraft?.id ? "Save" : "Save and get Telegram link"}
+                </Button>
+              </>
+            )}
           </DialogFooter>
         </DialogContent>
       </Dialog>
