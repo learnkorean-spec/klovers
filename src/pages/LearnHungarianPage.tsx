@@ -480,7 +480,7 @@ const LearnHungarianPage = () => {
           ink={DANUBE}
           headingStyle={displayFont}
           trialHref="#trial"
-          startHref="#start"
+          startHref="/enroll/hungarian"
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}

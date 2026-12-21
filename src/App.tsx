@@ -47,6 +47,7 @@ const SignUpPage = lazy(() => import("./pages/SignUpPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const EnrollPage = lazy(() => import("./pages/EnrollPage"));
 const EnrollNowPage = lazy(() => import("./pages/EnrollNowPage"));
+const CourseEnrollPage = lazy(() => import("./pages/CourseEnrollPage"));
 const ClassJoinPage = lazy(() => import("./pages/ClassJoinPage"));
 const JoinSlotPage = lazy(() => import("./pages/JoinSlotPage"));
 // /dashboard is not one page: Klovers teaches Korean and English, and the
@@ -271,6 +272,7 @@ const App = () => (
                 <Route path="/ar/hangul-starter" element={<HangulStarterPage />} />
                 {/* Enrolment, games, affiliate, interview training, welcome back and the two legal pages (15 Oct 2026). */}
                 <Route path="/ar/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/ar/enroll/:course" element={<CourseEnrollPage />} />
                 <Route path="/ar/games" element={<GamesPage />} />
                 <Route path="/ar/exchange" element={<PolyglotMatchLandingPage />} />
                 <Route path="/ar/exchange/app" element={<LanguageExchangePage />} />
@@ -303,6 +305,7 @@ const App = () => (
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
                 <Route path="/enroll" element={<EnrollPage />} />
                 <Route path="/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/enroll/:course" element={<CourseEnrollPage />} />
                 <Route path="/class/:token" element={<ClassJoinPage />} />
                 <Route path="/join/:slug" element={<JoinSlotPage />} />
                 <Route path="/ar/join/:slug" element={<JoinSlotPage />} />

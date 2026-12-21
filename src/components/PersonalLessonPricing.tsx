@@ -190,7 +190,7 @@ const PersonalLessonPricing = ({
                 className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold hover:brightness-95"
                 style={{ backgroundColor: signal, color: signalText }}
               >
-                {tr("Start lessons now", "ابدأ الدروس الآن")}
+                {tr("Choose your package and start", "اختر باقتك وابدأ")}
               </a>
               <p className="mt-3 text-sm" style={{ color: `${ink}99` }}>
                 <a href={trialHref} className="font-semibold underline" style={{ color: ink }}>

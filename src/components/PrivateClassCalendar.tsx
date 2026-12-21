@@ -29,6 +29,8 @@ const SOURCE: Record<PrivateClassLanguage, string> = {
 
 interface Props {
   language: PrivateClassLanguage;
+  /** Package chosen on the enrol page, added to the note Re sees (21 Dec 2026). */
+  packageNote?: string;
   accentColor?: string;
   className?: string;
   /** True where there are no group courses (English, Arabic): the calendar is the main way to start. */
@@ -43,7 +45,7 @@ const ERRORS: Record<string, [string, string]> = {
 
 const dayKey = (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz });
 
-const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false }: Props) => {
+const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote }: Props) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
@@ -169,7 +171,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
         _name: name,
         _contact: contact,
         _source: SOURCE[language],
-        _note: note,
+        _note: packageNote ? [packageNote, note].filter((x) => x && x.trim()).join("\n") : note,
       });
       if (e) {
         left.push(iso);

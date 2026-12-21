@@ -531,7 +531,7 @@ const LearnArabicPage = () => {
           signalText="#1A1A1A"
           headingStyle={headingFont}
           trialHref="#trial-booking"
-          startHref="#start"
+          startHref="/enroll/arabic"
         />
 
         {/* Meet your tutor — dark forest panel, maktub's MeetTutor shape. */}

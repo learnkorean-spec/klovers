@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       price_data: {
         currency: "usd",
         unit_amount: usd * 100,
-        product_data: { name: `Klovers ${course === "hungarian" ? "Hungarian" : course === "english" ? "English" : "Arabic"} group class (4 classes a month)${slot?.name ? `: ${slot.name}` : ""}` },
+        product_data: { name: `Klovers ${course === "hungarian" ? "Hungarian" : course === "english" ? "English" : "Arabic"} group class (${/month/.test(seat.price_label ?? "") ? seat.price_label : "4 classes a month"})${slot?.name ? `: ${slot.name}` : ""}` },
       },
     }],
     metadata: { product_type: "hu_group", hu_seat_id: seat.id },

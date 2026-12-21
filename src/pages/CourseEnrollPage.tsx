@@ -1,0 +1,193 @@
+import { useMemo, useState } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
+import HungarianGroupPicker, { type GroupCourse } from "@/components/HungarianGroupPicker";
+import PrivateClassCalendar from "@/components/PrivateClassCalendar";
+import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
+import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
+
+/**
+ * Enrol page with packages for Hungarian (Buda), English (Voca) and Arabic
+ * (maktub), the same three steps as the Korean /enroll-now (Re, 21 Dec 2026):
+ *   1. Package: group or private, length, price for the student's country.
+ *   2. Time: a group seat (2 days per level, 3 to start, max 8) or private
+ *      times from Re's free calendar hours.
+ *   3. Payment: group seats are asked to pay by the bot once the group has
+ *      3 students; private times are confirmed by Re, who sends payment then.
+ * The package travels with the booking (the seat's price label, or the
+ * private request's note), so the bot and Re see what was chosen.
+ */
+
+const COURSES: Record<GroupCourse, { en: string; ar: string; page: string; color: string }> = {
+  hungarian: { en: "Hungarian", ar: "المجرية", page: "learn-hungarian", color: "#0C3B5E" },
+  english: { en: "English", ar: "الإنجليزية", page: "learn-english", color: "#650000" },
+  arabic: { en: "Arabic", ar: "العربية", page: "learn-arabic", color: "#1FB800" },
+};
+
+const TIERS: TierKey[] = ["local", "regional", "global"];
+const COUNTRIES = TIERS.flatMap((t) => tierCountries[t]).sort((a, b) => a.localeCompare(b));
+
+const CourseEnrollPage = () => {
+  const { course: raw } = useParams();
+  const { language } = useLanguage();
+  const isAr = language === "ar";
+  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const course = (raw && raw in COURSES ? raw : null) as GroupCourse | null;
+  const meta = course ? COURSES[course] : null;
+
+  useSEO({
+    title: meta ? (isAr ? `سجّل في دورة ${meta.ar}: اختر باقتك` : `Enrol in ${meta.en}: choose your package`) : "Enrol",
+    description: meta
+      ? (isAr
+        ? `اختر باقة ${meta.ar} (جماعي أو خاص)، ثم موعدك، ثم الدفع. نفس خطوات التسجيل في كل دورات Klovers.`
+        : `Choose a ${meta.en} package (group or private), then your time, then payment. The same steps as every Klovers course.`)
+      : "",
+  });
+
+  const [classType, setClassType] = useState<ClassType>("group");
+  const [months, setMonths] = useState<Duration>(1);
+  const [country, setCountry] = useState(() => {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
+    const c = normalizeCountry("", tz) || "";
+    return COUNTRIES.includes(c) ? c : "";
+  });
+  const [step, setStep] = useState<1 | 2>(1);
+
+  const price = useMemo(
+    () => (course && country ? packagePrice(course, classType, months, country) : null),
+    [course, classType, months, country],
+  );
+
+  if (!course || !meta) return <Navigate to="/" replace />;
+  const label = price ? packageLabel(price, months) : null;
+  const money = (p: PackagePrice) =>
+    p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} ${tr("EGP", "جنيه")}` : `$${p.amount}`;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header />
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-12 max-w-3xl">
+        <Link to={`${isAr ? "/ar" : ""}/${meta.page}`} className="text-sm text-foreground/60 hover:text-foreground">
+          {tr(`← Back to ${meta.en}`, `→ العودة إلى ${meta.ar}`)}
+        </Link>
+        <h1 className="mt-4 text-3xl font-bold text-foreground">
+          {tr(`Enrol in ${meta.en}`, `سجّل في دورة ${meta.ar}`)}
+        </h1>
+        <ol className="mt-4 flex gap-4 text-sm">
+          {[tr("Package", "الباقة"), tr("Time", "الموعد"), tr("Payment", "الدفع")].map((s, i) => (
+            <li key={s} className={`flex items-center gap-2 ${step >= i + 1 ? "text-foreground font-semibold" : "text-foreground/50"}`}>
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border" style={step >= i + 1 ? { backgroundColor: meta.color, color: "#fff", borderColor: meta.color } : undefined}>{i + 1}</span>
+              {s}
+            </li>
+          ))}
+        </ol>
+
+        {step === 1 && (
+          <Card className="mt-8">
+            <CardContent className="p-6 space-y-6">
+              <div>
+                <Label className="mb-2 block">{tr("Class type", "نوع الحصص")}</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(["group", "private"] as ClassType[]).map((t) => (
+                    <button key={t} type="button" onClick={() => setClassType(t)}
+                      className="rounded-xl border px-4 py-3 text-start"
+                      style={classType === t ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
+                      <div className="font-semibold">{t === "group" ? tr("Group", "جماعي") : tr("Private (1:1)", "خاص (فردي)")}</div>
+                      <div className="text-xs text-foreground/60">
+                        {t === "group"
+                          ? tr("2 days to choose from, 3 to 8 students", "يومان للاختيار، من 3 إلى 8 طلاب")
+                          : tr("Any time from the teacher's free hours", "أي وقت من الأوقات المتاحة للمعلمة")}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="ce-country" className="mb-2 block">{tr("Your country (sets the price)", "بلدك (يحدد السعر)")}</Label>
+                <select id="ce-country" value={country} onChange={(e) => setCountry(e.target.value)}
+                  className="w-full rounded-md border bg-background px-3 py-2">
+                  <option value="">{tr("Choose your country", "اختر بلدك")}</option>
+                  {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <Label className="mb-2 block">{tr("Package", "الباقة")}</Label>
+                <div className="grid sm:grid-cols-3 gap-2">
+                  {durationsFor(course).map((d) => {
+                    const p = country ? packagePrice(course, classType, d, country) : null;
+                    return (
+                      <button key={d} type="button" onClick={() => setMonths(d)}
+                        className="rounded-xl border px-4 py-3 text-start"
+                        style={months === d ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
+                        <div className="font-semibold">{d === 1 ? tr("1 month", "شهر واحد") : tr(`${d} months`, `${d} أشهر`)}</div>
+                        <div className="text-xs text-foreground/60">{tr(`${DURATION_CLASSES[d]} classes`, `${DURATION_CLASSES[d]} حصة`)}</div>
+                        <div className="mt-1 font-bold">{p ? money(p) : "—"}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Button type="button" size="lg" className="w-full text-white" style={{ backgroundColor: meta.color }}
+                disabled={!price} onClick={() => setStep(2)}>
+                {tr("Next: choose your time", "التالي: اختر موعدك")}
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {step === 2 && label && (
+          <div className="mt-8">
+            <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border px-4 py-3">
+              <div>
+                <p className="text-sm text-foreground/60">{tr("Your package", "باقتك")}</p>
+                <p className="font-semibold">
+                  {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {label}
+                </p>
+              </div>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)}>
+                <ArrowLeft className="h-4 w-4" /> {tr("Change", "تغيير")}
+              </Button>
+            </div>
+
+            {classType === "group" ? (
+              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label} />
+            ) : (
+              <PrivateClassCalendar language={course} accentColor={meta.color} standalone packageNote={`Package: ${label}`} />
+            )}
+
+            <Card className="mt-6">
+              <CardContent className="p-6">
+                <p className="flex items-center gap-2 font-semibold">
+                  <CheckCircle2 className="h-5 w-5" style={{ color: meta.color }} /> {tr("Step 3: payment", "الخطوة 3: الدفع")}
+                </p>
+                <p className="mt-2 text-sm text-foreground/70">
+                  {classType === "group"
+                    ? tr(
+                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (card outside Egypt, Vodafone Cash, Fawry or InstaPay in Egypt) and 48 hours to pay.",
+                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو فودافون كاش أو فوري أو إنستا باي داخل مصر) ولديك 48 ساعة للدفع.")
+                    : tr(
+                      "The teacher confirms your times, then sends you the payment details for your package.",
+                      "تؤكد المعلمة مواعيدك، ثم ترسل لك تفاصيل الدفع لباقتك.")}
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default CourseEnrollPage;

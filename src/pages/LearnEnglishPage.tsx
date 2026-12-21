@@ -416,7 +416,7 @@ const LearnEnglishPage = () => {
           signalText="#111111"
           headingStyle={displayFont}
           trialHref="#trial"
-          startHref="#start"
+          startHref="/enroll/english"
         />
 
         {/* Not a textbook — second photo, kept as-is but reframed. */}

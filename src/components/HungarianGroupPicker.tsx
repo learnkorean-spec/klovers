@@ -75,7 +75,7 @@ type Tr = (en: string, ar: string) => string;
 /** Course this picker books (Re, 21 Dec 2026: same group system for Hungarian, English and Arabic). */
 export type GroupCourse = "hungarian" | "english" | "arabic";
 
-const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian" }: { tr: Tr; accentColor: string; course?: GroupCourse }) => {
+const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel }: { tr: Tr; accentColor: string; course?: GroupCourse; packageLabel?: string }) => {
   const isAr = tr("en", "ar") === "ar";
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [chosen, setChosen] = useState<Slot | null>(null);
@@ -117,6 +117,8 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian" }: { tr: T
   useEffect(load, [course]);
 
   const priceLabel = (): string | null => {
+    // A package chosen on the enrol page (e.g. "$108 · 3 months (12 classes)") wins.
+    if (packageLabel) return packageLabel;
     if (!country) return null;
     const tier = TIERS.find((t) => tierCountries[t].includes(country));
     if (course !== "hungarian") return tier ? `$${tierPrices[tier].group[1]}` : null;

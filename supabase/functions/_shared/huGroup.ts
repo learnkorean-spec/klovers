@@ -100,6 +100,10 @@ const HU_TIER_COUNTRIES: Record<"local" | "regional" | "global", string[]> = {
  * label is sent by the browser), then from its "$NN" label. null when neither
  * is known: the bot then says Re will send the method, as before. */
 export function huUsdPrice(seat: Pick<HuSeat, "country" | "price_label">, course: HuCourse = "hungarian"): number | null {
+  // A package of more than one month chosen on the enrol page (21 Dec 2026):
+  // its label carries the full price, e.g. "$108 · 3 months (12 classes)".
+  const pkg = /\$\s*(\d+)\s*·\s*(\d+)\s*months/.exec(seat.price_label ?? "");
+  if (pkg && Number(pkg[2]) > 1) return Number(pkg[1]);
   const table = GROUP_USD[course];
   const c = (seat.country ?? "").trim().toLowerCase();
   for (const [tier, list] of Object.entries(HU_TIER_COUNTRIES)) {
@@ -138,15 +142,17 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
   const course = courseOf(slot);
   const egypt = isEgypt(seat);
   const usd = egypt ? null : huUsdPrice(seat, course);
-  const label = egypt ? seat.price_label : usd ? `$${usd}` : seat.price_label;
+  const label = egypt ? seat.price_label
+    : usd ? (/month/.test(seat.price_label ?? "") ? seat.price_label : `$${usd}`)
+    : seat.price_label;
   if (isEn(slot)) {
-    const price = label ? `Price: ${label} (4 classes a month)\n` : "";
+    const price = label ? `Price: ${label}${/month/.test(label) ? "" : " (4 classes a month)"}\n` : "";
     const how = usd
       ? `Pay by card here (secure, through Stripe):\n${huPayUrl(seat)}\nYour seat is confirmed as soon as the payment goes through.`
       : `I will send you the payment method for your country here shortly.`;
     return `The group is full 🎉 (${slot.min_to_run} students)\n${slotWhenEn(slot)}\n\n${price}${how}\n\nYou have 48 hours, then the seat goes to someone else.`;
   }
-  const price = label ? `المبلغ: ${label} (4 حصص في الشهر)\n` : "";
+  const price = label ? `المبلغ: ${label}${/month/.test(label) ? "" : " (4 حصص في الشهر)"}\n` : "";
   const how = egypt
     ? `ادفع على فودافون كاش أو فوري أو إنستا باي على الرقم:\n${HU_PAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
     : usd
