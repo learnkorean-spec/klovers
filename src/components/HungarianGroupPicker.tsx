@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS, type ArabicTrack } from "@/lib/courseLevels";
 import { normalizeCountry, tierCountries, tierPrices, type TierKey } from "@/lib/stripePrices";
 import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
 import SuggestTime from "@/components/SuggestTime";
@@ -25,6 +26,7 @@ type Slot = {
   id: string; name: string; day_of_week: number; start_time: string; timezone: string;
   duration_min: number; capacity: number; min_to_run: number; status: string; taken: number;
   kind?: "core" | "suggested"; expires_at?: string | null;
+  level?: string | null; track?: string | null;
 };
 
 const DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -75,7 +77,24 @@ type Tr = (en: string, ar: string) => string;
 /** Course this picker books (Re, 21 Dec 2026: same group system for Hungarian, English and Arabic). */
 export type GroupCourse = "hungarian" | "english" | "arabic";
 
-const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel }: { tr: Tr; accentColor: string; course?: GroupCourse; packageLabel?: string }) => {
+/** Level and track label of a class (English and Arabic, 22 Dec 2026). */
+function levelLabel(course: GroupCourse, s: Slot, tr: Tr): string | null {
+  if (course === "hungarian" || !s.level) return null;
+  if (course === "english") {
+    const l = ENGLISH_LEVELS.find((x) => x.key === s.level);
+    return l ? `${tr(l.name.en, l.name.ar)} (${l.cefr})` : null;
+  }
+  const track = (s.track ?? "fusha") as ArabicTrack;
+  const t = ARABIC_TRACKS.find((x) => x.key === track);
+  const l = ARABIC_LEVELS[track].find((x) => x.key === s.level);
+  return t && l ? `${tr(t.name.en, t.name.ar)} · ${tr(l.name.en, l.name.ar)} (${l.cefr})` : null;
+}
+
+const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel, level, track }: {
+  tr: Tr; accentColor: string; course?: GroupCourse; packageLabel?: string;
+  /** Show only this level (and Arabic track); chosen on the enrol page. */
+  level?: string; track?: string;
+}) => {
   const isAr = tr("en", "ar") === "ar";
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [chosen, setChosen] = useState<Slot | null>(null);
@@ -112,9 +131,10 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
   }, []);
 
   const load = () => {
-    void (supabase as any).rpc("hu_group_overview", { _language: course }).then(({ data }: any) => setSlots((data ?? []) as Slot[]));
+    void (supabase as any).rpc("hu_group_overview", { _language: course }).then(({ data }: any) =>
+      setSlots(((data ?? []) as Slot[]).filter((x) => (!level || x.level === level) && (!track || x.track === track))));
   };
-  useEffect(load, [course]);
+  useEffect(load, [course, level, track]);
 
   const priceLabel = (): string | null => {
     // A package chosen on the enrol page (e.g. "$108 · 3 months (12 classes)") wins.
@@ -182,6 +202,9 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                 <p className="mb-1 text-xs text-foreground/70">
                   {tr(`New time suggested by a student. Open for ${daysLeft} more days.`, `موعد جديد اقترحه طالب. متاح ${daysLeft} أيام أخرى.`)}
                 </p>
+              )}
+              {!level && levelLabel(course, s, tr) && (
+                <p className="mb-1 text-xs font-semibold text-foreground/80">{levelLabel(course, s, tr)}</p>
               )}
               <p className="font-semibold">{isAr ? DAYS_AR[s.day_of_week] : DAYS_EN[s.day_of_week]}, {w.cairo}</p>
               <p className="text-xs text-foreground/60">{tr("Cairo time", "بتوقيت القاهرة")} · {s.duration_min} {tr("minutes", "دقيقة")}</p>

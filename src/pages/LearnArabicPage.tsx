@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
+import CourseLevels from "@/components/CourseLevels";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import cairoRooftop from "@/assets/arabic-cairo-rooftop.jpg";
@@ -597,7 +598,8 @@ const LearnArabicPage = () => {
                 "اختر دورة جماعية صباحية أو مسائية واحجز مقعدك. وإن لم تناسبك أي منهما، اختر حصصًا خاصة من التقويم أدناه. الأسعار في قسم الأسعار أعلاه.",
               )}
             </p>
-            <HungarianGroupPicker tr={tr} accentColor={KLOVERS_GREEN_DEEP} course="arabic" />
+            <CourseLevels course="arabic" tr={tr} accentColor={KLOVERS_GREEN_DEEP} enrollHref="/enroll/arabic" />
+              <HungarianGroupPicker tr={tr} accentColor={KLOVERS_GREEN_DEEP} course="arabic" />
               <h3 className="text-xl font-semibold text-center mb-4" style={{ color: KLOVERS_GREEN_DEEP }}>
                 {tr("None of these suit you? Book private lessons", "لا يناسبك أي موعد؟ احجز حصصًا خاصة")}
               </h3>

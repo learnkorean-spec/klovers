@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
+import CourseLevels from "@/components/CourseLevels";
 import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
@@ -550,6 +551,7 @@ const LearnEnglishPage = () => {
               )}
             </p>
             <div className="mt-8">
+              <CourseLevels course="english" tr={tr} accentColor={INK} enrollHref="/enroll/english" />
               <HungarianGroupPicker tr={tr} accentColor={INK} course="english" />
               <h3 className="text-xl font-semibold text-center mb-4" style={{ color: INK }}>
                 {tr("None of these suit you? Book private lessons", "لا يناسبك أي موعد؟ احجز حصصًا خاصة")}

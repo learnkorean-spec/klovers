@@ -11,6 +11,7 @@ import { useSEO } from "@/hooks/useSEO";
 import HungarianGroupPicker, { type GroupCourse } from "@/components/HungarianGroupPicker";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
+import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/lib/courseLevels";
 import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
 
 /**
@@ -60,6 +61,9 @@ const CourseEnrollPage = () => {
     return COUNTRIES.includes(c) ? c : "";
   });
   const [step, setStep] = useState<1 | 2>(1);
+  // Level and Arabic track (22 Dec 2026). Hungarian has Level 1 only for now.
+  const [track, setTrack] = useState<ArabicTrack>("fusha");
+  const [level, setLevel] = useState("level_1");
 
   const price = useMemo(
     () => (course && country ? packagePrice(course, classType, months, country) : null),
@@ -113,6 +117,53 @@ const CourseEnrollPage = () => {
                 </div>
               </div>
 
+              {course !== "hungarian" && classType === "group" && (
+                <div>
+                  {course === "arabic" && (
+                    <>
+                      <Label className="mb-2 block">{tr("Track", "المسار")}</Label>
+                      <div className="mb-4 grid grid-cols-2 gap-2">
+                        {ARABIC_TRACKS.map((t) => (
+                          <button key={t.key} type="button" onClick={() => { setTrack(t.key); setLevel("level_1"); }}
+                            className="rounded-xl border px-4 py-3 text-start"
+                            style={track === t.key ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
+                            <div className="font-semibold">{tr(t.name.en, t.name.ar)}</div>
+                            <div className="text-xs text-foreground/60">{tr(t.about.en, t.about.ar)}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  <Label className="mb-2 block">{tr("Your level", "مستواك")}</Label>
+                  <div className="space-y-2">
+                    {levelsFor(course, track).map((l) => (
+                      l.open ? (
+                        <button key={l.key} type="button" onClick={() => setLevel(l.key)}
+                          className="w-full rounded-xl border px-4 py-3 text-start"
+                          style={level === l.key ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
+                          <div className="font-semibold">{tr(l.name.en, l.name.ar)} <span className="text-xs font-normal text-foreground/60">CEFR {l.cefr}</span></div>
+                          <div className="text-xs text-foreground/60">{tr("By the end: ", "في النهاية: ")}{tr(l.canDo.en, l.canDo.ar)}</div>
+                        </button>
+                      ) : (
+                        <div key={l.key} className="flex items-center justify-between gap-2 rounded-xl border border-dashed px-4 py-3 text-foreground/60">
+                          <div>
+                            <div className="font-semibold">{tr(l.name.en, l.name.ar)} <span className="text-xs font-normal">CEFR {l.cefr}</span></div>
+                            <div className="text-xs">{tr("Opens when students ask for it", "يُفتح عندما يطلبه الطلاب")}</div>
+                          </div>
+                          <a href={notifyLevelUrl(meta.en, l.name.en)} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold underline" style={{ color: meta.color }}>
+                            {tr("Tell me when it opens", "أخبرني عند فتحه")}
+                          </a>
+                        </div>
+                      )
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-foreground/60">
+                    {tr("Not sure? Pick Level 1 or take the free trial first, and we place you in the right level.",
+                      "لست متأكدًا؟ اختر المستوى 1 أو احضر الحصة التجريبية المجانية أولًا، وسنضعك في المستوى المناسب.")}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <Label htmlFor="ce-country" className="mb-2 block">{tr("Your country (sets the price)", "بلدك (يحدد السعر)")}</Label>
                 <select id="ce-country" value={country} onChange={(e) => setCountry(e.target.value)}
@@ -163,7 +214,9 @@ const CourseEnrollPage = () => {
             </div>
 
             {classType === "group" ? (
-              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label} />
+              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label}
+                level={course === "hungarian" ? undefined : level}
+                track={course === "arabic" ? track : undefined} />
             ) : (
               <PrivateClassCalendar language={course} accentColor={meta.color} standalone packageNote={`Package: ${label}`} />
             )}
