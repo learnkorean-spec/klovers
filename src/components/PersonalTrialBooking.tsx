@@ -12,7 +12,7 @@ import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 
 /**
- * Trial-booking widget for Reham's own personal 1:1 lessons (Hungarian,
+ * Free group trial widget (30 min, up to 10) for Reham's own courses (Hungarian,
  * Arabic-for-foreigners, English). Deliberately generic across all three —
  * `language` is the only thing that varies per landing page — because it's
  * the same teacher and one shared slot calendar (book-personal-trial /
@@ -33,7 +33,21 @@ type Slot = {
   start_time_12h: string;
   duration_min: number;
   timezone: string;
+  audience?: string | null;
 };
+
+/**
+ * Who each group trial is explained to (Re, 21 Dec 2026). Hungarian and
+ * English split by the visitor's own language; the Arabic course is taught
+ * in English, so it splits by region instead.
+ */
+const AUDIENCE_LABELS: Record<string, { en: string; ar: string }> = {
+  arabic_speakers: { en: "Explained in Arabic", ar: "الشرح بالعربية" },
+  english_speakers: { en: "Explained in English", ar: "الشرح بالإنجليزية" },
+  americas: { en: "Americas time", ar: "توقيت الأمريكتين" },
+  europe_gulf: { en: "Europe and Gulf time", ar: "توقيت أوروبا والخليج" },
+};
+const AUDIENCE_ORDER = ["arabic_speakers", "english_speakers", "americas", "europe_gulf", ""];
 
 export type PersonalTrialLanguage = "hungarian" | "arabic" | "english";
 
@@ -118,7 +132,7 @@ const PersonalTrialBooking = ({
     (async () => {
       setLoadingSlots(true);
       const { data, error } = await supabase.functions.invoke("book-personal-trial", {
-        body: { action: "list" },
+        body: { action: "list", language },
       });
       if (cancelled) return;
       if (error || !data?.slots) {
@@ -131,7 +145,7 @@ const PersonalTrialBooking = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [language]);
 
   const defaultWaText = tr(
     "Hi! I'd like to book a trial lesson but none of the available times work for me, can we find another time?",
@@ -213,9 +227,7 @@ const PersonalTrialBooking = ({
                 </a>
               </Button>
               <p className="mt-2 text-xs text-foreground/60">
-                {language === "hungarian"
-                  ? tr("What happens in your 45 minutes and how to get ready.", "ماذا يحدث في الخمس والأربعين دقيقة، وكيف تستعد للحصة.")
-                  : tr("What happens in your 30 minutes and how to get ready.", "ماذا يحدث في الثلاثين دقيقة، وكيف تستعد للحصة.")}
+                {tr("What happens in your 30 minutes and how to get ready.", "ماذا يحدث في الثلاثين دقيقة، وكيف تستعد للحصة.")}
               </p>
             </div>
           )}
@@ -231,6 +243,9 @@ const PersonalTrialBooking = ({
           <CalendarDays className="h-5 w-5" style={{ color: accentColor }} aria-hidden="true" />
           {tr("Book a free trial lesson", "احجز حصة تجريبية مجانية")}
         </h3>
+        <p className="-mt-3 mb-5 text-sm text-foreground/70">
+          {tr("A free 30 minute group trial, up to 10 people.", "حصة تجريبية جماعية مجانية، 30 دقيقة، حتى 10 أشخاص.")}
+        </p>
 
         {loadingSlots ? (
           <div className="flex items-center gap-2 text-foreground/60 py-4">
@@ -240,30 +255,33 @@ const PersonalTrialBooking = ({
         ) : slots && slots.length > 0 ? (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <Label className="mb-2 block">{tr("Pick one of two days and a time", "اختر أحد اليومين والوقت المناسب")}</Label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {slots.map((slot) => {
-                  const isSelected = selectedSlotId === slot.id;
-                  return (
-                    <button
-                      key={slot.id}
-                      type="button"
-                      onClick={() => setSelectedSlotId(slot.id)}
-                      className="rounded-xl border px-4 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                      style={
-                        isSelected
-                          ? { borderColor: accentColor, backgroundColor: `${accentColor}1a` }
-                          : undefined
-                      }
-                    >
-                      <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>
-                      <div className="text-sm text-foreground/70">
-                        {formatSlotTime(slot, isAr)} {yourTime(isAr)}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <Label className="mb-2 block">{tr("Pick a day and a time", "اختر اليوم والوقت المناسب")}</Label>
+              {AUDIENCE_ORDER.filter((a) => slots.some((s) => (s.audience ?? "") === a)).map((a) => (
+                <div key={a || "any"} className="mb-4">
+                  {AUDIENCE_LABELS[a] && (
+                    <p className="mb-2 text-sm font-semibold text-foreground/80">{tr(AUDIENCE_LABELS[a].en, AUDIENCE_LABELS[a].ar)}</p>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {slots.filter((s) => (s.audience ?? "") === a).map((slot) => {
+                      const isSelected = selectedSlotId === slot.id;
+                      return (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          onClick={() => setSelectedSlotId(slot.id)}
+                          className="rounded-xl border px-4 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                          style={isSelected ? { borderColor: accentColor, backgroundColor: `${accentColor}1a` } : undefined}
+                        >
+                          <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>
+                          <div className="text-sm text-foreground/70">
+                            {formatSlotTime(slot, isAr)} {yourTime(isAr)}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {selectedSlotId && (

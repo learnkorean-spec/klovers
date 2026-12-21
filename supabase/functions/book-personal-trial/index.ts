@@ -56,15 +56,7 @@ function formatTime12h(time: string): string {
 
 // Every personal trial page shows exactly this many days to choose from.
 const MIN_OPEN_DAYS = 2;
-// Re lives in Malaysia. Auto-filled trial times (Re's rule, 10 Dec 2026):
-// 5 PM Malaysia time (late morning in Egypt) and 6 PM Egypt time (midnight
-// in Malaysia). Each is stored in the zone Re named it in; the site shows
-// every visitor the slot converted to their own time zone.
 const TEACHER_TZ = "Asia/Kuala_Lumpur";
-const DEFAULT_SLOTS = [
-  { time: "17:00", tz: "Asia/Kuala_Lumpur" },
-  { time: "18:00", tz: "Africa/Cairo" },
-];
 // A trial day is only opened when both times are clear of Re's real
 // schedule: her group classes (pkg_group_sessions) and her weekly private
 // classes (teacher_student_classes), with this much gap on each side.
@@ -81,6 +73,7 @@ type OpenSlot = {
   start_time_12h: string;
   duration_min: number;
   timezone: string;
+  audience: string | null;
 };
 
 function teacherNow(): { date: string; minutes: number } {
@@ -113,17 +106,18 @@ function slotInstant(date: string, time: string, tz: string): number {
   return asUTC.getTime() - (new Date(`${seen}Z`).getTime() - asUTC.getTime());
 }
 
-async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
+async function listOpenSlots(supabase: Db, language: string): Promise<OpenSlot[]> {
   const now = teacherNow();
 
   const { data: slots, error: slotsError } = await supabase
     .from("personal_trial_slots")
-    .select("id, slot_date, start_time, duration_min, timezone, capacity")
+    .select("id, slot_date, start_time, duration_min, timezone, capacity, audience")
     .eq("is_active", true)
+    .eq("course_language", language)
     .gte("slot_date", addDays(now.date, -1))
     .order("slot_date", { ascending: true })
     .order("start_time", { ascending: true })
-    .limit(60);
+    .limit(120);
   if (slotsError) throw slotsError;
 
   const slotIds = (slots ?? []).map((s: { id: string }) => s.id);
@@ -146,8 +140,9 @@ async function listOpenSlots(supabase: Db): Promise<OpenSlot[]> {
     // A time later today that is too close (or already gone) is not a real option.
     .filter((s: { slot_date: string; start_time: string; timezone: string }) =>
       slotInstant(s.slot_date, s.start_time, s.timezone) >= Date.now() + MIN_LEAD_MINUTES * 60_000)
-    .map((s: { id: string; slot_date: string; start_time: string; duration_min: number; timezone: string }) => ({
+    .map((s: { id: string; slot_date: string; start_time: string; duration_min: number; timezone: string; audience: string | null }) => ({
       id: s.id,
+      audience: s.audience,
       date: s.slot_date,
       start_time: s.start_time,
       start_time_12h: formatTime12h(s.start_time),
@@ -221,8 +216,8 @@ function clashes(start: number, durationMin: number, busy: Busy[]): boolean {
 }
 
 /** Open slots that do not clash with Re's classes (her schedule may have changed since they were made). */
-async function listClearSlots(supabase: Db): Promise<OpenSlot[]> {
-  const slots = await listOpenSlots(supabase);
+async function listClearSlots(supabase: Db, language: string): Promise<OpenSlot[]> {
+  const slots = await listOpenSlots(supabase, language);
   if (slots.length === 0) return slots;
   const today = teacherNow().date;
   const busy = await loadBusy(supabase, addDays(today, -1), addDays(today, TOP_UP_HORIZON_DAYS + 1));
@@ -230,43 +225,43 @@ async function listClearSlots(supabase: Db): Promise<OpenSlot[]> {
 }
 
 /**
- * Add default-time slots on the next free days until there are
- * MIN_OPEN_DAYS open days. A day that already has any slot row (active,
- * switched off, or fully booked) is left alone, so a day Re closed in the
- * admin never gets reopened behind her back.
+ * Weekly roll-forward (Re, 21 Dec 2026): every trial time of this course
+ * repeats each week. For each slot in the last two weeks, make sure the
+ * same weekday and time exists for the next TOP_UP_HORIZON_DAYS. A date
+ * that already has a row for that time (active, switched off or full) is
+ * left alone, so a time Re closed in the admin is never reopened.
  */
-async function topUpSlots(supabase: Db, openSlots: OpenSlot[]): Promise<void> {
+async function rollForward(supabase: Db, language: string): Promise<void> {
   const now = teacherNow();
-  const openDays = new Set(openSlots.map((s) => s.date));
-  const tomorrow = addDays(now.date, 1);
   const horizon = addDays(now.date, TOP_UP_HORIZON_DAYS);
-
-  const { data: existing, error } = await supabase
+  const { data: rows, error } = await supabase
     .from("personal_trial_slots")
-    .select("slot_date")
-    .gte("slot_date", tomorrow)
+    .select("slot_date, start_time, duration_min, timezone, capacity, audience, is_active")
+    .eq("course_language", language)
+    .gte("slot_date", addDays(now.date, -14))
     .lte("slot_date", horizon);
   if (error) throw error;
-  const takenDays = new Set((existing ?? []).map((r: { slot_date: string }) => r.slot_date));
-
-  const busy = await loadBusy(supabase, tomorrow, horizon);
-
-  const rows: { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number }[] = [];
-  let needed = MIN_OPEN_DAYS - openDays.size;
-  for (let i = 1; i <= TOP_UP_HORIZON_DAYS && needed > 0; i++) {
-    const day = addDays(now.date, i);
-    if (takenDays.has(day) || openDays.has(day)) continue;
-    // Skip any day where either trial time would clash with a class.
-    if (DEFAULT_SLOTS.some(({ time, tz }) => clashes(slotInstant(day, time, tz), 30, busy))) continue;
-    for (const { time, tz } of DEFAULT_SLOTS) {
-      rows.push({ slot_date: day, start_time: time, duration_min: 30, timezone: tz, capacity: 1 });
+  type Row = { slot_date: string; start_time: string; duration_min: number; timezone: string; capacity: number; audience: string | null; is_active: boolean };
+  const all = (rows ?? []) as Row[];
+  const key = (d: string, r: Row) => `${d}|${r.start_time.slice(0, 5)}|${r.audience ?? ""}`;
+  const taken = new Set(all.map((r) => key(r.slot_date, r)));
+  const inserts: Record<string, unknown>[] = [];
+  for (const r of all) {
+    if (!r.is_active) continue;
+    for (let d = addDays(r.slot_date, 7); d <= horizon; d = addDays(d, 7)) {
+      if (d <= now.date) continue;
+      const k = key(d, r);
+      if (taken.has(k)) continue;
+      taken.add(k);
+      inserts.push({
+        slot_date: d, start_time: r.start_time, duration_min: r.duration_min, timezone: r.timezone,
+        capacity: r.capacity, audience: r.audience, course_language: language, is_active: true,
+      });
     }
-    needed--;
   }
-  if (rows.length === 0) return;
-
-  const { error: insertError } = await supabase.from("personal_trial_slots").insert(rows);
-  if (insertError) console.warn("[book-personal-trial] top-up insert failed:", insertError.message);
+  if (inserts.length === 0) return;
+  const { error: insertError } = await supabase.from("personal_trial_slots").insert(inserts);
+  if (insertError) console.warn("[book-personal-trial] roll-forward insert failed:", insertError.message);
 }
 
 Deno.serve(async (req) => {
@@ -303,18 +298,29 @@ Deno.serve(async (req) => {
         });
       }
 
-      const openSlots = await listClearSlots(supabase);
-
-      // Re's rule (10 Dec 2026): every trial must always offer 2 days to
-      // choose from. If the calendar has fewer than 2 open days, fill the
-      // next free days with the default times and read the list again.
-      if (new Set(openSlots.map((s) => s.date)).size < MIN_OPEN_DAYS) {
-        await topUpSlots(supabase, openSlots);
-        openSlots.splice(0, openSlots.length, ...(await listClearSlots(supabase)));
+      const language = body?.language;
+      if (!LANGUAGES.has(language)) {
+        return new Response(JSON.stringify({ error: "Invalid language." }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
       }
 
-      const firstDays = [...new Set(openSlots.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
-      const shownSlots = openSlots.filter((s) => firstDays.includes(s.date));
+      await rollForward(supabase, language);
+      const openSlots = await listClearSlots(supabase, language);
+
+      // Re's rule: each audience gets 2 days to choose from (its next 2 open dates).
+      const shownSlots: OpenSlot[] = [];
+      const byAudience = new Map<string, OpenSlot[]>();
+      for (const s of openSlots) {
+        const a = s.audience ?? "";
+        if (!byAudience.has(a)) byAudience.set(a, []);
+        byAudience.get(a)!.push(s);
+      }
+      for (const list of byAudience.values()) {
+        const days = [...new Set(list.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
+        shownSlots.push(...list.filter((s) => days.includes(s.date)));
+      }
 
       return new Response(JSON.stringify({ slots: shownSlots }), {
         status: 200,

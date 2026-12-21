@@ -235,7 +235,7 @@ const LearnHungarianPage = () => {
 
   const steps = [
     {
-      title: tr("A free 45-minute trial lesson", "حصة تجريبية مجانية مدتها خمس وأربعون دقيقة"),
+      title: tr("A free 30-minute group trial lesson", "حصة تجريبية جماعية مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about why you're learning Hungarian and where you're starting from: zero is completely fine.",
         "نتحدث عن سبب رغبتك في تعلّم المجرية ومستواك الحالي: البدء من الصفر أمر طبيعي تمامًا.",
