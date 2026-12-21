@@ -827,10 +827,24 @@ const MyStudentsManager = () => {
   const { data: movableGroups = [] } = useMovableGroups();
   const moveGroupMember = useMoveGroupMember();
 
-  const moveGroupStudent = async (gs: { group_id: string; user_id: string; full_name: string }, toId: string) => {
+  // Asked in the page, not with window.confirm, which a browser can swallow.
+  const [pendingGroupAction, setPendingGroupAction] = useState<null | {
+    title: string; body: string; run: () => Promise<void>;
+  }>(null);
+
+  const askMoveGroupStudent = (gs: { group_id: string; user_id: string; full_name: string }, toId: string) => {
     const target = movableGroups.find(g => g.id === toId);
     if (!target || toId === gs.group_id) return;
-    if (!window.confirm(`Move ${gs.full_name} to "${target.name}"? She will not get an email about the move.`)) return;
+    setPendingGroupAction({
+      title: `Move ${gs.full_name}?`,
+      body: `She moves to "${target.name}". She will not get an email about the move.`,
+      run: () => moveGroupStudent(gs, toId),
+    });
+  };
+
+  const moveGroupStudent = async (gs: { group_id: string; user_id: string; full_name: string }, toId: string) => {
+    const target = movableGroups.find(g => g.id === toId);
+    if (!target) return;
     try {
       await moveGroupMember.mutateAsync({ from_group_id: gs.group_id, to_group_id: toId, user_id: gs.user_id });
       toast({ title: `${gs.full_name} moved to ${target.name}` });
@@ -921,6 +935,8 @@ const MyStudentsManager = () => {
   const [showAllToConfirm, setShowAllToConfirm] = useState(false);
   const [filter, setFilter] = useState<StudentFilter>("all");
   const [kind, setKind] = useState<StudentKind>("all");
+  // Closed students are history: out of the way unless Re asks for them.
+  const [statusView, setStatusView] = useState<"current" | "closed" | "all">("current");
 
   const totals = useMemo(() => {
     const active = students.filter(s => s.status === "active");
@@ -1042,6 +1058,7 @@ const MyStudentsManager = () => {
     const q = query.trim().toLowerCase();
     return students
       .filter(st => !q || st.full_name.toLowerCase().includes(q) || (st.country ?? "").toLowerCase().includes(q))
+      .filter(st => statusView === "all" || (statusView === "closed") === (st.status === "inactive"))
       .filter(st => {
         // "Group" here means taught WITH someone else (shares a session with
         // another private student, per classmatesByStudent) — a private
@@ -1061,11 +1078,15 @@ const MyStudentsManager = () => {
       })
       // Students who need something from Re come first; then by name.
       .sort((a, b) => {
+        // Active first, then on hold, then closed; then who needs Re; then name.
+        const rank = (st: MyStudentWithClasses) => (st.status === "active" ? 0 : st.status === "paused" ? 1 : 2);
         const na = studentState.get(a.id)?.needsAction ? 0 : 1;
         const nb = studentState.get(b.id)?.needsAction ? 0 : 1;
-        return na - nb || a.full_name.localeCompare(b.full_name);
+        return rank(a) - rank(b) || na - nb || a.full_name.localeCompare(b.full_name);
       });
-  }, [students, studentState, query, filter, kind, classmatesByStudent]);
+  }, [students, studentState, query, filter, kind, classmatesByStudent, statusView]);
+
+  const closedCount = useMemo(() => students.filter(st => st.status === "inactive").length, [students]);
 
   // Group students aren't touched by the private filter chips (unpaid/low/
   // confirm are bundle concepts group students don't have) — only the kind
@@ -1616,6 +1637,28 @@ const MyStudentsManager = () => {
                 className="pl-8 h-9"
               />
             </div>
+            {closedCount > 0 && kind !== "group" && (
+              <div className="flex gap-1.5" role="group" aria-label="Current or closed students">
+                {([
+                  { id: "current" as const, label: "Current" },
+                  { id: "closed" as const, label: `Closed ${closedCount}` },
+                ]).map(opt => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setStatusView(v => (v === opt.id && opt.id === "closed" ? "current" : opt.id))}
+                    aria-pressed={statusView === opt.id}
+                    className={`inline-flex items-center rounded-full border px-3 h-8 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      statusView === opt.id
+                        ? "bg-charcoal text-ivory border-charcoal dark:bg-foreground dark:text-background"
+                        : "bg-background text-foreground hover:border-charcoal/40"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {/* Private vs group students are two different data models (see
                 useGroupStudents) shown together on one page; this is the
                 switch between them, independent of the private-only chips
@@ -1802,7 +1845,7 @@ const MyStudentsManager = () => {
           <article
             key={student.id}
             aria-label={student.full_name}
-            className={`rounded-lg border border-l-4 ${rail} bg-card p-4 space-y-3 min-w-0`}
+            className={`rounded-lg border border-l-4 ${rail} bg-card p-4 space-y-3 min-w-0 ${student.status !== "active" ? "opacity-75" : ""}`}
           >
             <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
               <div
@@ -1826,6 +1869,17 @@ const MyStudentsManager = () => {
                   {student.status !== "active" && (
                     <Badge className={STATUS_BADGE[student.status]}>{STATUS_LABEL[student.status]}</Badge>
                   )}
+                  {student.status === "active" && balances?.get(student.id) && (() => {
+                    const left = balances.get(student.id)!.remaining_classes;
+                    return (
+                      <Badge
+                        variant="outline"
+                        className={`text-[11px] ${left <= 0 ? "border-wrong text-wrong" : left <= 2 ? "border-amber-400 text-amber-800" : ""}`}
+                      >
+                        {left <= 0 ? "none to go" : `${left} to go`}
+                      </Badge>
+                    );
+                  })()}
                   {(classmatesByStudent.get(student.id)?.length ?? 0) > 0 && (
                     <Badge
                       variant="outline"
@@ -1868,7 +1922,7 @@ const MyStudentsManager = () => {
                     studentName={student.full_name}
                   />
                 </span>
-                {student.meeting_url && (
+                {student.meeting_url && student.status === "active" && (
                   <Button asChild size="sm" variant="outline" className="h-8">
                     <a href={student.meeting_url} target="_blank" rel="noopener noreferrer" title={student.meeting_url}>
                       <Video className="h-3.5 w-3.5 mr-1" /> Join
@@ -2050,14 +2104,16 @@ const MyStudentsManager = () => {
                     </div>
                     <div className="flex items-center gap-1 shrink-0 ml-auto">
                       {gs.member_status === "paused" ? (
-                        <Button variant="outline" size="sm" className="h-8" onClick={() => {
-                          if (window.confirm(`Reopen ${gs.full_name}? She will be emailed the class link again.`)) void setGroupStatus(gs, "active");
-                        }}>Reopen</Button>
+                        <Button variant="outline" size="sm" className="h-8" onClick={() => setPendingGroupAction({
+                          title: `Reopen ${gs.full_name}?`,
+                          body: "She is emailed the class link again.",
+                          run: () => setGroupStatus(gs, "active"),
+                        })}>Reopen</Button>
                       ) : (
                         <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "paused")}>Hold</Button>
                       )}
                       <Button variant="outline" size="sm" className="h-8" onClick={() => setGroupStatus(gs, "closed")}>Closed</Button>
-                      <Select value="" onValueChange={v => void moveGroupStudent(gs, v)}>
+                      <Select value="" onValueChange={v => askMoveGroupStudent(gs, v)}>
                         <SelectTrigger className="h-8 w-[7.5rem]" aria-label={`Move ${gs.full_name} to another group`}>
                           <SelectValue placeholder="Move to…" />
                         </SelectTrigger>
@@ -2098,6 +2154,21 @@ const MyStudentsManager = () => {
           </div>
         )}
       </CardContent>
+
+      <AlertDialog open={!!pendingGroupAction} onOpenChange={o => !o && setPendingGroupAction(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{pendingGroupAction?.title}</AlertDialogTitle>
+            <AlertDialogDescription>{pendingGroupAction?.body}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { const a = pendingGroupAction; setPendingGroupAction(null); void a?.run(); }}>
+              Yes, do it
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Student dialog */}
       <Dialog open={!!studentDraft} onOpenChange={o => !o && setStudentDraft(null)}>
