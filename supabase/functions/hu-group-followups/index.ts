@@ -17,7 +17,8 @@
 //                     student is offered a regular class or private.
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
-import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
+import { getTelegramConfig, sendText, tg } from "../_shared/telegram.ts";
+import { huGroupTitle, huInviteText } from "../_shared/huGroupInvite.ts";
 import { liveText, paidText, paymentText, releasedText, reminderText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -40,14 +41,14 @@ Deno.serve(async (req) => {
     console.error(e);
     return new Response(JSON.stringify({ error: "config error" }), { status: 500 });
   }
-  const out = { expired: 0, asked: 0, reminded: 0, released: 0, links: 0, paid_notes: 0, no_telegram: 0, errors: [] as string[] };
+  const out = { expired: 0, asked: 0, reminded: 0, released: 0, links: 0, invites: 0, paid_notes: 0, no_telegram: 0, errors: [] as string[] };
   const now = Date.now();
 
   const { data: slots } = await supabase.from("hu_group_slots").select("*").eq("is_active", true);
   for (const slot of (slots ?? []) as HuSlot[]) {
     const { data: seatRows } = await supabase.from("hu_group_seats").select("*")
       .eq("slot_id", slot.id).in("status", ["reserved", "payment_due", "paid", "active"]);
-    const seats = (seatRows ?? []) as (HuSeat & { pay_requested_at: string | null; pay_reminded_at: string | null; links_sent_at: string | null; payment_msg_sent_at: string | null })[];
+    const seats = (seatRows ?? []) as (HuSeat & { pay_requested_at: string | null; pay_reminded_at: string | null; links_sent_at: string | null; payment_msg_sent_at: string | null; invite_sent_at: string | null })[];
 
     // 0. A student-suggested class that did not fill in time closes.
     if (slot.kind === "suggested" && slot.status === "forming" && slot.expires_at
@@ -98,6 +99,28 @@ Deno.serve(async (req) => {
       }
     }
 
+    // 1b. Enough students: the class gets its Telegram group and each one an invite.
+    const uninvited = seats.filter((s) => s.chat_id && !s.invite_sent_at && ["payment_due", "paid", "active"].includes(s.status));
+    if (uninvited.length && (slot.status === "live" || seats.length >= slot.min_to_run)) {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/telegram-private-group`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${SERVICE_ROLE_KEY}` },
+        body: JSON.stringify({ action: "assign_group", hu_slot_id: slot.id, title: huGroupTitle(slot) }),
+      });
+      const chatId = Number((await res.json().catch(() => ({}))).chat_id ?? 0);
+      if (!chatId) out.errors.push(`no telegram group for ${slot.name}`);
+      else for (const seat of uninvited) {
+        const link = await tg<{ invite_link: string }>(cfg.bot_token, "createChatInviteLink", {
+          chat_id: chatId, name: `Student: ${seat.name}`.slice(0, 32), member_limit: 1,
+        });
+        if (!link.ok) { out.errors.push(`invite ${seat.id}: ${link.description}`); continue; }
+        const r = await sendText(cfg.bot_token, seat.chat_id!, huInviteText(seat.name, slot, link.result.invite_link));
+        if (!r.ok) { out.errors.push(`invite msg ${seat.id}: ${r.description}`); continue; }
+        await supabase.from("hu_group_seats").update({ invite_sent_at: new Date().toISOString() }).eq("id", seat.id);
+        out.invites++;
+      }
+    }
+
     // 2 and 3. Reminder and release.
     for (const seat of seats.filter((s) => s.status === "payment_due" && s.pay_due_at)) {
       const left = new Date(seat.pay_due_at!).getTime() - now;
@@ -107,7 +130,8 @@ Deno.serve(async (req) => {
         if (error) { out.errors.push(error.message); continue; }
         out.released++;
         if (seat.chat_id) await sendText(cfg.bot_token, seat.chat_id, releasedText(seat, slot));
-        await sendText(cfg.bot_token, cfg.admin_chat_id, `⌛ مقعد ${seat.name} في ${slot.name} اتحرر (ما دفعش في 48 ساعة).`);
+        const inGroup = (seat as { invite_sent_at?: string | null }).invite_sent_at;
+        await sendText(cfg.bot_token, cfg.admin_chat_id, `⌛ مقعد ${seat.name} في ${slot.name} اتحرر (ما دفعش في 48 ساعة).` + (inGroup ? " لو دخل جروب تيليجرام شيليه." : ""));
       } else if (left <= 24 * HOUR && !seat.pay_reminded_at && seat.chat_id) {
         const r = await sendText(cfg.bot_token, seat.chat_id, reminderText(seat, slot));
         if (r.ok) {
@@ -121,7 +145,9 @@ Deno.serve(async (req) => {
     // Not sent yet = pay_due_at still set (asked, then paid) or pay_requested_at
     // empty (Re confirmed before the bot ever asked). Both are cleared/set after.
     for (const seat of seats.filter((s) => s.status === "paid" && s.chat_id && (s.pay_due_at || !s.pay_requested_at))) {
-      const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat, slot));
+      // The class room is fixed, so it goes out with the confirmation.
+      const room = slot.meeting_url ? `\n\n🎥 Google Meet:\n${slot.meeting_url}` : "";
+      const r = await sendText(cfg.bot_token, seat.chat_id!, paidText(seat, slot) + room);
       if (r.ok) {
         await supabase.from("hu_group_seats").update({ pay_due_at: null, pay_requested_at: seat.pay_requested_at ?? new Date().toISOString() })
           .eq("id", seat.id).eq("status", "paid");

@@ -556,12 +556,12 @@ Deno.serve(async (req) => {
         .update({ invite_chat_id: migratedTo, updated_at: new Date().toISOString() }).eq("invite_chat_id", chatId);
       // The class time it belongs to moves with it, or the group would be orphaned.
       const { data: before } = await supabase.from("telegram_chats")
-        .select("pkg_group_id").eq("chat_id", chatId).maybeSingle();
+        .select("pkg_group_id, hu_slot_id").eq("chat_id", chatId).maybeSingle();
       await supabase.from("telegram_chats").delete().eq("chat_id", chatId);
       await refreshChat(supabase, cfg.bot_token, migratedTo);
-      if (before?.pkg_group_id) {
+      if (before?.pkg_group_id || before?.hu_slot_id) {
         await supabase.from("telegram_chats")
-          .update({ pkg_group_id: before.pkg_group_id }).eq("chat_id", migratedTo);
+          .update({ pkg_group_id: before.pkg_group_id, hu_slot_id: before.hu_slot_id }).eq("chat_id", migratedTo);
       }
       return new Response("ok");
     }

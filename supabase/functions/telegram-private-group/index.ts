@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
   if (!auth.ok) return authorizationError(auth, corsHeaders);
   const supabase = auth.serviceClient;
 
-  let body: { action?: string; teacher_student_id?: string; auto?: boolean; pkg_group_id?: string; title?: string };
+  let body: { action?: string; teacher_student_id?: string; auto?: boolean; pkg_group_id?: string; hu_slot_id?: string; title?: string };
   try {
     body = await req.json();
   } catch {
@@ -100,17 +100,19 @@ Deno.serve(async (req) => {
   }
 
   if (body.action === "assign_group") {
-    const groupId = body.pkg_group_id ?? "";
+    // A Korean class group, or an English/Arabic/Hungarian class time.
+    const column = body.hu_slot_id ? "hu_slot_id" : "pkg_group_id";
+    const groupId = body.hu_slot_id ?? body.pkg_group_id ?? "";
     const title = (body.title ?? "").trim().slice(0, 120);
     if (!UUID.test(groupId) || !title || FREE_TITLE.test(title)) return json({ error: "pkg_group_id and title are required" }, 400);
     const { data: linked } = await supabase.from("telegram_chats")
-      .select("chat_id, can_invite").eq("pkg_group_id", groupId).limit(1);
+      .select("chat_id, can_invite").eq(column, groupId).limit(1);
     if (linked?.[0]) return json({ chat_id: linked[0].can_invite ? Number(linked[0].chat_id) : null });
     for (const g of await freeGroups(supabase, cfg.bot_token)) {
       const r = await tg(cfg.bot_token, "setChatTitle", { chat_id: g.chat_id, title });
       if (!r.ok) continue;
       await supabase.from("telegram_chats")
-        .update({ title, pkg_group_id: groupId, updated_at: new Date().toISOString() }).eq("chat_id", g.chat_id);
+        .update({ title, [column]: groupId, updated_at: new Date().toISOString() }).eq("chat_id", g.chat_id);
       return json({ chat_id: g.chat_id });
     }
     return json({ chat_id: null, status: "no_free_group" });
