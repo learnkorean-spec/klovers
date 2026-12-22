@@ -17,10 +17,11 @@ import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
 import PayLaterCard from "@/components/PayLaterCard";
+import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
   vodafone_cash: { labelKey: "payment.sendToVodafone", value: "+201010003084" },
-  instapay:      { labelKey: "payment.transferToBank", value: "+201010003084" },
+  instapay:      { labelKey: "payment.sendToInstapay", value: INSTAPAY_NUMBER },
 };
 
 interface EnrollmentData {
@@ -37,6 +38,18 @@ interface EnrollmentData {
   receipt_url: string;
   payment_method: string | null;
   payment_date: string | null;
+  quote?: ExtraDaysQuote;
+}
+
+interface ExtraDaysQuote {
+  base_amount: number;
+  base_classes: number;
+  extra_days: number;
+  extra_classes: number;
+  per_class: number;
+  extra_amount: number;
+  classes: number;
+  total: number;
 }
 
 /* ── Order Summary sub-component ── */
@@ -62,6 +75,26 @@ const OrderSummary = ({ enrollment }: { enrollment: EnrollmentData }) => {
             {enrollment.duration} {enrollment.duration === 1 ? t("payment.month") : t("payment.months")} ({t("payment.classesCount").replace("{count}", String(enrollment.classes_included))})
           </span>
         </div>
+        {enrollment.quote && (
+          <div className="space-y-1 text-sm border-t border-border pt-2">
+            <div className="flex justify-between gap-3">
+              <span className="text-muted-foreground">
+                {language === "ar"
+                  ? `الباقة (يوم في الأسبوع): ${enrollment.quote.base_classes} حصص`
+                  : `Package (one day a week): ${enrollment.quote.base_classes} classes`}
+              </span>
+              <span className="whitespace-nowrap">{enrollment.quote.base_amount.toLocaleString()} EGP</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-muted-foreground">
+                {language === "ar"
+                  ? `أيام إضافية: ${enrollment.quote.extra_days}، أي ${enrollment.quote.extra_classes} حصة × ${+enrollment.quote.per_class.toFixed(2)}`
+                  : `Extra days: ${enrollment.quote.extra_days}, so ${enrollment.quote.extra_classes} classes × ${+enrollment.quote.per_class.toFixed(2)}`}
+              </span>
+              <span className="whitespace-nowrap">{enrollment.quote.extra_amount.toLocaleString()} EGP</span>
+            </div>
+          </div>
+        )}
         <div className="flex justify-between text-sm border-t border-border pt-2">
           <span className="font-semibold text-foreground">{t("payment.total")}</span>
           <span className="font-bold text-lg text-foreground">{Math.round(enrollment.amount).toLocaleString()} EGP</span>
@@ -395,6 +428,16 @@ const EgyptPaymentPage = () => {
         return;
       }
       setEnrollment(data as any);
+      // Extra weekly days are charged: the server adds them before she pays.
+      if (data.plan_type === "private" && data.approval_status === "PENDING_PAYMENT") {
+        const { data: quoted } = (await supabase.functions?.invoke("pay-later", {
+          body: { enrollment_id: data.id, action: "quote" },
+        })) ?? {};
+        const quote = quoted?.quote as ExtraDaysQuote | undefined;
+        if (quote && quote.extra_days > 0) {
+          setEnrollment({ ...(data as any), amount: quote.total, classes_included: quote.classes, quote });
+        }
+      }
       if (data.receipt_url) {
         setLastFileName(data.receipt_url.split("/").pop() ?? "receipt");
       }

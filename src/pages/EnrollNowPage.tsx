@@ -1192,11 +1192,22 @@ const EnrollNowPage = () => {
                 </Label>
                 {classType === "private" && levelSlots.length > 0 && (
                   <p className="text-sm text-muted-foreground italic">
-                    {isAr
+                    {isEgypt && !egyptCard
+                      ? isAr
+                        ? "الباقة تشمل يوماً واحداً في الأسبوع. كل يوم إضافي (اختياري) يُحسب بنفس سعر الباقة. المواعيد بتوقيتك."
+                        : "The package covers one day a week. Each extra day (optional) costs the package price again. Times are in your time zone."
+                      : isAr
                       ? "يلزم اختيار يوم واحد، ويمكن إضافة أيام أخرى في الأسبوع (اختياري) من نفس الباقة. المواعيد بتوقيتك."
                       : isId
                       ? "Pilih satu hari, lalu tambahkan hari lain dalam seminggu jika mau (opsional), dari paket yang sama. Waktu sesuai zonamu."
                       : "Pick one day, and add more days a week if you like (optional), from the same package. Times are in your time zone."}
+                  </p>
+                )}
+                {classType === "private" && isEgypt && !egyptCard && privatePicks.length > 1 && priced && duration && (
+                  <p className="rounded-lg border border-charcoal/20 bg-accent dark:bg-muted p-3 text-sm font-semibold" role="status">
+                    {isAr
+                      ? `الأيام الإضافية مدفوعة: ${priced.amount} + (${privatePicks.length - 1} × ${priced.amount}) = ${priced.amount * privatePicks.length} EGP مقابل ${4 * Number(duration) * privatePicks.length} حصة.`
+                      : `Extra days are paid: ${priced.amount} + (${privatePicks.length - 1} × ${priced.amount}) = ${priced.amount * privatePicks.length} EGP for ${4 * Number(duration) * privatePicks.length} classes.`}
                   </p>
                 )}
                 {!selectedLevel ? (

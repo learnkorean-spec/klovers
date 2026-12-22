@@ -28,6 +28,7 @@ import {
 // and it is where a reader asks for bank-transfer details - those are never
 // printed in an email. Mirrors WHATSAPP_NUMBER in src/lib/siteConfig.ts.
 const PAY_PHONE = "+20 101 000 3084";
+const INSTAPAY_PHONE = "01126762062";
 const WA_URL = "https://wa.me/201010003084";
 
 function payUrlFor(enrollmentId?: string): string {
@@ -89,6 +90,7 @@ function methodsBox(isAr: boolean): string {
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">طرق الدفع</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">فودافون كاش — <strong style="direction: ltr; unicode-bidi: embed;">${PAY_PHONE}</strong></p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">فوري — <strong style="direction: ltr; unicode-bidi: embed;">${PAY_PHONE}</strong></p>
+      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">إنستا باي — <strong style="direction: ltr; unicode-bidi: embed;">${INSTAPAY_PHONE}</strong></p>
       <p style="margin: 10px 0 0; color: ${BRAND_MUTED}; font-size: 13px;">التحويل البنكي متاح أيضاً — راسلنا على واتساب على نفس الرقم ونرسل لك بيانات الحساب.</p>
     </div>`;
   }
@@ -97,6 +99,7 @@ function methodsBox(isAr: boolean): string {
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">Payment options</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">Vodafone Cash — <strong>${PAY_PHONE}</strong></p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">Fawry — <strong>${PAY_PHONE}</strong></p>
+      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">InstaPay — <strong>${INSTAPAY_PHONE}</strong></p>
       <p style="margin: 10px 0 0; color: ${BRAND_MUTED}; font-size: 13px;">Bank transfer is available too — message us on WhatsApp on the same number and we'll send the account details.</p>
     </div>`;
 }

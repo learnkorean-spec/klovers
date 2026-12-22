@@ -53,7 +53,51 @@ export function dayLines(preferredTime: string | null, preferredDay: string | nu
     .map((p) => `• ${DAY_AR[p.day]} الساعة ${p.time}`);
 }
 
-export function payLaterText(name: string, e: PayLaterEnrollment): string {
+/**
+ * A private package is one class a week (4 a month). Each extra weekly day adds
+ * 4 classes a month at the same price per class (Re, 22 Dec 2026).
+ */
+export function extraDaysQuote(
+  e: Pick<PayLaterEnrollment, "duration" | "preferred_time" | "preferred_day">,
+  baseAmount: number,
+) {
+  const baseClasses = 4 * e.duration;
+  const extraDays = Math.max(0, dayLines(e.preferred_time, e.preferred_day).length - 1);
+  const extraClasses = extraDays * baseClasses;
+  const perClass = baseAmount / baseClasses;
+  const extraAmount = Math.round(extraClasses * perClass);
+  return {
+    base_amount: baseAmount, base_classes: baseClasses, extra_days: extraDays,
+    extra_classes: extraClasses, per_class: perClass, extra_amount: extraAmount,
+    classes: baseClasses + extraClasses, total: baseAmount + extraAmount,
+  };
+}
+export type Quote = ReturnType<typeof extraDaysQuote>;
+
+/** Puts the extra days on an unpaid EGP private enrollment, and returns the breakdown. */
+export async function applyExtraDays(supabase: Db, e: PayLaterEnrollment): Promise<Quote | null> {
+  if (e.plan_type !== "private" || e.currency !== "EGP") return null;
+  const { data: price } = await supabase.from("egp_prices")
+    .select("amount_egp").eq("plan_type", "private").eq("duration", e.duration).maybeSingle();
+  if (!price) return null;
+  const quote = extraDaysQuote(e, Number(price.amount_egp));
+  // Only from the untouched package price: never over a figure changed by hand.
+  if (quote.extra_days > 0 && e.classes_included === quote.base_classes && Number(e.amount) === quote.base_amount) {
+    const { error } = await supabase.from("enrollments").update({
+      amount: quote.total,
+      classes_included: quote.classes,
+      sessions_total: quote.classes,
+      sessions_remaining: quote.classes,
+      unit_price: quote.per_class,
+    }).eq("id", e.id).eq("approval_status", "PENDING_PAYMENT");
+    if (error) throw error;
+    e.amount = quote.total;
+    e.classes_included = quote.classes;
+  }
+  return Number(e.amount) === quote.total ? quote : null;
+}
+
+export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote | null = null): string {
   const months = e.duration === 1 ? "شهر واحد" : e.duration === 2 ? "شهران" : `${e.duration} أشهر`;
   const days = dayLines(e.preferred_time, e.preferred_day);
   const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
@@ -61,12 +105,23 @@ export function payLaterText(name: string, e: PayLaterEnrollment): string {
     `أهلاً ${name.trim().split(/\s+/)[0]} 🌸`,
     "تم تسجيل حجزك للحصص الخاصة.",
     "",
-    `📦 الباقة: ${e.classes_included} حصص خاصة، ${months}، مدة الحصة ساعة`,
-    `💰 السعر: ${e.amount} ${e.currency ?? ""}`.trim(),
+    ...(quote && quote.extra_days > 0
+      ? [
+        `📦 الباقة (${months}، يوم في الأسبوع): ${quote.base_classes} حصص = ${quote.base_amount} EGP`,
+        `➕ أيام إضافية في الأسبوع: ${quote.extra_days}، أي ${quote.extra_classes} حصة × ${+quote.per_class.toFixed(2)} = ${quote.extra_amount} EGP`,
+        `💰 المطلوب: ${quote.total} EGP مقابل ${quote.classes} حصة، مدة الحصة ساعة`,
+      ]
+      : [
+        `📦 الباقة: ${e.classes_included} حصص خاصة، ${months}، مدة الحصة ساعة`,
+        `💰 السعر: ${e.amount} ${e.currency ?? ""}`.trim(),
+      ]),
     days.length ? `\n🗓 المواعيد التي اخترتها${zone}:\n${days.join("\n")}` : "",
     "",
     "سيؤكد المعلّم المواعيد هنا.",
-    `الدفع لاحقاً: ${SITE}/pay/${e.id}`,
+    ...(e.currency === "EGP"
+      ? ["طرق الدفع:", "• إنستا باي: 01126762062", "• فودافون كاش أو فوري: 01010003084"]
+      : []),
+    `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
   ].join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
@@ -145,6 +200,7 @@ export async function runPayLater(
   env: { url: string; serviceKey: string },
 ): Promise<PayLaterResult> {
   const cfg = await getTelegramConfig(supabase);
+  const quote = await applyExtraDays(supabase, e);
   if (!e.admin_notes?.includes(REQUESTED)) {
     await mark(supabase, e, REQUESTED);
     const student = await ensureStudent(supabase, e);
@@ -153,7 +209,7 @@ export async function runPayLater(
   }
   const student = await ensureStudent(supabase, e);
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
-  if (e.admin_notes?.includes(SENT)) return { status: "already_sent", group: null, invite_link: null };
+  if (e.admin_notes?.includes(`${SENT} amount=${e.amount} `)) return { status: "already_sent", group: null, invite_link: null };
   if (!link.chat_id) return { status: "link_telegram", url: `https://t.me/${BOT}?start=${link.link_code}` };
 
   // Give her a group (or find the one she has).
@@ -178,9 +234,9 @@ export async function runPayLater(
     return { status: "no_group" };
   }
 
-  const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e));
+  const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e, quote));
   if (!sent.ok) return { status: "no_group" };
-  await mark(supabase, e, SENT);
+  await mark(supabase, e, `${SENT} amount=${e.amount}`);
   return { status: "sent", group: title, invite_link: assigned.invite_link ?? null };
 }
 

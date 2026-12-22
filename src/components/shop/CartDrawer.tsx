@@ -9,7 +9,7 @@ import {
 } from "@/lib/shop";
 import { ProductImage } from "./ProductCard";
 import KloverIcon from "@/components/KloverIcon";
-import { WHATSAPP_BASE, MANUAL_PAY_NUMBER } from "@/lib/siteConfig";
+import { WHATSAPP_BASE, MANUAL_PAY_NUMBER, INSTAPAY_NUMBER } from "@/lib/siteConfig";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -47,7 +47,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
     const items = lines.map((x) => `${productName(x.product, isAr)} × ${x.line.quantity}`).join(isAr ? "، " : ", ");
     const total = currencies.size === 1 ? formatPrice(subtotal, [...currencies][0], isAr) : "";
     const text = isAr
-      ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل على ${MANUAL_PAY_NUMBER} (فودافون كاش / فوري / إنستا باي) أو تحويل بنكي، وأرسل الإيصال هنا.`
+      ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل على ${MANUAL_PAY_NUMBER} (فودافون كاش / فوري) أو ${INSTAPAY_NUMBER} (إنستا باي) أو تحويل بنكي، وأرسل الإيصال هنا.`
       : isId
       ? `Halo, saya ingin membayar secara manual (tanpa kartu) untuk: ${items}.${total ? ` Total: ${total}.` : ""} Saya akan mengirim bukti transfer di sini.`
       : `Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
@@ -365,7 +365,7 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
       <ol className="list-decimal space-y-1 ps-5 text-sm">
         <li>
           {tr("Send ", "تحويل ", "Kirim ")}<b>{formatPrice(total, "egp", isAr)}</b>{tr(" to ", " إلى الرقم ", " ke ")}
-          <b dir="ltr" className="whitespace-nowrap">{MANUAL_PAY_NUMBER}</b>
+          <b dir="ltr" className="whitespace-nowrap">{method === "instapay" ? INSTAPAY_NUMBER : MANUAL_PAY_NUMBER}</b>
         </li>
         <li>{tr("Attach a photo of the receipt and send it.", "إرفاق صورة الإيصال وإرساله.", "Lampirkan foto bukti pembayaran dan kirimkan.")}</li>
         <li>{tr("The book arrives in My books once the transfer is confirmed.", "يصل الكتاب إلى «كتبي» بعد تأكيد التحويل.", "Buku akan masuk ke Buku Saya setelah transfer dikonfirmasi.")}</li>

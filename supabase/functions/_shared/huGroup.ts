@@ -3,8 +3,9 @@
 // Re, 19 Dec 2026: student picks a class, the bot catches them on Telegram at
 // that moment, asks for payment when 3 are in, links go out when she goes live.
 
-// Same number as MANUAL_PAY_NUMBER in src/lib/siteConfig.ts (Vodafone Cash / Fawry / InstaPay).
+// Same numbers as src/lib/siteConfig.ts: Vodafone Cash / Fawry, and InstaPay.
 export const HU_PAY_NUMBER = "+20 101 000 3084";
+export const HU_INSTAPAY_NUMBER = "01126762062";
 
 const DAY_AR = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
 
@@ -154,7 +155,7 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
   }
   const price = label ? `المبلغ: ${label}${/month/.test(label) ? "" : " (4 حصص في الشهر)"}\n` : "";
   const how = egypt
-    ? `ادفع على فودافون كاش أو فوري أو إنستا باي على الرقم:\n${HU_PAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
+    ? `ادفع على فودافون كاش أو فوري على الرقم:\n${HU_PAY_NUMBER}\nأو إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
     : usd
     ? `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`
     : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;

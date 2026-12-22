@@ -56,7 +56,7 @@ import { toast } from "@/hooks/use-toast";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Paperclip, Wallet, XCircle } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { MANUAL_PAY_NUMBER } from "@/lib/siteConfig";
+import { MANUAL_PAY_NUMBER, INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 interface Props {
   userId: string;
@@ -595,6 +595,8 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
             <p className="text-muted-foreground">
               {tr("Vodafone Cash or Fawry on", "فودافون كاش أو فوري على الرقم", "Vodafone Cash atau Fawry ke")}{" "}
               <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{PAY_NUMBER}</span>.{" "}
+              {tr("InstaPay on", "إنستا باي على الرقم", "InstaPay ke")}{" "}
+              <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.{" "}
               {tr("For a bank transfer, ask on", "للتحويل البنكي، يمكن السؤال عبر", "Untuk transfer bank, tanyakan lewat")}{" "}
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold underline">
                 {tr("WhatsApp", "واتساب", "WhatsApp")}

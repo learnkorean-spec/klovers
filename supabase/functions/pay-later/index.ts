@@ -2,7 +2,7 @@
 // her own unpaid enrollment only. The work is in _shared/payLater.ts.
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
-import { ENROLLMENT_COLUMNS, runPayLater } from "../_shared/payLater.ts";
+import { applyExtraDays, ENROLLMENT_COLUMNS, runPayLater } from "../_shared/payLater.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -23,8 +23,11 @@ Deno.serve(async (req) => {
   const supabase = auth.serviceClient;
 
   let id = "";
+  let action = "";
   try {
-    id = String((await req.json()).enrollment_id ?? "");
+    const body = await req.json();
+    id = String(body.enrollment_id ?? "");
+    action = String(body.action ?? "");
   } catch {
     return json({ error: "Invalid JSON" }, 400);
   }
@@ -38,6 +41,8 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // The pay page asks for the total, with any extra weekly days on it.
+    if (action === "quote") return json({ quote: await applyExtraDays(supabase, e) });
     return json(await runPayLater(supabase, e, {
       url: Deno.env.get("SUPABASE_URL")!,
       serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
