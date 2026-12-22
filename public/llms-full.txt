@@ -12,7 +12,7 @@ Key facts:
 - Trial classes run once a month, on the first Friday and Saturday of the month — two in Arabic and two in English. A student booking a trial always has two dates to choose between.
 - Prices depend on the learner's country and are shown in local currency on the pricing page. Payment by InstaPay in Egypt (checked by hand after the receipt is uploaded), or by card through Stripe (activated automatically). Every payment is one-time; there are no automatic charges.
 - First class guarantee: if a student is not happy after the first class, Klovers refunds or rebooks.
-- Contact: WhatsApp +201010003084, email kloversegy@gmail.com.
+- Contact: WhatsApp +201010003084, email reham.elshrkawy@gmail.com.
 
 ## Start here
 

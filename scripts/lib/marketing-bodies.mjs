@@ -65,7 +65,7 @@ export const CONTACT_BODY_HTML = `<div id="contact-prerendered" lang="en" dir="l
         <li>TOPIK exam preparation</li>
       </ul>
       <h2>Email</h2>
-      <p>kloversegy@gmail.com</p>
+      <p>reham.elshrkawy@gmail.com</p>
       <h2>Contact on WhatsApp</h2>
       <p>The fastest way to reach us. <a href="https://wa.me/201010003084">wa.me/201010003084</a></p>
       <h2>WhatsApp Community</h2>
