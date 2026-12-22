@@ -1,5 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import type { MyCourse } from "@/lib/courseClasses";
+import { COURSE_LANGUAGES } from "@/lib/courses";
 import { homeFor } from "@/lib/learning";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
@@ -31,8 +34,18 @@ const MyLessonsPage = lazy(() => import("./MyLessonsPage"));
  * reason the language getter lives in levels.ts. It renders above the dashboard
  * and decides for itself whether it has anything to ask; on the English track
  * it is not rendered at all, because the level it confirms is a Korean one.
+ *
+ * 23 Dec 2026: every language works this way now. `my_course()` says whether she
+ * studies Korean and which other language she has a booking, a group seat or a
+ * roster row in. With both, she lands on Korean with a link to the other;
+ * ?course= opens either one.
  */
 const DashboardRouter = () => {
+  const [params] = useSearchParams();
+  const asked = params.get("course");
+  const { language } = useLanguage();
+  const [mine, setMine] = useState<MyCourse | null>(null);
+
   const [track, setTrack] = useState<"korean" | "english" | null>(null);
 
   // Where a new account that chose another language belongs.
@@ -51,6 +64,17 @@ const DashboardRouter = () => {
         if (sessionError) throw sessionError;
         const session = sessionData.session;
         if (!session) { if (!cancelled) setTrack("korean"); return; }
+
+        const own = await withTimeout(
+          Promise.resolve((supabase as any).rpc("my_course")) as Promise<{ data: MyCourse | null; error: { message: string } | null }>,
+          8000,
+          "my course",
+        ).catch((e: unknown) => ({ data: null, error: { message: String(e) } }));
+        if (own.error) console.error("[DashboardRouter] my_course:", own.error.message);
+        if (own.data?.other) {
+          if (!cancelled) { setMine(own.data); setTrack("korean"); }
+          return;
+        }
 
         // Only someone with no enrollment is moved: an existing Korean student
         // keeps her dashboard whatever she answered.
@@ -101,6 +125,14 @@ const DashboardRouter = () => {
 
   if (track === null) return spinner;
 
+  if (mine?.other && asked !== "korean" && (!mine.korean || asked === mine.other)) {
+    return (
+      <Suspense fallback={spinner}>
+        <MyLessonsPage course={mine.other} seats={mine.seats.filter((s) => s.course === mine.other)} />
+      </Suspense>
+    );
+  }
+
   if (track === "english") {
     return (
       <Suspense fallback={spinner}>
@@ -111,6 +143,15 @@ const DashboardRouter = () => {
 
   return (
     <>
+      {mine?.other && (
+        <p className="pt-20 text-center text-sm">
+          <Link to={`/dashboard?course=${mine.other}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            {language === "ar"
+              ? `افتح لوحة ${COURSE_LANGUAGES.find((l) => l.key === mine.other)?.ar}`
+              : `Open my ${COURSE_LANGUAGES.find((l) => l.key === mine.other)?.en} dashboard`}
+          </Link>
+        </p>
+      )}
       <LevelConfirmBanner />
       <Suspense fallback={spinner}>
         <StudentDashboard />

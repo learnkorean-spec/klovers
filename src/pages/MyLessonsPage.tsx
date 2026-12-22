@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,6 +12,10 @@ import ExchangeAnnouncement from "@/components/exchange/ExchangeAnnouncement";
 import { formatMoney } from "@/types/students";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import StudentSelfService from "@/components/StudentSelfService";
+import { CourseLinksCard, CourseSeatCard } from "@/components/CourseStudentCards";
+import { nextClasses, wallToInstant, type CourseSeat, type OtherCourse, type WeeklyClass } from "@/lib/courseClasses";
+import { COURSE_LANGUAGES } from "@/lib/courses";
+import { getUserTimezone } from "@/lib/viewerTimezone";
 import { VOCA_INK, VOCA_PAPER, VocaStudentHeader, VocaStudentFooter } from "@/components/voca/VocaBrand";
 
 /**
@@ -41,10 +45,6 @@ import { VOCA_INK, VOCA_PAPER, VocaStudentHeader, VocaStudentFooter } from "@/co
  * A student with no roster row is not an error: she is an ordinary site
  * student who reached this URL. She is told so and sent back.
  */
-
-const DAY_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-const DAY_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const DAY_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
 const CAFE_IMAGE = "/assets/story/world-conversation-cafe.webp";
 
@@ -145,11 +145,7 @@ interface RosterRow {
   meeting_url: string | null;
 }
 
-interface ClassRow {
-  weekday: number;
-  start_time: string;
-  duration_minutes: number;
-}
+type ClassRow = WeeklyClass & { id: string };
 
 interface Balance {
   student_id: string;
@@ -163,12 +159,10 @@ interface Balance {
 
 interface SessionRow {
   id: string;
+  class_id: string | null;
   session_date: string;
   start_time: string;
 }
-
-/** "16:00:00" or "16:00" -> "16:00". */
-const hhmm = (t: string) => (t ?? "").slice(0, 5);
 
 /** Korean private students get the story world; any other subject does not. */
 const isKoreanSubject = (subject: string | null | undefined) => /korean|كوري/i.test(subject ?? "");
@@ -183,14 +177,18 @@ const isKoreanSubject = (subject: string | null | undefined) => /korean|كوري
  */
 const isEnglishSubject = (subject: string | null | undefined) => /english/i.test(subject ?? "");
 
-const MyLessonsPage = () => {
+/**
+ * `course` and `seats` come from the dashboard router (23 Dec 2026): an English,
+ * Arabic or Hungarian student sees this page as her dashboard, also before she
+ * has a roster row (a group seat, or a booking not paid yet).
+ */
+const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: CourseSeat[] }) => {
   const navigate = useNavigate();
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
   const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
   const c = isAr ? COPY.ar : isId ? COPY.id : COPY.en;
-  const DAY = isAr ? DAY_AR : isId ? DAY_ID : DAY_EN;
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -220,41 +218,46 @@ const MyLessonsPage = () => {
           .maybeSingle();
         if (tsError) throw tsError;
 
+        // Her newest booking that still has to be paid, roster row or not.
+        const enr = await supabase
+          .from("enrollments")
+          .select("id")
+          .eq("user_id", session.user.id)
+          .eq("approval_status", "PENDING_PAYMENT")
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (enr.error) throw enr.error;
+        setDueEnrollmentId((enr.data as { id?: string } | null)?.id ?? null);
+
         if (!ts) { setLoading(false); return; }
         const row = ts as unknown as RosterRow;
         setRoster(row);
 
         const today = new Date().toISOString().slice(0, 10);
 
-        const [cls, bal, ses, enr] = await Promise.all([
+        const [cls, bal, ses] = await Promise.all([
           supabase
             .from("teacher_student_classes")
-            .select("weekday, start_time, duration_minutes")
+            .select("id, weekday, start_time, duration_minutes, timezone, effective_from, effective_to")
             .eq("student_id", row.id)
-            .is("effective_to", null)
+            .or(`effective_to.is.null,effective_to.gte.${today}`)
             .order("weekday"),
           supabase.rpc("get_student_bundle_balances"),
           supabase
             .from("student_class_sessions")
-            .select("id, session_date, start_time")
+            .select("id, class_id, session_date, start_time")
             .eq("student_id", row.id)
             .eq("outcome", "scheduled")
             .gte("session_date", today)
             .order("session_date")
             .limit(6),
-          supabase
-            .from("enrollments")
-            .select("id")
-            .eq("user_id", session.user.id)
-            .eq("approval_status", "PENDING_PAYMENT")
-            .order("created_at", { ascending: false })
-            .limit(1)
-            .maybeSingle(),
         ]);
 
         // One rejected read here would otherwise render as an empty section,
         // which reads exactly like a student who has no bundle and no lessons.
-        const failed = [cls.error, bal.error, ses.error, enr.error].find(Boolean);
+        const failed = [cls.error, bal.error, ses.error].find(Boolean);
         if (failed) throw failed;
 
         setClasses((cls.data ?? []) as unknown as ClassRow[]);
@@ -264,7 +267,6 @@ const MyLessonsPage = () => {
           ((bal.data ?? []) as unknown as Balance[]).find(b => b.student_id === row.id) ?? null,
         );
         setSessions((ses.data ?? []) as unknown as SessionRow[]);
-        setDueEnrollmentId((enr.data as { id?: string } | null)?.id ?? null);
 
         // Is the active bundle paid? get_student_bundle_balances doesn't carry
         // paid_on, so read it from the bundle itself (RLS: her own rows only),
@@ -335,7 +337,7 @@ const MyLessonsPage = () => {
     );
   }
 
-  if (!roster) {
+  if (!roster && !course) {
     return (
       <div className="min-h-screen">
         <Header />
@@ -354,8 +356,23 @@ const MyLessonsPage = () => {
   // rather than as a separate warning, so she reads it while looking at the
   // date it applies to.
   const lastCoveredIndex = balance ? balance.remaining_classes - 1 : -1;
-  const inWorld = isKoreanSubject(roster.subject);
-  const voca = isEnglishSubject(roster.subject);
+  const inWorld = !course && isKoreanSubject(roster?.subject);
+  const voca = course ? course === "english" : isEnglishSubject(roster?.subject);
+  const ct = (en: string, ar: string) => (isAr ? ar : en);
+  const courseInfo = COURSE_LANGUAGES.find((l) => l.key === course);
+  const name = roster?.full_name ?? "";
+  const heading = `${c.title}${courseInfo ? ` (${ct(courseInfo.en, courseInfo.ar)})` : ""}${name ? `: ${name}` : ""}`;
+  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : "en-GB";
+  const tz = getUserTimezone();
+  const show = (at: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: tz }).format(at);
+  // Dates taught or planned by the teacher; else worked out from the weekly times.
+  const upcoming = sessions.length > 0
+    ? sessions.map((s) => ({
+      key: s.id,
+      at: wallToInstant(s.session_date, s.start_time, classes.find((cl) => cl.id === s.class_id)?.timezone || "Asia/Kuala_Lumpur"),
+    }))
+    : nextClasses(classes, Math.min(6, balance?.remaining_classes ?? 6)).map((at) => ({ key: at.toISOString(), at }));
+  const privateStudent = !!roster || seats.length === 0;
 
   return (
     <div className="min-h-screen" dir={isAr ? "rtl" : "ltr"} style={voca ? { backgroundColor: VOCA_PAPER } : undefined}>
@@ -383,7 +400,7 @@ const MyLessonsPage = () => {
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-klovers-yellow">{c.world}</p>
                   <h1 className="font-display text-2xl font-extrabold leading-tight text-white md:text-3xl">
-                    {c.title}: {roster.full_name}
+                    {heading}
                   </h1>
                 </div>
               </div>
@@ -393,11 +410,13 @@ const MyLessonsPage = () => {
           ) : (
             <div>
               <h1 className="text-2xl font-bold text-foreground" style={voca ? { color: VOCA_INK } : undefined}>
-                {c.title}: {roster.full_name}
+                {heading}
               </h1>
               <p className="text-sm text-muted-foreground mt-1">{c.subtitle}</p>
             </div>
           )}
+
+          {seats.map((seat) => <CourseSeatCard key={seat.id} seat={seat} tr={ct} locale={locale} />)}
 
           {unpaid && (
             <div
@@ -447,6 +466,7 @@ const MyLessonsPage = () => {
 
           {inWorld && <WorldEntryCard isAr={isAr} isId={isId} compact />}
 
+          {privateStudent && (<>
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2" style={voca ? { color: VOCA_INK } : undefined}>
@@ -458,24 +478,25 @@ const MyLessonsPage = () => {
                 <p className="text-sm text-muted-foreground">{c.noWeekly}</p>
               ) : (
                 <ul className="space-y-1.5">
-                  {classes.map((cl, i) => (
-                    <li key={i} className="text-sm text-foreground">
-                      <span className="font-medium">{DAY[cl.weekday]}</span>{" "}
-                      <span className="tabular-nums">{hhmm(cl.start_time)}</span>{" "}
+                  {classes.map((cl) => ({ cl, at: nextClasses([cl], 1)[0] })).filter((x) => x.at).map(({ cl, at }) => (
+                    <li key={cl.id} className="text-sm text-foreground">
+                      <span className="font-medium">{show(at, { weekday: "long" })}</span>{" "}
+                      <span className="tabular-nums">{show(at, { hour: "numeric", minute: "2-digit" })}</span>{" "}
                       <span className="text-xs text-muted-foreground">
                         · {cl.duration_minutes} {isAr ? "دقيقة" : isId ? "menit" : "min"}
                       </span>
                     </li>
                   ))}
+                  <li className="text-xs text-muted-foreground">{isAr ? "بتوقيتك المحلي." : isId ? "Dalam waktu lokalmu." : "Shown in your local time."}</li>
                 </ul>
               )}
-              {roster.meeting_url && (
+              {roster?.meeting_url && (
                 <Button
                   variant="outline"
                   size="sm"
                   className="mt-4"
                   style={voca ? { borderColor: VOCA_INK, color: VOCA_INK } : undefined}
-                  onClick={() => window.open(roster.meeting_url!, "_blank", "noopener,noreferrer")}
+                  onClick={() => window.open(roster!.meeting_url!, "_blank", "noopener,noreferrer")}
                 >
                   <Video className="h-4 w-4 me-1.5" /> {c.join}
                 </Button>
@@ -524,16 +545,16 @@ const MyLessonsPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {sessions.length === 0 ? (
+              {upcoming.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{c.noUpcoming}</p>
               ) : (
                 <ul className="space-y-2">
-                  {sessions.map((s, i) => (
-                    <li key={s.id} className="rounded-md bg-muted/30 px-3 py-2">
+                  {upcoming.map((s, i) => (
+                    <li key={s.key} className="rounded-md bg-muted/30 px-3 py-2">
                       <p className="text-sm text-foreground">
-                        <span className="font-medium">{s.session_date}</span>{" "}
+                        <span className="font-medium">{show(s.at, { weekday: "long", day: "numeric", month: "long" })}</span>{" "}
                         <span className="tabular-nums text-xs text-muted-foreground">
-                          {hhmm(s.start_time)}
+                          {show(s.at, { hour: "numeric", minute: "2-digit" })}
                         </span>
                       </p>
                       {i === lastCoveredIndex && (
@@ -551,10 +572,22 @@ const MyLessonsPage = () => {
             </CardContent>
           </Card>
 
+          </>)}
+
+          {course && <CourseLinksCard course={course} tr={ct} isAr={isAr} />}
+
           {userId && (
             <div id="pay" className="scroll-mt-24">
               <StudentSelfService userId={userId} paymentOnly accent={voca ? VOCA_INK : undefined} />
             </div>
+          )}
+
+          {course && (
+            <p className="text-center text-sm">
+              <Link to="/dashboard?course=korean" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {ct("Learning Korean too? Open the Korean dashboard", "تتعلم الكورية أيضاً؟ افتح لوحة الكورية")}
+              </Link>
+            </p>
           )}
 
         </div>
