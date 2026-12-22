@@ -1,4 +1,4 @@
-// The "Pay later" button on /pay/:id (private bookings). Signed-in student,
+// The "Pay later" button on /pay/:id (private and group bookings). Signed-in student,
 // her own unpaid enrollment only. The work is in _shared/payLater.ts.
 // action "confirmed" runs after the payment is approved (admin or the owner).
 // action "receipt" tells Re a receipt is waiting; "telegram" returns the bot
@@ -8,6 +8,7 @@ import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
 import {
   alertReceipt, applyExtraDays, ENROLLMENT_COLUMNS, runConfirmed, runPayLater, telegramConnectUrl,
 } from "../_shared/payLater.ts";
+import { runGroupConfirmed, runGroupPayLater } from "../_shared/groupPayLater.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -56,10 +57,12 @@ Deno.serve(async (req) => {
         .select("role").eq("user_id", auth.user?.id).eq("role", "admin").maybeSingle();
       if (!role) return json({ error: "Enrollment not found" }, 404);
     }
-    if (e.plan_type !== "private" || e.approval_status !== "APPROVED" || e.payment_status !== "PAID") {
+    if (e.approval_status !== "APPROVED" || e.payment_status !== "PAID") {
       return json({ status: "skipped" });
     }
     try {
+      if (e.plan_type === "group") return json(await runGroupConfirmed(supabase, e, env));
+      if (e.plan_type !== "private") return json({ status: "skipped" });
       return json(await runConfirmed(supabase, e, env));
     } catch (err) {
       console.error("confirm follow-up failed", err);
@@ -72,13 +75,14 @@ Deno.serve(async (req) => {
     if (e.approval_status !== "UNDER_REVIEW") return json({ status: "skipped" });
     return json(await alertReceipt(supabase, e));
   }
-  if (e.plan_type !== "private" || e.payment_status === "PAID" || e.approval_status !== "PENDING_PAYMENT") {
+  if (!["private", "group"].includes(e.plan_type) || e.payment_status === "PAID" || e.approval_status !== "PENDING_PAYMENT") {
     return json({ error: "Pay later is not available for this enrollment" }, 409);
   }
 
   try {
     // The pay page asks for the total, with any extra weekly days on it.
     if (action === "quote") return json({ quote: await applyExtraDays(supabase, e) });
+    if (e.plan_type === "group") return json(await runGroupPayLater(supabase, e, env));
     return json(await runPayLater(supabase, e, env));
   } catch (err) {
     console.error("pay-later failed", err);

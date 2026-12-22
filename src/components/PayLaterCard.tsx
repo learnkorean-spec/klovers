@@ -8,10 +8,11 @@ import { useLanguage } from "@/contexts/LanguageContext";
 type Result =
   | { status: "sent" | "already_sent"; invite_link: string | null }
   | { status: "link_telegram"; url: string }
-  | { status: "no_group" };
+  | { status: "no_group" }
+  | { status: "waiting"; needed: number };
 
-/** "Pay later" for a private booking: reserves the days and sends them to her Telegram group. */
-export default function PayLaterCard({ enrollmentId }: { enrollmentId: string }) {
+/** "Pay later": keeps the booking and sends the details on Telegram. A group opens at 3 students. */
+export default function PayLaterCard({ enrollmentId, isGroup = false }: { enrollmentId: string; isGroup?: boolean }) {
   const { language } = useLanguage();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -34,10 +35,15 @@ export default function PayLaterCard({ enrollmentId }: { enrollmentId: string })
         {!result && (
           <>
             <p className="text-sm text-muted-foreground">
-              {say(
-                "Not paying now? Keep your booking: your package and class days are sent to your Telegram group.",
-                "لن تدفع الآن؟ احتفظ بحجزك، وستصلك الباقة والمواعيد في جروب تيليجرام.",
-              )}
+              {isGroup
+                ? say(
+                  "Not paying now? Keep your seat: when your group has 3 students we send the group link and payment details on Telegram.",
+                  "لن تدفع الآن؟ احتفظ بمقعدك، وعندما يصبح في مجموعتك 3 طلاب يصلك رابط الجروب وتفاصيل الدفع على تيليجرام.",
+                )
+                : say(
+                  "Not paying now? Keep your booking: your package and class days are sent to your Telegram group.",
+                  "لن تدفع الآن؟ احتفظ بحجزك، وستصلك الباقة والمواعيد في جروب تيليجرام.",
+                )}
             </p>
             <Button variant="outline" className="w-full min-h-11" onClick={payLater} disabled={busy}>
               {busy ? say("One moment...", "لحظة...") : say("Pay later", "ادفع لاحقاً")}
@@ -55,7 +61,7 @@ export default function PayLaterCard({ enrollmentId }: { enrollmentId: string })
         {(result?.status === "sent" || result?.status === "already_sent") && (
           <>
             <p className="text-sm font-semibold">
-              {say("Booked. The details are in your Telegram group.", "تم الحجز. التفاصيل في جروب تيليجرام.")}
+              {say("Booked. The details are on Telegram.", "تم الحجز. التفاصيل على تيليجرام.")}
             </p>
             {result.invite_link && (
               <Button asChild className="w-full min-h-11">
@@ -63,6 +69,11 @@ export default function PayLaterCard({ enrollmentId }: { enrollmentId: string })
               </Button>
             )}
           </>
+        )}
+        {result?.status === "waiting" && (
+          <p className="text-sm font-semibold">
+            {say("Booked. We will message you on Telegram when your group is ready.", "تم الحجز. سنراسلك على تيليجرام عندما تكتمل مجموعتك.")}
+          </p>
         )}
         {result?.status === "no_group" && (
           <p className="text-sm">{say("Your booking is saved. We will send your group link on Telegram soon.", "حجزك محفوظ، وسنرسل لك رابط الجروب على تيليجرام قريباً.")}</p>

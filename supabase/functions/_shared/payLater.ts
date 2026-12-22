@@ -43,7 +43,7 @@ export interface PayLaterEnrollment {
 }
 
 export const ENROLLMENT_COLUMNS =
-  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus";
+  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus, package_id, created_at";
 
 /** "Sunday 22:30, Thursday 22:00" -> one Arabic line per day, Sunday first. */
 export function dayLines(preferredTime: string | null, preferredDay: string | null): string[] {
@@ -130,7 +130,7 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
   ].join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
-async function mark(supabase: Db, e: PayLaterEnrollment, tag: string): Promise<void> {
+export async function mark(supabase: Db, e: PayLaterEnrollment, tag: string): Promise<void> {
   const notes = [e.admin_notes, `${tag} ${new Date().toISOString()}]`].filter(Boolean).join("\n");
   const { error } = await supabase.from("enrollments").update({ admin_notes: notes }).eq("id", e.id);
   if (error) console.error("pay_later mark failed", error);

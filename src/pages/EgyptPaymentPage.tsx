@@ -574,8 +574,8 @@ const EgyptPaymentPage = () => {
               </div>
             )}
             <PaymentForm enrollment={enrollment} onSubmit={handleSubmit} submitting={submitting} />
-            {enrollment.plan_type === "private" && enrollment.approval_status === "PENDING_PAYMENT" && (
-              <PayLaterCard enrollmentId={enrollment.id} />
+            {["private", "group"].includes(enrollment.plan_type) && enrollment.approval_status === "PENDING_PAYMENT" && (
+              <PayLaterCard enrollmentId={enrollment.id} isGroup={enrollment.plan_type === "group"} />
             )}
           </>
         )}

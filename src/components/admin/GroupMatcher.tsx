@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { normalizeLevel, getLevelShortLabel } from "@/constants/levels";
+import GroupCohorts from "@/components/admin/GroupCohorts";
 
 interface UnmatchedEnrollment {
   id: string;
@@ -785,6 +786,8 @@ const GroupMatcher = () => {
 
   return (
     <div className="space-y-4">
+      <GroupCohorts />
+
       {/* Auto-email notification banner */}
       {autoEmailsSent !== null && autoEmailsSent > 0 && (
         <div className="flex items-center justify-between gap-3 rounded-lg border border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20 px-4 py-3 text-sm">
