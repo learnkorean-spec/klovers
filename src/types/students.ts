@@ -149,6 +149,11 @@ export interface StudentBundle {
   voided_reason: string | null;
   voided_at: string | null;
   note: string | null;
+  /** Website booking attended before payment: see src/lib/payDefer.ts. */
+  pay_alerted_at?: string | null;
+  pay_deferrals?: number;
+  pay_deferred_until?: string | null;
+  pay_closed_at?: string | null;
 }
 
 /** One row of student_bundle_edits — an old/new diff for a single changed column. */

@@ -409,8 +409,10 @@ const StudentDashboard = () => {
       setIsPrivate(Boolean(rosterRow?.id));
       if (rosterRow?.id) {
         const { data: bundleRows, error: bundleErr } = await (supabase as any)
-          .from("student_bundles").select("id").eq("student_id", rosterRow.id).eq("status", "active").limit(1);
-        setHasBundle(Boolean(bundleErr) || (bundleRows?.length ?? 0) > 0);
+          .from("student_bundles").select("id, note, paid_on").eq("student_id", rosterRow.id).eq("status", "active");
+        // The package of an unpaid website booking is not one yet: she still pays on /pay.
+        setHasBundle(Boolean(bundleErr) || (bundleRows ?? []).some(
+          (b: { note: string | null; paid_on: string | null }) => b.paid_on || !b.note?.startsWith("enrollment:")));
       }
 
       const { data: enrollmentData, error: enrollmentError } = await supabase

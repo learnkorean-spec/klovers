@@ -59,6 +59,7 @@ import {
 } from "@/lib/stripePrices";
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
+import PayDefer from "@/components/admin/PayDefer";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
 import { useStudentPhones } from "@/hooks/admin/useStudentPhones";
 import { TelegramGroupButton } from "@/components/admin/TelegramGroupButton";
@@ -1987,6 +1988,7 @@ const MyStudentsManager = () => {
                     <Wallet className="h-3 w-3" aria-hidden="true" /> Owes {formatMoney(st.owed.amount, st.owed.currency)}
                   </span>
                 )}
+                {activeBundle && <PayDefer bundle={activeBundle} />}
                 {st.pending > 0 && (
                   <button
                     type="button"

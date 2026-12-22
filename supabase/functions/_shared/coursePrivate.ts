@@ -67,10 +67,28 @@ export async function coursePrivateBooking(
   const price = course ? privatePrice(course, duration, String(body.country ?? "")) : null;
   if (!course || !zone || !price || picks.length < 1 || picks.length > 4) return { error: "details" };
 
+  const { data: open_, error: findError } = await supabase.from("enrollments")
+    .select("id, admin_notes").eq("user_id", userId).eq("plan_type", "private").eq("course_language", course)
+    .eq("approval_status", "PENDING_PAYMENT").is("deleted_at", null)
+    .order("created_at", { ascending: false }).limit(1);
+  if (findError) throw findError;
+
   const { data: free, error: freeError } = await supabase.rpc("get_free_times");
   if (freeError) throw freeError;
   const open = new Set(((free ?? []) as string[]).map((s) => new Date(s).getTime()));
-  if (!picks.every((p) => open.has(new Date(p).getTime()))) return { error: "time_taken" };
+  // Her own unpaid booking already holds its times; picking them again is fine.
+  const own = new Set<string>();
+  if (open_?.[0]) {
+    const { data: mine, error } = await supabase.from("teacher_student_classes")
+      .select("weekday, start_time").eq("note", `enrollment:${open_[0].id}`);
+    if (error) throw error;
+    for (const c of mine ?? []) own.add(`${c.weekday} ${c.start_time.slice(0, 5)}`);
+  }
+  const isOwn = (p: string) => {
+    const [slot] = weeklySlots(pickLabel(p, "Asia/Kuala_Lumpur"), "Asia/Kuala_Lumpur");
+    return own.has(`${slot.weekday} ${slot.start_time}`);
+  };
+  if (!picks.every((p) => open.has(new Date(p).getTime()) || isOwn(p))) return { error: "time_taken" };
 
   // One time per weekday; each extra weekly day is another package of classes.
   const byDay = new Map([...picks].sort().map((p) => [pickLabel(p, zone).split(" ")[0], p]));
@@ -95,11 +113,6 @@ export async function coursePrivateBooking(
     timezone: zone,
   };
 
-  const { data: open_, error: findError } = await supabase.from("enrollments")
-    .select("id, admin_notes").eq("user_id", userId).eq("plan_type", "private").eq("course_language", course)
-    .eq("approval_status", "PENDING_PAYMENT").is("deleted_at", null)
-    .order("created_at", { ascending: false }).limit(1);
-  if (findError) throw findError;
   if (open_?.[0]) {
     const { error } = await supabase.from("enrollments").update({
       ...fields,

@@ -313,6 +313,17 @@ export async function runPayLater(
       `🕓 ${student.full_name} اختار "الدفع لاحقاً"${courseTag(e)}: ${e.classes_included} حصص، ${e.amount} ${e.currency ?? ""}. المواعيد: ${e.preferred_time ?? "-"}${focusLine(e)}`);
   }
   const student = await ensureStudent(supabase, e);
+  // Her times are hers from now, before Telegram and before the payment.
+  if (!e.admin_notes?.includes(heldMark(e))) {
+    try {
+      const { problems } = await bookPackage(supabase, e, student.id, false);
+      if (problems.length) await sendText(cfg.bot_token, cfg.admin_chat_id, `⚠️ حجز ${student.full_name}:\n${problems.join("\n")}`);
+      await mark(supabase, e, heldMark(e).slice(0, -1) + "] [held_at");
+    } catch (err) {
+      console.error("booking not held", err);
+      await sendText(cfg.bot_token, cfg.admin_chat_id, `⚠️ ميعاد ${student.full_name} ما اتحجزش على الموقع. لسه محتاج يتسجل من My students.`);
+    }
+  }
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
   if (e.admin_notes?.includes(`${SENT} amount=${e.amount} `)) return { status: "already_sent", group: null, invite_link: null };
   if (!link.chat_id) return { status: "link_telegram", url: `https://t.me/${BOT}?start=${link.link_code}` };
@@ -538,12 +549,142 @@ async function addToCalendar(
   }
 }
 
+/** "[held Friday 16:00 2026-12-25]": the times already booked for this enrollment. */
+export const heldMark = (e: { admin_notes: string | null; preferred_time: string | null; preferred_day?: string | null }) =>
+  `[held ${weeklyTimes(e) ?? "-"} ${e.admin_notes?.match(/\[start ([\d,-]+)\]/)?.[1] ?? "-"}]`;
+
+/**
+ * Her package, weekly times (which close them on the site calendar), Google
+ * Calendar events and class link. Runs when she books, still unpaid, and again
+ * when the payment is confirmed (Re, 23 Dec 2026: the time is hers from the
+ * booking; she may attend before paying). Safe to run twice.
+ */
+export async function bookPackage(
+  supabase: Db,
+  e: PayLaterEnrollment,
+  studentId: string,
+  paid: boolean,
+): Promise<{ problems: string[]; firstClass: Date | null; meetingUrl: string | null }> {
+  const problems: string[] = [];
+  const tag = `enrollment:${e.id}`;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+  const slots = weeklySlots(weeklyTimes(e), e.timezone);
+
+  if (!paid) {
+    // One unpaid booking at a time: a newer one for the same language replaces it.
+    const { data: others, error: othersError } = await supabase.from("student_bundles")
+      .select("id, note").eq("student_id", studentId).eq("status", "active")
+      .is("paid_on", null).is("pay_closed_at", null).like("note", "enrollment:%").neq("note", tag);
+    if (othersError) throw othersError;
+    for (const o of others ?? []) {
+      const { data: old, error } = await supabase.from("enrollments").select("course_language, approval_status")
+        .eq("id", o.note.slice("enrollment:".length)).maybeSingle();
+      if (error) throw error;
+      if (old && (old.approval_status !== "PENDING_PAYMENT" || (old.course_language ?? "korean") !== (e.course_language ?? "korean"))) continue;
+      const { error: releaseError } = await supabase.rpc("fn_release_unpaid_booking", { _bundle: o.id, _reason: "Replaced by a newer booking" });
+      if (releaseError) throw releaseError;
+    }
+  }
+
+  const { data: all, error: haveError } = await supabase.from("teacher_student_classes")
+    .select("id, student_id, weekday, start_time, effective_from, effective_to, note")
+    .or(`student_id.eq.${studentId},effective_to.is.null,effective_to.gte.${today}`);
+  if (haveError) throw haveError;
+  let have = (all ?? []).filter((c: { student_id: string }) => c.student_id === studentId);
+  let own = have.filter((c: BookedClass) => c.note === tag);
+  const held = !!e.admin_notes?.includes(heldMark(e));
+  if (!paid && !held && own.length) {
+    // She changed her times before paying: the old ones are free again.
+    const ids = own.map((c: { id: string }) => c.id);
+    const { error: sessionError } = await supabase.from("student_class_sessions").delete()
+      .in("class_id", ids).eq("outcome", "scheduled").gt("session_date", today);
+    if (sessionError) throw sessionError;
+    const { error } = await supabase.from("teacher_student_classes").delete().in("id", ids);
+    if (error) throw error;
+    have = have.filter((c: { id: string }) => !ids.includes(c.id));
+    own = [];
+  }
+
+  // Booked already: keep what is there, also a time Re moved by hand since.
+  const booked = own.length > 0 && own.length >= slots.length;
+  const picked = classStarts(e.admin_notes, slots.length, today);
+  const added = slots.map((s, i) => booked ? null : startAfter(have, s, picked[i], tag));
+  const starts: string[] = booked
+    ? own.map((c: { effective_from: string }) => c.effective_from)
+    : added.map((s, i) => s ?? picked[i]);
+  const firstClass = (booked ? own as { weekday: number; start_time: string }[] : slots)
+    .map((s, i) => firstClassAt(s, starts[i]))
+    .filter((d) => d.getTime() > Date.now())
+    .sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
+  const started = booked && starts.some((s, i) => firstClassAt(own[i], s).getTime() <= Date.now());
+
+  const { error: bundleError } = await supabase.rpc("upsert_booking_bundle", {
+    _student: studentId,
+    _enrollment: e.id,
+    _label: `حصص خاصة${courseTag(e)} (${e.duration === 1 ? "شهر" : `${e.duration} أشهر`})`,
+    _classes: e.classes_included,
+    _price: e.amount,
+    _currency: e.currency || "EGP",
+    _start: [...starts].sort()[0] ?? today,
+    _paid: paid,
+  });
+  if (bundleError) throw bundleError;
+
+  for (const [i, slot] of slots.entries()) {
+    if (!added[i]) continue;
+    const label = `${WEEK[slot.weekday]} ${slot.start_time}`;
+    const taken = (all ?? []).some((c: BookedClass & { student_id: string; effective_from: string | null }) =>
+      c.student_id !== studentId && c.weekday === slot.weekday && c.start_time.startsWith(slot.start_time) &&
+      (!c.effective_to || c.effective_to >= starts[i]) &&
+      (!c.effective_from || c.effective_from <= plusDays(starts[i], 28 * e.duration - 1)));
+    if (taken) {
+      problems.push(`${label} لم يتحجز: الميعاد مع طالب تاني`);
+      continue;
+    }
+    const { error } = await supabase.from("teacher_student_classes").insert({
+      student_id: studentId, ...slot, duration_minutes: 60, timezone: KL,
+      effective_from: starts[i], effective_to: plusDays(starts[i], 28 * e.duration - 1), note: tag,
+    });
+    if (error) problems.push(`${label} لم يتحجز: ${error.message}`);
+  }
+  // Puts the lessons on the list now, not at the nightly run.
+  const { error: sessionsError } = await supabase.rpc("fn_generate_scheduled_sessions");
+  if (sessionsError) console.error("lessons not generated yet", sessionsError);
+
+  const { data: row, error: rowError } = await supabase.from("teacher_students")
+    .select("meeting_url").eq("id", studentId).maybeSingle();
+  if (rowError) console.error("class link lookup failed", rowError);
+  let meetingUrl: string | null = row?.meeting_url ?? null;
+  const adding = addToCalendar(supabase, e.id, studentId);
+  if (!paid && meetingUrl) {
+    // She has her link already: do not keep her waiting for the calendar.
+    // The confirmation adds whatever is missing.
+    // deno-lint-ignore no-explicit-any
+    (globalThis as any).EdgeRuntime?.waitUntil?.(adding);
+    return { problems, firstClass: started ? null : firstClass, meetingUrl };
+  }
+  const calendar = await adding;
+  if (!calendar.ok) problems.push("المواعيد ما اتضافتش في التقويم فوراً، المهمة المجدولة هتضيفها");
+  if (!meetingUrl && calendar.meetingUrl) {
+    meetingUrl = calendar.meetingUrl;
+    await supabase.from("teacher_students").update({ meeting_url: meetingUrl }).eq("id", studentId);
+  }
+  if (!meetingUrl) {
+    // Her own room from the pool; nothing for Re to add by hand.
+    const { data: room, error } = await supabase.rpc("fn_assign_private_room", { _student: studentId });
+    if (error) console.error("private room assign failed", error);
+    meetingUrl = room ?? null;
+  }
+  if (!meetingUrl) problems.push("مفيش رابط Meet للطالب: ضيفيه من My students");
+  return { problems, firstClass: started ? null : firstClass, meetingUrl };
+}
+
 const LEVEL_BOOK: Record<string, string> = { hangul: "hangul-a0", level_1: "book-1" };
 
 /**
- * After the payment is confirmed: her package appears on the dashboard, the
- * weekly times are booked (which blocks them on the site calendar), her level
- * book is assigned and the confirmation goes to Telegram. Safe to run twice.
+ * After the payment is confirmed: her package is marked paid, her times stay
+ * booked, her level book is assigned and the confirmation goes to Telegram.
+ * Safe to run twice.
  */
 export async function runConfirmed(
   supabase: Db,
@@ -553,46 +694,7 @@ export async function runConfirmed(
   if (e.admin_notes?.includes("[confirm_sent")) return { status: "already_sent", problems: [] };
   const cfg = await getTelegramConfig(supabase);
   const student = await ensureStudent(supabase, e);
-  const problems: string[] = [];
-  const tag = `enrollment:${e.id}`;
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
-  const slots = weeklySlots(weeklyTimes(e), e.timezone);
-  const { data: have, error: haveError } = await supabase.from("teacher_student_classes")
-    .select("weekday, start_time, effective_to, note").eq("student_id", student.id);
-  if (haveError) throw haveError;
-  const picked = classStarts(e.admin_notes, slots.length, today);
-  const added = slots.map((s, i) => startAfter(have ?? [], s, picked[i], tag));
-  const starts = added.map((s, i) => s ?? picked[i]);
-  const firstClass = slots.map((s, i) => firstClassAt(s, starts[i])).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
-
-  const { data: bundle } = await supabase.from("student_bundles")
-    .select("id").eq("student_id", student.id).eq("note", tag).maybeSingle();
-  if (!bundle) {
-    const { error } = await supabase.from("student_bundles").insert({
-      student_id: student.id,
-      source: "custom",
-      label: `حصص خاصة${courseTag(e)} (${e.duration === 1 ? "شهر" : `${e.duration} أشهر`})`,
-      total_classes: e.classes_included,
-      total_price: e.amount,
-      currency: e.currency || "EGP",
-      purchased_on: today,
-      paid_on: today,
-      coverage_start: [...starts].sort()[0] ?? today,
-      note: tag,
-      // The enrollment approval already sent the "payment confirmed" email.
-      payment_confirmation_sent_at: new Date().toISOString(),
-    });
-    if (error) throw error;
-  }
-
-  for (const [i, slot] of slots.entries()) {
-    if (!added[i]) continue;
-    const { error } = await supabase.from("teacher_student_classes").insert({
-      student_id: student.id, ...slot, duration_minutes: 60, timezone: KL,
-      effective_from: starts[i], effective_to: plusDays(starts[i], 28 * e.duration - 1), note: tag,
-    });
-    if (error) problems.push(`${WEEK[slot.weekday]} ${slot.start_time} لم يتحجز: ${error.message}`);
-  }
+  const { problems, firstClass, meetingUrl } = await bookPackage(supabase, e, student.id, true);
 
   const { data: books } = await supabase.from("book_assignments").select("book_id").eq("user_id", e.user_id).limit(1);
   let hasBook = (books?.length ?? 0) > 0;
@@ -606,23 +708,6 @@ export async function runConfirmed(
   } else if (!hasBook && (e.course_language ?? "korean") === "korean") {
     problems.push(`مفيش كتاب جاهز لمستوى ${e.level ?? "-"}`);
   }
-
-  const { data: row } = await supabase.from("teacher_students")
-    .select("meeting_url").eq("id", student.id).maybeSingle();
-  let meetingUrl: string | null = row?.meeting_url ?? null;
-  const calendar = await addToCalendar(supabase, e.id, student.id);
-  if (!calendar.ok) problems.push("المواعيد ما اتضافتش في التقويم فوراً، المهمة المجدولة هتضيفها");
-  if (!meetingUrl && calendar.meetingUrl) {
-    meetingUrl = calendar.meetingUrl;
-    await supabase.from("teacher_students").update({ meeting_url: meetingUrl }).eq("id", student.id);
-  }
-  if (!meetingUrl) {
-    // Her own room from the pool; nothing for Re to add by hand.
-    const { data: room, error } = await supabase.rpc("fn_assign_private_room", { _student: student.id });
-    if (error) console.error("private room assign failed", error);
-    meetingUrl = room ?? null;
-  }
-  if (!meetingUrl) problems.push("مفيش رابط Meet للطالب: ضيفيه من My students");
 
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
   let sent = false;

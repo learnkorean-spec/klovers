@@ -119,6 +119,7 @@ vi.mock("@/hooks/admin/useMyStudents", () => ({
 // Real module touches the Supabase client at import time (createClient(...)),
 // which throws in this env with no VITE_SUPABASE_URL set. Mocked like every
 // other data hook above so importing it never reaches that line.
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc: vi.fn() } }));
 vi.mock("@/hooks/admin/useStudentPhones", () => ({ useStudentPhones: () => ({ data: {} }) }));
 vi.mock("@/hooks/admin/useTelegramGroup", () => ({
   assignTelegramGroup: vi.fn().mockResolvedValue({ status: "already" }),

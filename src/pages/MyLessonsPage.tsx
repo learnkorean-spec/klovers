@@ -274,15 +274,25 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
         // as "waiting" rather than "you must pay".
         const { data: activeBundle, error: abError } = await supabase
           .from("student_bundles")
-          .select("id, label, total_price, currency, paid_on")
+          .select("id, label, total_price, currency, paid_on, note")
           .eq("student_id", row.id)
           .eq("status", "active")
           .order("purchased_on", { ascending: false })
           .limit(1)
           .maybeSingle();
         if (abError) throw abError;
-        const ab = activeBundle as { id: string; label: string | null; total_price: number; currency: string | null; paid_on: string | null } | null;
-        if (ab && !ab.paid_on) {
+        const ab = activeBundle as { id: string; label: string | null; total_price: number; currency: string | null; paid_on: string | null; note: string | null } | null;
+        // A website booking is paid on /pay, which has its own card above.
+        const bookingId = ab?.note?.match(/^enrollment:([0-9a-f-]{36})$/)?.[1];
+        const bookingDue = !!bookingId && bookingId === (enr.data as { id?: string } | null)?.id;
+        if (ab && !ab.paid_on && !bookingDue) {
+          let inReview = false;
+          if (bookingId) {
+            const { data: booking, error: bookingError } = await supabase
+              .from("enrollments").select("approval_status").eq("id", bookingId).maybeSingle();
+            if (bookingError) throw bookingError;
+            inReview = booking?.approval_status === "UNDER_REVIEW";
+          }
           const { data: claim, error: claimError } = await supabase
             .from("student_payment_claims")
             .select("status")
@@ -295,7 +305,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
             label: ab.label ?? "",
             total_price: Number(ab.total_price),
             currency: ab.currency ?? "EGP",
-            pending: (claim as { status?: string } | null)?.status === "pending",
+            pending: inReview || (claim as { status?: string } | null)?.status === "pending",
           });
         } else {
           setUnpaid(null);

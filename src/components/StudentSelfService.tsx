@@ -81,6 +81,7 @@ interface Bundle {
   total_price: number;
   currency: string | null;
   paid_on: string | null;
+  note: string | null;
 }
 
 interface SessionRow {
@@ -225,6 +226,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const [busy, setBusy] = useState<string | null>(null);
 
   const [showForm, setShowForm] = useState(false);
+  const [booking, setBooking] = useState<{ id: string; inReview: boolean } | null>(null);
   const [amount, setAmount] = useState("");
   const [currency, setCurrency] = useState("EGP");
   const [paidOn, setPaidOn] = useState(cairoToday());
@@ -257,7 +259,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
     const [bundleRes, sessionRes, classRes, claimRes] = await Promise.all([
       supabase
         .from("student_bundles")
-        .select("id, label, total_classes, total_price, currency, paid_on")
+        .select("id, label, total_classes, total_price, currency, paid_on, note")
         .eq("student_id", roster.id)
         .eq("status", "active")
         .order("purchased_on", { ascending: false })
@@ -283,6 +285,14 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
     const b = (bundleRes.data ?? null) as Bundle | null;
     setBundle(b);
     if (b?.currency) setCurrency(b.currency);
+    // Booked on the website and not paid: the receipt goes to that booking.
+    const bookingId = b && !b.paid_on ? b.note?.match(/^enrollment:([0-9a-f-]{36})$/)?.[1] : undefined;
+    if (bookingId) {
+      const { data: enr, error: enrError } = await supabase
+        .from("enrollments").select("id, approval_status").eq("id", bookingId).maybeSingle();
+      if (enrError) console.error("[StudentSelfService] booking lookup failed:", enrError);
+      setBooking(enr ? { id: enr.id, inReview: enr.approval_status === "UNDER_REVIEW" } : null);
+    } else setBooking(null);
     setSessions((sessionRes.data ?? []) as SessionRow[]);
     const today = cairoToday();
     setWeekly(
@@ -614,7 +624,23 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
             </p>
           </div>
 
-          {!showForm ? (
+          {booking ? (
+            booking.inReview ? (
+              <p className="rounded-lg border p-3 text-sm">
+                {tr("We have your receipt. Your teacher is checking it.", "وصل الإيصال، والمعلّمة تراجعه الآن.", "Bukti sudah kami terima dan sedang diperiksa gurumu.")}
+              </p>
+            ) : (
+              <Button
+                asChild
+                className="h-auto min-h-10 w-full whitespace-normal"
+                style={accent ? { backgroundColor: accent, color: "#ffffff" } : undefined}
+              >
+                <a href={`/pay/${booking.id}`}>
+                  {tr("Pay or upload the receipt", "الدفع أو رفع صورة الإيصال", "Bayar atau unggah bukti")}
+                </a>
+              </Button>
+            )
+          ) : !showForm ? (
             <Button
               variant={owes ? "default" : "outline"}
               className="h-auto min-h-10 w-full whitespace-normal"
