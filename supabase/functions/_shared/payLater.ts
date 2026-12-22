@@ -435,6 +435,21 @@ export function classStarts(notes: string | null, count: number, today: string):
     picked[i] && picked[i] >= today ? picked[i] : plusDays(today, 2));
 }
 
+export interface BookedClass { weekday: number; start_time: string; effective_to: string | null; note: string | null }
+
+/**
+ * Where a new package's weekly class starts when she already has classes at
+ * that time. Ended ones do not count; a running one is followed by the new
+ * package (a renewal). Null: nothing to add (this booking's own class is there,
+ * or an open-ended one covers it).
+ */
+export function startAfter(have: BookedClass[], slot: { weekday: number; start_time: string }, from: string, tag: string): string | null {
+  const same = have.filter((c) => c.weekday === slot.weekday && c.start_time.startsWith(slot.start_time));
+  if (same.some((c) => c.note === tag || c.effective_to === null)) return null;
+  const last = same.map((c) => c.effective_to!).sort().pop();
+  return last && last >= from ? plusDays(last, 1) : from;
+}
+
 /** The first class of a weekly slot on or after `from`, as an instant. */
 export function firstClassAt(slot: { weekday: number; start_time: string }, from: string): Date {
   const ahead = (slot.weekday - new Date(`${from}T00:00:00Z`).getUTCDay() + 7) % 7;
@@ -492,7 +507,12 @@ export async function runConfirmed(
   const tag = `enrollment:${e.id}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
   const slots = weeklySlots(e.preferred_time, e.timezone);
-  const starts = classStarts(e.admin_notes, slots.length, today);
+  const { data: have, error: haveError } = await supabase.from("teacher_student_classes")
+    .select("weekday, start_time, effective_to, note").eq("student_id", student.id);
+  if (haveError) throw haveError;
+  const picked = classStarts(e.admin_notes, slots.length, today);
+  const added = slots.map((s, i) => startAfter(have ?? [], s, picked[i], tag));
+  const starts = added.map((s, i) => s ?? picked[i]);
   const firstClass = slots.map((s, i) => firstClassAt(s, starts[i])).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
 
   const { data: bundle } = await supabase.from("student_bundles")
@@ -515,11 +535,8 @@ export async function runConfirmed(
     if (error) throw error;
   }
 
-  const { data: have } = await supabase.from("teacher_student_classes")
-    .select("weekday, start_time").eq("student_id", student.id);
   for (const [i, slot] of slots.entries()) {
-    if ((have ?? []).some((c: { weekday: number; start_time: string }) =>
-      c.weekday === slot.weekday && c.start_time.startsWith(slot.start_time))) continue;
+    if (!added[i]) continue;
     const { error } = await supabase.from("teacher_student_classes").insert({
       student_id: student.id, ...slot, duration_minutes: 60, timezone: KL,
       effective_from: starts[i], effective_to: plusDays(starts[i], 28 * e.duration - 1), note: tag,
