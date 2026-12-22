@@ -32,9 +32,12 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+/** The server itself may run this too, e.g. to book a package Re gave later. */
+const bearerIsService = (req: Request) => req.headers.get("authorization") === `Bearer ${SERVICE_ROLE_KEY}`;
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  const auth = await authorizeRequest(req, "admin");
+  const auth = await authorizeRequest(req, bearerIsService(req) ? "service" : "admin");
   if (!auth.ok) return authorizationError(auth, cors);
   const db = auth.serviceClient;
 

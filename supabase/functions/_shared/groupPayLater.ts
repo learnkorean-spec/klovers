@@ -4,6 +4,7 @@
 // invite link, the package, the day and how to pay. After the payment is
 // confirmed she gets the same kind of confirmation as a private student.
 
+import { startProfileAsk } from "./profileAsk.ts";
 import { dayLines, mark, payLines, REQUESTED, SENT, weeklySlots } from "./payLater.ts";
 import { getTelegramConfig, sendText, tg, trialBotLink } from "./telegram.ts";
 import type { PayLaterEnrollment } from "./payLater.ts";
@@ -216,7 +217,10 @@ export async function runGroupPayLater(supabase: Db, e: GroupEnrollment, env: En
   const needed = opened?.needed ?? 0;
   if (!e.admin_notes?.includes("[waiting_sent")) {
     const sent = await sendText(cfg.bot_token, link.chat_id!, groupWaitingText(name, pkg ? classLine(pkg) : "", needed));
-    if (sent.ok) await mark(supabase, e, "[waiting_sent");
+    if (sent.ok) {
+      await mark(supabase, e, "[waiting_sent");
+      await startProfileAsk(supabase, cfg.bot_token, { userId: e.user_id });
+    }
   }
   return { status: "waiting", needed, url: null };
 }

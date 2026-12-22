@@ -7,6 +7,7 @@
 // The enrollment stays unpaid. Progress is marked in enrollments.admin_notes,
 // so a second click or a second /start never sends the message twice.
 
+import { startProfileAsk } from "./profileAsk.ts";
 import { getTelegramConfig, sendText } from "./telegram.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -293,6 +294,7 @@ export async function runPayLater(
   const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e, quote));
   if (!sent.ok) return { status: "no_group" };
   await mark(supabase, e, `${SENT} amount=${e.amount}`);
+  await startProfileAsk(supabase, cfg.bot_token, { studentId: student.id });
   return { status: "sent", group: title, invite_link: group.invite };
 }
 

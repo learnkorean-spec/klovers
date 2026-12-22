@@ -78,6 +78,7 @@
 // The bot can only see messages sent TO it. It cannot read Re's own chats or
 // any group it has not been added to.
 
+import { handleProfileTap, handleProfileText, startProfileAsk } from "../_shared/profileAsk.ts";
 import { readPick, sendToPicked } from "../_shared/suggestionStudent.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -375,6 +376,15 @@ Deno.serve(async (req) => {
       const chatId: number | undefined = cb.message?.chat?.id;
       const messageId: number | undefined = cb.message?.message_id;
       const tapperId: number | undefined = cb.from?.id;
+      // "pf:" = her answer to a question about her account data.
+      if (typeof cb.data === "string" && cb.data.startsWith("pf:")) {
+        await answerCallbackQuery(cfg.bot_token, cb.id);
+        if (chatId && messageId) {
+          const shown = await handleProfileTap(supabase, cfg.bot_token, chatId, tapperId, cb.data);
+          if (shown) await editMessageText(cfg.bot_token, chatId, messageId, shown);
+        }
+        return new Response("ok");
+      }
       // "sg:" = Re says which student a confirmed time suggestion belongs to.
       const pick = readPick(cb.data);
       if (pick) {
@@ -886,9 +896,11 @@ We'll send your trial class link here before it starts, and you can write to us 
         // She pressed "Pay later" before linking: give her the group now.
         await finishPayLater(supabase, link.teacher_student_id, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY })
           .catch((e) => console.error("pay later after start failed", e));
+        await startProfileAsk(supabase, cfg.bot_token, { studentId: link.teacher_student_id });
       } else if (link.user_id) {
         await finishGroupPayLater(supabase, link.user_id, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY })
           .catch((e) => console.error("group pay later after start failed", e));
+        await startProfileAsk(supabase, cfg.bot_token, { userId: link.user_id });
       }
       return new Response("ok");
     }
@@ -900,7 +912,13 @@ We'll send your trial class link here before it starts, and you can write to us 
       return new Response("ok");
     }
     if (await handleStudentAccountEmail(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, text,
-      (studentId) => onboardPrivateStudent(supabase, cfg, studentId))) {
+      async (studentId) => {
+        await onboardPrivateStudent(supabase, cfg, studentId);
+        await startProfileAsk(supabase, cfg.bot_token, { studentId });
+      })) {
+      return new Response("ok");
+    }
+    if (await handleProfileText(supabase, cfg.bot_token, chatId, from?.id, text)) {
       return new Response("ok");
     }
 
