@@ -26,6 +26,7 @@ interface Enrollment {
   payment_status: string;
   approval_status: string;
   matched_at: string | null;
+  plan_type?: string | null;
   class_link_sent_at: string | null;
   first_class_date: string | null;
   payment_email_sent_at: string | null;
@@ -55,7 +56,7 @@ export default function EnrollmentStatusPage() {
 
       const { data } = await supabase
         .from("enrollments")
-        .select("payment_status, approval_status, matched_at, class_link_sent_at, first_class_date, payment_email_sent_at")
+        .select("plan_type, payment_status, approval_status, matched_at, class_link_sent_at, first_class_date, payment_email_sent_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -127,7 +128,7 @@ export default function EnrollmentStatusPage() {
       done: !!(enrollment.first_class_date && new Date(enrollment.first_class_date) < new Date()),
       active: !!enrollment.class_link_sent_at && !enrollment.first_class_date,
     },
-  ] : [];
+  ].filter((step) => enrollment.plan_type !== "private" || step.label !== "Group forming") : [];
 
   const activeIdx = steps.findIndex(s => s.active);
 

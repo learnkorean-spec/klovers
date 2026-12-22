@@ -17,7 +17,7 @@ import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
 import PayLaterCard from "@/components/PayLaterCard";
-import { runPrivateConfirmed } from "@/lib/privateConfirmed";
+import { alertReceiptUploaded, runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
@@ -484,6 +484,7 @@ const EgyptPaymentPage = () => {
 
       setUploadProgress(100);
       setLastFileName(file.name);
+      void alertReceiptUploaded(enrollment.id);
       setEnrollment((prev) =>
         prev ? { ...prev, approval_status: "UNDER_REVIEW", payment_method: method, payment_date: date, receipt_url: path } : null
       );

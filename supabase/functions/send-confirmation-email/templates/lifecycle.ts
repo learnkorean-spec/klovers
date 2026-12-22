@@ -467,6 +467,24 @@ export function buildPaymentConfirmedEmail(p: EmailPayload) {
       </div>
     </div>`;
 
+  // A private student has no group to wait for.
+  if (p.plan_type === "private") {
+    const dash = brandButton(isAr ? "افتح لوحة الطالب" : "Open your dashboard", "https://kloversegy.com/dashboard");
+    return {
+      subject: isAr ? "KLovers — تم استلام دفعتك ✅" : "KLovers — Payment received ✅",
+      html: brandWrapper(`
+        <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${isAr ? "مرحباً" : "Hi"} ${p.name}! ✅</h1>
+        <p>${isAr ? "تم تأكيد دفعتك لحصصك الخاصة." : "Your payment for your private classes is confirmed."}</p>
+        ${brandTable(rows)}
+        <p>${isAr
+          ? "مواعيد حصصك ورابط الحصة تجدها في لوحة الطالب، ونرسلها لك على تيليجرام إذا كان حسابك مربوطاً."
+          : "Your class times and class link are on your dashboard. We also send them on Telegram once your account is connected."}</p>
+        <div style="margin: 24px 0; text-align: center;">${dash}</div>
+        <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "احتفظ بهذا البريد كإيصال للدفع." : "Save this email as your payment receipt."}</p>
+      `, isAr),
+    };
+  }
+
   if (isAr) {
     return {
       subject: "KLovers — تم استلام دفعتك! مقعدك محجوز ✅",

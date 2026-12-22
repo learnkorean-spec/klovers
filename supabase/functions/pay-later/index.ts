@@ -1,9 +1,13 @@
 // The "Pay later" button on /pay/:id (private bookings). Signed-in student,
 // her own unpaid enrollment only. The work is in _shared/payLater.ts.
 // action "confirmed" runs after the payment is approved (admin or the owner).
+// action "receipt" tells Re a receipt is waiting; "telegram" returns the bot
+// link for a signed-in student who has not connected it (no enrollment_id).
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
-import { applyExtraDays, ENROLLMENT_COLUMNS, runConfirmed, runPayLater } from "../_shared/payLater.ts";
+import {
+  alertReceipt, applyExtraDays, ENROLLMENT_COLUMNS, runConfirmed, runPayLater, telegramConnectUrl,
+} from "../_shared/payLater.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -32,6 +36,14 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "Invalid JSON" }, 400);
   }
+  if (action === "telegram") {
+    try {
+      return json({ url: await telegramConnectUrl(supabase, auth.user!.id) });
+    } catch (err) {
+      console.error("telegram link failed", err);
+      return json({ error: "Could not complete" }, 500);
+    }
+  }
   if (!UUID.test(id)) return json({ error: "enrollment_id is required" }, 400);
 
   const { data: e } = await supabase.from("enrollments")
@@ -56,6 +68,10 @@ Deno.serve(async (req) => {
   }
 
   if (!e || e.user_id !== auth.user?.id) return json({ error: "Enrollment not found" }, 404);
+  if (action === "receipt") {
+    if (e.approval_status !== "UNDER_REVIEW") return json({ status: "skipped" });
+    return json(await alertReceipt(supabase, e));
+  }
   if (e.plan_type !== "private" || e.payment_status === "PAID" || e.approval_status !== "PENDING_PAYMENT") {
     return json({ error: "Pay later is not available for this enrollment" }, 409);
   }

@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { ENROLLMENT_COLUMNS, runConfirmed } from "../_shared/payLater.ts";
 
 const ALLOWED_ORIGINS = [
   "https://kloversegy.com",
@@ -440,6 +441,22 @@ serve(async (req) => {
             type: "unassigned_paid_student",
             related_user_id: userId,
           });
+        }
+      }
+
+      // A card-paid private booking gets the same follow-up as a confirmed
+      // InstaPay one: package, weekly times, book and Telegram confirmation.
+      if (newEnrollment?.id && plan.classType === "private") {
+        try {
+          const { data: paid } = await supabaseAdmin.from("enrollments")
+            .select(`${ENROLLMENT_COLUMNS}, level`).eq("id", newEnrollment.id).single();
+          if (paid) {
+            await runConfirmed(supabaseAdmin, paid, {
+              url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+            });
+          }
+        } catch (err) {
+          console.error("private follow-up after card payment failed", err);
         }
       }
 

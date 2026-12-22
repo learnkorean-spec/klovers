@@ -47,6 +47,7 @@
  */
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { fetchTelegramConnectUrl } from "@/lib/privateConfirmed";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -216,6 +217,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const [loading, setLoading] = useState(true);
   const [studentId, setStudentId] = useState<string | null>(null);
   const [meetingUrl, setMeetingUrl] = useState<string | null>(null);
+  const [telegramUrl, setTelegramUrl] = useState<string | null>(null);
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [weekly, setWeekly] = useState<WeeklyClass[]>([]);
@@ -293,6 +295,10 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   }, [userId]);
 
   useEffect(() => { void load(); }, [load]);
+  // No Telegram yet means no class details or reminders: offer the bot link.
+  useEffect(() => {
+    if (studentId) void fetchTelegramConnectUrl().then(setTelegramUrl);
+  }, [studentId]);
 
   /**
    * The classes charged to the ACTIVE package, oldest first — the same rows,
@@ -470,6 +476,18 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 </Button>
               )}
             </div>
+          )}
+
+          {telegramUrl && (
+            <Button asChild variant="outline" size="sm" className="w-full sm:w-auto">
+              <a href={telegramUrl} target="_blank" rel="noreferrer">
+                {tr(
+                  "Connect Telegram for class details and reminders",
+                  "اربط تيليجرام لتصلك تفاصيل الحصص والتذكيرات",
+                  "Hubungkan Telegram untuk detail dan pengingat kelas",
+                )}
+              </a>
+            </Button>
           )}
 
           <PrivateClassCalendar language="student" accentColor={accent ?? undefined} />

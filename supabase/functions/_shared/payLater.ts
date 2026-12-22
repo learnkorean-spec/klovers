@@ -267,6 +267,37 @@ export async function finishPayLater(
     .like("admin_notes", "%pay_later requested%")
     .order("created_at", { ascending: false }).limit(1);
   if (rows?.[0]) await runPayLater(supabase, rows[0], env);
+
+  // Paid before linking Telegram: the confirmation is still waiting for her.
+  const { data: paid } = await supabase.from("enrollments")
+    .select(`${ENROLLMENT_COLUMNS}, level`)
+    .eq("user_id", student.user_id).eq("plan_type", "private")
+    .eq("approval_status", "APPROVED").eq("payment_status", "PAID").is("deleted_at", null)
+    .like("admin_notes", "%confirm_admin%")
+    .order("created_at", { ascending: false }).limit(1);
+  if (paid?.[0]) await runConfirmed(supabase, paid[0], env);
+}
+
+/** The bot link for a signed-in private student whose Telegram is not connected yet. */
+export async function telegramConnectUrl(supabase: Db, userId: string): Promise<string | null> {
+  const { data: student } = await supabase.from("teacher_students")
+    .select("id").eq("user_id", userId).limit(1).maybeSingle();
+  if (!student) return null;
+  const cfg = await getTelegramConfig(supabase);
+  const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, userId);
+  return link.chat_id ? null : `https://t.me/${BOT}?start=${link.link_code}`;
+}
+
+/** Tells Re on Telegram that a receipt is waiting for her confirmation. Once. */
+export async function alertReceipt(supabase: Db, e: PayLaterEnrollment): Promise<{ status: string }> {
+  if (e.admin_notes?.includes("[receipt_alert")) return { status: "already_sent" };
+  const cfg = await getTelegramConfig(supabase);
+  const { data: p } = await supabase.from("profiles").select("name").eq("user_id", e.user_id).maybeSingle();
+  const res = await sendText(cfg.bot_token, cfg.admin_chat_id,
+    `🧾 ${p?.name ?? "طالب"} رفع إيصال الدفع: ${e.amount} ${e.currency ?? "EGP"}\n` +
+    `راجعيه وأكدي من هنا:\n${SITE}/admin`);
+  if (res.ok) await mark(supabase, e, "[receipt_alert");
+  return { status: res.ok ? "sent" : "failed" };
 }
 
 const KL = "Asia/Kuala_Lumpur";
@@ -404,10 +435,19 @@ export async function runConfirmed(
   } else {
     problems.push("الطالب لسه ما ربطش تيليجرام، فالتأكيد ما وصلوش");
   }
-  if (sent) await mark(supabase, e, "[confirm_sent");
-
-  await sendText(cfg.bot_token, cfg.admin_chat_id,
-    `✅ ${student.full_name}: الباقة والمواعيد اتسجلوا (${e.preferred_time ?? "-"})` +
-    (problems.length ? `\n⚠️ ${problems.join("\n⚠️ ")}` : ""));
+  // Re hears once, even while the student's Telegram is still unconnected.
+  if (!e.admin_notes?.includes("[confirm_admin")) {
+    await sendText(cfg.bot_token, cfg.admin_chat_id,
+      `✅ ${student.full_name}: الباقة والمواعيد اتسجلوا (${e.preferred_time ?? "-"})` +
+      (problems.length ? `\n⚠️ ${problems.join("\n⚠️ ")}` : ""));
+    await mark(supabase, e, "[confirm_admin");
+  }
+  if (sent) {
+    await mark(supabase, e, "[confirm_sent");
+    if (meetingUrl) {
+      await supabase.from("enrollments")
+        .update({ class_link_sent_at: new Date().toISOString() }).eq("id", e.id);
+    }
+  }
   return { status: sent ? "sent" : "saved", problems };
 }
