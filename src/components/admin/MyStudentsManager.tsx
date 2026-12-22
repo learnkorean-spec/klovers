@@ -2921,7 +2921,7 @@ const MyStudentsManager = () => {
             <AlertDialogDescription>
               This deletes the student and all their classes. Those times immediately
               become bookable for trials. To keep the schedule but free the time,
-              set the student to Paused instead.
+              set the student to On hold instead.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
