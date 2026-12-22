@@ -73,7 +73,11 @@ export async function coursePrivateBooking(
   if (!picks.every((p) => open.has(new Date(p).getTime()))) return { error: "time_taken" };
 
   // One time per weekday; each extra weekly day is another package of classes.
-  const labels = [...new Map(picks.map((p) => pickLabel(p, zone)).map((l) => [l.split(" ")[0], l])).values()];
+  const byDay = new Map([...picks].sort().map((p) => [pickLabel(p, zone).split(" ")[0], p]));
+  const labels = [...byDay.values()].map((p) => pickLabel(p, zone));
+  // The dates she picked are when the classes start (read by classStarts).
+  const start = `[start ${[...byDay.values()].map((p) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date(p))).join(",")}]`;
   const preferred = labels.join(", ");
   if (weeklySlots(preferred, zone).length !== labels.length) return { error: "details" };
   const classes = 4 * duration * labels.length;
@@ -92,12 +96,15 @@ export async function coursePrivateBooking(
   };
 
   const { data: open_, error: findError } = await supabase.from("enrollments")
-    .select("id").eq("user_id", userId).eq("plan_type", "private").eq("course_language", course)
+    .select("id, admin_notes").eq("user_id", userId).eq("plan_type", "private").eq("course_language", course)
     .eq("approval_status", "PENDING_PAYMENT").is("deleted_at", null)
     .order("created_at", { ascending: false }).limit(1);
   if (findError) throw findError;
   if (open_?.[0]) {
-    const { error } = await supabase.from("enrollments").update(fields).eq("id", open_[0].id);
+    const { error } = await supabase.from("enrollments").update({
+      ...fields,
+      admin_notes: `${(open_[0].admin_notes ?? "").replace(/\[start [^\]]*\]\n?/g, "").trim()}\n${start}`,
+    }).eq("id", open_[0].id);
     if (error) throw error;
     return { id: open_[0].id };
   }
@@ -108,7 +115,7 @@ export async function coursePrivateBooking(
     payment_status: "PENDING_PAYMENT",
     approval_status: "PENDING_PAYMENT",
     status: "PENDING_PAYMENT",
-    admin_notes: `[lang ${body.lang === "ar" && course !== "arabic" ? "ar" : "en"}]`,
+    admin_notes: `[lang ${body.lang === "ar" && course !== "arabic" ? "ar" : "en"}]\n${start}`,
   }).select("id").single();
   if (error) throw error;
   return { id: data.id };

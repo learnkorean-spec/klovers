@@ -377,10 +377,13 @@ export function weeklySlots(preferredTime: string | null, timeZone: string | nul
 export function confirmedText(
   name: string,
   e: PayLaterEnrollment,
-  extra: { meetingUrl: string | null; hasBook: boolean },
+  extra: { meetingUrl: string | null; hasBook: boolean; firstClass?: Date | null },
 ): string {
   const days = dayLines(e.preferred_time, e.preferred_day);
   const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
+  const firstDay = (locale: string) => extra.firstClass
+    ? new Intl.DateTimeFormat(locale, { timeZone: e.timezone || "Africa/Cairo", weekday: "long", day: "numeric", month: "long" }).format(extra.firstClass)
+    : null;
   if (inEnglish(e)) {
     return [
       `Payment confirmed, ${name.trim().split(/\s+/)[0]} ✅`,
@@ -388,6 +391,7 @@ export function confirmedText(
       "",
       `🗓 Your weekly times (${e.timezone ?? ""}):`,
       ...dayLinesEn(e.preferred_time),
+      ...(extra.firstClass ? [`First class: ${firstDay("en-GB")}`] : []),
       "",
       extra.meetingUrl ? `🎥 Class link (Google Meet):\n${extra.meetingUrl}` : "🎥 Your class link will be sent here before the first class.",
       "",
@@ -398,6 +402,7 @@ export function confirmedText(
     `تم تأكيد دفعك يا ${name.trim().split(/\s+/)[0]} ✅`,
     `📦 ${e.classes_included} حصة خاصة، ${e.amount} ${e.currency ?? ""}، مدة الحصة ساعة`,
     ...(days.length ? ["", `🗓 مواعيدك كل أسبوع${zone}:`, ...days] : []),
+    ...(extra.firstClass ? [`أول حصة: ${firstDay("ar-EG-u-nu-latn")}`] : []),
     "",
     extra.meetingUrl
       ? `🎥 رابط الحصة (Google Meet):\n${extra.meetingUrl}`
@@ -410,6 +415,30 @@ export function confirmedText(
     "• أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق»",
     "• آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»",
   ].join("\n");
+}
+
+const plusDays = (date: string, days: number) => {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+};
+
+/**
+ * The day each weekly class starts. Bookings made from the calendar carry the
+ * dates she picked ("[start 2026-12-30,...]", Kuala Lumpur dates, same order as
+ * preferred_time). With no date, or one already past, it is two days from now,
+ * the same notice the booking calendar gives.
+ */
+export function classStarts(notes: string | null, count: number, today: string): string[] {
+  const picked = notes?.match(/\[start ([\d,-]+)\]/)?.[1].split(",") ?? [];
+  return Array.from({ length: count }, (_, i) =>
+    picked[i] && picked[i] >= today ? picked[i] : plusDays(today, 2));
+}
+
+/** The first class of a weekly slot on or after `from`, as an instant. */
+export function firstClassAt(slot: { weekday: number; start_time: string }, from: string): Date {
+  const ahead = (slot.weekday - new Date(`${from}T00:00:00Z`).getUTCDay() + 7) % 7;
+  return new Date(`${plusDays(from, ahead)}T${slot.start_time.slice(0, 5)}:00+08:00`);
 }
 
 /**
@@ -462,6 +491,9 @@ export async function runConfirmed(
   const problems: string[] = [];
   const tag = `enrollment:${e.id}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+  const slots = weeklySlots(e.preferred_time, e.timezone);
+  const starts = classStarts(e.admin_notes, slots.length, today);
+  const firstClass = slots.map((s, i) => firstClassAt(s, starts[i])).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
 
   const { data: bundle } = await supabase.from("student_bundles")
     .select("id").eq("student_id", student.id).eq("note", tag).maybeSingle();
@@ -475,7 +507,7 @@ export async function runConfirmed(
       currency: e.currency || "EGP",
       purchased_on: today,
       paid_on: today,
-      coverage_start: today,
+      coverage_start: [...starts].sort()[0] ?? today,
       note: tag,
       // The enrollment approval already sent the "payment confirmed" email.
       payment_confirmation_sent_at: new Date().toISOString(),
@@ -483,16 +515,14 @@ export async function runConfirmed(
     if (error) throw error;
   }
 
-  const until = new Date(`${today}T00:00:00Z`);
-  until.setUTCDate(until.getUTCDate() + 28 * e.duration - 1);
   const { data: have } = await supabase.from("teacher_student_classes")
     .select("weekday, start_time").eq("student_id", student.id);
-  for (const slot of weeklySlots(e.preferred_time, e.timezone)) {
+  for (const [i, slot] of slots.entries()) {
     if ((have ?? []).some((c: { weekday: number; start_time: string }) =>
       c.weekday === slot.weekday && c.start_time.startsWith(slot.start_time))) continue;
     const { error } = await supabase.from("teacher_student_classes").insert({
       student_id: student.id, ...slot, duration_minutes: 60, timezone: KL,
-      effective_from: today, effective_to: until.toISOString().slice(0, 10), note: tag,
+      effective_from: starts[i], effective_to: plusDays(starts[i], 28 * e.duration - 1), note: tag,
     });
     if (error) problems.push(`${WEEK[slot.weekday]} ${slot.start_time} لم يتحجز: ${error.message}`);
   }
@@ -531,7 +561,7 @@ export async function runConfirmed(
   let sent = false;
   if (link.chat_id) {
     const group = await ensureGroup(supabase, student.id, Number(link.chat_id), env);
-    const text = confirmedText(student.full_name, e, { meetingUrl, hasBook });
+    const text = confirmedText(student.full_name, e, { meetingUrl, hasBook, firstClass });
     const targets = new Set([Number(link.chat_id), ...(group ? [group.id] : [])]);
     for (const chat of targets) sent = (await sendText(cfg.bot_token, chat, text)).ok || sent;
   } else {

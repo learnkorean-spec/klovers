@@ -86,7 +86,7 @@ const LevelConfirmBanner = () => {
         if (!session) return;
         const uid = session.user.id;
 
-        const [profileRes, trialRes, seatRes, pkgRes] = await Promise.all([
+        const [profileRes, trialRes, seatRes, pkgRes, privateRes] = await Promise.all([
           supabase.from("profiles")
             .select("course_level_key, level").eq("user_id", uid).maybeSingle(),
           supabase.from("trial_bookings")
@@ -96,13 +96,16 @@ const LevelConfirmBanner = () => {
             .eq("user_id", uid).eq("member_status", "active"),
           supabase.from("schedule_packages")
             .select("level").eq("is_active", true).not("level", "is", null),
+          supabase.from("enrollments")
+            .select("user_id", { count: "exact", head: true })
+            .eq("user_id", uid).eq("plan_type", "private").eq("approval_status", "APPROVED").is("deleted_at", null),
         ]);
 
         if (cancelled) return;
 
         // An error is not "no rows" — it is "we do not know". The safe answer to
         // not knowing whether she is already seated is to stay hidden.
-        const failure = trialRes.error || seatRes.error || pkgRes.error;
+        const failure = trialRes.error || seatRes.error || pkgRes.error || privateRes.error;
         if (failure) {
           console.error("[LevelConfirmBanner] lookup failed:", failure);
           return;
@@ -111,6 +114,8 @@ const LevelConfirmBanner = () => {
         // 1. post-trial only  2. not seated yet
         if ((trialRes.count ?? 0) === 0) return;
         if ((seatRes.count ?? 0) > 0) return;
+        // A private student (any language) has her class times already.
+        if ((privateRes.count ?? 0) > 0) return;
 
         // 3. only levels she could actually book into
         const open = Array.from(

@@ -39,25 +39,35 @@ const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SUBJECT_EN: Record<string, string> = { korean: "Korean", english: "English", hungarian: "Hungarian" };
+const SUBJECT_EN: Record<string, string> = { korean: "Korean", english: "English", hungarian: "Hungarian", arabic: "Arabic" };
 const FREE_TITLE = /^\s*free\b/i;
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
-/** Groups that are free right now, checked against Telegram. */
-async function freeGroups(supabase: Db, token: string): Promise<Array<{ chat_id: number; title: string }>> {
+/**
+ * Groups that are free right now, each checked against Telegram only when it is
+ * reached: checking all of them first made a student wait 40 seconds.
+ */
+async function* freeGroups(supabase: Db, token: string): AsyncGenerator<{ chat_id: number; title: string }> {
   const { data: rows } = await supabase.from("telegram_chats")
     .select("chat_id, title").ilike("title", "free%").lt("chat_id", 0);
-  const out: Array<{ chat_id: number; title: string }> = [];
-  for (const r of rows ?? []) {
+  const sorted = [...(rows ?? [])].sort((a: { title: string }, b: { title: string }) =>
+    a.title.localeCompare(b.title, "en", { numeric: true }));
+  for (const r of sorted) {
     const fresh = await refreshChat(supabase, token, Number(r.chat_id));
     if (!fresh || !FREE_TITLE.test(fresh.title ?? "")) continue;
     if (!(fresh.bot_status === "administrator" || fresh.bot_status === "creator") || !fresh.can_invite) continue;
-    out.push({ chat_id: Number(r.chat_id), title: fresh.title ?? "" });
+    yield { chat_id: Number(r.chat_id), title: fresh.title ?? "" };
   }
-  out.sort((a, b) => a.title.localeCompare(b.title, "en", { numeric: true }));
-  return out;
+}
+
+/** How many are left, from our own record of the groups. */
+async function freeCount(supabase: Db): Promise<number> {
+  const { count } = await supabase.from("telegram_chats")
+    .select("chat_id", { count: "exact", head: true })
+    .ilike("title", "free%").lt("chat_id", 0).eq("can_invite", true);
+  return count ?? 0;
 }
 
 Deno.serve(async (req) => {
@@ -84,8 +94,9 @@ Deno.serve(async (req) => {
   }
 
   if (body.action === "pool") {
-    const free = await freeGroups(supabase, cfg.bot_token);
-    return json({ free: free.length });
+    let free = 0;
+    for await (const _ of freeGroups(supabase, cfg.bot_token)) free++;
+    return json({ free });
   }
 
   // Re added a bundle: tell a student who is already on the bot (first bundle only).
@@ -108,7 +119,7 @@ Deno.serve(async (req) => {
     const { data: linked } = await supabase.from("telegram_chats")
       .select("chat_id, can_invite").eq(column, groupId).limit(1);
     if (linked?.[0]) return json({ chat_id: linked[0].can_invite ? Number(linked[0].chat_id) : null });
-    for (const g of await freeGroups(supabase, cfg.bot_token)) {
+    for await (const g of freeGroups(supabase, cfg.bot_token)) {
       const r = await tg(cfg.bot_token, "setChatTitle", { chat_id: g.chat_id, title });
       if (!r.ok) continue;
       await supabase.from("telegram_chats")
@@ -145,9 +156,8 @@ Deno.serve(async (req) => {
   if (reused && body.auto) return json({ status: "already", group: title });
 
   if (chatId === null) {
-    const free = await freeGroups(supabase, cfg.bot_token);
     let renamed = false;
-    for (const g of free) {
+    for await (const g of freeGroups(supabase, cfg.bot_token)) {
       const r = await tg(cfg.bot_token, "setChatTitle", { chat_id: g.chat_id, title });
       if (r.ok) {
         await supabase.from("telegram_chats").update({ title, updated_at: new Date().toISOString() }).eq("chat_id", g.chat_id);
@@ -186,11 +196,11 @@ Deno.serve(async (req) => {
     if (sent.ok && !body.auto) await askForPhone(supabase, cfg.bot_token, Number(privateChat), studentId);
   }
 
-  const free = await freeGroups(supabase, cfg.bot_token);
+  const free = await freeCount(supabase);
   await sendText(cfg.bot_token, cfg.admin_chat_id,
     `👥 جروب "${title}" ${reused ? "(لينك جديد)" : "اتخصص"} لـ ${student.full_name}. ` +
     (sentVia === "telegram" ? "اللينك اتبعت لها على تيليجرام." : "هي مش مربوطة بشات خاص، فانسخي اللينك وابعتيه لها بنفسك.") +
-    `\nجروبات FREE المتبقية: ${free.length}` + (free.length <= 2 ? " ⚠️ قاربت تخلص، اعملي جروبات جديدة." : ""));
+    `\nجروبات FREE المتبقية: ${free}` + (free <= 2 ? " ⚠️ قاربت تخلص، اعملي جروبات جديدة." : ""));
 
   return json({
     status: reused ? "relinked" : "assigned",
@@ -198,6 +208,6 @@ Deno.serve(async (req) => {
     invite_link: inviteLink,
     sent_via: sentVia,
     message: text,
-    free_left: free.length,
+    free_left: free,
   });
 });
