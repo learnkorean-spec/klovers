@@ -27,6 +27,21 @@ function uuid(): string {
   });
 }
 
+/**
+ * Which social app's built-in browser this page is open in, if any.
+ *
+ * A tap on the Instagram bio link opens Instagram's own browser, which often
+ * sends no referrer, so those visits were stored with no source at all. The
+ * app name is in the user agent either way.
+ */
+export function inAppSource(userAgent: string): string | undefined {
+  if (/instagram/i.test(userAgent)) return "instagram";
+  if (/barcelona/i.test(userAgent)) return "threads"; // Threads' own name for its app
+  if (/\bFB(AN|AV|_IAB)\b/.test(userAgent)) return "facebook";
+  if (/musical_ly|bytedancewebview|tiktok/i.test(userAgent)) return "tiktok";
+  return undefined;
+}
+
 export function getSessionId(): string {
   if (!isBrowser()) return "00000000-0000-0000-0000-000000000000";
   let id = localStorage.getItem(SESSION_KEY);
@@ -71,6 +86,13 @@ export function captureUtmFromUrl(): void {
     // Only overwrite when we actually got new utm values (preserve first-touch otherwise).
     const merged: LeadAttribution =
       Object.keys(incoming).length > 0 ? { ...existing, ...incoming } : existing;
+
+    // Only when nothing better is known: a tagged link always wins.
+    const app = inAppSource(navigator.userAgent || "");
+    if (app && !merged.utm_source) {
+      merged.utm_source = app;
+      merged.utm_medium = "in_app";
+    }
 
     if (!merged.referrer && document.referrer && !document.referrer.includes(window.location.host)) {
       merged.referrer = document.referrer;

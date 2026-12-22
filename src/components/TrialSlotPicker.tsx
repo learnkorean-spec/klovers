@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { convertDateTimeToTimezone } from "@/lib/admin-utils";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { logEngagementEvent } from "@/lib/leadTracking";
 import KloverIcon from "@/components/KloverIcon";
 
 /**
@@ -103,6 +104,16 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
           next_trial_date: s.next_trial_date ?? null,
         }));
         setSlots(normalised);
+        // Did the visitor get any time to choose from? Zero here means a lost
+        // booking that has nothing to do with the form.
+        void logEngagementEvent({
+          source_type: "free_trial_funnel",
+          cta_label: "times_loaded",
+          metadata: {
+            open_times: normalised.filter((s) => s.booked_count < (s.capacity ?? DEFAULT_CAPACITY)).length,
+            class_language: classLanguage ?? null,
+          },
+        });
       } catch (err: any) {
         console.error("Failed to fetch trial slots:", err);
         setError("load");
@@ -285,6 +296,11 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
 
   const selectedSlot = availableSlots.find((s) => keyFor(s) === selectedKey);
 
+  // Raised by the visitor's own choice only, never by the default selection.
+  const handleTimeChosen = (key: string) => {
+    setSelectedKey(key);
+    void logEngagementEvent({ source_type: "free_trial_funnel", cta_label: "time_chosen" });
+  };
 
   const commit = () => {
     if (!selectedKey || !selectedSlot) return;
@@ -304,7 +320,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
 
       <div className="space-y-2">
         <Label htmlFor="trial-day">{tr("Trial day", "يوم الحصة", "Hari kelas percobaan")}</Label>
-        <Select value={selectedKey} onValueChange={setSelectedKey} disabled={submitting}>
+        <Select value={selectedKey} onValueChange={handleTimeChosen} disabled={submitting}>
           <SelectTrigger id="trial-day" className="w-full">
             <SelectValue placeholder={tr("Choose a trial session", "اختيار موعد الحصة", "Pilih jadwal kelas percobaan")} />
           </SelectTrigger>

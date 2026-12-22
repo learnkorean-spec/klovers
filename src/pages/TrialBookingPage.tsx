@@ -618,6 +618,16 @@ const TrialBookingPage = () => {
     logLeadEvent({ source_type: "free_trial", cta_label: "slot_page_viewed" });
   }, []);
 
+  // Funnel step between seeing the page and pressing Book: the first thing
+  // typed into the form. Without it, "left at once" and "gave up halfway"
+  // looked the same.
+  const formStartedRef = useRef(false);
+  const handleFormInput = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    void logEngagementEvent({ source_type: "free_trial_funnel", cta_label: "form_started" });
+  };
+
   // ── Reschedule: re-show slot picker without pre-cancelling. When the
   // student completes the new booking, book-trial closes the old row with
   // changed/cancel timestamps so admin keeps a visible audit trail.
@@ -1111,7 +1121,7 @@ const TrialBookingPage = () => {
 
         <section className="py-12 pb-24">
           <div className="container mx-auto px-4">
-            <div className="max-w-lg mx-auto bg-card border border-border rounded-3xl p-8 shadow-xl">
+            <div onInput={handleFormInput} className="max-w-lg mx-auto bg-card border border-border rounded-3xl p-8 shadow-xl">
               <h2 className="text-2xl font-bold text-foreground mb-1">{t("trialBooking.pickTimeTitle")}</h2>
               <p className="text-sm text-muted-foreground mb-6">
                 {t("trialBooking.pickTimeDesc")}{language === "ar"
