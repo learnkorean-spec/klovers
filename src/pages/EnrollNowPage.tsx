@@ -341,6 +341,16 @@ const EnrollNowPage = () => {
         }
         const to24 = (t: string) => toClock24(t) ?? t;
         slots.sort((a, b) => DAY_NAMES.indexOf(a.day) - DAY_NAMES.indexOf(b.day) || to24(a.time).localeCompare(to24(b.time)));
+        // A time Re already confirmed for her comes in the link: show it, chosen.
+        const confirmed = initialLevelLoad ? searchParams.get("time")?.match(/^([A-Z][a-z]+day) (\d{2}):(\d{2})$/) : null;
+        if (confirmed && DAY_NAMES.includes(confirmed[1])) {
+          const h = Number(confirmed[2]);
+          const slot = { day: confirmed[1], time: `${h % 12 || 12}:${confirmed[3]} ${h < 12 ? "AM" : "PM"}`, packageId: `private-confirmed-${confirmed[2]}${confirmed[3]}`, seatsLeft: 99 };
+          setLevelSlots([slot, ...slots]);
+          applyPrivatePicks([slot]);
+          setInitialLevelLoad(false);
+          return;
+        }
         setLevelSlots(slots);
         // Restore the earlier picks, or (old links carry only day names) the first time of each day.
         const wantedIds = privatePicks.length > 0 ? privatePicks : [selectedPackageId ?? ""];
@@ -1381,7 +1391,9 @@ const EnrollNowPage = () => {
                 )}
               </div>
 
-              <SuggestTime source="enroll" />
+              <SuggestTime source="enroll" plan={classType === "private" && duration && selectedLevel
+                ? { class_type: "private", duration, level: normalizeLevel(selectedLevel), country: resolvedCountry || selectedCountry, phone: phone.trim(), focus: studyFocus.trim() }
+                : null} />
 
               <p className="text-xs text-muted-foreground text-center">
                 {t("enrollNow.scheduleConfirmNote")}

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { TIMEZONE } from "@/constants/scheduling";
 import { weeklyClassFromSuggestion } from "@/lib/weeklyClassFromSuggestion";
+import { LEVEL_SELECT_OPTIONS, normalizeLevel } from "@/constants/levels";
 import { buildNotice, noticeText } from "../../../supabase/functions/_shared/timeSuggestionNotice";
 
 type Row = {
@@ -14,6 +15,7 @@ type Row = {
   hu_seat_id?: string | null;
   student_notified_at?: string | null; student_notified_via?: string | null;
   meeting_url?: string | null; calendar_added_at?: string | null;
+  plan?: { duration: number; level: string } | null;
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -58,6 +60,9 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
   const [linked, setLinked] = useState<string | null>(null);
   const [seatCode, setSeatCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // For a request that came without its package.
+  const [months, setMonths] = useState("1");
+  const [level, setLevel] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -130,6 +135,13 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
     if (data?.calendarError) {
       toast({ title: "Not added to Google Calendar", description: "Use the Add to Google Calendar button.", variant: "destructive" });
     }
+    if (data?.booking) {
+      toast(data.booking.booked
+        ? { title: "Package booked", description: "The bot sends the payment details to the student." }
+        : data.booking.link
+          ? { title: "Package filled in", description: "The student gets a link with everything chosen." }
+          : { title: "Package not booked", description: "Try again, or book it by hand.", variant: "destructive" });
+    }
     if (one === row?.id && via.length) {
       setRow((r) => (r ? { ...r, student_notified_at: new Date().toISOString(), student_notified_via: via.join(",") } : r));
     }
@@ -152,6 +164,20 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       .insert({ student_id: st[0].id, ...slot, duration_minutes: r.duration_min, timezone: TIMEZONE });
     if (error) return fail(error.message);
     toast({ title: "Added to weekly classes" });
+  };
+
+  /** Re adds the package; a time already confirmed is booked right away. */
+  const savePlan = async () => {
+    if (!row || !level) return;
+    setBusy(true);
+    const plan = { class_type: "private", duration: Number(months), level: normalizeLevel(level), country: row.country };
+    const { error } = await (supabase as any).rpc("admin_set_suggestion_plan", { _id: row.id, _plan: plan });
+    if (error) toast({ title: "Package not saved", description: error.message, variant: "destructive" });
+    else {
+      setRow((r) => (r ? { ...r, plan } : r));
+      if (row.status === "confirmed") await notify(row.id);
+    }
+    setBusy(false);
   };
 
   const resolve = async (ids: string[], confirm: boolean) => {
@@ -230,8 +256,25 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
         <div className={line}><span className="text-muted-foreground">You (Singapore)</span><strong>{fmt(row.starts_at, "Asia/Singapore")}</strong></div>
         <div className={line}><span className="text-muted-foreground">Length</span><span>{len} minutes</span></div>
         <div className={line}><span className="text-muted-foreground">Sent</span><span>{fmt(row.created_at, "Asia/Singapore")}</span></div>
+        {row.plan && <div className={line}><span className="text-muted-foreground">Package chosen</span><span>Private, {row.plan.duration} month{row.plan.duration > 1 ? "s" : ""}, {row.plan.level}</span></div>}
         {row.note && <div className={line}><span className="text-muted-foreground">Their note</span><span className="text-end">{row.note}</span></div>}
       </div>
+
+      {row.source === "enroll" && row.status !== "declined" && !row.plan && (
+        <div className="space-y-2 rounded border bg-background p-2">
+          <p className="font-medium">No package came with this request. For a private student, choose it here and it is booked for them.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <select aria-label="Months" className="h-9 rounded-md border bg-background px-2" value={months} onChange={(e) => setMonths(e.target.value)}>
+              <option value="1">1 month (4 classes)</option><option value="3">3 months (12)</option><option value="6">6 months (24)</option>
+            </select>
+            <select aria-label="Level" className="h-9 rounded-md border bg-background px-2" value={level} onChange={(e) => setLevel(e.target.value)}>
+              <option value="">Level</option>
+              {LEVEL_SELECT_OPTIONS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
+            </select>
+            <Button size="sm" disabled={busy || !level} onClick={() => void savePlan()}>{row.status === "confirmed" ? "Book this package" : "Save package"}</Button>
+          </div>
+        </div>
+      )}
 
       {row.status === "pending" && stillFree === false && (
         <p className="rounded bg-destructive/10 p-2 font-medium text-destructive">

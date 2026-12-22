@@ -17,6 +17,7 @@
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
 import { addSuggestionToCalendar, goesOnCalendar } from "../_shared/suggestionCalendar.ts";
 import { askWhichStudent } from "../_shared/suggestionStudent.ts";
+import { bookingLine, bookSuggestion, hasPlan } from "../_shared/suggestionBooking.ts";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
 import { buildNotice, noticeText, type Suggestion } from "../_shared/timeSuggestionNotice.ts";
 
@@ -52,8 +53,20 @@ Deno.serve(async (req) => {
   }
   const calendar = { meeting_url: row.meeting_url ?? null, calendar_added_at: row.calendar_added_at ?? null, calendarError };
 
+  // Her package was chosen before she suggested the time: book it now.
+  let booking: { booked: boolean; link: string | null } | null = null;
+  if (hasPlan(row)) {
+    try {
+      booking = await bookSuggestion(db, row, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY });
+      row.booking = bookingLine(booking);
+    } catch (e) {
+      console.error("time-suggestion-notify booking", id, e);
+      booking = { booked: false, link: null };
+    }
+  }
+
   if (row.student_notified_at) {
-    return json({ ok: true, already: true, via: (row.student_notified_via ?? "").split(",").filter(Boolean), ...calendar });
+    return json({ ok: true, already: true, via: (row.student_notified_via ?? "").split(",").filter(Boolean), booking, ...calendar });
   }
 
   let seatCode: string | null = null;
@@ -119,5 +132,5 @@ Deno.serve(async (req) => {
       .eq("id", id);
   }
   if (errors.length) console.error("time-suggestion-notify", id, errors);
-  return json({ ok: via.length > 0, via, errors, text: noticeText(notice), ...calendar });
+  return json({ ok: via.length > 0, via, errors, text: noticeText(notice), booking, ...calendar });
 });

@@ -30,6 +30,16 @@ export function suggestionJob(s: Suggestion & { id: string; meeting_url?: string
   };
 }
 
+/** The weekly event's start: a week later when its first class is the suggested one. */
+export function afterFirst(c: { weekday: number; effective_from: string }, suggestedAt: string): string {
+  const date = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(new Date(suggestedAt));
+  const first = new Date(`${c.effective_from}T00:00:00Z`);
+  first.setUTCDate(first.getUTCDate() + ((c.weekday - first.getUTCDay() + 7) % 7));
+  if (first.toISOString().slice(0, 10) !== date) return c.effective_from;
+  first.setUTCDate(first.getUTCDate() + 7);
+  return first.toISOString().slice(0, 10);
+}
+
 // deno-lint-ignore no-explicit-any
 type Db = any;
 

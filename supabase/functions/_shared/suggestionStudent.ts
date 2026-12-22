@@ -3,6 +3,7 @@
 // the right one, and the bot sends that student the message (Re, 23 Dec 2026).
 // Never guessed from the name: two students can share one.
 
+import { bookingLine, bookSuggestion, hasPlan } from "./suggestionBooking.ts";
 import { sendText, tg, type TelegramConfig } from "./telegram.ts";
 import { buildNotice, noticeText, type Suggestion } from "./timeSuggestionNotice.ts";
 
@@ -53,6 +54,7 @@ export async function askWhichStudent(
 /** Re tapped a student: sends the message there. Returns the line that replaces the question. */
 export async function sendToPicked(
   db: Db, cfg: TelegramConfig, pick: { suggestionId: string; student: string },
+  env?: { url: string; serviceKey: string },
 ): Promise<string> {
   const { data: row, error } = await db.from("time_suggestions").select("*").eq("id", pick.suggestionId).maybeSingle();
   if (error) throw error;
@@ -63,6 +65,13 @@ export async function sendToPicked(
   const found = (await linkedStudents(db)).filter((s) => s.student.id.startsWith(pick.student.toLowerCase()));
   if (found.length !== 1) return "الطالب ده مش مربوط بالبوت دلوقتي.";
   const { chat_id, student } = found[0];
+  if (env && student.user_id && hasPlan(row)) {
+    try {
+      row.booking = bookingLine(await bookSuggestion(db, { ...row, user_id: student.user_id }, env));
+    } catch (e) {
+      console.error("suggestion pick booking", row.id, e);
+    }
+  }
   const sent = await sendText(cfg.bot_token, chat_id, noticeText(buildNotice(row as Suggestion, null)));
   if (!sent.ok) return `ما قدرتش أبعت لـ ${student.full_name}: ${sent.description}`;
   const { error: saveError } = await db.from("time_suggestions").update({

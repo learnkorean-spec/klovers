@@ -380,7 +380,9 @@ Deno.serve(async (req) => {
       if (pick) {
         if (chatId && messageId && String(chatId) === String(cfg.admin_chat_id)) {
           await answerCallbackQuery(cfg.bot_token, cb.id);
-          await editMessageText(cfg.bot_token, chatId, messageId, await sendToPicked(supabase, cfg, pick));
+          await editMessageText(cfg.bot_token, chatId, messageId, await sendToPicked(supabase, cfg, pick, {
+            url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+          }));
         } else await answerCallbackQuery(cfg.bot_token, cb.id);
         return new Response("ok");
       }

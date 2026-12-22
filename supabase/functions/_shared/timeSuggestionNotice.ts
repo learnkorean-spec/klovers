@@ -13,6 +13,8 @@ export type Suggestion = {
   name: string; contact: string; source: string; starts_at: string;
   duration_min: number; timezone: string; status: string;
   meeting_url?: string | null;
+  /** Her package line, once the booking was made or prefilled. */
+  booking?: { ar: string; en: string };
 };
 
 export type Notice = {
@@ -105,8 +107,8 @@ export function buildNotice(s: Suggestion, seatCode: string | null): Notice {
   const meet = s.meeting_url ?? "";
   return {
     subject: "Your class time is confirmed | تم تأكيد موعد حصتك",
-    ar: `أهلاً ${name} 👋\nتم تأكيد موعد حصتك ✅\n${when(s, true, false)}، ${len} دقيقة.${meet ? `\nرابط الحصة على Google Meet:\n${meet}` : ""}\nلو عندك أي سؤال رد على الرسالة دي.`,
-    en: `Hi ${name}, your class time is confirmed: ${when(s, false, false)}, ${len} minutes.${meet ? `\nGoogle Meet link:\n${meet}` : ""}\nIf you have any question, just reply to this message.`,
+    ar: `أهلاً ${name} 👋\nتم تأكيد موعد حصتك ✅\n${when(s, true, false)}، ${len} دقيقة.${meet ? `\nرابط الحصة على Google Meet:\n${meet}` : ""}${s.booking?.ar ?? ""}\nلو عندك أي سؤال رد على الرسالة دي.`,
+    en: `Hi ${name}, your class time is confirmed: ${when(s, false, false)}, ${len} minutes.${meet ? `\nGoogle Meet link:\n${meet}` : ""}${s.booking?.en ?? ""}\nIf you have any question, just reply to this message.`,
     link: meet,
     linkLabel: meet ? "Join the class | دخول الحصة" : "",
   };

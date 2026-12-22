@@ -36,9 +36,11 @@ interface Props {
   className?: string;
   /** Replaces the dialog's first line (e.g. for group classes). */
   description?: string;
+  /** The package she already chose on this page, so it is never asked again. */
+  plan?: Record<string, unknown> | null;
 }
 
-const SuggestTime = ({ source, className, description }: Props) => {
+const SuggestTime = ({ source, className, description, plan }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string, id: string) => (isAr ? ar : language === "id" ? id : en);
@@ -110,7 +112,7 @@ const SuggestTime = ({ source, className, description }: Props) => {
   const submit = async () => {
     setBusy(true);
     setError("");
-    const { error: e } = await (supabase as any).rpc("suggest_class_time", {
+    const { data: madeId, error: e } = await (supabase as any).rpc("suggest_class_time", {
       _starts_at: picked,
       _timezone: tz,
       _country: country ? new Intl.DisplayNames(["en"], { type: "region" }).of(country) : tz,
@@ -119,6 +121,10 @@ const SuggestTime = ({ source, className, description }: Props) => {
       _source: source,
       _note: note,
     });
+    if (!e && madeId && plan) {
+      const { error: planError } = await (supabase as any).rpc("attach_suggestion_plan", { _id: madeId, _plan: plan });
+      if (planError) console.error("attach_suggestion_plan:", planError.message);
+    }
     setBusy(false);
     if (e) {
       const known = ERRORS[Object.keys(ERRORS).find((k) => e.message?.includes(k)) ?? ""];

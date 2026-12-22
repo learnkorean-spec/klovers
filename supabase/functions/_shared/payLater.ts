@@ -360,6 +360,12 @@ function wallClock(at: Date, timeZone: string) {
 }
 
 /** Her weekly picks ("Sunday 22:30, ...", in her time zone) as weekday + time in Kuala Lumpur (or \`target\`). */
+/** One day a week is stored as "18:00" with the day beside it. */
+export const weeklyTimes = (e: { preferred_time: string | null; preferred_day?: string | null }) =>
+  e.preferred_time && e.preferred_day && /^\s*\d{1,2}:\d{2}/.test(e.preferred_time)
+    ? `${e.preferred_day} ${e.preferred_time.trim()}`
+    : e.preferred_time;
+
 export function weeklySlots(preferredTime: string | null, timeZone: string | null, now = new Date(), target = KL) {
   const zone = timeZone || "Africa/Cairo";
   return [...(preferredTime ?? "").matchAll(/([A-Za-z]+)\s+(\d{1,2}):(\d{2})/g)].flatMap((m) => {
@@ -506,7 +512,7 @@ export async function runConfirmed(
   const problems: string[] = [];
   const tag = `enrollment:${e.id}`;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
-  const slots = weeklySlots(e.preferred_time, e.timezone);
+  const slots = weeklySlots(weeklyTimes(e), e.timezone);
   const { data: have, error: haveError } = await supabase.from("teacher_student_classes")
     .select("weekday, start_time, effective_to, note").eq("student_id", student.id);
   if (haveError) throw haveError;
