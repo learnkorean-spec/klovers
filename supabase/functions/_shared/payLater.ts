@@ -17,6 +17,10 @@ export const SENT = "[pay_later sent";
 const BOT = "learnkoreanwithkloversbot";
 const SITE = "https://kloversegy.com";
 
+/** The admin line for what she studies for; empty when she did not say. */
+const focusLine = (e: { study_focus?: string | null }) =>
+  e.study_focus?.trim() ? `\n📚 المجال: ${e.study_focus.trim()}` : "";
+
 const DAY_AR: Record<string, string> = {
   sunday: "الأحد", monday: "الإثنين", tuesday: "الثلاثاء", wednesday: "الأربعاء",
   thursday: "الخميس", friday: "الجمعة", saturday: "السبت",
@@ -35,10 +39,11 @@ export interface PayLaterEnrollment {
   preferred_day: string | null;
   timezone: string | null;
   admin_notes: string | null;
+  study_focus?: string | null;
 }
 
 export const ENROLLMENT_COLUMNS =
-  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status";
+  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus";
 
 /** "Sunday 22:30, Thursday 22:00" -> one Arabic line per day, Sunday first. */
 export function dayLines(preferredTime: string | null, preferredDay: string | null): string[] {
@@ -234,7 +239,7 @@ export async function runPayLater(
     await mark(supabase, e, REQUESTED);
     const student = await ensureStudent(supabase, e);
     await sendText(cfg.bot_token, cfg.admin_chat_id,
-      `🕓 ${student.full_name} اختار "الدفع لاحقاً": ${e.classes_included} حصص، ${e.amount} ${e.currency ?? ""}. المواعيد: ${e.preferred_time ?? "-"}`);
+      `🕓 ${student.full_name} اختار "الدفع لاحقاً": ${e.classes_included} حصص، ${e.amount} ${e.currency ?? ""}. المواعيد: ${e.preferred_time ?? "-"}${focusLine(e)}`);
   }
   const student = await ensureStudent(supabase, e);
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
@@ -294,7 +299,7 @@ export async function alertReceipt(supabase: Db, e: PayLaterEnrollment): Promise
   const cfg = await getTelegramConfig(supabase);
   const { data: p } = await supabase.from("profiles").select("name").eq("user_id", e.user_id).maybeSingle();
   const res = await sendText(cfg.bot_token, cfg.admin_chat_id,
-    `🧾 ${p?.name ?? "طالب"} رفع إيصال الدفع: ${e.amount} ${e.currency ?? "EGP"}\n` +
+    `🧾 ${p?.name ?? "طالب"} رفع إيصال الدفع: ${e.amount} ${e.currency ?? "EGP"}${focusLine(e)}\n` +
     `راجعيه وأكدي من هنا:\n${SITE}/admin`);
   if (res.ok) await mark(supabase, e, "[receipt_alert");
   return { status: res.ok ? "sent" : "failed" };
@@ -438,7 +443,7 @@ export async function runConfirmed(
   // Re hears once, even while the student's Telegram is still unconnected.
   if (!e.admin_notes?.includes("[confirm_admin")) {
     await sendText(cfg.bot_token, cfg.admin_chat_id,
-      `✅ ${student.full_name}: الباقة والمواعيد اتسجلوا (${e.preferred_time ?? "-"})` +
+      `✅ ${student.full_name}: الباقة والمواعيد اتسجلوا (${e.preferred_time ?? "-"})${focusLine(e)}` +
       (problems.length ? `\n⚠️ ${problems.join("\n⚠️ ")}` : ""));
     await mark(supabase, e, "[confirm_admin");
   }

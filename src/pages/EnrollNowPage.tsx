@@ -19,6 +19,7 @@ import { ArrowLeft, ArrowRight, CreditCard, LogIn, CheckCircle2, Loader2, Messag
 import SchedulePicker from "@/components/SchedulePicker";
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchPrivateAvailability } from "@/lib/privateAvailability";
 import { LEVEL_SELECT_OPTIONS, normalizeLevel, getLevelByKey } from "@/constants/levels";
@@ -653,6 +654,9 @@ const EnrollNowPage = () => {
     return `/enroll-now?${params.toString()}`;
   };
 
+  // Private only: the field she studies for, with keywords, to pick materials.
+  const [studyFocus, setStudyFocus] = useState<string>(() => draft.focus || "");
+
   // Save draft to localStorage as backup (in case URL params are lost e.g. social login)
   const saveDraft = () => {
     const draftData: Record<string, string> = {};
@@ -667,6 +671,7 @@ const EnrollNowPage = () => {
     if (selectedLevel) draftData.level = selectedLevel;
     if (selectedPackageId) draftData.packageId = selectedPackageId;
     if (phone.trim()) draftData.phone = phone.trim();
+    if (studyFocus.trim()) draftData.focus = studyFocus.trim();
     draftData.step = "4";
     localStorage.setItem("enroll_draft", JSON.stringify(draftData));
   };
@@ -742,6 +747,10 @@ const EnrollNowPage = () => {
           await supabase.from("enrollments").update(schedPrefs).eq("id", enrollmentId);
         }
         // Level sync to profile is handled by DB trigger on enrollments.level
+        // Saved on its own so it can never stop the schedule above being saved.
+        if (classType === "private" && studyFocus.trim()) {
+          await supabase.from("enrollments").update({ study_focus: studyFocus.trim() } as any).eq("id", enrollmentId);
+        }
       }
       track.initiateCheckout({ value: finalPrice ?? 0, currency });
       logLeadEvent({ source_type: "enroll", cta_label: "checkout", metadata: { value: finalPrice ?? 0, country: selectedCountry } });
@@ -886,6 +895,7 @@ const EnrollNowPage = () => {
       if (preferredDays.length > 0) schedFields.preferred_days = preferredDays;
       const time = chosenTime();
       if (time) schedFields.preferred_time = time;
+      if (classType === "private" && studyFocus.trim()) schedFields.study_focus = studyFocus.trim();
 
       const { data: existingRows } = await supabase
         .from("enrollments")
@@ -1169,6 +1179,26 @@ const EnrollNowPage = () => {
                     : "So we can reach you if needed, even if an email doesn't arrive."}
                 </p>
               </div>
+
+              {classType === "private" && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="enroll-focus">
+                    {isAr ? "بتتعلم الكورية لأي مجال؟ اكتب كلمات مفتاحية" : isId ? "Untuk bidang apa kamu belajar? Tulis kata kunci" : "What field are you studying for? Add keywords"}
+                  </Label>
+                  <Textarea
+                    id="enroll-focus"
+                    dir="auto"
+                    rows={2}
+                    maxLength={500}
+                    value={studyFocus}
+                    onChange={(e) => setStudyFocus(e.target.value)}
+                    placeholder={isAr ? "مثال: سفر، شغل، طب، تجميل، دراما، TOPIK" : isId ? "Contoh: travel, kerja, medis, kecantikan, drama, TOPIK" : "e.g. travel, work, medicine, beauty, K-drama, TOPIK"}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {isAr ? "عشان نجهز لك أنسب المواد." : isId ? "Supaya kami bisa menyiapkan materi yang paling cocok." : "So we can prepare the best materials for you."}
+                  </p>
+                </div>
+              )}
 
               {/* Timezone */}
               <div className="space-y-2">
