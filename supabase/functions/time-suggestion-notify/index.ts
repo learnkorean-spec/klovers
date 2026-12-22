@@ -14,6 +14,7 @@
 // a suggestion that already has it sends nothing, so a double press is safe.
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
+import { addSuggestionToCalendar, goesOnCalendar } from "../_shared/suggestionCalendar.ts";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
 import { buildNotice, noticeText, type Suggestion } from "../_shared/timeSuggestionNotice.ts";
 
@@ -41,8 +42,16 @@ Deno.serve(async (req) => {
   const { data: row, error } = await db.from("time_suggestions").select("*").eq("id", id).maybeSingle();
   if (error || !row) return json({ error: "suggestion not found" }, 404);
   if (row.status !== "confirmed" && row.status !== "declined") return json({ error: "not resolved yet" }, 409);
+  // Calendar first, so the message below carries the Meet link.
+  let calendarError: string | null = null;
+  if (goesOnCalendar(row) && !row.calendar_added_at) {
+    calendarError = await addSuggestionToCalendar(db, row);
+    if (calendarError) console.error("time-suggestion-notify calendar", id, calendarError);
+  }
+  const calendar = { meeting_url: row.meeting_url ?? null, calendar_added_at: row.calendar_added_at ?? null, calendarError };
+
   if (row.student_notified_at) {
-    return json({ ok: true, already: true, via: (row.student_notified_via ?? "").split(",").filter(Boolean) });
+    return json({ ok: true, already: true, via: (row.student_notified_via ?? "").split(",").filter(Boolean), ...calendar });
   }
 
   let seatCode: string | null = null;
@@ -100,5 +109,5 @@ Deno.serve(async (req) => {
       .eq("id", id);
   }
   if (errors.length) console.error("time-suggestion-notify", id, errors);
-  return json({ ok: via.length > 0, via, errors, text: noticeText(notice) });
+  return json({ ok: via.length > 0, via, errors, text: noticeText(notice), ...calendar });
 });

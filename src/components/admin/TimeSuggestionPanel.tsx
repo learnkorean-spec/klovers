@@ -13,6 +13,7 @@ type Row = {
   note: string | null; status: "pending" | "confirmed" | "declined"; created_at: string;
   hu_seat_id?: string | null;
   student_notified_at?: string | null; student_notified_via?: string | null;
+  meeting_url?: string | null; calendar_added_at?: string | null;
 };
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -123,6 +124,12 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       data = res.data;
     } catch (e) { console.error("time-suggestion-notify:", e); return null; }
     const via: string[] = data?.via ?? [];
+    if (one === row?.id && data?.calendar_added_at) {
+      setRow((r) => (r ? { ...r, meeting_url: data.meeting_url, calendar_added_at: data.calendar_added_at } : r));
+    }
+    if (data?.calendarError) {
+      toast({ title: "Not added to Google Calendar", description: "Use the Add to Google Calendar button.", variant: "destructive" });
+    }
     if (one === row?.id && via.length) {
       setRow((r) => (r ? { ...r, student_notified_at: new Date().toISOString(), student_notified_via: via.join(",") } : r));
     }
@@ -271,7 +278,14 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       ) : row.status === "confirmed" ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium text-primary">Confirmed</span>
-          <Button size="sm" variant="outline" asChild><a href={isGroup || row.source === "private_weekly" ? `${calendarHref}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY")}` : calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
+          {row.calendar_added_at ? (
+            <>
+              <span>In your Google Calendar</span>
+              {row.meeting_url && <Button size="sm" variant="outline" asChild><a href={row.meeting_url} target="_blank" rel="noreferrer">Google Meet</a></Button>}
+            </>
+          ) : (
+            <Button size="sm" variant="outline" asChild><a href={isGroup || row.source === "private_weekly" ? `${calendarHref}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY")}` : calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
+          )}
           <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
         </div>
       ) : (
