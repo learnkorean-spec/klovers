@@ -220,10 +220,11 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                   <div className="h-full rounded-full" style={{ width: `${Math.min(100, (s.taken / s.min_to_run) * 100)}%`, backgroundColor: accentColor }} />
                 </div>
                 <p className="mt-1 text-xs text-foreground/70">
+                  {/* No seat counts (Re, 22 Dec 2026): capacity is internal. */}
                   {s.status === "live"
-                    ? tr(`Group running, ${s.capacity - s.taken} seats left`, `المجموعة بدأت، متبقي ${s.capacity - s.taken} مقاعد`)
+                    ? tr("Group running, you can still join", "المجموعة بدأت، ويمكنك الانضمام")
                     : s.taken >= s.min_to_run
-                      ? tr(`Group is full enough to start, ${s.capacity - s.taken} seats left`, `اكتمل العدد للبدء، متبقي ${s.capacity - s.taken} مقاعد`)
+                      ? tr("Enough students to start", "اكتمل العدد للبدء")
                       : tr(`${s.taken} of ${s.min_to_run} students needed to start`, `${s.taken} من ${s.min_to_run} طلاب مطلوبين للبدء`)}
                 </p>
               </div>

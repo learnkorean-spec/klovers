@@ -384,7 +384,7 @@ const TrialConfirmPage = () => {
     // path through the database. The slot is ignored on a decline.
     const { data, error } = await (supabase.rpc as any)(
       "respond_trial_attendance",
-      { p_token: token, p_response: response, p_slot_id: response === "yes" ? chosenSlot : null },
+      { p_token: token, p_response: response, p_slot_id: response === "yes" && canChoose ? chosenSlot : null },
     ).maybeSingle();
 
     if (error) {
@@ -426,7 +426,11 @@ const TrialConfirmPage = () => {
 
   // The picker earns its space only when there is a real choice. One option is
   // not a choice, and showing a single locked radio would suggest otherwise.
-  const canChoose = options.length > 1 && !booking?.is_tba;
+  // Re, 22 Dec 2026: the student already chose her day when she booked, so this
+  // page confirms that one session only. No list of other days, and no seat
+  // counts (capacity is internal). Changing day stays possible from WhatsApp or
+  // the dashboard.
+  const canChoose = false;
 
   // The charcoal backdrop is the brand: the wordmark is yellow on dark wherever
   // it appears. The card on top of it uses the card token, so it follows the

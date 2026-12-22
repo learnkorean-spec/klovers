@@ -129,10 +129,8 @@ const FreeTrialPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [slots, isAr, isId],
   );
-  const spotsRemaining: number | null =
-    slotsLoading || pageSlotsOpen.length === 0
-      ? null
-      : pageSlotsOpen.reduce((sum, s) => sum + seatsLeft(s), 0);
+  // Re, 22 Dec 2026: seat counts are internal and are not shown to visitors.
+  const spotsRemaining: number | null = null;
   // Deadline = earliest open page-language slot date minus 1 day (booking cutoff).
   const daysToDeadline: number | null = (() => {
     const earliest = pageSlotsOpen[0]?.date;
