@@ -365,6 +365,8 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : "en-GB";
   const tz = getUserTimezone();
   const show = (at: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: tz }).format(at);
+  // A package that ended today has no time left to show.
+  const weekly = classes.map((cl) => ({ cl, at: nextClasses([cl], 1)[0] })).filter((x) => x.at);
   // Dates taught or planned by the teacher; else worked out from the weekly times.
   const upcoming = sessions.length > 0
     ? sessions.map((s) => ({
@@ -474,11 +476,11 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {classes.length === 0 ? (
+              {weekly.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{c.noWeekly}</p>
               ) : (
                 <ul className="space-y-1.5">
-                  {classes.map((cl) => ({ cl, at: nextClasses([cl], 1)[0] })).filter((x) => x.at).map(({ cl, at }) => (
+                  {weekly.map(({ cl, at }) => (
                     <li key={cl.id} className="text-sm text-foreground">
                       <span className="font-medium">{show(at, { weekday: "long" })}</span>{" "}
                       <span className="tabular-nums">{show(at, { hour: "numeric", minute: "2-digit" })}</span>{" "}

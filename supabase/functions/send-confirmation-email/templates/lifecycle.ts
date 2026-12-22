@@ -484,7 +484,7 @@ export function buildPaymentConfirmedEmail(p: EmailPayload) {
           : "Your class times and class link are on your dashboard. We also send them on Telegram once your account is connected."}</p>
         <div style="margin: 24px 0; text-align: center;">${dash}</div>
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "احتفظ بهذا البريد كإيصال للدفع." : "Save this email as your payment receipt."}</p>
-      `, isAr),
+      `, isAr, ((p as { course_language?: string }).course_language ?? "korean") === "korean" ? undefined : "Language Academy"),
     };
   }
 
