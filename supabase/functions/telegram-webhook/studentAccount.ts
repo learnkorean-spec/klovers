@@ -58,8 +58,8 @@ export async function askForEmailIfNoAccount(
     .select("user_id").eq("id", teacherStudentId).maybeSingle();
   if (!student || student.user_id) return;
   await send(botToken, chatId,
-    "باقي خطوة واحدة 🌸\n" +
-    "اكتبي إيميلك هنا في رسالة، وهعملك حساب على موقع Klovers وأبعتلك لينك تدخلي منه على طول.");
+    "بقيت خطوة واحدة 🌸\n" +
+    "اكتب بريدك الإلكتروني هنا في رسالة، وسأنشئ لك حساباً على موقع Klovers وأرسل لك رابط الدخول.");
 }
 
 /** /login in a private chat. Returns true when handled. */
@@ -75,15 +75,15 @@ export async function handleLogin(
     userId = data?.user_id ?? null;
   }
   if (!userId) {
-    await send(botToken, chatId, "مفيش حساب مرتبط بالشات ده لسه 🙏 ابعتي إيميلك هنا وهعملك حساب.");
+    await send(botToken, chatId, "لا يوجد حساب مرتبط بهذه المحادثة بعد 🙏 أرسل بريدك الإلكتروني هنا وسأنشئ لك حساباً.");
     return true;
   }
   const { data: prof } = await supabase.from("profiles")
     .select("email").eq("user_id", userId).maybeSingle();
   const url = prof?.email ? await signInLink(supabase, prof.email) : null;
   await send(botToken, chatId, url
-    ? `ده لينك دخولك على Klovers 👇\n${url}\nاللينك يشتغل مرة واحدة ولفترة قصيرة، ولو انتهى اكتبي /login تاني.`
-    : "مقدرتش أعمل لينك دخول دلوقتي 🙏 ريهام هتتواصل معاكي.");
+    ? `هذا رابط دخولك إلى Klovers 👇\n${url}\nيعمل الرابط مرة واحدة ولمدة قصيرة، وإن انتهى اكتب /login مرة أخرى.`
+    : "تعذر إنشاء رابط الدخول الآن 🙏 ستتواصل معك ريهام.");
   return true;
 }
 
@@ -94,6 +94,8 @@ export async function handleLogin(
 export async function handleStudentAccountEmail(
   supabase: Db, botToken: string, adminChatId: string, send: Send,
   chatId: number, from: From, text: string,
+  /** Runs once her account exists: group, bundle. Never fails the account. */
+  afterAccount?: (teacherStudentId: string) => Promise<void>,
 ): Promise<boolean> {
   const email = text.trim().toLowerCase();
   if (!EMAIL_RE.test(email) || !from?.id) return false;
@@ -110,7 +112,7 @@ export async function handleStudentAccountEmail(
     .select("user_id").ilike("email", email).limit(1);
   if (existing?.[0]) {
     await send(botToken, chatId,
-      "الإيميل ده عليه حساب قديم على Klovers 🙏 ريهام هتتواصل معاكي علشان تربطه بأمان.");
+      "هذا البريد عليه حساب سابق في Klovers 🙏 ستتواصل معك ريهام لربطه بأمان.");
     await send(botToken, adminChatId,
       `⚠️ ${student.full_name}${handle} بعتت الإيميل ${email} وعليه حساب موجود. ` +
       `ما ربطتش ولا بعتّ لينك دخول. اربطيه بنفسك لو هو حسابها.`);
@@ -127,8 +129,8 @@ export async function handleStudentAccountEmail(
     const taken = /already|registered|exists/i.test(error?.message ?? "");
     console.error("student account createUser failed", error?.message);
     await send(botToken, chatId, taken
-      ? "الإيميل ده عليه حساب قديم على Klovers 🙏 ريهام هتتواصل معاكي علشان تربطه بأمان."
-      : "حصلت مشكلة وأنا بعمل الحساب 🙏 جربي تبعتي الإيميل تاني بعد شوية.");
+      ? "هذا البريد عليه حساب سابق في Klovers 🙏 ستتواصل معك ريهام لربطه بأمان."
+      : "حدثت مشكلة أثناء إنشاء الحساب 🙏 حاول إرسال البريد مرة أخرى بعد قليل.");
     await send(botToken, adminChatId,
       `⚠️ فشل عمل حساب لـ ${student.full_name}${handle} بالإيميل ${email}: ${error?.message ?? "no user returned"}`);
     return true;
@@ -143,11 +145,18 @@ export async function handleStudentAccountEmail(
 
   const url = await signInLink(supabase, email);
   await send(botToken, chatId,
-    `تمام يا ${student.full_name} ✅ عملتلك حساب على Klovers بالإيميل ${email}.\n` +
+    `تم يا ${student.full_name} ✅ أنشأت لك حساباً في Klovers بالبريد ${email}.\n` +
     (url
-      ? `ادخلي من اللينك ده 👇\n${url}\nاللينك يشتغل مرة واحدة ولفترة قصيرة، ولو انتهى اكتبي /login وهبعتلك لينك جديد.`
-      : "اكتبي /login وهبعتلك لينك الدخول."));
+      ? `ادخل من هذا الرابط 👇\n${url}\nيعمل الرابط مرة واحدة ولمدة قصيرة، وإن انتهى اكتب /login وسأرسل لك رابطاً جديداً.`
+      : "اكتب /login وسأرسل لك رابط الدخول."));
   await send(botToken, adminChatId,
     `🆕 ${student.full_name}${handle} اتعمل لها حساب على الموقع بالإيميل ${email} من تيليجرام.`);
+  if (afterAccount && !tie) {
+    try {
+      await afterAccount(student.id);
+    } catch (e) {
+      console.error("after-account steps failed", e);
+    }
+  }
   return true;
 }

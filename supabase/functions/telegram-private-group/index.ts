@@ -24,6 +24,7 @@
 //   { action: "pool" }   how many free groups are ready
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
+import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
 import { getTelegramConfig, refreshChat, sendText, tg } from "../_shared/telegram.ts";
 
 const corsHeaders = {
@@ -84,6 +85,17 @@ Deno.serve(async (req) => {
     return json({ free: free.length });
   }
 
+  // Re added a bundle: tell a student who is already on the bot (first bundle only).
+  if (body.action === "bundle") {
+    const id = body.teacher_student_id ?? "";
+    if (!UUID.test(id)) return json({ error: "teacher_student_id is required" }, 400);
+    const status = await sendBundleNotice(supabase, async (chat, text) => {
+      const r = await sendText(cfg.bot_token, chat, text);
+      if (!r.ok) throw new Error("send failed");
+    }, id);
+    return json({ status });
+  }
+
   if (body.action !== "assign") return json({ error: "Unknown action" }, 400);
   const studentId = body.teacher_student_id ?? "";
   if (!UUID.test(studentId)) return json({ error: "teacher_student_id is required" }, 400);
@@ -124,7 +136,7 @@ Deno.serve(async (req) => {
     }
     if (!renamed) {
       await sendText(cfg.bot_token, cfg.admin_chat_id,
-        `⚠️ ${student.full_name} دفعت لكن مفيش جروب FREE جاهز. اعملي جروب جديد اسمه FREE وضيفي البوت أدمن (Change group info + Invite users via link)، وبعدها اضغطي زر Telegram group على كارتها.`);
+        `⚠️ ${student.full_name} محتاج جروب ومفيش جروب FREE جاهز. اعملي جروب جديد اسمه FREE وضيفي البوت أدمن (Change group info + Invite users via link)، وبعدها اضغطي زر Telegram group على كارتها.`);
       return json({ status: "no_free_group" }, 409);
     }
   }
@@ -140,9 +152,9 @@ Deno.serve(async (req) => {
   const inviteLink = link.result.invite_link;
 
   const text =
-    `أهلا ${student.full_name.trim().split(/\s+/)[0]} 🌸\n` +
-    `ده جروب حصصك على تيليجرام. ادخلي منه:\n${inviteLink}\n` +
-    `اللينك يشتغل مرة واحدة بس، فمتبعتيهوش لحد.`;
+    `أهلاً ${student.full_name.trim().split(/\s+/)[0]} 🌸\n` +
+    `هذا جروب حصصك على تيليجرام. ادخل من هنا:\n${inviteLink}\n` +
+    `الرابط يعمل مرة واحدة فقط، فلا ترسله لأحد.`;
 
   let sentVia: "telegram" | "manual" = "manual";
   if (privateChat) {

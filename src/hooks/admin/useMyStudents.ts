@@ -8,7 +8,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { TIMEZONE } from "@/constants/scheduling";
-import { assignTelegramGroup, reportAssignResult } from "@/hooks/admin/useTelegramGroup";
+import { assignTelegramGroup, sendFirstBundle, reportAssignResult } from "@/hooks/admin/useTelegramGroup";
 import {
   localDateKey,
   type BundleBalance,
@@ -529,6 +529,7 @@ export function useAddBundle() {
     onSuccess: (input) => {
       invalidateCredits(qc);
       if ((input as { paid_on?: string | null } | undefined)?.paid_on) giveGroupOnPayment(input.student_id);
+      else void sendFirstBundle(input.student_id).catch(() => { /* the bundle is saved either way */ });
     },
   });
 }

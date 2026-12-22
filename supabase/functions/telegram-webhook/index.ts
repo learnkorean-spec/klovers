@@ -90,6 +90,7 @@ import { refreshChat, tg } from "../_shared/telegram.ts";
 import { handleHuSeatStart, huSeatLabel } from "./huSeatStart.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
+import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
 import { askForEmailIfNoAccount, handleLogin, handleStudentAccountEmail } from "./studentAccount.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -233,6 +234,31 @@ async function handleGroupAttendanceTap(
     yes
       ? `📋 أفاد ${name || "طالب"} بحضور حصة المجموعة يوم ${dateLabel} (عبر تيليجرام). يُرجى التأكيد في اللوحة`
       : `⚠️ أفاد ${name || "طالب"} بعدم حضور حصة المجموعة يوم ${dateLabel} (عبر تيليجرام). يُرجى المراجعة`);
+}
+
+/**
+ * Everything after a new private student's account exists, with no button from
+ * Re: her own group from the FREE pool (telegram-private-group sends the invite
+ * and tells Re), then her bundle and how to pay it.
+ */
+async function onboardPrivateStudent(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  cfg: { bot_token: string; admin_chat_id: string },
+  studentId: string,
+): Promise<void> {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/telegram-private-group`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${SERVICE_ROLE_KEY}` },
+    body: JSON.stringify({ action: "assign", teacher_student_id: studentId, auto: true }),
+  });
+  if (!res.ok) console.error("group assign after account failed", res.status, await res.text());
+
+  const notice = await sendBundleNotice(supabase, (chat, text) => sendMessage(cfg.bot_token, chat, text), studentId);
+  if (notice === "no_bundle") {
+    await sendMessage(cfg.bot_token, cfg.admin_chat_id,
+      "📦 الطالب الجديد ليس له باقة بعد. أضف الباقة من My students وستُرسل له تلقائياً.");
+  }
 }
 
 Deno.serve(async (req) => {
@@ -823,7 +849,8 @@ We'll send your trial class link here before it starts, and you can write to us 
     if (await handleLogin(supabase, cfg.bot_token, sendMessage, chatId, from, text)) {
       return new Response("ok");
     }
-    if (await handleStudentAccountEmail(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, text)) {
+    if (await handleStudentAccountEmail(supabase, cfg.bot_token, cfg.admin_chat_id, sendMessage, chatId, from, text,
+      (studentId) => onboardPrivateStudent(supabase, cfg, studentId))) {
       return new Response("ok");
     }
 

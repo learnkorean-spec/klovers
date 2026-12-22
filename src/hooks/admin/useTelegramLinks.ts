@@ -42,12 +42,11 @@ const COURSE_AR: Record<string, string> = {
 
 /** The welcome message Re pastes to a new student: course, bot link, next steps. */
 export const telegramInviteMessage = (name: string, subject: string, url: string) =>
-  `أهلا ${name} 🌸\n` +
-  `أنا ريهام من Klovers، سعيدة إنك قررتي تبدأي معانا ${COURSE_AR[subject] ?? "الكورس"}.\n\n` +
-  `علشان نبدأ، اضغطي على اللينك ده وبعدها اضغطي Start على تيليجرام:\n${url}\n\n` +
-  `من خلاله هتوصلك مواعيد الحصص ولينك الحصة والتذكير قبل كل حصة.\n` +
-  `بعد ما تضغطي Start هبعتلك تفاصيل الموعد والدفع هناك.\n\n` +
-  `لو احتجتي أي حاجة ابعتيلي في أي وقت.`;
+  `أهلاً ${name} 🌸\n` +
+  `أنا ريهام من Klovers، وسعيدة بانضمامك إلى ${COURSE_AR[subject] ?? "الكورس"}.\n\n` +
+  `للبدء اضغط على هذا الرابط ثم اضغط Start في تيليجرام:\n${url}\n\n` +
+  `ثم اكتب بريدك الإلكتروني، وسيُنشأ حسابك ويصلك رابط الدخول وجروب الحصص وتفاصيل الباقة.\n\n` +
+  `وإن احتجت أي شيء فراسلني في أي وقت.`;
 
 /** All link rows, indexed for O(1) lookup per student card. */
 export function useTelegramLinks() {

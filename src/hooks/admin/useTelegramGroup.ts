@@ -83,3 +83,10 @@ export function useAssignTelegramGroup() {
     },
   });
 }
+
+/** Sends a new student her first bundle on Telegram. Silent: the bundle is already saved. */
+export async function sendFirstBundle(teacherStudentId: string): Promise<void> {
+  await supabase.functions.invoke("telegram-private-group", {
+    body: { action: "bundle", teacher_student_id: teacherStudentId },
+  });
+}
