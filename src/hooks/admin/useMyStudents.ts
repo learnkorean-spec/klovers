@@ -8,6 +8,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { TIMEZONE } from "@/constants/scheduling";
+import { assignTelegramGroup, reportAssignResult } from "@/hooks/admin/useTelegramGroup";
 import {
   localDateKey,
   type BundleBalance,
@@ -495,6 +496,18 @@ export interface BundleInput {
  * it is reviewed by definition. Only the migration's one-time historical
  * backfill is allowed to leave this null.
  */
+/**
+ * A paid bundle gives the student her own Telegram group from Re's pool of
+ * empty ones. Fire and forget: the payment is already saved, and the function
+ * does nothing for a student who already has a group (auto), so editing a paid
+ * bundle again is harmless. A failure is said in a toast, never thrown.
+ */
+function giveGroupOnPayment(studentId: string) {
+  void assignTelegramGroup(studentId, true)
+    .then(r => reportAssignResult(r, "the student", true))
+    .catch(() => { /* the payment must not look failed because Telegram was unreachable */ });
+}
+
 export function useAddBundle() {
   const qc = useQueryClient();
   return useMutation({
@@ -511,8 +524,12 @@ export function useAddBundle() {
         coverage_start_confirmed_at: new Date().toISOString(),
       });
       if (error) throw error;
+      return input;
     },
-    onSuccess: () => invalidateCredits(qc),
+    onSuccess: (input) => {
+      invalidateCredits(qc);
+      if ((input as { paid_on?: string | null } | undefined)?.paid_on) giveGroupOnPayment(input.student_id);
+    },
   });
 }
 
@@ -541,8 +558,17 @@ export function useUpdateBundle() {
     }) => {
       const { error } = await supabase.from("student_bundles").update(input).eq("id", id);
       if (error) throw error;
+      // Only a bundle that now carries a payment date can start the group.
+      if ((input as { paid_on?: string | null }).paid_on && input.status !== "cancelled") {
+        const { data } = await supabase.from("student_bundles").select("student_id").eq("id", id).maybeSingle();
+        return data?.student_id as string | undefined;
+      }
+      return undefined;
     },
-    onSuccess: () => invalidateCredits(qc),
+    onSuccess: (studentId) => {
+      invalidateCredits(qc);
+      if (studentId) giveGroupOnPayment(studentId);
+    },
   });
 }
 

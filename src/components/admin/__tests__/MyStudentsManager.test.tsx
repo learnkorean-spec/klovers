@@ -119,7 +119,14 @@ vi.mock("@/hooks/admin/useMyStudents", () => ({
 // Real module touches the Supabase client at import time (createClient(...)),
 // which throws in this env with no VITE_SUPABASE_URL set. Mocked like every
 // other data hook above so importing it never reaches that line.
+vi.mock("@/hooks/admin/useTelegramGroup", () => ({
+  assignTelegramGroup: vi.fn().mockResolvedValue({ status: "already" }),
+  reportAssignResult: vi.fn(),
+  useAssignTelegramGroup: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
 vi.mock("@/hooks/admin/useTelegramLinks", () => ({
+  telegramInviteMessage: (name: string, subject: string, url: string) => `invite ${name} ${subject} ${url}`,
   TELEGRAM_BOT_USERNAME: "learnkoreanwithkloversbot",
   telegramStartUrl: (code: string) => `https://t.me/learnkoreanwithkloversbot?start=${code}`,
   useTelegramLinks: () => ({ data: { byStudent: new Map(), byUser: new Map() } }),

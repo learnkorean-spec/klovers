@@ -60,6 +60,7 @@ import {
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
+import { TelegramGroupButton } from "@/components/admin/TelegramGroupButton";
 import { telegramInviteMessage, telegramStartUrl, useTelegramLinkCode } from "@/hooks/admin/useTelegramLinks";
 import { useTelegramLinks } from "@/hooks/admin/useTelegramLinks";
 
@@ -1939,6 +1940,9 @@ const MyStudentsManager = () => {
                     link={telegramLinks?.byStudent.get(student.id)}
                     studentName={student.full_name}
                   />
+                </span>
+                <span className="mr-1">
+                  <TelegramGroupButton studentId={student.id} studentName={student.full_name} />
                 </span>
                 {student.meeting_url && student.status === "active" && (
                   <Button asChild size="sm" variant="outline" className="h-8">

@@ -50,6 +50,9 @@ verify_jwt = false
 [functions.telegram-trial-invite]
 verify_jwt = false
 
+[functions.telegram-private-group]
+verify_jwt = false
+
 [functions.submit-lead]
 verify_jwt = false
 

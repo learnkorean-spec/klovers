@@ -1,0 +1,167 @@
+// Admin-only. Gives a private (My students) student her own Telegram group.
+//
+// Telegram bots cannot create groups. So Re makes a few empty ones by hand,
+// titled "FREE 1", "FREE 2" ... and adds the bot as an administrator with
+// "Change group info" and "Invite users via link". When a student pays (or Re
+// presses the button on her card) this function:
+//
+//   1. takes the first free group (bot is admin, title starts with FREE),
+//   2. renames it after the student ("Mervat Korean"),
+//   3. makes a single-use invite link,
+//   4. sends the link to the student's PRIVATE Telegram chat if she pressed
+//      Start on her personal link, otherwise hands it back for Re to send,
+//   5. tells Re, and says how many free groups are left.
+//
+// No table of its own: a group is "assigned" once its title is the student's
+// title, which is also what stops a second payment taking a second group.
+// A student who already has a group chat linked (telegram_links.chat_id < 0)
+// is left alone.
+//
+//   { action: "assign", teacher_student_id, auto?: boolean }
+//        auto = called by the payment flow: never re-sends a link to a student
+//        who already has her group. Without it (the card button) a fresh link
+//        is made and sent.
+//   { action: "pool" }   how many free groups are ready
+
+import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
+import { getTelegramConfig, refreshChat, sendText, tg } from "../_shared/telegram.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SUBJECT_EN: Record<string, string> = { korean: "Korean", english: "English", hungarian: "Hungarian" };
+const FREE_TITLE = /^\s*free\b/i;
+
+// deno-lint-ignore no-explicit-any
+type Db = any;
+
+/** Groups that are free right now, checked against Telegram. */
+async function freeGroups(supabase: Db, token: string): Promise<Array<{ chat_id: number; title: string }>> {
+  const { data: rows } = await supabase.from("telegram_chats")
+    .select("chat_id, title").ilike("title", "free%").lt("chat_id", 0);
+  const out: Array<{ chat_id: number; title: string }> = [];
+  for (const r of rows ?? []) {
+    const fresh = await refreshChat(supabase, token, Number(r.chat_id));
+    if (!fresh || !FREE_TITLE.test(fresh.title ?? "")) continue;
+    if (!(fresh.bot_status === "administrator" || fresh.bot_status === "creator") || !fresh.can_invite) continue;
+    out.push({ chat_id: Number(r.chat_id), title: fresh.title ?? "" });
+  }
+  out.sort((a, b) => a.title.localeCompare(b.title, "en", { numeric: true }));
+  return out;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  const auth = await authorizeRequest(req, "admin-or-service");
+  if (!auth.ok) return authorizationError(auth, corsHeaders);
+  const supabase = auth.serviceClient;
+
+  let body: { action?: string; teacher_student_id?: string; auto?: boolean };
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "Invalid JSON" }, 400);
+  }
+
+  let cfg;
+  try {
+    cfg = await getTelegramConfig(supabase);
+  } catch (e) {
+    console.error(e);
+    return json({ error: "Telegram is not configured" }, 500);
+  }
+
+  if (body.action === "pool") {
+    const free = await freeGroups(supabase, cfg.bot_token);
+    return json({ free: free.length });
+  }
+
+  if (body.action !== "assign") return json({ error: "Unknown action" }, 400);
+  const studentId = body.teacher_student_id ?? "";
+  if (!UUID.test(studentId)) return json({ error: "teacher_student_id is required" }, 400);
+
+  const { data: student } = await supabase.from("teacher_students")
+    .select("id, full_name, subject, status").eq("id", studentId).maybeSingle();
+  if (!student) return json({ error: "Student not found" }, 404);
+
+  const { data: links } = await supabase.from("telegram_links")
+    .select("chat_id").eq("teacher_student_id", studentId);
+  const chats = (links ?? []).map((l: { chat_id: number | null }) => l.chat_id).filter((c: number | null) => c != null) as number[];
+  if (chats.some((c) => Number(c) < 0)) {
+    return json({ status: "has_group", detail: "Her Telegram is already linked to a group chat." });
+  }
+  const privateChat = chats.find((c) => Number(c) > 0) ?? null;
+
+  const title = `${student.full_name.trim()} ${SUBJECT_EN[student.subject] ?? ""}`.trim().slice(0, 120);
+
+  // Already given a group (title matches)? Paid-and-edited again must not
+  // take a second one, or message her twice.
+  const { data: mine } = await supabase.from("telegram_chats")
+    .select("chat_id, title").eq("title", title).lt("chat_id", 0).limit(1);
+  let chatId: number | null = mine?.[0] ? Number(mine[0].chat_id) : null;
+  let reused = chatId !== null;
+  if (reused && body.auto) return json({ status: "already", group: title });
+
+  if (chatId === null) {
+    const free = await freeGroups(supabase, cfg.bot_token);
+    let renamed = false;
+    for (const g of free) {
+      const r = await tg(cfg.bot_token, "setChatTitle", { chat_id: g.chat_id, title });
+      if (r.ok) {
+        await supabase.from("telegram_chats").update({ title, updated_at: new Date().toISOString() }).eq("chat_id", g.chat_id);
+        chatId = g.chat_id;
+        renamed = true;
+        break;
+      }
+    }
+    if (!renamed) {
+      await sendText(cfg.bot_token, cfg.admin_chat_id,
+        `⚠️ ${student.full_name} دفعت لكن مفيش جروب FREE جاهز. اعملي جروب جديد اسمه FREE وضيفي البوت أدمن (Change group info + Invite users via link)، وبعدها اضغطي زر Telegram group على كارتها.`);
+      return json({ status: "no_free_group" }, 409);
+    }
+  }
+
+  const link = await tg<{ invite_link: string }>(cfg.bot_token, "createChatInviteLink", {
+    chat_id: chatId,
+    name: `Student: ${student.full_name}`.slice(0, 32),
+    member_limit: 1,
+  });
+  if (!link.ok) {
+    return json({ status: "cannot_invite", detail: link.description, group: title }, 409);
+  }
+  const inviteLink = link.result.invite_link;
+
+  const text =
+    `أهلا ${student.full_name.trim().split(/\s+/)[0]} 🌸\n` +
+    `ده جروب حصصك على تيليجرام. ادخلي منه:\n${inviteLink}\n` +
+    `اللينك يشتغل مرة واحدة بس، فمتبعتيهوش لحد.`;
+
+  let sentVia: "telegram" | "manual" = "manual";
+  if (privateChat) {
+    const sent = await sendText(cfg.bot_token, Number(privateChat), text);
+    if (sent.ok) sentVia = "telegram";
+  }
+
+  const free = await freeGroups(supabase, cfg.bot_token);
+  await sendText(cfg.bot_token, cfg.admin_chat_id,
+    `👥 جروب "${title}" ${reused ? "(لينك جديد)" : "اتخصص"} لـ ${student.full_name}. ` +
+    (sentVia === "telegram" ? "اللينك اتبعت لها على تيليجرام." : "هي مش مربوطة بشات خاص، فانسخي اللينك وابعتيه لها بنفسك.") +
+    `\nجروبات FREE المتبقية: ${free.length}` + (free.length <= 2 ? " ⚠️ قاربت تخلص، اعملي جروبات جديدة." : ""));
+
+  return json({
+    status: reused ? "relinked" : "assigned",
+    group: title,
+    invite_link: inviteLink,
+    sent_via: sentVia,
+    message: text,
+    free_left: free.length,
+  });
+});
