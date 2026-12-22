@@ -43,7 +43,7 @@ export interface PayLaterEnrollment {
 }
 
 export const ENROLLMENT_COLUMNS =
-  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus, package_id, created_at";
+  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus, package_id, created_at, level, payment_method";
 
 /** "Sunday 22:30, Thursday 22:00" -> one Arabic line per day, Sunday first. */
 export function dayLines(preferredTime: string | null, preferredDay: string | null): string[] {
@@ -56,6 +56,20 @@ export function dayLines(preferredTime: string | null, preferredDay: string | nu
   }
   return picks.sort((a, b) => WEEK.indexOf(a.day) - WEEK.indexOf(b.day))
     .map((p) => `• ${DAY_AR[p.day]} الساعة ${p.time}`);
+}
+
+/** Booked with "Pay later" before a card payment: where she pays by card. */
+export const cardLink = (notes: string | null | undefined): string | null =>
+  notes?.match(/\[card_link (https:\/\/kloversegy\.com\/[^\]\s]+)\]/)?.[1] ?? null;
+
+/** How to pay, in her message: the card page, or InstaPay and the receipt page. */
+export function payLines(e: Pick<PayLaterEnrollment, "id" | "currency" | "admin_notes">): string[] {
+  const card = cardLink(e.admin_notes);
+  if (card) return ["ادفع بالكارت من هنا:", card];
+  return [
+    ...(e.currency === "EGP" ? ["طريقة الدفع:", "• إنستا باي: 01126762062"] : []),
+    `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
+  ];
 }
 
 /**
@@ -81,7 +95,7 @@ export type Quote = ReturnType<typeof extraDaysQuote>;
 
 /** Puts the extra days on an unpaid EGP private enrollment, and returns the breakdown. */
 export async function applyExtraDays(supabase: Db, e: PayLaterEnrollment): Promise<Quote | null> {
-  if (e.plan_type !== "private" || e.currency !== "EGP") return null;
+  if (e.plan_type !== "private" || e.currency !== "EGP" || cardLink(e.admin_notes)) return null;
   const { data: price } = await supabase.from("egp_prices")
     .select("amount_egp").eq("plan_type", "private").eq("duration", e.duration).maybeSingle();
   if (!price) return null;
@@ -123,10 +137,7 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
     days.length ? `\n🗓 المواعيد التي اخترتها${zone}:\n${days.join("\n")}` : "",
     "",
     "سيؤكد المعلّم المواعيد هنا.",
-    ...(e.currency === "EGP"
-      ? ["طريقة الدفع:", "• إنستا باي: 01126762062"]
-      : []),
-    `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
+    ...payLines(e),
   ].join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
@@ -319,8 +330,8 @@ function wallClock(at: Date, timeZone: string) {
   };
 }
 
-/** Her weekly picks ("Sunday 22:30, ...", in her time zone) as Kuala Lumpur weekday + time. */
-export function weeklySlots(preferredTime: string | null, timeZone: string | null, now = new Date()) {
+/** Her weekly picks ("Sunday 22:30, ...", in her time zone) as weekday + time in Kuala Lumpur (or \`target\`). */
+export function weeklySlots(preferredTime: string | null, timeZone: string | null, now = new Date(), target = KL) {
   const zone = timeZone || "Africa/Cairo";
   return [...(preferredTime ?? "").matchAll(/([A-Za-z]+)\s+(\d{1,2}):(\d{2})/g)].flatMap((m) => {
     const day = WEEK.indexOf(m[1].toLowerCase());
@@ -329,7 +340,7 @@ export function weeklySlots(preferredTime: string | null, timeZone: string | nul
     local.setUTCDate(local.getUTCDate() + ((day - local.getUTCDay() + 7) % 7));
     local.setUTCHours(+m[2], +m[3], 0, 0);
     const offset = wallClock(local, zone).asUtc - local.getTime();
-    const kl = wallClock(new Date(local.getTime() - offset), KL);
+    const kl = wallClock(new Date(local.getTime() - offset), target);
     return [{ weekday: kl.weekday, start_time: kl.time }];
   });
 }

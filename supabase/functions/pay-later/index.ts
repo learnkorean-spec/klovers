@@ -9,6 +9,7 @@ import {
   alertReceipt, applyExtraDays, ENROLLMENT_COLUMNS, runConfirmed, runPayLater, telegramConnectUrl,
 } from "../_shared/payLater.ts";
 import { runGroupConfirmed, runGroupPayLater } from "../_shared/groupPayLater.ts";
+import { cardBooking } from "../_shared/cardPayLater.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,8 +31,9 @@ Deno.serve(async (req) => {
 
   let id = "";
   let action = "";
+  let body: Record<string, unknown> = {};
   try {
-    const body = await req.json();
+    body = await req.json();
     id = String(body.enrollment_id ?? "");
     action = String(body.action ?? "");
   } catch {
@@ -45,10 +47,22 @@ Deno.serve(async (req) => {
       return json({ error: "Could not complete" }, 500);
     }
   }
+  // A card payer has no enrollment yet: keep her booking as an unpaid one first.
+  if (action === "card") {
+    try {
+      const made = await cardBooking(supabase, auth.user!.id, body);
+      if (!made) return json({ error: "Booking details are incomplete" }, 400);
+      id = made;
+      action = "";
+    } catch (err) {
+      console.error("card booking failed", err);
+      return json({ error: "Could not complete" }, 500);
+    }
+  }
   if (!UUID.test(id)) return json({ error: "enrollment_id is required" }, 400);
 
   const { data: e } = await supabase.from("enrollments")
-    .select(`${ENROLLMENT_COLUMNS}, level`).eq("id", id).is("deleted_at", null).maybeSingle();
+    .select(ENROLLMENT_COLUMNS).eq("id", id).is("deleted_at", null).maybeSingle();
   const env = { url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")! };
 
   if (e && action === "confirmed") {
@@ -81,7 +95,7 @@ Deno.serve(async (req) => {
 
   try {
     // The pay page asks for the total, with any extra weekly days on it.
-    if (action === "quote") return json({ quote: await applyExtraDays(supabase, e) });
+    if (e.payment_method !== "card" && action === "quote") return json({ quote: await applyExtraDays(supabase, e) });
     if (e.plan_type === "group") return json(await runGroupPayLater(supabase, e, env));
     return json(await runPayLater(supabase, e, env));
   } catch (err) {

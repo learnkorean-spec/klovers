@@ -22,6 +22,11 @@ describe("group pay later", () => {
   it("says how many are still missing", () => {
     expect(groupWaitingText("Sara", "الهانغل", 2)).toContain("طالبين");
   });
+  it("sends a card payer to the card page, not InstaPay", () => {
+    const text = groupPayText("Sara", { ...e, admin_notes: "[card_link https://kloversegy.com/enroll-now?step=4]" }, "x", null);
+    expect(text).toContain("https://kloversegy.com/enroll-now?step=4");
+    expect(text).not.toContain("01126762062");
+  });
   it("leaves older paid group bookings alone", async () => {
     const result = await runGroupConfirmed({}, { ...e, created_at: "2026-11-14" }, { url: "", serviceKey: "" });
     expect(result.status).toBe("skipped");

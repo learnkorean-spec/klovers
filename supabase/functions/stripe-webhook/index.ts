@@ -2,6 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { ENROLLMENT_COLUMNS, runConfirmed } from "../_shared/payLater.ts";
+import { runGroupConfirmed } from "../_shared/groupPayLater.ts";
+import { replaceCardBooking } from "../_shared/cardPayLater.ts";
 
 const ALLOWED_ORIGINS = [
   "https://kloversegy.com",
@@ -441,6 +443,24 @@ serve(async (req) => {
             type: "unassigned_paid_student",
             related_user_id: userId,
           });
+        }
+      }
+
+      // Booked with "Pay later" first: the paid enrollment replaces that one.
+      if (newEnrollment?.id) {
+        try {
+          await replaceCardBooking(supabaseAdmin, userId, plan.classType, newEnrollment.id);
+          if (plan.classType === "group") {
+            const { data: paid } = await supabaseAdmin.from("enrollments")
+              .select(ENROLLMENT_COLUMNS).eq("id", newEnrollment.id).single();
+            if (paid) {
+              await runGroupConfirmed(supabaseAdmin, paid, {
+                url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+              });
+            }
+          }
+        } catch (err) {
+          console.error("follow-up after card payment failed", err);
         }
       }
 

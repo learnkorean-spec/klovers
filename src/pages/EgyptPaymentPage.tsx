@@ -394,7 +394,7 @@ const EgyptPaymentPage = () => {
       let data: any = null;
       const { data: direct, error: directErr } = await supabase
         .from("enrollments")
-        .select("id, plan_type, duration, amount, currency, approval_status, payment_status, due_at, classes_included, receipt_url, payment_method, payment_date")
+        .select("id, plan_type, duration, amount, currency, approval_status, payment_status, due_at, classes_included, receipt_url, payment_method, payment_date, admin_notes")
         .eq("id", enrollmentId!)
         .maybeSingle();
 
@@ -410,6 +410,12 @@ const EgyptPaymentPage = () => {
       if (!data) {
         toast({ title: t("payment.enrollmentNotFound"), description: `ID: ${enrollmentId}`, variant: "destructive" });
         navigate("/dashboard");
+        return;
+      }
+      // Booked to pay by card: she pays on the card step, not by InstaPay.
+      const cardPath = (data as any).admin_notes?.match(/\[card_link https:\/\/kloversegy\.com(\/enroll-now\?[^\]\s]*)\]/)?.[1];
+      if (cardPath && data.approval_status === "PENDING_PAYMENT") {
+        navigate(cardPath, { replace: true });
         return;
       }
       setEnrollment(data as any);

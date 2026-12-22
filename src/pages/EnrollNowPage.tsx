@@ -1,3 +1,4 @@
+import PayLaterCard from "@/components/PayLaterCard";
 import SuggestTime from "@/components/SuggestTime";
 import { useState, useMemo, useEffect, useRef } from "react";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
@@ -1606,6 +1607,25 @@ const EnrollNowPage = () => {
                   </>
                 )}
               </Button>
+
+              {payByCard && userId && duration && finalPrice !== null && selectedLevel && preferredDays.length > 0 && phoneIsValid && (
+                <PayLaterCard
+                  isGroup={classType === "group"}
+                  booking={() => ({
+                    plan_type: classType,
+                    duration,
+                    amount: finalPrice,
+                    currency,
+                    level: normalizeLevel(selectedLevel),
+                    package_id: selectedPackageId && !isPreferenceSlot(selectedPackageId) ? selectedPackageId : null,
+                    preferred_day: preferredDays[0],
+                    preferred_time: chosenTime(),
+                    timezone,
+                    study_focus: studyFocus,
+                    return_url: buildReturnUrl(4),
+                  })}
+                />
+              )}
 
               <p className="text-xs text-center text-muted-foreground">
                 {!payByCard

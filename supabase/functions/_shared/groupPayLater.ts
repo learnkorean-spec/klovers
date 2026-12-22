@@ -4,7 +4,7 @@
 // invite link, the package, the day and how to pay. After the payment is
 // confirmed she gets the same kind of confirmation as a private student.
 
-import { dayLines, mark, REQUESTED, SENT } from "./payLater.ts";
+import { dayLines, mark, payLines, REQUESTED, SENT, weeklySlots } from "./payLater.ts";
 import { getTelegramConfig, sendText, tg, trialBotLink } from "./telegram.ts";
 import type { PayLaterEnrollment } from "./payLater.ts";
 
@@ -39,8 +39,7 @@ export function groupPayText(name: string, e: GroupEnrollment, when: string, inv
     `💰 السعر: ${e.amount} ${e.currency ?? ""}`.trim(),
     ...(invite ? ["", `ادخل جروب المجموعة من هنا (الرابط يعمل مرة واحدة):\n${invite}`] : ["", "سنرسل لك رابط الجروب قريباً."]),
     "",
-    ...(e.currency === "EGP" ? ["طريقة الدفع:", "• إنستا باي: 01126762062"] : []),
-    `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
+    ...payLines(e),
   ].join("\n");
 }
 
@@ -82,6 +81,42 @@ async function packageOf(supabase: Db, id: string | null): Promise<Pkg | null> {
   const { data } = await supabase.from("schedule_packages")
     .select("id, level, day_of_week, start_time, capacity").eq("id", id).maybeSingle();
   return data ?? null;
+}
+
+/**
+ * She chose a day with no class time yet (a suggested free time): open one, so
+ * the next students see it first. Only for times the site itself suggests.
+ */
+export async function ensureClassTime(supabase: Db, e: GroupEnrollment): Promise<Pkg | null> {
+  const existing = await packageOf(supabase, e.package_id);
+  if (existing) return existing;
+  const time = e.preferred_time?.match(/^(\d{1,2}:\d{2})$/)?.[1];
+  const level = e.level === "hangul" ? "hangul" : e.level?.match(/^(?:level_|l)([1-9])$/)?.[1];
+  if (!time || !e.preferred_day || !level) return null;
+  const key = level === "hangul" ? level : `l${level}`;
+  const slot = weeklySlots(`${e.preferred_day} ${time}`, e.timezone, new Date(), "Africa/Cairo")[0];
+  if (!slot) return null;
+
+  const { data: found } = await supabase.from("schedule_packages")
+    .select("id, level, day_of_week, start_time, capacity")
+    .eq("level", key).eq("day_of_week", slot.weekday).eq("start_time", slot.start_time)
+    .eq("course_type", "group").eq("is_active", true).limit(1);
+  let pkg: Pkg | null = found?.[0] ?? null;
+  if (!pkg) {
+    const { data: free } = await supabase.rpc("fn_suggest_group_slots", { p_level: e.level, p_count: 400 });
+    if (!(free ?? []).some((f: { day_of_week: number; start_time: string }) =>
+      f.day_of_week === slot.weekday && f.start_time === slot.start_time)) return null;
+    const { data, error } = await supabase.from("schedule_packages").insert({
+      level: key, day_of_week: slot.weekday, start_time: slot.start_time, duration_min: 60,
+      timezone: "Africa/Cairo", capacity: 8, course_type: "group", class_language: "arabic", is_active: true,
+    }).select("id, level, day_of_week, start_time, capacity").single();
+    if (error) { console.error("class time insert", error); return null; }
+    pkg = data;
+  }
+  const { error } = await supabase.from("enrollments").update({ package_id: pkg!.id }).eq("id", e.id);
+  if (error) { console.error("class time link", error); return null; }
+  e.package_id = pkg!.id;
+  return pkg;
 }
 
 /** The site group of a class time, created on first use. */
@@ -162,7 +197,7 @@ async function openIfReady(supabase: Db, pkg: Pkg, env: Env): Promise<{ needed: 
 export async function runGroupPayLater(supabase: Db, e: GroupEnrollment, env: Env): Promise<GroupResult> {
   const cfg = await getTelegramConfig(supabase);
   const name = await profileName(supabase, e.user_id);
-  const pkg = await packageOf(supabase, e.package_id);
+  const pkg = await ensureClassTime(supabase, e);
   if (!e.admin_notes?.includes(REQUESTED)) {
     await mark(supabase, e, REQUESTED);
     const days = dayLines(e.preferred_time, e.preferred_day).join(" ");
@@ -235,7 +270,7 @@ export async function runGroupConfirmed(
 /** After a group student presses Start: send whatever was waiting for Telegram. */
 export async function finishGroupPayLater(supabase: Db, userId: string, env: Env): Promise<void> {
   const { data: rows } = await supabase.from("enrollments")
-    .select("id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, package_id, approval_status, payment_status, created_at")
+    .select("id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, package_id, level, approval_status, payment_status, created_at")
     .eq("user_id", userId).eq("plan_type", "group").is("deleted_at", null)
     .like("admin_notes", "%pay_later requested%")
     .order("created_at", { ascending: false }).limit(1);

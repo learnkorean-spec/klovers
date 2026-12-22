@@ -12,7 +12,9 @@ type Result =
   | { status: "waiting"; needed: number };
 
 /** "Pay later": keeps the booking and sends the details on Telegram. A group opens at 3 students. */
-export default function PayLaterCard({ enrollmentId, isGroup = false }: { enrollmentId: string; isGroup?: boolean }) {
+export default function PayLaterCard(
+  { enrollmentId, booking, isGroup = false }: { enrollmentId?: string; booking?: () => Record<string, unknown>; isGroup?: boolean },
+) {
   const { language } = useLanguage();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -23,7 +25,9 @@ export default function PayLaterCard({ enrollmentId, isGroup = false }: { enroll
   const payLater = async () => {
     setBusy(true);
     setFailed(false);
-    const { data, error } = await supabase.functions.invoke("pay-later", { body: { enrollment_id: enrollmentId } });
+    const { data, error } = await supabase.functions.invoke("pay-later", {
+      body: booking ? { action: "card", ...booking() } : { enrollment_id: enrollmentId },
+    });
     setBusy(false);
     if (error || !data?.status) setFailed(true);
     else setResult(data as Result);
