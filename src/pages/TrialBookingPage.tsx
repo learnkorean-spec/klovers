@@ -18,7 +18,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSEO } from "@/hooks/useSEO";
 import { supabase } from "@/integrations/supabase/client";
 import TrialSlotPicker from "@/components/TrialSlotPicker";
-import { logLeadEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
+import { logLeadEvent, logEngagementEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { track } from "@/lib/tracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { LEVEL_SELECT_OPTIONS, getLevelShortLabel } from "@/constants/levels";
@@ -393,6 +393,7 @@ const TrialBookingPage = () => {
     if (submittingRef.current) return;
 
     if (!user && (!guestName.trim() || !guestEmailIsValid)) {
+      void logEngagementEvent({ source_type: "free_trial_funnel", cta_label: "form_blocked", metadata: { reason: !guestName.trim() ? "name" : "email" } });
       toast({
         title: language === "ar" ? "يُرجى كتابة الاسم والبريد" : isId ? "Isi nama dan emailmu" : "Add your name and email",
         description: language === "ar"
@@ -413,6 +414,7 @@ const TrialBookingPage = () => {
 
     // No number, no booking. See the comment on the `phone` state above.
     if (!phoneIsValid) {
+      void logEngagementEvent({ source_type: "free_trial_funnel", cta_label: "form_blocked", metadata: { reason: "whatsapp" } });
       toast({
         title: language === "ar" ? "رقم الواتساب مطلوب" : isId ? "Nomor WhatsApp wajib diisi" : "WhatsApp number required",
         description: language === "ar"

@@ -7,7 +7,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { useAuth } from "@/hooks/useAuth";
 import { useUpcomingTrialSlots, viewerTimezone } from "@/hooks/useUpcomingTrialSlots";
 import { supabase } from "@/integrations/supabase/client";
-import { logLeadEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
+import { logLeadEvent, logEngagementEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trustCopy, toArabicDigits } from "@/lib/trustFigures";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -270,6 +270,13 @@ const FreeTrialPage = () => {
       supabase.functions.invoke("track-referral-click", { body: { referrerId: referredBy } }).catch(() => {});
     }
   }, [referredBy]);
+
+  // Page load, no scroll needed. landing_viewed below needs 50% scroll, so
+  // a visitor who bounces at the top was never counted and the landing's
+  // click rate could not be measured. Engagement event: no pixel, no GA4 lead.
+  useEffect(() => {
+    void logEngagementEvent({ source_type: "free_trial_funnel", cta_label: "landing_loaded" });
+  }, []);
 
   // Fire landing_viewed only after 50% scroll depth — reduces noise vs page load
   useEffect(() => {
