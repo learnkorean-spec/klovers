@@ -560,7 +560,12 @@ export function useUpdateBundle() {
       if (error) throw error;
       // Only a bundle that now carries a payment date can start the group.
       if ((input as { paid_on?: string | null }).paid_on && input.status !== "cancelled") {
-        const { data } = await supabase.from("student_bundles").select("student_id").eq("id", id).maybeSingle();
+        const { data, error: lookupError } = await supabase.from("student_bundles").select("student_id").eq("id", id).maybeSingle();
+        // The payment is already saved, so a failed lookup only skips the Telegram group.
+        if (lookupError) {
+          console.warn("[useUpdateBundle] student lookup for Telegram group failed:", lookupError.message);
+          return undefined;
+        }
         return data?.student_id as string | undefined;
       }
       return undefined;
