@@ -229,8 +229,8 @@ const CourseEnrollPage = () => {
                 <p className="mt-2 text-sm text-foreground/70">
                   {classType === "group"
                     ? tr(
-                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (card outside Egypt, Vodafone Cash, Fawry or InstaPay in Egypt) and 48 hours to pay.",
-                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو فودافون كاش أو فوري أو إنستا باي داخل مصر) ولديك 48 ساعة للدفع.")
+                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (card outside Egypt, InstaPay in Egypt) and 48 hours to pay.",
+                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو إنستا باي داخل مصر) ولديك 48 ساعة للدفع.")
                     : tr(
                       "The teacher confirms your times, then sends you the payment details for your package.",
                       "تؤكد المعلمة مواعيدك، ثم ترسل لك تفاصيل الدفع لباقتك.")}

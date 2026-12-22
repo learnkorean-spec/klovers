@@ -10,11 +10,7 @@ export const ENROLL_URL = `${SITE_URL}/enroll-now`;
 
 export const RETURNING_STUDENT_CODE = "KLOVERSOLDSTUDENT1";
 
-// The number students in Egypt send Vodafone Cash / Fawry / InstaPay
-// transfers to for anything paid manually (course bundles, and the shop's
-// manual-payment option when a card isn't wanted or Stripe isn't available).
-export const MANUAL_PAY_NUMBER = "+20 101 000 3084";
-// InstaPay has its own number (Re, 22 Dec 2026). MANUAL_PAY_NUMBER stays for Vodafone Cash / Fawry.
+// The only manual payment method: InstaPay, to this number (Re, 22 Dec 2026).
 export const INSTAPAY_NUMBER = "01126762062";
 
 // Temporarily disable trial-confirmation emails while admin reorganizes

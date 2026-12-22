@@ -56,7 +56,7 @@ import { toast } from "@/hooks/use-toast";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Paperclip, Wallet, XCircle } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { MANUAL_PAY_NUMBER, INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 interface Props {
   userId: string;
@@ -113,7 +113,7 @@ interface WeeklyClass {
 }
 
 // The value is what gets stored (Re reads it in MONEY IN); only the label is translated.
-const PAYMENT_METHODS = ["Vodafone Cash", "Fawry", "InstaPay", "Bank transfer", "Other"];
+const PAYMENT_METHODS = ["InstaPay"];
 const PAYMENT_METHOD_AR: Record<string, string> = {
   "Vodafone Cash": "فودافون كاش",
   Fawry: "فوري",
@@ -132,8 +132,6 @@ const PAYMENT_METHOD_ID: Record<string, string> = {
 const CURRENCY_AR: Record<string, string> = { USD: "دولار", EGP: "جنيه", EUR: "يورو", SAR: "ريال", AED: "درهم" };
 // Display only — the stored currency code never changes.
 const CURRENCY_ID: Record<string, string> = { USD: "USD", EGP: "EGP", EUR: "EUR", SAR: "SAR", AED: "AED" };
-const PAY_NUMBER = MANUAL_PAY_NUMBER;
-const WHATSAPP = "https://wa.me/201010003084";
 
 /** A phone screenshot is the usual case; 8 MB covers one comfortably. */
 const MAX_RECEIPT_BYTES = 8 * 1024 * 1024;
@@ -593,15 +591,8 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
           <div className="rounded-lg border bg-ivory p-3 text-sm text-charcoal dark:bg-card dark:text-foreground">
             <p className="font-medium">{tr("How to pay", "طريقة الدفع", "Cara membayar")}</p>
             <p className="text-muted-foreground">
-              {tr("Vodafone Cash or Fawry on", "فودافون كاش أو فوري على الرقم", "Vodafone Cash atau Fawry ke")}{" "}
-              <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{PAY_NUMBER}</span>.{" "}
               {tr("InstaPay on", "إنستا باي على الرقم", "InstaPay ke")}{" "}
-              <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.{" "}
-              {tr("For a bank transfer, ask on", "للتحويل البنكي، يمكن السؤال عبر", "Untuk transfer bank, tanyakan lewat")}{" "}
-              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold underline">
-                {tr("WhatsApp", "واتساب", "WhatsApp")}
-              </a>{" "}
-              {tr("and we will send the details.", "وتُرسَل التفاصيل.", "dan kami akan kirim detailnya.")}
+              <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.
             </p>
           </div>
 

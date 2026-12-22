@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
   if (seat.status === "paid" || seat.status === "active") return page("This seat is already paid. Thank you!", 200);
   if (seat.status !== "payment_due") return page("This seat is not open for payment right now. Please message us on Telegram.", 409);
 
-  if (isEgypt(seat as any)) return page("Egypt pays by Vodafone Cash, Fawry or InstaPay. Please check the Telegram message.", 409);
+  if (isEgypt(seat as any)) return page("Egypt pays by InstaPay. Please check the Telegram message.", 409);
   // Country first (a suggested-class seat has no label), label second.
   const { data: slot } = await supabase.from("hu_group_slots").select("name, course_language").eq("id", seat.slot_id).maybeSingle();
   const course = courseOf(slot);

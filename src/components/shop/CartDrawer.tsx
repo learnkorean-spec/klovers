@@ -9,7 +9,7 @@ import {
 } from "@/lib/shop";
 import { ProductImage } from "./ProductCard";
 import KloverIcon from "@/components/KloverIcon";
-import { WHATSAPP_BASE, MANUAL_PAY_NUMBER, INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { WHATSAPP_BASE, INSTAPAY_NUMBER } from "@/lib/siteConfig";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -34,12 +34,11 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
   const currencies = new Set(lines.map((x) => x.product.price.currency));
   const subtotal = lines.reduce((s, x) => s + x.product.price.amount * x.line.quantity, 0);
   const isFreeBag = lines.length > 0 && lines.every((x) => x.product.price.amount === 0 && !!x.product.bookId);
-  // Arabic page (prices in EGP): pay by Vodafone Cash / InstaPay with a receipt, the
+  // Arabic page (prices in EGP): pay by InstaPay with a receipt, the
   // same way as course fees (Re, 1 Oct 2026). Card checkout stays available.
   const isEgp = currencies.size === 1 && [...currencies][0].toLowerCase() === "egp";
 
-  // A manual, non-Stripe way to pay (Egypt: Vodafone Cash / Fawry / InstaPay
-  // / bank transfer). The book is not delivered automatically here — Re
+  // A manual, non-Stripe way to pay (Egypt: InstaPay). The book is not delivered automatically here — Re
   // assigns it by hand once the transfer is confirmed, same as course
   // bundles paid this way. Kept as a fallback next to Stripe checkout, not a
   // replacement for it.
@@ -47,7 +46,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
     const items = lines.map((x) => `${productName(x.product, isAr)} × ${x.line.quantity}`).join(isAr ? "، " : ", ");
     const total = currencies.size === 1 ? formatPrice(subtotal, [...currencies][0], isAr) : "";
     const text = isAr
-      ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل على ${MANUAL_PAY_NUMBER} (فودافون كاش / فوري) أو ${INSTAPAY_NUMBER} (إنستا باي) أو تحويل بنكي، وأرسل الإيصال هنا.`
+      ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل بإنستا باي على ${INSTAPAY_NUMBER}، وأرسل الإيصال هنا.`
       : isId
       ? `Halo, saya ingin membayar secara manual (tanpa kartu) untuk: ${items}.${total ? ` Total: ${total}.` : ""} Saya akan mengirim bukti transfer di sini.`
       : `Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
@@ -290,7 +289,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
 }
 
 /**
- * Egypt: pay the bag by Vodafone Cash or InstaPay, then upload the receipt —
+ * Egypt: pay the bag by InstaPay, then upload the receipt —
  * the same steps as paying a course (EgyptPaymentPage). The receipt goes to the
  * private `receipts` bucket and a payment claim is filed with the RPC
  * student_submit_payment_claim; its note ends in "[shop:<book ids>]". Re
@@ -307,7 +306,6 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
   whatsappHref: string;
 }) {
   const { user } = useAuth();
-  const [method, setMethod] = useState<"vodafone_cash" | "instapay">("vodafone_cash");
   const [file, setFile] = useState<File | null>(null);
   const [sender, setSender] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -343,7 +341,7 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
       p_amount: amount,
       p_currency: "EGP",
       p_paid_on: today,
-      p_method: method,
+      p_method: "instapay",
       p_sender_name: sender.trim() || null,
       p_note: `متجر كلوفرز: ${names} [shop:${books.join(",")}]`,
       p_bundle_id: null,
@@ -361,24 +359,15 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
 
   return (
     <div className="space-y-3 rounded-xl border-2 border-charcoal bg-ivory p-4 text-charcoal dark:bg-card dark:text-foreground">
-      <p className="text-sm font-bold">{tr("Pay from Egypt: Vodafone Cash or InstaPay", "الدفع من مصر: فودافون كاش أو إنستاباي", "Bayar dari Mesir: Vodafone Cash atau InstaPay")}</p>
+      <p className="text-sm font-bold">{tr("Pay from Egypt with InstaPay", "الدفع من مصر عبر إنستاباي", "Bayar dari Mesir dengan InstaPay")}</p>
       <ol className="list-decimal space-y-1 ps-5 text-sm">
         <li>
           {tr("Send ", "تحويل ", "Kirim ")}<b>{formatPrice(total, "egp", isAr)}</b>{tr(" to ", " إلى الرقم ", " ke ")}
-          <b dir="ltr" className="whitespace-nowrap">{method === "instapay" ? INSTAPAY_NUMBER : MANUAL_PAY_NUMBER}</b>
+          <b dir="ltr" className="whitespace-nowrap">{INSTAPAY_NUMBER}</b>
         </li>
         <li>{tr("Attach a photo of the receipt and send it.", "إرفاق صورة الإيصال وإرساله.", "Lampirkan foto bukti pembayaran dan kirimkan.")}</li>
         <li>{tr("The book arrives in My books once the transfer is confirmed.", "يصل الكتاب إلى «كتبي» بعد تأكيد التحويل.", "Buku akan masuk ke Buku Saya setelah transfer dikonfirmasi.")}</li>
       </ol>
-      <fieldset className="flex gap-2">
-        <legend className="sr-only">{tr("Payment method", "طريقة الدفع", "Metode pembayaran")}</legend>
-        {(["vodafone_cash", "instapay"] as const).map((m) => (
-          <label key={m} className={`flex-1 cursor-pointer rounded-lg border-2 px-3 py-2 text-center text-sm font-semibold ${method === m ? "border-charcoal bg-klovers-yellow text-charcoal" : "border-border"}`}>
-            <input type="radio" name="egypt-pay-method" value={m} checked={method === m} onChange={() => setMethod(m)} className="sr-only" />
-            {m === "vodafone_cash" ? tr("Vodafone Cash", "فودافون كاش") : tr("InstaPay", "إنستاباي")}
-          </label>
-        ))}
-      </fieldset>
       <label className="block text-sm">
         <span className="mb-1 block font-semibold">{tr("Receipt (photo or PDF)", "صورة الإيصال (صورة أو ملف PDF)", "Bukti pembayaran (foto atau PDF)")}</span>
         <input id="egypt-pay-receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -396,7 +385,7 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
           : user ? tr("Send the receipt", "إرسال الإيصال", "Kirim bukti pembayaran") : tr("Sign in to send the receipt", "تسجيل الدخول لإرسال الإيصال", "Masuk akun untuk mengirim bukti pembayaran")}
       </Button>
       <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="block text-center text-xs font-semibold underline underline-offset-4">
-        {tr("Bank transfer or a question? WhatsApp", "تحويل بنكي أو استفسار؟ واتساب", "Transfer bank atau ada pertanyaan? WhatsApp")}
+        {tr("A question? WhatsApp", "استفسار؟ واتساب", "Ada pertanyaan? WhatsApp")}
       </a>
     </div>
   );

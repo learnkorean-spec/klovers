@@ -42,7 +42,7 @@ describe("private bundle notice", () => {
   });
 
   it("gives the Egyptian payment number only for EGP", () => {
-    expect(bundleNoticeText(bundle)).toContain("+20 101 000 3084");
+    expect(bundleNoticeText(bundle)).not.toContain("101 000 3084");
     expect(bundleNoticeText(bundle)).toContain("01126762062");
     expect(bundleNoticeText({ ...bundle, currency: "USD" })).not.toContain("+20 101");
   });

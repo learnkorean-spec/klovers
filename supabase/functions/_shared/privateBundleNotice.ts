@@ -8,14 +8,13 @@
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
-const PAY_NUMBER = "+20 101 000 3084";
 const INSTAPAY_NUMBER = "01126762062";
 const SITE = "https://kloversegy.com";
 
 export function bundleNoticeText(b: { total_classes: number; total_price: number; currency: string | null }): string {
   const currency = b.currency || "EGP";
   const how = currency === "EGP"
-    ? `ادفع عن طريق فودافون كاش أو فوري على الرقم ${PAY_NUMBER}، أو إنستا باي على الرقم ${INSTAPAY_NUMBER}.`
+    ? `ادفع عن طريق إنستا باي على الرقم ${INSTAPAY_NUMBER}.`
     : "ستصلك طريقة الدفع من المعلّم.";
   return `باقتك في Klovers: ${b.total_classes} حصص بقيمة ${b.total_price} ${currency} 📦\n${how}\n` +
     `بعد الدفع ادخل إلى حسابك ${SITE}/dashboard واضغط "تمّ الدفع: رفع صورة الإيصال".\n` +

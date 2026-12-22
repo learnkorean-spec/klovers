@@ -549,7 +549,7 @@ const EnrollNowPage = () => {
 
   // Egyptian students may pay by card (Re, 6 Oct 2026). Stripe charges the
   // dollar tier price, so that path shows USD and the same first-time discount
-  // create-checkout applies; Vodafone Cash / InstaPay stay in EGP.
+  // create-checkout applies; InstaPay stays in EGP.
   const egyptCard = isEgypt && egyptPaymentMethod === "card";
   const payByCard = !isEgypt || egyptCard;
   // A code is only valid in one currency: drop it when the method (EGP <-> USD) changes.
@@ -1532,9 +1532,8 @@ const EnrollNowPage = () => {
               {isEgypt && (
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-foreground">{isAr ? "طريقة الدفع" : isId ? "Metode pembayaran" : "Payment method"}</p>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2">
                     {[
-                      { value: "vodafone_cash", label: isAr ? "فودافون كاش" : "Vodafone Cash" },
                       { value: "instapay",      label: isAr ? "إنستا باي" : "InstaPay" },
                       { value: "card",          label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : "Card (Visa / Mastercard)" },
                     ].map((m) => (

@@ -21,7 +21,6 @@ import { runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
-  vodafone_cash: { labelKey: "payment.sendToVodafone", value: "+201010003084" },
   instapay:      { labelKey: "payment.sendToInstapay", value: INSTAPAY_NUMBER },
 };
 
@@ -248,13 +247,12 @@ const PaymentForm = ({
   submitting: boolean;
 }) => {
   const { t } = useLanguage();
-  const [paymentMethod, setPaymentMethod] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("instapay");
   const [paymentDate, setPaymentDate] = useState("");
   const [txRef, setTxRef] = useState("");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
 
   const METHODS = [
-    { value: "vodafone_cash", label: t("payment.vodafoneCash"), icon: "globe-plane" },
     { value: "instapay", label: t("payment.instapay"), icon: "badge-blossom" },
   ];
 
@@ -279,7 +277,7 @@ const PaymentForm = ({
         {/* Payment Method */}
         <div className="space-y-2">
           <Label id="payment-method-label">{t("payment.paymentMethodRequired")}</Label>
-          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="payment-method-label">
+          <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-labelledby="payment-method-label">
             {METHODS.map((m) => (
               <button
                 key={m.value}
@@ -302,21 +300,7 @@ const PaymentForm = ({
         </div>
 
         {/* Transfer details — shown only after method is selected */}
-        {paymentMethod === "bank_transfer" && (
-          <div className="bg-muted rounded-lg p-4 space-y-2">
-            <p className="text-xs text-muted-foreground">{t("payment.bankTransferHelp")}</p>
-            <a
-              href={WHATSAPP_BASE}
-              onClick={(e) => { e.preventDefault(); trackAndOpenWhatsApp(WHATSAPP_BASE, { cta_label: "egypt_payment_bank_transfer" }); }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-[#25D366] hover:bg-[#1ebe5d] px-4 py-2 rounded-lg transition-colors w-full justify-center"
-            >
-              {t("payment.contactWhatsApp")}
-            </a>
-          </div>
-        )}
-        {paymentMethod && paymentMethod !== "bank_transfer" && METHOD_DETAIL_KEYS[paymentMethod] && (
+        {METHOD_DETAIL_KEYS[paymentMethod] && (
           <div className="bg-muted rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-1">{t(METHOD_DETAIL_KEYS[paymentMethod].labelKey)}</p>
             <div className="flex items-center gap-2">

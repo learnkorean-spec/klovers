@@ -2,7 +2,7 @@
  * shop-manual-fulfil — delivers shop books paid by hand from Egypt (1 Oct 2026).
  *
  * Re: "Egyptians pay [in the shop] the same as for courses". In the bag an
- * Egyptian buyer pays by Vodafone Cash or InstaPay, uploads the receipt, and a
+ * Egyptian buyer pays by InstaPay, uploads the receipt, and a
  * payment claim is filed (RPC student_submit_payment_claim) with a note that
  * ends in "[shop:<book_id>,<book_id>]". Re approves the claim in MONEY IN
  * (admin_review_payment_claim); MONEY IN then calls this function, which adds

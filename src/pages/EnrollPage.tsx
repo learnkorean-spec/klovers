@@ -32,7 +32,7 @@ const EnrollPage = () => {
   });
   const [planType, setPlanType] = useState<ClassType | "">("");
   const [duration, setDuration] = useState<string>("");
-  const [paymentMethod, setPaymentMethod] = useState<string>("");
+  const [paymentMethod, setPaymentMethod] = useState<string>("instapay");
   const [txRef, setTxRef] = useState("");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -231,9 +231,7 @@ const EnrollPage = () => {
                 <Select value={paymentMethod} onValueChange={setPaymentMethod} required>
                   <SelectTrigger aria-label={t("enrollForm.paymentMethod")}><SelectValue placeholder={t("enrollForm.paymentMethod")} /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="vodafone_cash">{t("enrollForm.vodafoneCash")}</SelectItem>
                     <SelectItem value="instapay">{t("enrollForm.instapay")}</SelectItem>
-                    <SelectItem value="bank_transfer">{t("enrollForm.bankTransfer")}</SelectItem>
                   </SelectContent>
                 </Select>
 

@@ -30,7 +30,7 @@ const englishFaqs = [
   },
   {
     q: "How do I pay? Is it safe?",
-    a: "In Egypt: bank transfer, Vodafone Cash or InstaPay. Upload the receipt and the enrollment is activated after a manual check. Outside Egypt: card payment through Stripe, activated automatically. Every payment is one-time; nothing renews or charges automatically.",
+    a: "In Egypt: InstaPay. Upload the receipt and the enrollment is activated after a manual check. Outside Egypt: card payment through Stripe, activated automatically. Every payment is one-time; nothing renews or charges automatically.",
   },
   {
     q: "How many students are in a group class?",

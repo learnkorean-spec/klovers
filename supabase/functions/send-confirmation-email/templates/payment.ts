@@ -24,10 +24,7 @@ import {
   unsubscribeFooter, brandWrapper, brandButton,
 } from "./common.ts";
 
-// The only number Klovers publishes. Vodafone Cash and Fawry both sit on it,
-// and it is where a reader asks for bank-transfer details - those are never
-// printed in an email. Mirrors WHATSAPP_NUMBER in src/lib/siteConfig.ts.
-const PAY_PHONE = "+20 101 000 3084";
+// The only manual payment method is InstaPay, on this number.
 const INSTAPAY_PHONE = "01126762062";
 const WA_URL = "https://wa.me/201010003084";
 
@@ -81,26 +78,19 @@ function amountBox(amountStr: string, isAr: boolean): string {
     </div>`;
 }
 
-// Vodafone Cash and Fawry, both on the one number. Bank transfer is on offer
-// but its details are never printed - the reader asks on WhatsApp.
+// InstaPay is the only manual payment method.
 function methodsBox(isAr: boolean): string {
   if (isAr) {
     return `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
-      <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">طرق الدفع</p>
-      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">فودافون كاش — <strong style="direction: ltr; unicode-bidi: embed;">${PAY_PHONE}</strong></p>
-      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">فوري — <strong style="direction: ltr; unicode-bidi: embed;">${PAY_PHONE}</strong></p>
+      <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">طريقة الدفع</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">إنستا باي — <strong style="direction: ltr; unicode-bidi: embed;">${INSTAPAY_PHONE}</strong></p>
-      <p style="margin: 10px 0 0; color: ${BRAND_MUTED}; font-size: 13px;">التحويل البنكي متاح أيضاً — راسلنا على واتساب على نفس الرقم ونرسل لك بيانات الحساب.</p>
     </div>`;
   }
   return `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
-      <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">Payment options</p>
-      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">Vodafone Cash — <strong>${PAY_PHONE}</strong></p>
-      <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">Fawry — <strong>${PAY_PHONE}</strong></p>
+      <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">Payment method</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">InstaPay — <strong>${INSTAPAY_PHONE}</strong></p>
-      <p style="margin: 10px 0 0; color: ${BRAND_MUTED}; font-size: 13px;">Bank transfer is available too — message us on WhatsApp on the same number and we'll send the account details.</p>
     </div>`;
 }
 

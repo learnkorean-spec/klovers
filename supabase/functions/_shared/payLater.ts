@@ -119,7 +119,7 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
     "",
     "سيؤكد المعلّم المواعيد هنا.",
     ...(e.currency === "EGP"
-      ? ["طرق الدفع:", "• إنستا باي: 01126762062", "• فودافون كاش أو فوري: 01010003084"]
+      ? ["طريقة الدفع:", "• إنستا باي: 01126762062"]
       : []),
     `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
   ].join("\n").replace(/\n{3,}/g, "\n\n");

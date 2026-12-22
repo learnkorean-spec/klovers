@@ -34,7 +34,6 @@ import {
 
 const DASHBOARD_URL = "https://kloversegy.com/dashboard";
 const WA_URL = "https://wa.me/201010003084";
-const PAY_NUMBER = "01010003084";
 const INSTAPAY_NUMBER = "01126762062";
 
 /** The extra fields this template reads, none of which are in EmailPayload. */
@@ -156,7 +155,7 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
           : `<p><strong>المبلغ:</strong> ${amount} ${currency} للباقة كاملة.</p>`}
 
         <p style="margin-bottom: 4px;"><strong>طريقة الدفع</strong></p>
-        <p>فودافون كاش أو فوري على <strong dir="ltr">${PAY_NUMBER}</strong>، أو إنستا باي على <strong dir="ltr">${INSTAPAY_NUMBER}</strong>. ولمن يفضّل التحويل البنكي، تُرسل البيانات عند التواصل عبر واتساب.</p>
+        <p>إنستا باي على <strong dir="ltr">${INSTAPAY_NUMBER}</strong>.</p>
 
         <p><strong>بعد التحويل</strong> ادخل صفحتك وارفع صورة الإيصال، وسأؤكد استلام المبلغ فور مراجعته.</p>
 
@@ -189,7 +188,7 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
         : `<p><strong>Amount:</strong> ${amount} ${currency} for the whole package.</p>`}
 
       <p style="margin-bottom: 4px;"><strong>How to pay</strong></p>
-      <p>Vodafone Cash or Fawry on <strong dir="ltr">${PAY_NUMBER}</strong>, or InstaPay on <strong dir="ltr">${INSTAPAY_NUMBER}</strong>. For a bank transfer, message me on WhatsApp and I will send the details.</p>
+      <p>InstaPay on <strong dir="ltr">${INSTAPAY_NUMBER}</strong>.</p>
 
       <p><strong>After you send it</strong>, open your page and upload a photo of the receipt. I will confirm it as soon as I see it.</p>
 

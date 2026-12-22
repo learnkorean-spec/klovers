@@ -556,7 +556,7 @@ export function buildReceiptNudgeEmail(p: EmailPayload) {
         <h1 style="color: ${BRAND_DARK}; font-size: 22px;">مرحباً ${p.name}! ⚠️</h1>
         <p>لاحظنا أن تسجيلك لا يزال معلقاً لأننا لم نتلقَّ إيصال الدفع بعد.</p>
         <div style="background-color: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px 18px; margin: 16px 0;">
-          <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>المطلوب:</strong> ارفع إيصال التحويل البنكي أو Vodafone Cash أو InstaPay من خلال لوحة التحكم الخاصة بك.</p>
+          <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>المطلوب:</strong> ارفع إيصال تحويل InstaPay من خلال لوحة التحكم الخاصة بك.</p>
         </div>
         <p>بمجرد التحقق من الدفع، سيتم قبول تسجيلك وتفعيل حسابك.</p>
         <div style="margin: 24px 0; text-align: center;">
@@ -573,7 +573,7 @@ export function buildReceiptNudgeEmail(p: EmailPayload) {
       <h1 style="color: ${BRAND_DARK}; font-size: 22px;">Hi ${p.name}! ⚠️</h1>
       <p>Your enrollment is still pending because we haven't received your payment receipt yet.</p>
       <div style="background-color: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px 18px; margin: 16px 0;">
-        <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>Action needed:</strong> Upload your bank transfer, Vodafone Cash, or InstaPay receipt from your dashboard.</p>
+        <p style="margin: 0; color: #92400e; font-size: 13px;"><strong>Action needed:</strong> Upload your InstaPay receipt from your dashboard.</p>
       </div>
       <p>Once your payment is verified, your enrollment will be approved and your account activated.</p>
       <div style="margin: 24px 0; text-align: center;">
