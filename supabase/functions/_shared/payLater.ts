@@ -131,7 +131,23 @@ export async function applyExtraDays(supabase: Db, e: PayLaterEnrollment): Promi
   return Number(e.amount) === quote.total ? quote : null;
 }
 
-export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote | null = null): string {
+/** The app and where everything is, in every booking and confirmation message. */
+const APP_LINES = [
+  "📱 حمّل تطبيق Klovers على الموبايل من kloversegy.com:",
+  "• أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق»",
+  "• آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»",
+];
+const dayLabel = (at: Date, timeZone: string | null, locale: string) =>
+  new Intl.DateTimeFormat(locale, { timeZone: timeZone || "Africa/Cairo", weekday: "long", day: "numeric", month: "long" }).format(at);
+
+export function payLaterText(
+  name: string,
+  e: PayLaterEnrollment,
+  quote: Quote | null = null,
+  extra: { meetingUrl?: string | null; firstClass?: Date | null } = {},
+): string {
+  // Re already confirmed a time that came as a suggestion.
+  const confirmed = !!e.admin_notes?.includes("[suggestion ");
   const months = e.duration === 1 ? "شهر واحد" : e.duration === 2 ? "شهران" : `${e.duration} أشهر`;
   const days = dayLines(e.preferred_time, e.preferred_day);
   const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
@@ -143,11 +159,16 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
       `📦 ${e.classes_included} private classes, 1 hour each`,
       `💰 Price: ${e.amount} ${e.currency ?? ""}`,
       `\n🗓 Your times (${e.timezone ?? ""}):\n${dayLinesEn(e.preferred_time).join("\n")}`,
+      ...(extra.firstClass ? [`First class: ${dayLabel(extra.firstClass, e.timezone, "en-GB")}`] : []),
       "",
-      "Your teacher will confirm the times here.",
+      extra.meetingUrl ? `🎥 Class link (Google Meet), the same every week:\n${extra.meetingUrl}` : "🎥 Your class link will be sent here before the first class.",
+      "",
+      ...(confirmed ? [] : ["Your teacher will confirm the times here."]),
       ...(e.currency === "EGP"
         ? ["Pay by InstaPay to 01126762062, then upload the receipt:", `${SITE}/pay/${e.id}`]
         : ["Your teacher will send you the card payment link."]),
+      "",
+      `📊 Your dashboard:\n${SITE}/dashboard`,
     ].join("\n");
   }
   return [
@@ -165,9 +186,18 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
         `💰 السعر: ${e.amount} ${e.currency ?? ""}`.trim(),
       ]),
     days.length ? `\n🗓 المواعيد التي اخترتها${zone}:\n${days.join("\n")}` : "",
+    ...(extra.firstClass ? [`أول حصة: ${dayLabel(extra.firstClass, e.timezone, "ar-EG-u-nu-latn")}`] : []),
     "",
-    "سيؤكد المعلّم المواعيد هنا.",
-    ...payLines(e),
+    extra.meetingUrl
+      ? `🎥 رابط الحصة (Google Meet)، نفس الرابط كل أسبوع:\n${extra.meetingUrl}`
+      : "🎥 رابط الحصة سيصلك هنا قبل أول حصة.",
+    "",
+    ...(confirmed ? [] : ["سيؤكد المعلّم المواعيد هنا."]),
+    ...payLines(e).map((l, i) => (i === 0 ? `💳 ${l}` : l)),
+    "",
+    `📊 لوحتك (الباقة والدفع والمواعيد):\n${SITE}/dashboard`,
+    "",
+    ...APP_LINES,
   ].join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
@@ -291,7 +321,12 @@ export async function runPayLater(
   if (!group) return { status: "no_group" };
   const { id: groupId, title } = group;
 
-  const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e, quote));
+  const { data: room, error: roomError } = await supabase.from("teacher_students")
+    .select("meeting_url").eq("id", student.id).maybeSingle();
+  if (roomError) console.error("class link lookup failed", roomError);
+  const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e, quote, {
+    meetingUrl: room?.meeting_url ?? null, firstClass: firstPicked(e),
+  }));
   if (!sent.ok) return { status: "no_group" };
   await mark(supabase, e, `${SENT} amount=${e.amount}`);
   await startProfileAsk(supabase, cfg.bot_token, { studentId: student.id });
@@ -419,9 +454,7 @@ export function confirmedText(
     `📊 لوحتك (الباقة والدفع والمواعيد):\n${SITE}/dashboard`,
     ...(extra.hasBook ? ["📚 كتبك جاهزة للتحميل من نفس الصفحة."] : []),
     "",
-    "📱 حمّل تطبيق Klovers على الموبايل من kloversegy.com:",
-    "• أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق»",
-    "• آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»",
+    ...APP_LINES,
   ].join("\n");
 }
 
@@ -441,6 +474,15 @@ export function classStarts(notes: string | null, count: number, today: string):
   const picked = notes?.match(/\[start ([\d,-]+)\]/)?.[1].split(",") ?? [];
   return Array.from({ length: count }, (_, i) =>
     picked[i] && picked[i] >= today ? picked[i] : plusDays(today, 2));
+}
+
+/** Her first class when she (or Re) picked a date; null when only weekdays are known. */
+export function firstPicked(e: { admin_notes: string | null; preferred_time: string | null; preferred_day?: string | null; timezone: string | null }): Date | null {
+  if (!e.admin_notes?.includes("[start ")) return null;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+  const slots = weeklySlots(weeklyTimes(e), e.timezone);
+  const starts = classStarts(e.admin_notes, slots.length, today);
+  return slots.map((s, i) => firstClassAt(s, starts[i])).sort((a, b) => a.getTime() - b.getTime())[0] ?? null;
 }
 
 export interface BookedClass { weekday: number; start_time: string; effective_to: string | null; note: string | null }
