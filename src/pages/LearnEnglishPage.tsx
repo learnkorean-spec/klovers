@@ -251,7 +251,7 @@ const LearnEnglishPage = () => {
 
   const steps = [
     {
-      title: tr("A free 20-minute call", "مكالمة تعارف مجانية مدتها عشرون دقيقة"),
+      title: tr("A free 30-minute call", "مكالمة تعارف مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about why you're learning English and where you're starting from: beginner to advanced, it's fine either way.",
         "نتحدث عن سبب رغبتك في تعلّم الإنجليزية ومستواك الحالي: من المبتدئ إلى المتقدم، كله مناسب.",

@@ -329,7 +329,7 @@ const LearnArabicPage = () => {
 
   const steps = [
     {
-      title: tr("A free 20-minute call", "مكالمة تعارف مجانية مدتها عشرون دقيقة"),
+      title: tr("A free 30-minute call", "مكالمة تعارف مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about your goal, Fusha, Egyptian dialect, or both, and where you're starting from. Zero is completely fine.",
         "نتحدث عن هدفك: الفصحى أو العامية المصرية أو كلاهما، ومستواك الحالي، البدء من الصفر أمر طبيعي تمامًا.",

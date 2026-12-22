@@ -22,7 +22,7 @@ interface TrialBookingRow {
   meeting_url: string | null;
 }
 
-const TRIAL_DURATION_MIN = 45;
+const TRIAL_DURATION_MIN = 30;
 
 function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) {
   const date = new Date(d + "T12:00:00");

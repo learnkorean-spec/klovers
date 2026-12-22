@@ -34,7 +34,7 @@ export async function sendTrialConfirmationEmail(params: {
     title: "Free Korean Trial Class by Klovers Academy",
     date: params.trial_date,
     time: params.start_time,
-    durationMin: 45,
+    durationMin: 30,
     description: `Level: ${params.level || "Beginner"}`,
     timezone: tz,
     location: params.meeting_url,

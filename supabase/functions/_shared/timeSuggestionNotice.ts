@@ -25,9 +25,9 @@ export type Notice = {
 
 const isHuGroup = (s: Suggestion) => s.source === "hu_group";
 
-/** Personal trials and Hungarian groups are 45 minutes (same rule as the admin panel). */
+/** Personal trials are 30 minutes, Hungarian groups 45 (same rule as the admin panel, Re 22 Dec 2026). */
 export const lengthFor = (s: Pick<Suggestion, "source" | "duration_min">) =>
-  s.source.startsWith("personal_trial_") || s.source === "hu_group" ? 45 : s.duration_min;
+  s.source.startsWith("personal_trial_") ? 30 : s.source === "hu_group" ? 45 : s.duration_min;
 
 export const seatBotLink = (code: string) => `https://t.me/${BOT_USERNAME}?start=${code}`;
 

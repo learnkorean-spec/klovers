@@ -28,9 +28,9 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
 
-/** Personal trials and Hungarian group classes are 45 minutes; others keep the stored length. */
+/** Personal trials are 30 minutes and Hungarian group classes 45 (Re, 22 Dec 2026); others keep the stored length. */
 const lengthFor = (r: Pick<Row, "source" | "duration_min">) =>
-  r.source.startsWith("personal_trial_") || r.source === "hu_group" ? 45 : r.duration_min;
+  r.source.startsWith("personal_trial_") ? 30 : r.source === "hu_group" ? 45 : r.duration_min;
 
 const fmt = (iso: string, tz: string, withDate = true) =>
   new Date(iso).toLocaleString("en-GB", {

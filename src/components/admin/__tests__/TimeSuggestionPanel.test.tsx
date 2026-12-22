@@ -27,12 +27,12 @@ vi.mock("@/hooks/use-toast", () => ({ toast: vi.fn() }));
 import { TimeSuggestionPanel } from "../TimeSuggestionPanel";
 
 describe("TimeSuggestionPanel", () => {
-  it("shows details, 45 minute trial length, free check and confirms a group", async () => {
+  it("shows details, 30 minute trial length, free check and confirms a group", async () => {
     const done = vi.fn();
     render(<TimeSuggestionPanel id="a" onDone={done} />);
     await waitFor(() => expect(screen.getByText("Yahya")).toBeTruthy());
     expect(screen.getByText("Free trial: Hungarian")).toBeTruthy();
-    expect(screen.getByText("45 minutes")).toBeTruthy();
+    expect(screen.getByText("30 minutes")).toBeTruthy();
     expect(screen.getByText("Egypt · Africa/Cairo")).toBeTruthy();
     await waitFor(() => expect(screen.getByText(/Still free/)).toBeTruthy());
     expect(screen.getByText(/1 more waiting/)).toBeTruthy();
