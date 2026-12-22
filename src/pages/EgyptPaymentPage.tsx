@@ -17,6 +17,7 @@ import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
 import PayLaterCard from "@/components/PayLaterCard";
+import { runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
@@ -428,6 +429,9 @@ const EgyptPaymentPage = () => {
         return;
       }
       setEnrollment(data as any);
+      if (data.plan_type === "private" && data.approval_status === "APPROVED" && data.payment_status === "PAID") {
+        void runPrivateConfirmed(data.id);
+      }
       // Extra weekly days are charged: the server adds them before she pays.
       if (data.plan_type === "private" && data.approval_status === "PENDING_PAYMENT") {
         const { data: quoted } = (await supabase.functions?.invoke("pay-later", {

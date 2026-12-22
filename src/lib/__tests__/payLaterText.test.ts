@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayLines, extraDaysQuote, payLaterText } from "../../../supabase/functions/_shared/payLater";
+import { dayLines, extraDaysQuote, payLaterText, weeklySlots } from "../../../supabase/functions/_shared/payLater";
 
 describe("pay later message", () => {
   it("lists the chosen days in week order", () => {
@@ -33,5 +33,15 @@ describe("pay later message", () => {
     expect(text).toContain("16 حصة × 587.5 = 9400 EGP");
     expect(text).toContain("المطلوب: 11750 EGP");
     expect(text).toContain("01126762062");
+  });
+
+  it("books the weekly times in Kuala Lumpur time", () => {
+    const now = new Date("2026-12-22T12:00:00Z");
+    expect(weeklySlots("Sunday 22:30, Wednesday 14:00", "Asia/Singapore", now)).toEqual([
+      { weekday: 0, start_time: "22:30" },
+      { weekday: 3, start_time: "14:00" },
+    ]);
+    // 22:00 Thursday in Cairo is 04:00 Friday in Kuala Lumpur.
+    expect(weeklySlots("Thursday 22:00", "Africa/Cairo", now)).toEqual([{ weekday: 5, start_time: "04:00" }]);
   });
 });

@@ -1,3 +1,4 @@
+import { runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { useState, useEffect, useCallback, useRef, memo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -871,6 +872,7 @@ const ConfirmReceiptButton = ({ notification, onConfirmed }: { notification: Not
       toast({ title: "Could not confirm", description: error.message, variant: "destructive" });
       return;
     }
+    void runPrivateConfirmed(pending.id);
     const r = (data || {}) as any;
     const msg = r.placed
       ? `Bundle open: ${r.sessions_remaining} classes. Placed in ${r.group_name}.`

@@ -194,6 +194,35 @@ export type PayLaterResult =
   | { status: "link_telegram"; url: string }
   | { status: "no_group" };
 
+/** Her own Telegram group: the one she has, or the next FREE one. */
+async function ensureGroup(
+  supabase: Db,
+  studentId: string,
+  linkChat: number,
+  env: { url: string; serviceKey: string },
+): Promise<{ id: number; title: string | null; invite: string | null } | null> {
+  const res = await fetch(`${env.url}/functions/v1/telegram-private-group`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.serviceKey}` },
+    body: JSON.stringify({ action: "assign", teacher_student_id: studentId, auto: true }),
+  });
+  const assigned = await res.json().catch(() => ({}));
+  const title: string | null = assigned.group ?? null;
+  let id: number | null = null;
+  if (assigned.status === "has_group") {
+    id = linkChat < 0 ? linkChat : null;
+  } else if (title) {
+    const { data: chats } = await supabase.from("telegram_chats")
+      .select("chat_id").eq("title", title).lt("chat_id", 0).limit(1);
+    id = chats?.[0] ? Number(chats[0].chat_id) : null;
+  }
+  if (id === null) {
+    console.error("no private group", res.status, assigned);
+    return null;
+  }
+  return { id, title, invite: assigned.invite_link ?? null };
+}
+
 export async function runPayLater(
   supabase: Db,
   e: PayLaterEnrollment,
@@ -212,32 +241,14 @@ export async function runPayLater(
   if (e.admin_notes?.includes(`${SENT} amount=${e.amount} `)) return { status: "already_sent", group: null, invite_link: null };
   if (!link.chat_id) return { status: "link_telegram", url: `https://t.me/${BOT}?start=${link.link_code}` };
 
-  // Give her a group (or find the one she has).
-  const res = await fetch(`${env.url}/functions/v1/telegram-private-group`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.serviceKey}` },
-    body: JSON.stringify({ action: "assign", teacher_student_id: student.id, auto: true }),
-  });
-  const assigned = await res.json().catch(() => ({}));
-
-  let groupId: number | null = null;
-  let title: string | null = assigned.group ?? null;
-  if (assigned.status === "has_group") {
-    groupId = Number(link.chat_id) < 0 ? Number(link.chat_id) : null;
-  } else if (title) {
-    const { data: chats } = await supabase.from("telegram_chats")
-      .select("chat_id").eq("title", title).lt("chat_id", 0).limit(1);
-    groupId = chats?.[0] ? Number(chats[0].chat_id) : null;
-  }
-  if (groupId === null) {
-    console.error("pay_later: no group", res.status, assigned);
-    return { status: "no_group" };
-  }
+  const group = await ensureGroup(supabase, student.id, Number(link.chat_id), env);
+  if (!group) return { status: "no_group" };
+  const { id: groupId, title } = group;
 
   const sent = await sendText(cfg.bot_token, groupId, payLaterText(student.full_name, e, quote));
   if (!sent.ok) return { status: "no_group" };
   await mark(supabase, e, `${SENT} amount=${e.amount}`);
-  return { status: "sent", group: title, invite_link: assigned.invite_link ?? null };
+  return { status: "sent", group: title, invite_link: group.invite };
 }
 
 /** After she presses Start: finish a "pay later" that was waiting for Telegram. */
@@ -256,4 +267,147 @@ export async function finishPayLater(
     .like("admin_notes", "%pay_later requested%")
     .order("created_at", { ascending: false }).limit(1);
   if (rows?.[0]) await runPayLater(supabase, rows[0], env);
+}
+
+const KL = "Asia/Kuala_Lumpur";
+
+function wallClock(at: Date, timeZone: string) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone, hourCycle: "h23", weekday: "long", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit",
+  }).formatToParts(at).map((p) => [p.type, p.value]));
+  return {
+    weekday: WEEK.indexOf(parts.weekday.toLowerCase()),
+    time: `${parts.hour}:${parts.minute}`,
+    asUtc: Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute),
+  };
+}
+
+/** Her weekly picks ("Sunday 22:30, ...", in her time zone) as Kuala Lumpur weekday + time. */
+export function weeklySlots(preferredTime: string | null, timeZone: string | null, now = new Date()) {
+  const zone = timeZone || "Africa/Cairo";
+  return [...(preferredTime ?? "").matchAll(/([A-Za-z]+)\s+(\d{1,2}):(\d{2})/g)].flatMap((m) => {
+    const day = WEEK.indexOf(m[1].toLowerCase());
+    if (day < 0) return [];
+    const local = new Date(wallClock(now, zone).asUtc);
+    local.setUTCDate(local.getUTCDate() + ((day - local.getUTCDay() + 7) % 7));
+    local.setUTCHours(+m[2], +m[3], 0, 0);
+    const offset = wallClock(local, zone).asUtc - local.getTime();
+    const kl = wallClock(new Date(local.getTime() - offset), KL);
+    return [{ weekday: kl.weekday, start_time: kl.time }];
+  });
+}
+
+export function confirmedText(
+  name: string,
+  e: PayLaterEnrollment,
+  extra: { meetingUrl: string | null; hasBook: boolean },
+): string {
+  const days = dayLines(e.preferred_time, e.preferred_day);
+  const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
+  return [
+    `تم تأكيد دفعك يا ${name.trim().split(/\s+/)[0]} ✅`,
+    `📦 ${e.classes_included} حصة خاصة، ${e.amount} ${e.currency ?? ""}، مدة الحصة ساعة`,
+    ...(days.length ? ["", `🗓 مواعيدك كل أسبوع${zone}:`, ...days] : []),
+    "",
+    extra.meetingUrl
+      ? `🎥 رابط الحصة (Google Meet):\n${extra.meetingUrl}`
+      : "🎥 رابط الحصة سيصلك هنا قبل أول حصة.",
+    "",
+    `📊 لوحتك (الباقة والدفع والمواعيد):\n${SITE}/dashboard`,
+    ...(extra.hasBook ? ["📚 كتبك جاهزة للتحميل من نفس الصفحة."] : []),
+    "",
+    "📱 حمّل تطبيق Klovers على الموبايل من kloversegy.com:",
+    "• أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق»",
+    "• آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»",
+  ].join("\n");
+}
+
+const LEVEL_BOOK: Record<string, string> = { hangul: "hangul-a0", level_1: "book-1" };
+
+/**
+ * After the payment is confirmed: her package appears on the dashboard, the
+ * weekly times are booked (which blocks them on the site calendar), her level
+ * book is assigned and the confirmation goes to Telegram. Safe to run twice.
+ */
+export async function runConfirmed(
+  supabase: Db,
+  e: PayLaterEnrollment & { level?: string | null },
+  env: { url: string; serviceKey: string },
+): Promise<{ status: "sent" | "already_sent" | "saved"; problems: string[] }> {
+  if (e.admin_notes?.includes("[confirm_sent")) return { status: "already_sent", problems: [] };
+  const cfg = await getTelegramConfig(supabase);
+  const student = await ensureStudent(supabase, e);
+  const problems: string[] = [];
+  const tag = `enrollment:${e.id}`;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+
+  const { data: bundle } = await supabase.from("student_bundles")
+    .select("id").eq("student_id", student.id).eq("note", tag).maybeSingle();
+  if (!bundle) {
+    const { error } = await supabase.from("student_bundles").insert({
+      student_id: student.id,
+      source: "custom",
+      label: `حصص خاصة (${e.duration === 1 ? "شهر" : `${e.duration} أشهر`})`,
+      total_classes: e.classes_included,
+      total_price: e.amount,
+      currency: e.currency || "EGP",
+      purchased_on: today,
+      paid_on: today,
+      coverage_start: today,
+      note: tag,
+      // The enrollment approval already sent the "payment confirmed" email.
+      payment_confirmation_sent_at: new Date().toISOString(),
+    });
+    if (error) throw error;
+  }
+
+  const until = new Date(`${today}T00:00:00Z`);
+  until.setUTCDate(until.getUTCDate() + 28 * e.duration - 1);
+  const { data: have } = await supabase.from("teacher_student_classes")
+    .select("weekday, start_time").eq("student_id", student.id);
+  for (const slot of weeklySlots(e.preferred_time, e.timezone)) {
+    if ((have ?? []).some((c: { weekday: number; start_time: string }) =>
+      c.weekday === slot.weekday && c.start_time.startsWith(slot.start_time))) continue;
+    const { error } = await supabase.from("teacher_student_classes").insert({
+      student_id: student.id, ...slot, duration_minutes: 60, timezone: KL,
+      effective_from: today, effective_to: until.toISOString().slice(0, 10), note: tag,
+    });
+    if (error) problems.push(`${WEEK[slot.weekday]} ${slot.start_time} لم يتحجز: ${error.message}`);
+  }
+
+  const { data: books } = await supabase.from("book_assignments").select("book_id").eq("user_id", e.user_id).limit(1);
+  let hasBook = (books?.length ?? 0) > 0;
+  const bookId = LEVEL_BOOK[e.level ?? ""];
+  if (bookId) {
+    const { error } = await supabase.from("book_assignments").upsert({
+      user_id: e.user_id, book_id: bookId, enrollment_id: e.id,
+      available_from: new Date().toISOString(), assigned_by: "auto:private-paid",
+    }, { onConflict: "user_id,book_id", ignoreDuplicates: true });
+    if (!error) hasBook = true;
+  } else if (!hasBook) {
+    problems.push(`مفيش كتاب جاهز لمستوى ${e.level ?? "-"}`);
+  }
+
+  const { data: row } = await supabase.from("teacher_students")
+    .select("meeting_url").eq("id", student.id).maybeSingle();
+  const meetingUrl: string | null = row?.meeting_url ?? null;
+  if (!meetingUrl) problems.push("مفيش رابط Meet للطالب: ضيفيه من My students");
+
+  const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
+  let sent = false;
+  if (link.chat_id) {
+    const group = await ensureGroup(supabase, student.id, Number(link.chat_id), env);
+    const text = confirmedText(student.full_name, e, { meetingUrl, hasBook });
+    const targets = new Set([Number(link.chat_id), ...(group ? [group.id] : [])]);
+    for (const chat of targets) sent = (await sendText(cfg.bot_token, chat, text)).ok || sent;
+  } else {
+    problems.push("الطالب لسه ما ربطش تيليجرام، فالتأكيد ما وصلوش");
+  }
+  if (sent) await mark(supabase, e, "[confirm_sent");
+
+  await sendText(cfg.bot_token, cfg.admin_chat_id,
+    `✅ ${student.full_name}: الباقة والمواعيد اتسجلوا (${e.preferred_time ?? "-"})` +
+    (problems.length ? `\n⚠️ ${problems.join("\n⚠️ ")}` : ""));
+  return { status: sent ? "sent" : "saved", problems };
 }

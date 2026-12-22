@@ -1,8 +1,9 @@
 // The "Pay later" button on /pay/:id (private bookings). Signed-in student,
 // her own unpaid enrollment only. The work is in _shared/payLater.ts.
+// action "confirmed" runs after the payment is approved (admin or the owner).
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
-import { applyExtraDays, ENROLLMENT_COLUMNS, runPayLater } from "../_shared/payLater.ts";
+import { applyExtraDays, ENROLLMENT_COLUMNS, runConfirmed, runPayLater } from "../_shared/payLater.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,7 +35,26 @@ Deno.serve(async (req) => {
   if (!UUID.test(id)) return json({ error: "enrollment_id is required" }, 400);
 
   const { data: e } = await supabase.from("enrollments")
-    .select(ENROLLMENT_COLUMNS).eq("id", id).is("deleted_at", null).maybeSingle();
+    .select(`${ENROLLMENT_COLUMNS}, level`).eq("id", id).is("deleted_at", null).maybeSingle();
+  const env = { url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")! };
+
+  if (e && action === "confirmed") {
+    if (e.user_id !== auth.user?.id) {
+      const { data: role } = await supabase.from("user_roles")
+        .select("role").eq("user_id", auth.user?.id).eq("role", "admin").maybeSingle();
+      if (!role) return json({ error: "Enrollment not found" }, 404);
+    }
+    if (e.plan_type !== "private" || e.approval_status !== "APPROVED" || e.payment_status !== "PAID") {
+      return json({ status: "skipped" });
+    }
+    try {
+      return json(await runConfirmed(supabase, e, env));
+    } catch (err) {
+      console.error("confirm follow-up failed", err);
+      return json({ error: "Could not complete" }, 500);
+    }
+  }
+
   if (!e || e.user_id !== auth.user?.id) return json({ error: "Enrollment not found" }, 404);
   if (e.plan_type !== "private" || e.payment_status === "PAID" || e.approval_status !== "PENDING_PAYMENT") {
     return json({ error: "Pay later is not available for this enrollment" }, 409);
@@ -43,10 +63,7 @@ Deno.serve(async (req) => {
   try {
     // The pay page asks for the total, with any extra weekly days on it.
     if (action === "quote") return json({ quote: await applyExtraDays(supabase, e) });
-    return json(await runPayLater(supabase, e, {
-      url: Deno.env.get("SUPABASE_URL")!,
-      serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    }));
+    return json(await runPayLater(supabase, e, env));
   } catch (err) {
     console.error("pay-later failed", err);
     return json({ error: "Could not complete" }, 500);

@@ -1,3 +1,4 @@
+import { runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { memo, useState, useCallback, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -73,6 +74,7 @@ function ConfirmRenewalButton({ enrollmentId }: { enrollmentId: string }) {
       return;
     }
     const r = (data || {}) as { sessions_remaining?: number; sessions_total?: number };
+    void runPrivateConfirmed(enrollmentId);
     toast({ title: "Renewal confirmed", description: `Bundle open: ${r.sessions_remaining} of ${r.sessions_total} classes.` });
     qc.invalidateQueries({ queryKey: ["admin"] });
   };
