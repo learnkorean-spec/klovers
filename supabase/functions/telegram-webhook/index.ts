@@ -78,6 +78,7 @@
 // The bot can only see messages sent TO it. It cannot read Re's own chats or
 // any group it has not been added to.
 
+import { readPick, sendToPicked } from "../_shared/suggestionStudent.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
 // A client built without a generated Database type. `ReturnType<typeof
@@ -374,6 +375,15 @@ Deno.serve(async (req) => {
       const chatId: number | undefined = cb.message?.chat?.id;
       const messageId: number | undefined = cb.message?.message_id;
       const tapperId: number | undefined = cb.from?.id;
+      // "sg:" = Re says which student a confirmed time suggestion belongs to.
+      const pick = readPick(cb.data);
+      if (pick) {
+        if (chatId && messageId && String(chatId) === String(cfg.admin_chat_id)) {
+          await answerCallbackQuery(cfg.bot_token, cb.id);
+          await editMessageText(cfg.bot_token, chatId, messageId, await sendToPicked(supabase, cfg, pick));
+        } else await answerCallbackQuery(cfg.bot_token, cb.id);
+        return new Response("ok");
+      }
       // "att:" = confirming attendance of a lesson that already happened
       // (telegram-attendance-ask). "resched:" = confirming/declining a
       // newly proposed class time (Re messaging the group directly about a

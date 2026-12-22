@@ -7,6 +7,7 @@
 //             every other Klovers letter).
 //   Telegram  when the bot already has a chat with this person
 //             (time_suggestion_chat_id): the same text from the bot.
+//   unknown   to the bot: Re is asked on Telegram which student it is.
 //   neither   (a WhatsApp number with no Telegram): nothing is sent and the
 //             panel keeps "Tell the student" as the way to reach them.
 //
@@ -15,6 +16,7 @@
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
 import { addSuggestionToCalendar, goesOnCalendar } from "../_shared/suggestionCalendar.ts";
+import { askWhichStudent } from "../_shared/suggestionStudent.ts";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
 import { buildNotice, noticeText, type Suggestion } from "../_shared/timeSuggestionNotice.ts";
 
@@ -100,6 +102,14 @@ Deno.serve(async (req) => {
       else errors.push(`telegram: ${sent.description}`);
     } catch (e) {
       errors.push(`telegram: ${String(e)}`);
+    }
+  } else if (row.source !== "hu_group") {
+    // Unknown to the bot: Re picks the student from a list on Telegram.
+    try {
+      const failed = await askWhichStudent(db, await getTelegramConfig(db), row, via.includes("email"));
+      if (failed) errors.push(`ask which student: ${failed}`);
+    } catch (e) {
+      errors.push(`ask which student: ${String(e)}`);
     }
   }
 
