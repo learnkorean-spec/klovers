@@ -40,10 +40,21 @@ export interface PayLaterEnrollment {
   timezone: string | null;
   admin_notes: string | null;
   study_focus?: string | null;
+  course_language?: string | null;
 }
 
+export const COURSE_AR: Record<string, string> = { english: "الإنجليزية", arabic: "العربية", hungarian: "المجرية" };
+const COURSE_EN: Record<string, string> = { english: "English", arabic: "Arabic", hungarian: "Hungarian" };
+const inEnglish = (e: { admin_notes: string | null }) => !!e.admin_notes?.includes("[lang en]");
+const courseTag = (e: { course_language?: string | null }) =>
+  COURSE_AR[e.course_language ?? ""] ? ` (${COURSE_AR[e.course_language!]})` : "";
+
+/** "Sunday 22:30, ..." -> one line per day, in English. */
+const dayLinesEn = (preferredTime: string | null) =>
+  [...(preferredTime ?? "").matchAll(/([A-Za-z]+)\s+(\d{1,2}:\d{2})/g)].map((m) => `• ${m[1]} at ${m[2]}`);
+
 export const ENROLLMENT_COLUMNS =
-  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus, package_id, created_at, level, payment_method";
+  "id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, approval_status, payment_status, study_focus, package_id, created_at, level, payment_method, course_language";
 
 /** "Sunday 22:30, Thursday 22:00" -> one Arabic line per day, Sunday first. */
 export function dayLines(preferredTime: string | null, preferredDay: string | null): string[] {
@@ -66,6 +77,7 @@ export const cardLink = (notes: string | null | undefined): string | null =>
 export function payLines(e: Pick<PayLaterEnrollment, "id" | "currency" | "admin_notes">): string[] {
   const card = cardLink(e.admin_notes);
   if (card) return ["ادفع بالكارت من هنا:", card];
+  if (e.currency && e.currency !== "EGP") return ["الدفع بالبطاقة: سيرسل لك المعلّم رابط الدفع."];
   return [
     ...(e.currency === "EGP" ? ["طريقة الدفع:", "• إنستا باي: 01126762062"] : []),
     `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
@@ -95,6 +107,8 @@ export type Quote = ReturnType<typeof extraDaysQuote>;
 
 /** Puts the extra days on an unpaid EGP private enrollment, and returns the breakdown. */
 export async function applyExtraDays(supabase: Db, e: PayLaterEnrollment): Promise<Quote | null> {
+  // Other languages are priced in full when booked (coursePrivate.ts).
+  if ((e.course_language ?? "korean") !== "korean") return null;
   if (e.plan_type !== "private" || e.currency !== "EGP" || cardLink(e.admin_notes)) return null;
   const { data: price } = await supabase.from("egp_prices")
     .select("amount_egp").eq("plan_type", "private").eq("duration", e.duration).maybeSingle();
@@ -120,9 +134,24 @@ export function payLaterText(name: string, e: PayLaterEnrollment, quote: Quote |
   const months = e.duration === 1 ? "شهر واحد" : e.duration === 2 ? "شهران" : `${e.duration} أشهر`;
   const days = dayLines(e.preferred_time, e.preferred_day);
   const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
+  if (inEnglish(e)) {
+    return [
+      `Hi ${name.trim().split(/\s+/)[0]} 🌸`,
+      `Your private ${COURSE_EN[e.course_language ?? ""] ?? ""} classes are booked.`,
+      "",
+      `📦 ${e.classes_included} private classes, 1 hour each`,
+      `💰 Price: ${e.amount} ${e.currency ?? ""}`,
+      `\n🗓 Your times (${e.timezone ?? ""}):\n${dayLinesEn(e.preferred_time).join("\n")}`,
+      "",
+      "Your teacher will confirm the times here.",
+      ...(e.currency === "EGP"
+        ? ["Pay by InstaPay to 01126762062, then upload the receipt:", `${SITE}/pay/${e.id}`]
+        : ["Your teacher will send you the card payment link."]),
+    ].join("\n");
+  }
   return [
     `أهلاً ${name.trim().split(/\s+/)[0]} 🌸`,
-    "تم تسجيل حجزك للحصص الخاصة.",
+    `تم تسجيل حجزك للحصص الخاصة${courseTag(e)}.`,
     "",
     ...(quote && quote.extra_days > 0
       ? [
@@ -167,7 +196,7 @@ async function ensureStudent(supabase: Db, e: PayLaterEnrollment): Promise<{ id:
   }
   const { data: created, error } = await supabase.from("teacher_students").insert({
     full_name: profile?.name?.trim() || email?.split("@")[0] || "Student",
-    subject: profile?.track === "english" ? "english" : "korean",
+    subject: COURSE_AR[e.course_language ?? ""] ? e.course_language : profile?.track === "english" ? "english" : "korean",
     status: "active",
     user_id: e.user_id,
     currency: /^[A-Z]{3}$/.test(e.currency ?? "") ? e.currency : null,
@@ -250,7 +279,7 @@ export async function runPayLater(
     await mark(supabase, e, REQUESTED);
     const student = await ensureStudent(supabase, e);
     await sendText(cfg.bot_token, cfg.admin_chat_id,
-      `🕓 ${student.full_name} اختار "الدفع لاحقاً": ${e.classes_included} حصص، ${e.amount} ${e.currency ?? ""}. المواعيد: ${e.preferred_time ?? "-"}${focusLine(e)}`);
+      `🕓 ${student.full_name} اختار "الدفع لاحقاً"${courseTag(e)}: ${e.classes_included} حصص، ${e.amount} ${e.currency ?? ""}. المواعيد: ${e.preferred_time ?? "-"}${focusLine(e)}`);
   }
   const student = await ensureStudent(supabase, e);
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);
@@ -352,6 +381,19 @@ export function confirmedText(
 ): string {
   const days = dayLines(e.preferred_time, e.preferred_day);
   const zone = e.timezone ? ` (بتوقيت ${e.timezone.split("/").pop()?.replace(/_/g, " ")})` : "";
+  if (inEnglish(e)) {
+    return [
+      `Payment confirmed, ${name.trim().split(/\s+/)[0]} ✅`,
+      `📦 ${e.classes_included} private classes, ${e.amount} ${e.currency ?? ""}, 1 hour each`,
+      "",
+      `🗓 Your weekly times (${e.timezone ?? ""}):`,
+      ...dayLinesEn(e.preferred_time),
+      "",
+      extra.meetingUrl ? `🎥 Class link (Google Meet):\n${extra.meetingUrl}` : "🎥 Your class link will be sent here before the first class.",
+      "",
+      `📊 Your dashboard:\n${SITE}/dashboard`,
+    ].join("\n");
+  }
   return [
     `تم تأكيد دفعك يا ${name.trim().split(/\s+/)[0]} ✅`,
     `📦 ${e.classes_included} حصة خاصة، ${e.amount} ${e.currency ?? ""}، مدة الحصة ساعة`,
@@ -427,7 +469,7 @@ export async function runConfirmed(
     const { error } = await supabase.from("student_bundles").insert({
       student_id: student.id,
       source: "custom",
-      label: `حصص خاصة (${e.duration === 1 ? "شهر" : `${e.duration} أشهر`})`,
+      label: `حصص خاصة${courseTag(e)} (${e.duration === 1 ? "شهر" : `${e.duration} أشهر`})`,
       total_classes: e.classes_included,
       total_price: e.amount,
       currency: e.currency || "EGP",
@@ -464,7 +506,7 @@ export async function runConfirmed(
       available_from: new Date().toISOString(), assigned_by: "auto:private-paid",
     }, { onConflict: "user_id,book_id", ignoreDuplicates: true });
     if (!error) hasBook = true;
-  } else if (!hasBook) {
+  } else if (!hasBook && (e.course_language ?? "korean") === "korean") {
     problems.push(`مفيش كتاب جاهز لمستوى ${e.level ?? "-"}`);
   }
 

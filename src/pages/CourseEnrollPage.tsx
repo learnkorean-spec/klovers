@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import PayLaterCard from "@/components/PayLaterCard";
+import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,6 +68,17 @@ const CourseEnrollPage = () => {
   const [track, setTrack] = useState<ArabicTrack>("fusha");
   const [level, setLevel] = useState("level_1");
 
+  // Private times picked here, and whether she is signed in to book them.
+  const navigate = useNavigate();
+  const [picked, setPicked] = useState<{ picks: string[]; timezone: string }>({ picks: [], timezone: "" });
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [payFailed, setPayFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void supabase.auth.getSession().then(({ data }) => { if (live) setSignedIn(!!data?.session); });
+    return () => { live = false; };
+  }, []);
+
   const price = useMemo(
     () => (course && country ? packagePrice(course, classType, months, country) : null),
     [course, classType, months, country],
@@ -73,6 +86,16 @@ const CourseEnrollPage = () => {
 
   if (!course || !meta) return <Navigate to="/" replace />;
   const label = price ? packageLabel(price, months) : null;
+  const booking = () => ({
+    action: "course_private", course, duration: months, country,
+    picks: picked.picks, timezone: picked.timezone, lang: isAr ? "ar" : "en",
+  });
+  const payNow = async () => {
+    setPayFailed(false);
+    const { data, error } = await supabase.functions.invoke("pay-later", { body: { ...booking(), pay_now: true } });
+    if (error || !data?.enrollment_id) setPayFailed(true);
+    else navigate(`/pay/${data.enrollment_id}`);
+  };
   const classesText = (n: number) => tr(`${n} classes`, `${n} ${n <= 10 ? "حصص" : "حصة"}`);
   const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(`${d} months`, `${d} أشهر`));
   const money = (p: PackagePrice) =>
@@ -221,7 +244,33 @@ const CourseEnrollPage = () => {
                 level={course === "hungarian" ? undefined : level}
                 track={course === "arabic" ? track : undefined} />
             ) : (
-              <PrivateClassCalendar language={course} accentColor={meta.color} standalone packageNote={`Package: ${label}`} />
+              <>
+                <PrivateClassCalendar language={course} accentColor={meta.color} standalone
+                  onPicks={(picks, timezone) => setPicked({ picks, timezone })} />
+                {picked.picks.length > 0 && price && (
+                  <div className="mt-4">
+                    <p className="text-sm font-semibold">
+                      {tr("Total", "الإجمالي")}: {money({ ...price, amount: price.amount * picked.picks.length })} · {classesText(DURATION_CLASSES[months] * picked.picks.length)}
+                    </p>
+                    {signedIn === false && (
+                      <Button asChild size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }}>
+                        <Link to={`/signup?redirect=${encodeURIComponent(`/enroll/${course}`)}`}>{tr("Create an account to book", "أنشئ حساباً للحجز")}</Link>
+                      </Button>
+                    )}
+                    {signedIn && (
+                      <>
+                        {price.currency === "EGP" && (
+                          <Button type="button" size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }} onClick={payNow}>
+                            {tr("Pay now with InstaPay", "ادفع الآن بإنستا باي")}
+                          </Button>
+                        )}
+                        <PayLaterCard booking={booking} />
+                        {payFailed && <p className="mt-2 text-sm text-destructive">{tr("Something went wrong. Try again.", "حدثت مشكلة، حاول مرة أخرى.")}</p>}
+                      </>
+                    )}
+                  </div>
+                )}
+              </>
             )}
 
             <Card className="mt-6">
@@ -235,8 +284,8 @@ const CourseEnrollPage = () => {
                       "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (card outside Egypt, InstaPay in Egypt) and 48 hours to pay.",
                       "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو إنستا باي داخل مصر) ولديك 48 ساعة للدفع.")
                     : tr(
-                      "The teacher confirms your times, then sends you the payment details for your package.",
-                      "تؤكد المعلمة مواعيدك، ثم ترسل لك تفاصيل الدفع لباقتك.")}
+                      "Pay now or later. Your booking details go to your private Telegram group, and after payment you get your class link and dashboard. Each extra weekly day is charged as another package.",
+                      "ادفع الآن أو لاحقاً. تصلك تفاصيل الحجز في جروب تيليجرام الخاص بك، وبعد الدفع يصلك رابط الحصة ولوحتك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")}
                 </p>
               </CardContent>
             </Card>

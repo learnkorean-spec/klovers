@@ -40,6 +40,8 @@ interface Props {
   className?: string;
   /** True where there are no group courses (English, Arabic): the calendar is the main way to start. */
   standalone?: boolean;
+  /** Set on the enrol page: the picks become a booking there, not a time request. */
+  onPicks?: (picks: string[], timeZone: string) => void;
 }
 
 const ERRORS: Record<string, [string, string]> = {
@@ -50,7 +52,7 @@ const ERRORS: Record<string, [string, string]> = {
 
 const dayKey = (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz });
 
-const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote }: Props) => {
+const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote, onPicks }: Props) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
@@ -79,6 +81,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
     const all: string[] = (Intl as any).supportedValuesOf?.("timeZone") ?? COUNTRIES.map(([, z]) => z);
     return all.includes(tz) ? all : [tz, ...all];
   }, [tz]);
+
+  useEffect(() => { onPicks?.(picks, tz); }, [picks, tz]);
 
   const load = async () => {
     const { data, error: e } = await (supabase as any).rpc("get_free_times");

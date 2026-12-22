@@ -10,6 +10,7 @@ import {
 } from "../_shared/payLater.ts";
 import { runGroupConfirmed, runGroupPayLater } from "../_shared/groupPayLater.ts";
 import { cardBooking } from "../_shared/cardPayLater.ts";
+import { coursePrivateBooking } from "../_shared/coursePrivate.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -56,6 +57,19 @@ Deno.serve(async (req) => {
       action = "";
     } catch (err) {
       console.error("card booking failed", err);
+      return json({ error: "Could not complete" }, 500);
+    }
+  }
+  // English, Arabic, Hungarian private: the booking is made here, priced here.
+  if (action === "course_private") {
+    try {
+      const made = await coursePrivateBooking(supabase, auth.user!.id, body);
+      if ("error" in made) return json({ error: made.error }, made.error === "time_taken" ? 409 : 400);
+      if (body.pay_now === true) return json({ status: "booked", enrollment_id: made.id });
+      id = made.id;
+      action = "";
+    } catch (err) {
+      console.error("course booking failed", err);
       return json({ error: "Could not complete" }, 500);
     }
   }
