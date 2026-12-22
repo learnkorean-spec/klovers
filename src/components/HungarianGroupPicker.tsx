@@ -90,10 +90,12 @@ function levelLabel(course: GroupCourse, s: Slot, tr: Tr): string | null {
   return t && l ? `${tr(t.name.en, t.name.ar)} · ${tr(l.name.en, l.name.ar)} (${l.cefr})` : null;
 }
 
-const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel, level, track }: {
+const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel, level, track, initialCountry }: {
   tr: Tr; accentColor: string; course?: GroupCourse; packageLabel?: string;
   /** Show only this level (and Arabic track); chosen on the enrol page. */
   level?: string; track?: string;
+  /** Country already chosen on the enrol page, so the student does not pick it twice. */
+  initialCountry?: string;
 }) => {
   const isAr = tr("en", "ar") === "ar";
   const [slots, setSlots] = useState<Slot[] | null>(null);
@@ -101,6 +103,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [country, setCountry] = useState(() => {
+    if (initialCountry) return initialCountry;
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
     return normalizeCountry("", tz) || "";
@@ -171,7 +174,10 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
   };
 
   const close = () => { setChosen(null); setCode(""); setError(""); };
-  if (!slots || slots.length === 0) return null;
+  if (slots === null) return (
+    <p className="mb-10 text-center text-sm text-foreground/60">{tr("Loading the class times…", "جارٍ تحميل مواعيد الحصص…")}</p>
+  );
+  if (slots.length === 0) return null;
   const suggestedOpen = slots.some((s) => s.kind === "suggested" && s.status === "forming");
   const almost = (s: Slot) => s.status === "forming" && s.taken > 0 && s.taken < s.min_to_run;
 
@@ -302,7 +308,9 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                 </div>
                 {priceLabel() && (
                   <p className="text-sm text-foreground/70">
-                    {tr(`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
+                    {packageLabel
+                      ? tr(`Your package: ${priceLabel()}.`, `باقتك: ${priceLabel()}.`)
+                      : tr(`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
                   </p>
                 )}
                 {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

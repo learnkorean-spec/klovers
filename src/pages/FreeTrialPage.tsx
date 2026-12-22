@@ -99,19 +99,25 @@ const FreeTrialPage = () => {
     const locale = isAr ? "ar-EG" : isId ? "id-ID" : "en-US";
     const tz = viewerTimezone();
     // Page-language slots first (stable: the hook already sorts by start time).
+    // Then the most booked session first (Re, 22 Dec 2026), so new students join it.
     const ordered = [...slots].sort(
-      (a, b) => Number(!matchesPage(a.language)) - Number(!matchesPage(b.language)),
+      (a, b) => Number(!matchesPage(a.language)) - Number(!matchesPage(b.language))
+        || (b.bookedCount ?? 0) - (a.bookedCount ?? 0),
     );
     return ordered.map((slot) => ({
       key: `${slot.date}-${slot.startTime}-${slot.language ?? "any"}`,
       day: slot.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz }),
       time: slot.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }),
-      languageLabel:
+      languageLabel: [
         slot.language === "arabic"
           ? (isAr ? "الحصة بالعربية" : isId ? "Kelas berbahasa Arab" : "Class in Arabic")
           : slot.language === "english"
             ? (isAr ? "الحصة بالإنجليزية" : isId ? "Kelas berbahasa Inggris" : "Class in English")
             : null,
+        (slot.bookedCount ?? 0) > 0
+          ? (isAr ? `انضم ${slot.bookedCount}` : isId ? `${slot.bookedCount} sudah bergabung` : `${slot.bookedCount} already joined`)
+          : null,
+      ].filter(Boolean).join(" · ") || null,
       isFull: seatsLeft(slot) === 0,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -486,15 +492,13 @@ const FreeTrialPage = () => {
               </h2>
               <p className="text-sm text-muted-foreground">
                 {/* The cadence is a rule, not a shortage, and it reads as one.
-                    Source: supabase/migrations/20260919150000_monthly_trial_weekend.sql
-                    — Re, 19 Sep 2026: trials run on the first Friday and the
-                    first Saturday of the month. Said without a count of seats,
-                    because that is configuration (trial_settings.capacity) and
-                    this page reads the live slots rather than assuming it. */}
+                    Re, 20 Dec 2026: trials run every week, Arabic on Fridays and
+                    English on Sundays and Friday evening (trial_settings
+                    rollover_mode weekly). Said without a count of seats. */}
                 {tr(
-                  "Trial classes open once a month, on the first Friday and Saturday, and run as real small-group classes, so the number of seats is small. Times are shown in your own time zone.",
-                  "تُفتح الحصص التجريبية مرة كل شهر، في أول جمعة وسبت منه، وتُدار كحصص حقيقية في مجموعات صغيرة، لذلك يكون عدد المقاعد محدودًا. والأوقات معروضة بالتوقيت المحلي.",
-                  "Kelas percobaan dibuka sekali sebulan, pada Jumat dan Sabtu pertama, dan berjalan sebagai kelas kelompok kecil sungguhan, jadi jumlah kursinya terbatas. Waktu ditampilkan sesuai zona waktumu.",
+                  "Trial classes run every week and are real small-group classes of up to 10 people. The time most people already chose is shown first. Times are shown in your own time zone.",
+                  "الحصص التجريبية كل أسبوع، وتُدار كحصص حقيقية في مجموعات صغيرة حتى 10 أشخاص. الموعد الذي اختاره أكثر الناس يظهر أولًا. والأوقات معروضة بالتوقيت المحلي.",
+                  "Kelas percobaan berlangsung setiap minggu sebagai kelas kelompok kecil sungguhan, hingga 10 orang. Waktu yang paling banyak dipilih tampil paling atas. Waktu ditampilkan sesuai zona waktumu.",
                 )}
               </p>
             </div>

@@ -223,7 +223,10 @@ const PersonalTrialBooking = ({
             </p>
           )}
           <p className="mt-3 text-sm text-foreground/60">
-            {tr(
+            {meetingUrl ? tr(
+              "Save this link. We'll also remind you by email or WhatsApp before the class.",
+              "احفظ هذا الرابط، وسنذكّرك أيضًا عبر البريد الإلكتروني أو واتساب قبل الحصة.",
+            ) : tr(
               "We'll reach out by email or WhatsApp to confirm and send the class link.",
               "سنتواصل معك عبر البريد الإلكتروني أو واتساب للتأكيد وإرسال رابط الحصة.",
             )}

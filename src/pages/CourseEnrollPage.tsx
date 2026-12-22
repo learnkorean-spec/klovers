@@ -214,7 +214,7 @@ const CourseEnrollPage = () => {
             </div>
 
             {classType === "group" ? (
-              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label}
+              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label} initialCountry={country}
                 level={course === "hungarian" ? undefined : level}
                 track={course === "arabic" ? track : undefined} />
             ) : (
