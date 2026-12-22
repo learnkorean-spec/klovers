@@ -15,16 +15,21 @@ import { COUNTRIES } from "@/components/SuggestTime";
  * any days they like. Each pick goes through suggest_class_time, so Re still
  * confirms every one from admin notifications and nothing is booked unseen.
  * Group classes keep their fixed times; this is for private lessons only.
+ *
+ * "student" (22 Dec 2026): on a private student's dashboard the picks are her
+ * WEEKLY class days, one time per weekday. When Re confirms one, the admin panel
+ * adds it to her weekly classes (source private_weekly).
  */
 
 const MAX_PICKS = 4;
 
-export type PrivateClassLanguage = "hungarian" | "english" | "arabic";
+export type PrivateClassLanguage = "hungarian" | "english" | "arabic" | "student";
 
 const SOURCE: Record<PrivateClassLanguage, string> = {
   hungarian: "private_hungarian",
   english: "private_english",
   arabic: "private_arabic",
+  student: "private_weekly",
 };
 
 interface Props {
@@ -50,6 +55,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
   const isAr = siteLanguage === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
   const locale = isAr ? "ar" : "en";
+  const weekly = language === "student";
 
   const [times, setTimes] = useState<Date[] | null>(null);
   const [tz, setTz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -65,6 +71,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sentCount, setSentCount] = useState(0);
+  /** A signed-in student with name and contact on file is not asked again. */
+  const [known, setKnown] = useState(false);
 
   const regionNames = useMemo(() => new Intl.DisplayNames([locale], { type: "region" }), [locale]);
   const zones = useMemo<string[]>(() => {
@@ -80,10 +88,19 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
 
   useEffect(() => {
     void load();
-    void supabase.auth.getSession().then(({ data: { session } }) => {
+    void supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return;
-      setName((n) => n || session.user.user_metadata?.name || "");
-      setContact((c) => c || session.user.email || "");
+      let n: string = session.user.user_metadata?.name || "";
+      let c: string = session.user.email || "";
+      if (weekly) {
+        const { data: p, error: pErr } = await (supabase as any).from("profiles").select("name")
+          .eq("user_id", session.user.id).maybeSingle();
+        if (pErr) console.error("[PrivateClassCalendar] profile:", pErr.message);
+        n = (p?.name || n).trim();
+        if (n.length >= 2 && c.length >= 5) setKnown(true);
+      }
+      setName((x) => x || n);
+      setContact((x) => x || c);
     });
   }, []);
 
@@ -151,8 +168,11 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
     setError("");
     setPicks((p) => {
       if (p.includes(iso)) return p.filter((x) => x !== iso);
-      if (p.length >= MAX_PICKS) return p;
-      return [...p, iso].sort();
+      // Weekly picks: a second time on the same weekday replaces the first.
+      const weekdayOf = (x: string) => new Date(x).toLocaleDateString("en-US", { weekday: "short", timeZone: tz });
+      const kept = weekly ? p.filter((x) => weekdayOf(x) !== weekdayOf(iso)) : p;
+      if (kept.length >= MAX_PICKS) return p;
+      return [...kept, iso].sort();
     });
   };
 
@@ -199,10 +219,17 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
       <div className="rounded-xl border bg-background p-5 sm:p-6">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
           <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
-          {tr("Private lessons: choose from the calendar", "الحصص الخاصة: اختر من التقويم")}
+          {weekly
+            ? tr("Book your weekly class days", "احجز أيام حصصك الأسبوعية")
+            : tr("Private lessons: choose from the calendar", "الحصص الخاصة: اختر من التقويم")}
         </h3>
         <p className="mt-1 text-sm text-foreground/70">
-          {standalone
+          {weekly
+            ? tr(
+                "Choose one day or more (up to 4 a week). Each one repeats weekly after the teacher confirms it.",
+                "اختر يومًا أو أكثر (حتى 4 أيام في الأسبوع). يتكرر كل موعد أسبوعيًا بعد تأكيد المعلمة.",
+              )
+            : standalone
             ? tr(
                 "Choose your own lesson times from the teacher's free hours, shown in your time zone. The teacher confirms every time with you.",
                 "اختر مواعيد حصصك من ساعات المعلمة المتاحة بتوقيت بلدك. تؤكد لك المعلمة كل موعد.",
@@ -343,6 +370,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
                         </li>
                       ))}
                     </ul>
+                    {!known && (<>
                     <div className="space-y-1">
                       <Label htmlFor="pc-name">{tr("Your name", "الاسم")}</Label>
                       <Input id="pc-name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -351,6 +379,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
                       <Label htmlFor="pc-contact">{tr("Email or WhatsApp number", "البريد الإلكتروني أو رقم واتساب")}</Label>
                       <Input id="pc-contact" dir="ltr" value={contact} onChange={(e) => setContact(e.target.value)} />
                     </div>
+                    </>)}
                     <div className="space-y-1">
                       <Label htmlFor="pc-note">{tr("Note (optional)", "ملاحظة (اختياري)")}</Label>
                       <Textarea id="pc-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />

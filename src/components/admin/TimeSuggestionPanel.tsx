@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
+import { TIMEZONE } from "@/constants/scheduling";
+import { weeklyClassFromSuggestion } from "@/lib/weeklyClassFromSuggestion";
 import { buildNotice, noticeText } from "../../../supabase/functions/_shared/timeSuggestionNotice";
 
 type Row = {
@@ -24,6 +26,7 @@ const SOURCE_LABELS: Record<string, string> = {
   change_class: "Change class (student)",
   resubmit_schedule: "Resubmit schedule",
   private_student: "Private student",
+  private_weekly: "Private student: weekly class",
   hu_group: "Hungarian group: new class",
 };
 const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
@@ -126,6 +129,24 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
     return via;
   };
 
+  /** A confirmed weekly pick is added to the student's weekly classes. */
+  const addWeeklyClass = async (r: Row) => {
+    const fail = (description: string) =>
+      toast({ title: "Confirmed, but not added to weekly classes", description, variant: "destructive" });
+    const { data: st, error: stErr } = await (supabase as any).from("teacher_students").select("id")
+      .eq("user_id", r.user_id).limit(2);
+    if (stErr || st?.length !== 1) return fail(stErr?.message ?? "No single student record for this account. Add it in My students.");
+    const slot = weeklyClassFromSuggestion(r.starts_at, TIMEZONE);
+    const { data: same, error: sameErr } = await (supabase as any).from("teacher_student_classes").select("id")
+      .eq("student_id", st[0].id).eq("weekday", slot.weekday).eq("start_time", slot.start_time).is("effective_to", null);
+    if (sameErr) return fail(sameErr.message);
+    if (same?.length) return;
+    const { error } = await (supabase as any).from("teacher_student_classes")
+      .insert({ student_id: st[0].id, ...slot, duration_minutes: r.duration_min, timezone: TIMEZONE });
+    if (error) return fail(error.message);
+    toast({ title: "Added to weekly classes" });
+  };
+
   const resolve = async (ids: string[], confirm: boolean) => {
     setBusy(true);
     let last = "";
@@ -139,6 +160,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       }
       last = data;
       if (one === row?.id) setRow((r) => (r ? { ...r, status: data } : r));
+      if (data === "confirmed" && one === row?.id && row.source === "private_weekly") await addWeeklyClass(row);
       if (data === "confirmed" || data === "declined") {
         const via = await notify(one);
         if (via?.length) told += 1; else notTold += 1;
@@ -213,7 +235,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
         <p className="text-primary">Still free in your calendar and on the site.</p>
       )}
 
-      {row.status === "pending" && others.length > 0 && (
+      {row.status === "pending" && row.source !== "private_weekly" && others.length > 0 && (
         <div className="space-y-2 rounded border border-primary/40 bg-background p-2">
           <p className="font-medium">
             {others.length} more waiting for {sourceLabel(row.source)} within an hour of this time. They can start as one group.
@@ -249,7 +271,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
       ) : row.status === "confirmed" ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium text-primary">Confirmed</span>
-          <Button size="sm" variant="outline" asChild><a href={isGroup ? `${calendarHref}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY")}` : calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
+          <Button size="sm" variant="outline" asChild><a href={isGroup || row.source === "private_weekly" ? `${calendarHref}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY")}` : calendarHref} target="_blank" rel="noreferrer">Add to Google Calendar</a></Button>
           <Button size="sm" variant="outline" asChild><a href={contactHref} target="_blank" rel="noreferrer">Tell the student</a></Button>
         </div>
       ) : (

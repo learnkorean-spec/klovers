@@ -90,6 +90,17 @@ export function buildNotice(s: Suggestion, seatCode: string | null): Notice {
     };
   }
 
+  if (s.source === "private_weekly") {
+    const link = `${SITE}/dashboard`;
+    return {
+      subject: "Your weekly class day is confirmed | تم تأكيد موعد حصتك الأسبوعية",
+      ar: `أهلاً ${name} 👋\nتم تأكيد موعد حصتك الأسبوعية ✅\nكل ${when(s, true, true)}، ${len} دقيقة، من ${firstDay(s, true)}.`,
+      en: `Hi ${name}, your weekly class is confirmed: every ${when(s, false, true)}, ${len} minutes, from ${firstDay(s, false)}.`,
+      link,
+      linkLabel: "My lessons | حصصي",
+    };
+  }
+
   return {
     subject: "Your class time is confirmed | تم تأكيد موعد حصتك",
     ar: `أهلاً ${name} 👋\nتم تأكيد موعد حصتك ✅\n${when(s, true, false)}، ${len} دقيقة.\nلو عندك أي سؤال رد على الرسالة دي.`,
