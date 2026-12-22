@@ -58,6 +58,8 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
   const tr = (en: string, ar: string) => (isAr ? ar : en);
   const locale = isAr ? "ar" : "en";
   const weekly = language === "student";
+  // Booking here or weekly class days: the picks repeat, one time per weekday.
+  const repeats = weekly || !!onPicks;
 
   const [times, setTimes] = useState<Date[] | null>(null);
   const [tz, setTz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -174,7 +176,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
       if (p.includes(iso)) return p.filter((x) => x !== iso);
       // Weekly picks: a second time on the same weekday replaces the first.
       const weekdayOf = (x: string) => new Date(x).toLocaleDateString("en-US", { weekday: "short", timeZone: tz });
-      const kept = weekly ? p.filter((x) => weekdayOf(x) !== weekdayOf(iso)) : p;
+      const kept = repeats ? p.filter((x) => weekdayOf(x) !== weekdayOf(iso)) : p;
       if (kept.length >= MAX_PICKS) return p;
       return [...kept, iso].sort();
     });
@@ -223,12 +225,12 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
       <div className="rounded-xl border bg-background p-5 sm:p-6">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
           <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
-          {weekly
+          {repeats
             ? tr("Book your weekly class days", "احجز أيام حصصك الأسبوعية")
             : tr("Private lessons: choose from the calendar", "الحصص الخاصة: اختر من التقويم")}
         </h3>
         <p className="mt-1 text-sm text-foreground/70">
-          {weekly
+          {repeats
             ? tr(
                 "Choose one day or more (up to 4 a week). Each one repeats weekly after the teacher confirms it.",
                 "اختر يومًا أو أكثر (حتى 4 أيام في الأسبوع). يتكرر كل موعد أسبوعيًا بعد تأكيد المعلمة.",
@@ -374,6 +376,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
                         </li>
                       ))}
                     </ul>
+                    {!onPicks && (<>
                     {!known && (<>
                     <div className="space-y-1">
                       <Label htmlFor="pc-name">{tr("Your name", "الاسم")}</Label>
@@ -397,6 +400,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
                     >
                       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : tr(`Send ${picks.length} time${picks.length > 1 ? "s" : ""}`, `إرسال ${picks.length} من المواعيد`)}
                     </Button>
+                    </>)}
                   </div>
                 )}
               </>
