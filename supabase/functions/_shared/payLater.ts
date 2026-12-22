@@ -359,6 +359,38 @@ export function confirmedText(
   ].join("\n");
 }
 
+/**
+ * Puts the classes on Re's Google Calendar right away through her Apps Script
+ * web app, which also makes the Meet link. Returns that link, or null. Not set
+ * up (no app_settings row) or failing: the scheduled task adds them later.
+ */
+async function addToCalendar(
+  supabase: Db,
+  enrollmentId: string,
+  studentId: string,
+): Promise<{ ok: boolean; meetingUrl: string | null }> {
+  const { data: setting } = await supabase.from("app_settings")
+    .select("value").eq("key", "calendar_script_url").maybeSingle();
+  if (!setting?.value) return { ok: true, meetingUrl: null };
+  try {
+    const { data: job, error } = await supabase.from("calendar_jobs")
+      .insert({ enrollment_id: enrollmentId, student_id: studentId }).select("nonce").single();
+    if (error) throw error;
+    const res = await fetch(setting.value, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nonce: job.nonce }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const body = await res.json();
+    if (body.error) throw new Error(body.error);
+    return { ok: true, meetingUrl: body.meeting_url ?? null };
+  } catch (err) {
+    console.error("calendar script failed", err);
+    return { ok: false, meetingUrl: null };
+  }
+}
+
 const LEVEL_BOOK: Record<string, string> = { hangul: "hangul-a0", level_1: "book-1" };
 
 /**
@@ -428,6 +460,12 @@ export async function runConfirmed(
   const { data: row } = await supabase.from("teacher_students")
     .select("meeting_url").eq("id", student.id).maybeSingle();
   let meetingUrl: string | null = row?.meeting_url ?? null;
+  const calendar = await addToCalendar(supabase, e.id, student.id);
+  if (!calendar.ok) problems.push("المواعيد ما اتضافتش في التقويم فوراً، المهمة المجدولة هتضيفها");
+  if (!meetingUrl && calendar.meetingUrl) {
+    meetingUrl = calendar.meetingUrl;
+    await supabase.from("teacher_students").update({ meeting_url: meetingUrl }).eq("id", student.id);
+  }
   if (!meetingUrl) {
     // Her own room from the pool; nothing for Re to add by hand.
     const { data: room, error } = await supabase.rpc("fn_assign_private_room", { _student: student.id });

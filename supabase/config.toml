@@ -260,3 +260,6 @@ verify_jwt = false
 
 [functions.hu-group-checkout]
 verify_jwt = false
+
+[functions.calendar-job]
+verify_jwt = false
