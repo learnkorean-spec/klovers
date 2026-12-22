@@ -1,10 +1,11 @@
-import { useRef, type MutableRefObject } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { PALETTE } from "../config/world";
 import type { PlayerState } from "../systems/state";
 import type { AvatarId } from "./characters";
 import RiggedBody, { type BodyControl, type DressRule } from "./RiggedBody";
 import { LINA_HAIR } from "./hairEngine";
+import { learnerShown } from "../systems/arrival";
 
 /**
  * The learners as real, rigged people: Adam (Mixamo "Josh") and Lina
@@ -39,6 +40,10 @@ export default function RealAvatar({
   /** Someone to greet: wave when they arrive, then talk while they stay near. */
   greet?: MutableRefObject<PlayerState>;
 }) {
+  // Mounted only once the body has loaded (it suspends until then).
+  useEffect(() => {
+    if (!greet) learnerShown();
+  }, [greet]);
   const control = useRef<BodyControl>({ clip: "idle", once: null, rate: 1 });
   const s = useRef({ greeted: false, wasAir: false });
 

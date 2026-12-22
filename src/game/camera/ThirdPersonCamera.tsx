@@ -28,9 +28,9 @@ const POV_EYE = 1.6;
  * gateway, never so far that it wanders into the scenery outside. Arriving just inside a gate, the camera then keeps its full
  * distance and frames the learner in the gateway instead of pressing in.
  */
-const OPENING_DEPTH = 2.4;
+const OPENING_DEPTH = 1.5;
 
-function cameraOpenings(layout: RoomLayout): Box2[] {
+function cameraOpenings(layout: RoomLayout, depth: number): Box2[] {
   const b = layout.bounds;
   const out: Box2[] = [];
   for (const p of layout.portals) {
@@ -40,10 +40,10 @@ function cameraOpenings(layout: RoomLayout): Box2[] {
     const cx = (z.minX + z.maxX) / 2;
     const cz = (z.minZ + z.maxZ) / 2;
     const nz = (z.maxZ - z.minZ) / 2 - 0.2;
-    if (z.maxZ >= b.maxZ - 1.2) out.push({ minX: cx - nx, maxX: cx + nx, minZ: b.maxZ - 1, maxZ: b.maxZ + OPENING_DEPTH });
-    else if (z.minZ <= b.minZ + 1.2) out.push({ minX: cx - nx, maxX: cx + nx, minZ: b.minZ - OPENING_DEPTH, maxZ: b.minZ + 1 });
-    else if (z.maxX >= b.maxX - 1.2) out.push({ minX: b.maxX - 1, maxX: b.maxX + OPENING_DEPTH, minZ: cz - nz, maxZ: cz + nz });
-    else if (z.minX <= b.minX + 1.2) out.push({ minX: b.minX - OPENING_DEPTH, maxX: b.minX + 1, minZ: cz - nz, maxZ: cz + nz });
+    if (z.maxZ >= b.maxZ - 1.2) out.push({ minX: cx - nx, maxX: cx + nx, minZ: b.maxZ - 1, maxZ: b.maxZ + depth });
+    else if (z.minZ <= b.minZ + 1.2) out.push({ minX: cx - nx, maxX: cx + nx, minZ: b.minZ - depth, maxZ: b.minZ + 1 });
+    else if (z.maxX >= b.maxX - 1.2) out.push({ minX: b.maxX - 1, maxX: b.maxX + depth, minZ: cz - nz, maxZ: cz + nz });
+    else if (z.minX <= b.minX + 1.2) out.push({ minX: b.minX - depth, maxX: b.minX + 1, minZ: cz - nz, maxZ: cz + nz });
   }
   return out;
 }
@@ -73,7 +73,10 @@ export default function ThirdPersonCamera({ player, camera, layout, onFirstLook 
   const initialised = useRef(false);
   const portrait = useRef(false);
   portrait.current = size.width < size.height;
-  const openings = useMemo(() => cameraOpenings(layout), [layout]);
+  // A phone held sideways sees much wider: from as far back, the gate's own
+  // posts and beam would frame it in black on three sides.
+  const wide = size.height < 500 && size.width > size.height;
+  const openings = useMemo(() => cameraOpenings(layout, wide ? 0.5 : OPENING_DEPTH), [layout, wide]);
   const lastLayout = useRef(layout);
   const bob = useRef(0);
   const firstLook = useRef(onFirstLook);
@@ -211,7 +214,15 @@ export default function ThirdPersonCamera({ player, camera, layout, onFirstLook 
     else {
       // Aim ahead of the learner and a little to the camera's right (less on
       // a narrow portrait screen), so the learner sits left of centre.
-      const sh = CAMERA.shoulder * (portrait.current ? 0.45 : 1);
+      // Backed out into a gateway, it looks straight down the middle: from
+      // over the shoulder the gate's near post and wall filled a third of
+      // the first view of every room entered through one.
+      const back = Math.max(0, c.distance - CAMERA.lookAhead);
+      const bx = p.x + Math.sin(c.yaw) * back;
+      const bz = p.z + Math.cos(c.yaw) * back;
+      const b = layout.bounds;
+      const outside = Math.max(b.minX - bx, bx - b.maxX, b.minZ - bz, bz - b.maxZ);
+      const sh = CAMERA.shoulder * (portrait.current ? 0.45 : 1) * clamp(-outside / 1.5, 0, 1);
       desired.current.set(
         p.x - Math.sin(c.yaw) * CAMERA.lookAhead + Math.cos(c.yaw) * sh,
         p.y + CAMERA.targetHeight,

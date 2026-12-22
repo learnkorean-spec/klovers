@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from "react";
+import { learnerShown } from "../systems/arrival";
 
 /**
  * If the rigged people cannot load (an old browser, a blocked download, a
@@ -11,6 +12,7 @@ export default class AvatarBoundary extends Component<{ fallback: ReactNode; chi
     return { failed: true };
   }
   componentDidCatch(e: unknown) {
+    learnerShown();
     console.warn("[world] rigged people unavailable, using simple figures", e);
   }
   render() {

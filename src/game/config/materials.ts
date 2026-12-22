@@ -934,6 +934,9 @@ vFolUp = ${merged ? "aFolUp" : "clamp(position.y + 0.5, 0.0, 1.0)"};
         `#include <common>
 ${florets ? "#define FOL_FLORETS" : ""}
 ${far ? "#define FOL_FAR" : ""}
+#define FOL_LEAF ${florets ? "26.0" : far ? "8.0" : "23.0"}
+#define FOL_TIP ${florets ? "0.9" : far ? "0.8" : "1.25"}
+#define FOL_WARM ${florets ? "vec3(1.0, 0.9, 0.94)" : "vec3(1.2, 1.08, 0.62)"}
 varying vec3 vFolPos;
 varying float vFolUp;
 float folHash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
@@ -944,7 +947,27 @@ float folNoise(vec3 p) {
     mix(mix(folHash(i), folHash(i + vec3(1,0,0)), u.x), mix(folHash(i + vec3(0,1,0)), folHash(i + vec3(1,1,0)), u.x), u.y),
     mix(mix(folHash(i + vec3(0,0,1)), folHash(i + vec3(1,0,1)), u.x), mix(folHash(i + vec3(0,1,1)), folHash(i + vec3(1,1,1)), u.x), u.y),
     u.z);
-}`,
+}
+// Which leaf (or petal, or spray of leaves far off) this point belongs to:
+// xyz its own random numbers, w how far from its middle (0 … about 1).
+vec4 folLeaf(vec3 p) {
+  vec3 i = floor(p - 0.5); vec3 f = p - i;
+  float best = 9.0; vec3 id = vec3(0.0);
+  for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++) {
+    vec3 g = vec3(float(x), float(y), float(z));
+    vec3 c = i + g;
+    vec3 h = fract(sin(vec3(dot(c, vec3(127.1, 311.7, 74.7)), dot(c, vec3(269.5, 183.3, 246.1)), dot(c, vec3(113.5, 271.9, 124.6)))) * 43758.5453);
+    vec3 o = g + 0.5 + (h - 0.5) * 0.8 - f;
+    // Leaves are longer than wide, each lying its own way.
+    vec3 lie = normalize(h - 0.5 + vec3(0.01));
+    float along = dot(o, lie);
+    float d2 = dot(o, o) - along * along * 0.6;
+    if (d2 < best) { best = d2; id = h; }
+  }
+  return vec4(id, sqrt(best));
+}
+vec4 folCell = vec4(0.5);
+float folNear = 0.0;`,
       )
       .replace(
         "#include <normal_fragment_maps>",
@@ -964,12 +987,28 @@ float folNoise(vec3 p) {
   float l0 = folNoise(lq);
   vec3 lg = vec3(folNoise(lq + vec3(0.2, 0.0, 0.0)) - l0, folNoise(lq + vec3(0.0, 0.2, 0.0)) - l0, folNoise(lq + vec3(0.0, 0.0, 0.2)) - l0) / 0.2;
   normal = normalize(normal - (viewMatrix * vec4(lg, 0.0)).xyz * bend);
+  // Every leaf tips its own way and catches the sun on its own.
+  normal = normalize(normal + (viewMatrix * vec4(folCell.xyz - 0.5, 0.0)).xyz * FOL_TIP * folNear);
 }`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
 {
+  // Leaves, not lumps: the crown is cut into leaves; where its surface turns
+  // away from the eye only the leaves themselves are left, so its outline is
+  // ragged with sky between, the way a tree's is. Fades to the plain shape
+  // where a leaf would be finer than a pixel.
+  vec3 leafP = vFolPos * FOL_LEAF;
+  float leafPx = max(length(dFdx(leafP)), length(dFdy(leafP)));
+  folNear = 1.0 - smoothstep(0.35, 1.15, leafPx);
+  folCell = folLeaf(leafP);
+  float facing = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+  float cut = mix(0.2, 1.3, smoothstep(0.05, 0.62, facing));
+  if (folNear > 0.02 && folCell.w > mix(1.4, cut, folNear)) discard;
+  float leafTone = mix(1.0, (0.72 + 0.5 * folCell.x) * (1.12 - 0.42 * smoothstep(0.25, 0.75, folCell.w)), folNear);
+  diffuseColor.rgb *= leafTone;
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * FOL_WARM, folCell.y * folNear);
 #ifdef FOL_FAR
   // Clumps a metre across, deep shade low in the crown and in the gaps
   // between clumps, a little sky in the colour (air between us and it).
@@ -994,9 +1033,20 @@ float folNoise(vec3 p) {
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.96, 0.95), smoothstep(0.6, 0.78, fl) * 0.4 * vFolUp);
 #endif
 }`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `{
+  // Thin leaves let the sun through: a crown seen against the light glows
+  // from inside, and its shaded side is never dead.
+  vec3 sunV = normalize((viewMatrix * vec4(0.8458, 0.4591, 0.2719, 0.0)).xyz);
+  float through = pow(max(dot(-sunV, normalize(vViewPosition)), 0.0), 3.0) * 0.9 + max(-dot(normal, sunV), 0.0) * 0.16;
+  outgoingLight += diffuseColor.rgb * ${florets ? "vec3(1.0, 0.72, 0.74)" : "vec3(1.15, 1.05, 0.35)"} * through * (0.35 + 0.65 * vFolUp);
+}
+#include <opaque_fragment>`,
       );
   };
-  m.customProgramCacheKey = () => `klovers-foliage-2${florets ? "-florets" : ""}${far ? "-far" : ""}${merged ? "-merged" : ""}`;
+  m.customProgramCacheKey = () => `klovers-foliage-3${florets ? "-florets" : ""}${far ? "-far" : ""}${merged ? "-merged" : ""}`;
   return m;
 }
 

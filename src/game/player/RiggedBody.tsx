@@ -152,10 +152,12 @@ function meanUnder(geometry: BufferGeometry, tex: Texture): number | null {
   return weight > 0.5 ? sum / weight : null;
 }
 
-/** The texture's average colour (linear RGB) over the faces of this mesh, or null. */
 /** The most a skin tone may brighten the texture, per channel. */
 const SKIN_LIMIT = 2.6;
+/** How much of its charted colour skin gives back, per channel. */
+const SKIN_LIGHT = [0.72, 0.64, 0.58];
 
+/** The texture's average colour (linear RGB) over the faces of this mesh, or null. */
 function meanColorUnder(geometry: BufferGeometry, tex: Texture): [number, number, number] | null {
   const px = readLuminance(tex);
   const uv = geometry.getAttribute("uv");
@@ -251,10 +253,56 @@ function rim(mat: MeshStandardMaterial, strength = 0.2) {
  * Skin: Mixamo's gloss maps read as wet, oily skin under the sky light
  * (bright patches on foreheads and noses). A floor on roughness keeps a soft
  * sheen without the shine.
+ *
+ * And skin is not a painted shell: light sinks in and comes out a little
+ * further on, reddened by what it passed through. So each light wraps round
+ * the turn of a cheek or a nose — red furthest, blue hardly at all — and the
+ * edge of the shade on a face is warm, not grey. Fine pores break the sheen
+ * up close and fade out before they could shimmer.
  */
 function skin(mat: MeshStandardMaterial) {
-  tweak(mat, "skin", (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = max( roughnessFactor, 0.5 );");
+  tweak(mat, "skin2", (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = max( roughnessFactor, 0.46 );")
+      .replace(
+        "#include <lights_physical_pars_fragment>",
+        `#include <lights_physical_pars_fragment>
+void RE_Direct_Skin( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {
+  RE_Direct_Physical( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+  float ndl = dot( geometryNormal, directLight.direction );
+  vec3 wrap = vec3( 0.40, 0.15, 0.07 );
+  vec3 soft = clamp( ( vec3( ndl ) + wrap ) / ( ( 1.0 + wrap ) * ( 1.0 + wrap ) ), 0.0, 1.0 );
+  reflectedLight.directDiffuse += max( soft - clamp( ndl, 0.0, 1.0 ), vec3( 0.0 ) ) * directLight.color * BRDF_Lambert( material.diffuseColor );
+}
+#undef RE_Direct
+#define RE_Direct RE_Direct_Skin`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `{
+  // Blood under the skin: thin edges against the light glow faintly red.
+  float skinF = 1.0 - clamp( dot( normalize( normal ), normalize( vViewPosition ) ), 0.0, 1.0 );
+  outgoingLight += diffuseColor.rgb * vec3( 0.30, 0.07, 0.03 ) * skinF * skinF;
+}
+#include <opaque_fragment>`,
+      );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <normal_fragment_maps>",
+      `#include <normal_fragment_maps>
+#ifdef USE_MAP
+{
+  vec2 po = vMapUv * 900.0;
+  float poFade = 1.0 - smoothstep( 0.25, 0.8, max( length( dFdx( po ) ), length( dFdy( po ) ) ) );
+  if ( poFade > 0.0 ) {
+    vec2 pi = floor( po ); vec2 pf = fract( po ) - 0.5;
+    vec2 ph = fract( sin( vec2( dot( pi, vec2( 127.1, 311.7 ) ), dot( pi, vec2( 269.5, 183.3 ) ) ) ) * 43758.5453 ) - 0.5;
+    vec2 pd = pf - ph * 0.5;
+    float pit = smoothstep( 0.45, 0.05, length( pd ) );
+    normal = normalize( normal + vec3( pd * pit * 0.35 * poFade, 0.0 ) );
+  }
+}
+#endif`,
+    );
   });
 }
 
@@ -320,10 +368,40 @@ function addCorneas(root: Group) {
 /**
  * Cloth: the converter's gloss maps left sweaters and trousers shining like
  * wet rubber under the sky light. Real cloth is matte; a floor on roughness.
+ * Its threads are drawn in too (over and under, from the garment's own
+ * layout), so a shirt still reads as cloth when someone stands right by the
+ * camera, and its fuzz catches light at the edge. The weave fades out before
+ * a thread gets finer than a pixel.
  */
 function cloth(mat: MeshStandardMaterial) {
-  tweak(mat, "cloth", (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = max( roughnessFactor, 0.68 );");
+  tweak(mat, "cloth2", (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = max( roughnessFactor, 0.68 );")
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+#ifdef USE_MAP
+{
+  vec2 th = vMapUv * 860.0;
+  float thFade = 1.0 - smoothstep( 0.3, 0.9, max( length( dFdx( th ) ), length( dFdy( th ) ) ) );
+  if ( thFade > 0.0 ) {
+    float over = mod( floor( th.x ) + floor( th.y ), 2.0 );
+    vec2 tf = fract( th ) - 0.5;
+    vec2 lean = over > 0.5 ? vec2( 0.0, tf.y ) : vec2( tf.x, 0.0 );
+    normal = normalize( normal + vec3( lean * 0.5 * thFade, 0.0 ) );
+    diffuseColor.rgb *= 1.0 - 0.16 * thFade * dot( lean, lean ) * 4.0;
+  }
+}
+#endif`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `{
+  float fuzz = 1.0 - clamp( dot( normalize( normal ), normalize( vViewPosition ) ), 0.0, 1.0 );
+  outgoingLight += diffuseColor.rgb * reflectedLight.indirectDiffuse * fuzz * fuzz * fuzz * 1.4;
+}
+#include <opaque_fragment>`,
+      );
   });
 }
 
@@ -338,6 +416,46 @@ function cloth(mat: MeshStandardMaterial) {
  * (clones share it; the light copies get the same change).
  */
 const HAIR_MESH = /hair/i;
+
+/**
+ * One corner of one lock on a woman's body was tied to her upper arm instead
+ * of her head (a slip in the original model), so a black spike shot out past
+ * her ear whenever the arm moved. Any corner that follows a different bone
+ * from both its neighbours in every triangle it belongs to follows them.
+ */
+function mendHair(geo: BufferGeometry) {
+  const joint = geo.getAttribute("skinIndex");
+  const weight = geo.getAttribute("skinWeight");
+  const ix = geo.index;
+  if (!joint || !weight || !ix) return;
+  const lead = new Int16Array(joint.count);
+  for (let i = 0; i < joint.count; i++) {
+    let best = 0;
+    for (let k = 1; k < 4; k++) if (weight.getComponent(i, k) > weight.getComponent(i, best)) best = k;
+    lead[i] = joint.getComponent(i, best);
+  }
+  // A neighbour to copy from; -1 once any triangle agrees with the corner.
+  const from = new Int32Array(joint.count).fill(-2);
+  for (let t = 0; t < ix.count; t += 3) {
+    const v = [ix.getX(t), ix.getX(t + 1), ix.getX(t + 2)];
+    for (let k = 0; k < 3; k++) {
+      const [a, b, c] = [v[k], v[(k + 1) % 3], v[(k + 2) % 3]];
+      if (lead[a] !== lead[b] && lead[b] === lead[c]) {
+        if (from[a] === -2) from[a] = b;
+      } else from[a] = -1;
+    }
+  }
+  for (let i = 0; i < from.length; i++) {
+    if (from[i] < 0) continue;
+    for (let k = 0; k < 4; k++) {
+      joint.setComponent(i, k, joint.getComponent(from[i], k));
+      weight.setComponent(i, k, weight.getComponent(from[i], k));
+    }
+    joint.needsUpdate = true;
+    weight.needsUpdate = true;
+  }
+}
+
 const softened = new WeakSet<BufferGeometry>();
 function softHair(name: string, geo: BufferGeometry) {
   if (!HAIR_MESH.test(name) || softened.has(geo)) return;
@@ -345,6 +463,7 @@ function softHair(name: string, geo: BufferGeometry) {
   const nor = geo.getAttribute("normal");
   if (!pos || !nor || !pos.count) return;
   softened.add(geo);
+  mendHair(geo);
   geo.computeBoundingBox();
   const box = geo.boundingBox;
   if (!box) return;
@@ -455,7 +574,9 @@ function prepare(root: Group, rules: DressRule[], hi = false) {
         // Never brighten past the limit, but scale all three together when
         // it is reached, so the shift in hue (toward the tone) survives.
         const k = Math.min(1, SKIN_LIMIT / Math.max(...f));
-        mat.color = new Color(...(f.map((x) => Math.max(0.35, x * k)) as [number, number, number]));
+        // Real skin gives back less light than its colour on a chart suggests
+        // (blue least): at full strength faces burnt out white in the sun.
+        mat.color = new Color(...(f.map((x, i) => Math.max(0.35, x * k * SKIN_LIGHT[i])) as [number, number, number]));
       }
     } else if (rule) {
       const ref = !rule.keepMap && mat.map ? meanUnder(m.geometry, mat.map) : null;

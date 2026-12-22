@@ -34,6 +34,11 @@ const plane = new PlaneGeometry(1, 1);
 
 /** Every blob marker in the scene now. */
 const markers = new Set<Object3D>();
+/** Everyone in the scene who moves about: the group each marker sits in. */
+export function eachCharacter(fn: (body: Object3D) => void): void {
+  for (const m of markers) if (m.parent) fn(m.parent);
+}
+
 /** More characters than any room holds (people + both learners + Cluby). */
 const CAPACITY = 40;
 

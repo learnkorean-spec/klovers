@@ -1,11 +1,10 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { BackSide, CanvasTexture, Color, Float32BufferAttribute, type Group, type InstancedMesh, MeshBasicMaterial, Object3D, PlaneGeometry, ShaderMaterial, SphereGeometry, Vector3 } from "three";
-import { REDUCED_MOTION } from "../systems/motion";
-import { MAT } from "../config/materials";
+import { useMemo } from "react";
+import { BackSide, Color, ShaderMaterial, SphereGeometry, Vector3 } from "three";
+import { FOLIAGE_TIME, MAT } from "../config/materials";
 import Batch from "./Batch";
 import { Kit, jitter, tree } from "./kit";
 import { pickQuality } from "../systems/quality";
+import { isTouchFirst } from "../systems/webgl";
 
 /**
  * What lies beyond the walls, shared by every room: a warm late-afternoon
@@ -15,49 +14,40 @@ import { pickQuality } from "../systems/quality";
  */
 
 export const SKY = {
-  zenith: "#7EA7D1",
+  zenith: "#5B8FCB",
   mid: "#F3D7B6",
   horizon: "#F8D8AC",
 } as const;
 
-/** One sky dome for all rooms: colours painted into the vertices. */
-const SKY_GEOMETRY = (() => {
-  const g = new SphereGeometry(100, 24, 16);
-  const pos = g.getAttribute("position");
-  const colors: number[] = [];
-  const zen = new Color(SKY.zenith);
-  const mid = new Color(SKY.mid);
-  const hor = new Color(SKY.horizon);
-  const c = new Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = Math.max(0, pos.getY(i) / 100);
-    if (t < 0.1) c.copy(hor).lerp(mid, t / 0.1);
-    else c.copy(mid).lerp(zen, Math.min(1, (t - 0.1) / 0.45) ** 0.8);
-    colors.push(c.r, c.g, c.b);
-  }
-  g.setAttribute("color", new Float32BufferAttribute(colors, 3));
-  return g;
-})();
+/** One sky dome for all rooms. */
+const SKY_GEOMETRY = new SphereGeometry(100, 24, 16);
 /** Where the sun stands (World.tsx's sun light): the sky glows around it. */
 export const SUN_DIR = new Vector3(14, 7.6, 4.5).normalize();
+/** Phones draw the clouds from fewer layers of noise. */
+const PHONE_SKY = typeof window !== "undefined" && isTouchFirst();
 
 /**
- * The sky, painted per pixel (no bands between the dome's vertices): the
- * same zenith → mid → horizon colours, a warm glow round the low sun (a
- * broad halo and a soft core), a pale haze band along the horizon, and a
- * touch of dither so the gradient never steps on 8-bit screens.
+ * The sky, painted per pixel in one draw: a clear blue overhead falling to
+ * peach at the horizon, a low sun with a soft core and a wide halo, and real
+ * clouds — heaps of cumulus and a high thin veil, laid on a level sheet so
+ * they shrink and crowd toward the horizon as a real cloud deck does. Each is
+ * lit from the sun's side (warm), shaded away from it (mauve), and edged with
+ * light where it stands in front of the glow. They drift slowly.
+ *
+ * Drawn after the solid things, so nothing is spent on sky that a roof hides.
  */
 const SKY_MATERIAL = new ShaderMaterial({
   side: BackSide,
   depthWrite: false,
   fog: false,
   toneMapped: false,
+  defines: { OCTAVES: PHONE_SKY ? 4 : 6 },
   uniforms: {
     zenith: { value: new Color(SKY.zenith) },
     mid: { value: new Color(SKY.mid) },
     horizon: { value: new Color(SKY.horizon) },
     sunDir: { value: SUN_DIR },
-    sunColor: { value: new Color("#FFE2B0") },
+    time: FOLIAGE_TIME,
   },
   vertexShader: `
     varying vec3 vDir;
@@ -66,136 +56,67 @@ const SKY_MATERIAL = new ShaderMaterial({
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }`,
   fragmentShader: `
-    uniform vec3 zenith; uniform vec3 mid; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunColor;
+    uniform vec3 zenith; uniform vec3 mid; uniform vec3 horizon; uniform vec3 sunDir; uniform float time;
     varying vec3 vDir;
+    float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    float noise(vec2 p) {
+      vec2 i = floor(p); vec2 f = fract(p);
+      f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+    const mat2 TURN = mat2(1.6, 1.2, -1.2, 1.6);
+    // Billows: rounded heaps with sharp creases between, as cumulus has.
+    float heaps(vec2 p) {
+      float v = 0.0; float a = 0.5;
+      for (int i = 0; i < OCTAVES; i++) {
+        float n = noise(p);
+        v += a * (i < 2 ? n : 1.0 - abs(n * 2.0 - 1.0));
+        p = TURN * p + 3.7; a *= 0.5;
+      }
+      return v;
+    }
     void main() {
       vec3 d = normalize(vDir);
       float t = max(d.y, 0.0);
-      vec3 c = t < 0.1 ? mix(horizon, mid, t / 0.1) : mix(mid, zenith, pow(min(1.0, (t - 0.1) / 0.45), 0.8));
       float s = max(dot(d, sunDir), 0.0);
-      c += sunColor * (pow(s, 6.0) * 0.22 + pow(s, 64.0) * 0.35);
-      c = mix(c, horizon * 1.03, exp(-abs(d.y) * 18.0) * 0.45);
-      c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+      vec3 c = t < 0.1 ? mix(horizon, mid, t / 0.1) : mix(mid, zenith, pow(min(1.0, (t - 0.1) / 0.42), 0.62));
+      // The side away from the sun is a cooler, deeper blue.
+      c = mix(c, c * vec3(0.80, 0.90, 1.06), 0.55 * smoothstep(0.3, -0.9, dot(d, sunDir)) * smoothstep(0.02, 0.3, t));
+      vec3 sunC = vec3(1.0, 0.76, 0.45);
+      c += sunC * (pow(s, 5.0) * 0.16 + pow(s, 48.0) * 0.3 + pow(s, 900.0) * 1.6);
+
+      if (d.y > 0.015) {
+        vec2 sheet = d.xz / (d.y + 0.16);
+        vec2 drift = vec2(time * 0.0035, time * 0.0012);
+        vec2 p = sheet * 0.92 + drift + vec2(4.3, 1.9);
+        vec2 toSun = normalize(sunDir.xz);
+        float body = heaps(p);
+        // Big gaps of clear sky between banks of cloud.
+        float cover = noise(p * 0.42 + 11.0) * 0.4;
+        float dens = smoothstep(0.60, 0.80, body + cover - 0.05);
+        // Thinner toward the sun = lit; thicker = in its own shade.
+        float ahead = heaps(p + toSun * 0.16);
+        float lit = clamp(0.62 + (body - ahead) * 3.2, 0.0, 1.0);
+        vec3 warm = vec3(1.0, 0.87, 0.72);
+        vec3 cool = vec3(0.52, 0.46, 0.50);
+        vec3 cloud = mix(cool, warm, lit);
+        cloud = mix(cloud, cloud * 0.86, smoothstep(0.6, 1.0, dens) * (1.0 - lit));
+        cloud += sunC * pow(s, 8.0) * (1.0 - dens) * 0.8;
+        // Far clouds sink into the haze.
+        float air = smoothstep(0.015, 0.2, d.y);
+        cloud = mix(horizon, cloud, 0.35 + 0.65 * air);
+        // High thin veil, combed by the wind.
+        vec2 q = mat2(0.86, 0.5, -0.5, 0.86) * sheet;
+        float veil = noise(q * vec2(0.7, 3.2) + drift * 2.0) * noise(q * vec2(1.9, 9.0) + 5.0);
+        c = mix(c, vec3(1.0, 0.90, 0.80), smoothstep(0.3, 0.8, veil) * 0.22 * air);
+        c = mix(c, cloud, dens * smoothstep(0.015, 0.09, d.y) * 0.96);
+      }
+      c = mix(c, horizon * 1.02, exp(-abs(d.y) * 20.0) * 0.6);
+      c += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
       gl_FragColor = vec4(c, 1.0);
       #include <colorspace_fragment>
     }`,
 });
-
-/**
- * Soft late-afternoon clouds: one painted canvas (a few overlapping warm-white
- * puffs with a peach underside), drawn as flat cards on a ring far out in the
- * sky. One draw call; they drift very slowly. They give the sky depth and
- * scale — the "real place" feeling — at almost no cost.
- */
-/**
- * Soft late-afternoon clouds in three shapes (a long bank, a tall heap, a
- * small wisp), each painted once: sunlit warm-white tops over a peach-grey
- * shaded underside. Drawn as flat cards far out in the sky, one draw call
- * per shape; they drift very slowly.
- */
-function cloudMaterial(variant: number): MeshBasicMaterial {
-  let map: CanvasTexture | null = null;
-  try {
-    const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = 256;
-    const ctx = c.getContext("2d");
-    if (ctx) {
-      let seed = 11 + variant * 37;
-      const rnd = () => {
-        seed = (seed * 16807) % 2147483647;
-        return seed / 2147483647;
-      };
-      const shapes: { n: number; w: number; h: number; r: [number, number] }[] = [
-        { n: 16, w: 380, h: 40, r: [34, 64] },
-        { n: 13, w: 220, h: 80, r: [38, 78] },
-        { n: 9, w: 300, h: 26, r: [20, 40] },
-      ];
-      const sh = shapes[variant % shapes.length];
-      const puffs = Array.from({ length: sh.n }, (_, i) => {
-        const fx = i / (sh.n - 1) - 0.5;
-        const r = sh.r[0] + rnd() * (sh.r[1] - sh.r[0]);
-        // Tallest in the middle of the cloud, flat along its base.
-        const lift = (1 - Math.abs(fx) * 1.6) * sh.h;
-        return { x: 256 + fx * sh.w + (rnd() - 0.5) * 30, y: 175 - Math.max(0, lift) * (0.6 + rnd() * 0.5), r };
-      });
-      // Shade first (the underside), then the sunlit body a little higher.
-      for (const pass of [0, 1]) {
-        for (const p of puffs) {
-          const y = pass ? p.y - p.r * 0.18 : p.y + p.r * 0.12;
-          const r = pass ? p.r * 0.92 : p.r;
-          const g = ctx.createRadialGradient(p.x - r * 0.15, y - r * 0.2, r * 0.1, p.x, y, r);
-          if (pass) {
-            g.addColorStop(0, "rgba(255,252,246,0.95)");
-            g.addColorStop(0.55, "rgba(255,243,228,0.75)");
-            g.addColorStop(1, "rgba(255,236,214,0)");
-          } else {
-            g.addColorStop(0, "rgba(222,200,190,0.8)");
-            g.addColorStop(0.6, "rgba(232,205,190,0.5)");
-            g.addColorStop(1, "rgba(240,215,198,0)");
-          }
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      // A clean flat base fades the bottom softly.
-      const fade = ctx.createLinearGradient(0, 170, 0, 230);
-      fade.addColorStop(0, "rgba(0,0,0,0)");
-      fade.addColorStop(1, "rgba(0,0,0,1)");
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = fade;
-      ctx.fillRect(0, 170, 512, 86);
-      ctx.globalCompositeOperation = "source-over";
-      map = new CanvasTexture(c);
-    }
-  } catch {
-    map = null;
-  }
-  return new MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false, toneMapped: false, opacity: 0.9 });
-}
-const CLOUD_MATERIALS = [0, 1, 2].map(cloudMaterial);
-const CLOUD_PLANE = new PlaneGeometry(1, 0.5);
-const CLOUDS: { a: number; y: number; s: number }[] = Array.from({ length: 15 }, (_, i) => ({
-  a: (i / 15) * Math.PI * 2 + jitter(i * 5, 0.25),
-  y: 13 + Math.abs(jitter(i * 9, 9)),
-  s: 26 + Math.abs(jitter(i * 13, 14)),
-}));
-
-function CloudSet({ variant }: { variant: number }) {
-  const ref = useRef<InstancedMesh>(null);
-  const mine = useMemo(() => CLOUDS.filter((_, i) => i % 3 === variant), [variant]);
-  useLayoutEffect(() => {
-    const m = ref.current;
-    if (!m) return;
-    const o = new Object3D();
-    mine.forEach((c, i) => {
-      const r = 82;
-      o.position.set(Math.sin(c.a) * r, c.y, Math.cos(c.a) * r);
-      o.lookAt(0, c.y * 0.6, 0);
-      o.scale.set(c.s * (variant === 1 ? 0.8 : 1.15), c.s * (variant === 1 ? 0.8 : 1.15), 1);
-      o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-    });
-    m.instanceMatrix.needsUpdate = true;
-  }, [mine, variant]);
-  return <instancedMesh ref={ref} args={[CLOUD_PLANE, CLOUD_MATERIALS[variant], mine.length]} renderOrder={-1} frustumCulled={false} dispose={null} />;
-}
-
-function Clouds() {
-  const spin = useRef<Group>(null);
-  useFrame((_, dt) => {
-    if (spin.current && !REDUCED_MOTION) spin.current.rotation.y += Math.min(dt, 0.1) * 0.004;
-  });
-  return (
-    <group ref={spin}>
-      {[0, 1, 2].map((v) => (
-        <CloudSet key={v} variant={v} />
-      ))}
-    </group>
-  );
-}
 
 const kits = new Map<string, Kit>();
 
@@ -380,8 +301,7 @@ export default function Backdrop({ id, hx, hz }: { id: string; hx: number; hz: n
   const kit = useMemo(() => backdropKit(id, hx, hz), [id, hx, hz]);
   return (
     <>
-      <mesh geometry={SKY_GEOMETRY} material={SKY_MATERIAL} renderOrder={-1} frustumCulled={false} dispose={null} />
-      <Clouds />
+      <mesh geometry={SKY_GEOMETRY} material={SKY_MATERIAL} renderOrder={5} frustumCulled={false} dispose={null} />
       {/* Flat ground out to the hills — except on Namsan, where the city lies below. */}
       {id !== "seoul-namsan" && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 0]} receiveShadow>

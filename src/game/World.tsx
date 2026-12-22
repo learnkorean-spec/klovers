@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { AdditiveBlending, Color, MeshBasicMaterial, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, RingGeometry, Vector3, type Mesh, type Scene, type Texture, type WebGLRenderer } from "three";
+import { AdditiveBlending, Color, DataUtils, MeshBasicMaterial, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, RingGeometry, Vector3, type Mesh, type Scene, type Texture, type WebGLRenderer } from "three";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { FOLIAGE_TIME, upgradeMaterialDetails } from "./config/materials";
 import { REDUCED_MOTION } from "./systems/motion";
@@ -23,7 +23,8 @@ import SeoulNamsan from "./environment/SeoulNamsan";
 import KloversHouse from "./environment/KloversHouse";
 import HangulVillage from "./environment/HangulVillage";
 import TourExhibit from "./environment/TourExhibit";
-import { ShadowBlobs } from "./npc/ShadowBlob";
+import { eachCharacter, ShadowBlobs } from "./npc/ShadowBlob";
+import Air from "./environment/Air";
 import type { WorldLang } from "./config/copy";
 import Hub from "./environment/Hub";
 import Lobby from "./environment/Lobby";
@@ -45,6 +46,13 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { createPost } from "./systems/post";
+import { installCinema } from "./systems/cinema";
+import { whenLearnerShown } from "./systems/arrival";
+import { REAL_PEOPLE } from "./systems/styleMode";
+import { isTouchFirst } from "./systems/webgl";
+
+// Before any material is compiled: air, soft sun shadows and grade.
+installCinema(isTouchFirst());
 
 /**
  * Light colours (not brand colours): golden sun, warm sky bounce, earth
@@ -209,6 +217,10 @@ export default function World(props: WorldProps) {
   const { onReady, onFirstLook, avatar, access, clubyAwake, saved } = props;
   const input = useMoveInput();
   const quality = useMemo(pickQuality, []);
+  // A strong phone that cannot keep up gives its shadows back (AdaptiveResolution).
+  const [sunShadows, setSunShadows] = useState(quality.shadows);
+  // And a computer without a real graphics card gives back the finish.
+  const [finish, setFinish] = useState(true);
   const player = useRef(createPlayerState());
   const camera = useRef(createCameraState());
   const hatchedHere = saved.hatchSeen && clubyAwake;
@@ -550,11 +562,11 @@ export default function World(props: WorldProps) {
     <Canvas
       shadows={quality.shadows ? { type: PCFSoftShadowMap } : false}
       dpr={quality.dpr}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, powerPreference: "high-performance", toneMappingExposure: 1.1 }}
       camera={{ fov: CAMERA.fov, near: 0.1, far: 120, position: [0, 3, 10] }}
       onCreated={() => {
         // Two frames: the first compiles shaders, the second is what shows.
-        requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()));
+        void whenLearnerShown(REAL_PEOPLE ? 9000 : 0).then(() => requestAnimationFrame(() => requestAnimationFrame(() => onReady?.())));
       }}
     >
       <color attach="background" args={[LIGHT.haze]} />
@@ -570,24 +582,27 @@ export default function World(props: WorldProps) {
 
       {/* Warm late-afternoon light: a low golden sun with soft shadows, a
           warm sky/ground bounce, and a faint cool fill from the other side
-          so shadows keep their shape without going black. Two lights only.
+          so shadows keep their shape without going black.
 
-          Rebalanced 5 Oct 2026. The ambient floor (0.8 bounce + 0.55 fill)
-          sat close enough to the sun's 3.1 that lit and shaded faces barely
-          differed, which is what "flat lighting" meant in this room. Dropping
-          the floor and lifting the sun models the timber and the eaves, while
-          the warm bounce keeps shade coloured instead of black. */}
-      <hemisphereLight args={[LIGHT.skyBounce, LIGHT.groundBounce, 0.6]} />
-      <directionalLight position={[-12, 6, -3]} intensity={0.42} color={LIGHT.fill} />
+          Rebalanced 23 Dec 2026: the sky photograph (SkyLight, below) used to
+          light everything with its own sun, unshadowed, and nothing in the
+          world cast a shadow anyone could see. With that capped, this sun is
+          the only sun: about four parts sun to one of sky on open ground. */}
+      <hemisphereLight args={[LIGHT.skyBounce, LIGHT.groundBounce, 0.5]} />
+      {/* The fill is a second, sideways bounce, not a lamp: as a lamp it left
+          a cold white glint on every polished floor. */}
+      <hemisphereLight position={[-12, 6, -3]} args={[LIGHT.fill, "#000000", 0.34]} />
       <directionalLight
         key={roomId}
-        castShadow={quality.shadows}
+        castShadow={sunShadows}
         position={[14, 7.6, 4.5]}
-        intensity={3.5}
+        intensity={5.4}
         color={LIGHT.sun}
         shadow-mapSize={[quality.shadowMap, quality.shadowMap]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
+        // How fast a shadow's edge softens with distance (systems/cinema.ts).
+        shadow-radius={0.88 / layout.shadowExtent}
         shadow-camera-left={-layout.shadowExtent}
         shadow-camera-right={layout.shadowExtent}
         shadow-camera-top={layout.shadowExtent}
@@ -649,9 +664,18 @@ export default function World(props: WorldProps) {
       <FoliageClock />
       <ShadowBlobs />
       <Stats glRef={glRef} sceneRef={sceneRef} />
-      {quality.adaptive && <AdaptiveResolution max={quality.dpr[1]} />}
+      <Air room={roomId} />
+      {quality.stillShadows && sunShadows && <StillShadows key={`s-${roomId}`} />}
+      {quality.adaptive && (
+        <AdaptiveResolution
+          max={quality.dpr[1]}
+          min={quality.post ? 1 : 1.25}
+          giveAt={quality.post ? 1 : 1.5}
+          onStruggle={quality.stillShadows && sunShadows ? () => setSunShadows(false) : quality.post && finish ? () => setFinish(false) : undefined}
+        />
+      )}
       <WatercolorDriver />
-      {quality.post && watercolorMode() === "off" && <PostDriver />}
+      {quality.post && finish && watercolorMode() === "off" && <PostDriver />}
     </Canvas>
   );
 }
@@ -1010,12 +1034,17 @@ function WatercolorDriver() {
 function PostDriver() {
   const { scene, gl, camera, size } = useThree();
   const post = useMemo(() => createPost(gl, scene, camera, size.width, size.height), [gl, scene, camera]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => post?.setSize(size.width, size.height), [post, size]);
+  const dpr = useThree((s) => s.viewport.dpr);
+  useEffect(() => post?.setSize(size.width, size.height), [post, size, dpr]);
   useEffect(() => () => post?.dispose(), [post]);
   // Positive priority takes over drawing; without the finish, R3F draws as before.
   useFrame(() => post?.render(), post ? 1 : 0);
   return null;
 }
+
+/** Brightest the photographed sky may be (radiance), and how much of it reaches the world. */
+const SKY_CAP = 2.2;
+const SKY_LIGHT = 0.6;
 
 /**
  * Real sky light: a photographed late-afternoon sky (Poly Haven, CC0) lights
@@ -1033,12 +1062,19 @@ function SkyLight() {
       .loadAsync("/assets/world/tex/sky_512.hdr")
       .then((hdr) => {
         if (!live) return;
+        // The photograph holds the sun itself, thousands of times brighter
+        // than its sky: through the environment it lit every surface with no
+        // shadow at all and washed the world's own sun out. Cap it (half
+        // floats sort like their bits): what is left is the sky's soft light.
+        const px = hdr.image.data as unknown as Uint16Array;
+        const cap = DataUtils.toHalfFloat(SKY_CAP);
+        for (let i = 0; i < px.length; i++) if (px[i] > cap) px[i] = cap;
         const pm = new PMREMGenerator(gl);
         env = pm.fromEquirectangular(hdr).texture;
         hdr.dispose();
         pm.dispose();
         scene.environment = env;
-        scene.environmentIntensity = 0.45;
+        scene.environmentIntensity = SKY_LIGHT;
       })
       .catch(() => undefined);
     return () => {
@@ -1059,11 +1095,46 @@ function FoliageClock() {
 }
 
 /**
- * Phones: start sharp, then step the pixel ratio down (to 1.25 at least)
- * while the world runs under ~45 frames a second, measured over 2-second
- * windows; never back up, so it doesn't flicker between sharp and soft.
+ * Strong phones: the place's own shadows are drawn a few times while a room
+ * settles (props and textures arrive over its first seconds) and then kept.
+ * Whoever moves is left out, or their shadow would stay behind them.
  */
-function AdaptiveResolution({ max }: { max: number }) {
+function StillShadows() {
+  const gl = useThree((s) => s.gl);
+  const t = useRef(0);
+  const next = useRef(0);
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl]);
+  useFrame((_, dt) => {
+    if (next.current >= STILL_AT.length) return;
+    t.current += Math.min(dt, 0.25);
+    if (t.current < STILL_AT[next.current]) return;
+    next.current += 1;
+    eachCharacter((body) =>
+      body.traverse((o) => {
+        o.castShadow = false;
+      }),
+    );
+    gl.shadowMap.needsUpdate = true;
+  });
+  return null;
+}
+/** Seconds after a room opens. */
+const STILL_AT = [0, 0.6, 2, 5, 10];
+
+/**
+ * Start sharp, then step the pixel ratio down (to `min` at least) while the
+ * world runs under ~45 frames a second, measured over 2-second windows;
+ * never back up, so it doesn't flicker between sharp and soft. Once down to
+ * `giveAt` and still struggling, the most costly extra goes (`onStruggle`):
+ * a strong phone's shadows before any more of its sharpness, a computer's
+ * finish once it is already at plain resolution.
+ */
+function AdaptiveResolution({ max, min, giveAt, onStruggle }: { max: number; min: number; giveAt: number; onStruggle?: () => void }) {
   const setDpr = useThree((s) => s.setDpr);
   const native = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   const st = useRef({ dpr: Math.min(max, native), frames: 0, time: 0, skip: 2 });
@@ -1080,8 +1151,13 @@ function AdaptiveResolution({ max }: { max: number }) {
       s.skip -= 1;
       return;
     }
-    if (fps < 45 && s.dpr > 1.25) {
-      s.dpr = Math.max(1.25, s.dpr - 0.25);
+    if (fps >= 45) return;
+    if (onStruggle && s.dpr <= giveAt) {
+      onStruggle();
+      // The change recompiles every material: ignore the windows that follow.
+      s.skip = 2;
+    } else if (s.dpr > min) {
+      s.dpr = Math.max(min, s.dpr - 0.25);
       setDpr(s.dpr);
     }
   });

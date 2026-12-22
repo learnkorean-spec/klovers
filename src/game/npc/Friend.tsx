@@ -44,7 +44,7 @@ export default function Friend({ avatar, x, z, yaw, player }: { avatar: AvatarId
     <group ref={root} position={pos} rotation={[0, yaw, 0]} userData={{ character: true }}>
       {REAL_PEOPLE ? (
         <AvatarBoundary fallback={<LearnerAvatar player={still} avatar={other} />}>
-        <Suspense fallback={<LearnerAvatar player={still} avatar={other} />}>
+        <Suspense fallback={null}>
           <RealAvatar key={other} player={still} avatar={other} greet={player} />
         </Suspense>
         </AvatarBoundary>

@@ -161,7 +161,7 @@ export default function Npc({ n, player }: { n: NpcPlacement; player?: MutableRe
     <group ref={root} position={[n.x, 0, n.z]} rotation={[0, n.yaw, 0]} scale={sc} userData={{ character: true }}>
       {real ? (
         <AvatarBoundary fallback={simpleBody()}>
-          <Suspense fallback={simpleBody()}>
+          <Suspense fallback={null}>
             <RiggedBody model={real.model} rules={real.rules} female={real.female} control={control} look={player} head={real.head} face={real.face} />
           </Suspense>
         </AvatarBoundary>
