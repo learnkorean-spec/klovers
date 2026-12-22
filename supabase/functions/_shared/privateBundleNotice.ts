@@ -17,7 +17,7 @@ export function bundleNoticeText(b: { total_classes: number; total_price: number
     ? `ادفع عن طريق فودافون كاش أو فوري أو إنستا باي على الرقم ${PAY_NUMBER}.`
     : "ستصلك طريقة الدفع من المعلّم.";
   return `باقتك في Klovers: ${b.total_classes} حصص بقيمة ${b.total_price} ${currency} 📦\n${how}\n` +
-    `بعد الدفع ادخل إلى حسابك ${SITE}/dashboard واضغط "دفعت" وأرفق صورة الإيصال.\n` +
+    `بعد الدفع ادخل إلى حسابك ${SITE}/dashboard واضغط "تمّ الدفع: رفع صورة الإيصال".\n` +
     "ولطلب رابط دخول جديد اكتب /login هنا.";
 }
 
