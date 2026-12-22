@@ -16,6 +16,7 @@ import { track } from "@/lib/tracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
+import PayLaterCard from "@/components/PayLaterCard";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
   vodafone_cash: { labelKey: "payment.sendToVodafone", value: "+201010003084" },
@@ -541,6 +542,9 @@ const EgyptPaymentPage = () => {
               </div>
             )}
             <PaymentForm enrollment={enrollment} onSubmit={handleSubmit} submitting={submitting} />
+            {enrollment.plan_type === "private" && enrollment.approval_status === "PENDING_PAYMENT" && (
+              <PayLaterCard enrollmentId={enrollment.id} />
+            )}
           </>
         )}
 

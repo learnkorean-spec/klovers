@@ -88,6 +88,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 type Db = any;
 import { refreshChat, tg } from "../_shared/telegram.ts";
 import { handleHuSeatStart, huSeatLabel } from "./huSeatStart.ts";
+import { finishPayLater } from "../_shared/payLater.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
 import { askForPhone, handlePhoneContact } from "../_shared/studentPhone.ts";
@@ -852,6 +853,9 @@ We'll send your trial class link here before it starts, and you can write to us 
       }
       if (link.teacher_student_id) {
         await askForEmailIfNoAccount(supabase, cfg.bot_token, sendMessage, chatId, link.teacher_student_id);
+        // She pressed "Pay later" before linking: give her the group now.
+        await finishPayLater(supabase, link.teacher_student_id, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY })
+          .catch((e) => console.error("pay later after start failed", e));
       }
       return new Response("ok");
     }

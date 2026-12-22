@@ -53,6 +53,9 @@ verify_jwt = false
 [functions.telegram-private-group]
 verify_jwt = false
 
+[functions.pay-later]
+verify_jwt = false
+
 [functions.submit-lead]
 verify_jwt = false
 

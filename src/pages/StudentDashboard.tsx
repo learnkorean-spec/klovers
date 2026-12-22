@@ -268,6 +268,8 @@ const StudentDashboard = () => {
   // enrollments. Without this flag she counted as "no data" and saw the
   // Enroll Now card instead of her own lessons and package.
   const [isPrivate, setIsPrivate] = useState(false);
+  // A private student with no package yet still owes her website booking.
+  const [hasBundle, setHasBundle] = useState(true);
   const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>([]);
   const [latestEnrollmentId, setLatestEnrollmentId] = useState("");
   const [attendanceDates, setAttendanceDates] = useState<AttendanceDate[]>([]);
@@ -405,6 +407,11 @@ const StudentDashboard = () => {
         .maybeSingle();
       if (rosterErr) console.error("teacher_students lookup failed:", rosterErr.message);
       setIsPrivate(Boolean(rosterRow?.id));
+      if (rosterRow?.id) {
+        const { data: bundleRows, error: bundleErr } = await (supabase as any)
+          .from("student_bundles").select("id").eq("student_id", rosterRow.id).eq("status", "active").limit(1);
+        setHasBundle(Boolean(bundleErr) || (bundleRows?.length ?? 0) > 0);
+      }
 
       const { data: enrollmentData, error: enrollmentError } = await supabase
         .from("enrollments")
@@ -935,7 +942,7 @@ const StudentDashboard = () => {
     // already shows what she owes with its own receipt upload. An old
     // enrollments row (e.g. from the site's enrol flow) must not add a
     // second, conflicting payment notice that pays into the wrong record.
-    if (!isPrivate) pendingEnrollments.forEach(pe => {
+    pendingEnrollments.filter(pe => !isPrivate || (!hasBundle && pe.plan_type === "private")).forEach(pe => {
       if (isPaymentDue(pe)) {
         const amount = formatMoney(pe.amount, pe.currency);
         const plan = planLabel(pe.plan_type);
