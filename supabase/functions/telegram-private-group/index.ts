@@ -24,6 +24,7 @@
 //   { action: "pool" }   how many free groups are ready
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
+import { askForPhone } from "../_shared/studentPhone.ts";
 import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
 import { getTelegramConfig, refreshChat, sendText, tg } from "../_shared/telegram.ts";
 
@@ -160,6 +161,8 @@ Deno.serve(async (req) => {
   if (privateChat) {
     const sent = await sendText(cfg.bot_token, Number(privateChat), text);
     if (sent.ok) sentVia = "telegram";
+    // Card button (not the automatic flow, which asks by itself): get her number too.
+    if (sent.ok && !body.auto) await askForPhone(supabase, cfg.bot_token, Number(privateChat), studentId);
   }
 
   const free = await freeGroups(supabase, cfg.bot_token);

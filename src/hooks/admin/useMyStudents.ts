@@ -43,7 +43,7 @@ export function useMyStudents() {
         await Promise.all([
           supabase
             .from("teacher_students")
-            .select("id, full_name, subject, status, note, meeting_url, country, currency, sort_order, created_at, updated_at")
+            .select("id, full_name, subject, status, note, meeting_url, country, currency, user_id, sort_order, created_at, updated_at")
             // Manually dragged order wins; anyone never dragged (sort_order
             // null) sorts after everyone who has been, then alphabetically —
             // matches the "Null = never ordered, sorts last" contract on

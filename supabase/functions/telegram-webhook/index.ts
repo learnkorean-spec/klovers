@@ -90,6 +90,7 @@ import { refreshChat, tg } from "../_shared/telegram.ts";
 import { handleHuSeatStart, huSeatLabel } from "./huSeatStart.ts";
 import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
+import { askForPhone, handlePhoneContact } from "../_shared/studentPhone.ts";
 import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
 import { askForEmailIfNoAccount, handleLogin, handleStudentAccountEmail } from "./studentAccount.ts";
 
@@ -259,6 +260,11 @@ async function onboardPrivateStudent(
     await sendMessage(cfg.bot_token, cfg.admin_chat_id,
       "📦 الطالب الجديد ليس له باقة بعد. أضف الباقة من My students وستُرسل له تلقائياً.");
   }
+
+  const { data: links } = await supabase.from("telegram_links")
+    .select("chat_id").eq("teacher_student_id", studentId);
+  const chat = (links ?? []).map((l: { chat_id: number | null }) => Number(l.chat_id)).find((c: number) => c > 0);
+  if (chat) await askForPhone(supabase, cfg.bot_token, chat, studentId);
 }
 
 Deno.serve(async (req) => {
@@ -539,6 +545,13 @@ Deno.serve(async (req) => {
       await supabase.from("telegram_chats").delete().eq("chat_id", chatId);
       await refreshChat(supabase, cfg.bot_token, migratedTo);
       return new Response("ok");
+    }
+
+    // She tapped "share my number" (studentPhone.ts).
+    if (isPrivate && msg.contact) {
+      if (await handlePhoneContact(supabase, cfg.bot_token, cfg.admin_chat_id, chatId, from?.id, msg.contact)) {
+        return new Response("ok");
+      }
     }
 
     // Re typed /register inside one of her groups: record the group so it

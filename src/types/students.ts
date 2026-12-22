@@ -30,6 +30,8 @@ export interface MyStudent {
   sort_order: number | null;
   created_at: string;
   updated_at: string;
+  /** Their site account, once they have one. */
+  user_id?: string | null;
 }
 
 export interface StudentClassSchedule {

@@ -60,6 +60,7 @@ import {
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
+import { useStudentPhones } from "@/hooks/admin/useStudentPhones";
 import { TelegramGroupButton } from "@/components/admin/TelegramGroupButton";
 import { telegramInviteMessage, telegramStartUrl, useTelegramLinkCode } from "@/hooks/admin/useTelegramLinks";
 import { useTelegramLinks } from "@/hooks/admin/useTelegramLinks";
@@ -813,6 +814,7 @@ const MyStudentsManager = () => {
   const { data: students = [], isLoading, isError: studentsFailed, error: studentsErr, refetch: refetchStudents } = useMyStudents();
   const { data: groupStudents = [], isLoading: isGroupLoading, isError: groupFailed, refetch: refetchGroup } = useGroupStudents();
   const { data: telegramLinks } = useTelegramLinks();
+  const { data: phones } = useStudentPhones(students.map(s => s.user_id).filter((id): id is string => !!id));
   const createStudent = useCreateStudent();
   const telegramCode = useTelegramLinkCode();
   const [invite, setInvite] = useState<{ name: string; text: string } | null>(null);
@@ -1884,6 +1886,16 @@ const MyStudentsManager = () => {
                       {student.country}
                       {student.currency ? ` · ${student.currency}` : ""}
                     </Badge>
+                  )}
+                  {student.user_id && phones?.[student.user_id] && (
+                    <a
+                      href={`https://wa.me/${phones[student.user_id].replace(/\D/g, "")}`}
+                      target="_blank" rel="noreferrer" dir="ltr"
+                      onClick={e => e.stopPropagation()}
+                      className="text-[11px] underline text-muted-foreground"
+                    >
+                      {phones[student.user_id]}
+                    </a>
                   )}
                   {student.status !== "active" && (
                     <Badge className={STATUS_BADGE[student.status]}>{STATUS_LABEL[student.status]}</Badge>
