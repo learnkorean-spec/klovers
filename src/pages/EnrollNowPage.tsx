@@ -20,7 +20,7 @@ import SchedulePicker from "@/components/SchedulePicker";
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
-import { fetchPrivateAvailability, formatTime12 } from "@/lib/privateAvailability";
+import { fetchPrivateAvailability } from "@/lib/privateAvailability";
 import { LEVEL_SELECT_OPTIONS, normalizeLevel, getLevelByKey } from "@/constants/levels";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp, logLeadEvent } from "@/lib/leadTracking";
@@ -77,6 +77,14 @@ const monthsAr = (n: number): string => (n === 1 ? "شهر واحد" : n === 2 ?
 /** 4 -> "٤ حصص", 12 -> "١٢ حصة", 24 -> "٢٤ حصة" (3–10 plural, 11+ singular). */
 const classesAr = (n: number): string => (n === 1 ? "حصة واحدة" : n === 2 ? "حصتان" : `${toArabicDigits(n)} ${n <= 10 ? "حصص" : "حصة"}`);
 
+
+/** "6:00 PM" -> "18:00". */
+const toClock24 = (label: string): string | null => {
+  const m = label.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  if (!m) return null;
+  const h = (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0);
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+};
 
 const EnrollNowPage = () => {
 
@@ -208,9 +216,9 @@ const EnrollNowPage = () => {
   // Korean level selection — selectedLevel stores the canonical DB key (e.g. "hangul", "l1")
   const [selectedLevel, setSelectedLevel] = useState(p("level"));
 
-  // Student preference for scheduling
-  const [preferredDayOfWeek, setPreferredDayOfWeek] = useState<number | null>(null);
-  const [preferredStartTime, setPreferredStartTime] = useState<string>("");
+  // Private only: the chosen slot ids, one per day. The first is the class she
+  // must pick; any more days a week are optional (Re, 22 Dec 2026).
+  const [privatePicks, setPrivatePicks] = useState<string[]>(() => p("picks").split(",").filter(Boolean));
 
   // First-time discount
   const [isFirstTime, setIsFirstTime] = useState(false);
@@ -263,6 +271,7 @@ const EnrollNowPage = () => {
     if (classTypeFirstRun.current) { classTypeFirstRun.current = false; return; }
     setLevelSlots([]);
     setPreferredDays([]);
+      setPrivatePicks([]);
     setSelectedPackageId(null);
   }, [classType]);
 
@@ -272,6 +281,7 @@ const EnrollNowPage = () => {
     // Only clear preferredDays on level change AFTER initial load (don't clear rehydrated state)
     if (!initialLevelLoad) {
       setPreferredDays([]);
+      setPrivatePicks([]);
       setSelectedPackageId(null);
     }
     setSlotsLoading(Boolean(selectedLevel));
@@ -305,9 +315,11 @@ const EnrollNowPage = () => {
                 ? [dayRows[0], dayRows[dayRows.length - 1]]
                 : [dayRows[0]];
               for (const r of picks) {
+                // The options are Cairo times; show them on the student's clock.
+                const local = convertSlotToTimezone(r.day_of_week, r.start_time, r.timezone || "Africa/Cairo", timezone);
                 slots.push({
-                  day: r.day_name,
-                  time: formatTime12(r.start_time),
+                  day: local.weekday,
+                  time: local.timeFormatted,
                   packageId: `private-${r.day_of_week}-${r.start_time}`,
                   seatsLeft: 99,
                 });
@@ -319,21 +331,22 @@ const EnrollNowPage = () => {
         }
         if (slots.length === 0) {
           const { options } = await fetchPrivateAvailability();
-          slots = options.map((opt) => ({
-            day: opt.weekday,
-            time: opt.timeFormatted,
-            packageId: `private-${opt.dayIndex}-${opt.time}`,
-            seatsLeft: 99,
-          }));
+          slots = options.map((opt) => {
+            const local = convertSlotToTimezone(opt.dayIndex, opt.time, "Africa/Cairo", timezone);
+            return { day: local.weekday, time: local.timeFormatted, packageId: `private-${opt.dayIndex}-${opt.time}`, seatsLeft: 99 };
+          });
         }
+        const to24 = (t: string) => toClock24(t) ?? t;
+        slots.sort((a, b) => DAY_NAMES.indexOf(a.day) - DAY_NAMES.indexOf(b.day) || to24(a.time).localeCompare(to24(b.time)));
         setLevelSlots(slots);
-        if (initialLevelLoad && preferredDays.length > 0) {
-          const matchSlot = slots.find(s => s.day === preferredDays[0]);
-          if (matchSlot) setSelectedPackageId(matchSlot.packageId);
-          setInitialLevelLoad(false);
-        } else {
-          setInitialLevelLoad(false);
+        // Restore the earlier picks, or (old links carry only day names) the first time of each day.
+        const wantedIds = privatePicks.length > 0 ? privatePicks : [selectedPackageId ?? ""];
+        let restored = wantedIds.map((id) => slots.find((s) => s.packageId === id)).filter(Boolean) as typeof slots;
+        if (restored.length === 0 && initialLevelLoad) {
+          restored = preferredDays.map((d) => slots.find((s) => s.day === d)).filter(Boolean) as typeof slots;
         }
+        applyPrivatePicks(restored);
+        setInitialLevelLoad(false);
       };
       loadPrivate().finally(() => setSlotsLoading(false));
       return;
@@ -472,6 +485,9 @@ const EnrollNowPage = () => {
         setSelectedPackageId(wanted.packageId);
       }
       setLevelSlots(topSlots);
+      // A time zone change can move the chosen class to another local day.
+      const stillChosen = topSlots.find((s) => s.packageId === selectedPackageId);
+      if (stillChosen && !initialLevelLoad) setPreferredDays([stillChosen.day]);
 
       // On initial load, restore selectedPackageId from rehydrated preferredDays.
       // Check the shown top-2 first, then the full ranked list — a returning
@@ -486,7 +502,7 @@ const EnrollNowPage = () => {
     };
     fetchLevelSlots().finally(() => setSlotsLoading(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedLevel, classType]); // intentional: initialLevelLoad/preferredDays are read+written inside; adding them causes infinite loop
+  }, [selectedLevel, classType, timezone]); // intentional: initialLevelLoad/preferredDays are read+written inside; adding them causes infinite loop
 
   useEffect(() => {
     const checkFirstTime = async () => {
@@ -591,17 +607,32 @@ const EnrollNowPage = () => {
   };
 
   // Private classes offer several times per day (see levelSlots load above),
-  // so selection has to be keyed by the exact slot (packageId), not just the
-  // day — toggleDay's "first slot matching this day" would always land back
-  // on the same time.
+  // so selection is keyed by the exact slot (packageId), not just the day.
+  // A student may take more than one day a week: one time per day.
+  const applyPrivatePicks = (slots: { day: string; packageId: string }[]) => {
+    setPrivatePicks(slots.map((s) => s.packageId));
+    setPreferredDays(slots.map((s) => s.day));
+    setSelectedPackageId(slots[0]?.packageId ?? null);
+  };
   const selectPrivateSlot = (slot: { day: string; packageId: string }) => {
-    if (selectedPackageId === slot.packageId) {
-      setPreferredDays([]);
-      setSelectedPackageId(null);
-      return;
-    }
-    setPreferredDays([slot.day]);
-    setSelectedPackageId(slot.packageId);
+    const chosen = privatePicks
+      .map((id) => levelSlots.find((s) => s.packageId === id))
+      .filter(Boolean) as typeof levelSlots;
+    applyPrivatePicks(
+      privatePicks.includes(slot.packageId)
+        ? chosen.filter((s) => s.packageId !== slot.packageId)
+        : [...chosen.filter((s) => s.day !== slot.day), slot],
+    );
+  };
+
+  /** What goes in enrollments.preferred_time: "18:00", or every chosen day with its time. */
+  const chosenTime = (): string | null => {
+    const picked = classType === "private" && privatePicks.length > 0
+      ? (privatePicks.map((id) => levelSlots.find((s) => s.packageId === id)).filter(Boolean) as typeof levelSlots)
+      : levelSlots.filter((s) => s.day === preferredDays[0]).slice(0, 1);
+    if (picked.length === 0) return null;
+    if (picked.length === 1) return toClock24(picked[0].time);
+    return picked.map((s) => `${s.day} ${toClock24(s.time)}`).join(", ");
   };
 
   // Build a URL that preserves all current selections so user can return after signup
@@ -612,6 +643,7 @@ const EnrollNowPage = () => {
     if (duration) params.set("duration", String(duration));
     params.set("step", String(targetStep));
     if (preferredDays.length) params.set("days", preferredDays.join(","));
+    if (privatePicks.length) params.set("picks", privatePicks.join(","));
     if (timezone) params.set("tz", timezone);
     if (selectedGroupId) params.set("groupId", selectedGroupId);
     if (selectedGroupName) params.set("groupName", selectedGroupName);
@@ -628,6 +660,7 @@ const EnrollNowPage = () => {
     if (selectedCountry) draftData.country = selectedCountry;
     if (duration) draftData.duration = String(duration);
     if (preferredDays.length) draftData.days = preferredDays.join(",");
+    if (privatePicks.length) draftData.picks = privatePicks.join(",");
     if (timezone) draftData.tz = timezone;
     if (selectedGroupId) draftData.groupId = selectedGroupId;
     if (selectedGroupName) draftData.groupName = selectedGroupName;
@@ -653,27 +686,6 @@ const EnrollNowPage = () => {
     const trimmedPhone = phone.trim();
     if (trimmedPhone) {
       supabase.from("profiles").update({ phone: trimmedPhone }).eq("user_id", session.user.id).then(() => {});
-    }
-    // The old Step 3 (preferred day/time re-ask) was redundant with Step 2 and
-    // has been removed. Derive the day-of-week/start-time from the Step 2
-    // selections so the enrollment row still carries them into the DB.
-    const primaryDay = preferredDays[0];
-    if (primaryDay) {
-      const dayIdx = DAY_NAMES.indexOf(primaryDay);
-      if (dayIdx >= 0) setPreferredDayOfWeek(dayIdx);
-      const slot = levelSlots.find((s) => s.day === primaryDay);
-      if (slot) {
-        // slot.time is a display label like "6:00 PM" — convert to "HH:MM".
-        const match = slot.time.match(/(\d+):(\d+)\s*(AM|PM)/i);
-        if (match) {
-          let h = parseInt(match[1], 10);
-          const m = match[2];
-          const ampm = match[3].toUpperCase();
-          if (ampm === "PM" && h < 12) h += 12;
-          if (ampm === "AM" && h === 12) h = 0;
-          setPreferredStartTime(`${String(h).padStart(2, "0")}:${m}`);
-        }
-      }
     }
     submitLead(); // lead capture on checkout entry (moved from removed Step 3)
     setStep(4);
@@ -719,6 +731,8 @@ const EnrollNowPage = () => {
           schedPrefs.preferred_days = preferredDays;
           schedPrefs.preferred_day = preferredDays[0];
         }
+        const time = chosenTime();
+        if (time) schedPrefs.preferred_time = time;
         if (selectedPackageId && !isPreferenceSlot(selectedPackageId)) schedPrefs.package_id = selectedPackageId;
         if (timezone) schedPrefs.timezone = timezone;
         // Always write level to enrollment (triggers sync to profile via DB trigger)
@@ -870,9 +884,8 @@ const EnrollNowPage = () => {
       };
       if (selectedPackageId && !isPreferenceSlot(selectedPackageId)) schedFields.package_id = selectedPackageId;
       if (preferredDays.length > 0) schedFields.preferred_days = preferredDays;
-      // Add student preference for scheduling (from step 3)
-      if (preferredDayOfWeek !== null) schedFields.preferred_day_of_week = preferredDayOfWeek;
-      if (preferredStartTime) schedFields.preferred_start_time = preferredStartTime;
+      const time = chosenTime();
+      if (time) schedFields.preferred_time = time;
 
       const { data: existingRows } = await supabase
         .from("enrollments")
@@ -947,11 +960,11 @@ const EnrollNowPage = () => {
   const timeInPageLanguage = (tm: string) =>
     isAr ? tm.replace(/\s*PM/i, " م").replace(/\s*AM/i, " ص") : tm;
   const summaryDays = preferredDays
-    .map((d) => {
+    .map((d, pickIndex) => {
       const idx = DAY_NAMES.indexOf(d);
       const name = idx >= 0 ? (localDayNames[idx] ?? d) : d;
       const slot = classType === "private"
-        ? levelSlots.find((s) => s.packageId === selectedPackageId) ?? levelSlots.find((s) => s.day === d)
+        ? levelSlots.find((s) => s.packageId === privatePicks[pickIndex]) ?? levelSlots.find((s) => s.day === d)
         : levelSlots.find((s) => s.day === d);
       const time = slot?.time ? timeInPageLanguage(slot.time) : "";
       return time ? `${name} ${time}` : name;
@@ -1172,10 +1185,18 @@ const EnrollNowPage = () => {
 
               {/* Preferred Days */}
               <div className="space-y-2">
-                <Label>{t("enrollNow.preferredDay")}</Label>
+                <Label>
+                  {classType === "private"
+                    ? isAr ? "مواعيد الحصة (ساعة لكل حصة)" : isId ? "Jadwal kelas (1 jam per kelas)" : "Class days (each class is 1 hour)"
+                    : t("enrollNow.preferredDay")}
+                </Label>
                 {classType === "private" && levelSlots.length > 0 && (
                   <p className="text-sm text-muted-foreground italic">
-                    {t("enrollNow.privateOnlyNote")}
+                    {isAr
+                      ? "يلزم اختيار يوم واحد، ويمكن إضافة أيام أخرى في الأسبوع (اختياري) من نفس الباقة. المواعيد بتوقيتك."
+                      : isId
+                      ? "Pilih satu hari, lalu tambahkan hari lain dalam seminggu jika mau (opsional), dari paket yang sama. Waktu sesuai zonamu."
+                      : "Pick one day, and add more days a week if you like (optional), from the same package. Times are in your time zone."}
                   </p>
                 )}
                 {!selectedLevel ? (
@@ -1249,7 +1270,7 @@ const EnrollNowPage = () => {
                       // Private: several time buttons can share a day, so the
                       // exact slot (packageId) decides which one is selected.
                       // Group: still deduped to one button per day.
-                      const isSelected = classType === "private" ? selectedPackageId === packageId : preferredDays.includes(day);
+                      const isSelected = classType === "private" ? privatePicks.includes(packageId) : preferredDays.includes(day);
                       return (
                         <button
                           type="button"
@@ -1268,6 +1289,11 @@ const EnrollNowPage = () => {
                           <span className={`text-xs ${isFull ? "text-destructive font-semibold" : isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
                             {isFull ? t("enrollNow.full") : timeInPageLanguage(time)}
                           </span>
+                          {classType === "private" && (
+                            <span className={`text-xs ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+                              {isAr ? "ساعة" : isId ? "1 jam" : "1 hour"}
+                            </span>
+                          )}
                         </button>
                       );
                     })}
