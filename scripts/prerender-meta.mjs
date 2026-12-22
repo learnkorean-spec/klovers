@@ -638,7 +638,7 @@ const PRIVACY_BODY_HTML = `<div id="legal-prerendered" lang="en" dir="ltr">
       <p>Last updated: 24 September 2026</p>
       <p>This policy explains what personal information Klovers collects when you use kloversegy.com and our classes, why we collect it, who we share it with, and the choices you have.</p>
       <h2>Who we are</h2>
-      <p>Klovers is an online Korean academy operated from Egypt. You can reach us by email at reham.elshrkawy@gmail.com or on WhatsApp at +201010003084.</p>
+      <p>Klovers is an online Korean academy operated from Egypt. You can reach us by email at learnkorean@kloversegy.com or on WhatsApp at +201010003084.</p>
       <h2>What we collect</h2>
       <ul>
         <li>Account details: your name, email address and password (the password is handled by our authentication provider), your site language, and optionally your Korean level. Your browser's time zone, and the country it indicates, are saved to your profile.</li>
@@ -677,13 +677,13 @@ const PRIVACY_BODY_HTML = `<div id="legal-prerendered" lang="en" dir="ltr">
       <h2>How long we keep it</h2>
       <p>We keep your information while your account is active. You can ask us to delete it at any time and we will do so, except where we must keep a record, for example of a payment.</p>
       <h2>Your rights</h2>
-      <p>You can ask to see the personal information we hold about you, to correct it, or to delete it. Email us at reham.elshrkawy@gmail.com and we will reply.</p>
+      <p>You can ask to see the personal information we hold about you, to correct it, or to delete it. Email us at learnkorean@kloversegy.com and we will reply.</p>
       <h2>Children</h2>
       <p>Learners under 18 need the consent of a parent or guardian to create an account or join classes.</p>
       <h2>Changes to this policy</h2>
       <p>If we change this policy, we will post the new version on this page and update the date at the top.</p>
       <h2>Contact</h2>
-      <p>Questions about your privacy? Email reham.elshrkawy@gmail.com or message us on WhatsApp at +201010003084. See also our <a href="/terms">Terms of Service</a>.</p>
+      <p>Questions about your privacy? Email learnkorean@kloversegy.com or message us on WhatsApp at +201010003084. See also our <a href="/terms">Terms of Service</a>.</p>
     </div>`;
 
 const TERMS_BODY_HTML = `<div id="legal-prerendered" lang="en" dir="ltr">
@@ -713,7 +713,7 @@ const TERMS_BODY_HTML = `<div id="legal-prerendered" lang="en" dir="ltr">
       <h2>Changes to these terms</h2>
       <p>We may update these terms. The current version is always on this page, with the date it was last updated at the top.</p>
       <h2>Contact</h2>
-      <p>Questions about these terms? Email reham.elshrkawy@gmail.com or message us on WhatsApp at +201010003084. See also our <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <p>Questions about these terms? Email learnkorean@kloversegy.com or message us on WhatsApp at +201010003084. See also our <a href="/privacy-policy">Privacy Policy</a>.</p>
     </div>`;
 
 /**
