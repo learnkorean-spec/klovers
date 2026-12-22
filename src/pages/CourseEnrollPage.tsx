@@ -10,6 +10,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 import HungarianGroupPicker, { type GroupCourse } from "@/components/HungarianGroupPicker";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
+import CourseTeacherChooser from "@/components/CourseTeacherChooser";
 import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
 import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/lib/courseLevels";
 import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
@@ -99,6 +100,8 @@ const CourseEnrollPage = () => {
         {step === 1 && (
           <Card className="mt-8">
             <CardContent className="p-6 space-y-6">
+              <CourseTeacherChooser course={course} />
+
               <div>
                 <Label className="mb-2 block">{tr("Class type", "نوع الحصص")}</Label>
                 <div className="grid grid-cols-2 gap-2">

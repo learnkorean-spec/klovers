@@ -1,5 +1,6 @@
 import PayLaterCard from "@/components/PayLaterCard";
 import SuggestTime from "@/components/SuggestTime";
+import CourseTeacherChooser from "@/components/CourseTeacherChooser";
 import { useState, useMemo, useEffect, useRef } from "react";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import { useSearchParams } from "react-router-dom";
@@ -655,6 +656,9 @@ const EnrollNowPage = () => {
     return `/enroll-now?${params.toString()}`;
   };
 
+  // Who teaches her. The database fills in Re when none is chosen.
+  const [teacherId, setTeacherId] = useState<string>();
+
   // Private only: the field she studies for, with keywords, to pick materials.
   const [studyFocus, setStudyFocus] = useState<string>(() => draft.focus || "");
 
@@ -744,6 +748,7 @@ const EnrollNowPage = () => {
         // Always write level to enrollment (triggers sync to profile via DB trigger)
         if (selectedLevel) schedPrefs.level = normalizeLevel(selectedLevel);
         if (egyptPaymentMethod) schedPrefs.payment_method = egyptPaymentMethod;
+        if (teacherId) schedPrefs.teacher_id = teacherId;
         if (Object.keys(schedPrefs).length > 0) {
           await supabase.from("enrollments").update(schedPrefs).eq("id", enrollmentId);
         }
@@ -897,6 +902,7 @@ const EnrollNowPage = () => {
       const time = chosenTime();
       if (time) schedFields.preferred_time = time;
       if (classType === "private" && studyFocus.trim()) schedFields.study_focus = studyFocus.trim();
+      if (teacherId) schedFields.teacher_id = teacherId;
 
       const { data: existingRows } = await supabase
         .from("enrollments")
@@ -1031,6 +1037,8 @@ const EnrollNowPage = () => {
               <p className="text-muted-foreground">{t("enrollNow.chooseYourPlanDesc")}</p>
             </CardHeader>
             <CardContent className="space-y-6">
+              <CourseTeacherChooser course="korean" teacherId={teacherId} onTeacher={setTeacherId} />
+
               <div className="space-y-2">
                 <Label>{t("enrollNow.classType")}</Label>
                 <div className="grid grid-cols-2 gap-3">
