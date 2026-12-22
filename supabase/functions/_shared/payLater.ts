@@ -427,7 +427,13 @@ export async function runConfirmed(
 
   const { data: row } = await supabase.from("teacher_students")
     .select("meeting_url").eq("id", student.id).maybeSingle();
-  const meetingUrl: string | null = row?.meeting_url ?? null;
+  let meetingUrl: string | null = row?.meeting_url ?? null;
+  if (!meetingUrl) {
+    // Her own room from the pool; nothing for Re to add by hand.
+    const { data: room, error } = await supabase.rpc("fn_assign_private_room", { _student: student.id });
+    if (error) console.error("private room assign failed", error);
+    meetingUrl = room ?? null;
+  }
   if (!meetingUrl) problems.push("مفيش رابط Meet للطالب: ضيفيه من My students");
 
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, e.user_id);

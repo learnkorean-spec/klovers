@@ -93,6 +93,7 @@ import { handleClassGroupJoin } from "./classGroupJoin.ts";
 import { handleEmailLink, handleJoinStart } from "./linkByEmail.ts";
 import { askForPhone, handlePhoneContact } from "../_shared/studentPhone.ts";
 import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
+import { sendBookingInvite } from "../_shared/privateInvite.ts";
 import { askForEmailIfNoAccount, handleLogin, handleStudentAccountEmail } from "./studentAccount.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -259,7 +260,7 @@ async function onboardPrivateStudent(
   const notice = await sendBundleNotice(supabase, (chat, text) => sendMessage(cfg.bot_token, chat, text), studentId);
   if (notice === "no_bundle") {
     await sendMessage(cfg.bot_token, cfg.admin_chat_id,
-      "📦 الطالب الجديد ليس له باقة بعد. أضف الباقة من My students وستُرسل له تلقائياً.");
+      "📦 الطالب الجديد سيحجز باقته من الموقع: رسالة الحجز تصله في جروبه تلقائياً عند دخوله. المطلوب منك تأكيد الإيصال فقط.");
   }
 
   const { data: links } = await supabase.from("telegram_links")
@@ -340,6 +341,15 @@ Deno.serve(async (req) => {
             .order("invite_sent_at", { ascending: false })
             .limit(1);
           tt = data?.[0] ?? null;
+        }
+        // A new private student entering her own group gets the booking steps.
+        if (!tt && joinedId) {
+          const invite = await sendBookingInvite(
+            supabase,
+            async (chat, text) => (await tg(cfg.bot_token, "sendMessage", { chat_id: chat, text })).ok,
+            { chatId: member.chat.id, chatTitle: member.chat.title ?? "", userId: joinedId },
+          );
+          if (invite === "failed") console.error("booking invite not sent", member.chat.id);
         }
         if (tt && !tt.joined_at) {
           const joined = member.new_chat_member?.user;
