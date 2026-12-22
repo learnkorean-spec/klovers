@@ -27,10 +27,13 @@ export default function CourseTeacherChooser(
     let live = true;
     const load = async () => {
       try {
-        const { data } = await (supabase as any).rpc("public_teachers", { _language: course });
+        const { data, error } = await (supabase as any).rpc("public_teachers", { _language: course });
+        if (error) throw error;
         if (!live || !data?.length) return;
         setTeachers(data as Teacher[]);
-      } catch { /* keep the default teacher */ }
+      } catch (err) {
+        console.error("teacher list failed, showing the default teacher", err);
+      }
     };
     void load();
     return () => { live = false; };
