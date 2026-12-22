@@ -343,7 +343,7 @@ Deno.serve(async (req) => {
         });
       }
 
-      const { slot_id, language, name, email, whatsapp, notes } = body;
+      const { slot_id, language, name, email, whatsapp, notes, session_id, source_page } = body;
 
       if (!slot_id || typeof slot_id !== "string") {
         return new Response(JSON.stringify({ error: "Invalid slot_id." }), {
@@ -388,6 +388,25 @@ Deno.serve(async (req) => {
         p_whatsapp: trimmedWhatsapp || null,
         p_notes: (notes || "").trim() || null,
       });
+
+      // Attribution is best effort: a failure here must never lose the booking.
+
+      if (!bookError && bookingId) {
+
+        const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+        const { error: srcError } = await supabase.from("personal_trial_bookings").update({
+
+          session_id: typeof session_id === "string" && uuid.test(session_id) ? session_id : null,
+
+          source_page: typeof source_page === "string" ? source_page.slice(0, 200) : null,
+
+        }).eq("id", bookingId);
+
+        if (srcError) console.warn("[book-personal-trial] source update failed:", srcError.message);
+
+      }
+
 
       if (bookError) {
         if (bookError.message?.includes("slot_full") || bookError.message?.includes("slot_unavailable")) {

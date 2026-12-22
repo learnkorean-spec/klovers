@@ -1,3 +1,4 @@
+import { getSessionId } from "@/lib/leadSession";
 import SuggestTime from "@/components/SuggestTime";
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, Download, Loader2, MessageCircle } from "lucide-react";
@@ -181,6 +182,9 @@ const PersonalTrialBooking = ({
         name: name.trim(),
         email: email.trim() || undefined,
         whatsapp: whatsapp.trim() || undefined,
+        // Ties this booking to its lead_events visit (sister-site trial click, utm).
+        session_id: getSessionId(),
+        source_page: window.location.pathname,
       },
     });
     setSubmitting(false);
