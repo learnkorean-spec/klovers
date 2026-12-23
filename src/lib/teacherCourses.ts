@@ -5,11 +5,13 @@
  * because saved applications already use them; the other languages are
  * prefixed: "english:level_1", "arabic:fusha:level_1", "hungarian:a1".
  * A language added to COURSE_LANGUAGES shows up here with one "all levels"
- * option until its levels are listed.
+ * option until its levels are listed. Anything else a teacher offers is one
+ * "other:<name>" key with no levels (src/lib/teacherSubjects.ts).
  */
 import { LEVELS } from "@/constants/levels";
 import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS } from "@/lib/courseLevels";
 import { COURSE_LANGUAGES, type CourseLanguage } from "@/lib/courses";
+import { isOther, subjectName } from "@/lib/teacherSubjects";
 
 export interface TeachableLevel {
   key: string;
@@ -44,7 +46,7 @@ export const TEACHABLE_LEVELS: TeachableLevel[] = COURSE_LANGUAGES.flatMap((c) =
 const BY_KEY = new Map(TEACHABLE_LEVELS.map((l, i) => [l.key, { ...l, order: i }]));
 
 export const levelsOfLanguage = (language: string) => TEACHABLE_LEVELS.filter((l) => l.language === language);
-export const languageOfLevel = (key: string): string => BY_KEY.get(key)?.language ?? "korean";
+export const languageOfLevel = (key: string): string => BY_KEY.get(key)?.language ?? (isOther(key) ? key : "korean");
 
 export const languageName = (key: string, ar = false): string => {
   const c = COURSE_LANGUAGES.find((x) => x.key === key);
@@ -53,6 +55,7 @@ export const languageName = (key: string, ar = false): string => {
 
 /** "Korean · Level 1". Unknown keys come back as they are. */
 export const teachableLabel = (key: string, ar = false): string => {
+  if (isOther(key)) return subjectName(key, ar ? "ar" : "en");
   const l = BY_KEY.get(key);
   return l ? `${languageName(l.language, ar)} · ${ar ? l.ar : l.en}` : key;
 };

@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import SubjectField from "@/components/teach/SubjectField";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import rehamPhoto from "@/assets/reham-welcome.jpg";
 import { deT } from "@/i18n/deRuntime";
@@ -34,7 +37,7 @@ import TeacherPath from "@/components/teach/TeacherPath";
  *
  * 23 Dec 2026: opened to every language sold on the site (COURSE_LANGUAGES).
  * A language button opens the application with that language already picked;
- * those buttons are the only call to action, so there is one thing to do.
+ * the field below them takes any other language or subject (24 Dec 2026).
  *
  * Every reason listed is something the site already does (weekly free times,
  * booking and reminders, the practice class, the signed agreement). Do not add
@@ -43,6 +46,13 @@ import TeacherPath from "@/components/teach/TeacherPath";
 const JoinOurTeam = () => {
   const { tr, language } = useTr();
   const log = (cta_label: string) => { try { logEngagementEvent({ source_type: "homepage", cta_label }); } catch { /* tracking never blocks */ } };
+  const navigate = useNavigate();
+  const [subject, setSubject] = useState("");
+  const startWithSubject = () => {
+    if (subject.trim().length < 2) return;
+    log("join_team_other");
+    navigate(`/teach-with-us?subject=${encodeURIComponent(subject.trim())}#apply`);
+  };
   const years = TEACHING_YEARS_COUNT;
   const reasons: { icon: KloverIconName; title: string; body: string }[] = [
     {
@@ -67,7 +77,7 @@ const JoinOurTeam = () => {
             {/* Phones read heading, photo, reasons; from md the photo is its own column. */}
             <div className="md:self-end">
               <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
-                {tr("Teach your language with Klovers", "التدريس مع كلوفرز", "Ajarkan bahasa Anda bersama Klovers")}
+                {tr("Teach what you know with Klovers", "التدريس مع كلوفرز", "Ajarkan keahlian Anda bersama Klovers")}
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                 {tr("Live online classes, group or private. New and experienced teachers are both welcome.",
@@ -103,7 +113,7 @@ const JoinOurTeam = () => {
                 ))}
               </ul>
               <p id="teach-pick" className="mb-3 text-base font-bold text-foreground">
-                {tr("Which language do you teach?", "ما لغة التدريس؟", "Bahasa apa yang Anda ajarkan?")}
+                {tr("What do you teach?", "ما اللغة أو المجال؟", "Apa yang Anda ajarkan?")}
               </p>
               <div role="group" aria-labelledby="teach-pick" className="grid grid-cols-2 gap-2.5">
                 {COURSE_LANGUAGES.map((c) => (
@@ -115,6 +125,17 @@ const JoinOurTeam = () => {
                     <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
                   </Link>
                 ))}
+              </div>
+              <div className="mt-4">
+                <SubjectField
+                  value={subject} onChange={setSubject} onSubmit={startWithSubject}
+                  label={tr("Another language or subject", "لغة أخرى أو مجال آخر", "Bahasa atau bidang lain")}
+                  button={
+                    <Button type="button" className="h-12 rounded-xl px-5 text-base font-bold" onClick={startWithSubject} disabled={subject.trim().length < 2}>
+                      {tr("Start", "ابدأ", "Mulai")}
+                    </Button>
+                  }
+                />
               </div>
               <p className="mt-3 text-sm text-muted-foreground">
                 {tr("Pay is agreed in writing before your first class.",

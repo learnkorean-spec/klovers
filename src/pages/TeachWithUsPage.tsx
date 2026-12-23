@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Loader2, MessageCircle, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, MessageCircle, Plus, Send, X } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,11 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import AvailabilityPicker, { browserTimezone } from "@/components/teach/AvailabilityPicker";
 import ChoiceButton from "@/components/teach/ChoiceButton";
+import SubjectField from "@/components/teach/SubjectField";
 import TeacherPath from "@/components/teach/TeacherPath";
 import { callTeacherApi, languageLabel, useTr } from "@/components/teach/teachCopy";
 import { COURSE_LANGUAGES } from "@/lib/courses";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
+import { isOther, subjectKey } from "@/lib/teacherSubjects";
 import { languageOfLevel, levelsOfLanguage, teachableLabel, type Availability, type ExperienceKey } from "@/lib/teacherCourses";
 
 /**
@@ -41,14 +43,19 @@ const EMPTY: Draft = {
   full_name: "", email: "", phone: "", intro_link: "", message: "",
 };
 
-const loadDraft = (picked: string | null): Draft => {
+/** Adds a typed subject. It has no levels, so its key stands for both the subject and what is taught. */
+const withSubject = (d: Draft, key: string): Draft =>
+  d.languages.includes(key) ? d : { ...d, languages: [...d.languages, key], levels: isOther(key) ? [...d.levels, key] : d.levels };
+
+const loadDraft = (picked: string | null, subject: string | null, language: string): Draft => {
   let d: Draft = { ...EMPTY, timezone: browserTimezone() };
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (raw) d = { ...d, ...JSON.parse(raw) };
   } catch { /* no saved draft */ }
   if (picked && COURSE_LANGUAGES.some((c) => c.key === picked) && !d.languages.includes(picked)) d = { ...d, languages: [...d.languages, picked] };
-  return d;
+  const other = subject ? subjectKey(subject, language) : null;
+  return other ? withSubject(d, other) : d;
 };
 const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -61,14 +68,15 @@ const TeachWithUsPage = () => {
   useSEO({
     title: tr("Teach With Klovers", "التدريس مع كلوفرز", "Mengajar Bersama Klovers"),
     description: tr(
-      "Teach Korean, English, Arabic or Hungarian online with Klovers. Apply in about 3 minutes.",
-      "تدريس الكورية أو الإنجليزية أو العربية أو المجرية أونلاين مع كلوفرز. التقديم في نحو 3 دقائق.",
-      "Ajar bahasa Korea, Inggris, Arab, atau Hungaria online bersama Klovers. Lamar dalam sekitar 3 menit.",
+      "Teach a language or another subject online with Klovers. Apply in about 3 minutes.",
+      "تدريس لغة أو أي مجال آخر أونلاين مع كلوفرز. التقديم في نحو 3 دقائق.",
+      "Ajar bahasa atau bidang lain secara online bersama Klovers. Lamar dalam sekitar 3 menit.",
     ),
     canonical: "https://kloversegy.com/teach-with-us",
   });
 
-  const [d, setD] = useState<Draft>(() => loadDraft(params.get("language")));
+  const [d, setD] = useState<Draft>(() => loadDraft(params.get("language"), params.get("subject"), language));
+  const [typed, setTyped] = useState("");
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   // Hidden field: people never see it, bots fill it.
@@ -101,7 +109,7 @@ const TeachWithUsPage = () => {
     const e: Record<string, string> = {};
     if (n === 1) {
       const without = d.languages.find((l) => !d.levels.some((k) => languageOfLevel(k) === l));
-      if (!d.languages.length) e.languages = tr("Pick at least one language.", "يُرجى اختيار لغة واحدة على الأقل.", "Pilih minimal satu bahasa.");
+      if (!d.languages.length) e.languages = tr("Pick a language, or add your subject.", "يُرجى اختيار لغة أو إضافة مجال.", "Pilih bahasa, atau tambahkan bidang Anda.");
       else if (without) e.languages = `${tr("Pick at least one level for", "يُرجى اختيار مستوى واحد على الأقل في", "Pilih minimal satu level untuk")} ${languageLabel(without, tr)}.`;
     }
     if (n === 2 && !d.experience) e.experience = tr("Pick the one closest to you.", "يُرجى اختيار الأقرب.", "Pilih yang paling sesuai.");
@@ -113,7 +121,16 @@ const TeachWithUsPage = () => {
   };
 
   const goTo = (n: number) => { moved.current = true; setErrors({}); setStep(n); };
+  const addTyped = () => {
+    const key = subjectKey(typed, language);
+    if (!key) return false;
+    set(withSubject(d, key));
+    setTyped("");
+    return true;
+  };
   const next = () => {
+    // Something typed but not added yet: add it and show it, rather than lose it.
+    if (step === 1 && typed.trim() && addTyped()) return;
     const e = problems(step);
     setErrors(e);
     if (!Object.keys(e).length) goTo(step + 1);
@@ -153,7 +170,7 @@ const TeachWithUsPage = () => {
   };
 
   const headings = [
-    tr("What do you teach?", "ما اللغة التي تريد تدريسها؟", "Apa yang Anda ajarkan?"),
+    tr("What do you teach?", "ما اللغة أو المجال؟", "Apa yang Anda ajarkan?"),
     tr("Your experience", "الخبرة في التدريس", "Pengalaman Anda"),
     tr("When can you teach?", "ما الأوقات المتاحة للتدريس؟", "Kapan Anda bisa mengajar?"),
     tr("How do we reach you?", "بيانات التواصل", "Bagaimana kami menghubungi Anda?"),
@@ -174,9 +191,9 @@ const TeachWithUsPage = () => {
               </h1>
               <p className="mb-8 max-w-prose text-lg leading-relaxed text-muted-foreground">
                 {tr(
-                  "Live online classes in Korean, English, Arabic and Hungarian. Tell us what you teach, and we will show you the path that fits.",
-                  "حصص مباشرة أونلاين في الكورية والإنجليزية والعربية والمجرية. يحدد التقديم المسار المناسب لكل معلم.",
-                  "Kelas online langsung dalam bahasa Korea, Inggris, Arab, dan Hungaria. Beri tahu apa yang Anda ajarkan, dan kami tunjukkan jalur yang cocok.",
+                  "Today we teach Korean, English, Arabic and Hungarian live online. Teach another language or subject? Apply too.",
+                  "نقدم اليوم حصصًا مباشرة أونلاين في الكورية والإنجليزية والعربية والمجرية. والتقديم مفتوح أيضًا لأي لغة أو مجال آخر.",
+                  "Saat ini kami mengajar bahasa Korea, Inggris, Arab, dan Hungaria secara online. Mengajar bahasa atau bidang lain? Silakan melamar juga.",
                 )}
               </p>
               <div className="hidden lg:block"><TeacherPath /></div>
@@ -249,6 +266,36 @@ const TeachWithUsPage = () => {
                             {languageLabel(c.key, tr)}
                           </ChoiceButton>
                         ))}
+                      </div>
+                      <div>
+                        <SubjectField
+                          value={typed} onChange={setTyped} onSubmit={addTyped}
+                          label={tr("Another language or subject", "لغة أخرى أو مجال آخر", "Bahasa atau bidang lain")}
+                          button={
+                            <Button type="button" variant="outline" className="h-12 rounded-xl border-2 px-4 text-base font-bold" disabled={typed.trim().length < 2} onClick={addTyped}>
+                              <Plus aria-hidden="true" /> {tr("Add", "إضافة", "Tambah")}
+                            </Button>
+                          }
+                        />
+                        {d.languages.some(isOther) && (
+                          <>
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                              {d.languages.filter(isOther).map((k) => (
+                                <li key={k} className="flex min-h-11 items-center gap-1 rounded-xl border-2 border-charcoal bg-klovers-yellow ps-4 text-sm font-semibold text-charcoal">
+                                  {languageLabel(k, tr, language)}
+                                  <button type="button" className="flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
+                                    aria-label={`${tr("Remove", "إزالة", "Hapus")} ${languageLabel(k, tr, language)}`}
+                                    onClick={() => set({ languages: d.languages.filter((x) => x !== k), levels: d.levels.filter((x) => x !== k) })}>
+                                    <X className="h-4 w-4" aria-hidden="true" />
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              {tr("This would be a new course at Klovers.", "سيكون هذا مجالًا جديدًا في كلوفرز.", "Ini akan menjadi kursus baru di Klovers.")}
+                            </p>
+                          </>
+                        )}
                       </div>
                       {COURSE_LANGUAGES.filter((c) => d.languages.includes(c.key)).map((c) => {
                         const levels = levelsOfLanguage(c.key);

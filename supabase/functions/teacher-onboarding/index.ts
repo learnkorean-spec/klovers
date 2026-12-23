@@ -175,7 +175,7 @@ Deno.serve(async (req) => {
       const { data: app, error } = await db.from("teacher_applications").insert(parsed.row)
         .select("id, email, full_name, ui_language, access_token").single();
       if (error) throw error;
-      await ring(db, `New teacher application: ${app.full_name} (${parsed.row.languages.join(", ")})`);
+      await ring(db, `New teacher application: ${app.full_name} (${parsed.row.languages.map((l) => l.replace(/^other:/, "")).join(", ")})`);
       const emailed = await sendLink(db, "received", app, app.access_token);
       if (emailed) {
         const { error: uErr } = await db.from("teacher_applications").update({ link_sent_at: new Date().toISOString() }).eq("id", app.id);

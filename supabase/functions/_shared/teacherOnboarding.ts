@@ -5,6 +5,8 @@
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const LEVEL_RE = /^[a-z0-9_]+(:[a-z0-9_]+){0,2}$/;
+/** A subject outside the current courses, "other:French" (src/lib/teacherSubjects.ts). */
+const OTHER_RE = /^other:[^<>:\p{Cc}]{2,60}$/u;
 const DAYS = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
 const PARTS = ["morning", "afternoon", "evening"];
 const EXPERIENCE = ["starting", "one_to_three", "over_three"];
@@ -51,8 +53,8 @@ export function parseApplication(b: Record<string, unknown>) {
     full_name: str(b.full_name, 120),
     email: str(b.email, 254).toLowerCase(),
     phone: str(b.phone, 30) || null,
-    languages: list(b.languages, (s) => /^[a-z]{2,20}$/.test(s), 10),
-    course_levels: list(b.course_levels, (s) => s.length <= 40 && LEVEL_RE.test(s), 40),
+    languages: list(b.languages, (s) => /^[a-z]{2,20}$/.test(s) || OTHER_RE.test(s), 15),
+    course_levels: list(b.course_levels, (s) => (s.length <= 40 && LEVEL_RE.test(s)) || OTHER_RE.test(s), 45),
     years_experience: EXPERIENCE.includes(b.years_experience as string) ? (b.years_experience as string) : "",
     class_types: list(b.class_types, (s) => ["group", "private"].includes(s), 2),
     teaches_in: list(b.teaches_in, (s) => /^[a-z]{2,20}$/.test(s), 6),

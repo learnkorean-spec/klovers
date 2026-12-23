@@ -43,6 +43,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { COURSE_LANGUAGES } from "@/lib/courses";
+import { isOther } from "@/lib/teacherSubjects";
 import {
   countSlots, DAYS, EXPERIENCE_LABEL, levelsOfLanguage, sortLevels, teachableLabel, TEACHABLE_LEVELS,
   trackFor, type Availability, type TeacherTrack,
@@ -232,6 +233,19 @@ function TeacherDialog({
                     </div>
                   </div>
                 ))}
+                {courseKeys.some(isOther) && (
+                  <div>
+                    <p className="mb-1 text-xs font-semibold text-muted-foreground">Other subjects</p>
+                    <div className="flex flex-wrap gap-3">
+                      {courseKeys.filter(isOther).map((k) => (
+                        <label key={k} className="flex items-center gap-2 text-sm">
+                          <Checkbox checked onCheckedChange={() => setCourseKeys((prev) => prev.filter((x) => x !== k))} />
+                          {teachableLabel(k)}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}

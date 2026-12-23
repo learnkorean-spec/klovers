@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import AvailabilityPicker, { browserTimezone } from "@/components/teach/AvailabilityPicker";
 import { callTeacherApi, languageLabel, useTr, type PortalApplication, type PortalStep, type PortalTeacher, type Tr } from "@/components/teach/teachCopy";
 import { useToast } from "@/hooks/use-toast";
+import { isOther } from "@/lib/teacherSubjects";
 import { countSlots, languageOfLevel, languagesOfLevels, sortLevels, teachableLabel, type Availability } from "@/lib/teacherCourses";
 
 /**
@@ -105,7 +106,7 @@ const StepRow = ({ step, tr }: { step: PortalStep; tr: Tr }) => {
 
 const TeacherPortalPage = () => {
   const { token = "" } = useParams();
-  const { tr, isAr } = useTr();
+  const { tr, isAr, language } = useTr();
   const { toast } = useToast();
   useSEO({ title: tr("My teaching page", "صفحة المعلم", "Halaman pengajar saya"), noindex: true });
 
@@ -201,7 +202,7 @@ const TeacherPortalPage = () => {
         </section>
         <Panel title={tr("What you sent", "تفاصيل الطلب", "Yang Anda kirim")} tr={tr}>
           <ul className="flex flex-wrap gap-2">
-            {sortLevels(a.course_levels).map((k) => <li key={k} className="rounded-full border border-border bg-background px-3 py-1.5 text-sm text-foreground">{teachableLabel(k, isAr)}</li>)}
+            {sortLevels(a.course_levels).map((k) => <li key={k} className="rounded-full border border-border bg-background px-3 py-1.5 text-sm text-foreground">{isOther(k) ? languageLabel(k, tr, language) : teachableLabel(k, isAr)}</li>)}
           </ul>
         </Panel>
       </div>
@@ -287,7 +288,7 @@ const TeacherPortalPage = () => {
           <Panel id="courses" title={tr("Your courses", "المستويات", "Kursus Anda")} tr={tr}>
             {languagesOfLevels(keys).map((lang) => (
               <div key={lang} className="mb-5 last:mb-0">
-                <h3 className="mb-2 text-base font-bold text-foreground">{languageLabel(lang, tr)}</h3>
+                <h3 className="mb-2 text-base font-bold text-foreground">{languageLabel(lang, tr, language)}</h3>
                 <div className="space-y-2">
                   {keys.filter((k) => languageOfLevel(k) === lang).map((k) => {
                     const rows = steps.filter((s) => s.course === k);
@@ -295,7 +296,7 @@ const TeacherPortalPage = () => {
                     return (
                       <details key={k} className="group rounded-2xl border border-border bg-background" open={keys.length === 1}>
                         <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-2 font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
-                          <span>{teachableLabel(k, isAr).split(" · ").slice(1).join(" · ") || k}</span>
+                          <span>{teachableLabel(k, isAr).split(" · ").slice(1).join(" · ") || tr("All levels", "كل المستويات", "Semua level")}</span>
                           <span className="text-sm font-medium text-muted-foreground">{n} / {rows.length}</span>
                         </summary>
                         <ul className="border-t border-border px-4 py-1">

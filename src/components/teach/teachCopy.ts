@@ -1,6 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { de } from "@/i18n/deRuntime";
 import { supabase } from "@/integrations/supabase/client";
+import { isOther, subjectName } from "@/lib/teacherSubjects";
 import type { Availability, Day, Part } from "@/lib/teacherCourses";
 
 /** One string in the visitor's language: English, Arabic, Bahasa, German (de.json). */
@@ -24,8 +25,8 @@ export const partName = (p: Part, tr: Tr) =>
     morning: tr("Morning", "صباحًا", "Pagi"), afternoon: tr("Afternoon", "ظهرًا", "Siang"), evening: tr("Evening", "مساءً", "Malam"),
   })[p];
 
-export const languageLabel = (key: string, tr: Tr): string =>
-  ({
+export const languageLabel = (key: string, tr: Tr, language = "en"): string =>
+  isOther(key) ? subjectName(key, language) : ({
     korean: tr("Korean", "الكورية", "Korea"), english: tr("English", "الإنجليزية", "Inggris"),
     arabic: tr("Arabic", "العربية", "Arab"), hungarian: tr("Hungarian", "المجرية", "Hungaria"),
   } as Record<string, string>)[key] ?? key;
