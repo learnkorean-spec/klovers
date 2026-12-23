@@ -31,16 +31,30 @@ export const groupTitle = (p: Pkg) =>
 const classLine = (p: Pkg) => `${levelAr(p.level)}، ${DAYS_AR[p.day_of_week]} الساعة ${p.start_time.slice(0, 5)} بتوقيت القاهرة`;
 const first = (name: string) => name.trim().split(/\s+/)[0] || "";
 
-export function groupPayText(name: string, e: GroupEnrollment, when: string, invite: string | null): string {
+export function groupPayText(
+  name: string, e: GroupEnrollment, when: string, invite: string | null,
+  room: { meetingUrl?: string | null; startDate?: string | null } = {},
+): string {
+  const start = room.startDate && new Date(`${room.startDate}T23:59:59Z`).getTime() > Date.now()
+    ? new Intl.DateTimeFormat("ar-EG-u-nu-latn", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" })
+      .format(new Date(`${room.startDate}T12:00:00Z`))
+    : null;
   return [
     `أهلاً ${first(name)} 🌸`,
     "اكتملت مجموعتك ✅",
     `📚 ${when}`,
     `📦 الباقة: ${e.classes_included} حصص جماعية`,
     `💰 السعر: ${e.amount} ${e.currency ?? ""}`.trim(),
+    ...(start ? [`🗓 أول حصة: ${start}`] : []),
+    "",
+    room.meetingUrl
+      ? `🎥 رابط الحصة (Google Meet)، نفس الرابط كل أسبوع:\n${room.meetingUrl}`
+      : "🎥 رابط الحصة سيصلك هنا قبل أول حصة.",
     ...(invite ? ["", `ادخل جروب المجموعة من هنا (الرابط يعمل مرة واحدة):\n${invite}`] : ["", "سنرسل لك رابط الجروب قريباً."]),
     "",
     ...payLines(e),
+    "",
+    `📊 لوحتك:\n${SITE}/dashboard`,
   ].join("\n");
 }
 
@@ -121,8 +135,8 @@ export async function ensureClassTime(supabase: Db, e: GroupEnrollment): Promise
 }
 
 /** The site group of a class time, created on first use. */
-async function siteGroup(supabase: Db, pkg: Pkg): Promise<{ id: string; min_to_run: number | null; meeting_url: string | null }> {
-  const find = () => supabase.from("pkg_groups").select("id, min_to_run, meeting_url")
+async function siteGroup(supabase: Db, pkg: Pkg): Promise<{ id: string; min_to_run: number | null; meeting_url: string | null; start_date: string | null }> {
+  const find = () => supabase.from("pkg_groups").select("id, min_to_run, meeting_url, start_date")
     .eq("package_id", pkg.id).eq("is_active", true).order("created_at").limit(1);
   const { data } = await find();
   if (data?.[0]) return data[0];
@@ -171,9 +185,14 @@ async function openIfReady(supabase: Db, pkg: Pkg, env: Env): Promise<{ needed: 
   const needed = Math.max(0, (group.min_to_run ?? 3) - new Set(cohort.map((c) => c.user_id)).size);
   if (needed > 0) return { needed, invites };
 
+  // Seated before paying (Re, 23 Dec 2026): class reminders and the attendance
+  // question reach them; after 2 confirmed classes Re is asked about the payment.
+  const { error: seatError } = await supabase.rpc("seat_waiting_students", { _package: pkg.id });
+  if (seatError) console.error("seating failed", seatError);
+
   const cfg = await getTelegramConfig(supabase);
   let chatId: number | null | undefined;
-  for (const member of cohort.filter((c) => !c.seated && c.enrollment_id)) {
+  for (const member of cohort.filter((c) => c.enrollment_id)) {
     const { data: e } = await supabase.from("enrollments")
       .select("id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, package_id, payment_status")
       .eq("id", member.enrollment_id).maybeSingle();
@@ -183,7 +202,7 @@ async function openIfReady(supabase: Db, pkg: Pkg, env: Env): Promise<{ needed: 
     if (chatId === undefined) chatId = await telegramGroup(env, group.id, groupTitle(pkg));
     const name = await profileName(supabase, e.user_id);
     const invite = await inviteLink(cfg.bot_token, chatId, name);
-    if (!(await sendText(cfg.bot_token, link.chat_id, groupPayText(name, e, classLine(pkg), invite))).ok) continue;
+    if (!(await sendText(cfg.bot_token, link.chat_id, groupPayText(name, e, classLine(pkg), invite, { meetingUrl: group.meeting_url, startDate: group.start_date }))).ok) continue;
     invites.set(e.id, invite);
     await mark(supabase, e, `${SENT} amount=${e.amount}`);
   }

@@ -13,7 +13,7 @@ import SuggestTime from "@/components/SuggestTime";
  * Buda group classes, the same idea as the Korean groups (Re, 19 Dec 2026):
  * the student picks a weekly class and reserves a seat for free. The one-tap
  * Telegram link shown right after lets the bot reach her. When 3 seats are
- * taken the bot asks all of them to pay (48 hours); Re confirms payments and
+ * taken the bot asks all of them to pay; Re confirms payments and
  * makes the group live; the class link then arrives on Telegram. Max 8.
  *
  * If neither regular class suits, the student suggests a time from Re's free

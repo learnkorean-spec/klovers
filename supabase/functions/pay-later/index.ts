@@ -26,7 +26,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  const auth = await authorizeRequest(req, "authenticated");
+  // The server itself may run one booking again (its own key, enrollment_id only).
+  const fromServer = req.headers.get("authorization") === `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`;
+  const auth = await authorizeRequest(req, fromServer ? "service" : "authenticated");
   if (!auth.ok) return authorizationError(auth, corsHeaders);
   const supabase = auth.serviceClient;
 
@@ -40,6 +42,7 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "Invalid JSON" }, 400);
   }
+  if (fromServer && !["", "confirmed"].includes(action)) return json({ error: "Not available" }, 400);
   if (action === "telegram") {
     try {
       return json({ url: await telegramConnectUrl(supabase, auth.user!.id) });
@@ -80,7 +83,7 @@ Deno.serve(async (req) => {
   const env = { url: Deno.env.get("SUPABASE_URL")!, serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")! };
 
   if (e && action === "confirmed") {
-    if (e.user_id !== auth.user?.id) {
+    if (!fromServer && e.user_id !== auth.user?.id) {
       const { data: role } = await supabase.from("user_roles")
         .select("role").eq("user_id", auth.user?.id).eq("role", "admin").maybeSingle();
       if (!role) return json({ error: "Enrollment not found" }, 404);
@@ -98,7 +101,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  if (!e || e.user_id !== auth.user?.id) return json({ error: "Enrollment not found" }, 404);
+  if (!e || (!fromServer && e.user_id !== auth.user?.id)) return json({ error: "Enrollment not found" }, 404);
   if (action === "receipt") {
     if (e.approval_status !== "UNDER_REVIEW") return json({ status: "skipped" });
     return json(await alertReceipt(supabase, e));

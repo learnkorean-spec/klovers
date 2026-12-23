@@ -130,7 +130,6 @@ export default function HungarianGroups() {
                       <p className="font-medium">{q.name} <span className="font-normal text-muted-foreground">· {q.country || "?"}{q.price_label ? ` · ${q.price_label}` : ""}</span></p>
                       <p className="text-xs text-muted-foreground" dir="ltr">
                         {q.contact} · {q.chat_id ? "Telegram linked" : "No Telegram yet"}
-                        {q.status === "payment_due" && q.pay_due_at ? ` · pay by ${new Date(q.pay_due_at).toLocaleString("en-GB", { timeZone: "Asia/Singapore", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} SG` : ""}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -147,11 +146,11 @@ export default function HungarianGroups() {
 
             {slot.status === "forming" ? (
               <div className="space-y-2 rounded-md bg-muted/40 p-3">
-                <p className="text-xs font-medium">Make it live ({paid} paid{paid < slot.min_to_run ? `, ${slot.min_to_run} needed to start` : ""})</p>
+                <p className="text-xs font-medium">Make it live ({paid} paid, {mine.length - paid} not paid yet{mine.length < slot.min_to_run ? `, ${slot.min_to_run} needed to start` : ""})</p>
                 <Input placeholder="Class link (Zoom or Meet)" dir="ltr" value={f.meeting} onChange={(e) => setF({ meeting: e.target.value })} />
                 <Input placeholder="Telegram group invite link (optional)" dir="ltr" value={f.tg} onChange={(e) => setF({ tg: e.target.value })} />
                 <Input type="date" value={f.start} onChange={(e) => setF({ start: e.target.value })} aria-label="First class date" />
-                <Button size="sm" disabled={busy || paid < 1 || !f.meeting.trim()}
+                <Button size="sm" disabled={busy || mine.length < 1 || !f.meeting.trim()}
                   onClick={() => call("admin_hu_go_live", { _slot: slot.id, _meeting_url: f.meeting, _telegram_invite_url: f.tg, _start_date: f.start || null }, "Group is live. The bot is sending the class link.")}>
                   Go live and send the class link
                 </Button>

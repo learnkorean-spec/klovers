@@ -80,7 +80,7 @@
 
 import { handleProfileTap, handleProfileText, startProfileAsk } from "../_shared/profileAsk.ts";
 import { readPick, sendToPicked } from "../_shared/suggestionStudent.ts";
-import { handleDefer, readDefer } from "../_shared/payDefer.ts";
+import { handleDefer, handleGroupDefer, readDefer, readGroupDefer } from "../_shared/payDefer.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
 // A client built without a generated Database type. `ReturnType<typeof
@@ -399,10 +399,11 @@ Deno.serve(async (req) => {
       }
       // "df:" = Re gives an unpaid student one more week, or frees the time.
       const defer = readDefer(cb.data);
-      if (defer) {
+      const groupDefer = readGroupDefer(cb.data);
+      if (defer || groupDefer) {
         await answerCallbackQuery(cfg.bot_token, cb.id);
         if (chatId && messageId && String(chatId) === String(cfg.admin_chat_id)) {
-          await editMessageText(cfg.bot_token, chatId, messageId, await handleDefer(supabase, defer));
+          await editMessageText(cfg.bot_token, chatId, messageId, defer ? await handleDefer(supabase, defer) : await handleGroupDefer(supabase, groupDefer!));
         }
         return new Response("ok");
       }

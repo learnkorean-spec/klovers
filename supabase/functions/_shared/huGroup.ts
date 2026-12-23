@@ -150,7 +150,7 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
     const how = usd
       ? `Pay by card here (secure, through Stripe):\n${huPayUrl(seat)}\nYour seat is confirmed as soon as the payment goes through.`
       : `I will send you the payment method for your country here shortly.`;
-    return `The group is full 🎉 (${slot.min_to_run} students)\n${slotWhenEn(slot)}\n\n${price}${how}\n\nYou have 48 hours, then the seat goes to someone else.`;
+    return `The group is full 🎉 (${slot.min_to_run} students)\n${slotWhenEn(slot)}\n\n${price}${how}`;
   }
   const price = label ? `المبلغ: ${label}${/month/.test(label) ? "" : " (4 حصص في الشهر)"}\n` : "";
   const how = egypt
@@ -158,32 +158,28 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
     : usd
     ? `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`
     : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;
-  return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot, seat.timezone)}\n\n${price}${how}\n\n` +
-    `عندك 48 ساعة، وبعدها المقعد بيتحرر لحد تاني.`;
+  return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot, seat.timezone)}\n\n${price}${how}`;
 }
 
-export function paidText(seat: HuSeat, slot?: HuSlot | null): string {
+/** The class started and she has not paid yet: the link, and how to pay. */
+export function startedUnpaidText(seat: HuSeat, slot: HuSlot): string {
+  const card = !isEgypt(seat) && huUsdPrice(seat, courseOf(slot)) !== null;
+  if (isEn(slot)) {
+    return `Hi ${seat.name}, the group has started 🎉\n${slotWhenEn(slot)}${slot.start_date ? `\nFirst class: ${slot.start_date}` : ""}\n\nClass link:\n${slot.meeting_url}\n\n` +
+      (card ? `Your payment is still open. Pay by card here:\n${huPayUrl(seat)}` : "Your payment is still open. If you have paid, send the receipt here.");
+  }
+  return `أهلاً ${seat.name}، المجموعة بدأت 🎉\n${slotWhen(slot, seat.timezone)}${slot.start_date ? `\nأول حصة: ${slot.start_date}` : ""}\n\nرابط الحصة:\n${slot.meeting_url}\n\n` +
+    (card ? `الدفع لسه ما تمش. ادفع بالكارت من هنا:\n${huPayUrl(seat)}`
+      : `الدفع لسه ما تمش. إنستا باي على الرقم ${HU_INSTAPAY_NUMBER}، وابعت صورة التحويل هنا في الشات.`);
+}
+
+export function paidText(seat: HuSeat, slot?: HuSlot | null, started = false): string {
+  if (started) {
+    return isEn(slot) ? `Payment confirmed, ${seat.name} ✅ Your seat in the Arabic group is yours.`
+      : `تم تأكيد دفعك يا ${seat.name} ✅ مقعدك في ${GROUP_AR[courseOf(slot)]} محجوز.`;
+  }
   if (isEn(slot)) return `Payment confirmed, ${seat.name} ✅ Your seat in the Arabic group is yours.\nI will send the class link here as soon as the group starts.`;
   return `تم تأكيد دفعك يا ${seat.name} ✅ مقعدك في ${GROUP_AR[courseOf(slot)]} محجوز.\nهبعتلك هنا رابط الحصة أول ما المجموعة تبدأ.`;
-}
-
-export function reminderText(seat: HuSeat, slot?: HuSlot | null): string {
-  const course = courseOf(slot);
-  const card = !isEgypt(seat) && huUsdPrice(seat, course) !== null;
-  if (isEn(slot)) {
-    return `A quick reminder, ${seat.name} 🙏\nAbout 24 hours are left before your seat in the Arabic group is released. ` +
-      (card ? `You can pay by card here:\n${huPayUrl(seat)}` : `If you have paid, send the receipt here.`);
-  }
-  return `تذكير بسيط ${seat.name} 🙏\nباقي حوالي 24 ساعة على تحرير مقعدك في ${GROUP_AR[course]}. ` +
-    (card
-      ? `تقدر تدفع بالكارت من هنا:\n${huPayUrl(seat)}\nولو عندك أي مشكلة اكتبلي.`
-      : `لو دفعت ابعت صورة التحويل هنا، ولو عندك أي مشكلة اكتبلي.`);
-}
-
-export function releasedText(seat: HuSeat, slot?: HuSlot | null): string {
-  const course = courseOf(slot);
-  if (isEn(slot)) return `${seat.name}, your seat in the Arabic group was released because the payment time ended. If you still want to join, book again at kloversegy.com/${PAGE[course]} and we will get back to you right away.`;
-  return `${seat.name}، مقعدك في ${GROUP_AR[course]} اتحرر لأن مهلة الدفع خلصت. لو لسه عايز تكمل ادخل على kloversegy.com/${PAGE[course]} واحجز تاني وهنرجعلك على طول.`;
 }
 
 export function liveText(seat: HuSeat, slot: HuSlot): string {

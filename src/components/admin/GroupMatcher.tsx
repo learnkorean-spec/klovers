@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { normalizeLevel, getLevelShortLabel } from "@/constants/levels";
 import GroupCohorts from "@/components/admin/GroupCohorts";
+import GroupPayHolds from "@/components/admin/GroupPayHolds";
 
 interface UnmatchedEnrollment {
   id: string;
@@ -787,6 +788,7 @@ const GroupMatcher = () => {
   return (
     <div className="space-y-4">
       <GroupCohorts />
+      <GroupPayHolds />
 
       {/* Auto-email notification banner */}
       {autoEmailsSent !== null && autoEmailsSent > 0 && (

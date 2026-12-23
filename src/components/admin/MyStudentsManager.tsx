@@ -59,6 +59,7 @@ import {
 } from "@/lib/stripePrices";
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
+import GroupPayHolds from "@/components/admin/GroupPayHolds";
 import PayDefer from "@/components/admin/PayDefer";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
 import { useStudentPhones } from "@/hooks/admin/useStudentPhones";
@@ -2137,6 +2138,7 @@ const MyStudentsManager = () => {
                           <span>Schedule not set</span>
                         )}
                       </p>
+                      <GroupPayHolds userId={gs.user_id} />
                     </div>
                     <div className="flex items-center gap-1 shrink-0 ml-auto">
                       {gs.member_status === "paused" ? (
