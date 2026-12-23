@@ -183,7 +183,7 @@ async function sendEmail(
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     };
   }
-  const res = await fetch("https://api.resend.com/emails", {
+  const send = () => fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -191,6 +191,14 @@ async function sendEmail(
     },
     body: JSON.stringify(body),
   });
+  let res = await send();
+  // Resend takes 10 a second. On 23 Dec 2026 a bulk send lost 30 letters to
+  // that limit; a refused one was never sent, so waiting and retrying is safe.
+  for (let i = 1; res.status === 429 && i <= 5; i++) {
+    await res.body?.cancel();
+    await new Promise((r) => setTimeout(r, i * 1000 + Math.random() * 2000));
+    res = await send();
+  }
 
   if (!res.ok) {
     const err = await res.text();
