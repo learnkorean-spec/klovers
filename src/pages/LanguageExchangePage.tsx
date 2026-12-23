@@ -11,7 +11,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -32,7 +31,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { ToastAction } from "@/components/ui/toast";
 import {
-  Heart, X, Loader2, ShieldAlert, Sparkles, MessageCircle, Clock, Send, ShieldCheck, Share2, Link as LinkIcon, Undo2,
+  Check, Heart, X, Loader2, ShieldAlert, MessageCircle, Clock, Send, ShieldCheck, Share2, Link as LinkIcon, Undo2,
 } from "lucide-react";
 import {
   EXCHANGE_LANGUAGES,
@@ -60,6 +59,7 @@ import {
   shortTimezoneLabel,
 } from "@/constants/languageExchange";
 import { AvatarArt } from "@/components/exchange/AvatarArt";
+import { ToggleChip } from "@/components/exchange/ToggleChip";
 import { CastLine } from "@/components/exchange/CastLine";
 import { ExchangeJourneyStrip } from "@/components/exchange/ExchangeJourney";
 import { getUserTimezone } from "@/lib/viewerTimezone";
@@ -77,10 +77,13 @@ function ExchangeAvatar({
   avatarUrl,
   name,
   className,
+  fill = false,
 }: {
   avatarUrl: string | null | undefined;
   name: string;
   className?: string;
+  /** Cover the whole panel (the swipe card, whose panel is close to square). */
+  fill?: boolean;
 }) {
   const style = avatarStyleFromValue(avatarUrl);
   if (style) {
@@ -91,7 +94,7 @@ function ExchangeAvatar({
       >
         {/* Square, centred: a character portrait must not stretch across the
             wide swipe-card panel (18 Nov 2026). */}
-        <AvatarArt avatarKey={style.key} className="aspect-square h-full max-w-full" />
+        <AvatarArt avatarKey={style.key} className={fill ? "h-full w-full object-top" : "aspect-square h-full max-w-full"} />
       </div>
     );
   }
@@ -150,16 +153,17 @@ interface ExchangeProfileRow {
 function ExchangeAppNav({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
-    <div dir="ltr" className="relative mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
-      <Link to={isAr ? "/ar/exchange" : "/exchange"} className="flex items-center gap-2" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
-        <div className="flex h-8 w-8 items-center justify-center pm-fuse rounded-lg text-sm font-extrabold text-[#0C0A16]">
-          P
-        </div>
-        <span className="text-[15px] font-extrabold tracking-tight">PolyglotMatch</span>
+    <div dir="ltr" className="relative mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
+      <Link to={isAr ? "/ar/exchange" : "/exchange"} className="flex min-h-11 items-center gap-2.5" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
+        <span className="flex h-9 w-9 items-center justify-center pm-fuse rounded-lg text-sm font-extrabold text-[#0C0A16]">P</span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-[15px] font-extrabold tracking-tight">PolyglotMatch</span>
+          <span className="text-[11px] font-bold text-[#FFE600]">{isAr ? "من كلوفرز" : isId ? "dari Klovers" : "by Klovers"}</span>
+        </span>
       </Link>
-      <span className="text-[11px] font-bold text-[#FFE600]">
-        {isAr ? "من كلوفرز" : isId ? "dari Klovers" : "by Klovers"}
-      </span>
+      <Link to={isAr ? "/ar" : "/"} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-[13px] font-bold text-[#D9D4F0] transition hover:border-white/40">
+        {isAr ? "موقع كلوفرز" : isId ? "Situs Klovers" : "Klovers home"}
+      </Link>
     </div>
   );
 }
@@ -194,7 +198,7 @@ function ExchangeAmbientGlow() {
 function ExchangeAppFooter({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
-    <div className="border-t border-white/[0.08] px-4 py-5 text-center text-[12px] text-[#7A7395]">
+    <div className="border-t border-white/[0.08] px-4 py-5 text-center text-[12px] text-[#A79FC9]">
       {isAr ? "PolyglotMatch © ٢٠٢٦، من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : "PolyglotMatch © 2026, by Klovers"}
     </div>
   );
@@ -318,23 +322,38 @@ export default function LanguageExchangePage() {
       <div dir={isAr ? "rtl" : "ltr"} className="dark pm-night relative min-h-screen flex flex-col overflow-x-hidden bg-background text-foreground">
         <ExchangeAmbientGlow />
         <ExchangeAppNav isAr={isAr} />
-        <main className="relative flex-1 mx-auto max-w-xl px-5 py-20 text-center">
-          <Sparkles className="mx-auto h-10 w-10 text-[#FF3EA5]" />
-          <h1 className="mt-4 text-3xl font-black tracking-tight">
-            {tr("Language Exchange", "تبادل اللغة", "Pertukaran Bahasa")}
+        <main className="relative mx-auto w-full max-w-xl flex-1 px-5 pb-24 pt-4 text-center">
+          <img
+            src="/assets/exchange/exchange-meetup.webp"
+            alt={tr("Adam, Lina and Cluby with new friends at a language-exchange meetup", "آدم ولينا وكلوبي مع أصدقاء جدد في لقاء لتبادل اللغة", "Adam, Lina, dan Cluby bersama teman baru di pertemuan pertukaran bahasa")}
+            width={1376}
+            height={768}
+            className="aspect-[16/9] w-full rounded-3xl border border-white/10 object-cover"
+          />
+          <h1 className="mt-6 text-3xl font-black tracking-tight">
+            {tr("Find someone to practice with", "ابحث عن شريك لممارسة اللغة", "Temukan teman untuk berlatih")}
           </h1>
-          <p className="mt-3 text-muted-foreground">
-            {tr("Sign up free to create a profile and find a partner to practice a language with.", "أنشئ حسابًا مجانيًا لإنشاء ملفك الشخصي والعثور على شريك لممارسة اللغة معه.", "Daftar gratis untuk membuat profil dan menemukan teman berlatih bahasa.")}
-          </p>
-          <ExchangeJourneyStrip isAr={isAr} isId={isId} className="mx-auto mt-5 max-w-xl" />
-          <div className="mt-6 flex justify-center gap-3">
-            <Button asChild>
-              <Link to={`/signup?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("Sign up", "إنشاء حساب", "Daftar")}</Link>
+          <ul className="mx-auto mt-5 max-w-sm space-y-3 text-start text-[15px] text-[#D9D4F0]">
+            {[
+              tr("Make a profile in about a minute", "إنشاء ملف شخصي في دقيقة تقريبًا", "Buat profil dalam sekitar satu menit"),
+              tr("See people who share your languages", "عرض أشخاص يشاركونك اللغات نفسها", "Lihat orang dengan bahasa yang sama"),
+              tr("Chat here, with an avatar and no phone number", "محادثة هنا بشخصية رمزية ودون رقم هاتف", "Mengobrol di sini dengan avatar, tanpa nomor telepon"),
+            ].map((line) => (
+              <li key={line} className="flex items-start gap-3">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#FFE600]" aria-hidden="true" />
+                {line}
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3">
+            <Button asChild className="pm-fuse-btn h-12 rounded-full text-base font-extrabold hover:opacity-90">
+              <Link to={`/signup?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("Create a free account", "إنشاء حساب مجاني", "Buat akun gratis")}</Link>
             </Button>
-            <Button variant="outline" asChild>
-              <Link to={`/login?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("Log in", "تسجيل الدخول", "Masuk")}</Link>
+            <Button variant="outline" asChild className="h-12 rounded-full text-base">
+              <Link to={`/login?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("I have an account", "لديّ حساب", "Saya sudah punya akun")}</Link>
             </Button>
           </div>
+          <p className="mt-4 text-xs text-muted-foreground">{tr("Free, for ages 16 and over.", "مجاني، لمن هم في سن 16 فأكثر.", "Gratis, untuk usia 16 tahun ke atas.")}</p>
         </main>
         <ExchangeAppFooter isAr={isAr} />
       </div>
@@ -345,17 +364,18 @@ export default function LanguageExchangePage() {
     <div dir={isAr ? "rtl" : "ltr"} className="dark pm-night relative min-h-screen flex flex-col overflow-x-hidden bg-background text-foreground">
       <ExchangeAmbientGlow />
       <ExchangeAppNav isAr={isAr} />
-      <main className="relative flex-1 mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
-        <div className="mb-6 text-center">
-          <h1 className="text-3xl font-black tracking-tight">{tr("Language Exchange", "تبادل اللغة", "Pertukaran Bahasa")}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {tr("Swipe through profiles, match, and practice together.", "تصفّح الملفات الشخصية، وكوّن تطابقًا، ومارس اللغة معًا.", "Geser profil, buat kecocokan, dan berlatih bersama.")}
-          </p>
-          <ExchangeJourneyStrip isAr={isAr} isId={isId} className="mx-auto mt-5 max-w-xl" />
-        </div>
+      <main className="relative flex-1 mx-auto w-full max-w-3xl px-4 pb-28 pt-2">
+        {myProfile ? (
+          <h1 className="sr-only">{tr("Language Exchange", "تبادل اللغة", "Pertukaran Bahasa")}</h1>
+        ) : (
+          <div className="mb-5 text-center">
+            <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{tr("Create your profile", "أنشئ ملفك الشخصي", "Buat profilmu")}</h1>
+            <ExchangeJourneyStrip isAr={isAr} isId={isId} className="mx-auto mt-4 max-w-xl" />
+          </div>
+        )}
 
         <Tabs dir={isAr ? "rtl" : "ltr"} value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
-          <TabsList className="grid w-full grid-cols-3 rounded-full border border-white/[0.08] bg-white/[0.04] p-1.5">
+          <TabsList className={`${myProfile ? "grid" : "hidden"} h-auto w-full grid-cols-3 rounded-full border border-white/[0.08] bg-white/[0.04] p-1`}>
             {([
               ["discover", tr("Discover", "اكتشاف", "Jelajahi")],
               ["matches", tr("Matches", "التطابقات", "Kecocokan")],
@@ -364,14 +384,14 @@ export default function LanguageExchangePage() {
               <TabsTrigger
                 key={value}
                 value={value}
-                className="pm-fuse-tab rounded-full font-bold transition-all data-[state=active]:shadow-[0_4px_16px_-4px_rgba(255,62,165,0.6)]"
+                className="pm-fuse-tab min-h-11 rounded-full font-bold transition-all data-[state=active]:shadow-[0_4px_16px_-4px_rgba(255,62,165,0.6)]"
               >
                 {label}
               </TabsTrigger>
             ))}
           </TabsList>
 
-          <TabsContent value="discover" className="mt-6">
+          <TabsContent value="discover" className="mt-4">
             {myProfile ? (
               <DiscoverDeck
                 myProfile={myProfile}
@@ -605,7 +625,7 @@ function DiscoverDeck({
     return (
       <div className="space-y-4">
         <Card className="overflow-hidden border-dashed">
-          <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
+          <CardContent className="flex flex-col items-center gap-4 px-4 py-8 text-center">
             <div>
               <p className="text-base font-semibold">
                 {tr("You're all caught up", "لقد اطّلعت على الجميع", "Kamu sudah melihat semuanya")}
@@ -626,6 +646,9 @@ function DiscoverDeck({
                   {tr("Polish my profile", "تحسين ملفي الشخصي", "Perbaiki profil saya")}
                 </Button>
               )}
+              <Button variant="outline" asChild>
+                <Link to={isAr ? "/ar/games" : "/games"}>{tr("Play a quick game", "لعبة سريعة", "Main sebentar")}</Link>
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -672,10 +695,7 @@ function DiscoverDeck({
   }
 
   return (
-    <div>
-      <CastLine who="lina" isAr={isAr} compact className="mb-4">
-        {tr("Look for a shared interest on the card, then ask about it in the language they're learning. That's how real conversations start.", "ابحث عن اهتمام مشترك في البطاقة، ثم اسأل عنه باللغة التي يتعلمها. هكذا تبدأ المحادثات الحقيقية.", "Cari minat yang sama di kartu, lalu tanyakan dalam bahasa yang sedang dia pelajari. Begitulah percakapan sungguhan dimulai.")}
-      </CastLine>
+    <div className="mx-auto max-w-md">
       <SwipeCard
         key={current.user_id}
         profile={current}
@@ -688,6 +708,9 @@ function DiscoverDeck({
         onPass={() => act("pass")}
         onReport={() => setReportTarget(current)}
       />
+      <CastLine who="lina" isAr={isAr} compact className="mt-6">
+        {tr("Look for a shared interest on the card, then ask about it in the language they're learning. That's how real conversations start.", "ابحث عن اهتمام مشترك في البطاقة، ثم اسأل عنه باللغة التي يتعلمها. هكذا تبدأ المحادثات الحقيقية.", "Cari minat yang sama di kartu, lalu tanyakan dalam bahasa yang sedang dia pelajari. Begitulah percakapan sungguhan dimulai.")}
+      </CastLine>
       <CastLine who="adam" isAr={isAr} compact className="mt-4">
         {tr("Keep it safe: never send money, and meet in public first.", "حافظ على سلامتك: لا ترسل أموالًا أبدًا، والتقِ في مكان عام أولًا.", "Tetap aman: jangan pernah kirim uang, dan bertemu di tempat umum dulu.")}
       </CastLine>
@@ -844,7 +867,7 @@ function SwipeCard({
               }}
             >
               <Card className="h-full overflow-hidden border-white/[0.06] shadow-[0_12px_40px_-16px_rgba(139,92,246,0.35)]">
-                <div className="h-72 w-full bg-muted" />
+                <div className="h-60 w-full bg-muted sm:h-80" />
               </Card>
             </div>
           );
@@ -865,8 +888,8 @@ function SwipeCard({
           className="relative cursor-grab select-none active:cursor-grabbing"
         >
           <Card className="overflow-hidden border-white/[0.08] shadow-[0_0_0_1px_rgba(255,62,165,0.18),0_24px_60px_-20px_rgba(139,92,246,0.5)]">
-            <div className="relative h-72 w-full bg-muted">
-              <ExchangeAvatar avatarUrl={profile.avatar_url} name={profile.display_name} className="flex h-full w-full items-center justify-center" />
+            <div className="relative h-60 w-full bg-muted sm:h-80">
+              <ExchangeAvatar fill avatarUrl={profile.avatar_url} name={profile.display_name} className="flex h-full w-full items-center justify-center" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
               <div
                 className="absolute bottom-3 flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-bold text-[#7CE4F5] backdrop-blur-sm"
@@ -888,21 +911,21 @@ function SwipeCard({
                 {tr("PASS", "تخطّي", "LEWATI")}
               </div>
             </div>
-            <CardContent className="p-5">
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-xl font-bold">
-                  {profile.display_name}
-                  {profile.age ? <span className="ms-2 font-normal text-muted-foreground">{profile.age}</span> : null}
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-xl font-bold">
+                  <bdi>{profile.display_name}</bdi>
+                  {profile.age ? <span className="font-normal text-muted-foreground">{profile.age}</span> : null}
                   {profile.gender ? (
-                    <span className="ms-2 align-middle text-xs font-normal text-muted-foreground">
-                      · {genderLabel(profile.gender, isAr ? "ar" : isId ? "id" : "en")}
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {genderLabel(profile.gender, isAr ? "ar" : isId ? "id" : "en")}
                     </span>
                   ) : null}
                 </h2>
                 <button
                   type="button"
                   onClick={onReport}
-                  className="shrink-0 text-muted-foreground hover:text-destructive"
+                  className="-me-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive"
                   aria-label={tr("Report", "إبلاغ", "Laporkan")}
                 >
                   <ShieldAlert className="h-5 w-5" />
@@ -926,15 +949,15 @@ function SwipeCard({
                 <p className="mt-1 text-sm text-muted-foreground">
                   {profile.native_languages?.length ? (
                     <>
-                      {tr("Speaks", "تتحدث", "Berbicara")}{" "}
-                      {profile.native_languages.map((c) => languageLabel(c, isAr ? "ar" : isId ? "id" : "en")).join(", ")}
+                      {tr("Speaks", "يتحدث", "Berbicara")}{" "}
+                      {profile.native_languages.map((c) => languageLabel(c, isAr ? "ar" : isId ? "id" : "en")).join(isAr ? "، " : ", ")}
                     </>
                   ) : null}
                   {profile.native_languages?.length && profile.learning_languages?.length ? " · " : ""}
                   {profile.learning_languages?.length ? (
                     <>
-                      {tr("Learning", "تتعلم", "Belajar")}{" "}
-                      {profile.learning_languages.map((c) => languageLabel(c, isAr ? "ar" : isId ? "id" : "en")).join(", ")}
+                      {tr("Learning", "يتعلم", "Belajar")}{" "}
+                      {profile.learning_languages.map((c) => languageLabel(c, isAr ? "ar" : isId ? "id" : "en")).join(isAr ? "، " : ", ")}
                     </>
                   ) : null}
                 </p>
@@ -955,7 +978,7 @@ function SwipeCard({
               {profile.interests?.length ? (
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {profile.interests.map((k) => (
-                    <Badge key={k} variant="secondary">
+                    <Badge key={k} variant="outline" className="border-white/20 font-normal text-[#D9D4F0]">
                       {interestLabel(k, isAr ? "ar" : isId ? "id" : "en")}
                     </Badge>
                   ))}
@@ -976,7 +999,8 @@ function SwipeCard({
         </div>
       </div>
 
-      <div className="mt-5 flex justify-center gap-6">
+      {/* Always left to right: the like button sits on the side you swipe to. */}
+      <div dir="ltr" className="mt-4 flex items-center justify-center gap-8">
         <Button
           size="icon"
           variant="outline"
@@ -985,7 +1009,7 @@ function SwipeCard({
           disabled={disabled || !!exiting}
           aria-label={tr("Pass", "تخطّي", "Lewati")}
         >
-          <X className="h-6 w-6" />
+          <X className="!h-6 !w-6" />
         </Button>
         <Button
           size="icon"
@@ -994,7 +1018,7 @@ function SwipeCard({
           disabled={disabled || !!exiting}
           aria-label={tr("Like", "إعجاب", "Suka")}
         >
-          <Heart className="h-7 w-7 fill-[#0C0A16]" />
+          <Heart className="!h-7 !w-7 fill-[#0C0A16]" />
         </Button>
       </div>
     </div>
@@ -1097,7 +1121,7 @@ function MatchesList({
   if (matches.length === 0) {
     return (
       <Card className="overflow-hidden border-dashed">
-        <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
+        <CardContent className="flex flex-col items-center gap-4 px-4 py-8 text-center">
           <div>
             <p className="text-base font-semibold">
               {tr("No matches yet", "لا توجد تطابقات بعد", "Belum ada kecocokan")}
@@ -1129,14 +1153,14 @@ function MatchesList({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-bold">
-                  {m.display_name}
-                  {m.age ? <span className="ms-1.5 font-normal text-muted-foreground">{m.age}</span> : null}
+                <h3 className="flex items-baseline gap-2 text-lg font-bold">
+                  <bdi>{m.display_name}</bdi>
+                  {m.age ? <span className="text-base font-normal text-muted-foreground">{m.age}</span> : null}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setReportTarget(m)}
-                  className="shrink-0 text-muted-foreground hover:text-destructive"
+                  className="-me-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive"
                   aria-label={tr("Report", "إبلاغ", "Laporkan")}
                 >
                   <ShieldAlert className="h-4 w-4" />
@@ -1172,7 +1196,7 @@ function MatchesList({
                 </p>
               ) : null}
 
-              <Button size="sm" className="mt-2" onClick={() => setChatMatch({ matchId, profile: m })}>
+              <Button className="pm-fuse-btn mt-3 h-11 w-full rounded-full font-extrabold hover:opacity-90 sm:w-auto sm:px-8" onClick={() => setChatMatch({ matchId, profile: m })}>
                 <MessageCircle className="me-1.5 h-4 w-4" />
                 {tr("Chat", "محادثة", "Obrolan")}
               </Button>
@@ -1303,8 +1327,8 @@ function ChatDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent dir={isAr ? "rtl" : "ltr"} className="dark pm-night text-foreground flex max-h-[80vh] flex-col sm:max-w-md">
-        <DialogHeader>
+      <DialogContent dir={isAr ? "rtl" : "ltr"} className="dark pm-night text-foreground flex h-[100dvh] max-h-[100dvh] flex-col gap-3 p-4 sm:h-[min(640px,85vh)] sm:max-w-md">
+        <DialogHeader className="px-6 text-start sm:text-start">
           <DialogTitle className="flex items-center gap-2">
             <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
               <ExchangeAvatar avatarUrl={partner.avatar_url} name={partner.display_name} className="flex h-full w-full items-center justify-center" />
@@ -1316,7 +1340,7 @@ function ChatDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto rounded-md border p-3" style={{ minHeight: 240 }}>
+        <div ref={scrollRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto rounded-2xl border p-3">
           {loading ? (
             <div className="flex justify-center py-8">
               <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -1345,7 +1369,8 @@ function ChatDialog({
               return (
                 <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
+                    dir="auto"
+                    className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-[15px] ${
                       mine ? "bg-[#FF3EA5] text-white" : "bg-muted text-foreground"
                     }`}
                   >
@@ -1369,9 +1394,10 @@ function ChatDialog({
             }}
             placeholder={tr("Type a message…", "اكتب رسالة…", "Ketik pesan…")}
             maxLength={2000}
+            className="h-11"
             disabled={sending}
           />
-          <Button onClick={send} disabled={sending || !draft.trim()} size="icon" aria-label={tr("Send", "إرسال", "Kirim")}>
+          <Button onClick={send} disabled={sending || !draft.trim()} size="icon" className="h-11 w-11 shrink-0 rtl:-scale-x-100" aria-label={tr("Send", "إرسال", "Kirim")}>
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </div>
@@ -1428,6 +1454,19 @@ function ProfileEditor({
   });
   const [saving, setSaving] = useState(false);
   const isNew = !initial;
+  // A newcomer sees one short step at a time; editing shows everything.
+  const [step, setStep] = useState(0);
+  const topRef = useRef<HTMLDivElement>(null);
+  const shows = (n: number) => !isNew || step === n;
+  const goTo = (n: number) => {
+    setStep(n);
+    topRef.current?.scrollIntoView({ block: "start" });
+  };
+  // Her current picture first, so it is never hidden at the far end of the row.
+  const [avatarOrder] = useState(() => {
+    const isMine = (key: string) => draft.avatar_url === `${AVATAR_ICON_PREFIX}${key}`;
+    return [...EXCHANGE_AVATAR_STYLES].sort((a, b) => Number(isMine(b.key)) - Number(isMine(a.key)));
+  });
 
   useEffect(() => {
     if (isNew) exchangeStep("profile_form");
@@ -1470,30 +1509,36 @@ function ProfileEditor({
   });
 
   // One list drives the meter, the "still needed" line and the save check.
-  const requiredFields: { id: string; done: boolean; label: string }[] = [
-    { id: "ex-avatar", done: !!draft.avatar_url, label: tr("avatar", "الصورة الرمزية", "avatar") },
-    { id: "ex-gender", done: !!draft.gender, label: tr("gender", "الجنس", "jenis kelamin") },
-    { id: "ex-name", done: draft.display_name.trim().length >= 2, label: tr("name", "الاسم", "nama") },
-    { id: "ex-age", done: draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE, label: tr(`age (${EXCHANGE_MIN_AGE}+)`, `العمر (${EXCHANGE_MIN_AGE}+)`, `usia (${EXCHANGE_MIN_AGE}+)`) },
-    { id: "ex-speak", done: draft.native_languages.length > 0, label: tr("languages you speak", "اللغات المُتحدَّثة", "bahasa yang kamu kuasai") },
-    { id: "ex-learn", done: draft.learning_languages.length > 0, label: tr("languages you're learning", "اللغات قيد التعلّم", "bahasa yang kamu pelajari") },
-    { id: "ex-goals", done: draft.goals.length > 0, label: tr("what you're looking for", "ما تبحث عنه", "yang kamu cari") },
-    { id: "ex-times", done: validSlots.length >= EXCHANGE_AVAILABILITY_MIN, label: tr("free times", "أوقات الفراغ", "waktu luang") },
+  const requiredFields: { id: string; step: number; done: boolean; label: string }[] = [
+    { id: "ex-avatar", step: 0, done: !!draft.avatar_url, label: tr("avatar", "الصورة الرمزية", "avatar") },
+    { id: "ex-gender", step: 0, done: !!draft.gender, label: tr("gender", "الجنس", "jenis kelamin") },
+    { id: "ex-name", step: 0, done: draft.display_name.trim().length >= 2, label: tr("name", "الاسم", "nama") },
+    { id: "ex-age", step: 0, done: draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE, label: tr(`age (${EXCHANGE_MIN_AGE}+)`, `العمر (${EXCHANGE_MIN_AGE}+)`, `usia (${EXCHANGE_MIN_AGE}+)`) },
+    { id: "ex-speak", step: 1, done: draft.native_languages.length > 0, label: tr("languages you speak", "اللغات المُتحدَّثة", "bahasa yang kamu kuasai") },
+    { id: "ex-learn", step: 1, done: draft.learning_languages.length > 0, label: tr("languages you're learning", "اللغات قيد التعلّم", "bahasa yang kamu pelajari") },
+    { id: "ex-goals", step: 2, done: draft.goals.length > 0, label: tr("what you're looking for", "ما تبحث عنه", "yang kamu cari") },
+    { id: "ex-times", step: 2, done: validSlots.length >= EXCHANGE_AVAILABILITY_MIN, label: tr("free times", "أوقات الفراغ", "waktu luang") },
   ];
   const missing = requiredFields.filter((f) => !f.done);
-  const completedCount = requiredFields.length - missing.length;
-  const completionPct = Math.round((completedCount / requiredFields.length) * 100);
+  const missingHere = isNew ? missing.filter((f) => f.step === step) : missing;
+  const stepTitles = [
+    tr("About you", "نبذة عنك", "Tentang kamu"),
+    tr("Your languages", "لغاتك", "Bahasamu"),
+    tr("Your practice", "طريقة التدرّب", "Cara berlatih"),
+  ];
+
+  const askFor = (fields: typeof missing) => {
+    exchangeStep("profile_blocked", { missing: fields.map((f) => f.id) });
+    document.getElementById(fields[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast({
+      title: tr("Almost there", "بقيت خطوة بسيطة", "Hampir selesai"),
+      description: `${tr("Still needed", "المطلوب", "Masih perlu")}: ${fields.map((f) => f.label).join(isAr ? "، " : ", ")}`,
+    });
+  };
 
   const handleSave = async () => {
-    if (missing.length) {
-      exchangeStep("profile_blocked", { missing: missing.map((f) => f.id) });
-      document.getElementById(missing[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast({
-        title: tr("Almost there", "بقيت خطوة بسيطة", "Hampir selesai"),
-        description: `${tr("Still needed", "المطلوب", "Masih perlu")}: ${missing.map((f) => f.label).join(isAr ? "، " : ", ")}`,
-      });
-      return;
-    }
+    if (missingHere.length) return askFor(missingHere);
+    if (isNew && step < 2) return goTo(step + 1);
     setSaving(true);
     const payload = {
       user_id: userId,
@@ -1527,39 +1572,29 @@ function ProfileEditor({
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
-          <span>{tr("Profile completion", "اكتمال الملف الشخصي", "Kelengkapan profil")}</span>
-          <span>
-            {tr(`${completedCount}/${requiredFields.length} required fields`, `${completedCount}/${requiredFields.length} من الحقول المطلوبة`, `${completedCount}/${requiredFields.length} kolom wajib`)}
-          </span>
-        </div>
-        <Progress value={completionPct} className="h-2 bg-white/10 rtl:-scale-x-100" />
-      </div>
-
-      <Card className="border-[#FF3EA5]/40 bg-[#FF3EA5]/5">
-        <CardContent className="flex items-start gap-3 p-4 text-sm">
-          <img src="/assets/exchange/avatars/adam-classic.webp" alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-[#FF3EA5]/60" />
-          <div>
-          <p className="font-semibold">{tr("Adam: keep it safe", "آدم: حافظ على سلامتك", "Adam: tetap aman")}</p>
-          <p className="mt-1 text-muted-foreground">
-            {tr(`You must be ${EXCHANGE_MIN_AGE} or older. Never send money or passwords. Meet in a public place first. Report anyone who makes you uncomfortable.`, `يجب أن يكون عمرك ${EXCHANGE_MIN_AGE} عامًا أو أكثر. لا ترسل أبدًا أموالًا أو كلمات مرور. التقِ في مكان عام أولًا. أبلغ عن أي شخص يجعلك تشعر بعدم الارتياح.`, `Kamu harus berusia ${EXCHANGE_MIN_AGE} tahun atau lebih. Jangan pernah kirim uang atau kata sandi. Bertemu di tempat umum dulu. Laporkan siapa pun yang membuatmu tidak nyaman.`)}
-          </p>
+    <div ref={topRef} className="mx-auto max-w-xl scroll-mt-4 space-y-6">
+      {isNew && (
+        <div>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <h2 className="text-lg font-extrabold">{stepTitles[step]}</h2>
+            <span className="text-muted-foreground">{tr(`Step ${step + 1} of 3`, `الخطوة ${step + 1} من 3`, `Langkah ${step + 1} dari 3`)}</span>
           </div>
-        </CardContent>
-      </Card>
+          <div className="flex gap-1.5" aria-hidden="true">
+            {stepTitles.map((t, n) => (
+              <span key={t} className={`h-1.5 flex-1 rounded-full transition-colors ${n <= step ? "bg-[#FFE600]" : "bg-white/10"}`} />
+            ))}
+          </div>
+        </div>
+      )}
 
+      <div hidden={!shows(0)} className="space-y-6">
       <div id="ex-avatar">
-        <Label>{tr("Avatar", "الصورة الرمزية", "Avatar")} *</Label>
-        <p className="mb-2 text-sm text-muted-foreground">
-          {tr("No photo uploads here. Pick Lina, Adam, Cluby or one of the people from their story, so Language Exchange stays about learning, not looks.", "لا يوجد رفع صور هنا. اختر لينا أو آدم أو كلوبي أو أحد أصدقائهم من قصة كلوفرز، حتى يبقى تبادل اللغة عن التعلّم لا عن الشكل.", "Tidak ada unggah foto di sini. Pilih Lina, Adam, Cluby, atau salah satu tokoh dari cerita mereka, agar Pertukaran Bahasa tetap soal belajar, bukan penampilan.")}
-        </p>
         <CastLine who="cluby" isAr={isAr} compact className="mb-3">
-          {tr("Who will you be today? Lina, Adam, me, or a friend we met on the way. We're all learning too!", "من ستكون اليوم؟ لينا أو آدم أو أنا، أو صديق قابلناه في الطريق. كلنا نتعلم أيضًا!", "Kamu mau jadi siapa hari ini? Lina, Adam, aku, atau teman yang kita temui di jalan. Kami semua juga sedang belajar!")}
+          {tr("Who will you be today? No real photos here, so it stays about learning.", "من ستكون اليوم؟ لا صور حقيقية هنا، ليبقى التركيز على التعلّم.", "Kamu mau jadi siapa hari ini? Tanpa foto asli, supaya tetap tentang belajar.")}
         </CastLine>
-        <div className="grid grid-cols-6 gap-2 sm:grid-cols-7">
-          {EXCHANGE_AVATAR_STYLES.map((style) => {
+        <Label>{tr("Avatar", "الصورة الرمزية", "Avatar")} *</Label>
+        <div className="-mx-4 mt-1 grid auto-cols-max grid-flow-col grid-rows-2 gap-3 overflow-x-auto px-4 py-2 sm:mx-0 sm:px-1">
+          {avatarOrder.map((style) => {
             const value = `${AVATAR_ICON_PREFIX}${style.key}`;
             const selected = draft.avatar_url === value;
             return (
@@ -1567,7 +1602,7 @@ function ProfileEditor({
                 key={style.key}
                 type="button"
                 onClick={() => setDraft((d) => ({ ...d, avatar_url: value }))}
-                className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 transition-all ${
+                className={`flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 transition-all ${
                   selected
                     ? "border-[#FFE600] ring-2 ring-[#FFE600] ring-offset-2 ring-offset-background scale-105"
                     : "border-[#FFE600]/50 opacity-85 hover:border-[#FFE600] hover:opacity-100"
@@ -1584,6 +1619,32 @@ function ProfileEditor({
         </div>
       </div>
 
+      <div className="grid grid-cols-[1fr_6rem] gap-4">
+        <div id="ex-name">
+          <Label htmlFor="display_name">{tr("Display name", "الاسم الظاهر", "Nama tampilan")} *</Label>
+          <Input
+            className="mt-1 h-11"
+            id="display_name"
+            value={draft.display_name}
+            onChange={(e) => setDraft((d) => ({ ...d, display_name: e.target.value }))}
+            maxLength={40}
+          />
+        </div>
+        <div id="ex-age">
+          <Label htmlFor="age">{tr("Age", "العمر", "Usia")} *</Label>
+          <Input
+            className="mt-1 h-11"
+            id="age"
+            type="number"
+            inputMode="numeric"
+            min={EXCHANGE_MIN_AGE}
+            max={EXCHANGE_MAX_AGE}
+            value={draft.age ?? ""}
+            onChange={(e) => setDraft((d) => ({ ...d, age: e.target.value ? Number(e.target.value) : null }))}
+          />
+        </div>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div id="ex-gender">
           <Label>{tr("Your gender", "جنسك", "Jenis kelaminmu")} *</Label>
@@ -1593,7 +1654,8 @@ function ProfileEditor({
                 key={g.key}
                 type="button"
                 variant={draft.gender === g.key ? "default" : "outline"}
-                size="sm"
+                className={`h-11 flex-1 rounded-full ${draft.gender === g.key ? "bg-[#FFE600] text-[#0C0A16] hover:bg-[#FFE600]" : ""}`}
+                aria-pressed={draft.gender === g.key}
                 onClick={() => setDraft((d) => ({ ...d, gender: g.key }))}
               >
                 {isAr ? g.ar : isId ? g.id : g.en}
@@ -1608,7 +1670,7 @@ function ProfileEditor({
             value={draft.looking_for_gender || "any"}
             onValueChange={(v) => setDraft((d) => ({ ...d, looking_for_gender: v }))}
           >
-            <SelectTrigger className="mt-1">
+            <SelectTrigger className="mt-1 h-11">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="dark pm-night text-foreground">
@@ -1622,77 +1684,48 @@ function ProfileEditor({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div id="ex-name">
-          <Label htmlFor="display_name">{tr("Display name", "الاسم الظاهر", "Nama tampilan")} *</Label>
-          <Input
-            id="display_name"
-            value={draft.display_name}
-            onChange={(e) => setDraft((d) => ({ ...d, display_name: e.target.value }))}
-            maxLength={40}
-          />
-        </div>
-        <div id="ex-age">
-          <Label htmlFor="age">{tr("Age", "العمر", "Usia")} *</Label>
-          <Input
-            id="age"
-            type="number"
-            inputMode="numeric"
-            min={EXCHANGE_MIN_AGE}
-            max={EXCHANGE_MAX_AGE}
-            value={draft.age ?? ""}
-            onChange={(e) => setDraft((d) => ({ ...d, age: e.target.value ? Number(e.target.value) : null }))}
-          />
-        </div>
+      <p className="flex items-start gap-3 rounded-2xl border border-[#FF3EA5]/30 bg-[#FF3EA5]/5 p-3.5 text-[13px] leading-relaxed text-[#D9D4F0]">
+        <img src="/assets/exchange/avatars/adam-classic.webp" alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#FF3EA5]/60" />
+        <span><strong>{tr("Adam: keep it safe.", "آدم: حافظ على سلامتك.", "Adam: tetap aman.")}</strong>{" "}{tr(`You must be ${EXCHANGE_MIN_AGE} or older. Never send money or passwords, and report anyone who makes you uncomfortable.`, `يجب ألا يقل العمر عن ${EXCHANGE_MIN_AGE} عامًا. لا ترسل أموالًا أو كلمات مرور، وأبلغ عن أي شخص يزعجك.`, `Usiamu harus ${EXCHANGE_MIN_AGE} tahun ke atas. Jangan kirim uang atau kata sandi, dan laporkan siapa pun yang membuatmu tidak nyaman.`)}</span>
+      </p>
       </div>
 
+      <div hidden={!shows(1)} className="space-y-6">
       <div id="ex-speak">
         <Label>{tr("Languages you speak", "اللغات المُتحدَّثة", "Bahasa yang kamu kuasai")} *</Label>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_LANGUAGES.map((l) => (
-            <Badge
-              key={l.code}
-              variant={draft.native_languages.includes(l.code) ? "default" : "outline"}
-              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
-              onClick={() => toggleFromList("native_languages", l.code)}
-            >
+            <ToggleChip key={l.code} on={draft.native_languages.includes(l.code)} onToggle={() => toggleFromList("native_languages", l.code)}>
               {isAr ? l.ar : isId ? l.id : l.en}
-            </Badge>
+            </ToggleChip>
           ))}
         </div>
       </div>
 
       <div id="ex-learn">
         <Label>{tr("Languages you're learning", "اللغات قيد التعلّم", "Bahasa yang sedang kamu pelajari")} *</Label>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_LANGUAGES.map((l) => (
-            <Badge
-              key={l.code}
-              variant={draft.learning_languages.includes(l.code) ? "default" : "outline"}
-              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
-              onClick={() => toggleFromList("learning_languages", l.code)}
-            >
+            <ToggleChip key={l.code} on={draft.learning_languages.includes(l.code)} onToggle={() => toggleFromList("learning_languages", l.code)}>
               {isAr ? l.ar : isId ? l.id : l.en}
-            </Badge>
+            </ToggleChip>
           ))}
         </div>
       </div>
 
+      </div>
+
+      <div hidden={!shows(2)} className="space-y-6">
       <div id="ex-goals">
         <Label>{tr("What are you looking for?", "ما الذي تبحث عنه؟", "Apa yang kamu cari?")} *</Label>
         <p className="mt-1 text-xs text-muted-foreground">
           {tr(`Pick up to ${EXCHANGE_MAX_GOALS}: a study partner, a culture friend, TOPIK prep, or whatever fits.`, `اختر حتى ${EXCHANGE_MAX_GOALS}: شريك دراسة، صديق ثقافي، تحضير TOPIK، أو ما يناسبك.`, `Pilih hingga ${EXCHANGE_MAX_GOALS}: teman belajar, teman budaya, persiapan TOPIK, atau yang lainnya.`)}
         </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_GOALS.map((g) => (
-            <Badge
-              key={g.key}
-              variant={draft.goals.includes(g.key) ? "default" : "outline"}
-              className={draft.goals.includes(g.key) ? "min-h-10 cursor-pointer select-none bg-[#8B5CF6] px-3.5 text-sm text-white hover:bg-[#8B5CF6]" : "min-h-10 cursor-pointer select-none px-3.5 text-sm"}
-              onClick={() => toggleFromList("goals", g.key, EXCHANGE_MAX_GOALS)}
-            >
+            <ToggleChip key={g.key} on={draft.goals.includes(g.key)} onToggle={() => toggleFromList("goals", g.key, EXCHANGE_MAX_GOALS)}>
               {isAr ? g.ar : isId ? g.id : g.en}
-            </Badge>
+            </ToggleChip>
           ))}
         </div>
       </div>
@@ -1706,20 +1739,14 @@ function ProfileEditor({
           {QUICK_TIMES.map((q) => {
             const on = q.slots.every((x) => draft.availability_slots.includes(x));
             return (
-              <button
-                key={q.slots[0]}
-                type="button"
-                aria-pressed={on}
-                onClick={() =>
+              <ToggleChip key={q.slots[0]} on={on} onToggle={() =>
                   setDraft((d) => {
                     const kept = d.availability_slots.filter((x) => x && !q.slots.includes(x));
                     return { ...d, availability_slots: on ? kept : [...kept, ...q.slots].slice(-EXCHANGE_AVAILABILITY_MAX) };
                   })
-                }
-                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? "border-[#FFE600] bg-[#FFE600] text-[#0C0A16]" : "border-white/20 hover:border-[#FFE600]/60"}`}
-              >
+                }>
                 {isAr ? q.ar : isId ? q.id : q.en}
-              </button>
+              </ToggleChip>
             );
           })}
         </div>
@@ -1769,16 +1796,11 @@ function ProfileEditor({
 
       <div>
         <Label>{tr("Interests (optional, up to 8)", "الاهتمامات (اختياري، حتى 8)", "Minat (opsional, hingga 8)")}</Label>
-        <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_INTERESTS.map((i) => (
-            <Badge
-              key={i.key}
-              variant={draft.interests.includes(i.key) ? "default" : "outline"}
-              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
-              onClick={() => toggleFromList("interests", i.key, 8)}
-            >
+            <ToggleChip key={i.key} on={draft.interests.includes(i.key)} onToggle={() => toggleFromList("interests", i.key, 8)}>
               {isAr ? i.ar : isId ? i.id : i.en}
-            </Badge>
+            </ToggleChip>
           ))}
         </div>
       </div>
@@ -1795,11 +1817,10 @@ function ProfileEditor({
         />
       </div>
 
-      <p className="rounded-lg border bg-muted/30 p-3 text-xs text-muted-foreground">
-        {tr("No WhatsApp or email here on purpose: once you match, you talk through the Klovers chat.", "لا يوجد واتساب أو بريد إلكتروني هنا عن قصد: بعد إتمام المطابقة، يبقى التواصل عبر محادثة كلوفرز.", "Sengaja tidak ada WhatsApp atau email di sini. Setelah cocok, kalian mengobrol lewat obrolan Klovers.")}
-      </p>
+      </div>
 
-      <div className="flex items-center justify-between rounded-lg border p-4">
+      {!isNew && (
+      <div className="flex items-center justify-between gap-4 rounded-2xl border p-4">
         <div>
           <p className="font-medium">{tr("Visible to others", "ظاهر للآخرين", "Terlihat oleh orang lain")}</p>
           <p className="text-sm text-muted-foreground">
@@ -1807,19 +1828,40 @@ function ProfileEditor({
           </p>
         </div>
         <Switch
+          dir="ltr"
+          aria-label={tr("Visible to others", "ظاهر للآخرين", "Terlihat oleh orang lain")}
           checked={draft.is_visible}
           onCheckedChange={(v) => setDraft((d) => ({ ...d, is_visible: v }))}
         />
       </div>
 
-      {missing.length > 0 && (
-        <p className="text-center text-sm text-muted-foreground" aria-live="polite">
-          {tr("Still needed", "المطلوب", "Masih perlu")}: {missing.map((f) => f.label).join(isAr ? "، " : ", ")}
-        </p>
       )}
-      <Button className="w-full" size="lg" onClick={handleSave} disabled={saving}>
-        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : (isNew ? tr("Save and see partners", "حفظ وعرض الشركاء", "Simpan dan lihat teman") : tr("Save profile", "حفظ الملف", "Simpan profil"))}
-      </Button>
+
+      <div>
+        {missingHere.length > 0 && (
+          <p className="mb-3 text-center text-sm text-muted-foreground" aria-live="polite">
+            {tr("Still needed", "المطلوب", "Masih perlu")}: {missingHere.map((f) => f.label).join(isAr ? "، " : ", ")}
+          </p>
+        )}
+        <div className="flex gap-3">
+          {isNew && step > 0 && (
+            <Button type="button" variant="outline" className="h-12 rounded-full px-6" onClick={() => goTo(step - 1)}>
+              {tr("Back", "رجوع", "Kembali")}
+            </Button>
+          )}
+          <Button className="pm-fuse-btn h-12 flex-1 rounded-full text-base font-extrabold hover:opacity-90" onClick={handleSave} disabled={saving}>
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : !isNew ? (
+              tr("Save profile", "حفظ الملف", "Simpan profil")
+            ) : step < 2 ? (
+              tr("Next", "التالي", "Lanjut")
+            ) : (
+              tr("Save and see partners", "حفظ وعرض الشركاء", "Simpan dan lihat teman")
+            )}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

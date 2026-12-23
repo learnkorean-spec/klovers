@@ -43,10 +43,10 @@ const PolyglotMatchLandingPage = () => {
       ? "PolyglotMatch, Pencocokan Pertukaran Bahasa dari Klovers"
       : "PolyglotMatch: Language Exchange Partners, by Klovers",
     description: isAr
-      ? "اسحب، تطابق، ومارس اللغة الليلة. تبادل لغوي سريع وآمن، بشخصيات رمزية بدل الصور، داخل كلوفرز."
+      ? "اسحب وتطابق ومارس اللغة مع شريك. تبادل لغوي مجاني، بشخصيات رمزية بدل الصور، داخل كلوفرز."
       : isId
-      ? "Geser, dapatkan kecocokan, dan berlatih malam ini. Pencocokan pertukaran bahasa yang cepat dan aman, dengan avatar, bukan foto, di dalam Klovers."
-      : "Swipe, match, and practice tonight. Fast, safe language-exchange matching with avatars instead of photos, inside Klovers.",
+      ? "Geser, dapatkan kecocokan, dan berlatih bersama. Pencocokan pertukaran bahasa gratis, dengan avatar, bukan foto, di dalam Klovers."
+      : "Swipe, match, and practice together. Free language-exchange matching with avatars instead of photos, inside Klovers.",
     canonical: isAr ? PAGE_URL_AR : PAGE_URL_EN,
     alternates: { en: PAGE_URL_EN, ar: PAGE_URL_AR },
   });
@@ -79,7 +79,7 @@ const PolyglotMatchLandingPage = () => {
     {
       n: "٣",
       nEn: "3",
-      title: isAr ? "دردش وتطابق" : isId ? "Mengobrol dan cocok" : "Chat and match",
+      title: isAr ? "تطابق ثم محادثة" : isId ? "Cocok, lalu mengobrol" : "Match, then chat",
       body: isAr
         ? "عند التطابق المتبادل، تُفتح المحادثة فورًا داخل كلوفرز."
         : isId
@@ -161,7 +161,7 @@ const PolyglotMatchLandingPage = () => {
       </div>
 
       {/* HERO */}
-      <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 pb-24 pt-8">
+      <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-10 px-6 pb-12 pt-4 sm:gap-14 sm:pb-24 sm:pt-8">
         <div className="min-w-0 flex-[999_1_420px]">
           <span className="pm-fade-up inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-1.5 text-[13px] font-bold text-[#D9D4F0]">
             ⚡ {isAr ? "مجاني بالكامل" : isId ? "Sepenuhnya gratis" : "Completely free"}
@@ -171,19 +171,19 @@ const PolyglotMatchLandingPage = () => {
               <>
                 اسحب. تطابق.
                 <br />
-                <span className="pm-grad-text">مارس اللغة الليلة.</span>
+                <span className="pm-grad-text">مارس اللغة مع شريك.</span>
               </>
             ) : isId ? (
               <>
                 Geser. Cocok.
                 <br />
-                <span className="pm-grad-text">Berlatih malam ini.</span>
+                <span className="pm-grad-text">Berlatih bersama.</span>
               </>
             ) : (
               <>
                 Swipe. Match.
                 <br />
-                <span className="pm-grad-text">Practice tonight.</span>
+                <span className="pm-grad-text">Practice together.</span>
               </>
             )}
           </h1>
@@ -198,15 +198,15 @@ const PolyglotMatchLandingPage = () => {
             <Link
               to={appPath}
           onClick={onStart}
-              className="inline-flex items-center justify-center pm-fuse-btn rounded-full px-8 py-4 text-[17px] font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,62,165,0.6)]"
+              className="inline-flex items-center justify-center pm-fuse-btn rounded-full px-6 py-3.5 text-[16px] sm:px-8 sm:py-4 sm:text-[17px] font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,62,165,0.6)]"
             >
               {isAr ? "جرّب الآن مجانًا" : isId ? "Coba sekarang, gratis" : "Try it now, free"}
             </Link>
             <a
               href="#safety"
-              className="inline-flex items-center justify-center rounded-full border-2 border-white/35 px-8 py-4 text-[17px] font-bold text-[#F3F1FA] transition hover:-translate-y-0.5 hover:border-white/60"
+              className="inline-flex items-center justify-center rounded-full border-2 border-white/35 px-6 py-3.5 text-[16px] sm:px-8 sm:py-4 sm:text-[17px] font-bold text-[#F3F1FA] transition hover:-translate-y-0.5 hover:border-white/60"
             >
-              {isAr ? "آمن بتصميمه" : isId ? "Aman sejak dirancang" : "Safe by design"}
+              {isAr ? "قواعد السلامة" : isId ? "Aturan keamanan" : "Safety rules"}
             </a>
           </div>
         </div>
@@ -252,7 +252,7 @@ const PolyglotMatchLandingPage = () => {
       </div>
 
       {/* TRUST STRIP */}
-      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-center gap-3.5 px-6 pb-16">
+      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-center gap-2.5 px-6 pb-12 sm:gap-3.5 sm:pb-16">
         {(isAr
           ? [
               "🎭 شخصيات رمزية فقط، دون صور",
@@ -281,22 +281,24 @@ const PolyglotMatchLandingPage = () => {
       </div>
 
       {/* HOW IT WORKS */}
-      <div className="relative mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="pm-display mb-12 text-center text-[26px] font-bold sm:text-[34px]">
-          {isAr ? "ثلاث خطوات للعثور على شريك" : isId ? "Tiga langkah menuju kecocokan hari ini" : "Three steps to a match today"}
+      <div className="relative mx-auto max-w-6xl px-6 pb-14 sm:pb-24">
+        <h2 className="pm-display mb-7 text-center text-[26px] sm:mb-12 font-bold sm:text-[34px]">
+          {isAr ? "ثلاث خطوات للعثور على شريك" : isId ? "Tiga langkah menemukan teman" : "Three steps to a partner"}
         </h2>
         <div className="grid gap-5 sm:grid-cols-3">
           {steps.map((s, i) => (
             <div
               key={s.title}
-              className="pm-step-card pm-fade-up rounded-[22px] border border-white/[0.08] bg-[#171329] p-7"
+              className="pm-step-card pm-fade-up rounded-[22px] border border-white/[0.08] bg-[#171329] p-5 flex items-start gap-4 sm:block sm:p-7"
               style={{ animationDelay: `${i * 100}ms` }}
             >
-              <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${s.grad} font-extrabold`}>
+              <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${s.grad} font-extrabold`}>
                 {isAr ? s.n : s.nEn}
               </div>
-              <h3 className="mt-4 mb-2 text-[19px] font-bold">{s.title}</h3>
-              <p className="text-[14.5px] leading-[1.8] text-[#A79FC9]">{s.body}</p>
+              <div>
+                <h3 className="mb-1 text-[19px] font-bold sm:mb-2 sm:mt-4">{s.title}</h3>
+                <p className="text-[15px] leading-[1.8] text-[#BDB6D9]">{s.body}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -306,15 +308,15 @@ const PolyglotMatchLandingPage = () => {
       <ExchangeJourney isAr={isAr} isId={isId} />
 
       {/* SAFETY */}
-      <div id="safety" className="bg-[#120F22] px-6 py-20">
+      <div id="safety" className="bg-[#120F22] px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF3EA5]/30 bg-[#FF3EA5]/10 px-4 py-1.5 text-[13px] font-bold text-[#FF8FC8]">
-            <ShieldCheck className="h-3.5 w-3.5" /> {isAr ? "جريء، لكن آمن دائمًا" : isId ? "Berani, tapi selalu aman" : "Bold, always safe"}
+            <ShieldCheck className="h-3.5 w-3.5" /> {isAr ? "سلامتك أولًا" : isId ? "Keamananmu dulu" : "Your safety first"}
           </span>
           <h2 className="pm-display mt-6 mb-8 text-[26px] font-bold sm:text-[32px]">
-            {isAr ? "السرعة لا تعني التنازل عن الأمان" : isId ? "Cepat bukan berarti mengorbankan keamanan" : "Fast doesn't mean compromising on safety"}
+            {isAr ? "قواعد بسيطة تحافظ على الجميع" : isId ? "Aturan sederhana untuk semua" : "A few simple rules for everyone"}
           </h2>
-          <div className="grid gap-4 text-start sm:grid-cols-2">
+          <div className="grid gap-3 text-start sm:grid-cols-2 sm:gap-4">
             {safety.map((item) => (
               <div
                 key={item}
@@ -333,11 +335,13 @@ const PolyglotMatchLandingPage = () => {
           pixel-faithful to its reference) alongside two brand-new, original
           people who are NOT Adam/Lina and are not presented as a match
           candidate — this is chrome around the product, not a profile. */}
-      <div className="relative mx-auto max-w-5xl px-6 pb-4">
+      <div className="relative mx-auto max-w-5xl px-6 pt-14 sm:pt-20">
         <div className="pm-step-card overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#171329]">
           <div className="grid items-center gap-0 sm:grid-cols-2">
             <img
-              src="https://ewtdgpbybkceokfohhyg.supabase.co/storage/v1/object/public/marketing-images/polyglot-match/cluby-study-buddies-b.png"
+              src="/assets/exchange/cluby-study-buddies.webp"
+              width={1200}
+              height={800}
               alt={isAr ? "كلوبي مع متعلمين يتبادلون اللغة" : isId ? "Cluby bersama pelajar yang bertukar bahasa" : "Cluby with language-exchange learners"}
               className="h-[260px] w-full object-cover sm:h-[340px]"
               loading="lazy"
@@ -367,13 +371,13 @@ const PolyglotMatchLandingPage = () => {
       </div>
 
       {/* CTA */}
-      <div className="relative px-6 py-24 text-center">
+      <div className="relative px-6 py-16 text-center sm:py-24">
         <h2 className="pm-display mb-4 text-[30px] font-bold sm:text-[40px]">
           <span className="pm-grad-text">{isAr ? "شريكك القادم" : isId ? "Kecocokan berikutmu" : "Your next match"}</span>{" "}
           {isAr ? "على بُعد سحبة واحدة" : isId ? "tinggal satu geseran lagi" : "is one swipe away"}
         </h2>
         <p className="mb-8 text-[16px] text-[#A79FC9]">
-          {isAr ? "مجاني، وسريع، وآمن." : isId ? "Gratis, cepat, dan aman." : "Free, fast, and safe."}
+          {isAr ? "مجاني، ويستغرق إعداد الملف دقيقة تقريبًا." : isId ? "Gratis, dan profilmu siap dalam sekitar satu menit." : "Free, and your profile takes about a minute."}
         </p>
         <Link
           to={appPath}
@@ -385,7 +389,7 @@ const PolyglotMatchLandingPage = () => {
         </Link>
       </div>
 
-      <div className="border-t border-white/[0.08] px-6 py-6 text-center text-[13px] text-[#7A7395]">
+      <div className="border-t border-white/[0.08] px-6 py-6 text-center text-[13px] text-[#A79FC9]">
         <div className="flex items-center justify-center gap-1.5">
           <MessageCircle className="h-3.5 w-3.5" />
           {isAr ? "PolyglotMatch © ٢٠٢٦، من كلوفرز · تبادل اللغة" : isId ? "PolyglotMatch © 2026, dari Klovers. Pertukaran Bahasa" : "PolyglotMatch © 2026, by Klovers · Language Exchange"}

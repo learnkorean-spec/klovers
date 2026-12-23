@@ -86,7 +86,7 @@ const CHAPTERS: Chapter[] = [
 export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: boolean }) {
   const t = (v: { en: string; ar: string; id: string }) => (isAr ? v.ar : isId ? v.id : v.en);
   return (
-    <section className="relative mx-auto max-w-6xl px-6 pb-24" aria-labelledby="pm-journey-title">
+    <section className="relative mx-auto max-w-6xl px-6 pb-14 sm:pb-24" aria-labelledby="pm-journey-title">
       <div className="mb-10 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE600]/40 bg-[#FFE600]/10 px-4 py-1.5 text-[13px] font-bold text-[#FFE600]">
           🍀 {isAr ? "رحلة كلوفرز مستمرة" : isId ? "Perjalanan KLOVERS berlanjut" : "The KLOVERS journey continues"}
