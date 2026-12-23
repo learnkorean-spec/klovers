@@ -33,6 +33,8 @@ interface SchedulePickerProps {
   onSelect: (packageId: string, label: string) => void;
   selectedGroupId?: string | null;
   selectedLevel?: string;
+  /** Only group times taught in this language. */
+  classLanguage?: "arabic" | "english";
 }
 
 import { formatTime, convertSlotToTimezone } from "@/lib/admin-utils";
@@ -48,6 +50,7 @@ const SchedulePicker = ({
   onSelect,
   selectedGroupId,
   selectedLevel,
+  classLanguage,
 }: SchedulePickerProps) => {
   const [packages, setPackages] = useState<SchedulePackage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,6 +87,7 @@ const SchedulePicker = ({
       if (selectedLevel) {
         query = query.eq("level", selectedLevel);
       }
+      if (classLanguage) query = query.eq("class_language", classLanguage);
 
       const { data: pkgs, error } = await query;
 
@@ -159,7 +163,7 @@ const SchedulePicker = ({
       }
     };
     fetchGroup();
-  }, [selectedLevel, selectedGroupId, courseType]);
+  }, [selectedLevel, selectedGroupId, courseType, classLanguage]);
 
   const alternatives = useMemo(() => {
     if (!clickedFull) return [];

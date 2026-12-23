@@ -147,6 +147,7 @@ const MySchedulePage = () => {
   const [selectedPackageLabel, setSelectedPackageLabel] = useState<string>("");
   const [pendingChange, setPendingChange] = useState<PackageDetails | null>(null);
   const [paidLevel, setPaidLevel] = useState("");
+  const [paidClassLanguage, setPaidClassLanguage] = useState<"arabic" | "english">();
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -175,8 +176,9 @@ const MySchedulePage = () => {
 
       // A paid student moves between times of the level she paid for.
       if ((enr as any)?.package_id) {
-        const { data: paidPkg } = await (supabase as any).from("schedule_packages").select("level").eq("id", (enr as any).package_id).maybeSingle();
+        const { data: paidPkg } = await (supabase as any).from("schedule_packages").select("level, class_language").eq("id", (enr as any).package_id).maybeSingle();
         setPaidLevel(paidPkg?.level || "");
+        setPaidClassLanguage(paidPkg?.class_language);
       }
       const { data: change, error: changeErr } = await (supabase as any).from("class_change_requests").select("to_package_id").eq("user_id", session.user.id).eq("status", "pending").maybeSingle(); if (changeErr) console.error("[MySchedulePage] change:", changeErr);
       if (change) {
@@ -236,7 +238,7 @@ const MySchedulePage = () => {
                 }
               }
               const alts: AlternativePkg[] = (allPkgs || [])
-                .filter((p: any) => p.id !== pref?.package_id)
+                .filter((p: any) => p.id !== pref?.package_id && p.class_language === ((allPkgs || []).find((x: any) => x.id === pref?.package_id)?.class_language ?? p.class_language))
                 .map((p: any) => ({ ...p, seats_left: Math.max(0, p.capacity - (pkgCount[p.id] || 0)) }))
                 .filter((p: AlternativePkg) => p.seats_left > 0)
                 .sort((a: AlternativePkg, b: AlternativePkg) => Math.abs(parseInt(a.start_time) - 18) - Math.abs(parseInt(b.start_time) - 18));
@@ -599,6 +601,7 @@ const MySchedulePage = () => {
                   courseType={selectedCourseType}
                   userTimezone={userTimezone}
                   selectedLevel={paidLevel || userLevel}
+                  classLanguage={paidClassLanguage ?? (packageDetails as any)?.class_language ?? (language === "ar" ? "arabic" : "english")}
                   onSelect={handlePickerSelect}
                 />
                 <SuggestTime source="change_class" />

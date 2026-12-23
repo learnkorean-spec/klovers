@@ -241,6 +241,11 @@ const EnrollNowPage = () => {
   // True from the moment a level is picked until its times arrive, so the
   // "no live schedule" note never flashes before the real slots load.
   const [slotsLoading, setSlotsLoading] = useState(false);
+  // Group classes are taught in Arabic or in English and never mixed (Re,
+  // 23 Dec 2026). null = not chosen by hand: the class in the link decides,
+  // then the language of the page.
+  const [groupLanguagePick, setGroupLanguagePick] = useState<"arabic" | "english" | null>(null);
+  const [groupLanguage, setGroupLanguage] = useState<"arabic" | "english">(isAr ? "arabic" : "english");
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(p("packageId") || null);
 
   // Draft cleanup is deferred — only clear after successful payment initiation (see handlePay)
@@ -371,12 +376,18 @@ const EnrollNowPage = () => {
       const normalizedLevel = normalizeLevel(selectedLevel);
       const { data } = await supabase
         .from("schedule_packages")
-        .select("id, day_of_week, start_time, capacity, timezone")
+        .select("id, day_of_week, start_time, capacity, timezone, class_language")
         .eq("level", normalizedLevel)
         .eq("is_active", true)
         .neq("course_type", "private")
         .order("day_of_week");
-      const rows = (data as any[]) || [];
+      const allRows = (data as any[]) || [];
+      const linkedId = searchParams.get("slot") || selectedPackageId;
+      const wantedLanguage: "arabic" | "english" = groupLanguagePick
+        ?? allRows.find((r: any) => r.id === linkedId)?.class_language
+        ?? (isAr ? "arabic" : "english");
+      setGroupLanguage(wantedLanguage);
+      const rows = allRows.filter((r: any) => r.class_language === wantedLanguage);
 
       // Compute seats_left per package (same pattern as SchedulePicker).
       // A level with no configured package (Level 2/3 today) skips the queries
@@ -467,7 +478,9 @@ const EnrollNowPage = () => {
       // Cairo hour as the class still offered where possible (15:00 otherwise),
       // on days not already shown. Preference only (no package yet), same as
       // private times.
-      if (topSlots.length < 2) {
+      // Arabic only: a suggested time opens as an Arabic class. English groups
+      // are opened by Re.
+      if (topSlots.length < 2 && wantedLanguage === "arabic") {
         try {
           const { data: sug } = await supabase.rpc("fn_suggest_group_slots" as any, { p_level: normalizedLevel, p_count: 400 });
           const cands = ((sug as any[]) || []);
@@ -516,7 +529,7 @@ const EnrollNowPage = () => {
     };
     fetchLevelSlots().finally(() => setSlotsLoading(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedLevel, classType, timezone]); // intentional: initialLevelLoad/preferredDays are read+written inside; adding them causes infinite loop
+  }, [selectedLevel, classType, timezone, groupLanguagePick, isAr]); // intentional: initialLevelLoad/preferredDays are read+written inside; adding them causes infinite loop
 
   useEffect(() => {
     const checkFirstTime = async () => {
@@ -1233,6 +1246,29 @@ const EnrollNowPage = () => {
                 </Select>
               </div>
 
+              {classType === "group" && (
+                <div className="space-y-2">
+                  <Label>{isAr ? "لغة الشرح" : isId ? "Bahasa pengantar" : de("Class language")}</Label>
+                  <div className="flex gap-2">
+                    {(["arabic", "english"] as const).map((key) => (
+                      <button
+                        type="button"
+                        key={key}
+                        aria-pressed={groupLanguage === key}
+                        onClick={() => { setGroupLanguage(key); setGroupLanguagePick(key); }}
+                        className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-11 px-4 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
+                          groupLanguage === key ? "border-primary bg-accent text-foreground" : "border-border text-foreground hover:border-primary/50"
+                        }`}
+                      >
+                        {key === "arabic"
+                          ? isAr ? "العربية" : isId ? "Arab" : de("Arabic")
+                          : isAr ? "الإنجليزية" : isId ? "Inggris" : de("English")}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Preferred Days */}
               <div className="space-y-2">
                 <Label>
@@ -1283,6 +1319,19 @@ const EnrollNowPage = () => {
                     >
                       {isAr ? "التواصل عبر واتساب لترتيب موعد خاص" : isId ? "Hubungi kami di WhatsApp untuk atur waktu privat" : de("Contact us on WhatsApp to arrange a private time")}
                     </a>
+                  </div>
+                ) : levelSlots.length === 0 && groupLanguage === "english" ? (
+                  <div className="space-y-3">
+                    <div className="bg-accent dark:bg-muted border border-charcoal/20 dark:border-border rounded-lg p-3 text-sm text-charcoal dark:text-foreground">
+                      {isAr
+                        ? "لا توجد مجموعة بالإنجليزية في هذا المستوى حاليًا. الحصص الخاصة متاحة بالإنجليزية."
+                        : isId
+                        ? "Belum ada grup berbahasa Inggris di level ini. Kelas privat dalam bahasa Inggris tersedia."
+                        : de("There is no group taught in English at this level yet. Private classes in English are open.")}
+                    </div>
+                    <Button type="button" size="sm" variant="outline" onClick={() => setClassType("private")}>
+                      {isAr ? "عرض الحصص الخاصة" : isId ? "Lihat kelas privat" : de("See private classes")}
+                    </Button>
                   </div>
                 ) : levelSlots.length === 0 ? (
                   <div className="space-y-3">
