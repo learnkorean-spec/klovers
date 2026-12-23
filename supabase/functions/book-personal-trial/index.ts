@@ -1,3 +1,4 @@
+import { sendPersonalTrialLetters } from "../_shared/personalTrialLetters.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // A client built without a generated Database type. `ReturnType<typeof
@@ -17,6 +18,8 @@ type Db = any;
 // All public access goes through this function with the service-role key.
 // personal_trial_slots / personal_trial_bookings have admin-only RLS in both
 // directions, so there is nothing to lock down further here.
+
+declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void };
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -445,6 +448,15 @@ Deno.serve(async (req) => {
         });
       } catch (e) {
         console.warn("[book-personal-trial] admin_notifications insert failed:", e);
+      }
+
+      // The student's own letter with the time and the room. The cron run of
+      // send-personal-trial-letters sends it if this attempt fails.
+      if (trimmedEmail && bookingId) {
+        EdgeRuntime.waitUntil(
+          sendPersonalTrialLetters(supabase, { bookingId: bookingId as string })
+            .catch((e) => console.error("[book-personal-trial] letter failed:", e)),
+        );
       }
 
       return new Response(JSON.stringify({ success: true, booking_id: bookingId, meeting_url: slotRow?.meeting_url ?? null }), {
