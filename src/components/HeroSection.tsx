@@ -484,10 +484,10 @@ const HeroSection = () => {
 
           <p className="max-w-2xl text-xs text-muted-foreground sm:text-sm">
             {isAr
-              ? "الحصص التجريبية تُفتح مرة كل شهر. وإن لم يكن هذا الموعد مناسبًا، فاختبار تحديد المستوى مفتوح كل يوم: "
+              ? "الحصص التجريبية المجانية متاحة كل أسبوع. وإن لم يكن هذا الموعد مناسبًا، فاختبار تحديد المستوى مفتوح كل يوم: "
               : isId
-                ? "Kelas percobaan dibuka sebulan sekali. Jika tanggal ini tidak cocok, tes penempatan terbuka setiap hari: "
-                : de("Trial classes open once a month. If this date does not suit you, the placement test is open every day: ")}
+                ? "Kelas percobaan gratis ada setiap minggu. Jika tanggal ini tidak cocok, tes penempatan terbuka setiap hari: "
+                : de("Free trial classes run every week. If this date does not suit you, the placement test is open every day: ")}
             <Link
               to="/placement-test"
               onClick={() => { try { logLeadEvent({ source_type: "placement_test", cta_label: "homepage_hero_placement", metadata: { language } }); } catch {} }}

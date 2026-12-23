@@ -1,6 +1,13 @@
 // Generated from the Buda Hungarian grammar guide (units 1 to 5). Recordings: public/hu/audio/<id>.mp3 and <id>-slow.mp3
 export type BudaTrack = { id: string; unit: number; title: string; lines: string[] };
 
+const TITLE_EN: [string, string][] = [
+  ["الحروف: المجموعة", "Letters: group"], ["الوحدة", "Unit"], ["التكوين", "how it is built"], ["المحادثة", "conversation"],
+  ["كلمات الدرس", "words"], ["نص القراءة", "reading text"], ["نموذج الإجابة", "model answer"],
+];
+/** The Arabic title in English, for readers of the English site. */
+export const budaTrackTitle = (title: string) => TITLE_EN.reduce((t, [ar, en]) => t.replace(ar, en), title);
+
 export const BUDA_TRACKS: BudaTrack[] = [
  {
   "id": "abc1",

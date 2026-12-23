@@ -426,9 +426,9 @@ const WeekTimetable = () => {
           Trials, Hangul cohorts, blocked hours and the room each class is held in, read live
           from the rows that govern them. Cohorts repeat every week;{" "}
           <strong className="font-semibold text-foreground">
-            trials run once a month, on the first weekend
+            free trials run every week on their own days
           </strong>
-          , so a trial carries its own date and is drawn faint on any week it does not fall in.
+          , and each trial carries its own date.
           Klovers classes are anchored to Cairo; private lessons are not — so the two sets move
           apart when Egypt leaves summer time on 30&nbsp;October.
         </p>

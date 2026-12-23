@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -37,22 +38,15 @@ export default function EnrollmentStatusPage() {
   // search result should land on. Mirrors the Disallow in robots.txt.
   useSEO({ title: "Enrollment Status", description: "The status of your Klovers enrollment.", noindex: true });
 
+  const { language: site } = useLanguage();
   const navigate = useNavigate();
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [loading, setLoading] = useState(true);
-  const [lang, setLang] = useState<"ar" | "en" | "id">("ar");
+  const [lang] = useState<"ar" | "en" | "id">(() => (site === "ar" || site === "id" ? site : "en"));
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) { navigate("/login"); return; }
-
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("language")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      if (profile?.language === "en") setLang("en");
-      else if (profile?.language === "id") setLang("id");
 
       const { data } = await supabase
         .from("enrollments")
