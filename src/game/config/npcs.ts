@@ -49,7 +49,7 @@ export const NPCS: NpcPlacement[] = [
   // ── Busier places (Re, 25 Oct 2026: "at least 10 people around, all different").
   // Placed by a script against each room's real layout: standing people only on free
   // floor clear of walls, doors, arrival spots and every interactive spot; walkers only
-  // on straight lanes clear end to end. Each person's look comes from their id (realCast.ts).
+  // on straight lanes clear end to end. Each person's look comes from their id (npc/looks.ts).
   // courtyard
   { id: "c-x1", room: "courtyard", cast: "student1", pose: "browse", x: -9.4, z: 8.1, yaw: 3.14, phase: 1.81 },
   { id: "c-x2", room: "courtyard", cast: "readerB", pose: "talk", x: 3.85, z: -7.9, yaw: -1.75, phase: 2.71 },

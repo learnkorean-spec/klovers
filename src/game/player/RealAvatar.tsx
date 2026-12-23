@@ -1,35 +1,17 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import { PALETTE } from "../config/world";
 import type { PlayerState } from "../systems/state";
 import type { AvatarId } from "./characters";
-import RiggedBody, { type BodyControl, type DressRule } from "./RiggedBody";
-import { LINA_HAIR } from "./hairEngine";
+import { LEARNERS } from "../npc/looks";
+import type { BodyControl } from "./bodyMotion";
+import Person from "./Person";
 import { learnerShown } from "../systems/arrival";
 
 /**
- * The learners as real, rigged people: Adam (Mixamo "Josh") and Lina
- * ("Kate"), dressed to the canon (Adam: yellow blazer, ivory tee and
- * trousers, white trainers; Lina: ivory top, yellow below, long wavy copper
- * hair — grown by the hair engine (hairEngine.ts) in place of the model's
- * own short hair).
- * Standing, walking and running blend by speed; a hop plays the jump; the
- * other learner waves when the player arrives, then talks while near.
+ * The learners as real, rigged people, dressed to the canon (npc/looks.ts,
+ * LEARNERS). Standing, walking and running blend by speed; a hop plays the
+ * jump; the other learner waves when the player arrives, then talks while near.
  */
-const DRESS: Record<AvatarId, DressRule[]> = {
-  adam: [
-    { match: /Suit/, color: "#F2E200" },
-    { match: /Shirt/, color: PALETTE.ivory },
-    { match: /Pants/, color: "#EFE6D2" },
-    { match: /Shoes/, color: PALETTE.white },
-  ],
-  lina: [
-    { match: /Shirt/, color: PALETTE.ivory },
-    { match: /Pants/, color: "#F2E200" },
-    { match: /Shoes/, color: PALETTE.ivory },
-  ],
-};
-
 export default function RealAvatar({
   player,
   avatar,
@@ -68,5 +50,9 @@ export default function RealAvatar({
     c.rate = clip === "walk" ? Math.min(1.5, Math.max(0.6, speed / 1.5)) : clip === "run" ? Math.min(1.3, Math.max(0.8, speed / 5.5)) : 1;
   });
 
-  return <RiggedBody model={avatar} rules={DRESS[avatar]} female={avatar === "lina"} control={control} look={greet} hair={avatar === "lina" ? LINA_HAIR : undefined} />;
+  return (
+    <group scale={LEARNERS[avatar].scale}>
+      <Person look={LEARNERS[avatar]} control={control} watch={greet} own={!greet} />
+    </group>
+  );
 }

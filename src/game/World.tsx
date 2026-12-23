@@ -621,11 +621,13 @@ export default function World(props: WorldProps) {
           Rebalanced 23 Dec 2026: the sky photograph (SkyLight, below) used to
           light everything with its own sun, unshadowed, and nothing in the
           world cast a shadow anyone could see. With that capped, this sun is
-          the only sun: about four parts sun to one of sky on open ground. */}
-      <hemisphereLight args={[LIGHT.skyBounce, LIGHT.groundBounce, 0.5]} />
+          the only sun: about three parts sun to one of sky on open ground. The
+          sky's part was raised the same day: most streets lie half in shade,
+          and people standing there were cut-outs. */}
+      <hemisphereLight args={[LIGHT.skyBounce, LIGHT.groundBounce, 0.95]} />
       {/* The fill is a second, sideways bounce, not a lamp: as a lamp it left
           a cold white glint on every polished floor. */}
-      <hemisphereLight position={[-12, 6, -3]} args={[LIGHT.fill, "#000000", 0.34]} />
+      <hemisphereLight position={[-12, 6, -3]} args={[LIGHT.fill, "#000000", 0.55]} />
       <directionalLight
         key={roomId}
         castShadow={sunShadows}

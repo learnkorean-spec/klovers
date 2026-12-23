@@ -14,10 +14,10 @@ import {
   useLearnerReactions,
   usePlayerMovement,
   DEFAULT_PLAYER_AVATAR,
-  DRESS,
   type PlayableAvatar,
 } from "./shared";
-import RiggedBody from "../game/player/RiggedBody";
+import Person from "../game/player/Person";
+import { LEARNERS } from "../game/npc/looks";
 import { World1Atmosphere } from "./World1Stage";
 
 /**
@@ -238,12 +238,7 @@ export default function EntranceScene({
 
       <Suspense fallback={<LearnerPlaceholder x={0} z={0.6} />}>
         <group ref={player} position={[0, 0, 0.6]} rotation={[0, Math.PI * 0.15, 0]}>
-          <RiggedBody
-            model={playerAvatar}
-            rules={DRESS[playerAvatar]}
-            female={playerAvatar === "lina"}
-            control={playerControl}
-          />
+          <Person look={LEARNERS[playerAvatar]} control={playerControl} />
         </group>
       </Suspense>
       <Cluby x={0.5} y={0} z={1.3} />

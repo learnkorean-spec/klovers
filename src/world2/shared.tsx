@@ -6,9 +6,10 @@ import { PALETTE, type Box2 } from "../game/config/world";
 import { std } from "../game/config/materials";
 import { isBlocked, pushOutOfBox } from "../game/systems/collision";
 import { damp, stepVelocity, stepYaw, yawFromDirection } from "../game/systems/movement";
-import RiggedBody, { type BodyControl, type DressRule } from "../game/player/RiggedBody";
+import type { BodyControl } from "../game/player/bodyMotion";
+import Person from "../game/player/Person";
 import AvatarBoundary from "../game/player/AvatarBoundary";
-import { realPerson } from "../game/npc/realCast";
+import { LEARNERS, lookAlone } from "../game/npc/looks";
 import type { CastId } from "../game/npc/cast";
 
 /**
@@ -114,21 +115,6 @@ export function companionOf(avatar: PlayableAvatar): PlayableAvatar {
   return avatar === "adam" ? "lina" : "adam";
 }
 
-/** Canon dress rules, copied from player/RealAvatar.tsx (not exported there). */
-export const DRESS: Record<"adam" | "lina", DressRule[]> = {
-  adam: [
-    { match: /Suit/, color: "#F2E200" },
-    { match: /Shirt/, color: PALETTE.ivory },
-    { match: /Pants/, color: "#EFE6D2" },
-    { match: /Shoes/, color: PALETTE.white },
-  ],
-  lina: [
-    { match: /Shirt/, color: PALETTE.ivory },
-    { match: /Pants/, color: "#F2E200" },
-    { match: /Shoes/, color: PALETTE.ivory },
-  ],
-};
-
 /** A learner, standing and talking — same rig the live game uses. Takes its
  * control ref from the parent (instead of owning one) so clicking a vocab
  * hotspot can trigger a one-off reaction animation on both Adam and Lina. */
@@ -147,7 +133,7 @@ export function Learner({
 }) {
   return (
     <group position={[x, 0, z]} rotation={[0, rotY, 0]}>
-      <RiggedBody model={avatar} rules={DRESS[avatar]} female={avatar === "lina"} control={control} />
+      <Person look={LEARNERS[avatar]} control={control} />
     </group>
   );
 }
@@ -401,7 +387,7 @@ export function Player({
   const g = usePlayerMovement({ bounds, control, externalRef: exposedRef });
   return (
     <group ref={g} position={[initial.x, 0, initial.z]} rotation={[0, initial.rotY, 0]}>
-      <RiggedBody model={avatar} rules={DRESS[avatar]} female={avatar === "lina"} control={control} />
+      <Person look={LEARNERS[avatar]} control={control} />
     </group>
   );
 }
@@ -438,7 +424,7 @@ export function Player({
  * front of the character's face at eye height, looking the way they're
  * facing — an approximation of first-person rather than a literal
  * in-the-skull camera (which would clip into their own head/hair mesh;
- * RiggedBody has no "hide for this viewer" toggle to port here safely
+ * Person has no "hide for this viewer" toggle to port here safely
  * this close to the deadline), but it reads as "seeing through their
  * eyes" for a demo. */
 export const povMode = { firstPerson: false };
@@ -660,7 +646,7 @@ const BG_FIGURE_TONES = ["#5C6B8A", "#8A6B5C", "#6B8A6F", "#8A5C76", "#6E6458"];
  * store would, purely set dressing, never a speaking or clickable character
  * (no Hotspot, no dialogue, no canon role to conflict with).
  *
- * Deliberately much simpler than RiggedBody's real rig — a handful of
+ * Deliberately much simpler than Person's real rig — a handful of
  * primitives, same philosophy as Cluby's own hand-built geometry — since
  * this never needs to walk, talk, or be identified, only to stand there and
  * breathe a little. */
@@ -728,8 +714,8 @@ const BG_CASTS: CastId[] = ["shopper", "porter", "student1", "readerB", "auntie"
 /**
  * Re, 4 Nov 2026 ("i need world 1 quality"): these were faceless capsule
  * dolls. The live game fills its rooms with real rigged people instead —
- * realCast.ts's `realPerson` gives each an own body model, skin, hair,
- * clothes, height and face shape, stable for its id ("every person looks
+ * looks.ts's `lookAlone` gives each an own face, outfit, skin,
+ * colours and height, stable for its id ("every person looks
  * different and Korean", Re's standing ask). Same unnamed extras World1
  * places (shopper, vendor, student…): no name, no line, no story role, so
  * this stays the set dressing the original note above describes. The old
@@ -750,7 +736,7 @@ export function BackgroundFigure({
   scale?: number;
 }) {
   const look = useMemo(
-    () => realPerson(BG_CASTS[toneIndex % BG_CASTS.length], `w2-bg-${x.toFixed(2)}-${z.toFixed(2)}`),
+    () => lookAlone(BG_CASTS[toneIndex % BG_CASTS.length], `w2-bg-${x.toFixed(2)}-${z.toFixed(2)}`),
     [toneIndex, x, z],
   );
   const control = useRef<BodyControl>({ clip: "idle", once: null, rate: 1 });
@@ -759,7 +745,7 @@ export function BackgroundFigure({
     <AvatarBoundary fallback={fallback}>
       <Suspense fallback={fallback}>
         <group position={[x, 0, z]} rotation={[0, rotY, 0]} scale={scale * look.scale}>
-          <RiggedBody model={look.model} rules={look.rules} female={look.female} control={control} head={look.head} face={look.face} />
+          <Person look={look} control={control} />
         </group>
       </Suspense>
     </AvatarBoundary>
@@ -866,7 +852,7 @@ export function Cluby({
   z: number;
   /** Re, 4 Nov 2026: Cluby is now the dialogue/reaction partner everywhere
    * the companion learner used to stand in (see `PlayableAvatar`'s doc
-   * comment) — he has no talk/wave animation clips the way RiggedBody's
+   * comment) — he has no talk/wave animation clips the way Person's
    * humans do, so instead of a cross-faded clip this is a simple decaying
    * "pulse" added on top of his existing idle bob: set `reactRef.current.
    * pulse = 1` (see `useLearnerReactions`'s `react()` below) for a quick,

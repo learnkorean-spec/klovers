@@ -73,9 +73,12 @@ const softShadow = (search: number, taps: number) => `
   float klvSum = 0.0;
   float klvHits = 0.0;
   for ( int i = 0; i < ${search}; i ++ ) {
-    float r = sqrt( ( float( i ) + 0.5 ) / ${search.toFixed(1)} );
+    // The first look is straight at the sun, the rest close in and thin out:
+    // spread evenly they slipped past an arm or a post, and its shadow came
+    // out as black and white grains.
+    float r = float( i ) / ${(search - 1).toFixed(1)};
     float a = float( i ) * 2.39996323 + klvTurn;
-    vec2 o = vec2( cos( a ), sin( a ) ) * r * klvReach;
+    vec2 o = vec2( cos( a ), sin( a ) ) * r * r * klvReach;
     float d = unpackRGBAToDepth( texture2D( shadowMap, shadowCoord.xy + o ) ) - dot( klvSlope, o );
     if ( d < shadowCoord.z - 0.0006 ) { klvSum += d; klvHits += 1.0; }
   }

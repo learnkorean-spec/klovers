@@ -59,7 +59,7 @@ export const DIALOGUE: DialogueLine[] = [
  * dusk (포장마차), the room Meta's Muse Image/Spark designed in AI Room Lab.
  *
  * Deliberately isolated from src/game/* room logic (no production progression
- * or story-canon gating touched), but reuses the game's own RiggedBody
+ * or story-canon gating touched), but reuses the game's own Person
  * component for Adam and Lina — the same rigged, dyed, real-animation
  * characters the live KLOVERS World uses — rather than a crude standalone
  * GLB loader, so they stay pixel-for-pixel the same Adam and Lina.

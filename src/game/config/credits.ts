@@ -17,5 +17,5 @@ export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 /** …and a note of any changes made to the work. */
 export const MODEL_CHANGES = "Models were compressed and resized for the web. The house wall was cut to a short section and made thinner; the main gate's roofs and metalwork were simplified.";
 
-/** Other sources (no credit required, listed anyway). */
-export const OTHER_SOURCES = "People and motions: Mixamo (Adobe). Floors, details and sky: Poly Haven (CC0).";
+/** Other sources. Rocketbox's MIT notice ships beside the files: public/assets/world/people/ROCKETBOX-LICENSE.txt. */
+export const OTHER_SOURCES = "People: made from Microsoft Rocketbox (© 2020 Microsoft, MIT). Motions: Mixamo (Adobe). Floors, details and sky: Poly Haven (CC0).";
