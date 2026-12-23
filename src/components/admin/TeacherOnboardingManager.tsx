@@ -142,7 +142,9 @@ function TeacherDialog({
   saving: boolean;
   isEdit: boolean;
 }) {
-  const [form, setForm] = useState(draft);
+  // courseKeys is not a column of `teachers`; it must never ride along in the saved row.
+  const rowOf = ({ courseKeys: _courses, ...row }: typeof draft): TeacherInput => row;
+  const [form, setForm] = useState<TeacherInput>(() => rowOf(draft));
   const [courseKeys, setCourseKeys] = useState<string[]>(draft.courseKeys ?? []);
 
   return (
@@ -150,7 +152,7 @@ function TeacherDialog({
       open={open}
       onOpenChange={(o) => {
         if (o) {
-          setForm(draft);
+          setForm(rowOf(draft));
           setCourseKeys(draft.courseKeys ?? []);
         }
         onOpenChange(o);

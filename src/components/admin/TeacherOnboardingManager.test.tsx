@@ -47,6 +47,7 @@ describe("accepting a teacher application", () => {
     const { input, courseKeys } = (create.mock.calls as any)[0][0];
     expect(courseKeys).toEqual(["l1", "english:level_1"]);
     expect(input).toMatchObject({ email: "t@example.com", track: "experienced", onboarding_token: "tok", ui_language: "ar" });
+    expect(input).not.toHaveProperty("courseKeys");
     expect(link).toHaveBeenCalledWith({ applicationId: "a1", teacherId: "t-new" });
   });
 });
