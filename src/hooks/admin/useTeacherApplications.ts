@@ -10,6 +10,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import type { Availability } from "@/lib/teacherCourses";
 
 export type ApplicationStatus = "new" | "reviewing" | "accepted" | "rejected";
 
@@ -21,6 +22,15 @@ export interface TeacherApplication {
   course_levels: string[];
   years_experience: string | null;
   message: string | null;
+  languages: string[];
+  class_types: string[];
+  teaches_in: string[];
+  certificate: string | null;
+  intro_link: string | null;
+  timezone: string | null;
+  availability: Availability;
+  ui_language: string;
+  access_token: string;
   status: ApplicationStatus;
   admin_notes: string | null;
   created_teacher_id: string | null;
@@ -40,7 +50,7 @@ export function useTeacherApplications() {
         .select("*")
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return (data ?? []) as TeacherApplication[];
+      return (data ?? []) as unknown as TeacherApplication[];
     },
     staleTime: 30 * 1000,
   });

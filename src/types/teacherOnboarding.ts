@@ -6,6 +6,8 @@
  * of user_roles, why course_level_key uses '' rather than NULL, etc.).
  */
 
+import type { Availability, TeacherTrack } from "@/lib/teacherCourses";
+
 export type TeacherStatus = "onboarding" | "active" | "paused" | "offboarded";
 
 export type CourseProgressStatus = "not_started" | "in_progress" | "ready" | "active";
@@ -23,6 +25,16 @@ export interface Teacher {
   phone: string | null;
   status: TeacherStatus;
   notes: string | null;
+  languages: string[];
+  photo_url: string | null;
+  bio: string | null;
+  /** 'new' also watches a live class first; 'experienced' skips it. */
+  track: TeacherTrack;
+  timezone: string | null;
+  availability: Availability;
+  /** Key of the teacher's private page, /teach-with-us/my/<token>. */
+  onboarding_token: string;
+  welcome_sent_at: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -49,6 +61,9 @@ export interface OnboardingStep {
   scope: OnboardingStepScope;
   sort_order: number;
   is_active: boolean;
+  /** Who ticks it: the teacher from their own page, or the admin here. */
+  owner: "teacher" | "admin";
+  tracks: TeacherTrack[];
   created_at: string;
 }
 
