@@ -512,6 +512,12 @@ const LearnEnglishPage = () => {
               />
             </div>
             <div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+                {tr("Meet your teacher", "تعرّف على معلمتك")}
+              </p>
+              <h2 className="mb-4 text-3xl font-bold" style={displayFont}>
+                {tr("Reham Elshrkawy", "ريهام الشرقاوي")}
+              </h2>
               <p className="text-lg italic leading-snug" style={{ ...displayFont, color: SIGNAL }}>
                 {tr(
                   "“English was never optional for me, it was the language a deadline or a document had to be right in.”",
@@ -519,7 +525,7 @@ const LearnEnglishPage = () => {
                 )}
               </p>
               <p className="mt-5 text-sm font-semibold text-white/70">
-                {tr("Reham Elshrkawy — Founder, Klovers", "ريهام الشرقاوي — مؤسسة كلوفرز")}
+                {tr("Reham Elshrkawy, founder of Klovers", "ريهام الشرقاوي، مؤسسة كلوفرز")}
               </p>
               <div className="mt-6">
                 <Button
@@ -678,7 +684,7 @@ const LearnEnglishPage = () => {
           {tr("Also learning Korean? Voca is part of", "هل تتعلم الكورية أيضًا؟ فوكا جزء من")}
         </span>
         <Link to="/" className="font-bold underline" style={{ color: INK }}>
-          {tr("Klovers — back to Korean lessons", "كلوفرز — العودة إلى دروس الكورية")}
+          {tr("Klovers: back to Korean lessons", "كلوفرز: العودة إلى دروس الكورية")}
         </Link>
         <span style={{ color: "#555555" }}>
           {tr("· Adam, Lina and Cluby start in Korea and travel with every language.", "· آدم ولينا وكلوبي يبدؤون من كوريا ويسافرون مع كل لغة.")}
@@ -730,13 +736,13 @@ const LearnEnglishPage = () => {
               {tr("Klovers family", "عائلة كلوفرز")}
             </h4>
             <Link to="/" className="text-white/70 hover:text-white">
-              {tr("◂ Klovers — Learn Korean", "◂ كلوفرز — تعلّم الكورية")}
+              {tr("◂ Klovers: Learn Korean", "◂ كلوفرز: تعلّم الكورية")}
             </Link>
             <Link to="/learn-arabic" className="text-white/70 hover:text-white">
-              {tr("Mkatub — Learn Arabic", "مكتوب — تعلّم العربية")}
+              {tr("maktub: Learn Arabic", "مكتوب: تعلّم العربية")}
             </Link>
             <Link to="/learn-hungarian" className="text-white/70 hover:text-white">
-              {tr("Buda — Learn Hungarian", "بودا — تعلّم المجرية")}
+              {tr("Buda: Learn Hungarian", "بودا: تعلّم المجرية")}
             </Link>
           </div>
         </div>

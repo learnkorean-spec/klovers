@@ -17,15 +17,21 @@ import { ARABIC_PAGE_META, arabicTwinOf as twinOfPage } from "../../scripts/lib/
 export const BASE_URL = "https://kloversegy.com";
 
 /** "/" -> "/ar", "/pricing" -> "/ar/pricing"; null when there is no twin. */
+/**
+ * Pages served under /ar that have no prerendered Arabic copy (24 Dec 2026):
+ * without this /ar/enroll/english and /ar/exchange opened in English.
+ */
+const APP_TWIN_RE = /^\/(enroll\/(english|arabic|hungarian)|exchange(\/app)?|join\/[^/]+)$/;
+
 export const arabicTwinOf = (path: string): string | null =>
-  path === "/" ? "/ar" : twinOfPage(path);
+  path === "/" ? "/ar" : APP_TWIN_RE.test(path) ? `/ar${path}` : twinOfPage(path);
 
 /** "/ar" -> "/", "/ar/pricing" -> "/pricing"; null when not an Arabic twin. */
 export const englishTwinOf = (path: string): string | null => {
   if (path === "/ar") return "/";
   if (!path.startsWith("/ar/")) return null;
   const en = path.slice(3);
-  return twinOfPage(en) ? en : null;
+  return arabicTwinOf(en) ? en : null;
 };
 
 export const isArabicUrl = (path: string): boolean => englishTwinOf(path) !== null;

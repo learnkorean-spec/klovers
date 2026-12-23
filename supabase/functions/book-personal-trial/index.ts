@@ -264,8 +264,14 @@ async function rollForward(supabase: Db, language: string): Promise<void> {
     }
   }
   if (inserts.length === 0) return;
-  const { error: insertError } = await supabase.from("personal_trial_slots").insert(inserts);
-  if (insertError) console.warn("[book-personal-trial] roll-forward insert failed:", insertError.message);
+  // One at a time: two visitors opening the page together both try to add the
+  // same weeks, and one duplicate used to throw away the whole batch.
+  for (const row of inserts) {
+    const { error: insertError } = await supabase.from("personal_trial_slots").insert(row);
+    if (insertError && insertError.code !== "23505") {
+      console.warn("[book-personal-trial] roll-forward insert failed:", insertError.message);
+    }
+  }
 }
 
 Deno.serve(async (req) => {

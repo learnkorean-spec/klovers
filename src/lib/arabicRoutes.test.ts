@@ -22,6 +22,14 @@ describe("arabicRoutes", () => {
     expect(arabicTwinOf("/learn-english/articles/Bad_Slug")).toBeNull();
   });
 
+  it("pairs the enrol and language exchange pages, which have no prerendered copy", () => {
+    for (const p of ["/enroll/english", "/enroll/arabic", "/enroll/hungarian", "/exchange", "/exchange/app", "/join/abc"]) {
+      expect(arabicTwinOf(p)).toBe(`/ar${p}`);
+      expect(isArabicUrl(`/ar${p}`)).toBe(true);
+    }
+    expect(arabicTwinOf("/enroll/german")).toBeNull();
+  });
+
   it("does not invent twins", () => {
     expect(arabicTwinOf("/world")).toBeNull();
     // Articles keep their own URLs; only the blog index is paired.

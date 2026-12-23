@@ -1060,7 +1060,10 @@ export default function GroupsToStart() {
       }
       const endMin = startMin + (g.durationMin ?? 60);
       const isToday = nowParts.dow === g.dayOfWeek;
-      const nextISO = isToday && nowParts.minutes < endMin ? cairoTodayISO() : nextWeekdayISO(g.dayOfWeek);
+      const upcoming = isToday && nowParts.minutes < endMin ? cairoTodayISO() : nextWeekdayISO(g.dayOfWeek);
+      // A group started for a later date has no class before that date.
+      if (g.startDate && g.startDate > upcoming) return { state: "later", minutesUntil: null, nextISO: g.startDate };
+      const nextISO = upcoming;
 
       if (!g.startDate) return { state: "later", minutesUntil: null, nextISO };
       if (isToday && nowParts.minutes >= startMin && nowParts.minutes < endMin) {
@@ -1244,7 +1247,7 @@ export default function GroupsToStart() {
                 {g.startDate && (
                   <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-mint-strong" />
-                    <span>started {prettyDate(g.startDate)}</span>
+                    <span>{g.startDate > cairoTodayISO() ? "starts" : "started"} {prettyDate(g.startDate)}</span>
                     {clock.nextISO && (
                       <span>
                         · {live ? "on now until the hour is up" : `next class ${prettyDate(clock.nextISO)}`}

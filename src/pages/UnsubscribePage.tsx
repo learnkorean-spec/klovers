@@ -30,7 +30,9 @@ const FUNCTION_URL =
 const UnsubscribePage = () => {
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
-  const lang = searchParams.get("lang") ?? "ar";
+  let saved = "";
+  try { saved = localStorage.getItem("k-lovers-lang") ?? ""; } catch { /* private mode */ }
+  const lang = searchParams.get("lang") ?? (token || !saved ? "ar" : saved === "ar" ? "ar" : "en");
 
   useEffect(() => {
     if (!token) return;

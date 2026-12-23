@@ -399,7 +399,7 @@ export const ARABIC_PAGES = [
     // in scripts/lib/marketing-bodies.mjs; duplicated inline here to match
     // this file's existing pattern of one literal body per Arabic page.
     path: "/learn-hungarian",
-    title: "تعلّم المجرية بالعربية أو الإنجليزية — مع ريهام الشرقاوي",
+    title: "تعلّم المجرية بالعربية أو الإنجليزية، مع ريهام الشرقاوي",
     description: "دروس مجرية خاصة وجماعية عبر الإنترنت، بشرح بالعربية أو الإنجليزية، مع معلمة عاشت في بودابست وتعرف ما يحتاجه المبتدئ: للسفر، أو منحة مجرية، أو أسرة مجرية.",
     body: `<div id="learn-hungarian-prerendered" lang="ar" dir="rtl">
       <h1>تعلّم المجرية بشرح بالعربية أو الإنجليزية</h1>
@@ -450,7 +450,7 @@ export const ARABIC_PAGES = [
     // scripts/lib/marketing-bodies.mjs; duplicated inline here to match this
     // file's existing pattern of one literal body per Arabic page.
     path: "/learn-english",
-    title: "تعلّم الإنجليزية بشرح بالعربية — مع ريهام الشرقاوي",
+    title: "تعلّم الإنجليزية بشرح بالعربية، مع ريهام الشرقاوي",
     description: "دروس إنجليزية خاصة وجماعية عبر الإنترنت، بشرح بالعربية، تركّز على المحادثة الحقيقية والثقة في الحديث — للعمل، أو المقابلات، أو السفر، أو التحضير للامتحانات.",
     body: `<div id="learn-english-prerendered" lang="ar" dir="rtl">
       <h1>تعلّم الإنجليزية بشرح بالعربية</h1>
@@ -502,7 +502,7 @@ export const ARABIC_PAGES = [
     // duplicated inline here to match this file's existing pattern of one
     // literal body per Arabic page.
     path: "/learn-arabic",
-    title: "تعلّم العربية الفصحى أو العامية المصرية — مع ريهام الشرقاوي",
+    title: "تعلّم العربية الفصحى أو العامية المصرية، مع ريهام الشرقاوي",
     description: "دروس عربية خاصة وجماعية عبر الإنترنت لغير الناطقين بها من أي مكان في العالم، بشرح بالإنجليزية — الفصحى أو العامية المصرية المنطوقة، مع معلمة أصلية.",
     body: `<div id="learn-arabic-prerendered" lang="ar" dir="rtl">
       <h1>تكلّم عربي حقيقي، وتواصل فعلًا</h1>
@@ -559,7 +559,7 @@ export const ARABIC_PAGES = [
     // scripts/prerender-meta.mjs, in Modern Standard Arabic. No product names
     // or prices: products come from Stripe at runtime.
     path: "/shop",
-    title: "متجر كلوفرز — كتب ومستلزمات لتعلّم الكورية",
+    title: "متجر كلوفرز: كتب ومستلزمات لتعلّم الكورية",
     description: "كتب ومستلزمات من كلوفرز تحمل الكورية إلى ما بعد الحصة. الكتب الرقمية تُضاف مباشرة إلى «كتبي» في لوحة الطالب.",
     body: `<div id="shop-prerendered" lang="ar" dir="rtl">
       <h1>حقيبة الرحلة الكورية</h1>
@@ -759,7 +759,7 @@ export const ARABIC_PAGES = [
   {
     // ReturningStudentsLandingPage: the welcomeBack keys.
     path: "/welcome-back",
-    title: "أهلًا بالعودة — عرض الطلاب العائدين",
+    title: "أهلًا بالعودة: عرض الطلاب العائدين",
     description: "خصم ٢٠٪ للطلاب العائدين إلى كلوفرز، وخصم إضافي عند مشاركة الصفحة مع الأصدقاء. اختبار المستوى اختياري.",
     body: `<div id="welcome-back-prerendered" lang="ar" dir="rtl">
       <h1>عرض الطلاب العائدين: خصم ٢٠٪</h1>

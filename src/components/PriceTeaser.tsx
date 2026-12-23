@@ -1,3 +1,4 @@
+import { PRICE_TIMEZONE_COUNTRY } from "@/lib/priceCountry";
 import { de } from "@/i18n/deRuntime";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -27,50 +28,6 @@ import { toArabicDigits } from "@/lib/trustFigures";
  * 375px it measured 20px tall.
  */
 
-const ZONE_COUNTRY: Record<string, string> = {
-  "Africa/Cairo": "Egypt",
-  "Asia/Riyadh": "Saudi Arabia",
-  "Asia/Dubai": "UAE",
-  "Asia/Qatar": "Qatar",
-  "Asia/Kuwait": "Kuwait",
-  "Asia/Bahrain": "Bahrain",
-  "Asia/Muscat": "Oman",
-  "Asia/Amman": "Jordan",
-  "Asia/Baghdad": "Iraq",
-  "Africa/Casablanca": "Morocco",
-  "Africa/Tunis": "Tunisia",
-  "Africa/Algiers": "Algeria",
-  "Africa/Tripoli": "Libya",
-  "Europe/London": "United Kingdom",
-  "Europe/Berlin": "Germany",
-  "Europe/Paris": "France",
-  "Europe/Istanbul": "Turkey",
-  "America/New_York": "United States",
-  "America/Chicago": "United States",
-  "America/Denver": "United States",
-  "America/Phoenix": "United States",
-  "America/Los_Angeles": "United States",
-  "America/Anchorage": "United States",
-  "America/Detroit": "United States",
-  "America/Indiana/Indianapolis": "United States",
-  "Pacific/Honolulu": "United States",
-  "America/Toronto": "Canada",
-  "America/Vancouver": "Canada",
-  "Australia/Sydney": "Australia",
-  "Australia/Melbourne": "Australia",
-  "Asia/Tokyo": "Japan",
-  "Asia/Seoul": "South Korea",
-  "Asia/Shanghai": "China",
-  "Asia/Kuala_Lumpur": "Malaysia",
-  "Asia/Jakarta": "Indonesia",
-  // Asia/Bangkok is left out on purpose: Thailand and parts of Vietnam and
-  // Laos share it, so it does not name one country.
-  "Asia/Ho_Chi_Minh": "Vietnam",
-  "Asia/Saigon": "Vietnam",
-  "Asia/Manila": "Philippines",
-  "Asia/Kolkata": "India",
-  "Asia/Karachi": "Pakistan",
-};
 
 const CURRENCY_AR: Record<string, string> = {
   SAR: "ريال",
@@ -100,7 +57,7 @@ const zone = (): string => {
  * This used to return null whenever the timezone did not name a country, and
  * the teaser then rendered "Prices depend on your country" - so the visitors we
  * could not place saw no number at all. That includes every crawler, and anyone
- * in a zone ZONE_COUNTRY does not map (it leaves out Asia/Bangkok on purpose,
+ * in a zone PRICE_TIMEZONE_COUNTRY does not map (it leaves out Asia/Bangkok on purpose,
  * for one).
  *
  * It now always names a price. An unplaceable visitor falls back to the global
@@ -114,7 +71,7 @@ const zone = (): string => {
  */
 export const useStartingPrice = (): { amount: number; currency: string; resolved: boolean } | null =>
   useMemo(() => {
-    const country = ZONE_COUNTRY[zone()];
+    const country = PRICE_TIMEZONE_COUNTRY[zone()];
     if (country) {
       // EGP for Egypt, USD for every other country (Re, 30 Sep 2026).
       const local = country === "Egypt" ? localPrices[country]?.group?.[0] : undefined;

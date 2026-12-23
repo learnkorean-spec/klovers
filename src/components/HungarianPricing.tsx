@@ -1,3 +1,4 @@
+import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +39,6 @@ const TIER_TEXT = {
   },
 } as const;
 
-const COUNTRY_AR: Record<string, string> = {"Egypt":"مصر","Morocco":"المغرب","Tunisia":"تونس","Algeria":"الجزائر","Libya":"ليبيا","Jordan":"الأردن","Lebanon":"لبنان","Iraq":"العراق","Syria":"سوريا","Sudan":"السودان","Yemen":"اليمن","Malaysia":"ماليزيا","Indonesia":"إندونيسيا","Thailand":"تايلاند","Vietnam":"فيتنام","Philippines":"الفلبين","India":"الهند","Pakistan":"باكستان","Brazil":"البرازيل","Mexico":"المكسيك","Colombia":"كولومبيا","Argentina":"الأرجنتين","Turkey":"تركيا","UAE":"الإمارات","Saudi Arabia":"السعودية","Qatar":"قطر","Bahrain":"البحرين","Oman":"عُمان","Kuwait":"الكويت","United States":"الولايات المتحدة","United Kingdom":"المملكة المتحدة","Germany":"ألمانيا","France":"فرنسا","Canada":"كندا","Australia":"أستراليا","Japan":"اليابان","South Korea":"كوريا الجنوبية","China":"الصين"};
 
 const tierFor = (country: string): TierKey | null =>
   TIERS.find((t) => tierCountries[t].includes(country)) ?? null;
@@ -46,7 +46,7 @@ const tierFor = (country: string): TierKey | null =>
 const seedCountry = (): string => {
   let tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* no timezone */ }
-  return normalizeCountry("", tz) || "Egypt";
+  return normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "Egypt";
 };
 
 interface Props {

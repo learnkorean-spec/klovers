@@ -16,6 +16,7 @@ import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import CourseTeacherChooser from "@/components/CourseTeacherChooser";
 import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
 import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/lib/courseLevels";
+import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
 
 /**
@@ -61,7 +62,7 @@ const CourseEnrollPage = () => {
   const [country, setCountry] = useState(() => {
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
-    const c = normalizeCountry("", tz) || "";
+    const c = normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
     return COUNTRIES.includes(c) ? c : "";
   });
   const [step, setStep] = useState<1 | 2>(1);
@@ -85,7 +86,9 @@ const CourseEnrollPage = () => {
     [course, classType, months, country],
   );
 
-  if (!course || !meta) return <Navigate to="/" replace />;
+  // Korean has its own enrol page; an unknown course goes there too, not to the
+  // homepage, so the visitor can still pick a language.
+  if (!course || !meta) return <Navigate to={isAr ? "/ar/enroll-now" : "/enroll-now"} replace />;
   const label = price ? packageLabel(price, months) : null;
   const booking = () => ({
     action: "course_private", course, duration: months, country,
@@ -196,8 +199,20 @@ const CourseEnrollPage = () => {
                 <select id="ce-country" value={country} onChange={(e) => setCountry(e.target.value)}
                   className="w-full rounded-md border bg-background px-3 py-2">
                   <option value="">{tr("Choose your country", "اختر بلدك")}</option>
-                  {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  {COUNTRIES.map((c) => <option key={c} value={c}>{isAr ? COUNTRY_AR[c] ?? c : c}</option>)}
                 </select>
+                {!country && (
+                  <p className="mt-2 text-xs text-foreground/70">
+                    {tr("Choose your country to see the price and continue.", "اختر بلدك لعرض السعر والمتابعة.")}
+                  </p>
+                )}
+                <a
+                  href={`https://wa.me/201010003084?text=${encodeURIComponent(isAr ? `مرحبًا، بلدي غير موجود في القائمة وأريد التسجيل في دورة ${meta.ar}.` : `Hi, my country is not in the list and I want to enrol in ${meta.en}.`)}`}
+                  target="_blank" rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-11 items-center text-xs underline underline-offset-4 text-foreground/70"
+                >
+                  {tr("My country is not listed", "بلدي غير موجود في القائمة")}
+                </a>
               </div>
 
               <div>
@@ -211,7 +226,7 @@ const CourseEnrollPage = () => {
                         style={months === d ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
                         <div className="font-semibold">{monthsText(d)}</div>
                         <div className="text-xs text-foreground/60">{classesText(DURATION_CLASSES[d])}</div>
-                        <div className="mt-1 font-bold">{p ? money(p) : "—"}</div>
+                        <div className="mt-1 font-bold">{p ? money(p) : ""}</div>
                       </button>
                     );
                   })}

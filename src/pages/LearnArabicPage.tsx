@@ -111,6 +111,7 @@ const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; t
     { href: "#meet-tutor", label: tr("Tutor", "المعلمة") },
     { href: "#pricing", label: tr("Pricing", "الأسعار") },
     { href: "#faq", label: tr("FAQ", "الأسئلة الشائعة") },
+    { href: `${isAr ? "/ar" : ""}/learn-arabic/articles`, label: tr("Articles", "المقالات") },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/90 backdrop-blur">
@@ -204,13 +205,13 @@ const MaktubFooter = ({ isAr, tr }: { isAr: boolean; tr: TrFn }) => (
           <div className="flex flex-col gap-2">
             <span className="font-semibold text-white/90">{tr("Klovers family", "عائلة كلوفرز")}</span>
             <Link to="/" className="text-white/70 hover:text-white">
-              {tr("◂ Klovers — Learn Korean", "◂ كلوفرز — تعلّم الكورية")}
+              {tr("◂ Klovers: Learn Korean", "◂ كلوفرز: تعلّم الكورية")}
             </Link>
             <Link to="/learn-english" className="text-white/70 hover:text-white">
-              {tr("Voca — Learn English", "فوكا — تعلّم الإنجليزية")}
+              {tr("Voca: Learn English", "فوكا: تعلّم الإنجليزية")}
             </Link>
             <Link to="/learn-hungarian" className="text-white/70 hover:text-white">
-              {tr("Buda — Learn Hungarian", "بودا — تعلّم المجرية")}
+              {tr("Buda: Learn Hungarian", "بودا: تعلّم المجرية")}
             </Link>
           </div>
         </nav>
@@ -383,7 +384,7 @@ const LearnArabicPage = () => {
                 className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold transition hover:bg-white/10"
                 style={{ borderColor: KLOVERS_GREEN, color: KLOVERS_GREEN }}
               >
-                {tr("maktub: 18 articles on learning Arabic", "مكتوب: 18 مقالًا عن تعلّم العربية")}
+                {tr("maktub: 115 articles on learning Arabic", "مكتوب: 115 مقالًا عن تعلّم العربية")}
               </Link>
               <p className="text-lg" style={{ fontFamily: "Cairo, system-ui, sans-serif", color: KLOVERS_GREEN }} dir="rtl" lang="ar">
                 اهلا بيك في كلوفرز

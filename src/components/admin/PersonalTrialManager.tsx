@@ -2,13 +2,9 @@
  * Personal Trial Lessons — availability + bookings for Reham's own 1:1
  * lessons (Hungarian, Arabic-for-foreigners, English).
  *
- * Separate from the Korean trial system (TrialClassesManager / trial_slots):
- * that one manages weekly recurring slots across multiple teachers and
- * group cohorts. This is one teacher offering specific dated time slots —
- * add a slot for "Tue 23 Dec, 5:00 PM", students book it, it's gone. Shared
- * across all three personal-teacher languages because it's the same
- * teacher's calendar either way (personal_trial_slots has no language
- * column — language lives on the booking, not the slot).
+ * Separate from the Korean trial system (TrialClassesManager / trial_slots).
+ * Since 21 Dec 2026 each slot belongs to one course and one audience
+ * (course_language, audience); book-personal-trial repeats it weekly.
  *
  * personal_trial_slots / personal_trial_bookings have admin-only RLS in
  * both directions, so this reads/writes them directly as the signed-in
@@ -34,6 +30,8 @@ interface SlotRow {
   timezone: string;
   capacity: number;
   is_active: boolean;
+  course_language: string | null;
+  audience: string | null;
 }
 
 interface BookingRow {
@@ -53,6 +51,14 @@ const LANGUAGE_LABEL: Record<string, string> = {
   arabic: "Arabic",
   english: "English",
 };
+
+/** Who each trial time is for: speaker language, or region for the Arabic course. */
+const AUDIENCES: Record<string, [string, string][]> = {
+  hungarian: [["arabic_speakers", "Arabic speakers"], ["english_speakers", "English speakers"]],
+  english: [["arabic_speakers", "Arabic speakers"], ["english_speakers", "English speakers"]],
+  arabic: [["americas", "Americas"], ["europe_gulf", "Europe and Gulf"]],
+};
+const AUDIENCE_LABEL: Record<string, string> = Object.fromEntries(Object.values(AUDIENCES).flat());
 
 function formatTime12h(time: string): string {
   const [h, m] = time.split(":").map(Number);
@@ -74,7 +80,10 @@ const PersonalTrialManager = () => {
   const [newDate, setNewDate] = useState("");
   const [newTime, setNewTime] = useState("");
   const [newDuration, setNewDuration] = useState("30");
-  const [newCapacity, setNewCapacity] = useState("1");
+  const [newCapacity, setNewCapacity] = useState("10");
+  const [newCourse, setNewCourse] = useState("hungarian");
+  const [newAudience, setNewAudience] = useState("arabic_speakers");
+  const [showCourse, setShowCourse] = useState("all");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -84,7 +93,7 @@ const PersonalTrialManager = () => {
       const [slotsRes, bookingsRes] = await Promise.all([
         supabase
           .from("personal_trial_slots")
-          .select("id, slot_date, start_time, duration_min, timezone, capacity, is_active")
+          .select("id, slot_date, start_time, duration_min, timezone, capacity, is_active, course_language, audience")
           .gte("slot_date", today)
           .order("slot_date", { ascending: true })
           .order("start_time", { ascending: true }),
@@ -96,7 +105,8 @@ const PersonalTrialManager = () => {
       ]);
       if (slotsRes.error) throw slotsRes.error;
       if (bookingsRes.error) throw bookingsRes.error;
-      setSlots((slotsRes.data ?? []) as SlotRow[]);
+      // Paused rows of the old shared calendar belong to no course and are never shown to students.
+      setSlots(((slotsRes.data ?? []) as unknown as SlotRow[]).filter((s) => s.course_language));
       setBookings((bookingsRes.data ?? []) as BookingRow[]);
     } catch (err) {
       setLoadError((err as { message?: string })?.message ?? "Try again in a moment.");
@@ -129,10 +139,13 @@ const PersonalTrialManager = () => {
         slot_date: newDate,
         start_time: newTime.length === 4 ? `0${newTime}` : newTime,
         duration_min: Number(newDuration) || 30,
-        capacity: Number(newCapacity) || 1,
+        capacity: Number(newCapacity) || 10,
+        // Without a course and an audience the slot shows on no page.
+        course_language: newCourse,
+        audience: newAudience,
         // Re teaches from Malaysia; the trial widget converts to each visitor's zone.
         timezone: "Asia/Kuala_Lumpur",
-      });
+      } as never);
       if (error) throw error;
       toast({ title: "Slot added", description: `${newDate} at ${newTime}` });
       setNewDate("");
@@ -194,16 +207,30 @@ const PersonalTrialManager = () => {
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <CalendarPlus className="h-4 w-4" />
-            Personal trial lessons — Hungarian, Arabic, English
+            Free trials: Hungarian, Arabic, English
           </CardTitle>
           <CardDescription className="text-xs">
-            One shared calendar for your own 1:1 lessons. Add specific dated time slots below; students pick one
-            on the landing pages, or message you on WhatsApp if nothing matches.
+            Group trials of 30 minutes, up to 10 people. Each time belongs to one language and one group of
+            learners, and repeats every week by itself. Pause a time to stop it.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={addSlot} className="rounded-lg border bg-muted/30 p-3">
             <div className="flex flex-wrap items-end gap-2">
+              <div>
+                <Label htmlFor="pts-course" className="mb-1 block text-[11px] text-muted-foreground">Language</Label>
+                <select id="pts-course" className="h-9 rounded-md border bg-background px-2 text-sm" value={newCourse}
+                  onChange={(e) => { setNewCourse(e.target.value); setNewAudience(AUDIENCES[e.target.value][0][0]); }}>
+                  {Object.keys(AUDIENCES).map((c) => <option key={c} value={c}>{LANGUAGE_LABEL[c]}</option>)}
+                </select>
+              </div>
+              <div>
+                <Label htmlFor="pts-audience" className="mb-1 block text-[11px] text-muted-foreground">For</Label>
+                <select id="pts-audience" className="h-9 rounded-md border bg-background px-2 text-sm" value={newAudience}
+                  onChange={(e) => setNewAudience(e.target.value)}>
+                  {AUDIENCES[newCourse].map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                </select>
+              </div>
               <div>
                 <Label htmlFor="pts-date" className="mb-1 block text-[11px] text-muted-foreground">
                   Date
@@ -251,7 +278,14 @@ const PersonalTrialManager = () => {
             </div>
           ) : (
             <div className="space-y-2">
-              {slots.map((slot) => {
+              <div className="flex flex-wrap gap-1">
+                {["all", ...Object.keys(AUDIENCES)].map((c) => (
+                  <Button key={c} type="button" size="sm" variant={showCourse === c ? "default" : "outline"} onClick={() => setShowCourse(c)}>
+                    {c === "all" ? "All" : LANGUAGE_LABEL[c]}
+                  </Button>
+                ))}
+              </div>
+              {slots.filter((s) => showCourse === "all" || s.course_language === showCourse).map((slot) => {
                 const booked = bookedCountFor(slot.id);
                 const full = booked >= slot.capacity;
                 const busy = busyId === slot.id;
@@ -262,7 +296,9 @@ const PersonalTrialManager = () => {
                       slot.is_active ? "bg-background" : "border-dashed bg-muted/40"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge>{LANGUAGE_LABEL[slot.course_language ?? ""] ?? slot.course_language}</Badge>
+                      {slot.audience && <Badge variant="outline">{AUDIENCE_LABEL[slot.audience] ?? slot.audience}</Badge>}
                       <span className="font-semibold tabular-nums">
                         {slot.slot_date} · {formatTime12h(slot.start_time)}
                       </span>
@@ -282,7 +318,8 @@ const PersonalTrialManager = () => {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                        disabled={busy}
+                        // Deleting a slot deletes its bookings with it.
+                        disabled={busy || booked > 0}
                         onClick={() => removeSlot(slot)}
                         aria-label="Remove slot"
                       >

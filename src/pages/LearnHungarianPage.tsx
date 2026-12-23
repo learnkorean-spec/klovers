@@ -764,7 +764,7 @@ const LearnHungarianPage = () => {
           {tr("Also learning Korean? Buda is part of", "هل تتعلم الكورية أيضًا؟ بودا جزء من")}
         </span>
         <Link to="/" className="font-bold underline" style={{ color: DANUBE }}>
-          {tr("Klovers — back to Korean lessons", "كلوفرز — العودة إلى دروس الكورية")}
+          {tr("Klovers: back to Korean lessons", "كلوفرز: العودة إلى دروس الكورية")}
         </Link>
         <span style={{ color: "#555555" }}>
           {tr("· Adam, Lina and Cluby start in Korea and travel with every language.", "· آدم ولينا وكلوبي يبدؤون من كوريا ويسافرون مع كل لغة.")}
@@ -810,13 +810,13 @@ const LearnHungarianPage = () => {
               {tr("Klovers family", "عائلة كلوفرز")}
             </h4>
             <Link to="/" className="text-white/70 hover:text-white">
-              {tr("◂ Klovers — Learn Korean", "◂ كلوفرز — تعلّم الكورية")}
+              {tr("◂ Klovers: Learn Korean", "◂ كلوفرز: تعلّم الكورية")}
             </Link>
             <Link to="/learn-arabic" className="text-white/70 hover:text-white">
-              {tr("Mkatub — Learn Arabic", "مكتوب — تعلّم العربية")}
+              {tr("maktub: Learn Arabic", "مكتوب: تعلّم العربية")}
             </Link>
             <Link to="/learn-english" className="text-white/70 hover:text-white">
-              {tr("Voca — Learn English", "فوكا — تعلّم الإنجليزية")}
+              {tr("Voca: Learn English", "فوكا: تعلّم الإنجليزية")}
             </Link>
           </div>
         </div>

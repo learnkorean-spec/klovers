@@ -1,3 +1,4 @@
+import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
     if (initialCountry) return initialCountry;
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
-    return normalizeCountry("", tz) || "";
+    return normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -225,6 +226,8 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                     ? tr("Group running, you can still join", "المجموعة بدأت، ويمكنك الانضمام")
                     : s.taken >= s.min_to_run
                       ? tr("Enough students to start", "اكتمل العدد للبدء")
+                      : s.taken === 0
+                      ? tr("Starts when 3 students join. Be the first.".replace("3", String(s.min_to_run)), `تبدأ عند انضمام ${s.min_to_run} طلاب. كن أول المنضمين.`)
                       : tr(`${s.taken} of ${s.min_to_run} students needed to start`, `${s.taken} من ${s.min_to_run} طلاب مطلوبين للبدء`)}
                 </p>
               </div>
@@ -303,7 +306,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                   <select id="hg-country" value={country} onChange={(e) => setCountry(e.target.value)}
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
                     <option value="">{tr("Choose your country", "اختر بلدك")}</option>
-                    {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                    {COUNTRIES.map((c) => <option key={c} value={c}>{isAr ? COUNTRY_AR[c] ?? c : c}</option>)}
                     <option value="Other">{tr("Other", "أخرى")}</option>
                   </select>
                 </div>
