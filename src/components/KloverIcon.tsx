@@ -68,7 +68,10 @@ export type KloverIconName =
   | "world-vocab-market"
   | "world-conversation-cafe"
   // Drawn from the 1024px icon library (public/assets/icons/library):
-  | "reward-gift";
+  | "reward-gift"
+  | "learn"
+  | "learning-path"
+  | "live-classes";
 
 interface KloverIconProps {
   name: KloverIconName;
@@ -83,6 +86,9 @@ interface KloverIconProps {
  */
 const LIBRARY_FILE: Partial<Record<KloverIconName, string>> = {
   "reward-gift": "08-rewards",
+  "learn": "02-learn",
+  "learning-path": "06-learning-path",
+  "live-classes": "19-live-classes",
 };
 
 function librarySrc(file: string, width: number) {

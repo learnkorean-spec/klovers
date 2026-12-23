@@ -59,6 +59,11 @@ verify_jwt = false
 [functions.submit-lead]
 verify_jwt = false
 
+# Public: applicants and teachers use a private link, not a login. The admin
+# action checks the caller is an admin itself (authorizeRequest).
+[functions.teacher-onboarding]
+verify_jwt = false
+
 [functions.submit-message]
 verify_jwt = false
 

@@ -1,8 +1,10 @@
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { logEngagementEvent } from "@/lib/leadTracking";
+import { COURSE_LANGUAGES } from "@/lib/courses";
+import { languageLabel, useTr } from "@/components/teach/teachCopy";
+import TeacherPath from "@/components/teach/TeacherPath";
 
 /**
  * "Growing Our Teaching Team" — the homepage section for prospective
@@ -26,38 +28,48 @@ import { logEngagementEvent } from "@/lib/leadTracking";
  * stays about Reham specifically — see that file's own note on why it does
  * not claim a team — so this is a separate, clearly-secondary-audience
  * section, not a rewrite of hers).
+ *
+ * 23 Dec 2026: opened to every language sold on the site (COURSE_LANGUAGES).
+ * A language button opens the application with that language already picked.
  */
 const JoinOurTeam = () => {
-  const { language } = useLanguage();
-  const isAr = language === "ar";
-  const isId = language === "id";
+  const { tr } = useTr();
+  const log = (cta_label: string) => { try { logEngagementEvent({ source_type: "homepage", cta_label }); } catch { /* tracking never blocks */ } };
 
   return (
-    <section className="py-16 md:py-20 bg-muted/40 border-t border-border">
+    <section className="border-t border-border bg-muted/40 py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-klovers-yellow/60 border border-klovers-yellow mb-5">
-            <GraduationCap className="h-7 w-7 text-charcoal" aria-hidden="true" />
+        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.1fr_1fr] md:gap-16">
+          <div>
+            <h2 className="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
+              {tr("Teach your language with Klovers", "التدريس مع كلوفرز", "Ajarkan bahasa Anda bersama Klovers")}
+            </h2>
+            <p className="mb-7 max-w-prose text-base leading-relaxed text-muted-foreground md:text-lg">
+              {tr(
+                "New to teaching or years into it, there is a path for you. Pick your language to start.",
+                "المجال مفتوح للمعلم الجديد ولصاحب الخبرة، ولكل منهما مسار مناسب. البداية من اختيار اللغة.",
+                "Baru mulai mengajar atau sudah bertahun-tahun, ada jalur untuk Anda. Pilih bahasa Anda untuk mulai.",
+              )}
+            </p>
+            <div className="mb-7 grid max-w-md grid-cols-2 gap-2.5">
+              {COURSE_LANGUAGES.map((c) => (
+                <Link
+                  key={c.key} to={`/teach-with-us?language=${c.key}#apply`} onClick={() => log(`join_team_${c.key}`)}
+                  className="flex min-h-12 items-center justify-between gap-2 rounded-xl border-2 border-border bg-card px-4 text-base font-semibold text-foreground transition-colors hover:border-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2"
+                >
+                  {languageLabel(c.key, tr)}
+                  <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+            <Button size="lg" asChild className="h-12 gap-2 rounded-full px-8 text-base font-bold">
+              <Link to="/teach-with-us" onClick={() => log("join_team_cta")}>
+                {tr("Apply to teach with us", "التقديم للتدريس معنا", "Lamar untuk mengajar bersama kami")}
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight mb-3">
-            {isAr ? "نبحث عن معلمين ومعلمات للانضمام إلينا" : isId ? "Kami Sedang Memperluas Tim Pengajar Kami" : "We're Growing Our Teaching Team"}
-          </h2>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
-            {isAr
-              ? "هل تدرّسين أو تدرّس اللغة الكورية؟ كلوفرز تتوسّع عبر كل المستويات من الهانغول حتى المستوى السادس، ونرحّب بمعلمين جدد ينضمون لفريق التدريس."
-              : isId
-              ? "Apakah kamu mengajar bahasa Korea? Klovers sedang berkembang di setiap level, dari Hangul hingga Level 6, dan kami mencari guru baru untuk bergabung."
-              : "Do you teach Korean? Klovers is expanding across every level, from Hangul through Level 6, and we're looking for new teachers to join."}
-          </p>
-          <Button size="lg" asChild className="gap-2 text-base font-bold h-12 px-8 rounded-full">
-            <Link
-              to="/teach-with-us"
-              onClick={() => { try { logEngagementEvent({ source_type: "homepage", cta_label: "join_team_cta" }); } catch {} }}
-            >
-              {isAr ? "التقدّم للتدريس معنا" : isId ? "Lamar untuk Mengajar Bersama Kami" : "Apply to Teach With Us"}
-              <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-            </Link>
-          </Button>
+          <div className="rounded-3xl border border-border bg-card p-6 md:p-8"><TeacherPath /></div>
         </div>
       </div>
     </section>

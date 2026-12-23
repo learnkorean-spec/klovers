@@ -1,7 +1,8 @@
 /**
  * Teacher Onboarding — roster of teachers plus, per teacher, a checklist
- * tracked against every course level the platform offers (hangul, l1..l6 —
- * see src/constants/levels.ts).
+ * tracked against the course levels they teach, in any language (see
+ * src/lib/teacherCourses.ts). The teacher does their own steps from a private
+ * page (src/pages/TeacherPortalPage.tsx); this screen is the admin's side.
  *
  * This is new ground: every other teacher-shaped table in this codebase
  * (teacher_availability, teacher_students, ...) is scoped to the single
@@ -16,7 +17,7 @@
 import { useMemo, useState } from "react";
 import {
   GraduationCap, Plus, Trash2, Pencil, Loader2, UserPlus, AlertCircle, Mail, Phone,
-  ClipboardList, Check, X as XIcon,
+  ClipboardList, Check, X as XIcon, Link2, Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,9 +42,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { LEVELS, getLevelShortLabel } from "@/constants/levels";
+import { COURSE_LANGUAGES } from "@/lib/courses";
 import {
-  ALL_COURSE_KEYS, useAssignCourse, useCreateTeacher, useDeleteTeacher,
+  countSlots, DAYS, EXPERIENCE_LABEL, levelsOfLanguage, sortLevels, teachableLabel, TEACHABLE_LEVELS,
+  trackFor, type Availability, type TeacherTrack,
+} from "@/lib/teacherCourses";
+import {
+  sendTeacherWelcome, useAssignCourse, useCreateTeacher, useDeleteTeacher,
   useOnboardingSteps, useRemoveCourse, useTeachers, useToggleStep, useUpdateCourseStatus,
   useUpdateTeacher, type TeacherInput,
 } from "@/hooks/admin/useTeacherOnboarding";
@@ -76,9 +81,12 @@ function StepCheckbox({
     <label className="flex items-start gap-2 text-sm py-0.5">
       <Checkbox checked={done} onCheckedChange={(c) => onToggle(!!c)} className="mt-0.5" />
       <span className="flex flex-col">
-        <span className={done ? "line-through text-muted-foreground" : ""}>{step.title_en}</span>
+        <span className={done ? "line-through text-muted-foreground" : ""}>
+          {step.title_en}
+          {step.owner === "teacher" && <span className="ml-1.5 text-xs text-muted-foreground">(teacher)</span>}
+        </span>
         {step.title_ar && (
-          <span lang="ar" dir="rtl" className={`text-[11px] ${done ? "text-muted-foreground/60 line-through" : "text-muted-foreground"}`}>
+          <span lang="ar" dir="rtl" className={`text-xs ${done ? "text-muted-foreground/60 line-through" : "text-muted-foreground"}`}>
             {step.title_ar}
           </span>
         )}
@@ -101,7 +109,21 @@ const COURSE_STATUS_BADGE: Record<CourseProgressStatus, string> = {
   active: "bg-green-100 text-green-800 border-green-300",
 };
 
-const EMPTY_DRAFT: TeacherInput = { full_name: "", email: "", phone: "", status: "onboarding", notes: "" };
+const EMPTY_DRAFT: TeacherInput = { full_name: "", email: "", phone: "", status: "onboarding", notes: "", track: "new" };
+
+const TRACK_LABEL: Record<TeacherTrack, string> = {
+  new: "New teacher: watches a live class, then a practice class",
+  experienced: "Experienced: straight to a practice class",
+};
+
+const DAY_EN = { sat: "Sat", sun: "Sun", mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri" } as const;
+
+/** "Mon morning, evening · Wed evening (Africa/Cairo)" */
+function availabilityText(a: Availability | null | undefined, tz: string | null): string {
+  if (!countSlots(a)) return "";
+  const days = DAYS.filter((d) => a?.[d]?.length).map((d) => `${DAY_EN[d]} ${a![d]!.join(", ")}`);
+  return `${days.join(" · ")}${tz ? ` (${tz})` : ""}`;
+}
 
 const APPLICATION_STATUS_BADGE: Record<TeacherApplication["status"], string> = {
   new: "bg-amber-100 text-amber-800 border-amber-300",
@@ -109,12 +131,6 @@ const APPLICATION_STATUS_BADGE: Record<TeacherApplication["status"], string> = {
   accepted: "bg-green-100 text-green-800 border-green-300",
   rejected: "bg-red-100 text-red-700 border-red-300",
 };
-
-/** `LEVELS` order (hangul, l1..l6) applied to a set of course keys. */
-function sortByLevelOrder(keys: string[]): string[] {
-  const order = new Map(LEVELS.map((l, i) => [l.key, i]));
-  return [...keys].sort((a, b) => (order.get(a) ?? 999) - (order.get(b) ?? 999));
-}
 
 function TeacherDialog({
   open, onOpenChange, draft, onSave, saving, isEdit,
@@ -127,7 +143,7 @@ function TeacherDialog({
   isEdit: boolean;
 }) {
   const [form, setForm] = useState(draft);
-  const [courseKeys, setCourseKeys] = useState<string[]>(draft.courseKeys ?? ALL_COURSE_KEYS);
+  const [courseKeys, setCourseKeys] = useState<string[]>(draft.courseKeys ?? []);
 
   return (
     <Dialog
@@ -135,18 +151,18 @@ function TeacherDialog({
       onOpenChange={(o) => {
         if (o) {
           setForm(draft);
-          setCourseKeys(draft.courseKeys ?? ALL_COURSE_KEYS);
+          setCourseKeys(draft.courseKeys ?? []);
         }
         onOpenChange(o);
       }}
     >
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{isEdit ? "Edit teacher" : "Add teacher"}</DialogTitle>
           <DialogDescription>
             {isEdit
               ? "Update this teacher's details."
-              : "By default a new teacher starts onboarding toward every course the platform offers — uncheck any they won't teach."}
+              : "Choose the path and the courses. The teacher gets an email with a link to their own page."}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
@@ -174,6 +190,15 @@ function TeacherDialog({
             </Select>
           </div>
           <div className="space-y-1.5">
+            <Label htmlFor="teacher-track">Path</Label>
+            <Select value={form.track} onValueChange={(v) => setForm({ ...form, track: v as TeacherTrack })}>
+              <SelectTrigger id="teacher-track"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {Object.entries(TRACK_LABEL).map(([v, label]) => <SelectItem key={v} value={v}>{label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1.5">
             <Label htmlFor="teacher-notes">Notes (optional)</Label>
             <Textarea
               id="teacher-notes"
@@ -186,17 +211,24 @@ function TeacherDialog({
           {!isEdit && (
             <div className="space-y-1.5">
               <span id="teacher-courses-label" className="text-sm font-medium leading-none">Courses to onboard toward</span>
-              <div className="grid grid-cols-2 gap-2 rounded-lg border p-2.5" role="group" aria-labelledby="teacher-courses-label">
-                {LEVELS.map((l) => (
-                  <label key={l.key} className="flex items-center gap-2 text-sm">
-                    <Checkbox
-                      checked={courseKeys.includes(l.key)}
-                      onCheckedChange={(c) =>
-                        setCourseKeys((prev) => (c ? [...prev, l.key] : prev.filter((k) => k !== l.key)))
-                      }
-                    />
-                    {l.shortLabel}
-                  </label>
+              <div className="space-y-3 rounded-lg border p-2.5" role="group" aria-labelledby="teacher-courses-label">
+                {COURSE_LANGUAGES.map((lang) => (
+                  <div key={lang.key}>
+                    <p className="mb-1 text-xs font-semibold text-muted-foreground">{lang.en}</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {levelsOfLanguage(lang.key).map((l) => (
+                        <label key={l.key} className="flex items-center gap-2 text-sm">
+                          <Checkbox
+                            checked={courseKeys.includes(l.key)}
+                            onCheckedChange={(c) =>
+                              setCourseKeys((prev) => (c ? [...prev, l.key] : prev.filter((k) => k !== l.key)))
+                            }
+                          />
+                          {l.en}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -205,7 +237,7 @@ function TeacherDialog({
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
           <Button
-            disabled={saving || !form.full_name.trim() || !form.email.trim()}
+            disabled={saving || !form.full_name.trim() || !form.email.trim() || (!isEdit && courseKeys.length === 0)}
             onClick={() => onSave(form, courseKeys)}
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : isEdit ? "Save" : "Add teacher"}
@@ -245,6 +277,7 @@ export default function TeacherOnboardingManager() {
   const [addOpen, setAddOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<TeacherWithOnboarding | null>(null);
+  const [sendingLink, setSendingLink] = useState(false);
   const [addCourseKey, setAddCourseKey] = useState<string>("");
   /** `teacherId:courseLevelKey` awaiting a second click before it actually removes. */
   const [confirmRemoveKey, setConfirmRemoveKey] = useState<string | null>(null);
@@ -273,7 +306,17 @@ export default function TeacherOnboardingManager() {
 
   async function handleCreate(input: TeacherInput, courseKeys: string[]) {
     try {
-      const res = await createTeacher.mutateAsync({ input, courseKeys });
+      const res = await createTeacher.mutateAsync({
+        input: acceptSource
+          ? {
+              ...input, timezone: acceptSource.timezone, availability: acceptSource.availability,
+              ui_language: acceptSource.ui_language, onboarding_token: acceptSource.access_token,
+            }
+          : input,
+        courseKeys,
+      });
+      const emailed = await sendTeacherWelcome(res.id);
+      const mailNote = emailed ? "Their link was emailed." : "The email did not go out. Copy their link and send it yourself.";
       if (acceptSource) {
         try {
           await linkApplicationToTeacher.mutateAsync({ applicationId: acceptSource.id, teacherId: res.id });
@@ -282,11 +325,11 @@ export default function TeacherOnboardingManager() {
           // application just won't show as linked/accepted — worth knowing
           // but not worth losing the new teacher over.
         }
-        toast({ title: "Application accepted", description: `${input.full_name} is now onboarding.` });
+        toast({ title: "Application accepted", description: `${input.full_name} is now onboarding. ${mailNote}` });
         setAcceptSource(null);
         setActiveTab("roster");
       } else {
-        toast({ title: "Teacher added", description: `${input.full_name} is now onboarding.` });
+        toast({ title: "Teacher added", description: `${input.full_name} is now onboarding. ${mailNote}` });
       }
       setAddOpen(false);
       setSelectedId(res.id);
@@ -298,6 +341,34 @@ export default function TeacherOnboardingManager() {
   function handleAcceptApplication(app: TeacherApplication) {
     setAcceptSource(app);
     setAddOpen(true);
+  }
+
+  async function copyLink(t: TeacherWithOnboarding) {
+    const link = `https://kloversegy.com/teach-with-us/my/${t.onboarding_token}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast({ title: "Link copied", description: "Private to this teacher." });
+    } catch {
+      toast({ title: "Copy it by hand", description: link });
+    }
+  }
+
+  async function resendLink(t: TeacherWithOnboarding) {
+    setSendingLink(true);
+    const ok = await sendTeacherWelcome(t.id);
+    setSendingLink(false);
+    toast(ok
+      ? { title: "Link emailed", description: t.email }
+      : { title: "The email did not go out", description: "Copy the link and send it yourself.", variant: "destructive" });
+  }
+
+  async function startTeaching(t: TeacherWithOnboarding) {
+    try {
+      await updateTeacher.mutateAsync({ id: t.id, full_name: t.full_name, email: t.email, phone: t.phone, notes: t.notes, track: t.track, status: "active" });
+      toast({ title: `${t.full_name} is now teaching` });
+    } catch (e: any) {
+      toast({ title: "Couldn't save", description: friendlyError(e), variant: "destructive" });
+    }
   }
 
   async function handleRejectApplication(app: TeacherApplication) {
@@ -357,23 +428,20 @@ export default function TeacherOnboardingManager() {
     await handleToggle(teacherId, stepId, courseKey, next);
     if (!next) return;
     if (currentCourseProgress.status !== "not_started" && currentCourseProgress.status !== "in_progress") return;
-    const willAllBeDone = perCourseSteps.every((s) => {
-      if (s.id === stepId) return true;
-      return currentCourseSteps.find((p) => p.step_id === s.id)?.is_done ?? false;
-    });
+    const willAllBeDone = currentCourseSteps.every((p) => p.step_id === stepId || p.is_done);
     if (!willAllBeDone) return;
     try {
       await updateCourseStatus.mutateAsync({ teacherId, courseLevelKey: courseKey, status: "ready" });
-      toast({ title: "Checklist complete", description: `${getLevelShortLabel(courseKey)} marked ready to teach.` });
+      toast({ title: "Checklist complete", description: `${teachableLabel(courseKey)} marked ready to teach.` });
     } catch {
       /* non-critical convenience bump — the checklist itself already saved */
     }
   }
 
-  async function handleAddCourse(teacherId: string) {
+  async function handleAddCourse(teacher: TeacherWithOnboarding) {
     if (!addCourseKey) return;
     try {
-      await assignCourse.mutateAsync({ teacherId, courseLevelKey: addCourseKey });
+      await assignCourse.mutateAsync({ teacher, courseLevelKey: addCourseKey });
       setAddCourseKey("");
     } catch (e: any) {
       toast({ title: "Couldn't add course", description: friendlyError(e), variant: "destructive" });
@@ -525,6 +593,35 @@ export default function TeacherOnboardingManager() {
               <CardContent className="space-y-4">
                 {selected.notes && <p className="text-xs text-muted-foreground border-l-2 border-border pl-2">{selected.notes}</p>}
 
+                {selected.status === "onboarding" && overallProgress(selected).pct === 100 && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-charcoal bg-klovers-yellow p-3 text-sm font-medium text-charcoal">
+                    Every step is done.
+                    <Button size="sm" variant="outline" disabled={updateTeacher.isPending} onClick={() => startTeaching(selected)}>Mark as teaching</Button>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button size="sm" variant="outline" onClick={() => copyLink(selected)}><Link2 /> Copy their link</Button>
+                  <Button size="sm" variant="outline" disabled={sendingLink} onClick={() => resendLink(selected)}>
+                    {sendingLink ? <Loader2 className="animate-spin" /> : <Send />} Email their link
+                  </Button>
+                  <span className="text-xs text-muted-foreground">
+                    {selected.welcome_sent_at ? `Emailed ${new Date(selected.welcome_sent_at).toLocaleDateString("en-GB")}` : "Not emailed yet"}
+                  </span>
+                </div>
+
+                {(selected.photo_url || selected.bio || countSlots(selected.availability) > 0) && (
+                  <div className="flex items-start gap-3 rounded-lg border p-3">
+                    {selected.photo_url && <img src={selected.photo_url} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />}
+                    <div className="space-y-1 text-sm">
+                      {selected.bio && <p>{selected.bio}</p>}
+                      {countSlots(selected.availability) > 0 && (
+                        <p className="text-xs text-muted-foreground">Free: {availabilityText(selected.availability, selected.timezone)}</p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {/* General steps — once per teacher, not tied to a course */}
                 {generalSteps.length > 0 && (
                   <div className="space-y-1.5">
@@ -555,14 +652,14 @@ export default function TeacherOnboardingManager() {
                     <span className="text-xs uppercase tracking-wide text-muted-foreground">Courses</span>
                     {(() => {
                       const assigned = new Set(selected.courseProgress.map((c) => c.course_level_key));
-                      const available = LEVELS.filter((l) => !assigned.has(l.key));
+                      const available = TEACHABLE_LEVELS.filter((l) => !assigned.has(l.key));
                       if (available.length === 0) return null;
                       return (
                         <div className="flex items-center gap-1.5">
                           <Select value={addCourseKey} onValueChange={setAddCourseKey}>
                             <SelectTrigger className="h-7 text-xs w-36"><SelectValue placeholder="Add a course…" /></SelectTrigger>
                             <SelectContent>
-                              {available.map((l) => <SelectItem key={l.key} value={l.key}>{l.shortLabel}</SelectItem>)}
+                              {available.map((l) => <SelectItem key={l.key} value={l.key}>{teachableLabel(l.key)}</SelectItem>)}
                             </SelectContent>
                           </Select>
                           <Button
@@ -570,7 +667,7 @@ export default function TeacherOnboardingManager() {
                             variant="outline"
                             className="h-7 px-2"
                             disabled={!addCourseKey || assignCourse.isPending}
-                            onClick={() => handleAddCourse(selected.id)}
+                            onClick={() => handleAddCourse(selected)}
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </Button>
@@ -584,17 +681,17 @@ export default function TeacherOnboardingManager() {
                       No courses assigned yet — add one above to start this teacher's onboarding.
                     </p>
                   ) : (
-                    <Accordion type="multiple" className="space-y-1.5" defaultValue={sortByLevelOrder(selected.courseProgress.map((c) => c.course_level_key)).slice(0, 1)}>
-                      {sortByLevelOrder(selected.courseProgress.map((c) => c.course_level_key)).map((courseKey) => {
+                    <Accordion type="multiple" className="space-y-1.5" defaultValue={sortLevels(selected.courseProgress.map((c) => c.course_level_key)).slice(0, 1)}>
+                      {sortLevels(selected.courseProgress.map((c) => c.course_level_key)).map((courseKey) => {
                         const cp = selected.courseProgress.find((c) => c.course_level_key === courseKey)!;
                         const courseStepProgress = selected.stepProgress.filter((p) => p.course_level_key === courseKey);
                         const done = courseStepProgress.filter((p) => p.is_done).length;
-                        const total = perCourseSteps.length;
+                        const total = courseStepProgress.length;
                         return (
                           <AccordionItem key={courseKey} value={courseKey} className="border rounded-lg px-3">
                             <AccordionTrigger className="py-2.5 hover:no-underline">
                               <div className="flex flex-1 items-center justify-between gap-2 pr-2">
-                                <span className="font-medium text-sm">{getLevelShortLabel(courseKey)}</span>
+                                <span className="font-medium text-sm">{teachableLabel(courseKey)}</span>
                                 <div className="flex items-center gap-2">
                                   <Badge variant="outline" className={`text-[11px] ${COURSE_STATUS_BADGE[cp.status]}`}>
                                     {COURSE_PROGRESS_STATUS_LABEL[cp.status]}
@@ -621,7 +718,7 @@ export default function TeacherOnboardingManager() {
                                 </Select>
                               </div>
                               <div className="space-y-1">
-                                {perCourseSteps.map((step) => {
+                                {perCourseSteps.filter((s) => courseStepProgress.some((p) => p.step_id === s.id)).map((step) => {
                                   const progress = courseStepProgress.find((p) => p.step_id === step.id);
                                   return (
                                     <StepCheckbox
@@ -719,13 +816,28 @@ export default function TeacherOnboardingManager() {
                   </div>
                   {app.course_levels.length > 0 && (
                     <div className="flex flex-wrap gap-1">
-                      {sortByLevelOrder(app.course_levels).map((k) => (
-                        <Badge key={k} variant="outline" className="text-[11px]">{getLevelShortLabel(k)}</Badge>
+                      {sortLevels(app.course_levels).map((k) => (
+                        <Badge key={k} variant="outline" className="text-[11px]">{teachableLabel(k)}</Badge>
                       ))}
                     </div>
                   )}
                   {app.years_experience && (
-                    <p className="text-xs text-muted-foreground">Experience: {app.years_experience}</p>
+                    <p className="text-xs text-muted-foreground">Experience: {EXPERIENCE_LABEL[app.years_experience] ?? app.years_experience}</p>
+                  )}
+                  {(app.class_types?.length > 0 || app.teaches_in?.length > 0 || app.certificate) && (
+                    <p className="text-xs text-muted-foreground">
+                      {[
+                        app.class_types.length > 0 && `Classes: ${app.class_types.join(", ")}`,
+                        app.teaches_in.length > 0 && `Explains in: ${app.teaches_in.join(", ")}`,
+                        app.certificate && `Certificate: ${app.certificate}`,
+                      ].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
+                  {countSlots(app.availability) > 0 && (
+                    <p className="text-xs text-muted-foreground">Free: {availabilityText(app.availability, app.timezone)}</p>
+                  )}
+                  {app.intro_link && /^https?:\/\//.test(app.intro_link) && (
+                    <a href={app.intro_link} target="_blank" rel="noopener noreferrer nofollow" className="inline-block text-xs underline">Video or profile</a>
                   )}
                   {app.message && <p className="text-xs text-muted-foreground border-l-2 border-border pl-2">{app.message}</p>}
                 </CardContent>
@@ -735,7 +847,9 @@ export default function TeacherOnboardingManager() {
         </TabsContent>
       </Tabs>
 
+      {/* Keyed: the dialog copies its draft when it mounts, so each opening starts from the right person. */}
       <TeacherDialog
+        key={`add-${acceptSource?.id ?? "blank"}-${addOpen}`}
         open={addOpen}
         onOpenChange={(o) => { setAddOpen(o); if (!o) setAcceptSource(null); }}
         draft={
@@ -746,7 +860,8 @@ export default function TeacherOnboardingManager() {
                 phone: acceptSource.phone ?? "",
                 status: "onboarding",
                 notes: "",
-                courseKeys: acceptSource.course_levels.length > 0 ? acceptSource.course_levels : ALL_COURSE_KEYS,
+                track: trackFor(acceptSource.years_experience),
+                courseKeys: acceptSource.course_levels,
               }
             : EMPTY_DRAFT
         }
@@ -756,9 +871,10 @@ export default function TeacherOnboardingManager() {
       />
       {selected && (
         <TeacherDialog
+          key={`edit-${selected.id}-${editOpen}`}
           open={editOpen}
           onOpenChange={setEditOpen}
-          draft={{ full_name: selected.full_name, email: selected.email, phone: selected.phone ?? "", status: selected.status, notes: selected.notes ?? "" }}
+          draft={{ full_name: selected.full_name, email: selected.email, phone: selected.phone ?? "", status: selected.status, notes: selected.notes ?? "", track: selected.track }}
           saving={updateTeacher.isPending}
           isEdit
           onSave={handleUpdate}

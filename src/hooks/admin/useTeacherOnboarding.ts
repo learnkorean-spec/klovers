@@ -11,7 +11,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { LEVEL_KEYS } from "@/constants/levels";
+import { languagesOfLevels, type Availability, type TeacherTrack } from "@/lib/teacherCourses";
 import {
   GENERAL_SCOPE_KEY,
   type CourseProgressStatus,
@@ -27,9 +27,6 @@ const KEYS = {
   teachers: ["admin", "teacher-onboarding", "teachers"] as const,
   steps: ["admin", "teacher-onboarding", "steps"] as const,
 };
-
-/** Every course level a newly-added teacher is, by default, onboarded toward. */
-export const ALL_COURSE_KEYS: string[] = [...LEVEL_KEYS];
 
 function invalidateTeachers(qc: ReturnType<typeof useQueryClient>) {
   qc.invalidateQueries({ queryKey: KEYS.teachers });
@@ -50,7 +47,7 @@ export function useOnboardingSteps() {
         .eq("is_active", true)
         .order("sort_order");
       if (error) throw error;
-      return (data ?? []) as OnboardingStep[];
+      return (data ?? []) as unknown as OnboardingStep[];
     },
     staleTime: 5 * 60 * 1000,
   });
@@ -83,7 +80,7 @@ export function useTeachers() {
         stepsByTeacher.set(s.teacher_id, list);
       }
 
-      return ((teachers ?? []) as Teacher[]).map((t) => ({
+      return ((teachers ?? []) as unknown as Teacher[]).map((t) => ({
         ...t,
         courseProgress: courseByTeacher.get(t.id) ?? [],
         stepProgress: stepsByTeacher.get(t.id) ?? [],
@@ -106,15 +103,16 @@ export function useTeachers() {
  * This is what both "create a teacher" (all courses) and "assign one more
  * course to an existing teacher" (iteration 4's edge case) share.
  */
-async function ensureOnboardingRows(teacherId: string, courseKeys: string[]) {
-  const { data: steps, error: stepsErr } = await supabase
+async function ensureOnboardingRows(teacherId: string, courseKeys: string[], track: TeacherTrack) {
+  const { data, error: stepsErr } = await supabase
     .from("teacher_onboarding_steps")
-    .select("id, scope")
+    .select("*")
     .eq("is_active", true);
   if (stepsErr) throw stepsErr;
+  const steps = ((data ?? []) as unknown as OnboardingStep[]).filter((s) => s.tracks.includes(track));
 
-  const generalStepIds = (steps ?? []).filter((s) => s.scope === "general").map((s) => s.id);
-  const perCourseStepIds = (steps ?? []).filter((s) => s.scope === "per_course").map((s) => s.id);
+  const generalStepIds = steps.filter((s) => s.scope === "general").map((s) => s.id);
+  const perCourseStepIds = steps.filter((s) => s.scope === "per_course").map((s) => s.id);
 
   const rows: { teacher_id: string; step_id: string; course_level_key: string }[] = [];
   for (const stepId of generalStepIds) {
@@ -156,21 +154,57 @@ export interface TeacherInput {
   phone?: string | null;
   status: TeacherStatus;
   notes?: string | null;
+  track: TeacherTrack;
+  /** Carried over from an accepted application. */
+  languages?: string[];
+  timezone?: string | null;
+  availability?: Availability;
+  ui_language?: string;
+  onboarding_token?: string;
 }
 
-/** Creates a teacher and, by default, starts onboarding for every course the platform offers. */
+/** After a path change: drop the steps it no longer has (unless done), add the ones it now needs. */
+async function syncTrack(teacherId: string, track: TeacherTrack) {
+  const [steps, courses] = await Promise.all([
+    supabase.from("teacher_onboarding_steps").select("*").eq("is_active", true),
+    supabase.from("teacher_course_progress").select("course_level_key").eq("teacher_id", teacherId),
+  ]);
+  if (steps.error) throw steps.error;
+  if (courses.error) throw courses.error;
+  // No checklist yet (someone already teaching): a path change must not start one.
+  const { count, error: cErr } = await supabase.from("teacher_onboarding_progress")
+    .select("id", { count: "exact", head: true }).eq("teacher_id", teacherId);
+  if (cErr) throw cErr;
+  if (!count) return;
+  const dropped = ((steps.data ?? []) as unknown as OnboardingStep[]).filter((s) => !s.tracks.includes(track)).map((s) => s.id);
+  if (dropped.length) {
+    const { error } = await supabase.from("teacher_onboarding_progress").delete()
+      .eq("teacher_id", teacherId).eq("is_done", false).in("step_id", dropped);
+    if (error) throw error;
+  }
+  await ensureOnboardingRows(teacherId, (courses.data ?? []).map((c) => c.course_level_key), track);
+}
+
+/** Emails the teacher the link to their own page. Returns false if the email did not go out. */
+export async function sendTeacherWelcome(teacherId: string): Promise<boolean> {
+  const { data, error } = await supabase.functions.invoke("teacher-onboarding", { body: { action: "welcome", teacher_id: teacherId } });
+  if (error) console.error("teacher welcome email failed:", error);
+  return !error && data?.sent === true;
+}
+
+/** Creates a teacher and starts their checklist for the chosen courses. */
 export function useCreateTeacher() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ input, courseKeys = ALL_COURSE_KEYS }: { input: TeacherInput; courseKeys?: string[] }) => {
+    mutationFn: async ({ input, courseKeys }: { input: TeacherInput; courseKeys: string[] }) => {
       const { data, error } = await supabase
         .from("teachers")
-        .insert({ ...input, full_name: input.full_name.trim(), email: input.email.trim().toLowerCase() })
+        .insert({ ...input, languages: languagesOfLevels(courseKeys), full_name: input.full_name.trim(), email: input.email.trim().toLowerCase() } as any)
         .select("id")
         .single();
       if (error) throw error;
       await ensureCourseProgressRows(data.id, courseKeys);
-      await ensureOnboardingRows(data.id, courseKeys);
+      await ensureOnboardingRows(data.id, courseKeys, input.track);
       return data;
     },
     onSuccess: () => invalidateTeachers(qc),
@@ -183,9 +217,10 @@ export function useUpdateTeacher() {
     mutationFn: async ({ id, ...input }: TeacherInput & { id: string }) => {
       const { error } = await supabase
         .from("teachers")
-        .update({ ...input, full_name: input.full_name.trim(), email: input.email.trim().toLowerCase() })
+        .update({ ...input, full_name: input.full_name.trim(), email: input.email.trim().toLowerCase() } as any)
         .eq("id", id);
       if (error) throw error;
+      await syncTrack(id, input.track);
     },
     onSuccess: () => invalidateTeachers(qc),
   });
@@ -212,9 +247,14 @@ export function useDeleteTeacher() {
 export function useAssignCourse() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ teacherId, courseLevelKey }: { teacherId: string; courseLevelKey: string }) => {
-      await ensureCourseProgressRows(teacherId, [courseLevelKey]);
-      await ensureOnboardingRows(teacherId, [courseLevelKey]);
+    mutationFn: async ({ teacher, courseLevelKey }: { teacher: Teacher; courseLevelKey: string }) => {
+      await ensureCourseProgressRows(teacher.id, [courseLevelKey]);
+      await ensureOnboardingRows(teacher.id, [courseLevelKey], teacher.track);
+      const [language] = languagesOfLevels([courseLevelKey]);
+      if (teacher.languages.includes(language)) return;
+      const { error } = await supabase.from("teachers")
+        .update({ languages: [...teacher.languages, language] } as any).eq("id", teacher.id);
+      if (error) throw error;
     },
     onSuccess: () => invalidateTeachers(qc),
   });
