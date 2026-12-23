@@ -150,6 +150,7 @@ export const WORLD_COPY = {
     entryLine: "Walk the hanok courtyard where the two friends found the clover egg, then step through the gate into Hangul Village.",
     entryCta: "Enter KLOVERS World",
     entryNote: "Works on phones and computers.",
+    options: "Options",
     avatarLabel: "Walk as",
     /** First person ("eyes") or over the shoulder ("behind"). */
     view: { label: "View", eyes: "Eyes", behind: "Behind", eyesLong: "Through the character's eyes", behindLong: "From behind the character" },
@@ -756,6 +757,7 @@ export const WORLD_COPY = {
     entryLine: "جولة في فناء الهانوك حيث وجد الصديقان بيضة البرسيم، ثم عبور البوابة إلى قرية الهانغول.",
     entryCta: "دخول عالم كلوفرز",
     entryNote: "يعمل على الجوال والحاسوب.",
+    options: "الخيارات",
     avatarLabel: "الشخصية",
     view: { label: "المنظور", eyes: "عين الشخصية", behind: "من الخلف", eyesLong: "بعين الشخصية", behindLong: "من خلف الشخصية" },
     rooms: {

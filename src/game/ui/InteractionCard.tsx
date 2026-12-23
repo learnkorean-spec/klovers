@@ -4,6 +4,7 @@ import { SHOP_ITEMS, SHOP_PRICES, wonInKorean, type QuizId, type ShopId } from "
 import { playClip, playClips, shopClip, stopVoice } from "../systems/voice";
 import { canListen, listenFor, type SayResult } from "../systems/sayIt";
 import { speak, speakFor } from "../systems/reactions";
+import { RUSH_UI } from "../config/rush";
 import { MEMORY_ORDER, memory as memoryText, type MemoryId } from "../config/memories";
 import { useSpeech } from "@/hooks/useSpeech";
 import type { NoticeKey } from "../config/rooms";
@@ -52,6 +53,8 @@ interface Props {
   onChatDone?: () => void;
   /** Egg: its real stage (0 dormant, 1 cracked, 2 glowing). */
   eggStage?: 0 | 1 | 2 | 3;
+  /** Market stalls: a minute of serving customers (config/rush.ts). */
+  onRush?: () => void;
   /** Memory: which of Cluby's memories has returned, and its place in the order they came. */
   memory?: MemoryId;
   memoryNumber?: number;
@@ -61,7 +64,7 @@ interface Props {
 
 
 /** Small drawings of the shop's three things, matching the 3D ones. */
-function ShopIcon({ ko, size = 44 }: { ko: string; size?: number }) {
+export function ShopIcon({ ko, size = 44 }: { ko: string; size?: number }) {
   const common = { width: size, height: size, viewBox: "0 0 44 44", "aria-hidden": true } as const;
   if (ko === "사과")
     return (
@@ -188,6 +191,7 @@ export default function InteractionCard({
   memory: memoryId,
   memoryNumber = 1,
   memoryAgain = false,
+  onRush,
 }: Props) {
   const copy = WORLD_COPY[lang];
   const first = useRef<HTMLButtonElement>(null);
@@ -357,6 +361,11 @@ export default function InteractionCard({
           <Hear label={hearLabel} onPlay={() => (item ? say(shopClip.howMany(cafe), c.howMany.ko) : say(shopClip.ask(cafe), ask.ko))} />
         </p>
         <p className="-mt-2 text-sm text-charcoal/70">{item ? c.howMany.gloss : ask.gloss}</p>
+        {!item && !cafe && onRush && (
+          <button type="button" onClick={onRush} className={`${btn} order-last border-2 border-charcoal text-charcoal outline-charcoal`}>
+            {RUSH_UI[lang].title}
+          </button>
+        )}
         {!item ? (
           <div className="grid w-full grid-cols-3 gap-2" role="group" aria-label={c.line}>
             {list.map((k, i) => (

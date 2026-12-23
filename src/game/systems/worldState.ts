@@ -42,13 +42,17 @@ export interface WorldState {
   missionsDone: string[];
   /** Cluby's memories that have returned (config/memories.ts), in the order they came. */
   memories: string[];
+  /** The gathering at the end of the road has been held (config/gathering.ts). */
+  gathered: boolean;
+  /** Best score in the market rush (config/rush.ts). */
+  rushBest: number;
   bestTimes: Record<string, number>;
   /** The mission being played, and the steps used so far in it. */
   mission: { id: string; done: string[] } | null;
 }
 
 const KEY = "klovers-world-state";
-const EMPTY: WorldState = { hatchSeen: false, greeted: [], breadSign: false, tutorialDone: false, welcomed: false, tourSeen: [], tourDone: false, met: [], objectivesDone: [], discovered: [], lastRoom: null, words: [], letters: [], missionsDone: [], memories: [], bestTimes: {}, mission: null };
+const EMPTY: WorldState = { hatchSeen: false, greeted: [], breadSign: false, tutorialDone: false, welcomed: false, tourSeen: [], tourDone: false, met: [], objectivesDone: [], discovered: [], lastRoom: null, words: [], letters: [], missionsDone: [], memories: [], gathered: false, rushBest: 0, bestTimes: {}, mission: null };
 
 function strings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
@@ -81,6 +85,8 @@ export function loadWorldState(): WorldState {
       letters: strings(v.letters),
       missionsDone: strings(v.missionsDone),
       memories: strings(v.memories),
+      gathered: v.gathered === true,
+      rushBest: typeof v.rushBest === "number" && v.rushBest > 0 ? v.rushBest : 0,
       bestTimes: times(v.bestTimes),
       mission: v.mission && typeof v.mission === "object" && typeof (v.mission as { id?: unknown }).id === "string"
         ? { id: (v.mission as { id: string }).id, done: strings((v.mission as { done?: unknown }).done) }

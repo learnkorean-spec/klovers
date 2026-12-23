@@ -18,10 +18,13 @@ import DialogueBubble, { type Bubble } from "@/game/ui/DialogueBubble";
 import WorldHud, { type Speech } from "@/game/ui/WorldHud";
 import { ControlsCard, DiscoveryToast, FoundToast, HelpButton, LettersChip, ObjectiveChip, WayHint, WelcomeCard, type TutorialStep, type WorldView } from "@/game/ui/Onboarding";
 import { cheer } from "@/game/systems/reactions";
+import { GATHER_SPOT, gatheringReady, mayBegin, turnSpot } from "@/game/config/gathering";
+import RushCard from "@/game/ui/RushCard";
+import GatheringCard from "@/game/ui/GatheringCard";
 import { MISSIONS, missionTarget, type MissionId } from "@/game/config/missions";
 import GardenReview from "@/game/ui/GardenReview";
 import { useGarden } from "@/game/systems/useGarden";
-import { FullMap, MiniMap, MissionChip, MissionsButton, MissionsCard, NextChip, type Pose } from "@/game/ui/MapAndMissions";
+import { FullMap, MiniMap, MissionChip, MissionsButton, MissionsCard, GatherChip, NextChip, type Pose } from "@/game/ui/MapAndMissions";
 import { watercolorMode } from "@/game/systems/styleMode";
 import { currentObjective, type ObjectiveId } from "@/game/config/objectives";
 import type { DiscoveryKey } from "@/game/config/discoveries";
@@ -45,17 +48,8 @@ function readView(): WorldView {
 
 /** Each place's number on its arrival card (the order a learner meets them). */
 /** A room's number on the road (the full map); Klovers House stands beside it, unnumbered. */
-const ROOM_NUMBER: Partial<Record<RoomId, number>> = {
-  courtyard: 1,
-  "hangul-village": 2,
-  "vocabulary-market": 3,
-  hub: 4,
-  "conversation-cafe": 5,
-  "culture-street": 6,
-  "seoul-journey": 7,
-  "seoul-market": 8,
-  "seoul-namsan": 9,
-};
+/** A place's number is its chapter's (the Hub is a crossroads, not a chapter). */
+const ROOM_NUMBER: Partial<Record<RoomId, number>> = Object.fromEntries(CHAPTERS.map((c, i) => [c.room, i + 1]));
 
 
 /** Where each Klovers House board leads on the site. */
@@ -353,6 +347,22 @@ const WorldPage = () => {
   }, [activeMission, stepsLeft]);
   /** Nothing asked of the learner now: what to do next (null: nothing left here). */
   const nextUp = useMemo(() => (activeMission ? null : nextMission(saved.missionsDone, currentRoom, isOpenRoom)), [activeMission, saved.missionsDone, currentRoom, isOpenRoom]);
+  /** The end of the road (config/gathering.ts): ready, and not held yet. */
+  const gathering = useMemo(
+    () => gatheringReady({ clubyHere: clubyAwake && saved.hatchSeen, done: saved.missionsDone, isOpen: isOpenRoom }),
+    [clubyAwake, saved.hatchSeen, saved.missionsDone, isOpenRoom],
+  );
+  const toGather = gathering && !saved.gathered && !activeMission;
+  const [gatherOpen, setGatherOpen] = useState(false);
+  const [rushOpen, setRushOpen] = useState(false);
+  const rushed = useCallback((score: number) => {
+    if (score > savedRef.current.rushBest) patch({ rushBest: score });
+  }, [patch]);
+  const rush = () => {
+    setCard(null);
+    setMissionsOpen(false);
+    setRushOpen(true);
+  };
   const [marker, setMarker] = useState<{ x: number; z: number } | null>(null);
   const remaining = useRef(0);
   /** A card or the map is open: the race clock waits (set where `paused` is known). */
@@ -701,7 +711,7 @@ const WorldPage = () => {
         setMapOpen((v) => !v);
         return;
       }
-      if (mapOpen || missionsOpen) return;
+      if (mapOpen || missionsOpen || gatherOpen || rushOpen) return;
       if (e.code === "KeyE" || e.code === "Enter" || e.code === "NumpadEnter") {
         if (sequence) api.current?.skip();
         else interact();
@@ -709,7 +719,7 @@ const WorldPage = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [interact, sequence, card, mapOpen, missionsOpen]);
+  }, [interact, sequence, card, mapOpen, missionsOpen, gatherOpen, rushOpen]);
 
   useEffect(() => {
     const onLock = () => setLocked(!!document.pointerLockElement);
@@ -738,14 +748,27 @@ const WorldPage = () => {
 
   // Onboarding: welcome once, then the controls taught one at a time.
   const welcoming = ready && !saved.welcomed && !sequence;
-  pausedRef.current = card !== null || welcoming || missionsOpen || mapOpen;
+  pausedRef.current = card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen;
+
+  // Everyone is waiting by the egg: it begins when the learner walks up to them.
+  useEffect(() => {
+    if (!toGather || !mayBegin(saved.memories) || currentRoom !== "courtyard" || !ready || card || bubble || sequence || missionsOpen || mapOpen || gatherOpen) return;
+    const t = window.setInterval(() => {
+      const p = api.current?.pose();
+      if (!p || Math.hypot(p.x - GATHER_SPOT.x, p.z - GATHER_SPOT.z) > 1.3) return;
+      if (document.pointerLockElement) document.exitPointerLock();
+      api.current?.faceAt({ x: 0, z: 0 });
+      setGatherOpen(true);
+    }, 300);
+    return () => window.clearInterval(t);
+  }, [toGather, saved.memories, currentRoom, ready, card, bubble, sequence, missionsOpen, mapOpen, gatherOpen]);
 
   // One of Cluby's memories returns, in its own place: only once he has
   // hatched (real progress), the learner stands in a chapter's place (open
   // by their real level) and has finished that chapter. A quiet moment after
   // everything else on screen has been put away.
   useEffect(() => {
-    if (!ready || card || bubble || sequence || welcoming || missionsOpen || mapOpen) return;
+    if (!ready || card || bubble || sequence || welcoming || missionsOpen || mapOpen || rushOpen) return;
     const ch = CHAPTERS.find((c) => c.room === currentRoom);
     if (!ch) return;
     const id = memoryDue(ch.id, { clubyHere: clubyAwake && saved.hatchSeen, chapterDone: chapterDone(ch, saved.missionsDone), remembered: saved.memories });
@@ -762,7 +785,7 @@ const WorldPage = () => {
       window.clearTimeout(notice);
       window.clearTimeout(t);
     };
-  }, [ready, card, bubble, sequence, welcoming, missionsOpen, mapOpen, currentRoom, clubyAwake, saved.hatchSeen, saved.missionsDone, saved.memories, patch]);
+  }, [ready, card, bubble, sequence, welcoming, missionsOpen, mapOpen, rushOpen, currentRoom, clubyAwake, saved.hatchSeen, saved.missionsDone, saved.memories, patch]);
   const tutorialStep: TutorialStep = saved.tutorialDone ? "done" : !moved ? "move" : !looked ? "look" : "done";
   useEffect(() => {
     if (tutorialStep === "done" && !saved.tutorialDone && saved.welcomed) patch({ tutorialDone: true });
@@ -861,7 +884,8 @@ const WorldPage = () => {
                 onFocus={setFocus}
                 onSpeech={setSpeechKey}
                 onSequence={setSequence}
-                paused={card !== null || welcoming || missionsOpen || mapOpen}
+                gathering={gathering}
+                paused={card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen}
                 objective={objective}
                 progress={progress}
                 onDiscover={discover}
@@ -870,7 +894,7 @@ const WorldPage = () => {
                 onArrive={arrived}
                 view={view}
                 garden={garden.counts}
-                marker={marker ?? tourMarker}
+                marker={marker ?? (toGather && !gatherOpen && currentRoom === "courtyard" ? GATHER_SPOT : tourMarker)}
                 lang={lang}
                 onTourSeen={tourSeen}
                 shopChosen={shopChosen}
@@ -888,7 +912,7 @@ const WorldPage = () => {
             {/* Guidance: a small sign over each thing nearby — tap (or click)
                 to walk there and use it. The one already in reach has the
                 round button instead. */}
-            {ready && !card && !bubble && !sequence && !welcoming && !reading && (
+            {ready && !card && !bubble && !sequence && !welcoming && !reading && !gatherOpen && !rushOpen && (
               <div
                 className="pointer-events-none absolute inset-0 z-[6] overflow-hidden"
                 dir="ltr"
@@ -957,6 +981,8 @@ const WorldPage = () => {
                 prompt={card ? null : promptLabel}
                 onInteract={interact}
                 showMoveHint={(saved.welcomed && tutorialStep === "move") || nudge}
+                fold={isTouch && saved.tutorialDone}
+                help={!showControls && <HelpButton lang={lang} onClick={() => setHelpOpen(true)} />}
                 side={
                   saved.welcomed && !welcoming ? (
                     // On a short screen a word or a person's line takes the side
@@ -973,6 +999,8 @@ const WorldPage = () => {
                           timeLeft={timeLeft}
                           onOpen={() => setMissionsOpen(true)}
                         />
+                      ) : toGather ? (
+                        <GatherChip lang={lang} here={currentRoom === "courtyard"} onGo={() => api.current?.enter("courtyard", "fromVillage")} />
                       ) : !objective && !justDone ? (
                         <NextChip
                           lang={lang}
@@ -990,7 +1018,7 @@ const WorldPage = () => {
                       <div className="flex flex-wrap items-center gap-2">
                         <MissionsButton lang={lang} onClick={() => setMissionsOpen(true)} />
                         {currentRoom === "hangul-village" && <LettersChip lang={lang} letters={VILLAGE_LETTERS} found={saved.letters} />}
-                        {!showControls && <HelpButton lang={lang} onClick={() => setHelpOpen(true)} />}
+                        {!showControls && !(isTouch && saved.tutorialDone) && <HelpButton lang={lang} onClick={() => setHelpOpen(true)} />}
                       </div>
                     </div>
                   ) : null
@@ -1055,6 +1083,8 @@ const WorldPage = () => {
                 best={saved.bestTimes}
                 remembered={saved.memories}
                 met={saved.met}
+                rushBest={saved.rushBest}
+                onRush={rush}
                 clubyHere={clubyAwake && saved.hatchSeen}
                 onStart={startMission}
                 onStop={() => {
@@ -1084,6 +1114,27 @@ const WorldPage = () => {
                   setCard(null);
                   garden.refresh();
                 }}
+              />
+            )}
+            {rushOpen && <RushCard lang={lang} best={saved.rushBest} onScore={rushed} onRight={() => currentRoom === "vocabulary-market" && api.current?.celebrate()} onClose={() => setRushOpen(false)} />}
+            {gatherOpen && (
+              <GatheringCard
+                lang={lang}
+                avatar={avatar}
+                words={saved.words.length + saved.letters.length}
+                people={chatsMet(saved.met) + ["friend", "minsu"].filter((w) => saved.met.includes(w)).length}
+                memories={saved.memories.length}
+                onTurn={(t) => api.current?.faceAt(t ? turnSpot(t) : { x: 1.2, z: -1.6 })}
+                onRight={(t) => {
+                  if (t.who !== "friend") cheer(t.who, 2200);
+                  api.current?.celebrate();
+                }}
+                onEnd={() => patch({ gathered: true })}
+                onClose={() => {
+                  setGatherOpen(false);
+                  api.current?.faceAt(null);
+                }}
+                onLearn={() => navigate("/dashboard")}
               />
             )}
             {card && card.kind !== "review" && (
@@ -1116,6 +1167,7 @@ const WorldPage = () => {
                 }}
                 shop={card.shop}
                 shopPick={card.shopPick}
+                onRush={rush}
                 onShopPick={pickShop}
                 onShopPaid={() => {
                   if (card.at) markStep(card.at);

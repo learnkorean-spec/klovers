@@ -8,7 +8,7 @@ SUF=os.environ.get('SUF','.m')
 HANDS=[i for i,j in enumerate(JOINTS) if 'Hand' in j]; ARMS=LR('Arm','ForeArm'); LEGS=LR('UpLeg','Leg','Foot','ToeBase')
 FITS=dict(
  knit=dict(src='Male_Adult_02'),tweed=dict(src='Male_Adult_03'),vest=dict(src='Male_Adult_05'),jacket=dict(src='Male_Adult_07'),shirt=dict(src='Male_Adult_08',skin='a'),track=dict(src='Male_Adult_10'),argyle=dict(src='Male_Adult_13'),linen=dict(src='Male_Adult_14'),hoodie=dict(src='Male_Adult_20'),suit=dict(src='Business_Male_02'),white=dict(src='Business_Male_06'),work=dict(src='Gardener_Male_01'),denim=dict(src='Wood_Male_01'),
- skirt=dict(src='Female_Adult_02',skin='l',jewel=1),blazer=dict(src='Female_Adult_05',skin='l'),cardi=dict(src='Female_Adult_09',skin='lc',jewel=1),dress=dict(src='Female_Adult_11',skin='lc',one=1),wrap=dict(src='Female_Adult_14',under=1),blouse=dict(src='Female_Adult_15',skin='l'),pants=dict(src='Business_Female_01',skin='l'),winter=dict(src='Business_Female_02'),office=dict(src='Business_Female_03',skin='l'),cook=dict(src='Chef_Female_01',one=1),pink=dict(src='Female_Adult_01',skin='alc'),
+ skirt=dict(src='Female_Adult_02',skin='l',jewel=1),blazer=dict(src='Female_Adult_05',skin='l'),cardi=dict(src='Female_Adult_09',skin='lc',jewel=1),dress=dict(src='Female_Adult_11',skin='lcb',one=1),wrap=dict(src='Female_Adult_14',under=1),blouse=dict(src='Female_Adult_15',skin='lb'),pants=dict(src='Business_Female_01',skin='l'),winter=dict(src='Business_Female_02'),office=dict(src='Business_Female_03',skin='lb',bareLum=.17),cook=dict(src='Chef_Female_01',one=1),pink=dict(src='Female_Adult_01',skin='alc'),
 )
 DROP=None; MORE=None
 def classify(a,bt,m,one,hem):
@@ -21,7 +21,7 @@ def classify(a,bt,m,one,hem):
         k=cc==c; my=np.average(y[k]); top=y[k].max(); leg=Dm[k][:,LEGS].sum(1).mean()
         reg[k]=255 if top<(22 if m else 20) and my<16 else (TOP if one or my>hem*(1 if m else .985) or leg<.12 else LOW)
     return P,U,Dm,hand,reg
-def fit(id,src,skin='',one=0,W=1536,hem=96,jewel=0,under=0,NS=1024,qual=80):
+def fit(id,src,skin='',one=0,W=1536,hem=96,jewel=0,under=0,NS=1024,qual=80,bareLum=.09):
     a=triinfo(load(src)); m=male(src); dom=a.D[:,bone('Neck','Head','LeftEye','RightEye')].sum(1).reshape(-1,3).mean(1)
     bt=np.where(~a.head&~a.op)[0]; ex=[]; ht=np.where(a.head)[0]
     P,U,Dm,hand,reg=classify(a,bt,m,one,hem)
@@ -34,6 +34,8 @@ def fit(id,src,skin='',one=0,W=1536,hem=96,jewel=0,under=0,NS=1024,qual=80):
         near=(np.linalg.norm(X/np.maximum(X.sum(-1,keepdims=True),1e-4)-ch,axis=-1)<.085)&(lum>.25*(med@[.2126,.7152,.0722]))&(lum<2.6*(med@[.2126,.7152,.0722]))
         where=hm|((cls[...,2]>.5)&('a' in skin))|((cls[...,3]>.5)&('l' in skin))|((cls[...,4]>.5)&('c' in skin))
         sk=blur((near&where).astype(np.float32),S*.0025); sk=np.where(hm,np.maximum(sk,near*1.),smooth(.45,.7,sk)); sk=blur(sk.astype(np.float32),1.2)
+        if 'b' in skin: # bare legs, in every light and shade of the photograph: evened out as well as brought to the tone
+            bare=((cls[...,3]>.5)&(np.linalg.norm(X/np.maximum(X.sum(-1,keepdims=True),1e-4)-ch,axis=-1)<(.15 if id=='office' else .3))&(lum>bareLum)).astype(np.float32); bare=cv2.morphologyEx(bare,cv2.MORPH_CLOSE,np.ones((max(5,S//64),)*2,np.uint8)); b_=smooth(.4,.65,blur(bare,S*.0015)); lm,_=mblur(X,bare,S*.02); X=X*(1+(np.clip(N/np.maximum(lm,1e-3),.3,4)-1)*b_[...,None]); al=np.where(b_>.5,SKIN,al); sk=sk*(1-b_)
         lg=(cls[...,3]>.5)&(sk>.5); tl=np.where(lg[...,None],N/np.median(X[lg],0),N/med) if lg.sum()>800 else N/med; X=X*(1+(tl-1)*sk[...,None]); al=np.where(sk>.5,SKIN,al)
     # ── the neck this outfit shows, from its own person, brought to the common tone ──
     hp=tex(a,'head_color') or tex(load('Female_Adult_03'),'head_color'); hi=L(a,'head_color',1024); hi=(np.asarray(hp.convert('RGB').resize((1024,1024),Image.LANCZOS),np.float32)/255 if hi is None else hi)[...,:3]; hx=lin(hi)

@@ -116,6 +116,8 @@ export function lipBeat(t: number): number {
 
 /** What a kind of body adds of its own. */
 export interface BodyExtra {
+  /** Their own pace when standing or talking, and where in the motion they begin (0…1). */
+  manner?: { pace: number; start: number };
   /** Too far away for every frame to matter: posed every other one. */
   rest?: (at: Vector3, camera: Camera) => boolean;
   /** Lips, eyes, lids: after the motion has posed the body (d: seconds since the last frame, t: seconds in all). */
@@ -132,10 +134,11 @@ export function useBodyMotion(root: Group, clips: AnimationClip[], control: Muta
         a.setLoop(LoopOnce, 1);
         a.clampWhenFinished = false;
       } else a.setLoop(LoopRepeat, Infinity);
+      if (extra.manner && (n === "idle" || n === "talk" || n === "look")) a.timeScale = extra.manner.pace;
       acts[n] = a;
     });
     return { mixer: mx, actions: acts };
-  }, [root, clips]);
+  }, [root, clips, extra.manner]);
 
   // Leaving a room frees this person's GPU state. Each clone has skeletons
   // of its own, and every skeleton uploads a bone texture; <primitive> is
@@ -205,6 +208,7 @@ export function useBodyMotion(root: Group, clips: AnimationClip[], control: Muta
     if (!st.once && st.base !== c.clip) {
       const to = actions[c.clip];
       to.reset().setEffectiveWeight(1).fadeIn(st.base ? 0.3 : 0).play();
+      if (extra.manner && ONCE.has(c.clip) === false) to.time = extra.manner.start * to.getClip().duration;
       if (st.base) actions[st.base].fadeOut(0.3);
       st.base = c.clip;
     } else if (st.once) st.base = c.clip;

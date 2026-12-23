@@ -155,8 +155,8 @@ export const NPCS: NpcPlacement[] = [
 
   // KLOVERS Hub: friends chatting at the pillar, two on a bench, someone
   // crossing the square, someone at the notice board.
-  { id: "h-talk-1", room: "hub", cast: "friendA", pose: "drink", x: 2.4, z: 3.3, yaw: face(2.4, 3.3, 3.2, 2.6), phase: 0.5 },
-  { id: "h-talk-2", room: "hub", cast: "friendB", pose: "talk", x: 3.2, z: 2.6, yaw: face(3.2, 2.6, 2.4, 3.3), phase: 1.7 },
+  { id: "h-talk-1", room: "hub", cast: "friendB", pose: "drink", x: 2.4, z: 3.3, yaw: face(2.4, 3.3, 3.2, 2.6), phase: 0.5 },
+  { id: "h-talk-2", room: "hub", cast: "friendA", pose: "talk", x: 3.2, z: 2.6, yaw: face(3.2, 2.6, 2.4, 3.3), phase: 1.7 },
   { id: "h-bench-1", room: "hub", cast: "student1", pose: "sitRead", x: -9.75, z: -0.25, yaw: Math.PI / 2, phase: 0.9 },
   { id: "h-bench-2", room: "hub", cast: "readerA", pose: "sit", x: -9.75, z: 0.8, yaw: Math.PI / 2 - 0.35, phase: 2.4 },
   { id: "h-walker", room: "hub", cast: "shopper", pose: "walk", x: -6, z: -4.6, yaw: Math.PI / 2, path: [[-6, -4.6], [6, -4.6]], phase: 3 },

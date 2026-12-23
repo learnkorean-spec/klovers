@@ -16,6 +16,9 @@
 /** Line ids (supabase/functions/world-voice/lines.ts has the Korean). */
 export type VoiceLine = "minsu" | "adam" | "lina" | "auntie" | "vendor" | "shopkeeper" | "baker" | "hubFriend" | "hubReader" | "shopper" | "cafeA" | "cafeB" | "cook" | "twoHands" | "newYear" | "friendCafe" | "friendCulture" | "friendSeoul" | "attendant" | "owner" | "friendMarket" | "deom" | "grandpa" | "alleyCafe" | "friendNamsan" | "photo" | "nalssi";
 
+/** Who speaks each line: men and boys get a man's voice. */
+export const MALE_SAY: ReadonlySet<string> = new Set<VoiceLine>(["vendor", "shopkeeper", "hubFriend", "cafeA", "twoHands", "attendant", "deom", "grandpa"]);
+
 const BASE = "/assets/world/voice/";
 
 let current: HTMLAudioElement | null = null;

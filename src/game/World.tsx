@@ -9,6 +9,8 @@ import { ALLEY, NAMSAN, CULTURE, findPortal, GARDEN, HUB, MARKET, ROOMS, SEOUL, 
 import { CAMERA, PALETTE, PLAYER, PROPS, ROOM } from "./config/world";
 import ThirdPersonCamera from "./camera/ThirdPersonCamera";
 import { DISCOVERIES, type DiscoveryKey } from "./config/discoveries";
+import { GUESTS } from "./config/gathering";
+import FirstClover from "./environment/FirstClover";
 import { NPCS, FRIEND_SPOT, CAFE_FRIEND, CULTURE_FRIEND, SEOUL_FRIEND, ALLEY_FRIEND, NAMSAN_FRIEND } from "./config/npcs";
 import { objectiveTarget, type ObjectiveId, type ObjectiveProgress } from "./config/objectives";
 import ObjectiveMarker from "./environment/ObjectiveMarker";
@@ -117,6 +119,8 @@ export interface WorldApi {
   goTo: (it: Interactable) => void;
   /** Turn to the person being talked to (in first person, the eyes turn too). */
   faceTo: (it: Interactable) => void;
+  /** The gathering: look at whoever speaks, from beside the learner; null gives the view back. */
+  faceAt: (at: { x: number; z: number } | null) => void;
   /** Read a Klovers tour board: walk to it and frame it close; null lets the camera go. */
   tourTo: (stop: TourStop | null) => void;
   /** Where the learner is and which way the view looks (the minimap). */
@@ -139,6 +143,8 @@ export interface WorldProps {
   eggStage?: 0 | 1 | 2 | 3;
   /** What this browser has already seen in the world. */
   saved: WorldState;
+  /** Every chapter done and every memory back: the people of the road stand in the courtyard. */
+  gathering?: boolean;
   onSave?: (next: WorldState) => void;
   onApi?: (api: WorldApi) => void;
   /** Fade veil on (room change starting) / off (new room is showing). */
@@ -465,6 +471,24 @@ export default function World(props: WorldProps) {
         pitch: Math.min(CAMERA.maxPitch, Math.max(CAMERA.minPitch, CAMERA.startPitch + down / 1.6)),
       };
     };
+    const faceAt = (at: { x: number; z: number } | null) => {
+      const p = player.current;
+      const c = camera.current;
+      if (!at) {
+        c.yawTarget = null;
+        c.pitchTarget = null;
+        return;
+      }
+      const dx = at.x - p.position.x;
+      const dz = at.z - p.position.z;
+      p.yaw = Math.atan2(dx, dz);
+      if (c.pov) c.gaze = { yaw: p.yaw + Math.PI - 0.24, pitch: CAMERA.startPitch + Math.atan2(0.12, Math.hypot(dx, dz)) / 1.6 };
+      else {
+        // Over the shoulder, a little to one side: the speaker stands clear of the learner and of the card.
+        c.yawTarget = p.yaw + Math.PI - 0.42;
+        c.pitchTarget = 0.12;
+      }
+    };
     const tourTo = (stop: TourStop | null) => {
       const c = camera.current;
       const p = player.current;
@@ -491,7 +515,7 @@ export default function World(props: WorldProps) {
       tourFrame.current = { x: at.x, z: at.z, distance: c.distance };
       c.distance = 3.3;
     };
-    cb.current.onApi?.({ hatch, skip: finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, enter: (to, arrive) => travel({ to, arrive }), goTo, faceTo, tourTo, pose });
+    cb.current.onApi?.({ hatch, skip: finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, enter: (to, arrive) => travel({ to, arrive }), goTo, faceTo, faceAt, tourTo, pose });
   }, [hatch, finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, travel]);
 
   // New room mounted: learner at the arrival point, camera behind, Cluby beside.
@@ -666,6 +690,8 @@ export default function World(props: WorldProps) {
       {NPCS.filter((n) => n.room === roomId).map((n) => (
         <Npc key={n.id} n={n} player={player} />
       ))}
+      {roomId === "courtyard" && props.gathering && GUESTS.map((n) => <Npc key={`g-${n.id}`} n={n} player={player} />)}
+      {roomId === "courtyard" && props.gathering && saved.gathered && <FirstClover />}
       {roomId === "courtyard" && <Friend avatar={avatar} x={FRIEND_SPOT.x} z={FRIEND_SPOT.z} yaw={Math.atan2(-FRIEND_SPOT.x, -FRIEND_SPOT.z) + 0.5} player={player} />}
       {/* The other learner leads the café and Culture Street too (canon). */}
       {roomId === "conversation-cafe" && <Friend avatar={avatar} x={CAFE_FRIEND.x} z={CAFE_FRIEND.z} yaw={CAFE_FRIEND.yaw} player={player} />}

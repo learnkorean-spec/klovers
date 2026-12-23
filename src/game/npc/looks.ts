@@ -7,7 +7,7 @@ import type { CastId } from "./cast";
  * colours, put together for each person from their id and never the same
  * twice in the whole world (Re, 15 Nov 2026: "do not repeat people").
  *
- * Faces and outfits are separate files (public/assets/world/people/v2, made
+ * Faces and outfits are separate files (public/assets/world/people/v3, made
  * by scripts/world-people): every man shares one skeleton and every woman
  * another, so any face goes with any outfit of theirs. Each face also carries
  * four "how faces differ" shapes, so two people with the same hair are still

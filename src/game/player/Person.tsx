@@ -3,7 +3,7 @@ import { useLoader } from "@react-three/fiber";
 import { Color, Euler, MeshStandardMaterial, Quaternion, Skeleton, Vector3, type AnimationClip, type Bone, type Group, type Material, type Mesh, type Object3D, type SkinnedMesh } from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
-import type { PersonLook } from "../npc/looks";
+import { hash, type PersonLook } from "../npc/looks";
 import { isTouchFirst } from "../systems/webgl";
 import { closeUp, LIGHT, useWorn } from "./pictures";
 import { clipUrls, CLIPS, extend, inPlace, KEEPS_HEIGHT, lipBeat, named, PEOPLE, useBodyMotion, type BodyControl, type Clip, type LookTarget } from "./bodyMotion";
@@ -14,14 +14,14 @@ import { clipUrls, CLIPS, extend, inPlace, KEEPS_HEIGHT, lipBeat, named, PEOPLE,
  * and wander, they smile a little when the learner comes near, and their lips
  * follow what they say with real mouth shapes.
  *
- * Files: public/assets/world/people/v2, made by scripts/world-people from the
+ * Files: public/assets/world/people/v3, made by scripts/world-people from the
  * Microsoft Rocketbox library (MIT). A head is one mesh, one picture and a
  * few strands (≈3 500 triangles), an outfit one mesh and one picture
  * (≈4 500): a fifth of the bodies before them, and three draws a person
  * instead of seven. Which size of picture is worn when: pictures.ts. These
- * files are cached for a year: a changed one goes in a new folder (v3).
+ * files are cached for a year: a changed one goes in a new folder (v4).
  */
-const BASE = `${PEOPLE}v2/`;
+const BASE = `${PEOPLE}v3/`;
 const nameOf = (look: Pick<PersonLook, "face" | "fit">): [string, string] => [`${BASE}head-${look.face}`, `${BASE}fit-${look.fit}`];
 
 type Shader = Parameters<NonNullable<Material["onBeforeCompile"]>>[0];
@@ -279,6 +279,31 @@ function motionsFor(female: boolean, anims: GLTF[], root: Object3D): AnimationCl
   return clips;
 }
 
+/** The same motion with left and right changed over (these skeletons are mirror images of themselves). */
+const flipped = new WeakMap<AnimationClip[], AnimationClip[]>();
+const FLIPS = new Set<string>(["talk", "idle", "look", "wave"]);
+function mirrored(clips: AnimationClip[]): AnimationClip[] {
+  const hit = flipped.get(clips);
+  if (hit) return hit;
+  const out = clips.map((clip) => {
+    if (!FLIPS.has(clip.name)) return clip;
+    const c = clip.clone();
+    for (const t of c.tracks) {
+      t.name = t.name.replace(/Left|Right/, (s) => (s === "Left" ? "Right" : "Left"));
+      const v = t.values;
+      if (/\.quaternion$/.test(t.name))
+        for (let i = 0; i < v.length; i += 4) {
+          v[i + 1] = -v[i + 1];
+          v[i + 2] = -v[i + 2];
+        }
+      else if (/\.position$/.test(t.name)) for (let i = 0; i < v.length; i += 3) v[i] = -v[i];
+    }
+    return c;
+  });
+  flipped.set(clips, out);
+  return out;
+}
+
 type Shape = "blink" | "aa" | "ee" | "oo" | "smile" | "brow" | "face1" | "face2" | "face3" | "face4";
 const _e = new Euler();
 
@@ -332,6 +357,11 @@ export default function Person({ look: who, control, watch, own = false }: { loo
     f.set("smile", who.smile);
     return f;
   }, [root, who]);
+  // No two people talk alike: half of them lead with the other hand, each at a pace of their own.
+  const manner = useMemo(() => {
+    const h = hash(`${who.face}|${who.fit}|${who.tone}|${who.shape[0]}`);
+    return { mirror: h % 2 === 1, pace: 0.86 + ((h >>> 3) % 100) / 100 * 0.3, start: ((h >>> 9) % 100) / 100 };
+  }, [who]);
   const live = useMemo(() => ({ blinkAt: 1 + Math.random() * 4, talk: 0, smile: who.smile, near: false, eyeAt: 0, yaw: 0, pitch: 0, toYaw: 0, toPitch: 0 }), [who]);
 
   // Finer pictures while the camera is close.
@@ -355,7 +385,8 @@ export default function Person({ look: who, control, watch, own = false }: { loo
     [close, root],
   );
 
-  useBodyMotion(root, clips, control, watch, {
+  useBodyMotion(root, manner.mirror ? mirrored(clips) : clips, control, watch, {
+    manner,
     rest: (at, camera) => {
       const d = camera.getWorldPosition(_v).distanceTo(at);
       live.near = d < FACE_NEAR;

@@ -3,6 +3,8 @@ import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { INTERACTABLES } from "../config/interactions";
 import { MISSIONS, missionRooms, missionSteps, type Mission, type MissionId } from "../config/missions";
 import { CHAPTERS, SIDE_MISSIONS, chapterDone, chapterMissions, currentChapter } from "../config/chapters";
+import { RUSH_UI } from "../config/rush";
+import { GATHER_UI } from "../config/gathering";
 import { MEMORY_OF, memory as memoryText } from "../config/memories";
 import { ALL_CHATS, CHATS, CHATS2, chatAgainKey, chatMetKey, chatNameKo, hasSecond, type ChatId } from "../config/chats";
 import { ROOMS, type RoomId } from "../config/rooms";
@@ -489,6 +491,8 @@ export function MissionsCard({
   remembered = [],
   clubyHere = false,
   met = [],
+  rushBest = 0,
+  onRush,
   onStart,
   onStop,
   onClose,
@@ -499,6 +503,9 @@ export function MissionsCard({
   clubyHere?: boolean;
   /** Who the learner has talked with (worldState.met). */
   met?: readonly string[];
+  /** The market rush: best score, and starting it. */
+  rushBest?: number;
+  onRush?: () => void;
   isOpen: (r: RoomId) => boolean;
   active: MissionId | null;
   done: readonly string[];
@@ -593,6 +600,20 @@ export function MissionsCard({
               </div>
               <p className="text-sm text-charcoal/80">{t.line}</p>
               {open && <ul className="grid gap-2 sm:grid-cols-2">{chapterMissions(c).map(row)}</ul>}
+              {open && c.id === "market" && onRush && (
+                <div className="flex flex-col gap-1.5 rounded-2xl border-2 border-charcoal/10 bg-white p-3">
+                  <p className="font-display text-base font-bold leading-tight">{RUSH_UI[lang].title}</p>
+                  <p className="text-xs text-charcoal/70">{RUSH_UI[lang].line}</p>
+                  {rushBest > 0 && (
+                    <p className="text-[11px] font-semibold text-charcoal/55">
+                      {RUSH_UI[lang].best} {rushBest}
+                    </p>
+                  )}
+                  <button type="button" onClick={onRush} className="min-h-9 self-start rounded-full border-2 border-charcoal bg-klovers-yellow px-5 text-xs font-bold text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal">
+                    {u.start}
+                  </button>
+                </div>
+              )}
               {/* The people of this place: who they are once met, and what talking with them practised. */}
               {open && PEOPLE_OF(c.room).length > 0 && (
                 <ul className="flex flex-col gap-1.5">
@@ -703,6 +724,31 @@ export function NextChip({ lang, mission, more, signedIn, onStart, onLearn }: { 
       </span>
       <span className="shrink-0 rounded-full bg-klovers-yellow px-3 py-1.5 text-xs font-bold text-charcoal">{mission ? u.start : signedIn ? u.learn : u.learnGuest}</span>
     </button>
+  );
+}
+
+/** The road is done: everyone is waiting in the courtyard. */
+export function GatherChip({ lang, here, onGo }: { lang: WorldLang; here: boolean; onGo: () => void }) {
+  const u = GATHER_UI[lang];
+  return (
+    <div className="pointer-events-auto flex max-w-[17rem] items-center gap-3 rounded-2xl bg-charcoal/85 py-2 pe-2 ps-3 text-start text-ivory motion-safe:animate-in motion-safe:fade-in">
+      <span className="flex min-w-0 flex-col pe-1">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">{u.chip}</span>
+        <span className="text-sm font-semibold leading-snug">{u.chipLine}</span>
+      </span>
+      {!here && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.currentTarget.blur();
+            onGo();
+          }}
+          className="min-h-9 shrink-0 rounded-full bg-klovers-yellow px-3 text-xs font-bold text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-ivory"
+        >
+          {u.go}
+        </button>
+      )}
+    </div>
   );
 }
 

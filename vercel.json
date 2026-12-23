@@ -208,7 +208,7 @@
       ]
     },
     {
-      "source": "/assets/world/people/v2/(.*)",
+      "source": "/assets/world/people/v3/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

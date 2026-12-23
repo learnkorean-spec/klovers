@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import WorldIconView from "./WorldIconView";
 import { HOUSE } from "../config/rooms";
 import { useSpeech } from "@/hooks/useSpeech";
-import { playVoice, stopVoice, type VoiceLine } from "../systems/voice";
+import { MALE_SAY, playVoice, stopVoice, type VoiceLine } from "../systems/voice";
 import { hush, speak, speakFor } from "../systems/reactions";
 import { canListen, listenFor, type SayResult } from "../systems/sayIt";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
@@ -36,9 +36,6 @@ interface LearnText {
 }
 
 const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
-
-/** Who speaks each line: men and boys get a man's voice. */
-const MALE_SAY = new Set<SayId>(["vendor", "shopkeeper", "hubFriend", "cafeA", "twoHands", "attendant", "deom", "grandpa"]);
 
 /** A Korean voice that is clearly a man's, if this device has one. */
 const hasMaleKoreanVoice = () =>

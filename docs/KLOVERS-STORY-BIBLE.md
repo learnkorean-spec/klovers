@@ -207,6 +207,15 @@ stone lantern for it stands in Cluby's Memory Garden, where the memory and its
 word can be read again (one lantern per kept memory, none for those to come). Nobody
 sees any of this before the hatch. Only the eighth touches the premise.
 
+### The gathering (Re, 23 Dec 2026)
+
+How the road ends (`longTermStory.gathering`; wording in
+`src/game/config/gathering.ts`). Once every chapter is finished (the courtyard's own
+memory returns first, if it has not yet), the people met along the road come to the courtyard where the
+egg was found. Each says the line the learner first heard from them; this time
+the learner answers. Afterwards they stay, and a first four-leaf clover grows
+beside the shell. The green light stays unexplained.
+
 ## 7. Visual style
 
 - **Humans — marketing imagery** (site photos, hero images, icons, trust
@@ -214,12 +223,10 @@ sees any of this before the hatch. Only the eighth touches the premise.
   "Standing rule: the theme is always the real scenes" section below is
   about.
 - **Humans — in-game 3D character** (World1/World2's walkable Adam/Lina
-  rig): stylized low-poly, matching the "Environments: soft painterly
-  storybook" look below — a real-time browser game can't run a true
-  photorealistic human, so this is the game's own separate visual
-  language, not an exception being quietly allowed. (Settled 5 Nov 2026,
-  after this silently contradicted the shipped game for a while — see
-  `src/config/klovers-world.ts`'s `visualSystem.humans`.)
+  rig): realistic people with photographed faces and cloth, since
+  23 Dec 2026 (Re asked for real, attractive people). Before that: stylized
+  low-poly, settled 5 Nov 2026. See `src/config/klovers-world.ts`'s
+  `visualSystem.humans`.
 - **Cluby**: realistic-cute 3D plush — mint-green, soft felt/fur texture,
   round head, two short butter-yellow horns, pointed ears with pink inner
   ear, warm dark-brown eyes, soft rosy cheeks, two tiny fangs, short mint

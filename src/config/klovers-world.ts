@@ -858,6 +858,29 @@ export const KLOVERS_WORLD = {
       { id: "setdown", chapter: "seoul-journey-2", word: "조심히", gist: "being set down gently, and one word he cannot make out" },
       { id: "light", chapter: "seoul-journey-3", word: "빛", gist: "from the tower, a small green light answers once from far away" },
     ],
+
+    /**
+     * How the road ends (Re, 23 Dec 2026: asked for the game to be pushed to
+     * its best after this ending was put to her; wording drafted by Claude,
+     * Re may revise any of it). The road ends; the mystery does not: the
+     * green light stays unexplained.
+     *
+     * When every chapter is finished (the courtyard's own memory returns
+     * first, if it has not yet), the people met along the road come to the courtyard where the egg was
+     * found. Each says the line the learner first heard from them, and the
+     * learner answers. Afterwards they stay there, and a first four-leaf
+     * clover grows beside the shell. (Not a flower in the Memory Garden:
+     * those show the learner's real review schedule and nothing else.)
+     * The words live in src/game/config/gathering.ts.
+     */
+    gathering: {
+      world: "courtyard",
+      requires: ["every_chapter_finished", "courtyard_memory_returned", "every_place_open_by_real_level"],
+      guests: ["koreanFriend", "cafe student", "hub student", "hanbok seller", "restaurant owner", "the other learner"],
+      learns: "answering what was only listened to the first time",
+      changes: "they stay in the courtyard; a first four-leaf clover grows beside the shell",
+      leavesUnexplained: "the green light",
+    },
   },
 
   memorySystem: {
@@ -908,8 +931,11 @@ export const KLOVERS_WORLD = {
     humans: {
       marketing:
         "photorealistic_people_with_natural_skin_and_fabric",
+      // Until 23 Dec 2026: "stylized_low_poly_matching_painterly_storybook_environments".
+      // Re asked again and again for real, attractive people and the best
+      // graphics; since then the game's people carry photographed faces and cloth.
       inGame3d:
-        "stylized_low_poly_matching_painterly_storybook_environments",
+        "realistic_people_with_photographed_faces_and_cloth",
     },
 
     cluby:

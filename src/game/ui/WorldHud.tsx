@@ -36,6 +36,9 @@ interface HudProps {
   onInteract: () => void;
   /** Tutorial on its movement step: the joystick pulses. */
   showMoveHint: boolean;
+  /** A phone whose learner knows the controls: the pickers fold away behind one button, with `help`. */
+  fold?: boolean;
+  help?: ReactNode;
   /** Under the way out: objective, help, the controls card. */
   side?: ReactNode;
   /** A one-time discovery note, shown under the room banner. */
@@ -109,6 +112,7 @@ function ViewIcon({ v }: { v: "eyes" | "behind" }) {
 export default function WorldHud(p: HudProps) {
   const copy = WORLD_COPY[p.lang];
   const h = copy.hints;
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const prompt = useSteadyPrompt(p.prompt);
   /** When the round button last acted on a touch (its click then does nothing). */
   const pressedAt = useRef(0);
@@ -161,6 +165,27 @@ export default function WorldHud(p: HudProps) {
         {/* A phone on its side is short: the two pickers sit in one row there,
             so the walking map under them can move up out of the view. */}
         <div className="flex flex-col items-end gap-2 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:items-center">
+          {/* A phone's screen is for the world: once the controls are known, these wait behind one button. */}
+          {p.fold && (
+            <button
+              type="button"
+              aria-expanded={optionsOpen}
+              aria-label={copy.options}
+              onClick={(e) => {
+                setOptionsOpen((v) => !v);
+                e.currentTarget.blur();
+              }}
+              className={`pointer-events-auto order-last flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-klovers-yellow ${optionsOpen ? "bg-klovers-yellow text-charcoal" : "bg-charcoal/85 text-ivory"}`}
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+                <circle cx="16" cy="7" r="2.6" />
+                <circle cx="8" cy="17" r="2.6" />
+              </svg>
+            </button>
+          )}
+          {(!p.fold || optionsOpen) && (
+            <>
           <div
             role="group"
             aria-label={copy.avatarLabel}
@@ -209,6 +234,9 @@ export default function WorldHud(p: HudProps) {
               </button>
             ))}
           </div>
+              {p.fold && p.help}
+            </>
+          )}
           {/* Admin preview label: small, at the edge — never over the view. */}
           {p.preview && (
             <p className="rounded-full border border-klovers-yellow/50 bg-charcoal/70 px-2.5 py-0.5 text-[11px] font-semibold text-ivory/90">{copy.previewNote}</p>
