@@ -63,6 +63,8 @@ import { AvatarArt } from "@/components/exchange/AvatarArt";
 import { CastLine } from "@/components/exchange/CastLine";
 import { ExchangeJourneyStrip } from "@/components/exchange/ExchangeJourney";
 import { getUserTimezone } from "@/lib/viewerTimezone";
+import { rankDeck, sharedLearning } from "@/lib/exchangeMatching";
+import { exchangeStep } from "@/lib/exchangeFunnel";
 
 /**
  * Renders a profile's picture as one of the fixed built-in cartoon-character
@@ -149,7 +151,7 @@ function ExchangeAppNav({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
     <div dir="ltr" className="relative mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
-      <Link to="/exchange" className="flex items-center gap-2" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
+      <Link to={isAr ? "/ar/exchange" : "/exchange"} className="flex items-center gap-2" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
         <div className="flex h-8 w-8 items-center justify-center pm-fuse rounded-lg text-sm font-extrabold text-[#0C0A16]">
           P
         </div>
@@ -193,7 +195,7 @@ function ExchangeAppFooter({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
     <div className="border-t border-white/[0.08] px-4 py-5 text-center text-[12px] text-[#7A7395]">
-      {isAr ? "PolyglotMatch © ٢٠٢٦ — من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : "PolyglotMatch © 2026 — by Klovers"}
+      {isAr ? "PolyglotMatch © ٢٠٢٦، من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : "PolyglotMatch © 2026, by Klovers"}
     </div>
   );
 }
@@ -227,6 +229,14 @@ function getMatchReasons(
   const iSpeakWhatTheyWantToLearn = (me.native_languages ?? []).some((l) => (other.learning_languages ?? []).includes(l));
   if (theySpeakWhatIWantToLearn && iSpeakWhatTheyWantToLearn) {
     reasons.push(`🔄 ${tr("Perfect language fit", "تبادل لغوي مثالي", "Kecocokan bahasa sempurna")}`);
+  }
+
+  else {
+    // Not an exchange pair, but both on the same road: say so, it is why they are here.
+    const same = sharedLearning(me, other);
+    if (same.length) {
+      reasons.unshift(`📚 ${tr("Both learning", "كلاكما يتعلم", "Sama-sama belajar")} ${languageLabel(same[0], isAr ? "ar" : isId ? "id" : "en")}`);
+    }
   }
 
   return reasons.slice(0, 2);
@@ -290,6 +300,11 @@ export default function LanguageExchangePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 
+  const signedOut = !authLoading && !user;
+  useEffect(() => {
+    if (signedOut) exchangeStep("signup_wall");
+  }, [signedOut]);
+
   if (authLoading || (user && !profileLoaded)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -314,10 +329,10 @@ export default function LanguageExchangePage() {
           <ExchangeJourneyStrip isAr={isAr} isId={isId} className="mx-auto mt-5 max-w-xl" />
           <div className="mt-6 flex justify-center gap-3">
             <Button asChild>
-              <Link to={`/signup?redirect=${encodeURIComponent("/exchange/app")}`}>{tr("Sign up", "إنشاء حساب", "Daftar")}</Link>
+              <Link to={`/signup?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("Sign up", "إنشاء حساب", "Daftar")}</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link to={`/login?redirect=${encodeURIComponent("/exchange/app")}`}>{tr("Log in", "تسجيل الدخول", "Masuk")}</Link>
+              <Link to={`/login?redirect=${encodeURIComponent(isAr ? "/ar/exchange/app" : "/exchange/app")}`}>{tr("Log in", "تسجيل الدخول", "Masuk")}</Link>
             </Button>
           </div>
         </main>
@@ -339,7 +354,7 @@ export default function LanguageExchangePage() {
           <ExchangeJourneyStrip isAr={isAr} isId={isId} className="mx-auto mt-5 max-w-xl" />
         </div>
 
-        <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
+        <Tabs dir={isAr ? "rtl" : "ltr"} value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
           <TabsList className="grid w-full grid-cols-3 rounded-full border border-white/[0.08] bg-white/[0.04] p-1.5">
             {([
               ["discover", tr("Discover", "اكتشاف", "Jelajahi")],
@@ -363,6 +378,7 @@ export default function LanguageExchangePage() {
                 isAr={isAr}
                 tr={tr}
                 onGoToProfile={() => setTab("profile")}
+                onGoToMatches={() => setTab("matches")}
               />
             ) : (
               <NeedsProfileNotice tr={tr} onGo={() => setTab("profile")} />
@@ -376,12 +392,20 @@ export default function LanguageExchangePage() {
           <TabsContent value="profile" className="mt-6">
             <ProfileEditor
               userId={user.id}
+              accountMeta={user.user_metadata}
               initial={myProfile}
               isAr={isAr}
               tr={tr}
               onSaved={(row) => {
+                const isFirst = !myProfile;
                 setMyProfile(row);
-                if (tab === "profile") toast({ title: tr("Saved", "تم الحفظ", "Tersimpan") });
+                toast({ title: tr("Saved", "تم الحفظ", "Tersimpan") });
+                // A brand-new profile goes straight to the people, the reason she filled it in.
+                if (isFirst) {
+                  exchangeStep("profile_created");
+                  setTab("discover");
+                  window.scrollTo({ top: 0 });
+                }
               }}
             />
           </TabsContent>
@@ -397,7 +421,7 @@ function NeedsProfileNotice({ tr, onGo }: { tr: (en: string, ar: string, id?: st
     <Card>
       <CardContent className="py-10 text-center">
         <p className="text-muted-foreground">
-          {tr("Set up your exchange profile first — it only takes a minute.", "أنشئ ملف التبادل أولًا — الأمر يستغرق دقيقة فقط.", "Buat dulu profil pertukaranmu. Hanya butuh waktu semenit.")}
+          {tr("Set up your exchange profile first: it only takes a minute.", "أنشئ ملف التبادل أولًا: الأمر يستغرق دقيقة فقط.", "Buat dulu profil pertukaranmu. Hanya butuh waktu semenit.")}
         </p>
         <Button className="mt-4" onClick={onGo}>
           {tr("Set up my profile", "إعداد ملفي", "Buat profil saya")}
@@ -414,11 +438,13 @@ function DiscoverDeck({
   isAr,
   tr,
   onGoToProfile,
+  onGoToMatches,
 }: {
   myProfile: ExchangeProfileRow;
   isAr: boolean;
   tr: (en: string, ar: string, id?: string) => string;
   onGoToProfile?: () => void;
+  onGoToMatches?: () => void;
 }) {
   const isId = useLanguage().language === "id";
   const [queue, setQueue] = useState<ExchangeProfileRow[]>([]);
@@ -445,20 +471,11 @@ function DiscoverDeck({
       .select("*")
       .eq("is_visible", true)
       .neq("user_id", myProfile.user_id)
-      .limit(25);
+      .order("created_at", { ascending: false })
+      .limit(200);
 
     if (swipedIds.length > 0) {
       query = query.not("user_id", "in", `(${swipedIds.join(",")})`);
-    }
-
-    // Prefer people whose languages actually pair with mine, when we know them.
-    const wantsFrom = myProfile.learning_languages ?? [];
-    const offers = myProfile.native_languages ?? [];
-    if (wantsFrom.length > 0 || offers.length > 0) {
-      const parts: string[] = [];
-      if (wantsFrom.length) parts.push(`native_languages.ov.{${wantsFrom.join(",")}}`);
-      if (offers.length) parts.push(`learning_languages.ov.{${offers.join(",")}}`);
-      query = query.or(parts.join(","));
     }
 
     const { data, error } = await query;
@@ -485,10 +502,13 @@ function DiscoverDeck({
         const j = Math.floor(Math.random() * (i + 1));
         [rows[i], rows[j]] = [rows[j], rows[i]];
       }
-      setQueue(rows);
+      // Exchange pairs first, then people learning the same language.
+      const ranked = rankDeck(myProfile, rows).slice(0, 25);
+      setQueue(ranked);
+      exchangeStep(ranked.length ? "deck_view" : "deck_empty", { people: ranked.length });
     }
     setLoading(false);
-  }, [myProfile.user_id, myProfile.learning_languages, myProfile.native_languages, myProfile.gender, myProfile.looking_for_gender, tr]);
+  }, [myProfile, tr]);
 
   useEffect(() => {
     loadQueue();
@@ -529,6 +549,8 @@ function DiscoverDeck({
       return;
     }
 
+    exchangeStep("first_swipe", { action });
+
     if (action === "like") {
       const { data: matchRows, error: matchError } = await supabase
         .from("exchange_matches" as any)
@@ -542,7 +564,10 @@ function DiscoverDeck({
       const isMatch = ((matchRows as unknown as { user_a: string; user_b: string }[]) ?? []).some(
         (m) => m.user_a === myProfile.user_id || m.user_b === myProfile.user_id,
       );
-      if (isMatch) setMatchedWith(current);
+      if (isMatch) {
+        setMatchedWith(current);
+        exchangeStep("match");
+      }
     } else {
       const passedProfile = current;
       toast({
@@ -586,7 +611,7 @@ function DiscoverDeck({
                 {tr("You're all caught up", "لقد اطّلعت على الجميع", "Kamu sudah melihat semuanya")}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                {tr("No new profiles right now — new learners join often, so check back soon. A sharper profile also gets you seen by more people.", "لا توجد ملفات جديدة الآن — ينضم متعلمون جدد باستمرار، فتفقّد الصفحة لاحقًا. ملف شخصي أكثر تفصيلًا يجعلك مرئيًا لعدد أكبر أيضًا.", "Tidak ada profil baru saat ini. Pelajar baru sering bergabung, jadi cek lagi nanti. Profil yang lebih lengkap juga membuatmu dilihat lebih banyak orang.")}
+                {tr("No new profiles right now: new learners join often, so check back soon. A sharper profile also gets you seen by more people.", "لا توجد ملفات جديدة الآن: ينضم متعلمون جدد باستمرار، فتفقّد الصفحة لاحقًا. ملف شخصي أكثر تفصيلًا يجعلك مرئيًا لعدد أكبر أيضًا.", "Tidak ada profil baru saat ini. Pelajar baru sering bergabung, jadi cek lagi nanti. Profil yang lebih lengkap juga membuatmu dilihat lebih banyak orang.")}
               </p>
             </div>
             <CastLine who="cluby" isAr={isAr} className="w-full max-w-md">
@@ -616,6 +641,7 @@ function DiscoverDeck({
                 variant="outline"
                 className="gap-1.5 rounded-full border-[#22D3EE]/40 text-[#22D3EE] hover:bg-[#22D3EE]/10"
                 onClick={async () => {
+                  exchangeStep("invite_shared", { via: "copy" });
                   try {
                     await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
                     toast({ title: tr("Link copied", "تم نسخ الرابط", "Tautan disalin") });
@@ -629,6 +655,7 @@ function DiscoverDeck({
               </Button>
               <Button className="gap-1.5 rounded-full bg-[#25D366] text-white hover:bg-[#25D366]/90" asChild>
                 <a
+                  onClick={() => exchangeStep("invite_shared", { via: "whatsapp" })}
                   href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -666,7 +693,7 @@ function DiscoverDeck({
       </CastLine>
 
       <Dialog open={!!matchedWith} onOpenChange={(open) => !open && setMatchedWith(null)}>
-        <DialogContent className="dark pm-night overflow-hidden text-center">
+        <DialogContent dir={isAr ? "rtl" : "ltr"} className="dark pm-night text-foreground overflow-hidden text-center">
           <div className="pm-animate-pop">
             <div className="relative mx-auto mb-2 flex h-24 w-32 items-center justify-center">
               <div className="absolute left-0 h-20 w-20 overflow-hidden rounded-full border-2 border-[#FF3EA5] bg-[#171329] shadow-[0_0_24px_rgba(255,62,165,0.5)]">
@@ -683,7 +710,7 @@ function DiscoverDeck({
           <DialogHeader>
             <DialogTitle className="pm-animate-pop text-2xl">{tr("It's a match! 🎉", "لقد تطابقتما! 🎉", "Ini kecocokan! 🎉")}</DialogTitle>
             <DialogDescription>
-              {tr(`You and ${matchedWith?.display_name} both liked each other. Find them in Matches.`, `أنت و${matchedWith?.display_name} أعجب كل منكما بالآخر. يمكنك إيجادهما في التطابقات.`, `Kamu dan ${matchedWith?.display_name} sama-sama menyukai satu sama lain. Temukan mereka di Kecocokan.`)}
+              {tr(`You and ${matchedWith?.display_name} both liked each other. Find them in Matches.`, `أنت و${matchedWith?.display_name} أعجب كل منكما بالآخر. ستجد المحادثة في التطابقات.`, `Kamu dan ${matchedWith?.display_name} sama-sama menyukai satu sama lain. Temukan mereka di Kecocokan.`)}
             </DialogDescription>
           </DialogHeader>
           <CastLine who="cluby" isAr={isAr} compact>
@@ -692,8 +719,11 @@ function DiscoverDeck({
           <DialogFooter className="sm:justify-center">
             <Button
               className="pm-fuse-btn rounded-full font-extrabold hover:opacity-90"
-              onClick={() => setMatchedWith(null)}
+              onClick={() => { setMatchedWith(null); onGoToMatches?.(); }}
             >
+              {tr("Say hello now", "ابدأ المحادثة الآن", "Sapa sekarang")}
+            </Button>
+            <Button variant="outline" className="rounded-full" onClick={() => setMatchedWith(null)}>
               {tr("Keep swiping", "تابع التصفّح", "Lanjut geser")}
             </Button>
           </DialogFooter>
@@ -843,7 +873,7 @@ function SwipeCard({
                 style={{ insetInlineStart: 12 }}
               >
                 <ShieldCheck className="h-3 w-3" />
-                {tr("Verified Klovers learner", "متعلّم موثّق من كلوفرز", "Pelajar Klovers terverifikasi")}
+                {tr("Klovers member", "عضو في كلوفرز", "Anggota Klovers")}
               </div>
               <div
                 className="absolute top-5 rounded-xl border-4 border-[#22D3EE] px-3 py-1 text-xl font-black text-[#22D3EE] rotate-[-12deg]"
@@ -1073,7 +1103,7 @@ function MatchesList({
               {tr("No matches yet", "لا توجد تطابقات بعد", "Belum ada kecocokan")}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {tr("Like a few profiles in Discover — when someone likes you back, you'll both show up here.", "اضغط إعجاب على بعض الملفات في اكتشاف — عندما يُعجب بك أحدهم أيضًا، ستظهران هنا معًا.", "Sukai beberapa profil di Jelajahi. Saat seseorang menyukaimu balik, kalian berdua akan muncul di sini.")}
+              {tr("Like a few profiles in Discover: when someone likes you back, you'll both show up here.", "اضغط إعجاب على بعض الملفات في اكتشاف: عندما يُعجب بك أحدهم أيضًا، ستظهران هنا معًا.", "Sukai beberapa profil di Jelajahi. Saat seseorang menyukaimu balik, kalian berdua akan muncul di sini.")}
             </p>
           </div>
           <CastLine who="lina" isAr={isAr} className="w-full max-w-md">
@@ -1204,6 +1234,17 @@ function ChatDialog({
   const [sending, setSending] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Put in the text box, not sent: the learner can change it first.
+  const icebreakers = [
+    tr(`Hi ${partner.display_name}! Why did you start learning a language?`, `أهلًا ${partner.display_name}! ما سبب اهتمامك بتعلّم اللغات؟`, `Hai ${partner.display_name}! Kenapa kamu mulai belajar bahasa?`),
+    tr("Which word did you learn this week?", "ما الكلمة الجديدة التي تعلّمتها هذا الأسبوع؟", "Kata apa yang kamu pelajari minggu ini?"),
+    tr("Shall we practice for 10 minutes this week?", "هل نتدرّب معًا 10 دقائق هذا الأسبوع؟", "Mau berlatih 10 menit minggu ini?"),
+  ];
+
+  useEffect(() => {
+    exchangeStep("chat_open");
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -1262,7 +1303,7 @@ function ChatDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="dark pm-night flex max-h-[80vh] flex-col sm:max-w-md">
+      <DialogContent dir={isAr ? "rtl" : "ltr"} className="dark pm-night text-foreground flex max-h-[80vh] flex-col sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
@@ -1271,7 +1312,7 @@ function ChatDialog({
             {partner.display_name}
           </DialogTitle>
           <DialogDescription>
-            {tr("Keep it here on Klovers — meet in public first, and never send money or passwords.", "ليبقَ التواصل هنا داخل كلوفرز — التقيا في مكان عام أولًا، ولا ترسلا أبدًا أموالًا أو كلمات مرور.", "Tetap di sini di Klovers. Bertemu di tempat umum dulu, dan jangan pernah kirim uang atau kata sandi.")}
+            {tr("Keep it here on Klovers: meet in public first, and never send money or passwords.", "ليبقَ التواصل هنا داخل كلوفرز: التقيا في مكان عام أولًا، ولا ترسلا أبدًا أموالًا أو كلمات مرور.", "Tetap di sini di Klovers. Bertemu di tempat umum dulu, dan jangan pernah kirim uang atau kata sandi.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -1281,9 +1322,23 @@ function ChatDialog({
               <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
             </div>
           ) : messages.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              {tr("Say hello 👋", "ابدأ بالسلام 👋", "Sapa dulu 👋")}
-            </p>
+            <div className="space-y-3 py-6 text-center">
+              <p className="text-sm text-muted-foreground">
+                {tr("Say hello 👋 Tap one to start:", "ابدأ بالسلام 👋 اختر جملة للبدء:", "Sapa dulu 👋 Ketuk satu untuk mulai:")}
+              </p>
+              <div className="flex flex-col items-center gap-2">
+                {icebreakers.map((line) => (
+                  <button
+                    key={line}
+                    type="button"
+                    onClick={() => setDraft(line)}
+                    className="min-h-11 rounded-2xl border border-[#FFE600]/40 px-4 py-2 text-sm hover:bg-[#FFE600]/10"
+                  >
+                    {line}
+                  </button>
+                ))}
+              </div>
+            </div>
           ) : (
             messages.map((m) => {
               const mine = m.sender_id === userId;
@@ -1325,26 +1380,58 @@ function ChatDialog({
   );
 }
 
+/** user_metadata.learning_language (src/lib/learning.ts) to our language codes. */
+const LEARNING_CODE: Record<string, string> = { korean: "ko", arabic: "ar", english: "en", hungarian: "hu" };
+
+/** One tap instead of four pickers. Each is stored as ordinary availability slots. */
+const QUICK_TIMES: { slots: [string, string]; en: string; ar: string; id: string }[] = [
+  { slots: ["Monday:evening", "Wednesday:evening"], en: "Mon and Wed evening", ar: "الإثنين والأربعاء مساءً", id: "Senin dan Rabu sore" },
+  { slots: ["Sunday:evening", "Tuesday:evening"], en: "Sun and Tue evening", ar: "الأحد والثلاثاء مساءً", id: "Minggu dan Selasa sore" },
+  { slots: ["Friday:evening", "Saturday:evening"], en: "Fri and Sat evening", ar: "الجمعة والسبت مساءً", id: "Jumat dan Sabtu sore" },
+  { slots: ["Saturday:morning", "Sunday:morning"], en: "Sat and Sun morning", ar: "السبت والأحد صباحًا", id: "Sabtu dan Minggu pagi" },
+];
+
 /* ---------------------------------- Profile editor ---------------------------------- */
 
 function ProfileEditor({
   userId,
+  accountMeta,
   initial,
   isAr,
   tr,
   onSaved,
 }: {
   userId: string;
+  accountMeta?: Record<string, unknown>;
   initial: ExchangeProfileRow | null;
   isAr: boolean;
   tr: (en: string, ar: string, id?: string) => string;
   onSaved: (row: ExchangeProfileRow) => void;
 }) {
   const isId = useLanguage().language === "id";
-  const [draft, setDraft] = useState<ExchangeProfileRow>(
-    initial ?? { ...emptyDraft(), user_id: userId, timezone: getUserTimezone() },
-  );
+  // A new profile starts with what the account already tells us. Everything
+  // stays editable; age and gender are never guessed.
+  const [draft, setDraft] = useState<ExchangeProfileRow>(() => {
+    if (initial) return initial;
+    const meta = accountMeta ?? {};
+    const fullName = String(meta.name ?? meta.full_name ?? "").trim();
+    return {
+      ...emptyDraft(),
+      user_id: userId,
+      timezone: getUserTimezone(),
+      avatar_url: `${AVATAR_ICON_PREFIX}${(EXCHANGE_AVATAR_STYLES.find((a) => a.key.startsWith("cluby")) ?? EXCHANGE_AVATAR_STYLES[0]).key}`,
+      // First name only: strangers see it.
+      display_name: fullName.split(/\s+/)[0].slice(0, 40),
+      native_languages: isAr ? ["ar"] : [],
+      learning_languages: [LEARNING_CODE[String(meta.learning_language)] ?? "ko"],
+    };
+  });
   const [saving, setSaving] = useState(false);
+  const isNew = !initial;
+
+  useEffect(() => {
+    if (isNew) exchangeStep("profile_form");
+  }, [isNew]);
 
   useEffect(() => {
     if (initial) setDraft(initial);
@@ -1382,29 +1469,28 @@ function ProfileEditor({
     return day && bucket;
   });
 
-  // Named so the completion meter below and `canSave` can never drift apart —
-  // each is "is this required field done?", counted for the meter and
-  // AND-ed together for canSave.
-  const requiredFieldsDone = [
-    !!draft.avatar_url,
-    draft.display_name.trim().length >= 2,
-    draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE,
-    !!draft.gender,
-    draft.native_languages.length > 0,
-    draft.learning_languages.length > 0,
-    draft.goals.length > 0,
-    validSlots.length >= EXCHANGE_AVAILABILITY_MIN,
+  // One list drives the meter, the "still needed" line and the save check.
+  const requiredFields: { id: string; done: boolean; label: string }[] = [
+    { id: "ex-avatar", done: !!draft.avatar_url, label: tr("avatar", "الصورة الرمزية", "avatar") },
+    { id: "ex-gender", done: !!draft.gender, label: tr("gender", "الجنس", "jenis kelamin") },
+    { id: "ex-name", done: draft.display_name.trim().length >= 2, label: tr("name", "الاسم", "nama") },
+    { id: "ex-age", done: draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE, label: tr(`age (${EXCHANGE_MIN_AGE}+)`, `العمر (${EXCHANGE_MIN_AGE}+)`, `usia (${EXCHANGE_MIN_AGE}+)`) },
+    { id: "ex-speak", done: draft.native_languages.length > 0, label: tr("languages you speak", "اللغات المُتحدَّثة", "bahasa yang kamu kuasai") },
+    { id: "ex-learn", done: draft.learning_languages.length > 0, label: tr("languages you're learning", "اللغات قيد التعلّم", "bahasa yang kamu pelajari") },
+    { id: "ex-goals", done: draft.goals.length > 0, label: tr("what you're looking for", "ما تبحث عنه", "yang kamu cari") },
+    { id: "ex-times", done: validSlots.length >= EXCHANGE_AVAILABILITY_MIN, label: tr("free times", "أوقات الفراغ", "waktu luang") },
   ];
-  const completedCount = requiredFieldsDone.filter(Boolean).length;
-  const completionPct = Math.round((completedCount / requiredFieldsDone.length) * 100);
-  const canSave = requiredFieldsDone.every(Boolean);
+  const missing = requiredFields.filter((f) => !f.done);
+  const completedCount = requiredFields.length - missing.length;
+  const completionPct = Math.round((completedCount / requiredFields.length) * 100);
 
   const handleSave = async () => {
-    if (!canSave) {
+    if (missing.length) {
+      exchangeStep("profile_blocked", { missing: missing.map((f) => f.id) });
+      document.getElementById(missing[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });
       toast({
-        title: tr("Please complete the required fields", "يرجى إكمال الحقول المطلوبة", "Lengkapi dulu kolom yang wajib diisi"),
-        description: tr(`Name, an avatar, your gender, at least one language you speak, one you're learning, your age (${EXCHANGE_MIN_AGE}+), at least one goal, and at least ${EXCHANGE_AVAILABILITY_MIN} free times.`, `الاسم، صورة رمزية، الجنس، لغة واحدة على الأقل من اللغات المُتحدَّثة، لغة من اللغات قيد التعلّم، العمر (${EXCHANGE_MIN_AGE}+)، هدف واحد على الأقل، و${EXCHANGE_AVAILABILITY_MIN} على الأقل من أوقات التفرّغ.`, `Nama, avatar, jenis kelamin, minimal satu bahasa yang kamu kuasai, satu yang sedang dipelajari, usia (${EXCHANGE_MIN_AGE}+), minimal satu tujuan, dan minimal ${EXCHANGE_AVAILABILITY_MIN} waktu luang.`),
-        variant: "destructive",
+        title: tr("Almost there", "بقيت خطوة بسيطة", "Hampir selesai"),
+        description: `${tr("Still needed", "المطلوب", "Masih perlu")}: ${missing.map((f) => f.label).join(isAr ? "، " : ", ")}`,
       });
       return;
     }
@@ -1446,10 +1532,10 @@ function ProfileEditor({
         <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
           <span>{tr("Profile completion", "اكتمال الملف الشخصي", "Kelengkapan profil")}</span>
           <span>
-            {tr(`${completedCount}/${requiredFieldsDone.length} required fields`, `${completedCount}/${requiredFieldsDone.length} من الحقول المطلوبة`, `${completedCount}/${requiredFieldsDone.length} kolom wajib`)}
+            {tr(`${completedCount}/${requiredFields.length} required fields`, `${completedCount}/${requiredFields.length} من الحقول المطلوبة`, `${completedCount}/${requiredFields.length} kolom wajib`)}
           </span>
         </div>
-        <Progress value={completionPct} />
+        <Progress value={completionPct} className="h-2 bg-white/10 rtl:-scale-x-100" />
       </div>
 
       <Card className="border-[#FF3EA5]/40 bg-[#FF3EA5]/5">
@@ -1464,7 +1550,7 @@ function ProfileEditor({
         </CardContent>
       </Card>
 
-      <div>
+      <div id="ex-avatar">
         <Label>{tr("Avatar", "الصورة الرمزية", "Avatar")} *</Label>
         <p className="mb-2 text-sm text-muted-foreground">
           {tr("No photo uploads here. Pick Lina, Adam, Cluby or one of the people from their story, so Language Exchange stays about learning, not looks.", "لا يوجد رفع صور هنا. اختر لينا أو آدم أو كلوبي أو أحد أصدقائهم من قصة كلوفرز، حتى يبقى تبادل اللغة عن التعلّم لا عن الشكل.", "Tidak ada unggah foto di sini. Pilih Lina, Adam, Cluby, atau salah satu tokoh dari cerita mereka, agar Pertukaran Bahasa tetap soal belajar, bukan penampilan.")}
@@ -1499,7 +1585,7 @@ function ProfileEditor({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div id="ex-gender">
           <Label>{tr("Your gender", "جنسك", "Jenis kelaminmu")} *</Label>
           <div className="mt-1 flex gap-2">
             {EXCHANGE_GENDERS.map((g) => (
@@ -1518,13 +1604,14 @@ function ProfileEditor({
         <div>
           <Label>{tr("Who do you want to practice with?", "مع من تفضّل ممارسة اللغة؟", "Dengan siapa kamu ingin berlatih?")}</Label>
           <Select
+            dir={isAr ? "rtl" : "ltr"}
             value={draft.looking_for_gender || "any"}
             onValueChange={(v) => setDraft((d) => ({ ...d, looking_for_gender: v }))}
           >
             <SelectTrigger className="mt-1">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="dark pm-night">
+            <SelectContent className="dark pm-night text-foreground">
               {EXCHANGE_LOOKING_FOR_GENDERS.map((g) => (
                 <SelectItem key={g.key} value={g.key}>
                   {isAr ? g.ar : isId ? g.id : g.en}
@@ -1536,7 +1623,7 @@ function ProfileEditor({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div id="ex-name">
           <Label htmlFor="display_name">{tr("Display name", "الاسم الظاهر", "Nama tampilan")} *</Label>
           <Input
             id="display_name"
@@ -1545,11 +1632,12 @@ function ProfileEditor({
             maxLength={40}
           />
         </div>
-        <div>
+        <div id="ex-age">
           <Label htmlFor="age">{tr("Age", "العمر", "Usia")} *</Label>
           <Input
             id="age"
             type="number"
+            inputMode="numeric"
             min={EXCHANGE_MIN_AGE}
             max={EXCHANGE_MAX_AGE}
             value={draft.age ?? ""}
@@ -1558,26 +1646,14 @@ function ProfileEditor({
         </div>
       </div>
 
-      <div>
-        <Label htmlFor="bio">{tr("About you", "عنك", "Tentang kamu")}</Label>
-        <Textarea
-          id="bio"
-          value={draft.bio ?? ""}
-          onChange={(e) => setDraft((d) => ({ ...d, bio: e.target.value }))}
-          maxLength={300}
-          rows={3}
-          placeholder={tr("What are you hoping to practice, and how?", "ما الذي تودّ ممارسته، وكيف؟", "Apa yang ingin kamu latih, dan bagaimana caranya?")}
-        />
-      </div>
-
-      <div>
+      <div id="ex-speak">
         <Label>{tr("Languages you speak", "اللغات المُتحدَّثة", "Bahasa yang kamu kuasai")} *</Label>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {EXCHANGE_LANGUAGES.map((l) => (
             <Badge
               key={l.code}
               variant={draft.native_languages.includes(l.code) ? "default" : "outline"}
-              className="cursor-pointer select-none"
+              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
               onClick={() => toggleFromList("native_languages", l.code)}
             >
               {isAr ? l.ar : isId ? l.id : l.en}
@@ -1586,14 +1662,14 @@ function ProfileEditor({
         </div>
       </div>
 
-      <div>
+      <div id="ex-learn">
         <Label>{tr("Languages you're learning", "اللغات قيد التعلّم", "Bahasa yang sedang kamu pelajari")} *</Label>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {EXCHANGE_LANGUAGES.map((l) => (
             <Badge
               key={l.code}
               variant={draft.learning_languages.includes(l.code) ? "default" : "outline"}
-              className="cursor-pointer select-none"
+              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
               onClick={() => toggleFromList("learning_languages", l.code)}
             >
               {isAr ? l.ar : isId ? l.id : l.en}
@@ -1602,33 +1678,17 @@ function ProfileEditor({
         </div>
       </div>
 
-      <div>
-        <Label>{tr("Interests", "الاهتمامات", "Minat")} ({tr("up to 8", "حتى 8", "hingga 8")})</Label>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {EXCHANGE_INTERESTS.map((i) => (
-            <Badge
-              key={i.key}
-              variant={draft.interests.includes(i.key) ? "default" : "outline"}
-              className="cursor-pointer select-none"
-              onClick={() => toggleFromList("interests", i.key, 8)}
-            >
-              {isAr ? i.ar : isId ? i.id : i.en}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div>
+      <div id="ex-goals">
         <Label>{tr("What are you looking for?", "ما الذي تبحث عنه؟", "Apa yang kamu cari?")} *</Label>
         <p className="mt-1 text-xs text-muted-foreground">
-          {tr(`Pick up to ${EXCHANGE_MAX_GOALS} — a study partner, a culture friend, TOPIK prep, or whatever fits.`, `اختر حتى ${EXCHANGE_MAX_GOALS} — شريك دراسة، صديق ثقافي، تحضير TOPIK، أو ما يناسبك.`, `Pilih hingga ${EXCHANGE_MAX_GOALS}: teman belajar, teman budaya, persiapan TOPIK, atau yang lainnya.`)}
+          {tr(`Pick up to ${EXCHANGE_MAX_GOALS}: a study partner, a culture friend, TOPIK prep, or whatever fits.`, `اختر حتى ${EXCHANGE_MAX_GOALS}: شريك دراسة، صديق ثقافي، تحضير TOPIK، أو ما يناسبك.`, `Pilih hingga ${EXCHANGE_MAX_GOALS}: teman belajar, teman budaya, persiapan TOPIK, atau yang lainnya.`)}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {EXCHANGE_GOALS.map((g) => (
             <Badge
               key={g.key}
               variant={draft.goals.includes(g.key) ? "default" : "outline"}
-              className={draft.goals.includes(g.key) ? "cursor-pointer select-none bg-[#8B5CF6] text-white hover:bg-[#8B5CF6]" : "cursor-pointer select-none"}
+              className={draft.goals.includes(g.key) ? "min-h-10 cursor-pointer select-none bg-[#8B5CF6] px-3.5 text-sm text-white hover:bg-[#8B5CF6]" : "min-h-10 cursor-pointer select-none px-3.5 text-sm"}
               onClick={() => toggleFromList("goals", g.key, EXCHANGE_MAX_GOALS)}
             >
               {isAr ? g.ar : isId ? g.id : g.en}
@@ -1637,21 +1697,46 @@ function ProfileEditor({
         </div>
       </div>
 
-      <div>
+      <div id="ex-times">
         <Label>{tr("When are you free?", "متى تكون متفرغًا؟", "Kapan kamu luang?")} *</Label>
         <p className="mt-1 text-xs text-muted-foreground">
-          {tr(`Pick at least ${EXCHANGE_AVAILABILITY_MIN} times (up to ${EXCHANGE_AVAILABILITY_MAX}) — this is what your match will see.`, `اختر ${EXCHANGE_AVAILABILITY_MIN} أوقات على الأقل (حتى ${EXCHANGE_AVAILABILITY_MAX}) — هذا ما سيظهر للطرف الآخر.`, `Pilih minimal ${EXCHANGE_AVAILABILITY_MIN} waktu (hingga ${EXCHANGE_AVAILABILITY_MAX}). Ini yang akan dilihat kecocokanmu.`)}
+          {tr("One tap is enough. Your match sees this.", "ضغطة واحدة تكفي، ويظهر هذا للشريك بعد التطابق.", "Satu ketukan cukup. Pasanganmu akan melihat ini.")}
         </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {QUICK_TIMES.map((q) => {
+            const on = q.slots.every((x) => draft.availability_slots.includes(x));
+            return (
+              <button
+                key={q.slots[0]}
+                type="button"
+                aria-pressed={on}
+                onClick={() =>
+                  setDraft((d) => {
+                    const kept = d.availability_slots.filter((x) => x && !q.slots.includes(x));
+                    return { ...d, availability_slots: on ? kept : [...kept, ...q.slots].slice(-EXCHANGE_AVAILABILITY_MAX) };
+                  })
+                }
+                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? "border-[#FFE600] bg-[#FFE600] text-[#0C0A16]" : "border-white/20 hover:border-[#FFE600]/60"}`}
+              >
+                {isAr ? q.ar : isId ? q.id : q.en}
+              </button>
+            );
+          })}
+        </div>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm font-semibold text-[#FFE600]">
+            {tr("Choose exact times", "اختيار أوقات أخرى", "Pilih waktu lain")}
+          </summary>
         <div className="mt-2 space-y-2">
           {Array.from({ length: EXCHANGE_AVAILABILITY_MAX }).map((_, idx) => {
             const { day, bucket } = slotAt(idx);
             return (
               <div key={idx} className="grid grid-cols-2 gap-2">
-                <Select value={day} onValueChange={(v) => setSlotPart(idx, "day", v)}>
+                <Select dir={isAr ? "rtl" : "ltr"} value={day} onValueChange={(v) => setSlotPart(idx, "day", v)}>
                   <SelectTrigger>
                     <SelectValue placeholder={tr(`Day ${idx + 1}`, `اليوم ${idx + 1}`, `Hari ${idx + 1}`)} />
                   </SelectTrigger>
-                  <SelectContent className="dark pm-night">
+                  <SelectContent className="dark pm-night text-foreground">
                     {EXCHANGE_DAYS.map((d) => (
                       <SelectItem key={d.en} value={d.en}>
                         {isAr ? d.ar : isId ? d.id : d.en}
@@ -1659,11 +1744,11 @@ function ProfileEditor({
                     ))}
                   </SelectContent>
                 </Select>
-                <Select value={bucket} onValueChange={(v) => setSlotPart(idx, "bucket", v)}>
+                <Select dir={isAr ? "rtl" : "ltr"} value={bucket} onValueChange={(v) => setSlotPart(idx, "bucket", v)}>
                   <SelectTrigger>
                     <SelectValue placeholder={tr("Time of day", "وقت اليوم", "Waktu dalam hari")} />
                   </SelectTrigger>
-                  <SelectContent className="dark pm-night">
+                  <SelectContent className="dark pm-night text-foreground">
                     {EXCHANGE_TIME_BUCKETS.map((b) => (
                       <SelectItem key={b.key} value={b.key}>
                         {isAr ? b.ar : isId ? b.id : b.en}
@@ -1675,14 +1760,43 @@ function ProfileEditor({
             );
           })}
         </div>
+        </details>
         <p className="mt-1.5 text-xs text-muted-foreground">
           {tr("Shown in your own timezone", "يُعرض بتوقيتك المحلي", "Ditampilkan sesuai zona waktumu")}
           {draft.timezone ? ` (${shortTimezoneLabel(draft.timezone)})` : ""}.
         </p>
       </div>
 
+      <div>
+        <Label>{tr("Interests (optional, up to 8)", "الاهتمامات (اختياري، حتى 8)", "Minat (opsional, hingga 8)")}</Label>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {EXCHANGE_INTERESTS.map((i) => (
+            <Badge
+              key={i.key}
+              variant={draft.interests.includes(i.key) ? "default" : "outline"}
+              className="min-h-10 cursor-pointer select-none px-3.5 text-sm"
+              onClick={() => toggleFromList("interests", i.key, 8)}
+            >
+              {isAr ? i.ar : isId ? i.id : i.en}
+            </Badge>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <Label htmlFor="bio">{tr("About you (optional)", "نبذة عنك (اختياري)", "Tentang kamu (opsional)")}</Label>
+        <Textarea
+          id="bio"
+          value={draft.bio ?? ""}
+          onChange={(e) => setDraft((d) => ({ ...d, bio: e.target.value }))}
+          maxLength={300}
+          rows={3}
+          placeholder={tr("What are you hoping to practice, and how?", "ما الذي تودّ ممارسته، وكيف؟", "Apa yang ingin kamu latih, dan bagaimana caranya?")}
+        />
+      </div>
+
       <p className="rounded-lg border bg-muted/30 p-3 text-xs text-muted-foreground">
-        {tr("No WhatsApp or email here on purpose — once you match, you talk through the Klovers chat.", "لا يوجد واتساب أو بريد إلكتروني هنا عن قصد — بعد إتمام المطابقة، يبقى التواصل عبر محادثة كلوفرز.", "Sengaja tidak ada WhatsApp atau email di sini. Setelah cocok, kalian mengobrol lewat obrolan Klovers.")}
+        {tr("No WhatsApp or email here on purpose: once you match, you talk through the Klovers chat.", "لا يوجد واتساب أو بريد إلكتروني هنا عن قصد: بعد إتمام المطابقة، يبقى التواصل عبر محادثة كلوفرز.", "Sengaja tidak ada WhatsApp atau email di sini. Setelah cocok, kalian mengobrol lewat obrolan Klovers.")}
       </p>
 
       <div className="flex items-center justify-between rounded-lg border p-4">
@@ -1698,8 +1812,13 @@ function ProfileEditor({
         />
       </div>
 
-      <Button className="w-full" size="lg" onClick={handleSave} disabled={saving || !canSave}>
-        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : tr("Save profile", "حفظ الملف", "Simpan profil")}
+      {missing.length > 0 && (
+        <p className="text-center text-sm text-muted-foreground" aria-live="polite">
+          {tr("Still needed", "المطلوب", "Masih perlu")}: {missing.map((f) => f.label).join(isAr ? "، " : ", ")}
+        </p>
+      )}
+      <Button className="w-full" size="lg" onClick={handleSave} disabled={saving}>
+        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : (isNew ? tr("Save and see partners", "حفظ وعرض الشركاء", "Simpan dan lihat teman") : tr("Save profile", "حفظ الملف", "Simpan profil"))}
       </Button>
     </div>
   );
@@ -1751,14 +1870,14 @@ function ReportDialog({
     setSubmitting(false);
     toast({ title: tr("Report sent", "تم إرسال البلاغ", "Laporan terkirim"), description: tr("Our team will review it.", "سيقوم فريقنا بمراجعته.", "Tim kami akan meninjaunya.") });
     if (blockFailed) {
-      toast({ title: tr("Couldn't block this user", "تعذّر حظر هذا المستخدم", "Gagal memblokir pengguna ini"), description: tr("The report was sent, but blocking failed — try blocking them separately.", "تم إرسال البلاغ، لكن الحظر لم ينجح — جرّب حظره بشكل منفصل.", "Laporan terkirim, tapi pemblokiran gagal. Coba blokir secara terpisah."), variant: "destructive" });
+      toast({ title: tr("Couldn't block this user", "تعذّر حظر هذا المستخدم", "Gagal memblokir pengguna ini"), description: tr("The report was sent, but blocking failed: try blocking them separately.", "تم إرسال البلاغ، لكن الحظر لم ينجح: جرّب حظره بشكل منفصل.", "Laporan terkirim, tapi pemblokiran gagal. Coba blokir secara terpisah."), variant: "destructive" });
     }
     onClose();
   };
 
   return (
     <Dialog open={!!target} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="dark pm-night">
+      <DialogContent dir={isAr ? "rtl" : "ltr"} className="dark pm-night text-foreground">
         <DialogHeader>
           <DialogTitle>{tr("Report", "الإبلاغ عن", "Laporkan")} {target?.display_name}</DialogTitle>
           <DialogDescription>
@@ -1767,11 +1886,11 @@ function ReportDialog({
         </DialogHeader>
 
         <div className="space-y-3">
-          <Select value={reason} onValueChange={setReason}>
+          <Select dir={isAr ? "rtl" : "ltr"} value={reason} onValueChange={setReason}>
             <SelectTrigger>
               <SelectValue placeholder={tr("Reason", "السبب", "Alasan")} />
             </SelectTrigger>
-            <SelectContent className="dark pm-night">
+            <SelectContent className="dark pm-night text-foreground">
               {REPORT_REASONS.map((r) => (
                 <SelectItem key={r.key} value={r.key}>
                   {isAr ? r.ar : isId ? r.id : r.en}

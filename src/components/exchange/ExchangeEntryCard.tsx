@@ -123,7 +123,7 @@ export default function ExchangeEntryCard({ isAr, isId = false, compact = false 
             {!compact && <ExchangeJourneyStrip isAr={isAr} isId={isId} tone={classic ? "classic" : "midnight"} />}
             <div className="mt-1 flex flex-wrap items-center gap-3">
               <Link
-                to="/exchange/app"
+                to={isAr ? "/ar/exchange/app" : "/exchange/app"}
                 onClick={() => dashEvent({ name: "exchange_card_click", surface, variant })}
                 className={
                   classic
