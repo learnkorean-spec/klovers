@@ -24,6 +24,7 @@
 // paid side.
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { bookingFollowups, groupRooms } from "../_shared/bookingFollowups.ts";
 import { ENROLL_NOW_LINK, firstName, getTelegramConfig, sendText } from "../_shared/telegram.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -66,7 +67,7 @@ Deno.serve(async (req) => {
   }
 
   const out = {
-    trial_reminders: 0, enroll_nudges: 0, absence_alerts: 0, links_carried: 0, errors: [] as string[],
+    trial_reminders: 0, enroll_nudges: 0, absence_alerts: 0, links_carried: 0, booking_steps: 0, group_rooms: 0, errors: [] as string[],
   };
 
   // 1. Trial reminders ------------------------------------------------------
@@ -115,6 +116,20 @@ Deno.serve(async (req) => {
         `\u{1F4E8} أرسل البوت رابط التسجيل إلى ${r.name || "طالب"} (حضر الحصة التجريبية ولم يسجّل بعد).`);
       out.enroll_nudges++;
     }
+  }
+
+  // 5. Bookings that stopped half way, and rooms for started groups --------
+  if (hour >= 10 && hour < 21) {
+    try {
+      out.booking_steps = await bookingFollowups(supabase, cfg, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY });
+    } catch (e) {
+      out.errors.push(`bookings: ${String((e as Error)?.message ?? e)}`);
+    }
+  }
+  try {
+    out.group_rooms = await groupRooms(supabase, cfg);
+  } catch (e) {
+    out.errors.push(`rooms: ${String((e as Error)?.message ?? e)}`);
   }
 
   // 3. Repeated absence -----------------------------------------------------

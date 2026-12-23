@@ -3,6 +3,7 @@
 // to put on her calendar. No login: the code is the permission, it works once
 // and expires after 10 minutes.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { groupClass } from "../_shared/bookingFollowups.ts";
 import { afterFirst, suggestionJob } from "../_shared/suggestionCalendar.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -19,13 +20,25 @@ Deno.serve(async (req) => {
     .update({ used_at: new Date().toISOString() })
     .eq("nonce", nonce).is("used_at", null)
     .gt("created_at", new Date(Date.now() - 10 * 60_000).toISOString())
-    .select("enrollment_id, student_id, suggestion_id");
+    .select("enrollment_id, student_id, suggestion_id, pkg_group_id");
   const job = claimed?.[0];
   if (!job) return json({ error: "not found" }, 404);
 
   if (job.suggestion_id) {
     const { data: row } = await supabase.from("time_suggestions").select("*").eq("id", job.suggestion_id).maybeSingle();
     return row ? json(suggestionJob(row)) : json({ error: "not found" }, 404);
+  }
+
+  // A started group class without a room (bookingFollowups.groupRooms).
+  if (job.pkg_group_id) {
+    const { data: g, error } = await supabase.from("pkg_groups")
+      .select("id, name, meeting_url, start_date, schedule_packages(day_of_week, start_time, duration_min)").eq("id", job.pkg_group_id).maybeSingle();
+    if (error || !g?.start_date) return json({ error: "not found" }, 404);
+    const p = g.schedule_packages as unknown as { day_of_week: number; start_time: string; duration_min: number | null };
+    return json({
+      title: `Klovers group: ${g.name}`, meeting_url: g.meeting_url,
+      classes: [groupClass(g.id, g.start_date, p.day_of_week, p.start_time, p.duration_min ?? 60)],
+    });
   }
 
   const { data: student } = await supabase.from("teacher_students")

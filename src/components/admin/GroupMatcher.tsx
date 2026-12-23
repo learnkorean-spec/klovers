@@ -12,6 +12,7 @@ import { toast } from "@/hooks/use-toast";
 import { normalizeLevel, getLevelShortLabel } from "@/constants/levels";
 import GroupCohorts from "@/components/admin/GroupCohorts";
 import GroupPayHolds from "@/components/admin/GroupPayHolds";
+import StuckBookings from "@/components/admin/StuckBookings";
 
 interface UnmatchedEnrollment {
   id: string;
@@ -789,6 +790,7 @@ const GroupMatcher = () => {
     <div className="space-y-4">
       <GroupCohorts />
       <GroupPayHolds />
+      <StuckBookings />
 
       {/* Auto-email notification banner */}
       {autoEmailsSent !== null && autoEmailsSent > 0 && (
