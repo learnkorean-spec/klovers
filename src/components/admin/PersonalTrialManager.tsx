@@ -44,6 +44,8 @@ interface BookingRow {
   notes: string | null;
   status: string;
   created_at: string;
+  attended: boolean | null;
+  personal_trial_slots: { slot_date: string; start_time: string; timezone: string } | null;
 }
 
 const LANGUAGE_LABEL: Record<string, string> = {
@@ -99,7 +101,7 @@ const PersonalTrialManager = () => {
           .order("start_time", { ascending: true }),
         supabase
           .from("personal_trial_bookings")
-          .select("id, slot_id, language, name, email, whatsapp, notes, status, created_at")
+          .select("id, slot_id, language, name, email, whatsapp, notes, status, created_at, attended, personal_trial_slots(slot_date, start_time, timezone)")
           .order("created_at", { ascending: false })
           .limit(50),
       ]);
@@ -107,7 +109,7 @@ const PersonalTrialManager = () => {
       if (bookingsRes.error) throw bookingsRes.error;
       // Paused rows of the old shared calendar belong to no course and are never shown to students.
       setSlots(((slotsRes.data ?? []) as unknown as SlotRow[]).filter((s) => s.course_language));
-      setBookings((bookingsRes.data ?? []) as BookingRow[]);
+      setBookings((bookingsRes.data ?? []) as unknown as BookingRow[]);
     } catch (err) {
       setLoadError((err as { message?: string })?.message ?? "Try again in a moment.");
       toast({
@@ -180,6 +182,14 @@ const PersonalTrialManager = () => {
     } finally {
       setBusyId(null);
     }
+  };
+
+  const markAttended = async (b: BookingRow, attended: boolean) => {
+    setBusyId(b.id);
+    const { error } = await supabase.from("personal_trial_bookings").update({ attended } as never).eq("id", b.id);
+    setBusyId(null);
+    if (error) toast({ title: "Couldn't save that", description: error.message, variant: "destructive" });
+    else setBookings((all) => all.map((x) => (x.id === b.id ? { ...x, attended } : x)));
   };
 
   const removeSlot = async (slot: SlotRow) => {
@@ -345,7 +355,8 @@ const PersonalTrialManager = () => {
           ) : (
             <div className="space-y-2">
               {bookings.map((b) => {
-                const slot = slots.find((s) => s.id === b.slot_id);
+                const slot = b.personal_trial_slots;
+                const past = !!slot && slot.slot_date <= new Date().toISOString().slice(0, 10);
                 return (
                   <div key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2">
                     <div>
@@ -359,8 +370,14 @@ const PersonalTrialManager = () => {
                         </Badge>
                       )}
                       <div className="mt-0.5 text-xs text-muted-foreground">
-                        {slot ? `${slot.slot_date} · ${formatTime12h(slot.start_time)}` : "(slot no longer listed)"}
+                        {slot ? `${slot.slot_date} · ${formatTime12h(slot.start_time)}` : "(no time)"}
                       </div>
+                      {past && b.status === "confirmed" && (
+                        <div className="mt-1 flex flex-wrap items-center gap-1" role="group" aria-label={`Did ${b.name} come?`}>
+                          <Button size="sm" className="h-8" variant={b.attended === true ? "default" : "outline"} disabled={busyId === b.id} onClick={() => void markAttended(b, true)}>Came</Button>
+                          <Button size="sm" className="h-8" variant={b.attended === false ? "default" : "outline"} disabled={busyId === b.id} onClick={() => void markAttended(b, false)}>Did not come</Button>
+                        </div>
+                      )}
                     </div>
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
                       {b.email && (

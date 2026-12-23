@@ -203,3 +203,33 @@ export function suggestedClosedText(seat: HuSeat, slot?: HuSlot | null): string 
     `عندك اختيارين:\n1. تنضم لواحدة من مواعيد المجموعات الأساسية: kloversegy.com/${PAGE[course]}#start\n` +
     `2. تاخد حصص خاصة (Private) في الوقت اللي يناسبك.\n\nاكتبلي هنا اللي يناسبك وأنا أرتبهولك.`;
 }
+
+/** The next start of this weekly class at or after `from`, as an instant. */
+export function nextStart(slot: HuSlot, from = new Date()): { at: Date; date: string } | null {
+  const [h, m] = slot.start_time.split(":").map(Number);
+  for (let d = 0; d < 9; d++) {
+    const date = new Intl.DateTimeFormat("en-CA", { timeZone: slot.timezone }).format(new Date(from.getTime() + d * 86_400_000));
+    if (new Date(`${date}T00:00:00Z`).getUTCDay() !== slot.day_of_week) continue;
+    if (slot.start_date && date < slot.start_date) continue;
+    const guess = Date.parse(`${date}T00:00:00Z`) + (h * 60 + m) * 60_000;
+    let at = guess - tzOffsetMs(guess, slot.timezone);
+    at = guess - tzOffsetMs(at, slot.timezone);
+    if (at >= from.getTime()) return { at: new Date(at), date };
+  }
+  return null;
+}
+
+/** The class date to remind about now: within the next hour and not reminded yet. */
+export function reminderDue(slot: HuSlot & { reminded_on?: string | null }, now = new Date()): string | null {
+  if (slot.status !== "live" || !slot.meeting_url || !slot.start_date) return null;
+  const next = nextStart(slot, now);
+  if (!next || next.at.getTime() - now.getTime() > 60 * 60_000 || slot.reminded_on === next.date) return null;
+  return next.date;
+}
+
+export function reminderText(slot: HuSlot): string {
+  const time = slot.start_time.slice(0, 5);
+  return isEn(slot)
+    ? `Hi everyone 👋\nClass is today at ${time} Cairo time.\nClass link:\n${slot.meeting_url}`
+    : `أهلاً بيكم 👋\nالحصة النهارده الساعة ${time} بتوقيت القاهرة.\nرابط الحصة:\n${slot.meeting_url}`;
+}

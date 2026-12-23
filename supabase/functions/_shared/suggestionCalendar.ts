@@ -1,13 +1,13 @@
 // A confirmed time suggestion goes onto Re's Google Calendar with a Meet link
 // by itself (Re, 23 Dec 2026). Uses the same Apps Script and one-time code as
 // paid private classes: a single class is a weekly series that ends on its day.
-import { lengthFor, type Suggestion } from "./timeSuggestionNotice.ts";
+import { isGroupSource, lengthFor, type Suggestion } from "./timeSuggestionNotice.ts";
 
 const ZONE = "Asia/Kuala_Lumpur";
 
 /** Groups and weekly picks have their own calendar flow. */
 export const goesOnCalendar = (s: { status: string; source: string }) =>
-  s.status === "confirmed" && s.source !== "hu_group" && s.source !== "private_weekly";
+  s.status === "confirmed" && !isGroupSource(s.source) && s.source !== "private_weekly";
 
 /** The one class of a suggestion, in the shape the Apps Script reads. */
 export function suggestionJob(s: Suggestion & { id: string; meeting_url?: string | null }) {

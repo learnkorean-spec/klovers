@@ -26,17 +26,29 @@ export type Notice = {
   linkLabel: string;
 };
 
-const isHuGroup = (s: Suggestion) => s.source === "hu_group";
+/**
+ * A new group time: "hu_group" is Hungarian, "hu_group_english_level_2" and
+ * "hu_group_arabic_fusha_level_1" the other two (24 Dec 2026).
+ */
+export const isGroupSource = (source: string) => source === "hu_group" || source.startsWith("hu_group_");
+export const groupCourse = (source: string): "hungarian" | "english" | "arabic" =>
+  source.startsWith("hu_group_english") ? "english" : source.startsWith("hu_group_arabic") ? "arabic" : "hungarian";
+const GROUP_NAME = {
+  hungarian: { ar: "مجموعة المجرية", en: "Hungarian" },
+  english: { ar: "مجموعة الإنجليزي", en: "English" },
+  arabic: { ar: "مجموعة العربي", en: "Arabic" },
+} as const;
+const isHuGroup = (s: Suggestion) => isGroupSource(s.source);
 
 /** Personal trials are 30 minutes, Hungarian groups 45 (same rule as the admin panel, Re 22 Dec 2026). */
 export const lengthFor = (s: Pick<Suggestion, "source" | "duration_min">) =>
-  s.source.startsWith("personal_trial_") ? 30 : s.source === "hu_group" ? 45 : s.duration_min;
+  s.source.startsWith("personal_trial_") ? 30 : isGroupSource(s.source) ? 45 : s.duration_min;
 
 export const seatBotLink = (code: string) => `https://t.me/${BOT_USERNAME}?start=${code}`;
 
 /** Where the other free times are for each kind of request. */
 export function otherTimesLink(source: string): string {
-  if (source === "hu_group") return `${SITE}/learn-hungarian#start`;
+  if (isGroupSource(source)) return `${SITE}/learn-${groupCourse(source)}#start`;
   if (source === "personal_trial_hungarian") return `${SITE}/learn-hungarian`;
   if (source === "personal_trial_arabic") return `${SITE}/learn-arabic`;
   if (source === "personal_trial_english") return `${SITE}/learn-english`;
@@ -80,12 +92,13 @@ export function buildNotice(s: Suggestion, seatCode: string | null): Notice {
 
   if (isHuGroup(s)) {
     const link = seatCode ? seatBotLink(seatCode) : otherTimesLink(s.source);
+    const g = GROUP_NAME[groupCourse(s.source)];
     return {
-      subject: "Your Hungarian group time is confirmed | تم تأكيد موعد مجموعة المجرية",
-      ar: `أهلاً ${name} 👋\nتم تأكيد موعد مجموعة المجرية اللي اقترحته ✅\n${when(s, true, true)}، ${len} دقيقة، من ${firstDay(s, true)}.\n\n` +
+      subject: `Your ${g.en} group time is confirmed | تم تأكيد موعد ${g.ar}`,
+      ar: `أهلاً ${name} 👋\nتم تأكيد موعد ${g.ar} اللي اقترحته ✅\n${when(s, true, true)}، ${len} دقيقة، من ${firstDay(s, true)}.\n\n` +
         `مقعدك محجوز. المجموعة بتبدأ لما نكون 3 طلاب، ومش هتدفع غير ساعتها.\n` +
         `افتح البوت على تيليجرام عشان نبلغك أول ما المجموعة تكتمل:\n${link}`,
-      en: `Hi ${name}, your suggested Hungarian group time is confirmed: every ${when(s, false, true)}, ${len} minutes, from ${firstDay(s, false)}.\n\n` +
+      en: `Hi ${name}, your suggested ${g.en} group time is confirmed: every ${when(s, false, true)}, ${len} minutes, from ${firstDay(s, false)}.\n\n` +
         `Your seat is saved. The group starts when 3 students join, and you pay only then.\n` +
         `Open our Telegram bot so we can tell you the moment it is full:\n${link}`,
       link,

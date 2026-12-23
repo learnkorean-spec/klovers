@@ -19,7 +19,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { getTelegramConfig, sendText, tg } from "../_shared/telegram.ts";
 import { huGroupTitle, huInviteText } from "../_shared/huGroupInvite.ts";
-import { liveText, paidText, paymentText, startedUnpaidText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
+import { reminderDue, reminderText, liveText, paidText, paymentText, startedUnpaidText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     console.error(e);
     return new Response(JSON.stringify({ error: "config error" }), { status: 500 });
   }
-  const out = { expired: 0, asked: 0, links: 0, invites: 0, paid_notes: 0, no_telegram: 0, errors: [] as string[] };
+  const out = { expired: 0, asked: 0, links: 0, invites: 0, paid_notes: 0, no_telegram: 0, reminders: 0, errors: [] as string[] };
   const now = Date.now();
 
   const { data: slots } = await supabase.from("hu_group_slots").select("*").eq("is_active", true);
@@ -154,6 +154,29 @@ Deno.serve(async (req) => {
           out.links++;
         } else out.errors.push(`link ${seat.id}: ${r.description}`);
       }
+    }
+
+    // Before each class: the link in the class group, or to each student when
+    // the class has no Telegram group (24 Dec 2026, same as the Korean groups).
+    const classDate = reminderDue(slot as HuSlot & { reminded_on?: string | null }, new Date(now));
+    if (classDate) {
+      const { data: chat, error: chatError } = await supabase.from("telegram_chats").select("chat_id").eq("hu_slot_id", slot.id).limit(1).maybeSingle();
+      if (chatError) out.errors.push(`chat ${slot.name}: ${chatError.message}`);
+      const linked = seats.filter((s) => s.chat_id && ["active", "payment_due", "paid"].includes(s.status)).map((s) => s.chat_id!);
+      const text = reminderText(slot);
+      let reached = 0;
+      if (chat?.chat_id) {
+        const r = await sendText(cfg.bot_token, chat.chat_id, text);
+        if (r.ok) reached++; else out.errors.push(`reminder ${slot.name}: ${r.description}`);
+      }
+      if (!reached) for (const id of new Set(linked)) {
+        const r = await sendText(cfg.bot_token, id, text);
+        if (r.ok) reached++; else out.errors.push(`reminder ${slot.name}: ${r.description}`);
+      }
+      const { error: stampError } = await supabase.from("hu_group_slots").update({ reminded_on: classDate }).eq("id", slot.id);
+      if (stampError) out.errors.push(stampError.message);
+      if (reached) out.reminders += reached;
+      else await sendText(cfg.bot_token, cfg.admin_chat_id, `⚠️ ${slot.name}: تذكير الحصة ما وصلش لحد. ابعتي الرابط يدوي:\n${slot.meeting_url}`);
     }
   }
 

@@ -19,7 +19,7 @@ import { addSuggestionToCalendar, goesOnCalendar } from "../_shared/suggestionCa
 import { askWhichStudent } from "../_shared/suggestionStudent.ts";
 import { bookingLine, bookSuggestion, hasPlan } from "../_shared/suggestionBooking.ts";
 import { getTelegramConfig, sendText } from "../_shared/telegram.ts";
-import { buildNotice, noticeText, type Suggestion } from "../_shared/timeSuggestionNotice.ts";
+import { isGroupSource, buildNotice, noticeText, type Suggestion } from "../_shared/timeSuggestionNotice.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
   }
 
   let seatCode: string | null = null;
-  if (row.source === "hu_group" && row.status === "confirmed" && row.hu_seat_id) {
+  if (isGroupSource(row.source) && row.status === "confirmed" && row.hu_seat_id) {
     const { data: seat } = await db.from("hu_group_seats").select("link_code").eq("id", row.hu_seat_id).maybeSingle();
     seatCode = seat?.link_code ?? null;
   }
@@ -119,7 +119,7 @@ Deno.serve(async (req) => {
     } catch (e) {
       errors.push(`telegram: ${String(e)}`);
     }
-  } else if (row.source !== "hu_group") {
+  } else if (!isGroupSource(row.source)) {
     // Unknown to the bot: Re picks the student from a list on Telegram.
     try {
       const failed = await askWhichStudent(db, await getTelegramConfig(db), row, via.includes("email"));

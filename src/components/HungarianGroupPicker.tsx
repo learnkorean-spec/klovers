@@ -244,8 +244,9 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
           {tr("None suit you? A new student-suggested class is open above: joining it is the fastest way to start.",
             "لا يناسبك أي موعد؟ يوجد أعلاه موعد جديد اقترحه طالب، والانضمام إليه أسرع طريقة للبدء.")}
         </p>
-      ) : course === "hungarian" ? (
-        <SuggestTime source="hu_group" className="mt-4"
+      ) : course === "hungarian" || level ? (
+        <SuggestTime className="mt-4"
+          source={course === "hungarian" ? "hu_group" : `hu_group_${course}${track ? `_${track}` : ""}_${level}`}
           description={tr(
             "Pick one of the teacher's free hours. Once she confirms, it becomes a new weekly group class with your seat saved, and other students can join it.",
             "اختر من الأوقات المتاحة للمعلمة. بعد موافقتها يصبح موعدًا أسبوعيًا لمجموعة جديدة ومقعدك محجوز فيه، ويمكن لطلاب آخرين الانضمام.",

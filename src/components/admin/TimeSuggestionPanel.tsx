@@ -6,7 +6,7 @@ import { toast } from "@/hooks/use-toast";
 import { TIMEZONE } from "@/constants/scheduling";
 import { weeklyClassFromSuggestion } from "@/lib/weeklyClassFromSuggestion";
 import { LEVEL_SELECT_OPTIONS, normalizeLevel } from "@/constants/levels";
-import { buildNotice, noticeText } from "../../../supabase/functions/_shared/timeSuggestionNotice";
+import { isGroupSource, buildNotice, noticeText } from "../../../supabase/functions/_shared/timeSuggestionNotice";
 
 type Row = {
   id: string; user_id: string | null; name: string; contact: string; source: string;
@@ -32,11 +32,12 @@ const SOURCE_LABELS: Record<string, string> = {
   private_weekly: "Private student: weekly class",
   hu_group: "Hungarian group: new class",
 };
-const sourceLabel = (s: string) => SOURCE_LABELS[s] ?? s;
+const sourceLabel = (s: string) => SOURCE_LABELS[s]
+  ?? (isGroupSource(s) ? `New group: ${s.replace("hu_group_", "").replace(/_/g, " ")}` : s);
 
 /** Personal trials are 30 minutes and Hungarian group classes 45 (Re, 22 Dec 2026); others keep the stored length. */
 const lengthFor = (r: Pick<Row, "source" | "duration_min">) =>
-  r.source.startsWith("personal_trial_") ? 30 : r.source === "hu_group" ? 45 : r.duration_min;
+  r.source.startsWith("personal_trial_") ? 30 : isGroupSource(r.source) ? 45 : r.duration_min;
 
 const fmt = (iso: string, tz: string, withDate = true) =>
   new Date(iso).toLocaleString("en-GB", {
@@ -100,7 +101,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
 
   // Hungarian group: after confirming, the student's seat link for the bot.
   useEffect(() => {
-    if (row?.source !== "hu_group" || row.status !== "confirmed") return;
+    if (!row || !isGroupSource(row.source) || row.status !== "confirmed") return;
     void (async () => {
       let seatId = row.hu_seat_id;
       if (!seatId) {
@@ -212,7 +213,7 @@ export const TimeSuggestionPanel = ({ id, onDone }: { id: string | null; onDone:
   if (!row) return null;
   const len = lengthFor(row);
   const start = new Date(row.starts_at);
-  const isGroup = row.source === "hu_group";
+  const isGroup = isGroupSource(row.source);
   // Same words the student was sent automatically (Arabic, then English).
   const notice = buildNotice(row, seatCode);
   const reply = noticeText(notice);
