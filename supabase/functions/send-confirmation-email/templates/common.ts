@@ -86,6 +86,8 @@ export const BRAND_MUTED = "#666666";
  */
 export const LOGO_URL = "https://kloversegy.com/klovers-logo.jpg";
 export const SITE_URL = "https://kloversegy.com";
+/** Same address as CONTACT_EMAIL in src/lib/siteConfig.ts (Re, 22 Dec 2026). */
+export const CONTACT_EMAIL = "learnkorean@kloversegy.com";
 export const WHATSAPP_URL = "https://wa.me/201010003084";
 export const FUNCTION_BASE = "https://ewtdgpbybkceokfohhyg.supabase.co/functions/v1";
 
@@ -215,12 +217,15 @@ export function brandWrapper(content: string, isRtl: boolean, subtitle = "Korean
     <div style="padding: 32px 28px; ${dir} color: ${BRAND_TEXT}; font-size: 15px; line-height: 1.75;">
       ${content}
     </div>
-    <!-- Footer -->
-    <div style="background-color: ${BRAND_BLACK}; padding: 22px 24px; text-align: center;">
-      <p translate="no" class="notranslate" style="color: ${BRAND_YELLOW}; font-size: 13px; margin: 0 0 10px; font-weight: 600;">— The KLovers Team</p>
-      <a href="${SITE_URL}" style="color: #cccccc; font-size: 11px; text-decoration: none;">kloversegy.com</a>
-      <span style="color: #555555; font-size: 11px;"> &nbsp;·&nbsp; </span>
-      <a href="${WHATSAPP_URL}" style="color: #cccccc; font-size: 11px; text-decoration: none;">WhatsApp</a>
+    <!-- Footer: every way to reach the school, as links big enough to tap. -->
+    <div dir="ltr" style="background-color: ${BRAND_BLACK}; padding: 22px 20px; text-align: center; direction: ltr;">
+      <p translate="no" class="notranslate" style="color: ${BRAND_YELLOW}; font-size: 15px; margin: 0 0 8px; font-weight: 700;">${isRtl ? "فريق كلوفرز" : "The Klovers Team"}</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2.2;">
+        <a href="mailto:${CONTACT_EMAIL}" style="color: #ffffff; text-decoration: underline;">${CONTACT_EMAIL}</a><br />
+        <a href="${WHATSAPP_URL}" style="color: #ffffff; text-decoration: underline;">${isRtl ? "واتساب" : "WhatsApp"}</a>
+        <span style="color: #777777;">&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <a href="${SITE_URL}" style="color: #ffffff; text-decoration: underline;">kloversegy.com</a>
+      </p>
     </div>
   </div>`;
 }
