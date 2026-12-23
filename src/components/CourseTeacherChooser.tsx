@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Label } from "@/components/ui/label";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COURSE_LANGUAGES, type CourseLanguage } from "@/lib/courses";
+import { de, deT } from "@/i18n/deRuntime";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 
 type Teacher = { id: string; name: string; name_ar: string | null; photo_url: string | null };
@@ -19,7 +20,7 @@ export default function CourseTeacherChooser(
 ) {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const [teachers, setTeachers] = useState<Teacher[]>([REHAM]);
   const [picked, setPicked] = useState(teacherId ?? REHAM.id);
 
@@ -65,7 +66,7 @@ export default function CourseTeacherChooser(
                 t.id === selected ? "border-primary bg-accent" : "border-border hover:border-primary/50"}`}>
               <img src={t.photo_url || rehamPhoto} alt="" className="h-12 w-12 rounded-full object-cover object-top" />
               <span className="font-semibold text-foreground">
-                {isAr ? `المعلّمة ${t.name_ar || t.name}` : `Teacher ${t.name}`}
+                {isAr ? `المعلّمة ${t.name_ar || t.name}` : deT`Teacher ${t.name}`}
               </span>
             </button>
           ))}

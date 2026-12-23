@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import PayLaterCard from "@/components/PayLaterCard";
@@ -42,16 +43,16 @@ const CourseEnrollPage = () => {
   const { course: raw } = useParams();
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const course = (raw && raw in COURSES ? raw : null) as GroupCourse | null;
   const meta = course ? COURSES[course] : null;
 
   useSEO({
-    title: meta ? (isAr ? `سجّل في دورة ${meta.ar}: اختر باقتك` : `Enrol in ${meta.en}: choose your package`) : "Enrol",
+    title: meta ? (isAr ? `سجّل في دورة ${meta.ar}: اختر باقتك` : deT`Enrol in ${meta.en}: choose your package`) : "Enrol",
     description: meta
       ? (isAr
         ? `اختر باقة ${meta.ar} (جماعي أو خاص)، ثم موعدك، ثم الدفع. نفس خطوات التسجيل في كل دورات Klovers.`
-        : `Choose a ${meta.en} package (group or private), then your time, then payment. The same steps as every Klovers course.`)
+        : deT`Choose a ${meta.en} package (group or private), then your time, then payment. The same steps as every Klovers course.`)
       : "",
   });
 
@@ -96,8 +97,8 @@ const CourseEnrollPage = () => {
     if (error || !data?.enrollment_id) setPayFailed(true);
     else navigate(`/pay/${data.enrollment_id}`);
   };
-  const classesText = (n: number) => tr(`${n} classes`, `${n} ${n <= 10 ? "حصص" : "حصة"}`);
-  const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(`${d} months`, `${d} أشهر`));
+  const classesText = (n: number) => tr(deT`${n} classes`, `${n} ${n <= 10 ? "حصص" : "حصة"}`);
+  const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(deT`${d} months`, `${d} أشهر`));
   const money = (p: PackagePrice) =>
     p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} ${tr("EGP", "جنيه")}` : `$${p.amount}`;
 
@@ -106,10 +107,10 @@ const CourseEnrollPage = () => {
       <Header />
       <main id="main-content" className="flex-1 container mx-auto px-4 py-12 max-w-3xl">
         <Link to={`${isAr ? "/ar" : ""}/${meta.page}`} className="text-sm text-foreground/60 hover:text-foreground">
-          {tr(`← Back to ${meta.en}`, `→ العودة إلى ${meta.ar}`)}
+          {tr(deT`← Back to ${meta.en}`, `→ العودة إلى ${meta.ar}`)}
         </Link>
         <h1 className="mt-4 text-3xl font-bold text-foreground">
-          {tr(`Enrol in ${meta.en}`, `سجّل في دورة ${meta.ar}`)}
+          {tr(deT`Enrol in ${meta.en}`, `سجّل في دورة ${meta.ar}`)}
         </h1>
         <ol className="mt-4 flex gap-4 text-sm">
           {[tr("Package", "الباقة"), tr("Time", "الموعد"), tr("Payment", "الدفع")].map((s, i) => (

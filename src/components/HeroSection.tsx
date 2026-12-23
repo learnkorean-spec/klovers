@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useRef, useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
@@ -201,26 +202,26 @@ const HeroSection = () => {
     {
       icon: "books-stack" as KloverIconName,
       tone: "bg-klovers-yellow",
-      title: isAr ? "دروس مرتّبة" : isId ? "Pelajaran terstruktur" : "Structured lessons",
-      body: isAr ? "من الهانغول إلى المحادثة" : isId ? "Dari Hangul hingga percakapan nyata" : "From Hangul to real conversations",
+      title: isAr ? "دروس مرتّبة" : isId ? "Pelajaran terstruktur" : de("Structured lessons"),
+      body: isAr ? "من الهانغول إلى المحادثة" : isId ? "Dari Hangul hingga percakapan nyata" : de("From Hangul to real conversations"),
     },
     {
       icon: "chat-annyeong" as KloverIconName,
       tone: "bg-ivory",
-      title: isAr ? "تدريب جماعي" : isId ? "Latihan bersama" : "Practice together",
-      body: isAr ? "مجموعات صغيرة مباشرة" : isId ? "Kelompok kecil, kelas langsung" : "Small live groups",
+      title: isAr ? "تدريب جماعي" : isId ? "Latihan bersama" : de("Practice together"),
+      body: isAr ? "مجموعات صغيرة مباشرة" : isId ? "Kelompok kecil, kelas langsung" : de("Small live groups"),
     },
     {
       icon: "globe-plane" as KloverIconName,
       tone: "bg-klovers-yellow",
-      title: isAr ? "كورية حقيقية" : isId ? "Korea yang nyata" : "Real-life Korean",
-      body: isAr ? "لغة يومية وعملية وثقافية" : isId ? "Berguna, praktis, dan membahas budaya" : "Useful, practical, cultural",
+      title: isAr ? "كورية حقيقية" : isId ? "Korea yang nyata" : de("Real-life Korean"),
+      body: isAr ? "لغة يومية وعملية وثقافية" : isId ? "Berguna, praktis, dan membahas budaya" : de("Useful, practical, cultural"),
     },
     {
       icon: "namsan-tower" as KloverIconName,
       tone: "bg-ivory",
-      title: isAr ? "خطوة واضحة" : isId ? "Langkah yang jelas" : "A clear next step",
-      body: isAr ? "بعد كل حصة تتضح الخطوة التالية" : isId ? "Setelah tiap kelas, kamu tahu langkah berikutnya" : "After every class, you know what comes next",
+      title: isAr ? "خطوة واضحة" : isId ? "Langkah yang jelas" : de("A clear next step"),
+      body: isAr ? "بعد كل حصة تتضح الخطوة التالية" : isId ? "Setelah tiap kelas, kamu tahu langkah berikutnya" : de("After every class, you know what comes next"),
     },
   ];
 
@@ -315,13 +316,13 @@ const HeroSection = () => {
               style={{ textShadow: "0 4px 40px rgba(20,20,18,0.9), 0 2px 8px rgba(20,20,18,0.8)" }}
             >
               <span className={`block ${headlineSize}`}>
-                {isAr ? "التحدّث بالكورية يبدأ" : isId ? "Mulai Bicara Bahasa Korea" : "Start Speaking Korean"}
+                {isAr ? "التحدّث بالكورية يبدأ" : isId ? "Mulai Bicara Bahasa Korea" : de("Start Speaking Korean")}
               </span>
               <span
                 className={`block mt-1 ${headlineSize} text-klovers-yellow`}
                 style={{ textShadow: "0 0 60px rgba(255, 255, 0, 0.35), 0 4px 24px rgba(20,20,18,0.7)" }}
               >
-                {isAr ? "من الحصة الأولى" : isId ? "Sejak Kelas Langsung Pertamamu" : "From Your First Live Class"}
+                {isAr ? "من الحصة الأولى" : isId ? "Sejak Kelas Langsung Pertamamu" : de("From Your First Live Class")}
               </span>
             </h1>
 
@@ -332,7 +333,7 @@ const HeroSection = () => {
             >
               {isAr
                 ? "حصص كورية مباشرة أونلاين مع معلمة حقيقية، في مجموعات صغيرة، ومسار واضح من البداية حتى التحدث بثقة."
-                : "Live online Korean classes with a real teacher, small groups, and a clear path from beginner to confident conversation."}
+                : de("Live online Korean classes with a real teacher, small groups, and a clear path from beginner to confident conversation.")}
             </p>
 
             {/* 3. The action. */}
@@ -348,7 +349,7 @@ const HeroSection = () => {
                   onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "homepage_hero_free_trial", metadata: { language } }); } catch {} }}
                 >
                   <KloverIcon name="game-lucky-bag" className="h-6 w-6" />
-                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"}
+                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : de("Book a Free Class")}
                   <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </Button>
@@ -380,7 +381,7 @@ const HeroSection = () => {
             <p className="text-ivory/85 text-sm font-medium" style={{ textShadow: "0 1px 8px rgba(20,20,18,0.8)" }}>
               {isAr
                 ? "مجموعات صغيرة · بالعربية أو الإنجليزية · مناسبة للمبتدئين"
-                : "Small groups · 1:1 in English · Beginner friendly"}
+                : de("Small groups · 1:1 in English · Beginner friendly")}
             </p>
 
             {/* 5 and 6 (the next-class chip and the monthly-window caveat) moved
@@ -402,7 +403,7 @@ const HeroSection = () => {
             className="absolute top-24 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-ivory/35 bg-charcoal/70 px-4 text-xs font-semibold text-ivory backdrop-blur-sm transition-colors hover:border-ivory/60 hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-            {isAr ? "تشغيل الفيديو" : isId ? "Putar video" : "Play video"}
+            {isAr ? "تشغيل الفيديو" : isId ? "Putar video" : de("Play video")}
           </button>
         )}
       </section>
@@ -417,7 +418,7 @@ const HeroSection = () => {
         <div className="absolute bottom-full end-8 z-10 md:end-10">
           <TapCluby
             src={CLUBY_BADGE.src}
-            alt={isAr ? "كلوبي" : isId ? "Cluby" : "Cluby"}
+            alt={isAr ? "كلوبي" : isId ? "Cluby" : de("Cluby")}
             width={CLUBY_BADGE.width}
             height={CLUBY_BADGE.height}
             loading="lazy"
@@ -474,8 +475,8 @@ const HeroSection = () => {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-live-bright" />
               </span>
               <span>
-                <span className="font-semibold text-foreground">{isAr ? "أقرب حصة مجانية:" : isId ? "Kelas gratis berikutnya:" : "Next free class:"}</span>{" "}
-                {nextClass.day} · {nextClass.time} {isAr ? "بالتوقيت المحلي" : isId ? "waktu lokalmu" : "your time"}
+                <span className="font-semibold text-foreground">{isAr ? "أقرب حصة مجانية:" : isId ? "Kelas gratis berikutnya:" : de("Next free class:")}</span>{" "}
+                {nextClass.day} · {nextClass.time} {isAr ? "بالتوقيت المحلي" : isId ? "waktu lokalmu" : de("your time")}
                 {nextClass.zoneName && <span className="text-muted-foreground"> ({nextClass.zoneName})</span>}
               </span>
             </div>
@@ -486,13 +487,13 @@ const HeroSection = () => {
               ? "الحصص التجريبية تُفتح مرة كل شهر. وإن لم يكن هذا الموعد مناسبًا، فاختبار تحديد المستوى مفتوح كل يوم: "
               : isId
                 ? "Kelas percobaan dibuka sebulan sekali. Jika tanggal ini tidak cocok, tes penempatan terbuka setiap hari: "
-                : "Trial classes open once a month. If this date does not suit you, the placement test is open every day: "}
+                : de("Trial classes open once a month. If this date does not suit you, the placement test is open every day: ")}
             <Link
               to="/placement-test"
               onClick={() => { try { logLeadEvent({ source_type: "placement_test", cta_label: "homepage_hero_placement", metadata: { language } }); } catch {} }}
               className="font-semibold text-foreground underline underline-offset-4 hover:text-foreground/80"
             >
-              {isAr ? "اختبار المستوى الآن" : isId ? "Ikuti tes penempatan" : "Take the placement test"}
+              {isAr ? "اختبار المستوى الآن" : isId ? "Ikuti tes penempatan" : de("Take the placement test")}
             </Link>
           </p>
         </div>

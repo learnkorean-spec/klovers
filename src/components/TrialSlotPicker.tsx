@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -72,8 +73,8 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
-  const backLabel = isAr ? "→ رجوع" : "← Back";
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
+  const backLabel = isAr ? "→ رجوع" : de("← Back");
   const [slots, setSlots] = useState<TrialSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -328,7 +329,7 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
             {availableSlots.map((s) => (
               <SelectItem key={keyFor(s)} value={keyFor(s)}>
                 {labelFor(s)}
-                {s.booked_count > 0 && tr(` · ${s.booked_count} already joined`, ` · انضم ${s.booked_count}`, ` · ${s.booked_count} sudah bergabung`)}
+                {s.booked_count > 0 && tr(deT` · ${s.booked_count} already joined`, ` · انضم ${s.booked_count}`, ` · ${s.booked_count} sudah bergabung`)}
               </SelectItem>
             ))}
           </SelectContent>

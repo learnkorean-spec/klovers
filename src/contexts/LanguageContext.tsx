@@ -7,7 +7,9 @@ import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/
 // 2026). It has no dedicated URL twin yet (see translations.ts's "id" block
 // comment) — it is a display-language choice like a browser setting, not a
 // separate landing page, so none of the AR_HOME/twin logic below applies to it.
-type Language = "en" | "ar" | "id";
+// "de" is German, a display language like "id" (23 Dec 2026). Its strings are
+// a flat English -> German table, see src/i18n/deRuntime.ts.
+type Language = "en" | "ar" | "id" | "de";
 
 /**
  * The Arabic homepage (24 Sep 2026). The one URL whose language is fixed by
@@ -101,6 +103,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+import { deDeep, loadGerman, setGermanActive } from "@/i18n/deRuntime";
 import { translations as baseTranslations } from "@/i18n/translations";
 import { dashboardPageExtra } from "@/i18n/dashboardPageExtra";
 
@@ -129,6 +132,17 @@ const prefersArabicOnFirstVisit = (): boolean => {
     if (/bot|crawl|spider|slurp|lighthouse|headlesschrome|prerender/i.test(navigator.userAgent || "")) return false;
     const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
     return first.toLowerCase().startsWith("ar");
+  } catch {
+    return false;
+  }
+};
+
+/** The same, for a browser whose first language is German. */
+const prefersGermanOnFirstVisit = (): boolean => {
+  try {
+    if (/bot|crawl|spider|slurp|lighthouse|headlesschrome|prerender/i.test(navigator.userAgent || "")) return false;
+    const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return first.toLowerCase().startsWith("de");
   } catch {
     return false;
   }
@@ -165,7 +179,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const asked = languageFromSearch(window.location.search);
     if (asked) return asked;
     const saved = localStorage.getItem("k-lovers-lang");
-    if (saved === "ar" || saved === "en" || saved === "id") return saved;
+    if (saved === "ar" || saved === "en" || saved === "id" || saved === "de") return saved;
     // First visit, nothing chosen yet (24 Nov 2026): a browser set to Arabic
     // reads Arabic. Arabic posts, Arabic emails and WhatsApp links all point at
     // the English URLs ("/free-trial", "/enroll-now"), so an Arabic reader on a
@@ -181,8 +195,22 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       }
       return "ar";
     }
+    if (prefersGermanOnFirstVisit()) return "de";
     return "en";
   });
+
+  // The German table is loaded only for German visitors; re-render when it
+  // arrives. Set during render so every child sees the right answer.
+  setGermanActive(language === "de");
+  const [, setGermanReady] = useState(false);
+  useEffect(() => {
+    if (language !== "de") return;
+    let cancelled = false;
+    void loadGerman().then(() => !cancelled && setGermanReady(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   useEffect(() => {
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -249,7 +277,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
         const { error: writeError } = await supabase
           .from("profiles")
-          .update({ language })
+          // Emails and the bot write only in Arabic or English, and treat any
+          // other value as Arabic, so a German reader is stored as English.
+          .update({ language: language === "de" ? "en" : language })
           .eq("user_id", userId);
         if (writeError) {
           console.error("language: profile write failed:", writeError.message);
@@ -307,7 +337,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       // New: t("section.nested.key")
       allKeys = sectionOrPath.split(".");
     }
-    let result: any = translations[language] as any;
+    // German has no nested block: it reads the English one and maps the text.
+    let result: any = translations[language === "de" ? "en" : language] as any;
     for (const k of allKeys) {
       result = result?.[k];
     }
@@ -320,7 +351,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
         result = result?.[k];
       }
     }
-    return result;
+    return language === "de" ? deDeep(result) : result;
   };
 
   const t = (sectionOrPath: string, key?: string): string => {

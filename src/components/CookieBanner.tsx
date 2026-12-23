@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ const CookieBanner = () => {
   return (
     <div
       role="region"
-      aria-label={isAr ? "إشعار ملفات تعريف الارتباط" : isId ? "Pemberitahuan cookie" : "Cookie notice"}
+      aria-label={isAr ? "إشعار ملفات تعريف الارتباط" : isId ? "Pemberitahuan cookie" : de("Cookie notice")}
       dir={isAr ? "rtl" : "ltr"}
       className="klovers-consent fixed bottom-0 inset-x-0 z-[150] p-3 sm:p-4 pointer-events-none"
     >
@@ -68,9 +69,9 @@ const CookieBanner = () => {
             ? "نستخدم ملفات تعريف الارتباط للتحليلات لتحسين التجربة. القبول أو الرفض متاح، ويعمل الموقع بشكل طبيعي في الحالتين. التفاصيل في "
             : isId
               ? "Kami menggunakan cookie analitik untuk meningkatkan pengalamanmu. Kamu bisa menerima atau menolak, situs tetap berjalan normal di kedua pilihan. Lihat "
-              : "We use analytics cookies to improve your experience. You can accept or decline; the site works the same either way. See our "}
+              : de("We use analytics cookies to improve your experience. You can accept or decline; the site works the same either way. See our ")}
           <a href="/privacy-policy" className="underline hover:text-foreground transition-colors">
-            {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy"}
+            {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : de("Privacy Policy")}
           </a>
           {isAr ? "." : "."}
         </p>
@@ -81,14 +82,14 @@ const CookieBanner = () => {
             onClick={() => choose("denied")}
             className="h-8 min-w-[5.5rem] text-xs font-semibold"
           >
-            {isAr ? "رفض" : isId ? "Tolak" : "Decline"}
+            {isAr ? "رفض" : isId ? "Tolak" : de("Decline")}
           </Button>
           <Button
             size="sm"
             onClick={() => choose("granted")}
             className="h-8 min-w-[5.5rem] text-xs font-semibold"
           >
-            {isAr ? "موافق" : isId ? "Terima" : "Accept"}
+            {isAr ? "موافق" : isId ? "Terima" : de("Accept")}
           </Button>
         </div>
       </div>

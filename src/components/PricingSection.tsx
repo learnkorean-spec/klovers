@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -145,7 +146,7 @@ const PricingSection = () => {
   // main script is Arabic. They live here rather than in translations.ts for
   // the same reason WhyLearnKorean's copy does: that file is too large to edit
   // in place with the tooling available. Move them when there is git access.
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
   const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : isId ? COUNTRY_ID[c] ?? c : c);
   // Once she has picked a country herself, a late-arriving profile must not
   // yank the page out from under her.
@@ -206,14 +207,14 @@ const PricingSection = () => {
         ? `${arNumber(per)} ${CURRENCY_AR[price.currency] ?? price.currency} شهريًا`
         : isId
         ? `${per.toLocaleString()} ${price.currency}/bln`
-        : `${per.toLocaleString()} ${price.currency}/mo`;
+        : deT`${per.toLocaleString()} ${price.currency}/mo`;
     }
     if (price.usd) {
       return isAr
         ? `${toArabicDigits(Math.round(price.usd / n))} دولار شهريًا`
         : isId
         ? `$${Math.round(price.usd / n)}/bln`
-        : `$${Math.round(price.usd / n)}/mo`;
+        : deT`$${Math.round(price.usd / n)}/mo`;
     }
     return "";
   };
@@ -582,8 +583,8 @@ const PricingSection = () => {
           </div>
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="growth-chart" className="h-10 w-10" />
-            <p className="text-sm font-semibold text-foreground">{tr(`${RATING.value} ★ Google rating`, `تقييم ${toArabicDigits(RATING.value).replace(".", "٫")} على جوجل`, `${RATING.value} ★ rating Google`)}</p>
-            <p className="text-xs text-muted-foreground">{tr(`From ${RATING.count} Google reviews`, `من ${toArabicDigits(RATING.count)} مراجعات جوجل`, `Dari ${RATING.count} ulasan Google`)}</p>
+            <p className="text-sm font-semibold text-foreground">{tr(deT`${RATING.value} ★ Google rating`, `تقييم ${toArabicDigits(RATING.value).replace(".", "٫")} على جوجل`, `${RATING.value} ★ rating Google`)}</p>
+            <p className="text-xs text-muted-foreground">{tr(deT`From ${RATING.count} Google reviews`, `من ${toArabicDigits(RATING.count)} مراجعات جوجل`, `Dari ${RATING.count} ulasan Google`)}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <KloverIcon name="chat-annyeong" className="h-10 w-10" />

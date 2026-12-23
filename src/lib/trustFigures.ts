@@ -1,3 +1,4 @@
+import { deDeep } from "@/i18n/deRuntime";
 /**
  * Trust figures — the ONE place the site's social-proof numbers live.
  *
@@ -90,7 +91,7 @@ const AR: typeof EN = {
 };
 
 /** Bilingual trust copy, built from the constants above. */
-export const trustCopy = (language: string): typeof EN => (language === "ar" ? AR : EN);
+export const trustCopy = (language: string): typeof EN => (language === "ar" ? AR : language === "de" ? (deDeep(EN) as typeof EN) : EN);
 
 /**
  * Claims the site cannot back with data, and what each becomes. Used on copy

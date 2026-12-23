@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -169,7 +170,7 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
       ) : isId ? (
         "Harga tergantung negara"
       ) : (
-        "Prices depend on your country"
+        de("Prices depend on your country")
       )}
       {" · "}
       <Link
@@ -181,14 +182,14 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
             Say so, and make the country picker the way out of it - the link is
             already where they choose. */}
         {!price
-          ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : "View pricing"
+          ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : de("View pricing")
           : price.resolved
-            ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : "View pricing"
+            ? isAr ? "عرض الأسعار" : isId ? "Lihat harga" : de("View pricing")
             : isAr
               ? "الأسعار بالدولار: اختيار البلد يُظهر السعر المحلي"
               : isId
                 ? "Harga dalam USD: pilih negaramu untuk melihat harga lokal"
-                : "Prices in USD: choose your country for local pricing"}
+                : de("Prices in USD: choose your country for local pricing")}
         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
       </Link>
     </p>

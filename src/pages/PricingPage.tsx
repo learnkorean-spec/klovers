@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
@@ -174,7 +175,7 @@ const ExitNudge = () => {
           {/* Cluby holding his star, in place of the old gift emoji. */}
           <img
             src="/assets/cluby/cluby-star.webp"
-            alt={isAr ? "كلوبي يحمل نجمة" : isId ? "Cluby memegang bintang" : "Cluby holding a star"}
+            alt={isAr ? "كلوبي يحمل نجمة" : isId ? "Cluby memegang bintang" : de("Cluby holding a star")}
             width={333}
             height={440}
             decoding="async"
@@ -217,7 +218,7 @@ const PricingStory = () => {
       <figure className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
         <img
           src="/assets/cluby/cafe.webp"
-          alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : isId ? "Dua teman dan Cluby belajar bahasa Korea bersama di kafe" : "Two friends and Cluby studying Korean together at a café"}
+          alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : isId ? "Dua teman dan Cluby belajar bahasa Korea bersama di kafe" : de("Two friends and Cluby studying Korean together at a café")}
           width={1200}
           height={800}
           decoding="async"
@@ -229,7 +230,7 @@ const PricingStory = () => {
               ? "صديقان، وطاولة واحدة في المقهى، وقليل من الكورية كل أسبوع."
               : isId
               ? "Dua teman, satu meja kafe, dan sedikit lebih banyak bahasa Korea setiap minggu."
-              : "Two friends, one café table, a little more Korean every week."}
+              : de("Two friends, one café table, a little more Korean every week.")}
           </span>
         </figcaption>
       </figure>
@@ -242,12 +243,12 @@ const PricingPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "الأسعار والخطط" : isId ? "Harga & Paket" : "Pricing & Plans",
+    title: isAr ? "الأسعار والخطط" : isId ? "Harga & Paket" : de("Pricing & Plans"),
     description: isAr
       ? "أسعار كلوفرز تختلف حسب البلد. حصص جماعية مرة في الأسبوع لمدة شهر أو ٣ أو ٦ أشهر (٤ أو ١٢ أو ٢٤ حصة)، وحصص خاصة أيضًا."
       : isId
       ? "Harga Klovers ditentukan berdasarkan negara. Kelas grup seminggu sekali: 1, 3, atau 6 bulan (4, 12, atau 24 kelas). Kelas privat juga tersedia."
-      : "Klovers prices are set by country. Group classes once a week: 1, 3 or 6 months (4, 12 or 24 classes). Private classes too.",
+      : de("Klovers prices are set by country. Group classes once a week: 1, 3 or 6 months (4, 12 or 24 classes). Private classes too."),
     canonical: "https://kloversegy.com/pricing",
   });
 

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
@@ -36,7 +37,7 @@ const FreeTrialPage = () => {
   // Bahasa text is optional per call site (2 Dec 2026): when not given, a
   // Bahasa visitor just sees the English copy, same graceful fallback as the
   // rest of the "id" locale.
-  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : en);
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : de(en));
 
   // World mode (25 Sep 2026): /free-trial is the Conversation Café, the
   // first stop in the Klovers world (src/config/klovers-world.ts). The copy
@@ -110,12 +111,12 @@ const FreeTrialPage = () => {
       time: slot.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }),
       languageLabel: [
         slot.language === "arabic"
-          ? (isAr ? "الحصة بالعربية" : isId ? "Kelas berbahasa Arab" : "Class in Arabic")
+          ? (isAr ? "الحصة بالعربية" : isId ? "Kelas berbahasa Arab" : de("Class in Arabic"))
           : slot.language === "english"
-            ? (isAr ? "الحصة بالإنجليزية" : isId ? "Kelas berbahasa Inggris" : "Class in English")
+            ? (isAr ? "الحصة بالإنجليزية" : isId ? "Kelas berbahasa Inggris" : de("Class in English"))
             : null,
         (slot.bookedCount ?? 0) > 0
-          ? (isAr ? `انضم ${slot.bookedCount}` : isId ? `${slot.bookedCount} sudah bergabung` : `${slot.bookedCount} already joined`)
+          ? (isAr ? `انضم ${slot.bookedCount}` : isId ? `${slot.bookedCount} sudah bergabung` : deT`${slot.bookedCount} already joined`)
           : null,
       ].filter(Boolean).join(" · ") || null,
       isFull: seatsLeft(slot) === 0,
@@ -153,12 +154,12 @@ const FreeTrialPage = () => {
   ];
 
   useSEO({
-    title: isAr ? "حجز حصة كورية مجانية" : isId ? "Pesan Kelas Korea Gratismu" : "Book Your Free Korean Class",
+    title: isAr ? "حجز حصة كورية مجانية" : isId ? "Pesan Kelas Korea Gratismu" : de("Book Your Free Korean Class"),
     description: isAr
       ? "حصة كورية مباشرة مجانية مدتها ٣٠ دقيقة مع معلّمة حقيقية، بالعربية أو بالإنجليزية، ودون بطاقة دفع."
       : isId
         ? "Coba kelas bahasa Korea langsung gratis selama 30 menit di Klovers. Pengajar sungguhan, tanpa kartu kredit."
-        : "Try a free 30-minute live Korean class at Klovers. A real teacher, no credit card.",
+        : de("Try a free 30-minute live Korean class at Klovers. A real teacher, no credit card."),
     canonical: "https://kloversegy.com/free-trial",
   });
 
@@ -170,25 +171,25 @@ const FreeTrialPage = () => {
     // Arabic URLs (28 Sep 2026). Same facts as the visible page.
     const home = isAr ? "https://kloversegy.com/ar" : "https://kloversegy.com";
     const pageUrl = isAr ? "https://kloversegy.com/ar/free-trial" : "https://kloversegy.com/free-trial";
-    const brand = isAr ? "كلوفرز" : "Klovers";
+    const brand = isAr ? "كلوفرز" : de("Klovers");
     el.textContent = JSON.stringify([
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": isAr ? "الرئيسية" : "Home", "item": home },
-          { "@type": "ListItem", "position": 2, "name": isAr ? "حصة كورية تجريبية مجانية" : "Free Korean Trial Class", "item": pageUrl },
+          { "@type": "ListItem", "position": 1, "name": isAr ? "الرئيسية" : de("Home"), "item": home },
+          { "@type": "ListItem", "position": 2, "name": isAr ? "حصة كورية تجريبية مجانية" : de("Free Korean Trial Class"), "item": pageUrl },
         ],
       },
       {
         "@context": "https://schema.org",
         "@type": "Course",
-        "name": isAr ? "حصة كورية تجريبية مجانية" : "Free Trial Korean Class",
+        "name": isAr ? "حصة كورية تجريبية مجانية" : de("Free Trial Korean Class"),
         "description": isAr
           ? "حصة كورية مباشرة مدتها ٣٠ دقيقة مع معلّمة حقيقية. مجانية ودون بطاقة دفع."
-          : "30-minute live Korean class with a real teacher. Free, no credit card required.",
+          : de("30-minute live Korean class with a real teacher. Free, no credit card required."),
         "provider": { "@type": "Organization", "name": brand, "url": "https://kloversegy.com" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": isAr ? "حصة تجريبية مجانية" : "Free Trial" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": isAr ? "حصة تجريبية مجانية" : de("Free Trial") },
         "inLanguage": "ko",
         "url": pageUrl,
         ...(slots.length > 0
@@ -205,10 +206,10 @@ const FreeTrialPage = () => {
       {
         "@context": "https://schema.org",
         "@type": "Event",
-        "name": isAr ? "حصة كورية تجريبية مجانية من كلوفرز" : "Free Korean Trial Class by Klovers",
+        "name": isAr ? "حصة كورية تجريبية مجانية من كلوفرز" : de("Free Korean Trial Class by Klovers"),
         "description": isAr
           ? "حصة كورية مباشرة مدتها ٣٠ دقيقة مع معلّمة حقيقية. مجانية ودون بطاقة دفع."
-          : "Join a 30-minute live Korean class with a real teacher. Free, no credit card needed.",
+          : de("Join a 30-minute live Korean class with a real teacher. Free, no credit card needed."),
         "url": pageUrl,
         "inLanguage": isAr ? "ar" : "en",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -360,7 +361,7 @@ const FreeTrialPage = () => {
                         See SOCIAL_PROOF_MIN_COUNT. No invented avatars. */}
                     {bookedCount !== null && bookedCount >= SOCIAL_PROOF_MIN_COUNT && (
                       <p className="text-sm font-black text-foreground leading-tight self-center">
-                        {isAr ? `${bookedCount}+ حضروا الحصة التجريبية` : isId ? `${bookedCount}+ sudah mengikuti kelas percobaan` : `${bookedCount}+ have taken the trial`}
+                        {isAr ? `${bookedCount}+ حضروا الحصة التجريبية` : isId ? `${bookedCount}+ sudah mengikuti kelas percobaan` : deT`${bookedCount}+ have taken the trial`}
                       </p>
                     )}
                   </div>
@@ -383,7 +384,7 @@ const FreeTrialPage = () => {
                             ? `الأماكن المتبقية في الحصص بالعربية: ${toArabicDigits(spotsRemaining)}`
                             : isId
                               ? `${spotsRemaining} tempat tersisa di kelas Bahasa Inggris`
-                              : `${spotsRemaining} ${spotsRemaining === 1 ? "spot" : "spots"} left in English classes`}
+                              : deT`${spotsRemaining} ${spotsRemaining === 1 ? "spot" : "spots"} left in English classes`}
                         </span>
                       )}
                     </div>

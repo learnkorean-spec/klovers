@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import PayLaterCard from "@/components/PayLaterCard";
 import SuggestTime from "@/components/SuggestTime";
 import CourseTeacherChooser from "@/components/CourseTeacherChooser";
@@ -128,12 +129,12 @@ const EnrollNowPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "التسجيل في حصص الكورية" : isId ? "Daftar Kelas Bahasa Korea" : "Enroll in Korean Classes | Klovers",
+    title: isAr ? "التسجيل في حصص الكورية" : isId ? "Daftar Kelas Bahasa Korea" : de("Enroll in Korean Classes | Klovers"),
     description: isAr
       ? "التسجيل في كلوفرز: اختيار نوع الحصة والجدول، ثم بدء التحدث بالكورية بثقة في حصص مباشرة عبر الإنترنت مع معلمة حقيقية."
       : isId
       ? "Bergabung dengan Klovers: pilih jenis kelas dan jadwal, lalu mulai berbicara bahasa Korea dengan percaya diri di kelas online langsung bersama guru asli."
-      : "Join Klovers: choose your class type and schedule, then start speaking Korean with confidence in live online classes with a real teacher.",
+      : de("Join Klovers: choose your class type and schedule, then start speaking Korean with confidence in live online classes with a real teacher."),
     canonical: isAr ? "https://kloversegy.com/ar/enroll-now" : "https://kloversegy.com/enroll-now",
     alternates: { en: "https://kloversegy.com/enroll-now", ar: "https://kloversegy.com/ar/enroll-now" },
   });
@@ -829,27 +830,27 @@ const EnrollNowPage = () => {
       .eq("active", true)
       .maybeSingle();
     if (error || !data) {
-      setPromoError(isAr ? "رمز الخصم غير صحيح. تُرجى المراجعة والمحاولة مرة أخرى." : isId ? "Kode promo tidak valid. Mohon periksa dan coba lagi." : "Invalid promo code. Please check and try again.");
+      setPromoError(isAr ? "رمز الخصم غير صحيح. تُرجى المراجعة والمحاولة مرة أخرى." : isId ? "Kode promo tidak valid. Mohon periksa dan coba lagi." : de("Invalid promo code. Please check and try again."));
       setPromoLoading(false);
       return;
     }
     if (data.expires_at && new Date(data.expires_at) < new Date()) {
-      setPromoError(isAr ? "انتهت صلاحية رمز الخصم." : isId ? "Kode promo ini sudah kedaluwarsa." : "This promo code has expired.");
+      setPromoError(isAr ? "انتهت صلاحية رمز الخصم." : isId ? "Kode promo ini sudah kedaluwarsa." : de("This promo code has expired."));
       setPromoLoading(false);
       return;
     }
     if (data.max_uses !== null && data.uses_count >= data.max_uses) {
-      setPromoError(isAr ? "وصل رمز الخصم إلى الحد الأقصى للاستخدام." : isId ? "Kode promo ini sudah mencapai batas penggunaan." : "This promo code has reached its usage limit.");
+      setPromoError(isAr ? "وصل رمز الخصم إلى الحد الأقصى للاستخدام." : isId ? "Kode promo ini sudah mencapai batas penggunaan." : de("This promo code has reached its usage limit."));
       setPromoLoading(false);
       return;
     }
     if (data.currency && data.currency !== currency) {
-      setPromoError(isAr ? `هذا الرمز صالح فقط للدفع بعملة ${CURRENCY_AR[data.currency] ?? data.currency}.` : isId ? `Kode ini hanya berlaku untuk pembayaran dalam ${data.currency}.` : `This code is only valid for ${data.currency} payments.`);
+      setPromoError(isAr ? `هذا الرمز صالح فقط للدفع بعملة ${CURRENCY_AR[data.currency] ?? data.currency}.` : isId ? `Kode ini hanya berlaku untuk pembayaran dalam ${data.currency}.` : deT`This code is only valid for ${data.currency} payments.`);
       setPromoLoading(false);
       return;
     }
     setPromoApplied({ code: data.code, discount_pct: data.discount_pct, discount_flat: data.discount_flat, currency: data.currency });
-    toast({ title: isAr ? `طُبّق رمز الخصم «${code}»` : isId ? `Kode promo "${code}" berhasil diterapkan!` : `Promo code "${code}" applied!` });
+    toast({ title: isAr ? `طُبّق رمز الخصم «${code}»` : isId ? `Kode promo "${code}" berhasil diterapkan!` : deT`Promo code "${code}" applied!` });
     setPromoLoading(false);
   };
 
@@ -1007,11 +1008,11 @@ const EnrollNowPage = () => {
 
         {/* Social proof banner */}
         <div className="flex items-center justify-center gap-3 flex-wrap mb-6 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">{isAr ? <><strong className="text-foreground">{toArabicDigits(RATING.value)}</strong> على جوجل ({toArabicDigits(RATING.count)} تقييمات)</> : <><strong className="text-foreground">{RATING.value}</strong> {isId ? `di Google (${RATING.count} ulasan)` : `on Google (${RATING.count} reviews)`}</>}</span>
+          <span className="flex items-center gap-1">{isAr ? <><strong className="text-foreground">{toArabicDigits(RATING.value)}</strong> على جوجل ({toArabicDigits(RATING.count)} تقييمات)</> : <><strong className="text-foreground">{RATING.value}</strong> {isId ? `di Google (${RATING.count} ulasan)` : deT`on Google (${RATING.count} reviews)`}</>}</span>
           <span className="text-border">·</span>
-          <span className="flex items-center gap-1">{isAr ? <>أكثر من <strong className="text-foreground">{toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))}</strong> طالب خلال {toArabicDigits(TEACHING_YEARS_COUNT)} عامًا</> : <><strong className="text-foreground">{STUDENTS_TAUGHT}</strong> {isId ? `siswa diajar selama ${TEACHING_YEARS_COUNT} tahun` : `students taught over ${TEACHING_YEARS_COUNT} years`}</>}</span>
+          <span className="flex items-center gap-1">{isAr ? <>أكثر من <strong className="text-foreground">{toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))}</strong> طالب خلال {toArabicDigits(TEACHING_YEARS_COUNT)} عامًا</> : <><strong className="text-foreground">{STUDENTS_TAUGHT}</strong> {isId ? `siswa diajar selama ${TEACHING_YEARS_COUNT} tahun` : deT`students taught over ${TEACHING_YEARS_COUNT} years`}</>}</span>
           <span className="text-border">·</span>
-          <span className="flex items-center gap-1">{isAr ? "من الهانغول حتى المستوى السادس" : isId ? "Dari Hangul sampai Level 6" : "From Hangul to Level 6"}</span>
+          <span className="flex items-center gap-1">{isAr ? "من الهانغول حتى المستوى السادس" : isId ? "Dari Hangul sampai Level 6" : de("From Hangul to Level 6")}</span>
         </div>
 
         {/* Progress */}
@@ -1098,7 +1099,7 @@ const EnrollNowPage = () => {
                 <>
                   <div className="bg-muted rounded-lg p-4">
                     <p className="text-sm text-muted-foreground mb-1">{t("enrollNow.pricingTier")}</p>
-                    <Badge>{isAr ? `الفئة ${({ local: "المحلية", regional: "الإقليمية", global: "العالمية" } as Record<string, string>)[tier] ?? tier}` : isId ? `Tingkat ${({ local: "Lokal", regional: "Regional", global: "Global" } as Record<string, string>)[tier] ?? tier}` : `${tier.charAt(0).toUpperCase() + tier.slice(1)} Tier`}</Badge>
+                    <Badge>{isAr ? `الفئة ${({ local: "المحلية", regional: "الإقليمية", global: "العالمية" } as Record<string, string>)[tier] ?? tier}` : isId ? `Tingkat ${({ local: "Lokal", regional: "Regional", global: "Global" } as Record<string, string>)[tier] ?? tier}` : deT`${tier.charAt(0).toUpperCase() + tier.slice(1)} Tier`}</Badge>
                   </div>
 
                   <div className="space-y-2">
@@ -1147,7 +1148,7 @@ const EnrollNowPage = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)} aria-label={isAr ? "العودة إلى الخطوة السابقة" : isId ? "Kembali ke langkah sebelumnya" : "Back to previous step"}>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)} aria-label={isAr ? "العودة إلى الخطوة السابقة" : isId ? "Kembali ke langkah sebelumnya" : de("Back to previous step")}>
                   <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
                 <div>
@@ -1176,7 +1177,7 @@ const EnrollNowPage = () => {
               <div className="space-y-1.5">
                 <Label htmlFor="enroll-phone" className="flex items-center gap-1.5">
                   <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />
-                  {isAr ? "رقم الواتساب" : isId ? "Nomor WhatsApp" : "WhatsApp number"}
+                  {isAr ? "رقم الواتساب" : isId ? "Nomor WhatsApp" : de("WhatsApp number")}
                   <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -1195,14 +1196,14 @@ const EnrollNowPage = () => {
                     ? "عشان نقدر نتواصل معاكِ لو احتجنا، حتى لو البريد الإلكتروني ما وصلش."
                     : isId
                     ? "Supaya kami bisa menghubungi kamu bila diperlukan, meskipun email tidak sampai."
-                    : "So we can reach you if needed, even if an email doesn't arrive."}
+                    : de("So we can reach you if needed, even if an email doesn't arrive.")}
                 </p>
               </div>
 
               {classType === "private" && (
                 <div className="space-y-1.5">
                   <Label htmlFor="enroll-focus">
-                    {isAr ? "بتتعلم الكورية لأي مجال؟ اكتب كلمات مفتاحية" : isId ? "Untuk bidang apa kamu belajar? Tulis kata kunci" : "What field are you studying for? Add keywords"}
+                    {isAr ? "بتتعلم الكورية لأي مجال؟ اكتب كلمات مفتاحية" : isId ? "Untuk bidang apa kamu belajar? Tulis kata kunci" : de("What field are you studying for? Add keywords")}
                   </Label>
                   <Textarea
                     id="enroll-focus"
@@ -1211,10 +1212,10 @@ const EnrollNowPage = () => {
                     maxLength={500}
                     value={studyFocus}
                     onChange={(e) => setStudyFocus(e.target.value)}
-                    placeholder={isAr ? "مثال: سفر، شغل، طب، تجميل، دراما، TOPIK" : isId ? "Contoh: travel, kerja, medis, kecantikan, drama, TOPIK" : "e.g. travel, work, medicine, beauty, K-drama, TOPIK"}
+                    placeholder={isAr ? "مثال: سفر، شغل، طب، تجميل، دراما، TOPIK" : isId ? "Contoh: travel, kerja, medis, kecantikan, drama, TOPIK" : de("e.g. travel, work, medicine, beauty, K-drama, TOPIK")}
                   />
                   <p className="text-xs text-muted-foreground">
-                    {isAr ? "عشان نجهز لك أنسب المواد." : isId ? "Supaya kami bisa menyiapkan materi yang paling cocok." : "So we can prepare the best materials for you."}
+                    {isAr ? "عشان نجهز لك أنسب المواد." : isId ? "Supaya kami bisa menyiapkan materi yang paling cocok." : de("So we can prepare the best materials for you.")}
                   </p>
                 </div>
               )}
@@ -1236,7 +1237,7 @@ const EnrollNowPage = () => {
               <div className="space-y-2">
                 <Label>
                   {classType === "private"
-                    ? isAr ? "مواعيد الحصة (ساعة لكل حصة)" : isId ? "Jadwal kelas (1 jam per kelas)" : "Class days (each class is 1 hour)"
+                    ? isAr ? "مواعيد الحصة (ساعة لكل حصة)" : isId ? "Jadwal kelas (1 jam per kelas)" : de("Class days (each class is 1 hour)")
                     : t("enrollNow.preferredDay")}
                 </Label>
                 {classType === "private" && levelSlots.length > 0 && (
@@ -1244,19 +1245,19 @@ const EnrollNowPage = () => {
                     {isEgypt && !egyptCard
                       ? isAr
                         ? "الباقة تشمل يوماً واحداً في الأسبوع. كل يوم إضافي (اختياري) يُحسب بنفس سعر الباقة. المواعيد بتوقيتك."
-                        : "The package covers one day a week. Each extra day (optional) costs the package price again. Times are in your time zone."
+                        : de("The package covers one day a week. Each extra day (optional) costs the package price again. Times are in your time zone.")
                       : isAr
                       ? "يلزم اختيار يوم واحد، ويمكن إضافة أيام أخرى في الأسبوع (اختياري) من نفس الباقة. المواعيد بتوقيتك."
                       : isId
                       ? "Pilih satu hari, lalu tambahkan hari lain dalam seminggu jika mau (opsional), dari paket yang sama. Waktu sesuai zonamu."
-                      : "Pick one day, and add more days a week if you like (optional), from the same package. Times are in your time zone."}
+                      : de("Pick one day, and add more days a week if you like (optional), from the same package. Times are in your time zone.")}
                   </p>
                 )}
                 {classType === "private" && isEgypt && !egyptCard && privatePicks.length > 1 && priced && duration && (
                   <p className="rounded-lg border border-charcoal/20 bg-accent dark:bg-muted p-3 text-sm font-semibold" role="status">
                     {isAr
                       ? `الأيام الإضافية مدفوعة: ${priced.amount} + (${privatePicks.length - 1} × ${priced.amount}) = ${priced.amount * privatePicks.length} EGP مقابل ${4 * Number(duration) * privatePicks.length} حصة.`
-                      : `Extra days are paid: ${priced.amount} + (${privatePicks.length - 1} × ${priced.amount}) = ${priced.amount * privatePicks.length} EGP for ${4 * Number(duration) * privatePicks.length} classes.`}
+                      : deT`Extra days are paid: ${priced.amount} + (${privatePicks.length - 1} × ${priced.amount}) = ${priced.amount * privatePicks.length} EGP for ${4 * Number(duration) * privatePicks.length} classes.`}
                   </p>
                 )}
                 {!selectedLevel ? (
@@ -1280,7 +1281,7 @@ const EnrollNowPage = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-md bg-klovers-green hover:bg-klovers-green/90 text-charcoal px-4 py-2 text-sm font-semibold transition-colors"
                     >
-                      {isAr ? "التواصل عبر واتساب لترتيب موعد خاص" : isId ? "Hubungi kami di WhatsApp untuk atur waktu privat" : "Contact us on WhatsApp to arrange a private time"}
+                      {isAr ? "التواصل عبر واتساب لترتيب موعد خاص" : isId ? "Hubungi kami di WhatsApp untuk atur waktu privat" : de("Contact us on WhatsApp to arrange a private time")}
                     </a>
                   </div>
                 ) : levelSlots.length === 0 ? (
@@ -1316,7 +1317,7 @@ const EnrollNowPage = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-md bg-klovers-green hover:bg-klovers-green/90 text-charcoal px-4 py-2 text-sm font-semibold transition-colors"
                     >
-                      {isAr ? "أو التواصل عبر واتساب لإيجاد موعد مناسب" : isId ? "Atau hubungi kami di WhatsApp untuk cari waktu yang cocok" : "Or contact us on WhatsApp to find a suitable time"}
+                      {isAr ? "أو التواصل عبر واتساب لإيجاد موعد مناسب" : isId ? "Atau hubungi kami di WhatsApp untuk cari waktu yang cocok" : de("Or contact us on WhatsApp to find a suitable time")}
                     </a>
                   </div>
                 ) : (
@@ -1351,7 +1352,7 @@ const EnrollNowPage = () => {
                           </span>
                           {classType === "private" && (
                             <span className={`text-xs ${isSelected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-                              {isAr ? "ساعة" : isId ? "1 jam" : "1 hour"}
+                              {isAr ? "ساعة" : isId ? "1 jam" : de("1 hour")}
                             </span>
                           )}
                         </button>
@@ -1371,7 +1372,7 @@ const EnrollNowPage = () => {
                     rel="noopener noreferrer"
                     className="inline-block text-sm font-medium text-foreground underline underline-offset-4 hover:opacity-80"
                   >
-                    {isAr ? "لا تناسبك هذه المواعيد؟ يمكنك طلب موعد آخر عبر واتساب" : isId ? "Waktu ini tidak cocok? Minta waktu lain lewat WhatsApp" : "These times don't suit you? Ask for another time on WhatsApp"}
+                    {isAr ? "لا تناسبك هذه المواعيد؟ يمكنك طلب موعد آخر عبر واتساب" : isId ? "Waktu ini tidak cocok? Minta waktu lain lewat WhatsApp" : de("These times don't suit you? Ask for another time on WhatsApp")}
                   </a>
                   {classType === "group" && (
                     <div className="rounded-lg bg-muted p-3 text-sm flex flex-wrap items-center justify-between gap-2">
@@ -1380,10 +1381,10 @@ const EnrollNowPage = () => {
                           ? "تفضّل اختيار وقتك بنفسك؟ الحصص الخاصة تعرض كل الأوقات المتاحة."
                           : isId
                           ? "Ingin pilih waktu sendiri? Kelas privat menampilkan semua waktu yang tersedia."
-                          : "Prefer to pick your own time? Private classes show every open time."}
+                          : de("Prefer to pick your own time? Private classes show every open time.")}
                       </span>
                       <Button type="button" size="sm" variant="outline" onClick={() => setClassType("private")}>
-                        {isAr ? "عرض الحصص الخاصة" : isId ? "Lihat kelas privat" : "See private classes"}
+                        {isAr ? "عرض الحصص الخاصة" : isId ? "Lihat kelas privat" : de("See private classes")}
                       </Button>
                     </div>
                   )}
@@ -1407,7 +1408,7 @@ const EnrollNowPage = () => {
                   {!selectedLevel
                     ? t("enrollNow.selectLevelError")
                     : !phoneIsValid
-                    ? (isAr ? "من فضلك أدخلي رقم واتساب صحيح." : isId ? "Mohon masukkan nomor WhatsApp yang valid." : "Please enter a valid WhatsApp number.")
+                    ? (isAr ? "من فضلك أدخلي رقم واتساب صحيح." : isId ? "Mohon masukkan nomor WhatsApp yang valid." : de("Please enter a valid WhatsApp number."))
                     : preferredDays.length === 0
                     ? t("enrollNow.selectDayError")
                     : ""}
@@ -1422,7 +1423,7 @@ const EnrollNowPage = () => {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setStep(2)} aria-label={isAr ? "العودة إلى الخطوة السابقة" : isId ? "Kembali ke langkah sebelumnya" : "Back to previous step"}>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setStep(2)} aria-label={isAr ? "العودة إلى الخطوة السابقة" : isId ? "Kembali ke langkah sebelumnya" : de("Back to previous step")}>
                   <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
                 <div>
@@ -1476,11 +1477,11 @@ const EnrollNowPage = () => {
               {/* Teacher card */}
               <div className="flex items-center gap-3 bg-muted/60 border border-border rounded-xl px-4 py-3">
                 <div className="relative flex-shrink-0">
-                  <img src={rehamPhoto} alt={isAr ? "المعلّمة ريهام" : isId ? "Guru Reham" : "Teacher Reham"} className="w-11 h-11 rounded-full object-cover object-top" />
+                  <img src={rehamPhoto} alt={isAr ? "المعلّمة ريهام" : isId ? "Guru Reham" : de("Teacher Reham")} className="w-11 h-11 rounded-full object-cover object-top" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-sm text-foreground">{isAr ? "المعلّمة ريهام" : isId ? "Guru Reham" : "Teacher Reham"} <span lang="ko">선생님</span> <span className="text-xs font-semibold text-charcoal bg-klovers-yellow border border-charcoal px-1.5 py-0.5 rounded-full ms-1">{isAr ? "خريجة الألسن" : isId ? "Lulusan Al-Alsun" : "Al-Alsun graduate"}</span></p>
-                  <p className="text-xs text-muted-foreground">{isAr ? `${toArabicDigits(TEACHING_YEARS_COUNT)} عامًا من التدريس · أكثر من ${toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))} طالب · من الهانغول حتى المستوى السادس` : isId ? `${TEACHING_YEARS_COUNT}+ tahun · ${STUDENTS_TAUGHT} siswa diajar · Dari Hangul sampai Level 6` : `${TEACHING_YEARS_COUNT}+ years · ${STUDENTS_TAUGHT} students taught · Hangul to Level 6`}</p>
+                  <p className="font-semibold text-sm text-foreground">{isAr ? "المعلّمة ريهام" : isId ? "Guru Reham" : de("Teacher Reham")} <span lang="ko">선생님</span> <span className="text-xs font-semibold text-charcoal bg-klovers-yellow border border-charcoal px-1.5 py-0.5 rounded-full ms-1">{isAr ? "خريجة الألسن" : isId ? "Lulusan Al-Alsun" : de("Al-Alsun graduate")}</span></p>
+                  <p className="text-xs text-muted-foreground">{isAr ? `${toArabicDigits(TEACHING_YEARS_COUNT)} عامًا من التدريس · أكثر من ${toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))} طالب · من الهانغول حتى المستوى السادس` : isId ? `${TEACHING_YEARS_COUNT}+ tahun · ${STUDENTS_TAUGHT} siswa diajar · Dari Hangul sampai Level 6` : deT`${TEACHING_YEARS_COUNT}+ years · ${STUDENTS_TAUGHT} students taught · Hangul to Level 6`}</p>
                 </div>
               </div>
 
@@ -1529,8 +1530,8 @@ const EnrollNowPage = () => {
                     <div className="relative flex-1">
                       <KloverIcon name="badge-blossom" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
-                        placeholder={isAr ? "كود الخصم" : isId ? "Kode promo" : "Promo code"}
-                        aria-label={isAr ? "رمز الخصم" : isId ? "Kode promo" : "Promo code"}
+                        placeholder={isAr ? "كود الخصم" : isId ? "Kode promo" : de("Promo code")}
+                        aria-label={isAr ? "رمز الخصم" : isId ? "Kode promo" : de("Promo code")}
                         value={promoInput}
                         onChange={e => { setPromoInput(e.target.value.toUpperCase()); setPromoError(""); }}
                         onKeyDown={e => e.key === "Enter" && applyPromo()}
@@ -1545,7 +1546,7 @@ const EnrollNowPage = () => {
                       onClick={applyPromo}
                       disabled={!promoInput.trim() || promoLoading}
                     >
-                      {promoLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (isAr ? "تطبيق" : isId ? "Terapkan" : "Apply")}
+                      {promoLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (isAr ? "تطبيق" : isId ? "Terapkan" : de("Apply"))}
                     </Button>
                   </div>
                 ) : (
@@ -1564,7 +1565,7 @@ const EnrollNowPage = () => {
                       onClick={() => { setPromoApplied(null); setPromoInput(""); setPromoError(""); }}
                       className="text-xs text-muted-foreground hover:text-foreground underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
-                      {isAr ? "إزالة" : isId ? "Hapus" : "Remove"}
+                      {isAr ? "إزالة" : isId ? "Hapus" : de("Remove")}
                     </button>
                   </div>
                 )}
@@ -1582,11 +1583,11 @@ const EnrollNowPage = () => {
               {/* Egypt payment method selector */}
               {isEgypt && (
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-foreground">{isAr ? "طريقة الدفع" : isId ? "Metode pembayaran" : "Payment method"}</p>
+                  <p className="text-sm font-medium text-foreground">{isAr ? "طريقة الدفع" : isId ? "Metode pembayaran" : de("Payment method")}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { value: "instapay",      label: isAr ? "إنستا باي" : "InstaPay" },
-                      { value: "card",          label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : "Card (Visa / Mastercard)" },
+                      { value: "instapay",      label: isAr ? "إنستا باي" : de("InstaPay") },
+                      { value: "card",          label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : de("Card (Visa / Mastercard)") },
                     ].map((m) => (
                       <button
                         key={m.value}
@@ -1603,7 +1604,7 @@ const EnrollNowPage = () => {
                     ))}
                   </div>
                   {!egyptPaymentMethod && (
-                    <p className="text-xs font-medium text-foreground">{isAr ? "اختيار طريقة الدفع للمتابعة" : isId ? "Pilih metode pembayaran untuk melanjutkan" : "Please select a payment method to continue"}</p>
+                    <p className="text-xs font-medium text-foreground">{isAr ? "اختيار طريقة الدفع للمتابعة" : isId ? "Pilih metode pembayaran untuk melanjutkan" : de("Please select a payment method to continue")}</p>
                   )}
                 </div>
               )}
@@ -1671,11 +1672,11 @@ const EnrollNowPage = () => {
 
               {/* What happens next */}
               <div className="border border-border rounded-xl p-4 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground text-center">{isAr ? "ماذا بعد الدفع؟" : isId ? "Apa yang terjadi selanjutnya?" : "What happens next?"}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground text-center">{isAr ? "ماذا بعد الدفع؟" : isId ? "Apa yang terjadi selanjutnya?" : de("What happens next?")}</p>
                 {[
-                  { step: "1", icon: "game-checklist-pencil" as const, title: isAr ? "تأكيد الدفع" : isId ? "Pembayaran dikonfirmasi" : "Payment confirmed", desc: isAr ? "يصل إيصال الدفع بالبريد الإلكتروني." : isId ? "Kamu akan menerima tanda terima lewat email." : "You get an email receipt." },
-                  { step: "2", icon: "calendar-check" as const, title: isAr ? "تحديد الموعد" : isId ? "Jadwal disesuaikan" : "Schedule matched", desc: isAr ? "نؤكد موعد الحصة المناسب." : isId ? "Kami konfirmasi jadwal kelasmu." : "We confirm your class slot." },
-                  { step: "3", icon: "chat-annyeonghaseyo" as const, title: isAr ? "الحصة الأولى!" : isId ? "Kelas pertama!" : "First class!", desc: isAr ? "يصل رابط الحصة، والتعلّم يبدأ." : isId ? "Kami kirim link kelasmu. Saatnya belajar!" : "We send your meeting link. Time to learn!" },
+                  { step: "1", icon: "game-checklist-pencil" as const, title: isAr ? "تأكيد الدفع" : isId ? "Pembayaran dikonfirmasi" : de("Payment confirmed"), desc: isAr ? "يصل إيصال الدفع بالبريد الإلكتروني." : isId ? "Kamu akan menerima tanda terima lewat email." : de("You get an email receipt.") },
+                  { step: "2", icon: "calendar-check" as const, title: isAr ? "تحديد الموعد" : isId ? "Jadwal disesuaikan" : de("Schedule matched"), desc: isAr ? "نؤكد موعد الحصة المناسب." : isId ? "Kami konfirmasi jadwal kelasmu." : de("We confirm your class slot.") },
+                  { step: "3", icon: "chat-annyeonghaseyo" as const, title: isAr ? "الحصة الأولى!" : isId ? "Kelas pertama!" : de("First class!"), desc: isAr ? "يصل رابط الحصة، والتعلّم يبدأ." : isId ? "Kami kirim link kelasmu. Saatnya belajar!" : de("We send your meeting link. Time to learn!") },
                 ].map(({ step: s, icon, title, desc }) => (
                   <div key={s} className="flex items-start gap-3">
                     <div className="w-7 h-7 rounded-full bg-primary border border-charcoal/25 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-foreground">{s}</div>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { MessageCircle, Facebook, Phone, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -60,7 +61,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-3">
-              <span className="font-bold text-xl">{isAr ? "كلوفرز" : isId ? "Klovers" : "Klovers"}</span>
+              <span className="font-bold text-xl">{isAr ? "كلوفرز" : isId ? "Klovers" : de("Klovers")}</span>
             </Link>
             <p className="text-background/70 text-sm leading-relaxed mb-4">
               {t("footer", "tagline")}
@@ -79,14 +80,14 @@ const Footer = () => {
                 className="flex min-h-11 items-center gap-2 py-1 font-semibold text-background hover:text-primary transition-colors"
               >
                 <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {isAr ? "راسلنا من هنا" : isId ? "Kirim pesan di sini" : "Send us a message"}
+                {isAr ? "راسلنا من هنا" : isId ? "Kirim pesan di sini" : de("Send us a message")}
               </button>
             </div>
           </div>
 
           {/* Learn */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "تعلم" : isId ? "Belajar" : "Learn"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "تعلم" : isId ? "Belajar" : de("Learn")}</h3>
             <ul className="space-y-1">
               {learnLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -100,7 +101,7 @@ const Footer = () => {
 
           {/* Personal lessons (Hungarian, English, Arabic — 19 Oct 2026) */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "دروس خاصة وجماعية" : isId ? "Les Privat & Grup" : "Private & Group Lessons"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "دروس خاصة وجماعية" : isId ? "Les Privat & Grup" : de("Private & Group Lessons")}</h3>
             <ul className="space-y-1">
               {personalLessonLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -114,7 +115,7 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h3 className="font-semibold mb-4 text-background">{isAr ? "الشركة" : isId ? "Perusahaan" : "Company"}</h3>
+            <h3 className="font-semibold mb-4 text-background">{isAr ? "الشركة" : isId ? "Perusahaan" : de("Company")}</h3>
             <ul className="space-y-1">
               {companyLinks.map(({ to, label }) => (
                 <li key={to}>
@@ -136,7 +137,7 @@ const Footer = () => {
                 ? "مجتمع يجمع متعلمي اللغة الكورية حول العالم، ومساحة للتواصل معهم."
                 : isId
                 ? "Bergabunglah dengan komunitas kami dan terhubung dengan pelajar bahasa Korea di seluruh dunia."
-                : "Join our community and connect with Korean learners worldwide."}
+                : de("Join our community and connect with Korean learners worldwide.")}
             </p>
             <div className="flex gap-2 flex-wrap">
               {social.map(({ href, Icon, label }) => (
@@ -184,14 +185,14 @@ const Footer = () => {
               to reach. /70 is 7.2:1. */}
           <p className="text-background/70 text-xs">
             © {isAr ? toArabicDigits(new Date().getFullYear()) : new Date().getFullYear()}{" "}
-            {isAr ? "كلوفرز. جميع الحقوق محفوظة." : isId ? "Klovers. Semua hak dilindungi." : "Klovers. All rights reserved."}
+            {isAr ? "كلوفرز. جميع الحقوق محفوظة." : isId ? "Klovers. Semua hak dilindungi." : de("Klovers. All rights reserved.")}
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="inline-block py-1 text-background/75 hover:text-background text-xs transition-colors">
-              {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy"}
+              {isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : de("Privacy Policy")}
             </Link>
             <Link to="/terms" className="inline-block py-1 text-background/75 hover:text-background text-xs transition-colors">
-              {isAr ? "الشروط والأحكام" : isId ? "Syarat Layanan" : "Terms of Service"}
+              {isAr ? "الشروط والأحكام" : isId ? "Syarat Layanan" : de("Terms of Service")}
             </Link>
           </div>
         </div>

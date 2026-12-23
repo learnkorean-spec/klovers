@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -80,7 +81,7 @@ const SignUpPage = () => {
       return;
     }
     if (!learning) {
-      toast({ title: isAr ? "اختر اللغة التي تريد أن تتعلمها" : isId ? "Pilih bahasa yang ingin kamu pelajari" : "Choose the language you want to learn", variant: "destructive" });
+      toast({ title: isAr ? "اختر اللغة التي تريد أن تتعلمها" : isId ? "Pilih bahasa yang ingin kamu pelajari" : de("Choose the language you want to learn"), variant: "destructive" });
       return;
     }
     // An explicit ?redirect wins (she scanned a recording); otherwise the chosen language's home.
@@ -107,7 +108,8 @@ const SignUpPage = () => {
           // 107 rows sat on the 'ar' default, so every language-aware letter went
           // out in Arabic — including to students on the English track.
           // handle_new_user accepts 'ar' and 'en' only.
-          language,
+          // the database and emails know only en/ar/id; German reads English
+          language: language === "de" ? "en" : language,
           learning_language: learning,
         },
         emailRedirectTo: `${window.location.origin}${landing}`,
@@ -245,7 +247,7 @@ const SignUpPage = () => {
         <figure className="relative overflow-hidden rounded-3xl border border-border bg-charcoal shadow-sm">
           <img
             src="/assets/story/egg-teaser.webp"
-            alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : isId ? "Dua teman menemukan telur semanggi yang bersinar di malam hari" : "Two friends discovering a glowing clover egg at night"}
+            alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : isId ? "Dua teman menemukan telur semanggi yang bersinar di malam hari" : de("Two friends discovering a glowing clover egg at night")}
             width={1600}
             height={900}
             decoding="async"
@@ -253,10 +255,10 @@ const SignUpPage = () => {
           />
           <figcaption className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-transparent p-6 pt-20 text-start lg:block">
             <span className="block font-display text-2xl font-extrabold leading-tight text-ivory">
-              {isAr ? "كل رحلة تبدأ باكتشاف صغير." : isId ? "Setiap perjalanan dimulai dari satu penemuan kecil." : "Every journey starts with one small discovery."}
+              {isAr ? "كل رحلة تبدأ باكتشاف صغير." : isId ? "Setiap perjalanan dimulai dari satu penemuan kecil." : de("Every journey starts with one small discovery.")}
             </span>
             <span className="mt-1 block text-sm text-ivory/80">
-              {isAr ? "حساب مجاني واحد، ومن اليوم تبدأ الرحلة." : isId ? "Satu akun gratis, dan perjalananmu dimulai hari ini." : "One free account, and yours starts today."}
+              {isAr ? "حساب مجاني واحد، ومن اليوم تبدأ الرحلة." : isId ? "Satu akun gratis, dan perjalananmu dimulai hari ini." : de("One free account, and yours starts today.")}
             </span>
           </figcaption>
         </figure>
@@ -271,21 +273,21 @@ const SignUpPage = () => {
           <span className="text-border">·</span>
           <span className="flex items-center gap-1.5"><KloverIcon name="diploma-scroll" className="h-3.5 w-3.5" /> {trust.studentsShort}</span>
           <span className="text-border">·</span>
-          <span className="font-semibold text-foreground">{isAr ? "مجاني" : isId ? "Gratis bergabung" : "Free to join"}</span>
+          <span className="font-semibold text-foreground">{isAr ? "مجاني" : isId ? "Gratis bergabung" : de("Free to join")}</span>
         </div>
 
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             {redirectTo === "/trial-booking" && (
               <div className="bg-ivory border border-charcoal/15 dark:border-klovers-yellow/30 dark:bg-muted rounded-xl px-4 py-3 mb-3 text-sm text-foreground">
-                <p className="font-black text-base mb-0.5 flex items-center justify-center gap-1.5"><KloverIcon name="badge-blossom" className="h-4 w-4 shrink-0" />{isAr ? "خطوة واحدة قبل الحصة المجانية" : isId ? "Satu langkah lagi menuju kelas gratismu" : "One step from your free class"}</p>
-                <p className="text-muted-foreground text-xs">{isAr ? "إنشاء حساب مجاني، ثم اختيار الموعد." : isId ? "Buat akun gratis, lalu pilih jadwalmu." : "Create a free account, then pick your slot."}</p>
+                <p className="font-black text-base mb-0.5 flex items-center justify-center gap-1.5"><KloverIcon name="badge-blossom" className="h-4 w-4 shrink-0" />{isAr ? "خطوة واحدة قبل الحصة المجانية" : isId ? "Satu langkah lagi menuju kelas gratismu" : de("One step from your free class")}</p>
+                <p className="text-muted-foreground text-xs">{isAr ? "إنشاء حساب مجاني، ثم اختيار الموعد." : isId ? "Buat akun gratis, lalu pilih jadwalmu." : de("Create a free account, then pick your slot.")}</p>
               </div>
             )}
             <CardTitle className="text-2xl">{t("auth.createAccount") || "Create Account"}</CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
               {learning && learning !== "korean" || redirectTo?.startsWith("/hu")
-                ? (isAr ? "حساب مجاني واحد لتبدأ التعلم" : isId ? "Satu akun gratis untuk mulai belajar" : "One free account to start learning")
+                ? (isAr ? "حساب مجاني واحد لتبدأ التعلم" : isId ? "Satu akun gratis untuk mulai belajar" : de("One free account to start learning"))
                 : t("auth.signUpSubtitle") || "Join Klovers and start learning Korean today"}
             </p>
             {/* Benefit pills */}
@@ -365,7 +367,7 @@ const SignUpPage = () => {
                 );
               })()}
               <label htmlFor="signup-phone" className="sr-only">
-                {isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : "WhatsApp number (optional)"}
+                {isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : de("WhatsApp number (optional)")}
               </label>
               <Input
                 id="signup-phone"
@@ -374,15 +376,15 @@ const SignUpPage = () => {
                 inputMode="tel"
                 dir="ltr"
                 autoComplete="tel"
-                placeholder={isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : "WhatsApp number (optional)"}
+                placeholder={isAr ? "رقم الواتساب (اختياري)" : isId ? "Nomor WhatsApp (opsional)" : de("WhatsApp number (optional)")}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 maxLength={30}
                 className="text-start"
               />
               <Select value={learning} onValueChange={setLearning}>
-                <SelectTrigger aria-required="true" aria-label={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : "Which language do you want to learn?"}>
-                  <SelectValue placeholder={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : "Which language do you want to learn?"} />
+                <SelectTrigger aria-required="true" aria-label={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : de("Which language do you want to learn?")}>
+                  <SelectValue placeholder={isAr ? "أي لغة تريد أن تتعلم؟" : isId ? "Bahasa apa yang ingin kamu pelajari?" : de("Which language do you want to learn?")} />
                 </SelectTrigger>
                 <SelectContent>
                   {LEARNING_LANGUAGES.map((l) => (
@@ -392,11 +394,11 @@ const SignUpPage = () => {
               </Select>
               {redirectTo !== "/trial-booking" && learning === "korean" && (
                 <Select value={level} onValueChange={setLevel}>
-                  <SelectTrigger aria-label={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"}>
-                    <SelectValue placeholder={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : "Korean level (optional)"} />
+                  <SelectTrigger aria-label={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : de("Korean level (optional)")}>
+                    <SelectValue placeholder={isAr ? "مستوى اللغة الكورية (اختياري)" : isId ? "Level bahasa Korea (opsional)" : de("Korean level (optional)")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="not_sure">{isAr ? "غير محدد بعد" : isId ? "Belum yakin" : "Not sure yet"}</SelectItem>
+                    <SelectItem value="not_sure">{isAr ? "غير محدد بعد" : isId ? "Belum yakin" : de("Not sure yet")}</SelectItem>
                     {LEVEL_SELECT_OPTIONS.map((opt) => (
                       <SelectItem key={opt.value} value={opt.value}>
                         {opt.label}
