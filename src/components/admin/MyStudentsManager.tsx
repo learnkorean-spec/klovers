@@ -48,7 +48,7 @@ import {
 } from "@/hooks/admin/useMyStudents";
 import {
   DAY_NAMES, STATUS_LABEL, STUDENT_STATUSES, STUDENT_SUBJECTS, SUBJECT_LABEL,
-  buildExpectedSessions, crossesMidnight, formatClassRange, formatMoney,
+  amountDue, buildExpectedSessions, crossesMidnight, formatClassRange, formatMoney,
   formatSessionDate, formatWeeklySummary, localDateKey, pricePerClass, weeklyMinutes,
   resolveBundleForDate, bundleIdentityLine, type BundleTone,
   type BundleBalance, type ExpectedSession, type MyStudentWithClasses,
@@ -1042,7 +1042,7 @@ const MyStudentsManager = () => {
       const pending = (expectedByStudent.get(st.id) ?? []).filter(o => !o.confirmed).length;
       map.set(st.id, {
         unpaid, remaining, low, out, pending,
-        owed: unpaid && active ? { amount: Number(active.total_price) || 0, currency: active.currency || "EGP" } : null,
+        owed: unpaid && active ? { amount: amountDue(active), currency: active.currency || "EGP" } : null,
         needsAction: unpaid || out || low || (pending > 0 && (allBundles?.get(st.id)?.length ?? 0) > 0),
       });
     }

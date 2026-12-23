@@ -9,7 +9,7 @@ import { CalendarDays, Clock, Loader2, Video, AlertTriangle, Wallet } from "luci
 import { useLanguage } from "@/contexts/LanguageContext";
 import SavedAudioCard from "@/components/SavedAudioCard";
 import ExchangeAnnouncement from "@/components/exchange/ExchangeAnnouncement";
-import { formatMoney } from "@/types/students";
+import { amountDue, formatMoney } from "@/types/students";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import StudentSelfService from "@/components/StudentSelfService";
 import { CourseLinksCard, CourseSeatCard } from "@/components/CourseStudentCards";
@@ -274,14 +274,14 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
         // as "waiting" rather than "you must pay".
         const { data: activeBundle, error: abError } = await supabase
           .from("student_bundles")
-          .select("id, label, total_price, currency, paid_on, note")
+          .select("id, label, total_price, credit_applied, currency, paid_on, note")
           .eq("student_id", row.id)
           .eq("status", "active")
           .order("purchased_on", { ascending: false })
           .limit(1)
           .maybeSingle();
         if (abError) throw abError;
-        const ab = activeBundle as { id: string; label: string | null; total_price: number; currency: string | null; paid_on: string | null; note: string | null } | null;
+        const ab = activeBundle as { id: string; label: string | null; total_price: number; credit_applied: number | null; currency: string | null; paid_on: string | null; note: string | null } | null;
         // A website booking is paid on /pay, which has its own card above.
         const bookingId = ab?.note?.match(/^enrollment:([0-9a-f-]{36})$/)?.[1];
         const bookingDue = !!bookingId && bookingId === (enr.data as { id?: string } | null)?.id;
@@ -303,7 +303,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
           if (claimError) throw claimError;
           setUnpaid({
             label: ab.label ?? "",
-            total_price: Number(ab.total_price),
+            total_price: amountDue(ab),
             currency: ab.currency ?? "EGP",
             pending: inReview || (claim as { status?: string } | null)?.status === "pending",
           });

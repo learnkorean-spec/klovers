@@ -29,6 +29,7 @@
  */
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { amountDue } from "@/types/students";
 
 const PAGE_SIZE = 1000;
 
@@ -65,6 +66,7 @@ interface BundleRow {
   student_id: string;
   label: string | null;
   total_price: number | null;
+  credit_applied: number | null;
   currency: string | null;
   purchased_on: string | null;
   paid_on: string | null;
@@ -79,7 +81,7 @@ export async function fetchPrivateBudgets(): Promise<PrivateBudgets> {
     const { data, error } = await supabase
       .from("student_bundles")
       .select(
-        "id, student_id, label, total_price, currency, purchased_on, paid_on, " +
+        "id, student_id, label, total_price, credit_applied, currency, purchased_on, paid_on, " +
         "teacher_students(full_name)"
       )
       .neq("status", "cancelled")
@@ -105,7 +107,7 @@ export async function fetchPrivateBudgets(): Promise<PrivateBudgets> {
         id: row.id,
         student: row.teacher_students?.full_name ?? "Unnamed student",
         label: row.label,
-        total_price: Number(row.total_price ?? 0),
+        total_price: amountDue(row),
         currency: row.currency,
         purchased_on: row.purchased_on,
       });

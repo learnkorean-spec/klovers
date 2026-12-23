@@ -11,12 +11,14 @@ type Db = any;
 const INSTAPAY_NUMBER = "01126762062";
 const SITE = "https://kloversegy.com";
 
-export function bundleNoticeText(b: { total_classes: number; total_price: number; currency: string | null }): string {
+export function bundleNoticeText(b: { total_classes: number; total_price: number; credit_applied?: number | null; currency: string | null }): string {
   const currency = b.currency || "EGP";
   const how = currency === "EGP"
     ? `ادفع عن طريق إنستا باي على الرقم ${INSTAPAY_NUMBER}.`
     : "ستصلك طريقة الدفع من المعلّم.";
-  return `باقتك في Klovers: ${b.total_classes} حصص بقيمة ${b.total_price} ${currency} 📦\n${how}\n` +
+  const credit = Number(b.credit_applied ?? 0);
+  const due = credit > 0 ? `\nدُفع منها ${credit} ${currency}، والمتبقي ${Math.max(0, b.total_price - credit)} ${currency}.` : "";
+  return `باقتك في Klovers: ${b.total_classes} حصص بقيمة ${b.total_price} ${currency} 📦${due}\n${how}\n` +
     `بعد الدفع ادخل إلى حسابك ${SITE}/dashboard واضغط "تمّ الدفع: رفع صورة الإيصال".\n` +
     "ولطلب رابط دخول جديد اكتب /login هنا.";
 }
@@ -39,7 +41,7 @@ export async function sendBundleNotice(
   if (!chat) return "not_ready";
 
   const { data: bundles } = await supabase.from("student_bundles")
-    .select("total_classes, total_price, currency, paid_on, status, voided_at")
+    .select("total_classes, total_price, credit_applied, currency, paid_on, status, voided_at")
     .eq("student_id", studentId);
   // deno-lint-ignore no-explicit-any
   const real = (bundles ?? []).filter((b: any) => !b.voided_at);

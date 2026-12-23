@@ -134,7 +134,7 @@ Deno.serve(async (req) => {
   if (!UUID.test(studentId)) return json({ error: "teacher_student_id is required" }, 400);
 
   const { data: student } = await supabase.from("teacher_students")
-    .select("id, full_name, subject, status").eq("id", studentId).maybeSingle();
+    .select("id, full_name, subject, status, meeting_url").eq("id", studentId).maybeSingle();
   if (!student) return json({ error: "Student not found" }, 404);
 
   const { data: links } = await supabase.from("telegram_links")
@@ -142,6 +142,14 @@ Deno.serve(async (req) => {
   const chats = (links ?? []).map((l: { chat_id: number | null }) => l.chat_id).filter((c: number | null) => c != null) as number[];
   if (chats.some((c) => Number(c) < 0)) {
     return json({ status: "has_group", detail: "Her Telegram is already linked to a group chat." });
+  }
+  // Taught together with another student (same Meet link, e.g. two sisters):
+  // they already have one group, so the automatic step never opens a second.
+  if (body.auto && student.meeting_url) {
+    const { data: classmates, error: mateError } = await supabase.from("teacher_students")
+      .select("id").eq("meeting_url", student.meeting_url).eq("status", "active").neq("id", studentId).limit(1);
+    if (mateError) return json({ error: "Could not check her class" }, 500);
+    if (classmates?.[0]) return json({ status: "shared_class" });
   }
   const privateChat = chats.find((c) => Number(c) > 0) ?? null;
 

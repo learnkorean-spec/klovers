@@ -58,6 +58,7 @@ import { AlertTriangle, CheckCircle2, Clock, Loader2, Paperclip, Wallet, XCircle
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { amountDue } from "@/types/students";
 
 interface Props {
   userId: string;
@@ -259,7 +260,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
     const [bundleRes, sessionRes, classRes, claimRes] = await Promise.all([
       supabase
         .from("student_bundles")
-        .select("id, label, total_classes, total_price, currency, paid_on, note")
+        .select("id, label, total_classes, total_price, credit_applied, currency, paid_on, note")
         .eq("student_id", roster.id)
         .eq("status", "active")
         .order("purchased_on", { ascending: false })
@@ -282,7 +283,9 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
         .limit(5),
     ]);
 
-    const b = (bundleRes.data ?? null) as Bundle | null;
+    // What is still due: money already received toward this package comes off.
+    const raw = (bundleRes.data ?? null) as (Bundle & { credit_applied?: number | null }) | null;
+    const b = raw && { ...raw, total_price: amountDue(raw) };
     setBundle(b);
     if (b?.currency) setCurrency(b.currency);
     // Booked on the website and not paid: the receipt goes to that booking.

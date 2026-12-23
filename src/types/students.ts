@@ -137,6 +137,8 @@ export interface StudentBundle {
   label: string;
   total_classes: number;
   total_price: number;
+  /** Money already received toward this bundle before it is fully paid. */
+  credit_applied?: number | null;
   currency: string;
   purchased_on: string;
   /** The first date this bundle covers. See resolveBundleForDate. */
@@ -251,6 +253,11 @@ export interface ExpectedSession {
   confirmed: StudentClassSession | null;
   /** The generator's placeholder sitting in this slot, still unanswered. */
   scheduledRow: StudentClassSession | null;
+}
+
+/** What is left to pay on a bundle after money already received toward it. */
+export function amountDue(b: { total_price: number | null; credit_applied?: number | null }): number {
+  return Math.max(0, Number(b.total_price ?? 0) - Number(b.credit_applied ?? 0));
 }
 
 /**

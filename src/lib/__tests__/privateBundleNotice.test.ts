@@ -41,6 +41,12 @@ describe("private bundle notice", () => {
     expect((await run(ready, chat, [bundle, { ...bundle, status: "completed" }])).status).toBe("not_first");
   });
 
+  it("asks only for what is left when part was paid before", () => {
+    const text = bundleNoticeText({ total_classes: 16, total_price: 3200, credit_applied: 2188.5, currency: "EGP" });
+    expect(text).toContain("المتبقي 1011.5 EGP");
+    expect(bundleNoticeText(bundle)).not.toContain("المتبقي");
+  });
+
   it("gives the Egyptian payment number only for EGP", () => {
     expect(bundleNoticeText(bundle)).not.toContain("101 000 3084");
     expect(bundleNoticeText(bundle)).toContain("01126762062");
