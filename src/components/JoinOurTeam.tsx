@@ -1,6 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
+import rehamPhoto from "@/assets/reham-welcome.jpg";
+import { deT } from "@/i18n/deRuntime";
+import { TEACHING_YEARS_COUNT } from "@/lib/trustFigures";
 import { logEngagementEvent } from "@/lib/leadTracking";
 import { COURSE_LANGUAGES } from "@/lib/courses";
 import { languageLabel, useTr } from "@/components/teach/teachCopy";
@@ -30,46 +33,97 @@ import TeacherPath from "@/components/teach/TeacherPath";
  * section, not a rewrite of hers).
  *
  * 23 Dec 2026: opened to every language sold on the site (COURSE_LANGUAGES).
- * A language button opens the application with that language already picked.
+ * A language button opens the application with that language already picked;
+ * those buttons are the only call to action, so there is one thing to do.
+ *
+ * Every reason listed is something the site already does (weekly free times,
+ * booking and reminders, the practice class, the signed agreement). Do not add
+ * a pay figure or a reply time here unless Re has stated it.
  */
 const JoinOurTeam = () => {
-  const { tr } = useTr();
+  const { tr, language } = useTr();
   const log = (cta_label: string) => { try { logEngagementEvent({ source_type: "homepage", cta_label }); } catch { /* tracking never blocks */ } };
+  const years = TEACHING_YEARS_COUNT;
+  const reasons: { icon: KloverIconName; title: string; body: string }[] = [
+    {
+      icon: "game-time-dates", title: tr("You choose your times", "اختيار المواعيد بحرية", "Anda memilih waktu sendiri"),
+      body: tr("Set your free hours each week and change them when life changes.", "تحديد الساعات المتاحة أسبوعيًا، مع إمكانية تعديلها عند الحاجة.", "Atur jam luang tiap minggu dan ubah saat perlu."),
+    },
+    {
+      icon: "calendar-check", title: tr("You teach, we organise", "التدريس عليك والتنظيم علينا", "Anda mengajar, kami mengatur"),
+      body: tr("Booking, reminders and class links run through Klovers.", "الحجز والتذكير وروابط الحصص من خلال كلوفرز.", "Pemesanan, pengingat, dan tautan kelas diurus Klovers."),
+    },
+    {
+      icon: "books-stack", title: tr("You never start alone", "استعداد كامل قبل البداية", "Anda tidak mulai sendirian"),
+      body: tr("Course materials and a practice class with us come first.", "مواد المستوى وحصة تجريبية معنا قبل الحصة الأولى.", "Materi kursus dan kelas latihan bersama kami lebih dulu."),
+    },
+  ];
 
   return (
-    <section className="border-t border-border bg-muted/40 py-16 md:py-24">
+    <section className="border-t border-border bg-muted/40 py-14 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.1fr_1fr] md:gap-16">
-          <div>
-            <h2 className="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
-              {tr("Teach your language with Klovers", "التدريس مع كلوفرز", "Ajarkan bahasa Anda bersama Klovers")}
-            </h2>
-            <p className="mb-7 max-w-prose text-base leading-relaxed text-muted-foreground md:text-lg">
-              {tr(
-                "New to teaching or years into it, there is a path for you. Pick your language to start.",
-                "المجال مفتوح للمعلم الجديد ولصاحب الخبرة، ولكل منهما مسار مناسب. البداية من اختيار اللغة.",
-                "Baru mulai mengajar atau sudah bertahun-tahun, ada jalur untuk Anda. Pilih bahasa Anda untuk mulai.",
-              )}
-            </p>
-            <div className="mb-7 grid max-w-md grid-cols-2 gap-2.5">
-              {COURSE_LANGUAGES.map((c) => (
-                <Link
-                  key={c.key} to={`/teach-with-us?language=${c.key}#apply`} onClick={() => log(`join_team_${c.key}`)}
-                  className="flex min-h-12 items-center justify-between gap-2 rounded-xl border-2 border-border bg-card px-4 text-base font-semibold text-foreground transition-colors hover:border-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2"
-                >
-                  {languageLabel(c.key, tr)}
-                  <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
-                </Link>
-              ))}
+        <div className="mx-auto max-w-5xl">
+          <div className="grid gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-x-14">
+            {/* Phones read heading, photo, reasons; from md the photo is its own column. */}
+            <div className="md:self-end">
+              <h2 className="mb-3 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
+                {tr("Teach your language with Klovers", "التدريس مع كلوفرز", "Ajarkan bahasa Anda bersama Klovers")}
+              </h2>
+              <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+                {tr("Live online classes, group or private. New and experienced teachers are both welcome.",
+                  "حصص مباشرة أونلاين، جماعية أو فردية. المجال مفتوح للمعلم الجديد ولصاحب الخبرة.",
+                  "Kelas online langsung, grup atau privat. Pengajar baru maupun berpengalaman sama-sama diterima.")}
+              </p>
             </div>
-            <Button size="lg" asChild className="h-12 gap-2 rounded-full px-8 text-base font-bold">
-              <Link to="/teach-with-us" onClick={() => log("join_team_cta")}>
-                {tr("Apply to teach with us", "التقديم للتدريس معنا", "Lamar untuk mengajar bersama kami")}
-                <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            </Button>
+            <figure className="md:col-start-1 md:row-span-2 md:row-start-1 overflow-hidden rounded-3xl border border-border bg-card">
+              <img
+                src={rehamPhoto} width={640} height={750} loading="lazy" decoding="async"
+                alt={tr("Reham, teacher at Klovers", "ريهام، معلمة في كلوفرز", "Reham, pengajar di Klovers")}
+                className="aspect-[4/3] w-full object-cover object-[50%_18%] md:aspect-[5/6]"
+              />
+              <figcaption className="p-4 text-sm leading-relaxed text-foreground md:p-5 md:text-base">
+                <strong className="font-bold">{tr("Meet Reham first.", "البداية مع ريهام.", "Kenalan dulu dengan Reham.")}</strong>{" "}
+                {language === "ar"
+                  ? `تدرّس الكورية منذ ${years} عامًا، وترافق كل معلم جديد في الاستعداد.`
+                  : language === "id"
+                    ? `Ia mengajar bahasa Korea selama ${years} tahun dan mendampingi persiapan setiap pengajar baru.`
+                    : deT`She has taught Korean for ${years} years and gets every new teacher ready.`}
+              </figcaption>
+            </figure>
+            <div className="md:self-start">
+              <ul className="mb-7 space-y-4">
+                {reasons.map((r) => (
+                  <li key={r.icon} className="flex items-start gap-4">
+                    <KloverIcon name={r.icon} className="h-12 w-12" />
+                    <span>
+                      <span className="block font-bold text-foreground">{r.title}</span>
+                      <span className="block text-sm leading-relaxed text-muted-foreground md:text-base">{r.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p id="teach-pick" className="mb-3 text-base font-bold text-foreground">
+                {tr("Which language do you teach?", "ما لغة التدريس؟", "Bahasa apa yang Anda ajarkan?")}
+              </p>
+              <div role="group" aria-labelledby="teach-pick" className="grid grid-cols-2 gap-2.5">
+                {COURSE_LANGUAGES.map((c) => (
+                  <Link
+                    key={c.key} to={`/teach-with-us?language=${c.key}#apply`} onClick={() => log(`join_team_${c.key}`)}
+                    className="group flex min-h-14 items-center justify-between gap-2 rounded-xl border border-charcoal/30 bg-klovers-yellow px-4 text-base font-bold text-charcoal shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2"
+                  >
+                    {languageLabel(c.key, tr)}
+                    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {tr("Pay is agreed in writing before your first class.",
+                  "يُتفق على الأجر كتابةً قبل الحصة الأولى.",
+                  "Bayaran disepakati tertulis sebelum kelas pertama.")}
+              </p>
+            </div>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-6 md:p-8"><TeacherPath /></div>
+          <div className="mt-10 border-t border-border pt-8 md:mt-14 md:pt-10"><TeacherPath layout="row" /></div>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { useTr } from "./teachCopy";
 
 /** The four stages from applying to teaching. Shared by the homepage and the application page. */
-export default function TeacherPath() {
+export default function TeacherPath({ layout = "column" }: { layout?: "column" | "row" }) {
   const { tr } = useTr();
   const stages: { icon: KloverIconName; title: string; body: string }[] = [
     {
@@ -24,6 +24,22 @@ export default function TeacherPath() {
       body: tr("Online classes, group or private.", "حصص أونلاين، جماعية أو فردية.", "Kelas online, grup atau privat."),
     },
   ];
+  // Row: the homepage strip. Phones get titles only, so four stages stay one short block.
+  if (layout === "row") {
+    return (
+      <ol className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4 md:gap-8">
+        {stages.map((s, i) => (
+          <li key={s.icon} className="flex items-center gap-3 md:block">
+            <KloverIcon name={s.icon} className="h-12 w-12 md:mb-3 md:h-16 md:w-16" />
+            <span>
+              <span className="block text-sm font-bold text-foreground md:text-base">{i + 1}. {s.title}</span>
+              <span className="mt-1 hidden text-sm leading-relaxed text-muted-foreground md:block">{s.body}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
   return (
     <div className="relative">
       <span aria-hidden="true" className="absolute bottom-8 top-8 w-0.5 bg-klovers-yellow start-[27px]" />
