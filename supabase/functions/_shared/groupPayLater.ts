@@ -87,6 +87,13 @@ async function userLink(supabase: Db, adminChatId: string, userId: string): Prom
     ? supabase.from("telegram_links").update(patch).eq("id", existing.id)
     : supabase.from("telegram_links").insert({ user_id: userId, ...patch });
   const { data, error } = await query.select("link_code, chat_id").single();
+  if (error?.code === "23505") {
+    // Two bookings at the same moment (a double tap): the other one made the row.
+    const { data: made, error: madeError } = await supabase.from("telegram_links")
+      .select("link_code, chat_id").eq("user_id", userId).single();
+    if (madeError) throw madeError;
+    return made;
+  }
   if (error) throw error;
   return data;
 }
