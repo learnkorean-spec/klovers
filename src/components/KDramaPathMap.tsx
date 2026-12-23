@@ -79,6 +79,7 @@ function LessonNode({
   isAr: boolean;
   bookSlug: string;
 }) {
+  const isId = useLanguage().language === "id";
   const completed = lp?.chapter_completed;
   const hasProgress = lp && (lp.vocab_done || lp.grammar_done || lp.dialogue_done || lp.exercises_done || lp.reading_done);
 

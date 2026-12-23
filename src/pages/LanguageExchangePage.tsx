@@ -146,6 +146,7 @@ interface ExchangeProfileRow {
 // global <Header>/<Footer>, plus `dark` forced on the root so every
 // shadcn component here (Tabs, Card, etc.) picks up its dark palette.
 function ExchangeAppNav({ isAr }: { isAr: boolean }) {
+  const isId = useLanguage().language === "id";
   return (
     <div dir="ltr" className="relative mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
       <Link to="/exchange" className="flex items-center gap-2" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
@@ -189,6 +190,7 @@ function ExchangeAmbientGlow() {
 }
 
 function ExchangeAppFooter({ isAr }: { isAr: boolean }) {
+  const isId = useLanguage().language === "id";
   return (
     <div className="border-t border-white/[0.08] px-4 py-5 text-center text-[12px] text-[#7A7395]">
       {isAr ? "PolyglotMatch © ٢٠٢٦ — من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : "PolyglotMatch © 2026 — by Klovers"}
@@ -205,8 +207,9 @@ function ExchangeAppFooter({ isAr }: { isAr: boolean }) {
 function getMatchReasons(
   me: ExchangeProfileRow,
   other: ExchangeProfileRow,
-  tr: (en: string, ar: string) => string,
+  tr: (en: string, ar: string, id?: string) => string,
   isAr: boolean,
+  isId: boolean,
 ): string[] {
   const reasons: string[] = [];
 
@@ -417,6 +420,7 @@ function DiscoverDeck({
   tr: (en: string, ar: string, id?: string) => string;
   onGoToProfile?: () => void;
 }) {
+  const isId = useLanguage().language === "id";
   const [queue, setQueue] = useState<ExchangeProfileRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
@@ -649,7 +653,7 @@ function DiscoverDeck({
         key={current.user_id}
         profile={current}
         nextProfiles={queue.slice(1, 3)}
-        matchReasons={getMatchReasons(myProfile, current, tr, isAr)}
+        matchReasons={getMatchReasons(myProfile, current, tr, isAr, isId)}
         isAr={isAr}
         tr={tr}
         disabled={acting}
@@ -727,6 +731,7 @@ function SwipeCard({
   onPass: () => void;
   onReport: () => void;
 }) {
+  const isId = useLanguage().language === "id";
   const cardRef = useRef<HTMLDivElement>(null);
   const dragState = useRef<{ startX: number; dragging: boolean } | null>(null);
   const [dragX, setDragX] = useState(0);
@@ -984,6 +989,7 @@ function MatchesList({
   userId: string;
   onGoToDiscover?: () => void;
 }) {
+  const isId = useLanguage().language === "id";
   const [matches, setMatches] = useState<MatchEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [reportTarget, setReportTarget] = useState<ExchangeProfileRow | null>(null);
@@ -1334,6 +1340,7 @@ function ProfileEditor({
   tr: (en: string, ar: string, id?: string) => string;
   onSaved: (row: ExchangeProfileRow) => void;
 }) {
+  const isId = useLanguage().language === "id";
   const [draft, setDraft] = useState<ExchangeProfileRow>(
     initial ?? { ...emptyDraft(), user_id: userId, timezone: getUserTimezone() },
   );
@@ -1711,6 +1718,7 @@ function ReportDialog({
   tr: (en: string, ar: string, id?: string) => string;
   onClose: () => void;
 }) {
+  const isId = useLanguage().language === "id";
   const { user } = useAuth();
   const [reason, setReason] = useState("");
   const [details, setDetails] = useState("");

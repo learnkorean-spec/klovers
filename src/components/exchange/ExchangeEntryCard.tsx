@@ -56,19 +56,19 @@ const COPY = {
  * yellow badge/CTA, plus Lina, Adam and Cluby "continuing their journey"
  * (ExchangeJourneyStrip).
  *
- * 2 Dec 2026 (Re: only 5 of 171 accounts had made a profile; "جربي نسخة
+ * 23 Dec 2026 (Re: only 5 of 171 accounts had made a profile; "جربي نسخة
  * بألوان كلوفرز العادية"): the homepage placement now tests that look
  * against a plain Klovers "classic" rendering — same copy, same photo, same
  * journey strip, charcoal/ivory/yellow instead of the midnight glow — split
  * 50/50 per browser via useExchangeCardVariant. The dashboard placement
  * (compact=true, students who are already signed in and already trust the
- * brand) is untouched and always classic, since the open question is purely
+ * brand) keeps the midnight look Re chose, since the open question is purely
  * a first-impression one for a not-yet-convinced homepage visitor.
  */
 export default function ExchangeEntryCard({ isAr, isId = false, compact = false }: ExchangeEntryCardProps) {
   const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
   const homeVariant = useExchangeCardVariant();
-  const variant = compact ? "classic" : homeVariant;
+  const variant = compact ? "midnight" : homeVariant;
   const classic = variant === "classic";
   const surface = compact ? "dashboard" : "home";
   const viewedRef = useRef(false);
@@ -108,11 +108,7 @@ export default function ExchangeEntryCard({ isAr, isId = false, compact = false 
 
           <div className={`relative flex flex-col justify-center gap-3 ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
             <span
-              className={
-                classic
-                  ? "inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal"
-                  : "inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal"
-              }
+              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               {copy.eyebrow}

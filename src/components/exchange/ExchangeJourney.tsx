@@ -171,7 +171,7 @@ export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: 
 /**
  * Slim version for the top of the app (/exchange/app) and the home card.
  *
- * `tone` (2 Dec 2026, homepage card variant test): "midnight" is the
+ * `tone` (23 Dec 2026, homepage card variant test): "midnight" is the
  * original PolyglotMatch pink/violet/yellow glass; "classic" swaps in plain
  * Klovers charcoal/ivory/yellow so the strip matches a card that no longer
  * wears PolyglotMatch's own identity at all. Same chapters, same copy — only
