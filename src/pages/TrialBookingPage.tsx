@@ -339,7 +339,7 @@ const TrialBookingPage = () => {
         const profileCountry = (data as any)?.country?.trim();
         if (profileCountry && ALL_COUNTRIES.includes(profileCountry)) {
           setSelectedCountry(profileCountry);
-          setClassLanguage(defaultLanguageForCountry(profileCountry));
+          setClassLanguage(language === "de" ? "english" : defaultLanguageForCountry(profileCountry));
         }
         setProfileLoaded(true);
       });
