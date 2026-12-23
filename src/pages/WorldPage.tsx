@@ -91,6 +91,10 @@ function readAvatar(): AvatarId {
  * for it. If WebGL is missing or the scene throws, the learner gets a calm
  * message and a way back; the rest of the site is untouched.
  */
+/** Whose lips move while this note is heard: a villager's id, or the other learner. */
+const speakerOf = (b: Bubble & { at: string }): string | undefined =>
+  b.kind === "say" || b.kind === "talk" ? INTERACTABLES.find((i) => i.id === b.at)?.npc ?? "friend" : undefined;
+
 const World = lazy(() => import("@/game/World"));
 
 interface BoundaryProps {
@@ -527,7 +531,7 @@ const WorldPage = () => {
     // What asks something of the learner counts for a mission once it is done
     // (talked to the end, answered, paid), not when it is opened.
     if (it.kind !== "chat" && it.kind !== "quiz" && it.kind !== "shop") markStep(it.id);
-    if (it.npc || it.kind === "talk") api.current?.faceTo(it);
+    if (it.npc || it.kind === "talk" || (it.kind === "say" && it.say?.startsWith("friend"))) api.current?.faceTo(it);
     if (document.pointerLockElement && it.kind !== "say" && it.kind !== "learn" && it.kind !== "talk" && it.kind !== "cluby") document.exitPointerLock();
     if (it.npc) cheer(it.npc, 1200);
     switch (it.kind) {
@@ -1008,7 +1012,7 @@ const WorldPage = () => {
                         }}
                       />
                     )}
-                    {bubble && !card && <DialogueBubble lang={lang} bubble={bubble} avatar={avatar} clubyHere={clubyAwake && saved.hatchSeen} onClose={() => setBubble(null)} onOpenInfo={openInfo} />}
+                    {bubble && !card && <DialogueBubble lang={lang} bubble={bubble} avatar={avatar} speaker={speakerOf(bubble)} clubyHere={clubyAwake && saved.hatchSeen} onClose={() => setBubble(null)} onOpenInfo={openInfo} />}
                     {found && !card && <FoundToast text={found.text} ko={found.ko} />}
                     {way && !card && !bubble && <WayHint lang={lang} ko="한글 마을" name={copy.rooms["hangul-village"].name} />}
                     {toast && !card && !bubble && <DiscoveryToast lang={lang} discovery={toast} />}

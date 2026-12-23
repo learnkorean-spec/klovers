@@ -9,7 +9,7 @@ HEADS=dict(
  won=dict(src='Male_Adult_02',donors=[(A,.7),(C,.3)],shape=.7,eyes=.9,face=.5),
  han=dict(src='Male_Adult_08',donors=[(B,.5),(A,.5)],shape=.75,eyes=.9,face=.5,hairdark=.8),
  oh=dict(src='Male_Adult_14',donors=[(C,.6),(B,.4)],shape=.6,eyes=.8,face=.25,hairdark=.8),
- halab=dict(src='Male_Adult_03',donors=[(B,.5),(C,.5)],shape=.6,eyes=.75,face=.2),
+ halab=dict(src='Male_Adult_03',donors=[(B,.5),(C,.5)],shape=.6,eyes=.75,face=.2,white=.3),
  choi=dict(src='Business_Male_07',donors=[(C,.5),(B,.5)],shape=.45,eyes=.6,face=.1),
  baek=dict(src='Gardener_Male_01',donors=[(B,.5),(A,.5)],shape=.55,eyes=.75,face=.15,grey=.8),
  yuna=dict(src=X), sora=dict(src=Y), hana=dict(src=Z),
@@ -21,7 +21,7 @@ HEADS=dict(
  suk=dict(src='Female_Adult_09',donors=[(X,.5),(Y,.5)],shape=.65,eyes=.85,face=.35,hairdark=.9),
  mira=dict(src='Female_Adult_14',donors=[(Z,.5),(Y,.5)],shape=.65,eyes=.85,face=.35,hairdark=.9),
  adam=dict(src='Male_Adult_06',hair='#3A271C'),lina=dict(src='Female_Adult_15',hair='#84401F',freckles=1,cards=.8),
- halmo=dict(src='Business_Female_02',donors=[(Y,.6),(Z,.4)],shape=.5,eyes=.7,face=.15,grey=.95),
+ halmo=dict(src='Business_Female_02',donors=[(Y,.6),(Z,.4)],shape=.5,eyes=.7,face=.15,white=.36),
 )
 def one(k):
     try: return head(k,**HEADS[k],**dict(size={'.s':512,'.m':1024,'.l':2048}[SUF]))

@@ -1434,7 +1434,24 @@ export function shopfront(k: Kit, spec: { x: number; z: number; w: number; d: nu
     alongX ? [x + along, y, z + n[2] * (half + out)] : [x + n[0] * (half + out), y, z + along];
   const size = (a: number, y: number, t: number): V3 => (alongX ? [a, y, t] : [t, y, a]);
   // Ground floor: the shop opening and its counter.
-  k.box("charcoal", at(0, 1.35, 0.03), size(span, 1.9, 0.06));
+  // A shop's back wall with its shelves (it was one black board: a hole in the street).
+  k.box("woodLight", at(0, 1.35, 0.03), size(span, 1.9, 0.06));
+  for (const y of [1.18, 1.68, 2.16]) k.box("woodDark", at(0, y, 0.12), size(span, 0.04, 0.18));
+  const posts = Math.max(2, Math.round(span / 1.4));
+  for (let i = 0; i <= posts; i++) k.box("woodDark", at(-span / 2 + (span / posts) * i, 1.35, 0.1), size(0.07, 1.9, 0.14));
+  // Folded cloth and jars on them, never twice the same row.
+  const goods: MatKey[] = ["clothBlue", "paper", "clothRed", "clothSage", "fabric", "onggi"];
+  const spots = Math.max(4, Math.floor(span / 0.42));
+  for (const [r, y] of [1.2, 1.7].entries())
+    for (let i = 0; i < spots; i++) {
+      const j = Math.abs(jitter(x * 3.1 + z * 1.7 + r * 13 + i * 2.3, 1));
+      if (j > 0.86) continue;
+      const g = goods[Math.floor(j * 97) % goods.length];
+      const a = -span / 2 + (span / spots) * (i + 0.5);
+      const tall = 0.12 + (Math.floor(j * 53) % 4) * 0.05;
+      if (g === "onggi") k.add("onggi", "cylLow", at(a, y + 0.13, 0.13), [0.15, 0.26, 0.15]);
+      else k.box(g, at(a, y + tall / 2, 0.13), size(0.26, tall, 0.14));
+    }
   k.box("woodLight", at(0, 0.75, 0.2), size(span, 0.12, 0.36));
   // Tiled canopy over the shop.
   k.box("roofSoft", at(0, 2.55, 0.45), size(span + 0.6, 0.12, 0.95), true, alongX ? [n[2] * 0.25, 0, 0] : [0, 0, -n[0] * 0.25]);

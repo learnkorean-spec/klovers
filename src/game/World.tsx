@@ -457,7 +457,9 @@ export default function World(props: WorldProps) {
       // on the right of a wide screen and at the top of a tall one, so the
       // face is set a little left, or a little lower.
       const tall = window.innerHeight > window.innerWidth;
-      const down = tall ? -0.2 : Math.atan2(0.12, d);
+      // Someone seated has their face a good deal lower.
+      const low = it.npc && NPC_AT.get(it.npc)?.pose === "sit" ? 0.42 : 0;
+      const down = tall ? Math.atan2(low, d) - 0.2 : Math.atan2(0.12 + low, d);
       c.gaze = {
         yaw: p.yaw + Math.PI - (tall ? 0 : 0.24),
         pitch: Math.min(CAMERA.maxPitch, Math.max(CAMERA.minPitch, CAMERA.startPitch + down / 1.6)),
@@ -864,7 +866,7 @@ function FocusCue({ focus }: { focus: MutableRefObject<Interactable | null> }) {
     const show = it && it.kind !== "cluby" && it.kind !== "door" && it.kind !== "link" && it.kind !== "locked";
     m.visible = !!show;
     if (!show || !it) return;
-    const who = it.npc ? NPC_AT.get(it.npc) : it.kind === "talk" && it.who === "friend" ? FRIEND_SPOT : null;
+    const who = it.npc ? NPC_AT.get(it.npc) : friendAt(it);
     m.position.set(who ? who.x : it.x, 0.03, who ? who.z : it.z);
     const k = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 3.2);
     m.scale.setScalar(it.kind === "egg" ? 3.4 : 1 + 0.08 * k);
@@ -891,8 +893,22 @@ function TourFrameWatcher({ frame, player, camera }: { frame: MutableRefObject<{
   return null;
 }
 
+const FRIEND_AT: Partial<Record<RoomId, { x: number; z: number }>> = {
+  courtyard: FRIEND_SPOT,
+  "conversation-cafe": CAFE_FRIEND,
+  "culture-street": CULTURE_FRIEND,
+  "seoul-journey": SEOUL_FRIEND,
+  "seoul-market": ALLEY_FRIEND,
+  "seoul-namsan": NAMSAN_FRIEND,
+};
+/** The other learner, if this is a line of theirs: where they stand in this room. */
+function friendAt(it: Interactable): { x: number; z: number } | null {
+  const theirs = (it.kind === "talk" && it.who === "friend") || (it.kind === "say" && it.say?.startsWith("friend"));
+  return (theirs && FRIEND_AT[it.room]) || null;
+}
+
 function spotOf(it: Interactable): { x: number; z: number } {
-  const who = it.npc ? NPC_AT.get(it.npc) : it.kind === "talk" && it.who === "friend" ? FRIEND_SPOT : null;
+  const who = it.npc ? NPC_AT.get(it.npc) : friendAt(it);
   return who ? { x: who.x, z: who.z } : { x: it.x, z: it.z };
 }
 

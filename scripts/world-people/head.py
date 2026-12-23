@@ -63,7 +63,12 @@ def skinmask(rgb):
     """how skin-like each spot is (not hair, not the dark of the mouth)"""
     l=lin(rgb); y=l@[.2126,.7152,.0722]; r=l[...,0]/np.maximum(l[...,2],1e-3)
     return smooth(.045,.11,y)*smooth(1.02,1.18,r)
-def head(id,src,donors=(),shape=0,eyes=0,face=0,grey=0,size=2048,hairdark=0,hair=None,hairlum=None,freckles=0,iris='Male_Adult_10',cut=0,cards=0):
+# where the hair is on two pictures whose hair is too light to tell from skin by its colour (their skin, as outlines on the layout)
+SKINLINE={'Business_Female_02':[(-.01,.5),(.19,.496),(.205,.40),(.2,.31),(.235,.295),(.27,.32),(.285,.25),(.33,.19),(.39,.15),(.5,.142),(.6,.16),(.65,.2),(.69,.28),(.73,.33),(.76,.315),(.8,.36),(.82,.5),(1.01,.504),(1.01,.6),(.6,.75),(.4,.75),(-.01,.6)],
+ 'Male_Adult_03':[(-.01,.42),(.2,.39),(.225,.3),(.27,.285),(.3,.3),(.325,.22),(.35,.12),(.42,.09),(.57,.09),(.64,.12),(.665,.21),(.69,.3),(.73,.285),(.775,.3),(.79,.39),(1.01,.42),(1.01,.8),(-.01,.8)]}
+def whitehair(X,k,level):
+    g=np.clip(X@[.2126,.7152,.0722],1e-4,None); ref=np.average(g,weights=k+1e-6); return np.clip(level*(g/ref)[...,None]**.75*np.array([1.,1.,1.02]),0,.85)
+def head(id,src,donors=(),shape=0,eyes=0,face=0,grey=0,size=2048,hairdark=0,hair=None,hairlum=None,freckles=0,iris='Male_Adult_10',cut=0,cards=0,white=0):
     a=triinfo(load(src)); m=male(src); h=np.where(a.head|a.op)[0]; dom=a.D[:,[JOINTS.index(k) for k in('Neck','Head','LeftEye','RightEye')]].sum(1).reshape(-1,3).mean(1)
     names=list(MORPH); hs=np.where(a.head)[0]; gl=np.array(['glass' in x for x in a.mats])[a.mat]; al=np.where(a.op&~gl)[0]; gs=np.where(gl)[0]
     # ── picture ──
@@ -91,6 +96,10 @@ def head(id,src,donors=(),shape=0,eyes=0,face=0,grey=0,size=2048,hairdark=0,hair
     X=X*(1+(np.clip(N/np.maximum(lm,1e-3),.4,2.4)-1)*blur(wn,S*.004)[...,None])
     if grey: # white hair for the oldest: colour out of the hair, not of the skin
         hr=(1-soft)*inside; g=(X@[.2126,.7152,.0722])[...,None]; X=X*(1-hr[...,None]*grey)+g*np.array([1.02,1.,.96])*hr[...,None]*grey
+    if white:
+        k=np.ones((S,S),np.uint8); cv2.fillPoly(k,[(np.array(SKINLINE[src])*S).astype(np.int32)],0); k[(yy>.58)&(xx<.13)]=0; k[(yy>.8)&(xx<.2)]=0; k[(yy>.85)&(xx<.335)]=0
+        if m: k[yy>.55]=0
+        k=blur(k.astype(np.float32),S*.004); X=X*(1-k[...,None])+whitehair(lin(img),k*(lin(img).sum(-1)>.01),white)*k[...,None]; soft=soft*(1-k)
     if hairdark:
         hr=np.clip(1-blur(skinmask(img)*np.exp(-(((xx-.5)/.21)**2+((yy-.36)/.26)**4)),S*.003),0,1); hr[(yy>.62)&(xx<.38)]=0; g=(X@[.2126,.7152,.0722])[...,None]; X=X*(1-hr[...,None])+g**1.15*hexl('#6a5a50')*hairdark*hr[...,None]
     if hair or 1:
@@ -156,6 +165,7 @@ def head(id,src,donors=(),shape=0,eyes=0,face=0,grey=0,size=2048,hairdark=0,hair
         op=L(a,'opacity_color',1024 if S>1500 else 512) 
         if grey: gg=(lin(op[...,:3])@[.2126,.7152,.0722])[...,None]; op[...,:3]=srgb(gg*np.array([1.02,1.,.96]))
         if hair: gg=(lin(op[...,:3])@[.2126,.7152,.0722]); rf=np.average(gg,weights=(op[...,3]>.5)*(gg>.003)); op[...,:3]=srgb(np.clip(hexl(hair)*np.clip((gg/rf)[...,None]**.8,.12,3.2),0,1))
+        if white: Xo=lin(op[...,:3]); op[...,:3]=srgb(whitehair(Xo,(op[...,3]>.5)*(Xo.sum(-1)>.01),white))
         if hairdark: gg=(lin(op[...,:3])@[.2126,.7152,.0722])[...,None]; op[...,:3]=srgb(np.clip(gg**1.15*hexl('#6a5a50')*hairdark,0,1))
         if cards: # long loose strands: the depth of the hair they lie on, strands where the picture was a smear, and ends that begin as dark as the hair above them
             n=op.shape[0]; rng=np.random.default_rng(3); st=blur(rng.normal(size=(n,n)),.01)

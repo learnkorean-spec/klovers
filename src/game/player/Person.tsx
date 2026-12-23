@@ -14,14 +14,14 @@ import { clipUrls, CLIPS, extend, inPlace, KEEPS_HEIGHT, lipBeat, named, PEOPLE,
  * and wander, they smile a little when the learner comes near, and their lips
  * follow what they say with real mouth shapes.
  *
- * Files: public/assets/world/people/v1, made by scripts/world-people from the
+ * Files: public/assets/world/people/v2, made by scripts/world-people from the
  * Microsoft Rocketbox library (MIT). A head is one mesh, one picture and a
  * few strands (≈3 500 triangles), an outfit one mesh and one picture
  * (≈4 500): a fifth of the bodies before them, and three draws a person
  * instead of seven. Which size of picture is worn when: pictures.ts. These
- * files are cached for a year: a changed one goes in a new folder (v2).
+ * files are cached for a year: a changed one goes in a new folder (v3).
  */
-const BASE = `${PEOPLE}v1/`;
+const BASE = `${PEOPLE}v2/`;
 const nameOf = (look: Pick<PersonLook, "face" | "fit">): [string, string] => [`${BASE}head-${look.face}`, `${BASE}fit-${look.fit}`];
 
 type Shader = Parameters<NonNullable<Material["onBeforeCompile"]>>[0];
@@ -195,12 +195,14 @@ function build(head: GLTF, fit: GLTF, look: PersonLook): Group {
       }
     }
     if (/Hair|Glasses/.test(m.name)) {
-      // Strands and lashes, cut out of cards: soft edges. They take the shadow
-      // of the head they hang on, or a back turned to the sun glows at the ends.
+      // Strands and lashes, cut out of cards: soft edges, and no shadows on one
+      // another (a fringe came out with a black band). Lina's long hair does
+      // take them, or a back turned to the sun glows at the ends.
       mat.alphaTest = 0.4;
       mat.alphaToCoverage = true;
       mat.transparent = false;
       mat.depthWrite = true;
+      m.receiveShadow = look.face === "lina";
       m.castShadow = /Hair/.test(m.name);
       tweak(mat, "strands", (shader) => {
         shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_begin>", "#undef DOUBLE_SIDED\n#include <normal_fragment_begin>\n#define DOUBLE_SIDED");
@@ -222,11 +224,13 @@ function build(head: GLTF, fit: GLTF, look: PersonLook): Group {
  */
 const fitted = new Map<boolean, AnimationClip[]>();
 /** They were also made for broader bodies, with room under the arms: these are let down by so much (radians). */
-const ARMS_IN: Partial<Record<Clip, number>> = { idle: 0.17, look: 0.14, walk: 0.09, run: 0.05 };
+const ARMS_IN: Partial<Record<Clip, number>> = { idle: 0.17, look: 0.14, walk: 0.09, run: 0.05, talk: 0.24 };
 const FORWARD = new Vector3(0, 0, 1);
 const _v = new Vector3();
 const _q = new Quaternion();
 const _r = new Quaternion();
+const _s = new Quaternion();
+const SIDE = new Vector3(1, 0, 0);
 function motionsFor(female: boolean, anims: GLTF[], root: Object3D): AnimationClip[] {
   const hit = fitted.get(female);
   if (hit) return hit;
@@ -250,7 +254,10 @@ function motionsFor(female: boolean, anims: GLTF[], root: Object3D): AnimationCl
     const k = (mine.LeftUpLeg - mine.LeftFoot) / (theirs.LeftUpLeg - theirs.LeftFoot);
     const c = named(inPlace(anims[i].animations[0], KEEPS_HEIGHT.has(n)), n);
     const slack = ARMS_IN[n];
+    // Talking, it lifts the chin (up to 21° measured): a nod brings the eyes back to whoever listens.
+    const nod = n === "talk" ? _s.setFromAxisAngle(SIDE, 0.2) : null;
     for (const t of c.tracks) {
+      if (nod && /[^d]Head\.quaternion$/.test(t.name)) for (let j = 0; j < t.values.length; j += 4) _r.fromArray(t.values, j).multiply(nod).toArray(t.values, j);
       const arm = slack && /(Left|Right)Arm\.quaternion$/.exec(t.name);
       if (arm) {
         // About the way the person faces, seen from the shoulder.

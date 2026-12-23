@@ -220,7 +220,7 @@ export const INTERACTABLES: Interactable[] = [
     id: `learn-${id}`, room: "culture-street", kind: "learn", action: "learn", learn: id, word: ["김치", "비빔밥", "떡볶이"][i],
     x: CULTURE.stall.x + CULTURE.stall.w / 2 + 0.75, z: CULTURE.stall.z + (i - 1) * 1.0, radius: 0.75,
   })),
-  { id: "say-cook", room: "culture-street", kind: "chat", action: "talk", chat: "cook", npc: "c-cook", x: CULTURE.stall.x + CULTURE.stall.w / 2 + 0.75, z: CULTURE.stall.z + 2.0, radius: 0.8 },
+  { id: "say-cook", room: "culture-street", kind: "chat", action: "talk", chat: "cook", npc: "c-cook", x: CULTURE.stall.x + CULTURE.stall.w / 2 + 0.75, z: CULTURE.stall.z + 1.55, radius: 0.7 },
   // The table across the street: what to say before eating.
   { id: "quiz-meal", room: "culture-street", kind: "quiz", action: "learn", quiz: "meal", x: CULTURE.table.x - 1.2, z: CULTURE.table.z, radius: 1.2 },
   // The hanbok shop: its seller hands things over with both hands.

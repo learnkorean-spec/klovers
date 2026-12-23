@@ -19,7 +19,7 @@ export function cheerAmount(npcId: string, now: number): number {
 
 const speakingUntil = new Map<string, number>();
 
-/** This person is saying a line of about this many Korean characters: they gesture as they talk. */
+/** This person (or "friend", the other learner) is saying a line of about this many Korean characters: they gesture as they talk. */
 export function speak(npcId: string, chars: number): void {
   speakingUntil.set(npcId, performance.now() + 500 + chars * 190);
 }
@@ -27,6 +27,11 @@ export function speak(npcId: string, chars: number): void {
 /** The line's real length is known (a recording): speak for exactly that long. */
 export function speakFor(npcId: string, seconds: number): void {
   speakingUntil.set(npcId, performance.now() + seconds * 1000);
+}
+
+/** Their line was cut short (the card closed). */
+export function hush(npcId: string): void {
+  speakingUntil.delete(npcId);
 }
 
 export function isSpeaking(npcId: string, now: number): boolean {

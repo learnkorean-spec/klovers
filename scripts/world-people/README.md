@@ -1,6 +1,6 @@
 # The people of KLOVERS World
 
-Makes every file in `public/assets/world/people/v1` (Adam, Lina and everyone
+Makes every file in `public/assets/world/people/v2` (Adam, Lina and everyone
 else) from the [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)
 avatar library (MIT: the notice ships as
 `public/assets/world/people/ROCKETBOX-LICENSE.txt`, keep it there).
@@ -42,7 +42,7 @@ Needs Python 3 with numpy, scipy, Pillow and opencv, and for packing
    (names as arguments make only those, e.g. `heads.py lina`).
 5. `node …/pack.mjs <in> <out>` with the `.s.glb` and `.m.glb` files of
    `out2` as input. Copy the result, and `out2/tex/*.m.webp` and `*.l.webp`,
-   to a **new** folder (`v2`), and change `BASE` in `Person.tsx`: these files
+   to a **new** folder (`v3`), and change `BASE` in `Person.tsx`: these files
    are cached for a year.
 
 ## The pieces

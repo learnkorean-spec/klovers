@@ -3,6 +3,7 @@ import WorldIconView from "./WorldIconView";
 import { HOUSE } from "../config/rooms";
 import { useSpeech } from "@/hooks/useSpeech";
 import { playVoice, stopVoice, type VoiceLine } from "../systems/voice";
+import { hush, speak, speakFor } from "../systems/reactions";
 import { canListen, listenFor, type SayResult } from "../systems/sayIt";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import type { LearnId, SayId } from "../config/interactions";
@@ -50,6 +51,7 @@ export default function DialogueBubble({
   lang,
   bubble,
   avatar,
+  speaker,
   clubyHere,
   onClose,
   onOpenInfo,
@@ -57,6 +59,8 @@ export default function DialogueBubble({
   lang: WorldLang;
   bubble: Bubble;
   avatar: AvatarId;
+  /** Whose line it is in the world (an npc's id, or "friend"): their lips move while it is heard. */
+  speaker?: string;
   /** Cluby is awake and following: the note is his. Otherwise it is just a note. */
   clubyHere: boolean;
   onClose: () => void;
@@ -80,6 +84,12 @@ export default function DialogueBubble({
     stopListening.current();
   }, [bubbleKey]);
   useEffect(() => () => stopListening.current(), []);
+  useEffect(
+    () => () => {
+      if (speaker) hush(speaker);
+    },
+    [speaker, bubbleKey],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -258,7 +268,8 @@ export default function DialogueBubble({
               // a woman's voice: for a man's line the pitch is then lowered.
               const browser = () =>
                 speakKorean(ko, voice === "male" ? { gender: "male", pitch: hasMaleKoreanVoice() ? 1 : 0.6 } : voice ? { gender: "female" } : undefined);
-              if (line) playVoice(line, browser);
+              if (speaker) speak(speaker, ko.length);
+              if (line) playVoice(line, browser, speaker ? (seconds) => speakFor(speaker, seconds) : undefined);
               else browser();
               if (listenable) setStep(1);
               e.currentTarget.blur();
@@ -278,6 +289,7 @@ export default function DialogueBubble({
             onClick={(e) => {
               e.currentTarget.blur();
               stopVoice();
+              if (speaker) hush(speaker);
               if (canSpeak()) window.speechSynthesis.cancel();
               setStep(1);
               setResult(null);

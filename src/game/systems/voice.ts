@@ -76,8 +76,8 @@ export function playClip(path: string, fallback: () => void, onLength?: (seconds
 }
 
 /** Play a person's line (or a named variant, "friendCafe-lina"). Call from the tap/click itself (phones need that). */
-export function playVoice(id: VoiceLine | `${VoiceLine}-${string}`, fallback: () => void): void {
-  playClip(`${id}.mp3`, fallback);
+export function playVoice(id: VoiceLine | `${VoiceLine}-${string}`, fallback: () => void, onLength?: (seconds: number) => void): void {
+  playClip(`${id}.mp3`, fallback, onLength);
 }
 
 /** Romanised file names for the things sold. */

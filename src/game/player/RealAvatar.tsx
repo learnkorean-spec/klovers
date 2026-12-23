@@ -1,3 +1,4 @@
+import { isSpeaking } from "../systems/reactions";
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { PlayerState } from "../systems/state";
@@ -46,7 +47,9 @@ export default function RealAvatar({
     const air = p.position.y > 0.02;
     if (air && !s.current.wasAir) c.once = "jump";
     s.current.wasAir = air;
-    c.clip = clip;
+    // Saying their line: the lips keep time with it.
+    c.speaking = !!greet && isSpeaking("friend", performance.now());
+    c.clip = c.speaking && clip === "idle" ? "talk" : clip;
     c.rate = clip === "walk" ? Math.min(1.5, Math.max(0.6, speed / 1.5)) : clip === "run" ? Math.min(1.3, Math.max(0.8, speed / 5.5)) : 1;
   });
 

@@ -1,4 +1,4 @@
-The people in this folder (v1) are made from the Microsoft Rocketbox avatar library,
+The people in this folder (v2) are made from the Microsoft Rocketbox avatar library,
 https://github.com/microsoft/Microsoft-Rocketbox, changed and compressed for KLOVERS World.
 Their notice:
 

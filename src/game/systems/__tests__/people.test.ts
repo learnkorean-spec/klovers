@@ -49,7 +49,7 @@ describe("the world's people", () => {
   });
 });
 
-const DIR = join(__dirname, "../../../../public/assets/world/people/v1");
+const DIR = join(__dirname, "../../../../public/assets/world/people/v2");
 interface Gltf {
   meshes: { name?: string; extras?: { targetNames?: string[] }; primitives: { indices?: number; targets?: unknown[] }[] }[];
   nodes: { name?: string }[];

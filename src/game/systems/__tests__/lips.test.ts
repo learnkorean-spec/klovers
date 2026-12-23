@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isSpeaking, speak, speakFor } from "../reactions";
+import { hush, isSpeaking, speak, speakFor } from "../reactions";
 
 /** A person's mouth and hands move for as long as their line is heard. */
 describe("speaking time", () => {
@@ -13,4 +13,11 @@ describe("speaking time", () => {
     expect(isSpeaking("m-jihoon", 2300)).toBe(false);
     now.mockRestore();
   });
+});
+
+it("stops at once when the card is closed", () => {
+  speak("friend", 40);
+  expect(isSpeaking("friend", performance.now())).toBe(true);
+  hush("friend");
+  expect(isSpeaking("friend", performance.now())).toBe(false);
 });
