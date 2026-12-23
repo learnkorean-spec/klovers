@@ -304,13 +304,15 @@ const TrialBookingPage = () => {
   const [guestEmail, setGuestEmail] = useState("");
   const guestEmailIsValid = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(guestEmail.trim());
   const [classLanguage, setClassLanguage] = useState<"arabic" | "english">(() =>
-    defaultLanguageForCountry(guessCountryFromTz())
+    // German readers get the classes taught in English, wherever they are
+    // (Re, 23 Dec 2026). They can still switch.
+    language === "de" ? "english" : defaultLanguageForCountry(guessCountryFromTz())
   );
 
   // Keep class language in sync when user changes country
   const handleCountryChange = (country: string) => {
     setSelectedCountry(country);
-    setClassLanguage(defaultLanguageForCountry(country));
+    setClassLanguage(language === "de" ? "english" : defaultLanguageForCountry(country));
   };
 
   useEffect(() => {
