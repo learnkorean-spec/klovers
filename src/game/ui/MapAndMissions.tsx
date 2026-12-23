@@ -678,6 +678,34 @@ export function MissionChip({ lang, id, count, total, timeLeft, onOpen }: { lang
   );
 }
 
+/**
+ * Nothing is asked of the learner at the moment: the next mission, one tap
+ * from starting. With everything open already done, it says so, and what
+ * opens the rest is the course itself (canon: only real learning does).
+ */
+export function NextChip({ lang, mission, more, signedIn, onStart, onLearn }: { lang: WorldLang; mission: MissionId | null; more: boolean; signedIn: boolean; onStart: (id: MissionId) => void; onLearn: () => void }) {
+  const copy = WORLD_COPY[lang];
+  const u = copy.missionUi;
+  if (!mission && !more) return null;
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.currentTarget.blur();
+        if (mission) onStart(mission);
+        else onLearn();
+      }}
+      className="pointer-events-auto flex max-w-[17rem] items-center gap-3 rounded-2xl bg-charcoal/85 py-2 pe-2 ps-3 text-start text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-klovers-yellow motion-safe:animate-in motion-safe:fade-in"
+    >
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">{mission ? u.next : u.allDone}</span>
+        <span className="text-sm font-semibold leading-snug">{mission ? copy.missions[mission].title : u.moreOpens}</span>
+      </span>
+      <span className="shrink-0 rounded-full bg-klovers-yellow px-3 py-1.5 text-xs font-bold text-charcoal">{mission ? u.start : signedIn ? u.learn : u.learnGuest}</span>
+    </button>
+  );
+}
+
 export function MissionsButton({ lang, onClick }: { lang: WorldLang; onClick: () => void }) {
   return (
     <button

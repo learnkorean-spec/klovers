@@ -103,6 +103,7 @@ export default function ThirdPersonCamera({ player, camera, layout, onFirstLook 
       const c = camera.current;
       c.yaw -= dx * CAMERA.mouseSensitivity;
       c.lastLookAt = performance.now();
+      c.gaze = null;
       c.pitch = clamp(c.pitch + dy * CAMERA.mouseSensitivity, CAMERA.minPitch, CAMERA.maxPitch);
       if (!announced) {
         announced = true;
@@ -191,7 +192,16 @@ export default function ThirdPersonCamera({ player, camera, layout, onFirstLook 
     // First person: the learner's own eyes. No lag (lag in first person is
     // what makes people queasy) and no walls to back away from. Story
     // moments (focus) still frame the scene from outside.
+    if (!c.pov) c.gaze = null;
     if (c.pov && !c.focus && c.yawTarget === null) {
+      // Turning to someone who is speaking: once, eased, and any look by hand ends it.
+      if (c.gaze) {
+        const turn = angleDelta(c.yaw, c.gaze.yaw);
+        const nod = c.gaze.pitch - c.pitch;
+        c.yaw += turn * damp(6, dt);
+        c.pitch += nod * damp(6, dt);
+        if (c.snap || (Math.abs(turn) < 0.01 && Math.abs(nod) < 0.01)) c.gaze = null;
+      }
       const look = (c.pitch - CAMERA.startPitch) * 1.6;
       const fx = -Math.sin(c.yaw) * Math.cos(look);
       const fy = -Math.sin(look);

@@ -859,12 +859,44 @@ Type, loaded in index.html:
   box-shadow: 0 4px 16px -4px rgba(255, 62, 165, 0.6);
 }
 
-/* KLOVERS World on a phone: the cookie notice sits bottom-right so the joystick corner stays clear. */
+/* KLOVERS World on a computer: the notice stands in the empty bottom-right corner, narrow, so "Press E or click" in the middle can be read. */
+@media (min-width: 1024px) and (not (pointer: coarse)) {
+  body[data-world="true"] .klovers-consent {
+    inset-inline: auto;
+    right: 0;
+    width: 21rem;
+  }
+  body[data-world="true"] .klovers-consent > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* KLOVERS World on a phone: the joystick owns the bottom left and the round button the bottom right.
+   Held upright the notice stands above the round button; held sideways, between the two. */
 @media (pointer: coarse) {
   body[data-world="true"] .klovers-consent {
     inset-inline: auto;
-    right: 0.5rem;
-    width: calc(100% - 1rem);
-    max-width: 60%;
+    right: 0;
+    bottom: 10rem;
+    width: 15rem;
+    padding: 0.5rem;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  body[data-world="true"] .klovers-consent {
+    left: 10.5rem;
+    right: 8.5rem;
+    bottom: 0;
+    width: auto;
+  }
+  body[data-world="true"] .klovers-consent > div {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+  }
+  body[data-world="true"] .klovers-consent p {
+    font-size: 0.75rem;
+    line-height: 1.35;
   }
 }

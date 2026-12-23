@@ -272,11 +272,11 @@ export const MARKET = {
   cart: { x: 2.9, z: 3.3, w: 0.9, d: 1.6, items: ["빵", "밥", "우유"] as const },
   /** Baskets of goods in front of the stalls: x, z, size. */
   baskets: [
-    [-5.6, 6.3, 0.9], [-5.1, 6.95, 0.7], [5.6, 6.2, 0.85],
+    [-5.6, 6.3, 0.9], [-5.0, 6.2, 0.7], [5.6, 6.2, 0.85],
     [5.7, -2.4, 0.8], [-5.7, 2.3, 0.75], [5.2, 2.6, 0.7],
   ] as [number, number, number][],
   /** Flower clumps in the gaps between stalls. */
-  flowers: [[-5.95, -2.25], [5.95, 2.25], [-6.2, 6.9], [6.2, -6.9]] as [number, number][],
+  flowers: [[-5.95, -2.25], [5.95, 2.25], [-8.45, 7.45], [6.2, -6.9]] as [number, number][],
   lamps: [
     { x: -3.5, z: -5 },
     { x: 3.5, z: -5 },

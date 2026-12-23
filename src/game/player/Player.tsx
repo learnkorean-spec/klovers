@@ -40,7 +40,7 @@ export default function Player({ input, player, camera, layout, avatar, onArrive
   /** Tap-to-go: progress check, so a walk blocked by a wall gives up. */
   /** Hop: height above the floor and upward speed. */
   const hop = useRef({ y: 0, vy: 0 });
-  const auto = useRef<{ goal: object | null; t: number; best: number; detour: number; side: number; tries: number }>({ goal: null, t: 0, best: Infinity, detour: 0, side: 1, tries: 0 });
+  const auto = useRef<{ goal: object | null; at: number; t: number; best: number; detour: number; side: number; tries: number }>({ goal: null, at: 0, t: 0, best: Infinity, detour: 0, side: 1, tries: 0 });
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, MAX_DT);
@@ -77,14 +77,58 @@ export default function Player({ input, player, camera, layout, avatar, onArrive
     }
     // Tap-to-go: any input of the learner's own takes over at once.
     const goal = p.autoTarget;
+    if (wish.x !== 0 || wish.z !== 0) {
+      p.chosen = null;
+      camera.current.gaze = null;
+    }
     if (goal && (wish.x !== 0 || wish.z !== 0 || still)) p.autoTarget = null;
-    else if (goal) {
+    else if (goal?.path) {
+      // The way is known: corner to corner, then turn to the thing.
+      const a = auto.current;
+      const way = goal.path;
+      if (a.goal !== goal) {
+        a.goal = goal;
+        a.at = 0;
+        a.t = 0;
+        a.best = Infinity;
+      }
+      while (a.at < way.length - 1 && Math.hypot(way[a.at].x - p.position.x, way[a.at].z - p.position.z) < 0.22) {
+        a.at += 1;
+        a.t = 0;
+        a.best = Infinity;
+      }
+      const to = way[a.at] ?? goal;
+      const dx = to.x - p.position.x;
+      const dz = to.z - p.position.z;
+      const d = Math.hypot(dx, dz);
+      if (d < a.best - 0.05) {
+        a.best = d;
+        a.t = 0;
+      } else a.t += dt;
+      const away = Math.hypot(goal.x - p.position.x, goal.z - p.position.z);
+      if (away <= goal.stop || (a.at >= way.length - 1 && d < 0.12) || a.t > 0.8) {
+        p.autoTarget = null;
+        const f = goal.face ?? goal;
+        if (Math.hypot(f.x - p.position.x, f.z - p.position.z) > 0.05) p.yaw = yawFromDirection(f.x - p.position.x, f.z - p.position.z);
+        if (away <= (goal.reach ?? goal.stop)) {
+          p.chosen = goal.id;
+          arrive.current?.(goal.id);
+        }
+      } else {
+        wish = { x: dx / d, z: dz / d };
+        let left = d;
+        for (let i = a.at + 1; i < way.length; i++) left += Math.hypot(way[i].x - way[i - 1].x, way[i].z - way[i - 1].z);
+        // A long way is run, the last steps are walked.
+        targetSpeed = left > 3.5 ? PLAYER.runSpeed : PLAYER.walkSpeed;
+      }
+    } else if (goal) {
       const dx = goal.x - p.position.x;
       const dz = goal.z - p.position.z;
       const d = Math.hypot(dx, dz);
       const a = auto.current;
       if (a.goal !== goal) {
         a.goal = goal;
+        a.at = 0;
         a.best = Infinity;
         a.t = 0;
         a.detour = 0;

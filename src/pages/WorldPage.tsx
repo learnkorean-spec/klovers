@@ -5,7 +5,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { eggStageSeen, isClubyAwake } from "@/lib/clubyAwake";
 import { WORLD_COPY, type WorldLang } from "@/game/config/copy";
 import { INTERACTABLES, shopOf, VILLAGE_LETTERS, type Interactable, type QuizId, type ShopId } from "@/game/config/interactions";
-import { CHAPTERS, chapterDone, chapterOf } from "@/game/config/chapters";
+import { CHAPTERS, chapterDone, chapterOf, nextMission } from "@/game/config/chapters";
 import { memory, memoryDue, type MemoryId } from "@/game/config/memories";
 import { ALL_CHATS, CHATS, chatAgain, chatAgainKey, chatMetKey, chatNameKo, chatsMet, type ChatId } from "@/game/config/chats";
 import { tourSpot, VILLAGE, type InfoId, type NoticeKey, type RoomId } from "@/game/config/rooms";
@@ -21,7 +21,7 @@ import { cheer } from "@/game/systems/reactions";
 import { MISSIONS, missionTarget, type MissionId } from "@/game/config/missions";
 import GardenReview from "@/game/ui/GardenReview";
 import { useGarden } from "@/game/systems/useGarden";
-import { FullMap, MiniMap, MissionChip, MissionsButton, MissionsCard, type Pose } from "@/game/ui/MapAndMissions";
+import { FullMap, MiniMap, MissionChip, MissionsButton, MissionsCard, NextChip, type Pose } from "@/game/ui/MapAndMissions";
 import { watercolorMode } from "@/game/systems/styleMode";
 import { currentObjective, type ObjectiveId } from "@/game/config/objectives";
 import type { DiscoveryKey } from "@/game/config/discoveries";
@@ -194,8 +194,8 @@ const WorldPage = () => {
   const [shopChosen, setShopChosen] = useState<{ item: string; at: number } | null>(null);
   // A person's line or a word: shown over the world without stopping it.
   const [bubble, setBubble] = useState<(Bubble & { at: string }) | null>(null);
-  const [found, setFound] = useState<{ text: string; ko?: string } | null>(null);
-  const foundTimer = useRef<number>();
+  const [notes, setNotes] = useState<{ text: string; ko?: string }[]>([]);
+  const found = notes[0] ?? null;
   /** A new friend was made in the card that is open: said when it closes. */
   const friendNote = useRef<{ text: string; ko: string } | null>(null);
   const [way, setWay] = useState(false);
@@ -280,7 +280,7 @@ const WorldPage = () => {
     [patch],
   );
 
-  // The cookie notice moves to the bottom-right on phones here (index.css), so the joystick corner stays clear.
+  // The cookie notice keeps clear of the controls here (index.css).
   useEffect(() => {
     document.body.dataset.world = "true";
     return () => {
@@ -310,18 +310,22 @@ const WorldPage = () => {
     () => () => {
       window.clearTimeout(toastTimer.current);
       window.clearTimeout(doneTimer.current);
-      window.clearTimeout(foundTimer.current);
       window.clearTimeout(wayTimer.current);
     },
     [],
   );
 
-  /** A small "found" note that fades on its own. */
-  const note = useCallback((text: string, ko?: string) => {
-    setFound({ text, ko });
-    window.clearTimeout(foundTimer.current);
-    foundTimer.current = window.setTimeout(() => setFound(null), 2600);
-  }, []);
+  /**
+   * A small "found" note that fades on its own. Notes wait their turn, and
+   * their time runs only while they can be seen (never under an open card),
+   * so "mission complete" is not lost behind the conversation that did it.
+   */
+  const note = useCallback((text: string, ko?: string) => setNotes((q) => [...q, { text, ko }].slice(-4)), []);
+  useEffect(() => {
+    if (!found || card) return;
+    const t = window.setTimeout(() => setNotes((q) => q.slice(1)), 2600);
+    return () => window.clearTimeout(t);
+  }, [found, card]);
 
   /* ── Missions and the map ── */
   const [missionsOpen, setMissionsOpen] = useState(false);
@@ -343,6 +347,8 @@ const WorldPage = () => {
     const next = activeMission.steps.find((id) => stepsLeft.has(id));
     return next ? (INTERACTABLES.find((i) => i.id === next)?.room ?? null) : null;
   }, [activeMission, stepsLeft]);
+  /** Nothing asked of the learner now: what to do next (null: nothing left here). */
+  const nextUp = useMemo(() => (activeMission ? null : nextMission(saved.missionsDone, currentRoom, isOpenRoom)), [activeMission, saved.missionsDone, currentRoom, isOpenRoom]);
   const [marker, setMarker] = useState<{ x: number; z: number } | null>(null);
   const remaining = useRef(0);
   /** A card or the map is open: the race clock waits (set where `paused` is known). */
@@ -402,13 +408,15 @@ const WorldPage = () => {
   // (it runs only in the race's own place, and stops while a card is open).
   useEffect(() => {
     if (!activeMission) return;
+    // A race left half way (the page was closed): its clock starts again.
+    if (activeMission.seconds && remaining.current <= 0) remaining.current = activeMission.seconds;
     let last = performance.now();
     const t = window.setInterval(() => {
       const now = performance.now();
       const dt = (now - last) / 1000;
       last = now;
       const p = api.current?.pose();
-      if (!p) return;
+      if (!p || !savedRef.current.mission) return;
       const done = savedRef.current.mission?.done ?? [];
       const tg = missionTarget(activeMission, done, p.room, p.x, p.z, isOpenRoom);
       targetRef.current = tg;
@@ -417,6 +425,7 @@ const WorldPage = () => {
         if (!pausedRef.current) remaining.current -= dt;
         setTimeLeft(Math.max(0, Math.ceil(remaining.current)));
         if (remaining.current <= 0) {
+          remaining.current = 0;
           patch({ mission: null });
           setTimeLeft(null);
           targetRef.current = null;
@@ -515,8 +524,10 @@ const WorldPage = () => {
       if (!it || it.id === bubble.at) return;
     }
     if (!it) return;
-    // A conversation counts for a mission once it is finished, not when it is opened.
-    if (it.kind !== "chat") markStep(it.id);
+    // What asks something of the learner counts for a mission once it is done
+    // (talked to the end, answered, paid), not when it is opened.
+    if (it.kind !== "chat" && it.kind !== "quiz" && it.kind !== "shop") markStep(it.id);
+    if (it.npc || it.kind === "talk") api.current?.faceTo(it);
     if (document.pointerLockElement && it.kind !== "say" && it.kind !== "learn" && it.kind !== "talk" && it.kind !== "cluby") document.exitPointerLock();
     if (it.npc) cheer(it.npc, 1200);
     switch (it.kind) {
@@ -538,7 +549,7 @@ const WorldPage = () => {
         if (it.letter) findLetter(it.letter);
         break;
       case "quiz":
-        if (it.quiz) setCard({ kind: "quiz", quiz: it.quiz });
+        if (it.quiz) setCard({ kind: "quiz", quiz: it.quiz, at: it.id });
         if (it.letter) findLetter(it.letter);
         break;
       case "say":
@@ -577,7 +588,7 @@ const WorldPage = () => {
         else setCard({ kind: "word" });
         break;
       case "shop":
-        setCard({ kind: "shop", shop: it.shop });
+        setCard({ kind: "shop", shop: it.shop, at: it.id });
         break;
       case "locked":
         setCard({ kind: "locked", notice: it.notice });
@@ -616,11 +627,20 @@ const WorldPage = () => {
   focusNow.current = focus;
   const interactNow = useRef(interact);
   interactNow.current = interact;
+  const arriveTimer = useRef<number>();
   const arrived = useCallback((id: string) => {
-    window.setTimeout(() => {
-      if (focusNow.current?.id === id) interactNow.current();
-    }, 160);
+    // The thing comes into focus a frame or two later (longer on a slow
+    // phone): look for it for a moment instead of once.
+    let tries = 0;
+    window.clearInterval(arriveTimer.current);
+    arriveTimer.current = window.setInterval(() => {
+      if (focusNow.current?.id === id) {
+        window.clearInterval(arriveTimer.current);
+        interactNow.current();
+      } else if (++tries > 11) window.clearInterval(arriveTimer.current);
+    }, 80);
   }, []);
+  useEffect(() => () => window.clearInterval(arriveTimer.current), []);
 
   // ── The Klovers tour: an exhibition along the village street (environment/TourExhibit) ──
   /** Standing at a board counts it as read; all six read, the tour is done. */
@@ -856,7 +876,8 @@ const WorldPage = () => {
                   if (document.pointerLockElement) document.exitPointerLock();
                   setBubble(null);
                   pickShop(item);
-                  setCard({ kind: "shop", shop: shopOf(item), shopPick: item });
+                  const shop = shopOf(item);
+                  setCard({ kind: "shop", shop, shopPick: item, at: INTERACTABLES.find((i) => i.kind === "shop" && i.shop === shop)?.id });
                 }}
               />
             </Suspense>
@@ -947,6 +968,15 @@ const WorldPage = () => {
                           total={activeMission.steps.length}
                           timeLeft={timeLeft}
                           onOpen={() => setMissionsOpen(true)}
+                        />
+                      ) : !objective && !justDone ? (
+                        <NextChip
+                          lang={lang}
+                          mission={nextUp}
+                          more={MISSIONS.some((m) => !saved.missionsDone.includes(m.id))}
+                          signedIn={access.signedIn}
+                          onStart={startMission}
+                          onLearn={() => navigate(access.signedIn ? "/dashboard" : "/hangul-starter")}
                         />
                       ) : (
                         <ObjectiveChip lang={lang} objective={objective} count={objectiveCount} justDone={justDone} nudge={nudge} />
@@ -1083,7 +1113,10 @@ const WorldPage = () => {
                 shop={card.shop}
                 shopPick={card.shopPick}
                 onShopPick={pickShop}
-                onShopPaid={() => api.current?.celebrate()}
+                onShopPaid={() => {
+                  if (card.at) markStep(card.at);
+                  api.current?.celebrate();
+                }}
                 signedIn={access.signedIn}
                 solved={saved.breadSign}
                 onClose={() => {
@@ -1102,7 +1135,10 @@ const WorldPage = () => {
                   cheer("m-keeper-1", 2200);
                   api.current?.celebrate();
                 }}
-                onQuizRight={() => api.current?.celebrate()}
+                onQuizRight={() => {
+                  if (card.at) markStep(card.at);
+                  api.current?.celebrate();
+                }}
               />
             )}
             {/* Room change: a short fade to ivory while the next room mounts. */}

@@ -1,4 +1,4 @@
-import { MISSIONS, type Mission, type MissionId } from "./missions";
+import { missionRooms, MISSIONS, type Mission, type MissionId } from "./missions";
 import type { RoomId } from "./rooms";
 
 /**
@@ -46,4 +46,14 @@ export const chapterDone = (c: Chapter, done: readonly string[]): boolean => c.m
 /** Where the story stands: the first open chapter with something left to do. */
 export function currentChapter(done: readonly string[], isOpen: (r: RoomId) => boolean): Chapter | null {
   return CHAPTERS.find((c) => isOpen(c.room) && !chapterDone(c, done)) ?? null;
+}
+
+/**
+ * What to do next, offered when nothing else is asked of the learner: a
+ * mission of the place they stand in, else the next one along the road, else
+ * one beside it. Only missions whose places are all open. Null: all done here.
+ */
+export function nextMission(done: readonly string[], here: RoomId, isOpen: (r: RoomId) => boolean): MissionId | null {
+  const left = [...CHAPTERS.flatMap(chapterMissions), ...SIDE_MISSIONS].filter((m) => !done.includes(m.id) && missionRooms(m).every(isOpen));
+  return (left.find((m) => m.room === here) ?? left[0])?.id ?? null;
 }

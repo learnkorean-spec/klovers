@@ -6,7 +6,7 @@ import { FOLIAGE_TIME, upgradeMaterialDetails } from "./config/materials";
 import { REDUCED_MOTION } from "./systems/motion";
 import { INTERACTABLES, keepsakes, nearbyInteractables, pickInteractable, type Interactable } from "./config/interactions";
 import { ALLEY, NAMSAN, CULTURE, findPortal, GARDEN, HUB, MARKET, ROOMS, SEOUL, tourSpot, VILLAGE, type NoticeKey, type Portal, type RoomId, type RoomLayout, type Spawn, type TourStop } from "./config/rooms";
-import { CAMERA, PALETTE, PROPS, ROOM } from "./config/world";
+import { CAMERA, PALETTE, PLAYER, PROPS, ROOM } from "./config/world";
 import ThirdPersonCamera from "./camera/ThirdPersonCamera";
 import { DISCOVERIES, type DiscoveryKey } from "./config/discoveries";
 import { NPCS, FRIEND_SPOT, CAFE_FRIEND, CULTURE_FRIEND, SEOUL_FRIEND, ALLEY_FRIEND, NAMSAN_FRIEND } from "./config/npcs";
@@ -34,6 +34,7 @@ import Player from "./player/Player";
 import type { AvatarId } from "./player/characters";
 import type { WorldAccess } from "./systems/access";
 import { useMoveInput } from "./systems/input";
+import { findPath } from "./systems/path";
 import { pickQuality } from "./systems/quality";
 import { createCameraState, createPlayerState, type CameraState, type PlayerState } from "./systems/state";
 import { createStoryState, HATCH, type StoryState } from "./systems/story";
@@ -114,6 +115,8 @@ export interface WorldApi {
   enter: (to: RoomId, arrive: string) => void;
   /** Tap-to-go: walk by itself to this thing (a tapped sign). */
   goTo: (it: Interactable) => void;
+  /** Turn to the person being talked to (in first person, the eyes turn too). */
+  faceTo: (it: Interactable) => void;
   /** Read a Klovers tour board: walk to it and frame it close; null lets the camera go. */
   tourTo: (stop: TourStop | null) => void;
   /** Where the learner is and which way the view looks (the minimap). */
@@ -428,8 +431,37 @@ export default function World(props: WorldProps) {
     const goTo = (it: Interactable) => {
       const p = player.current;
       if (p.frozen || p.paused) return;
+      // To where one stands to use it (a stallholder's own place is behind the
+      // counter), by a way that goes round things and past the gates.
+      const l = ROOMS[roomRef.current];
+      const stop = Math.min(0.9, it.radius * 0.55);
+      const reach = it.radius * 0.95;
+      const gate = it.kind === "door" || it.kind === "locked";
+      const path = findPath(p.position, { x: it.x, z: it.z, stop, reach }, PLAYER.radius, l.colliders, l.bounds, gate ? [] : l.portals.map((g) => g.zone));
+      p.chosen = null;
+      p.autoTarget = path
+        ? { id: it.id, x: it.x, z: it.z, stop, reach, path, face: spotOf(it) }
+        : { id: it.id, x: it.x, z: it.z, stop };
+    };
+    const faceTo = (it: Interactable) => {
+      const p = player.current;
+      const c = camera.current;
       const at = spotOf(it);
-      p.autoTarget = { id: it.id, x: at.x, z: at.z, stop: Math.max(0.9, it.radius * 0.55) };
+      const dx = at.x - p.position.x;
+      const dz = at.z - p.position.z;
+      const d = Math.hypot(dx, dz);
+      if (d < 0.2) return;
+      p.yaw = Math.atan2(dx, dz);
+      if (!c.pov) return;
+      // Through the learner's eyes: look at who is speaking. Their line stands
+      // on the right of a wide screen and at the top of a tall one, so the
+      // face is set a little left, or a little lower.
+      const tall = window.innerHeight > window.innerWidth;
+      const down = tall ? -0.2 : Math.atan2(0.12, d);
+      c.gaze = {
+        yaw: p.yaw + Math.PI - (tall ? 0 : 0.24),
+        pitch: Math.min(CAMERA.maxPitch, Math.max(CAMERA.minPitch, CAMERA.startPitch + down / 1.6)),
+      };
     };
     const tourTo = (stop: TourStop | null) => {
       const c = camera.current;
@@ -446,7 +478,9 @@ export default function World(props: WorldProps) {
       const at = tourSpot(b);
       // Its own id: arriving must not "use" the board again (tap-to-go
       // would, and that would put the board straight back down).
-      p.autoTarget = { id: `reading-${b.id}`, x: at.x, z: at.z, stop: 0.3 };
+      const l = ROOMS["hangul-village"];
+      const path = findPath(p.position, { x: at.x, z: at.z, stop: 0.3, reach: 0.6 }, PLAYER.radius, l.colliders, l.bounds, l.portals.map((g) => g.zone));
+      p.autoTarget = { id: `reading-${b.id}`, x: at.x, z: at.z, stop: 0.3, ...(path ? { path, reach: 0.6, face: { x: b.x, z: b.z } } : {}) };
       // Frame the board like a page held up to read: its middle, from a
       // little to one side (the learner stands in front of it), close.
       c.focus = { x: b.x, y: 1.5, z: b.z };
@@ -455,7 +489,7 @@ export default function World(props: WorldProps) {
       tourFrame.current = { x: at.x, z: at.z, distance: c.distance };
       c.distance = 3.3;
     };
-    cb.current.onApi?.({ hatch, skip: finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, enter: (to, arrive) => travel({ to, arrive }), goTo, tourTo, pose });
+    cb.current.onApi?.({ hatch, skip: finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, enter: (to, arrive) => travel({ to, arrive }), goTo, faceTo, tourTo, pose });
   }, [hatch, finishHatch, celebrate, remember, clubyTalk, pulseEgg, point, travel]);
 
   // New room mounted: learner at the arrival point, camera behind, Cluby beside.
@@ -798,7 +832,7 @@ function FocusWatcher({ room, player, story, access, focusRef, onFocus, onFirstM
       c.z = s.cluby.z;
       extra.push(c);
     }
-    let it = pickInteractable(room, p.position.x, p.position.z, p.yaw, current.current, (r) => access.open.has(r), extra) ?? null;
+    let it = pickInteractable(room, p.position.x, p.position.z, p.yaw, current.current, (r) => access.open.has(r), extra, INTERACTABLES, p.chosen) ?? null;
     // Once the egg has opened there is nothing more to do with it.
     if (it?.kind === "egg" && (s.egg === "open" || s.egg === "hatching")) it = null;
     focusRef.current = it;

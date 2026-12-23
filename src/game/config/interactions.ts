@@ -390,7 +390,8 @@ export function nearestInteractable(room: RoomId, x: number, z: number, list = I
  * The one thing to offer now, when several are close: nearest first, then
  * what the learner is facing, then priority — and the current choice holds
  * on a little (a wider radius, a head start), so the prompt never flickers
- * between two neighbours.
+ * between two neighbours. What the learner tapped to walk to (`chosenId`) wins
+ * outright while it is in reach: a neighbour must not take its place.
  */
 export function pickInteractable(
   room: RoomId,
@@ -401,7 +402,12 @@ export function pickInteractable(
   isOpen: IsOpen,
   extra: Interactable[] = [],
   list = INTERACTABLES,
+  chosenId: string | null = null,
 ): Interactable | undefined {
+  if (chosenId) {
+    const it = list.find((i) => i.id === chosenId) ?? extra.find((i) => i.id === chosenId);
+    if (it && usable(it, room, isOpen) && Math.hypot(it.x - x, it.z - z) <= it.radius * 1.15) return it;
+  }
   const fx = Math.sin(yaw);
   const fz = Math.cos(yaw);
   let best: Interactable | undefined;

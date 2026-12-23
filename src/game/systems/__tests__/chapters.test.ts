@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTERS, SIDE_MISSIONS, chapterDone, chapterMissions, chapterOf, currentChapter } from "../../config/chapters";
+import { CHAPTERS, SIDE_MISSIONS, chapterDone, chapterMissions, chapterOf, currentChapter, nextMission } from "../../config/chapters";
 import { WORLD_COPY } from "../../config/copy";
 import { MISSIONS, missionRooms } from "../../config/missions";
 import { worldAccess } from "../access";
@@ -48,5 +48,18 @@ describe("the story's chapters", () => {
     expect(currentChapter(["hello", "consonants", "vowels", "letterRace"], level1)?.id).toBe("market");
     expect(chapterDone(CHAPTERS[2], ["shopping"])).toBe(false);
     expect(chapterDone(CHAPTERS[2], ["shopping", "newFriends"])).toBe(true);
+  });
+});
+
+describe("what to do next", () => {
+  const guest = (r: string) => ["courtyard", "hangul-village", "hub", "klovers-house"].includes(r);
+  it("offers something in the place one stands in first, then the road, then what is beside it", () => {
+    expect(nextMission([], "hub", guest)).toBe("hubWalk");
+    expect(nextMission(["hubWalk"], "hub", guest)).toBe("hello");
+    expect(nextMission(["hello", "consonants"], "hangul-village", guest)).toBe("vowels");
+  });
+  it("never offers a place the learner's level has not opened, and ends when all open ones are done", () => {
+    expect(nextMission(["hello", "consonants", "vowels", "letterRace", "hubWalk", "tour"], "hub", guest)).toBeNull();
+    expect(nextMission(["hello", "consonants", "vowels", "letterRace", "hubWalk", "tour"], "hub", () => true)).toBe("shopping");
   });
 });

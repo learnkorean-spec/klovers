@@ -17,9 +17,13 @@ export interface PlayerState {
   paused: boolean;
   /**
    * Tap-to-go: walk by itself to this point (a tapped sign) and stop within
-   * `stop` metres. Any key or the joystick takes the controls back.
+   * `stop` metres. `path` is the way round what stands between (systems/path),
+   * `reach` how near still counts as there, `face` who or what to turn to.
+   * Any key or the joystick takes the controls back.
    */
-  autoTarget: { id: string; x: number; z: number; stop: number } | null;
+  autoTarget: { id: string; x: number; z: number; stop: number; reach?: number; path?: { x: number; z: number }[]; face?: { x: number; z: number } } | null;
+  /** The thing a tap just led to: it is the one offered until the learner moves on. */
+  chosen: string | null;
 }
 
 export interface CameraState {
@@ -38,6 +42,8 @@ export interface CameraState {
   pitchTarget: number | null;
   /** First-person view: the camera is the learner's eyes (own body hidden). */
   pov: boolean;
+  /** First person: turn the eyes to this once (someone being talked to). */
+  gaze: { yaw: number; pitch: number } | null;
   /** When the learner last dragged the view by hand (ms): touch steering waits after it. */
   lastLookAt?: number;
 }
@@ -51,6 +57,7 @@ export function createPlayerState(): PlayerState {
     frozen: false,
     paused: false,
     autoTarget: null,
+    chosen: null,
   };
 }
 
@@ -66,5 +73,6 @@ export function createCameraState(): CameraState {
     yawTarget: null,
     pitchTarget: null,
     pov: false,
+    gaze: null,
   };
 }
