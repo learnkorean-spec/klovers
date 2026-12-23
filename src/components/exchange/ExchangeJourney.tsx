@@ -168,13 +168,36 @@ export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: 
   );
 }
 
-/** Slim version for the top of the app (/exchange/app) and the home card. */
-export function ExchangeJourneyStrip({ isAr, isId = false, className = "" }: { isAr: boolean; isId?: boolean; className?: string }) {
+/**
+ * Slim version for the top of the app (/exchange/app) and the home card.
+ *
+ * `tone` (2 Dec 2026, homepage card variant test): "midnight" is the
+ * original PolyglotMatch pink/violet/yellow glass; "classic" swaps in plain
+ * Klovers charcoal/ivory/yellow so the strip matches a card that no longer
+ * wears PolyglotMatch's own identity at all. Same chapters, same copy — only
+ * the four colour values change.
+ */
+export function ExchangeJourneyStrip({
+  isAr,
+  isId = false,
+  className = "",
+  tone = "midnight",
+}: {
+  isAr: boolean;
+  isId?: boolean;
+  className?: string;
+  tone?: "midnight" | "classic";
+}) {
   const faces = CHAPTERS.map((c) => ({ src: c.face, alt: isAr ? c.name.ar : isId ? c.name.id : c.name.en }));
+  const classic = tone === "classic";
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
-      className={`flex items-center gap-3 rounded-2xl border border-[#FFE600]/25 bg-gradient-to-r from-[#FF3EA5]/10 via-[#8B5CF6]/10 to-[#FFE600]/10 px-4 py-3 text-start ${className}`}
+      className={
+        classic
+          ? `flex items-center gap-3 rounded-2xl border border-klovers-yellow/30 bg-ivory/5 px-4 py-3 text-start ${className}`
+          : `flex items-center gap-3 rounded-2xl border border-[#FFE600]/25 bg-gradient-to-r from-[#FF3EA5]/10 via-[#8B5CF6]/10 to-[#FFE600]/10 px-4 py-3 text-start ${className}`
+      }
     >
       <div className="flex shrink-0 -space-x-3 rtl:space-x-reverse">
         {faces.map((f) => (
@@ -185,22 +208,22 @@ export function ExchangeJourneyStrip({ isAr, isId = false, className = "" }: { i
             width={40}
             height={40}
             loading="lazy"
-            className="h-10 w-10 rounded-full border-2 border-[#FFE600] object-cover"
+            className={`h-10 w-10 rounded-full border-2 object-cover ${classic ? "border-klovers-yellow" : "border-[#FFE600]"}`}
           />
         ))}
       </div>
-      <p className="text-[13px] leading-relaxed text-[#E7E3F7]">
+      <p className={`text-[13px] leading-relaxed ${classic ? "text-ivory/90" : "text-[#E7E3F7]"}`}>
         {isAr ? (
           <>
-            <span className="font-extrabold text-[#FFE600]">رحلتنا مستمرة:</span> بعد كوريا نقابل أصدقاء يشاركوننا اهتماماتنا. اختر اهتماماتك وتعالَ معنا.
+            <span className={`font-extrabold ${classic ? "text-klovers-yellow" : "text-[#FFE600]"}`}>رحلتنا مستمرة:</span> بعد كوريا نقابل أصدقاء يشاركوننا اهتماماتنا. اختر اهتماماتك وتعالَ معنا.
           </>
         ) : isId ? (
           <>
-            <span className="font-extrabold text-[#FFE600]">Perjalanan kami berlanjut:</span> setelah Korea, kami bertemu teman yang punya minat sama. Pilih minatmu dan ikutlah bersama kami.
+            <span className={`font-extrabold ${classic ? "text-klovers-yellow" : "text-[#FFE600]"}`}>Perjalanan kami berlanjut:</span> setelah Korea, kami bertemu teman yang punya minat sama. Pilih minatmu dan ikutlah bersama kami.
           </>
         ) : (
           <>
-            <span className="font-extrabold text-[#FFE600]">Our journey continues:</span> after Korea, we meet friends who share our interests. Pick yours and come along.
+            <span className={`font-extrabold ${classic ? "text-klovers-yellow" : "text-[#FFE600]"}`}>Our journey continues:</span> after Korea, we meet friends who share our interests. Pick yours and come along.
           </>
         )}
       </p>

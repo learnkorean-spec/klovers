@@ -1,6 +1,9 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { ExchangeJourneyStrip } from "@/components/exchange/ExchangeJourney";
+import { useExchangeCardVariant } from "@/hooks/useExchangeCardVariant";
+import { dashEvent } from "@/lib/dashboardEvents";
 
 interface ExchangeEntryCardProps {
   isAr: boolean;
@@ -39,63 +42,102 @@ const COPY = {
 
 /**
  * The door into the Language Exchange feature (/exchange) from the student
- * dashboard — mirrors WorldEntryCard's shape exactly (picture left, copy +
- * CTA right) so the dashboard reads as one family of "go do this next"
+ * dashboard and the homepage — mirrors WorldEntryCard's shape (picture
+ * left/top, copy + CTA right) so it reads as one family of "go do this next"
  * cards, not a page of unrelated widgets.
  *
  * The picture is a photo of Adam and Lina at a language-exchange meetup
  * (public/assets/exchange/exchange-meetup.webp, 18 Nov 2026), friends and
  * study companions per the story canon, never posed as a couple.
+ *
+ * 18 Nov 2026 (Re: "fix and must be merged") → 19 Nov 2026 (Re: "a fusion
+ * between the polyglot colors and yellow"): the card carried PolyglotMatch's
+ * own "Midnight" identity (near-black, pink/violet/cyan glow) fused with one
+ * yellow badge/CTA, plus Lina, Adam and Cluby "continuing their journey"
+ * (ExchangeJourneyStrip).
+ *
+ * 2 Dec 2026 (Re: only 5 of 171 accounts had made a profile; "جربي نسخة
+ * بألوان كلوفرز العادية"): the homepage placement now tests that look
+ * against a plain Klovers "classic" rendering — same copy, same photo, same
+ * journey strip, charcoal/ivory/yellow instead of the midnight glow — split
+ * 50/50 per browser via useExchangeCardVariant. The dashboard placement
+ * (compact=true, students who are already signed in and already trust the
+ * brand) is untouched and always classic, since the open question is purely
+ * a first-impression one for a not-yet-convinced homepage visitor.
  */
 export default function ExchangeEntryCard({ isAr, isId = false, compact = false }: ExchangeEntryCardProps) {
   const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
+  const homeVariant = useExchangeCardVariant();
+  const variant = compact ? "classic" : homeVariant;
+  const classic = variant === "classic";
+  const surface = compact ? "dashboard" : "home";
+  const viewedRef = useRef(false);
 
-  /*
-   * 18 Nov 2026 (Re: "fix and must be merged"): the card used to wear
-   * PolyglotMatch's own "Midnight" identity (near-black, pink/violet/cyan
-   * gradients, flat cartoon faces), which read as a different, younger brand
-   * sitting in the middle of Klovers. It now speaks Klovers: ivory card,
-   * charcoal type, one yellow CTA, and a real photo of Adam and Lina at a
-   * language-exchange meetup, dressed for the café (mustard knit, cream
-   * cardigan). /exchange itself keeps its own look; only the door matches
-   * the house it sits in.
-   */
-  /*
-   * 19 Nov 2026 (Re: "a fusion between the polyglot colors and yellow"):
-   * the door is now half PolyglotMatch, half KLOVERS. Night panel and
-   * pink/violet glow from PolyglotMatch, KLOVERS yellow for the badge, the
-   * CTA and the frame, and Lina, Adam and Cluby continuing their journey
-   * (ExchangeJourneyStrip) to say what this is: meeting people who share
-   * your interests.
-   */
+  useEffect(() => {
+    if (viewedRef.current) return;
+    viewedRef.current = true;
+    dashEvent({ name: "exchange_card_view", surface, variant });
+    // Only fire once per mount; re-running on a later variant/surface change
+    // (which never happens post-mount here) would double-count the view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className={compact ? "" : "px-4 pb-12 pt-6 md:pb-16"} aria-labelledby="exchange-entry-title">
-      <div className="pm-fuse mx-auto max-w-6xl rounded-[24px] p-[2px] shadow-[0_24px_50px_-26px_rgba(255,62,165,0.6)]">
+      <div
+        className={
+          classic
+            ? "mx-auto max-w-6xl rounded-[24px] p-[2px]"
+            : "pm-fuse mx-auto max-w-6xl rounded-[24px] p-[2px] shadow-[0_24px_50px_-26px_rgba(255,62,165,0.6)]"
+        }
+      >
         <div
           dir={isAr ? "rtl" : "ltr"}
-          className="relative grid overflow-hidden rounded-[22px] bg-[#0C0A16] text-[#F3F1FA] md:grid-cols-[1fr_1.1fr]"
+          className={
+            classic
+              ? "relative grid overflow-hidden rounded-[22px] border border-border bg-charcoal text-ivory md:grid-cols-[1fr_1.1fr]"
+              : "relative grid overflow-hidden rounded-[22px] bg-[#0C0A16] text-[#F3F1FA] md:grid-cols-[1fr_1.1fr]"
+          }
         >
-          <div className="pointer-events-none absolute -top-20 end-[-60px] h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,62,165,0.35),transparent_70%)] blur-xl" />
-          <div className="pointer-events-none absolute -bottom-24 start-[-40px] h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,230,0,0.22),transparent_70%)] blur-xl" />
+          {!classic && (
+            <>
+              <div className="pointer-events-none absolute -top-20 end-[-60px] h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,62,165,0.35),transparent_70%)] blur-xl" />
+              <div className="pointer-events-none absolute -bottom-24 start-[-40px] h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,230,0,0.22),transparent_70%)] blur-xl" />
+            </>
+          )}
 
           <div className={`relative flex flex-col justify-center gap-3 ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal">
+            <span
+              className={
+                classic
+                  ? "inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal"
+                  : "inline-flex w-fit items-center gap-1.5 rounded-full bg-klovers-yellow px-3.5 py-1 text-[12px] font-bold text-charcoal"
+              }
+            >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               {copy.eyebrow}
             </span>
             <h2 id="exchange-entry-title" className="font-display text-2xl font-extrabold leading-tight md:text-3xl">
-              {copy.titleLead} <span className="pm-fuse-text">{copy.titleAccent}</span>
+              {copy.titleLead}{" "}
+              <span className={classic ? "text-klovers-yellow" : "pm-fuse-text"}>{copy.titleAccent}</span>
             </h2>
-            <p className="text-sm leading-relaxed text-[#C3BEDB]">{copy.line}</p>
-            {!compact && <ExchangeJourneyStrip isAr={isAr} isId={isId} />}
+            <p className={classic ? "text-sm leading-relaxed text-ivory/80" : "text-sm leading-relaxed text-[#C3BEDB]"}>
+              {copy.line}
+            </p>
+            {!compact && <ExchangeJourneyStrip isAr={isAr} isId={isId} tone={classic ? "classic" : "midnight"} />}
             <div className="mt-1 flex flex-wrap items-center gap-3">
               <Link
                 to="/exchange/app"
-                className="pm-fuse-btn inline-flex min-h-11 items-center rounded-full px-6 text-sm font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,62,165,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE600]"
+                onClick={() => dashEvent({ name: "exchange_card_click", surface, variant })}
+                className={
+                  classic
+                    ? "inline-flex min-h-11 items-center rounded-full border-2 border-klovers-yellow bg-klovers-yellow px-6 text-sm font-bold text-charcoal transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                    : "pm-fuse-btn inline-flex min-h-11 items-center rounded-full px-6 text-sm font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(255,62,165,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE600]"
+                }
               >
                 {copy.cta}
               </Link>
-              <span className="text-xs text-[#A79FC9]">{copy.note}</span>
+              <span className={classic ? "text-xs text-ivory/70" : "text-xs text-[#A79FC9]"}>{copy.note}</span>
             </div>
           </div>
 
@@ -109,7 +151,13 @@ export default function ExchangeEntryCard({ isAr, isId = false, compact = false 
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A16]/70 via-transparent to-transparent md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-[#0C0A16]/80 md:via-transparent" />
+            <div
+              className={
+                classic
+                  ? "absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-charcoal/80 md:via-transparent"
+                  : "absolute inset-0 bg-gradient-to-t from-[#0C0A16]/70 via-transparent to-transparent md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-[#0C0A16]/80 md:via-transparent"
+              }
+            />
           </div>
         </div>
       </div>

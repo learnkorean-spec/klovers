@@ -26,7 +26,12 @@ export type DashboardEvent =
   | { name: "dashboard_first_click"; target: string; tab: string; starter: boolean }
   | { name: "dashboard_clear_yes" | "dashboard_clear_no"; tab: string; starter: boolean }
   | { name: "starter_step_click"; step: "level" | "lesson" | "trial" | "enroll" }
-  | { name: "exchange_announce_click" | "exchange_announce_dismiss"; surface: string };
+  | { name: "exchange_announce_click" | "exchange_announce_dismiss"; surface: string }
+  // 2 Dec 2026 — homepage entry-card colour test (PolyglotMatch "midnight"
+  // vs plain Klovers "classic"): view fires once on mount, click on the CTA.
+  // Compares click-through rate per variant; conversion itself (did they
+  // make a profile) is read from exchange_profiles.created_at in Supabase.
+  | { name: "exchange_card_view" | "exchange_card_click"; surface: "home" | "dashboard"; variant: "midnight" | "classic" };
 
 export function dashEvent(e: DashboardEvent): void {
   const { name, ...params } = e;
