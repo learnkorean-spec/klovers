@@ -43,7 +43,7 @@ import {
   useBundleBalances, useRecentSessions, useAllStudentSessions, useStudentBundles,
   useAllBundles, useBundleEdits, useAddBundle, useUpdateBundle, useDeleteBundle,
   useDeletedBundles, useConfirmSessions, useUnconfirmSession, useBundleSessionSummaries,
-  useGroupStudents, type GroupStudent,
+  useGroupStudents, useUpcomingScheduledSessions, type GroupStudent,
   type ConfirmSessionInput,
 } from "@/hooks/admin/useMyStudents";
 import {
@@ -59,6 +59,8 @@ import {
 } from "@/lib/stripePrices";
 import { getLevelShortLabel } from "@/constants/levels";
 import { CountryCombobox } from "@/components/admin/CountryCombobox";
+import PaidBalanceLine from "@/components/admin/PaidBalanceLine";
+import { privatePaidBalance } from "@/lib/paidBalance";
 import GroupPayHolds from "@/components/admin/GroupPayHolds";
 import PayDefer from "@/components/admin/PayDefer";
 import { TelegramLinkButton } from "@/components/admin/TelegramLinkButton";
@@ -907,6 +909,13 @@ const MyStudentsManager = () => {
   // per student, not just whichever one is currently active.
   const { data: allBundles } = useAllBundles();
   const { data: sessionSummaries } = useBundleSessionSummaries();
+  const { data: upcomingSessions } = useUpcomingScheduledSessions();
+  const paidBalances = useMemo(() => new Map(students.map(s => [s.id, sessionSummaries && upcomingSessions
+    ? privatePaidBalance(
+        allBundles?.get(s.id) ?? [], id => sessionSummaries.get(id)?.used ?? 0,
+        upcomingSessions.filter(u => u.student_id === s.id).map(u => u.session_date), Number(s.credit_balance ?? 0),
+      )
+    : null])), [students, allBundles, sessionSummaries, upcomingSessions]);
   const addBundle = useAddBundle();
   const updateBundle = useUpdateBundle();
   const deleteBundle = useDeleteBundle();
@@ -2002,6 +2011,8 @@ const MyStudentsManager = () => {
               </div>
             )}
 
+            <PaidBalanceLine balance={paidBalances.get(student.id) ?? null} />
+
             {expandedIds.has(student.id) && (<>
             <BundleBox
               balance={balances?.get(student.id)}
@@ -2175,14 +2186,7 @@ const MyStudentsManager = () => {
                       )}
                     </div>
                   </div>
-                  {gs.sessions_remaining !== null && (
-                    <p className="text-sm text-muted-foreground">
-                      {gs.sessions_remaining} of {gs.sessions_total ?? "?"} classes left
-                      {gs.sessions_remaining <= 2 && (
-                        <Badge className="ml-2 bg-amber-100 text-amber-800 border-amber-400">running low</Badge>
-                      )}
-                    </p>
-                  )}
+                  <PaidBalanceLine balance={gs.account} />
                   <p className="text-xs text-muted-foreground">
                     Group student: Hold, Close or move them to another group here.
                   </p>

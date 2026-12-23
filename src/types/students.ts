@@ -30,6 +30,8 @@ export interface MyStudent {
   sort_order: number | null;
   created_at: string;
   updated_at: string;
+  /** Money received and not yet placed on a package. */
+  credit_balance?: number | null;
   /** Their site account, once they have one. */
   user_id?: string | null;
 }

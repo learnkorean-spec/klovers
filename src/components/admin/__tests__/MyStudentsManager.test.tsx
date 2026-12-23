@@ -25,6 +25,7 @@ const upsertClassMutate = vi.fn().mockResolvedValue(undefined);
 let students: MyStudentWithClasses[] = [];
 let balances = new Map<string, BundleBalance>();
 let sessions: StudentClassSession[] = [];
+const upcoming: StudentClassSession[] = [];
 /** Per-student full bundle history for tests that need more than one bundle,
  * multiple statuses, or a specific coverage_start/review state. Most tests
  * never set this -- see useAllBundles below, which synthesises one bundle
@@ -90,6 +91,7 @@ vi.mock("@/hooks/admin/useMyStudents", () => ({
       : new Map([...balances.entries()].map(([sid, b]) => [sid, [syntheticBundle(sid, b)]])),
   }),
   useBundleEdits: () => ({ data: [] }),
+  useUpcomingScheduledSessions: () => ({ data: upcoming }),
   useBundleSessionSummaries: () => ({
     data: (() => {
       const map = new Map<string, { used: number; lastDate: string | null }>();

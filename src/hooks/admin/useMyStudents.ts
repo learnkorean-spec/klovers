@@ -5,6 +5,7 @@
  * engine reads teacher_student_classes directly as a source of blocks, so there
  * is nothing to sync and nothing that can drift out of step.
  */
+import { groupPaidBalance, type PaidBalance } from "@/lib/paidBalance";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { TIMEZONE } from "@/constants/scheduling";
@@ -43,7 +44,7 @@ export function useMyStudents() {
         await Promise.all([
           supabase
             .from("teacher_students")
-            .select("id, full_name, subject, status, note, meeting_url, country, currency, user_id, sort_order, created_at, updated_at")
+            .select("id, full_name, subject, status, note, meeting_url, country, currency, credit_balance, user_id, sort_order, created_at, updated_at")
             // Manually dragged order wins; anyone never dragged (sort_order
             // null) sorts after everyone who has been, then alphabetically —
             // matches the "Null = never ordered, sorts last" contract on
@@ -813,6 +814,8 @@ export type GroupStudent = {
   meeting_url: string | null;
   sessions_total: number | null;
   sessions_remaining: number | null;
+  /** Paid, taken and left over every paid package. */
+  account: PaidBalance | null;
   member_status: string | null;
 };
 
@@ -904,8 +907,9 @@ export function useGroupStudents() {
         supabase.from("profiles").select("user_id, name, email").in("user_id", userIds),
         supabase
           .from("enrollments")
-          .select("user_id, package_id, sessions_total, sessions_remaining, approval_status, payment_status, created_at")
+          .select("user_id, package_id, plan_type, amount, currency, sessions_total, sessions_remaining, approval_status, payment_status, created_at")
           .in("user_id", userIds)
+          .is("deleted_at", null)
           .eq("approval_status", "APPROVED")
           .eq("payment_status", "PAID")
           .order("created_at", { ascending: false }),
@@ -948,6 +952,7 @@ export function useGroupStudents() {
           meeting_url: group.meeting_url ?? null,
           sessions_total: enr?.sessions_total ?? null,
           sessions_remaining: enr?.sessions_remaining ?? null,
+          account: groupPaidBalance((enrollmentsRes.data ?? []).filter(e => e.user_id === m.user_id && e.plan_type === "group")),
           member_status: m.member_status,
         });
       }
