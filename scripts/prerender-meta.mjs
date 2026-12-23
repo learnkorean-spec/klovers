@@ -1583,7 +1583,7 @@ function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
       <p>${text(route.description)}</p>
 ${article}
       <nav aria-labelledby="related-articles">
-        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : "Related articles"}</h2>
+        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : "Related articles"}</h2>
         <ul>
 ${items}
         </ul>
@@ -1785,7 +1785,7 @@ function buildHeadTags(route) {
         headline: route.title,
         description,
         image: [image],
-        inLanguage: p.lang === "ar" || p.lang === "id" ? p.lang : "en",
+        inLanguage: p.lang === "ar" || p.lang === "id" || p.lang === "de" ? p.lang : "en",
         ...(p.articleType ? { articleSection: p.articleType } : {}),
         ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
         ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),

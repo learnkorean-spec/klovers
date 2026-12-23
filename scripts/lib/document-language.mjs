@@ -62,6 +62,8 @@ export function languageOf(route) {
   if (route?.lang === "ar") return "ar";
   // 10 Dec 2026: Bahasa Indonesia posts (lang "id") declare themselves "id".
   if (route?.post?.lang === "id") return "id";
+  // 23 Dec 2026: the same for German posts.
+  if (route?.post?.lang === "de") return "de";
   return route?.post?.lang === "ar" ? "ar" : "en";
 }
 
@@ -81,6 +83,7 @@ export function directionOf(lang) {
  */
 export function ogLocaleOf(lang) {
   if (lang === "id") return "id_ID";
+  if (lang === "de") return "de_DE";
   return lang === "ar" ? "ar_AR" : "en_US";
 }
 
