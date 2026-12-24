@@ -25,21 +25,22 @@ export interface Mission {
 }
 
 export const MISSIONS: Mission[] = [
-  { id: "hello", room: "courtyard", steps: ["talk-friend", "chat-gardener", "talk-minsu", "say-auntie", "say-vendor"] },
+  { id: "hello", room: "courtyard", steps: ["talk-friend", "chat-gardener", "talk-minsu", "say-auntie", "say-vendor", "learn-lantern", "learn-tree"] },
   { id: "consonants", room: "hangul-village", steps: ["letter-giyeok", "learn-nieun", "learn-digeut", "quiz-rieul", "learn-mieum"] },
   { id: "vowels", room: "hangul-village", steps: ["quiz-a", "quiz-eo", "learn-o", "quiz-u", "chat-painter"] },
   { id: "letterRace", room: "hangul-village", steps: ["learn-nieun", "learn-digeut", "learn-o", "learn-mieum", "learn-well"], seconds: 120 },
-  { id: "hubWalk", room: "hub", steps: ["learn-map", "learn-board", "quiz-sijang", "say-hub-friend"] },
-  { id: "shopping", room: "vocabulary-market", steps: ["learn-mul", "learn-bap", "learn-chaek", "learn-kkot", "learn-sagwa"] },
+  { id: "hubWalk", room: "hub", steps: ["learn-map", "learn-board", "quiz-sijang", "say-hub-friend", "say-hub-reader"] },
+  // lengthened with the market's own words and people (already in the world, now part of the quest).
+  { id: "shopping", room: "vocabulary-market", steps: ["learn-mul", "learn-bap", "learn-chaek", "learn-kkot", "learn-sagwa", "word-bread", "learn-ot", "learn-gwail", "say-shopkeeper", "say-shopper", "quiz-ppang"] },
   // Book 1's new Korean people: a conversation with each of the seven (ticked when finished, not when opened).
   { id: "newFriends", room: "vocabulary-market", steps: ["chat-jihoon", "chat-park", "chat-kim", "chat-yuna", "chat-seoyeon", "chat-taeyang", "chat-hana"] },
-  { id: "tour", room: "klovers-house", steps: ["info-about", "info-courses", "info-trial", "info-placement", "info-games"] },
-  { id: "cafe", room: "conversation-cafe", steps: ["learn-keopi", "shop-cafe", "say-cafe-a", "say-cafe-b"] },
-  { id: "seoul", room: "seoul-journey", steps: ["learn-jihacheol", "say-attendant", "quiz-gil", "learn-beoseu", "quiz-gyesan", "learn-namsan"] },
-  { id: "culture", room: "culture-street", steps: ["quiz-insa", "learn-sinbal", "quiz-meal", "say-two-hands", "learn-seollal", "learn-chuseok"] },
+  { id: "tour", room: "klovers-house", steps: ["info-about", "info-courses", "info-trial", "info-placement", "info-games", "learn-annaeso"] },
+  { id: "cafe", room: "conversation-cafe", steps: ["learn-keopi", "shop-cafe", "say-cafe-a", "say-cafe-b", "say-friend-cafe"] },
+  { id: "seoul", room: "seoul-journey", steps: ["learn-jihacheol", "say-attendant", "quiz-gil", "learn-beoseu", "quiz-gyesan", "learn-namsan", "say-friend-seoul", "learn-pyeonuijeom", "learn-sikdang", "say-owner"] },
+  { id: "culture", room: "culture-street", steps: ["quiz-insa", "learn-sinbal", "quiz-meal", "say-two-hands", "learn-seollal", "learn-chuseok", "say-friend-culture", "say-cook", "learn-hanbok", "say-new-year"] },
   // Seoul Journey parts 2 and 3 (course levels 5 and 6).
-  { id: "alley", room: "seoul-market", steps: ["learn-golmok", "learn-eolmayeyo", "quiz-kkakka", "say-deom", "learn-hotteok", "quiz-masisseo", "say-grandpa"] },
-  { id: "namsan", room: "seoul-namsan", steps: ["learn-jeonmangdae", "quiz-pyo", "learn-jamulsoe", "say-photo", "quiz-eodi", "say-nalssi"] },
+  { id: "alley", room: "seoul-market", steps: ["learn-golmok", "learn-eolmayeyo", "quiz-kkakka", "say-deom", "learn-hotteok", "quiz-masisseo", "say-grandpa", "say-friend-market", "say-alley-cafe"] },
+  { id: "namsan", room: "seoul-namsan", steps: ["learn-jeonmangdae", "quiz-pyo", "learn-jamulsoe", "say-photo", "quiz-eodi", "say-nalssi", "say-friend-namsan", "learn-yagyeong"] },
 ];
 
 const BY_ID = new Map(INTERACTABLES.map((i) => [i.id, i]));
