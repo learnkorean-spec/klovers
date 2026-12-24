@@ -131,7 +131,7 @@ const VocaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
     { href: "#how-it-works", label: tr("How it works", "كيف تسير الدروس") },
     { href: "#pricing", label: tr("Pricing", "الأسعار") },
     { href: "#faq", label: tr("FAQ", "الأسئلة الشائعة") },
-    { href: "/learn-english/articles", label: tr("Articles", "المقالات") },
+    { href: `${isAr ? "/ar" : ""}/learn-english/articles`, label: tr("Articles", "المقالات") },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/90 backdrop-blur">

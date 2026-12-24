@@ -346,7 +346,7 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
       <p>Yes — I studied Hungarian myself on a Balassi Institute scholarship, so lessons can focus on the language level and paperwork these applications actually ask for, alongside general conversation.</p>
       <h3>Do I need to know any Hungarian already to start?</h3>
       <p>No — lessons start from zero. Everything is explained in Arabic or English first, so you're never lost in a language you don't speak yet.</p>
-      <p><a href="/contact?subject=Hungarian+lessons">Message me about lessons</a> · <a href="/blog/meet-reham-hungarian-arabic-korean-teacher">Read my story</a></p>
+      <p><a href="/contact?subject=Hungarian+lessons">Message me about lessons</a> · <a href="/learn-hungarian/articles">Articles on learning Hungarian</a> · <a href="/blog/meet-reham-hungarian-arabic-korean-teacher">Read my story</a></p>
     </div>`;
 
 export const LEARN_ENGLISH_BODY_HTML = `<div id="learn-english-prerendered" lang="en" dir="ltr">

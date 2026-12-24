@@ -114,7 +114,8 @@ const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
     { href: "#levels", label: tr("Levels", "المستويات") },
     { href: "#pricing", label: tr("Pricing", "الأسعار") },
     { href: "#faq", label: tr("FAQ", "الأسئلة الشائعة") },
-    { href: "/learn-hungarian/articles", label: tr("Articles", "المقالات") },
+    // 24 Dec 2026: Arabic visitors (and Google) must land on the Arabic hub, not the English one.
+    { href: `${isAr ? "/ar" : ""}/learn-hungarian/articles`, label: tr("Articles", "المقالات") },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/90 backdrop-blur">

@@ -432,7 +432,7 @@ export const ARABIC_PAGES = [
       <p>نعم، إذا كان الهدف طلب منحة دراسية، تُبنى الدروس حول المهارة المطلوبة فعليًا: فهم أوراق الطلب، والاستعداد لمقابلة بسيطة بالمجرية إن وُجدت، والتعبير عن الذات بثقة منذ الأسابيع الأولى.</p>
       <h3>هل أحتاج إلى معرفة سابقة بالمجرية للبدء؟</h3>
       <p>لا، تبدأ الدروس من الصفر تمامًا، وتُشرح كل قاعدة بالعربية أو الإنجليزية قبل التدريب عليها بالمجرية.</p>
-      <p><a href="/ar/contact?subject=Hungarian+lessons">راسلني بخصوص الدروس</a> · <a href="/blog/meet-reham-hungarian-arabic-korean-teacher-ar">اقرأ قصتي</a></p>
+      <p><a href="/ar/contact?subject=Hungarian+lessons">راسلني بخصوص الدروس</a> · <a href="/ar/learn-hungarian/articles">مقالات لتعلّم المجرية</a> · <a href="/blog/meet-reham-hungarian-arabic-korean-teacher-ar">اقرأ قصتي</a></p>
     </div>`,
     faq: [
       {
