@@ -266,7 +266,7 @@ function TeacherDialog({
 
 export default function TeacherOnboardingManager() {
   const { user } = useAuth();
-  const { data: teachers = [], isLoading, error } = useTeachers();
+  const { data: teachers = [], isLoading, error, refetch: refetchTeachers } = useTeachers();
   const { data: steps = [] } = useOnboardingSteps();
   const createTeacher = useCreateTeacher();
   const updateTeacher = useUpdateTeacher();
@@ -332,6 +332,8 @@ export default function TeacherOnboardingManager() {
         courseKeys,
       });
       const emailed = await sendTeacherWelcome(res.id);
+      // Sending also stamps the date and ticks the free times the application carried.
+      void refetchTeachers();
       const mailNote = emailed ? "Their link was emailed." : "The email did not go out. Copy their link and send it yourself.";
       if (acceptSource) {
         try {
@@ -372,6 +374,7 @@ export default function TeacherOnboardingManager() {
   async function resendLink(t: TeacherWithOnboarding) {
     setSendingLink(true);
     const ok = await sendTeacherWelcome(t.id);
+    void refetchTeachers();
     setSendingLink(false);
     toast(ok
       ? { title: "Link emailed", description: t.email }

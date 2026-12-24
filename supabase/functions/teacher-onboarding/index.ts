@@ -73,50 +73,61 @@ async function ring(db: SupabaseClient, message: string) {
   if (error) console.error("admin_notifications insert:", error.message);
 }
 
-const TEACHER_COLS = "id, full_name, status, track, photo_url, bio, timezone, availability";
+// One read brings the teacher, their courses and every step. The database is
+// small and shared with the reminder jobs, so each round trip here costs the
+// teacher a second or more: read once, write in parallel, answer from memory.
+const TEACHER_SELECT = `id, full_name, status, track, photo_url, bio, timezone, availability,
+  courses:teacher_course_progress(course_level_key, status),
+  progress:teacher_onboarding_progress(id, course_level_key, is_done,
+    step:teacher_onboarding_steps(key, title_en, title_ar, scope, owner, sort_order, is_active))`;
 
-async function findTeacher(db: SupabaseClient, token: string) {
-  const { data, error } = await db.from("teachers").select(TEACHER_COLS).eq("onboarding_token", token).maybeSingle();
-  if (error) throw error;
-  return data;
+interface Step { key: string; title_en: string; title_ar: string; scope: string; owner: string; sort_order: number; is_active: boolean }
+interface Teacher {
+  id: string; full_name: string; status: string; track: string; photo_url: string | null; bio: string | null;
+  timezone: string | null; availability: unknown;
+  courses: { course_level_key: string; status: string }[];
+  progress: { id: string; course_level_key: string; is_done: boolean; step: Step }[];
 }
 
-async function teacherView(db: SupabaseClient, teacher: Record<string, unknown>) {
-  const [steps, progress, courses] = await Promise.all([
-    db.from("teacher_onboarding_steps").select("id, key, title_en, title_ar, scope, owner, sort_order").eq("is_active", true).order("sort_order"),
-    db.from("teacher_onboarding_progress").select("step_id, course_level_key, is_done").eq("teacher_id", teacher.id),
-    db.from("teacher_course_progress").select("course_level_key, status").eq("teacher_id", teacher.id),
-  ]);
-  for (const r of [steps, progress, courses]) if (r.error) throw r.error;
-  const byId = new Map((steps.data ?? []).map((s) => [s.id, s]));
-  const { id: _id, ...shown } = teacher;
+async function findTeacher(db: SupabaseClient, column: "onboarding_token" | "id", value: string): Promise<Teacher | null> {
+  const { data, error } = await db.from("teachers").select(TEACHER_SELECT).eq(column, value).maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const t = data as unknown as Teacher;
+  return { ...t, progress: t.progress.filter((p) => p.step?.is_active) };
+}
+
+function teacherView({ id: _id, courses, progress, ...shown }: Teacher) {
   return {
     kind: "teacher",
     teacher: shown,
-    courses: courses.data ?? [],
-    steps: (progress.data ?? []).filter((p) => byId.has(p.step_id)).map((p) => {
-      const s = byId.get(p.step_id)!;
-      return { key: s.key, title_en: s.title_en, title_ar: s.title_ar, scope: s.scope, owner: s.owner, sort_order: s.sort_order, course: p.course_level_key, done: p.is_done };
-    }).sort((a, b) => a.sort_order - b.sort_order),
+    courses,
+    steps: progress.map(({ step: s, course_level_key, is_done }) => ({
+      key: s.key, title_en: s.title_en, title_ar: s.title_ar, scope: s.scope, owner: s.owner, sort_order: s.sort_order,
+      course: course_level_key, done: is_done,
+    })).sort((a, b) => a.sort_order - b.sort_order),
   };
 }
 
-/** Set one of the teacher's own steps, and tell Re once they are all done. */
-async function setStep(db: SupabaseClient, teacher: { id: string; full_name: string }, key: string, course: string, done: boolean) {
-  const { data: own, error } = await db.from("teacher_onboarding_steps").select("id, key").eq("owner", "teacher").eq("is_active", true);
-  if (error) throw error;
-  const step = (own ?? []).find((s) => s.key === key);
-  if (!step) return;
-  const { data: changed, error: uErr } = await db.from("teacher_onboarding_progress")
-    .update({ is_done: done, completed_at: done ? new Date().toISOString() : null })
-    .eq("teacher_id", teacher.id).eq("step_id", step.id).eq("course_level_key", course).eq("is_done", !done).select("id");
-  if (uErr) throw uErr;
-  if (!done || !changed?.length) return;
-  const { count, error: cErr } = await db.from("teacher_onboarding_progress").select("id", { count: "exact", head: true })
-    .eq("teacher_id", teacher.id).eq("is_done", false).in("step_id", (own ?? []).map((s) => s.id));
-  if (cErr) throw cErr;
-  if (count === 0) await ring(db, `Teacher ${teacher.full_name} finished their own steps. Your steps are next.`);
+/** Tick or untick the teacher's own steps, in memory and in the table. Tells Re once they are all done. */
+async function setSteps(db: SupabaseClient, t: Teacher, want: (key: string, course: string) => boolean | undefined) {
+  const own = t.progress.filter((p) => p.step.owner === "teacher");
+  const changed = own.filter((p) => { const w = want(p.step.key, p.course_level_key); return w !== undefined && w !== p.is_done; });
+  if (!changed.length) return;
+  for (const p of changed) p.is_done = !p.is_done;
+  await Promise.all([true, false].map(async (done) => {
+    const ids = changed.filter((p) => p.is_done === done).map((p) => p.id);
+    if (!ids.length) return;
+    const { error } = await db.from("teacher_onboarding_progress")
+      .update({ is_done: done, completed_at: done ? new Date().toISOString() : null }).in("id", ids);
+    if (error) throw error;
+  }));
+  if (own.every((p) => p.is_done)) await ring(db, `Teacher ${t.full_name} finished their own steps. Your steps are next.`);
 }
+
+/** The steps that follow from what is saved, not from a tick. */
+const savedSteps = (t: Teacher) => (key: string) =>
+  key === "profile_ready" ? profileReady(t) : key === "availability_set" ? availabilityReady(t) : undefined;
 
 function decodeImage(v: unknown): { bytes: Uint8Array; type: string; ext: string } | null {
   if (typeof v !== "string" || v.length > 1_400_000) return null;
@@ -141,7 +152,11 @@ Deno.serve(async (req) => {
         .select("id, email, full_name, ui_language, onboarding_token").eq("id", body.teacher_id).maybeSingle();
       if (error) throw error;
       if (!t) return json({ error: "teacher" }, 404);
-      const sent = await sendLink(auth.serviceClient, "accepted", t, t.onboarding_token);
+      // The application may already carry free times: count that step as done.
+      const synced = findTeacher(auth.serviceClient, "id", t.id)
+        .then((full) => full && setSteps(auth.serviceClient, full, savedSteps(full)))
+        .catch((e) => console.error("steps on welcome:", e));
+      const [sent] = await Promise.all([sendLink(auth.serviceClient, "accepted", t, t.onboarding_token), synced]);
       if (sent) {
         const { error: uErr } = await auth.serviceClient.from("teachers").update({ welcome_sent_at: new Date().toISOString() }).eq("id", t.id);
         if (uErr) console.error("welcome_sent_at:", uErr.message);
@@ -175,8 +190,11 @@ Deno.serve(async (req) => {
       const { data: app, error } = await db.from("teacher_applications").insert(parsed.row)
         .select("id, email, full_name, ui_language, access_token").single();
       if (error) throw error;
-      await ring(db, `New teacher application: ${app.full_name} (${parsed.row.languages.map((l) => l.replace(/^other:/, "")).join(", ")})`);
-      const emailed = await sendLink(db, "received", app, app.access_token);
+      const names = parsed.row.languages.map((l) => l.replace(/^other:/, "")).map((l) => l[0].toUpperCase() + l.slice(1));
+      const [emailed] = await Promise.all([
+        sendLink(db, "received", app, app.access_token),
+        ring(db, `New teacher application: ${app.full_name} (${names.join(", ")})`),
+      ]);
       if (emailed) {
         const { error: uErr } = await db.from("teacher_applications").update({ link_sent_at: new Date().toISOString() }).eq("id", app.id);
         if (uErr) console.error("link_sent_at:", uErr.message);
@@ -186,10 +204,10 @@ Deno.serve(async (req) => {
 
     const token = String(body.token ?? "");
     if (!UUID_RE.test(token)) return json({ error: "not_found" }, 404);
-    const teacher = await findTeacher(db, token);
+    const teacher = await findTeacher(db, "onboarding_token", token);
 
     if (action === "get") {
-      if (teacher && teacher.status !== "offboarded") return json(await teacherView(db, teacher));
+      if (teacher && teacher.status !== "offboarded") return json(teacherView(teacher));
       const { data: app, error } = await db.from("teacher_applications")
         .select("full_name, status, languages, course_levels, created_at").eq("access_token", token).maybeSingle();
       if (error) throw error;
@@ -198,37 +216,34 @@ Deno.serve(async (req) => {
 
     if (!teacher || teacher.status === "offboarded") return json({ error: "not_found" }, 404);
 
+    const patch: Partial<Pick<Teacher, "bio" | "availability" | "timezone" | "photo_url">> = {};
     if (action === "save") {
-      const patch: Record<string, unknown> = {};
       if (typeof body.bio === "string") patch.bio = body.bio.trim().slice(0, 600) || null;
       if (body.availability !== undefined) {
         patch.availability = cleanAvailability(body.availability);
         patch.timezone = cleanTimezone(body.timezone) ?? teacher.timezone;
       }
       if (!Object.keys(patch).length) return json({ error: "empty" }, 400);
-      const { error } = await db.from("teachers").update(patch).eq("id", teacher.id);
-      if (error) throw error;
     } else if (action === "photo") {
       const img = decodeImage(body.image);
       if (!img) return json({ error: "image" }, 400);
       const path = `teachers/${teacher.id}/${crypto.randomUUID()}.${img.ext}`;
       const up = await db.storage.from("avatars").upload(path, img.bytes, { contentType: img.type });
       if (up.error) throw up.error;
-      const { error } = await db.from("teachers")
-        .update({ photo_url: db.storage.from("avatars").getPublicUrl(path).data.publicUrl }).eq("id", teacher.id);
-      if (error) throw error;
+      patch.photo_url = db.storage.from("avatars").getPublicUrl(path).data.publicUrl;
     } else if (action === "review") {
-      await setStep(db, teacher, "curriculum_review", String(body.course ?? "").slice(0, 60), body.done === true);
+      const course = String(body.course ?? "");
+      await setSteps(db, teacher, (key, c) => (key === "curriculum_review" && c === course ? body.done === true : undefined));
+      return json(teacherView(teacher));
     } else {
       return json({ error: "action" }, 400);
     }
 
-    const fresh = (await findTeacher(db, token))!;
-    if (action !== "review") {
-      await setStep(db, fresh, "profile_ready", "", profileReady(fresh));
-      await setStep(db, fresh, "availability_set", "", availabilityReady(fresh));
-    }
-    return json(await teacherView(db, fresh));
+    const { error: saveErr } = await db.from("teachers").update(patch).eq("id", teacher.id);
+    if (saveErr) throw saveErr;
+    Object.assign(teacher, patch);
+    await setSteps(db, teacher, savedSteps(teacher));
+    return json(teacherView(teacher));
   } catch (e) {
     console.error("teacher-onboarding:", e);
     return json({ error: "server" }, 500);

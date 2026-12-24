@@ -9,7 +9,7 @@ const idle = { mutateAsync: vi.fn(), mutate: vi.fn(), isPending: false };
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "admin" } }) }));
 vi.mock("@/hooks/admin/useTeacherOnboarding", () => ({
   sendTeacherWelcome: (id: string) => (welcome as any)(id),
-  useTeachers: () => ({ data: [], isLoading: false, error: null }),
+  useTeachers: () => ({ data: [], isLoading: false, error: null, refetch: vi.fn() }),
   useOnboardingSteps: () => ({ data: [] }),
   useCreateTeacher: () => ({ ...idle, mutateAsync: create }),
   useUpdateTeacher: () => idle, useDeleteTeacher: () => idle, useAssignCourse: () => idle,
