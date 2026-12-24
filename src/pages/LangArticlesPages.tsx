@@ -247,7 +247,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
   useSEO({
-    title: t ? `${t.title} | Klovers` : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
+    title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
     canonical: `${BASE}${p(`${brand.path}/articles${a ? `/${a.slug}` : ""}`)}`,
     type: "article",

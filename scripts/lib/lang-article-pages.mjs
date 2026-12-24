@@ -34,6 +34,11 @@ import { articleLead } from "./article-lead.mjs";
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
+/** Past 65 characters Google cuts the title, so a long one ships without the brand (same rule as brandTitle in prerender-meta.mjs). */
+export const articleTitle = (title) => {
+  const full = `${title} | ${TITLE_BRAND}`;
+  return [...full].length > 65 ? title : full;
+};
 
 export const LANG_BRANDS = [
   { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
@@ -274,7 +279,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         routes.push({
           path: L(path),
           lang,
-          title: `${a.title} | ${TITLE_BRAND}`,
+          title: articleTitle(a.title),
           headline: a.title,
           description: a.description,
           body: buildArticleBody(brand, a, next, moreArticles(list, i), lang, images),
