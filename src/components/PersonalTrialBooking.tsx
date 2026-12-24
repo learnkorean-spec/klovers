@@ -111,6 +111,21 @@ function formatSlotTime(slot: { date: string; start_time: string; timezone: stri
 
 const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : "your time");
 
+/** Bookable for at least two more hours, the same limit as the server. */
+const stillOpen = (s: Slot) => slotInstant(s.date, s.start_time, s.timezone).getTime() >= Date.now() + 2 * 3600_000;
+
+/** Times saved with the last deploy (scripts/build-trial-times.mjs); [] when there are none. */
+async function savedSlots(language: string): Promise<Slot[]> {
+  try {
+    const res = await fetch("/trial-times.json", { cache: "no-cache" });
+    if (!res.ok) return [];
+    const list = (await res.json())?.[language];
+    return Array.isArray(list) ? (list as Slot[]).filter(stillOpen) : [];
+  } catch {
+    return [];
+  }
+}
+
 const PersonalTrialBooking = ({
   language,
   accentColor = "#a9502f",
@@ -139,6 +154,15 @@ const PersonalTrialBooking = ({
     (async () => {
       setLoadingSlots(true);
       setLoadFailed(false);
+      let live = false;
+      const saved = savedSlots(language).then((list) => {
+        // Shown at once; the live list below replaces it.
+        if (!cancelled && !live && list.length > 0) {
+          setSlots(list);
+          setLoadingSlots(false);
+        }
+        return list;
+      });
       let found: Slot[] | null = null;
       // A slow or failing server must not look like "no times left", and must
       // not leave the visitor on a spinner: two tries, then a button.
@@ -155,8 +179,13 @@ const PersonalTrialBooking = ({
         }
       }
       if (cancelled) return;
-      setSlots(found ?? []);
-      setLoadFailed(!found);
+      live = true;
+      // Server unreachable: keep the saved times. Booking checks the seat again.
+      const shown = found ?? (await saved);
+      if (cancelled) return;
+      setSlots(shown);
+      setSelectedSlotId((id) => (id && shown.some((s) => s.id === id) ? id : null));
+      setLoadFailed(!found && shown.length === 0);
       setLoadingSlots(false);
     })();
     return () => {
