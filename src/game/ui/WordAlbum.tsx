@@ -7,7 +7,7 @@ import type { RoomId } from "../config/rooms";
 const btn = "min-h-11 rounded-full px-5 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal disabled:opacity-40";
 
 /** The words met in the world, by place, and a listening round over them. */
-export default function WordAlbum({ lang, met, onClose }: { lang: WorldLang; met: readonly string[]; onClose: () => void }) {
+export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { lang: WorldLang; met: readonly string[]; misheard: readonly string[]; onHeard: (ko: string, right: boolean) => void; onClose: () => void }) {
   const u = ALBUM_UI[lang];
   const rooms = WORLD_COPY[lang].rooms;
   const words = useMemo(() => albumWords(lang), [lang]);
@@ -29,7 +29,7 @@ export default function WordAlbum({ lang, met, onClose }: { lang: WorldLang; met
   }, [onClose]);
 
   const ask = () => {
-    const next = listenRound(mine, round?.answer.ko ?? null);
+    const next = listenRound(mine, round?.answer.ko ?? null, misheard);
     setRound(next);
     setPicked(null);
     if (next) speakKorean(next.answer.ko);
@@ -37,7 +37,9 @@ export default function WordAlbum({ lang, met, onClose }: { lang: WorldLang; met
   const pick = (ko: string) => {
     if (!round || picked) return;
     setPicked(ko);
-    if (ko === round.answer.ko) setScore((s) => s + 1);
+    const right = ko === round.answer.ko;
+    onHeard(round.answer.ko, right);
+    if (right) setScore((s) => s + 1);
     else speakKorean(round.answer.ko);
   };
 
@@ -103,7 +105,8 @@ export default function WordAlbum({ lang, met, onClose }: { lang: WorldLang; met
                       .map((w) => (
                         <li key={w.ko}>
                           {met.includes(w.ko) ? (
-                            <button type="button" onClick={() => speakKorean(w.example ? `${w.ko}. ${w.example.ko}` : w.ko)} className="flex h-full min-h-20 w-full flex-col items-center justify-center rounded-2xl border-2 border-charcoal/10 bg-white p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal">
+                            <button type="button" onClick={() => speakKorean(w.example ? `${w.ko}. ${w.example.ko}` : w.ko)} className="relative flex h-full min-h-20 w-full flex-col items-center justify-center rounded-2xl border-2 border-charcoal/10 bg-white p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal">
+                              {misheard.includes(w.ko) && <span className="mb-1 rounded-full bg-klovers-yellow px-2 text-[10px] font-bold">{u.again2}</span>}
                               <span lang="ko" dir="ltr" className="font-ko text-xl font-bold">
                                 {w.ko}
                               </span>

@@ -40,11 +40,16 @@ export const albumCount = (met: readonly string[], words: readonly AlbumWord[]):
 /** The listening round needs a choice of three, so it opens at three words. */
 export const LISTEN_MIN = 3;
 
-/** One listening question: a word to hear and three of the met words to pick from. */
-export function listenRound(met: readonly AlbumWord[], last: string | null, random: () => number = Math.random): { answer: AlbumWord; choices: AlbumWord[] } | null {
+/**
+ * One listening question: a word to hear and three of the met words to pick
+ * from. A word missed before is asked first, until it is picked right.
+ */
+export function listenRound(met: readonly AlbumWord[], last: string | null, misheard: readonly string[] = [], random: () => number = Math.random): { answer: AlbumWord; choices: AlbumWord[] } | null {
   if (met.length < LISTEN_MIN) return null;
   const take = (from: AlbumWord[]) => from.splice(Math.floor(random() * from.length), 1)[0];
-  const answer = take(met.filter((w) => w.ko !== last));
+  const fresh = met.filter((w) => w.ko !== last);
+  const again = fresh.filter((w) => misheard.includes(w.ko));
+  const answer = take(again.length ? again : [...fresh]);
   const rest = met.filter((w) => w.ko !== answer.ko);
   const choices = [take(rest), take(rest)];
   choices.splice(Math.floor(random() * 3), 0, answer);
@@ -67,6 +72,7 @@ export const ALBUM_UI = {
     next: "Next",
     back: "Back to the album",
     score: "Right answers",
+    again2: "Listen again",
   },
   ar: {
     button: "كلماتي",
@@ -83,5 +89,6 @@ export const ALBUM_UI = {
     next: "التالي",
     back: "العودة إلى الألبوم",
     score: "إجابات صحيحة",
+    again2: "اسمعها ثانية",
   },
 } as const;

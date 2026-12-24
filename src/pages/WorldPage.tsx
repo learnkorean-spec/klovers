@@ -376,6 +376,11 @@ const WorldPage = () => {
   const [rushOpen, setRushOpen] = useState(false);
   const [albumOpen, setAlbumOpen] = useState(false);
   const album = useMemo(() => albumWords(lang), [lang]);
+  /** The listening round: a missed word is kept until it is picked right. */
+  const heard = useCallback((ko: string, right: boolean) => {
+    const rest = savedRef.current.misheard.filter((w) => w !== ko);
+    patch({ misheard: right ? rest : [...rest, ko] });
+  }, [patch]);
   const rushed = useCallback((score: number) => {
     if (score > savedRef.current.rushBest) patch({ rushBest: score });
   }, [patch]);
@@ -1164,7 +1169,7 @@ const WorldPage = () => {
                 }}
               />
             )}
-            {albumOpen && <WordAlbum lang={lang} met={saved.words} onClose={() => setAlbumOpen(false)} />}
+            {albumOpen && <WordAlbum lang={lang} met={saved.words} misheard={saved.misheard} onHeard={heard} onClose={() => setAlbumOpen(false)} />}
             {rushOpen && <RushCard lang={lang} best={saved.rushBest} onScore={rushed} onRight={() => currentRoom === "vocabulary-market" && api.current?.celebrate()} onClose={() => setRushOpen(false)} />}
             {gatherOpen && (
               <GatheringCard

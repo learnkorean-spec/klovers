@@ -27,4 +27,9 @@ describe("word album", () => {
       last = r.answer.ko;
     }
   });
+
+  it("asks a missed word first", () => {
+    const met = words.slice(0, 6);
+    for (let i = 0; i < 20; i++) expect(listenRound(met, null, [met[4].ko])!.answer.ko).toBe(met[4].ko);
+  });
 });
