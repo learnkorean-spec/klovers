@@ -36,6 +36,8 @@ export interface TrialBooking {
   confirmation_sent_at: string | null;
   reminder_sent_at: string | null;
   followup_sent_at: string | null;
+  answer_token?: string | null;
+  answer?: string | null;
 }
 
 export interface TrialSlot {
@@ -90,7 +92,7 @@ export function whenLabel(slot: TrialSlot, isAr: boolean): string {
   return slot.audience === "americas" ? `${fmt("America/New_York")} New York time (${cairo})` : cairo;
 }
 
-export function buildLetter(kind: LetterKind, b: TrialBooking, slot: TrialSlot, token?: string): { subject: string; html: string } {
+export function buildLetter(kind: LetterKind, b: TrialBooking, slot: TrialSlot, token?: string, askAnswer = false): { subject: string; html: string } {
   const isAr = slot.audience === "arabic_speakers";
   const t = (en: string, ar: string) => (isAr ? ar : en);
   const course = isAr ? COURSE[b.language].ar : COURSE[b.language].en;
@@ -104,7 +106,14 @@ export function buildLetter(kind: LetterKind, b: TrialBooking, slot: TrialSlot, 
       <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">${t("Your class", "موعد الحصة")}: <strong>${whenLabel(slot, isAr)}</strong></p>
     </div>`;
   const hello = `<h1 style="color: ${BRAND_DARK}; font-size: 22px;">${t(`Hi ${name},`, `مرحبًا ${name}،`)}</h1>`;
-  const cannotCome = small(t(
+  // "Will you come?" sits inside the letters that go out anyway: no extra email
+  // (Re, 24 Dec 2026: the monthly email allowance must last).
+  const answerUrl = `${SITE_URL}${isAr ? "/ar" : ""}/trial-answer/${b.answer_token}`;
+  const cannotCome = askAnswer && b.answer_token ? (b.answer === "yes" ? "" : `<div style="border-top: 1px solid #ddd; margin-top: 20px; padding-top: 16px; text-align: center;">
+      <p style="margin: 0 0 12px; font-weight: bold;">${t("Will you come?", "هل ستحضر الحصة؟")}</p>
+      <p style="margin: 0 0 14px; color: ${BRAND_MUTED}; font-size: 13px;">${t("Please tell us either way. If you cannot come, your place goes to someone else and you can pick another day.", "يسعدنا الرد في الحالتين. وعند تعذّر الحضور، يُتاح المقعد لشخص آخر ويمكن اختيار يوم آخر.")}</p>
+      <a href="${answerUrl}" style="color: ${BRAND_DARK}; font-weight: bold;">${t("Answer yes or no", "الرد بنعم أو لا")}</a>
+    </div>`) : small(t(
     "If something comes up and you cannot make it, reply to this letter and we will find you another day.",
     "إن حدث ظرف يمنع الحضور، يكفي الرد على هذه الرسالة لترتيب موعد آخر.",
   ));
@@ -166,8 +175,11 @@ export async function sendPersonalTrialLetters(
 ): Promise<{ due: { id: string; kind: LetterKind }[]; sent: number; errors: string[] }> {
   const out = { due: [] as { id: string; kind: LetterKind }[], sent: 0, errors: [] as string[] };
   const now = Date.now();
+  const { data: flag, error: flagError } = await supabase.from("app_settings").select("value").eq("key", "course_trial_answer").maybeSingle();
+  if (flagError) console.error("[personal-trial-letters] flag:", flagError.message);
+  const askAnswer = flag?.value === "on";
   let query = supabase.from("personal_trial_bookings")
-    .select("id, language, name, email, confirmation_sent_at, reminder_sent_at, followup_sent_at, personal_trial_slots!inner(slot_date, start_time, timezone, duration_min, audience, meeting_url)")
+    .select("id, language, name, email, confirmation_sent_at, reminder_sent_at, followup_sent_at, answer_token, answer, personal_trial_slots!inner(slot_date, start_time, timezone, duration_min, audience, meeting_url)")
     .eq("status", "confirmed")
     .not("email", "is", null)
     .gte("personal_trial_slots.slot_date", new Date(now - 2 * 24 * 60 * MINUTE).toISOString().slice(0, 10));
@@ -200,7 +212,7 @@ export async function sendPersonalTrialLetters(
 
     const template = `course_trial_${kind}`;
     try {
-      const { subject, html } = buildLetter(kind, b, slot, lead?.unsubscribe_token ?? undefined);
+      const { subject, html } = buildLetter(kind, b, slot, lead?.unsubscribe_token ?? undefined, askAnswer);
       const id = await resend(b.email, subject, html);
       out.sent++;
       const { error: logError } = await supabase.from("email_logs")

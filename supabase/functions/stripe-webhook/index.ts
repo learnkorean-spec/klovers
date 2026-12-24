@@ -182,7 +182,7 @@ serve(async (req) => {
       if (meta?.product_type === "hu_group" && meta?.hu_seat_id) {
         if (session.payment_status === "paid") {
           const { data: seat } = await supabaseAdmin.from("hu_group_seats")
-            .select("id, name, slot_id, status").eq("id", meta.hu_seat_id).maybeSingle();
+            .select("id, name, slot_id, status, renewals, renewal_asked_at").eq("id", meta.hu_seat_id).maybeSingle();
           if (seat && (seat.status === "reserved" || seat.status === "payment_due")) {
             const { data: sl } = await supabaseAdmin.from("hu_group_slots").select("status").eq("id", seat.slot_id).maybeSingle();
             await supabaseAdmin.from("hu_group_seats").update({
@@ -191,6 +191,16 @@ serve(async (req) => {
             }).eq("id", seat.id);
             await supabaseAdmin.from("admin_notifications").insert({
               message: `Hungarian group: ${seat.name} paid by card (Stripe).`,
+              type: "payment_received",
+            });
+          } else if (seat && seat.status === "active" && seat.renewal_asked_at) {
+            // Renewal: one more package. The stamp is cleared, so a repeated event adds nothing.
+            const { data: renewed, error: renewError } = await supabaseAdmin.from("hu_group_seats").update({
+              renewals: (seat.renewals ?? 0) + 1, renewal_asked_at: null, updated_at: new Date().toISOString(),
+            }).eq("id", seat.id).not("renewal_asked_at", "is", null).select("id");
+            if (renewError) throw new Error(`group renewal: ${renewError.message}`);
+            if (renewed?.length) await supabaseAdmin.from("admin_notifications").insert({
+              message: `Group class: ${seat.name} renewed by card (Stripe).`,
               type: "payment_received",
             });
           }

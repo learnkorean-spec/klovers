@@ -60,6 +60,7 @@ import {
   BLOG_INDEX_ARTICLES_MARKER,
   arabicTwinOf,
 } from "./lib/arabic-pages.mjs";
+import { COURSE_PAGE_PATHS } from "./lib/arabic-page-meta.mjs";
 import {
   HTML_TAG_PATTERN,
   languageOf,
@@ -1495,6 +1496,62 @@ async function loadLangArticles(file, exportName, kind = "list") {
         [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
     }
   }
+}
+
+// The English and Arabic level pages, and the level test and practice of every
+// sister course (24 Dec 2026), both languages.
+{
+  const load = (file, name, kind) => loadLangArticles(file, name, kind);
+  const sets = await load("courseLevelPages.ts", "COURSE_LEVEL_SETS", "map");
+  const labels = await load("courseLevelPages.ts", "COURSE_LEVEL_LABELS", "map");
+  const tests = await load("courseLevelPages.ts", "PLACEMENT_META", "map");
+  const practice = await load("courseLevelPages.ts", "PRACTICE_META", "map");
+  const themes = await load("coursePractice.ts", "PRACTICE_THEMES");
+  const courses = {
+    english: { brand: "Voca", home: "/learn-english", trial: "/learn-english#trial", levels: "/learn-english/levels", lang: "en", col: "en" },
+    arabic: { brand: "maktub", home: "/learn-arabic", trial: "/learn-arabic#trial-booking", levels: "/learn-arabic/levels", lang: "ar", col: "fusha" },
+    hungarian: { brand: "Buda", home: "/learn-hungarian", trial: "/learn-hungarian#trial", levels: "/learn-hungarian/levels", lang: "hu", col: "hu" },
+  };
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const ul = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const made = [];
+  for (const lang of ["en", "ar"]) {
+    const L = labels[lang];
+    const at = (p) => (lang === "ar" ? `/ar${p}` : p);
+    const page = (c, path, { title, description }, inner, crumbs = []) => {
+      made.push(path);
+      MARKETING_ROUTES.push({
+        path: at(path), lang, title, description,
+        body: `<div id="course-pages-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p><a href="${at(c.levels)}">${esc(L.all)}</a></p><p><a href="${at(c.trial)}">${esc(L.trial)}</a></p></main></div>`,
+        alternates: { en: path, ar: `/ar${path}` },
+        articleLd: false, published: "2026-12-24", modified: "2026-12-24",
+        breadcrumb: [{ name: c.brand, item: `${BASE_URL}${at(c.home)}` }, ...crumbs],
+      });
+    };
+    for (const [key, c] of Object.entries(courses)) {
+      const set = sets[key];
+      if (set) {
+        page(c, set.path, set[lang], `<h1>${esc(set[lang].h1)}</h1><p>${esc(set[lang].intro)}</p><ul>${set.pages
+          .map((l) => `<li><a href="${at(`${set.path}/${l.id}`)}">${esc(l.code)} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])}</li>`).join("")}</ul><p>${esc(set[lang].note)}</p>`);
+        for (const l of set.pages) {
+          // Same words as courseLevelMeta() in courseLevelPages.ts.
+          const meta = lang === "ar"
+            ? { title: `${key === "english" ? "الإنجليزية " : ""}${l.code} (${l.name.ar}): ماذا تتعلم | ${c.brand}`, description: `${l.summary.ar} ${l.can.ar.slice(0, 2).join("، و")}.` }
+            : { title: `${key === "english" ? "English " : ""}${l.code} (${l.name.en}): what you learn | ${c.brand}`, description: `${l.summary.en} ${l.can.en.slice(0, 2).join(". ")}.` };
+          page(c, `${set.path}/${l.id}`, meta,
+            `<h1>${esc(l.code)} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p>${l.hours ? `<p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` : ""}` +
+              `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
+              `<h2>${esc(L.example)}</h2><p lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${esc(l.example.text)}</p><p>${esc(l.example[lang])}</p>`,
+            [{ name: set[lang].h1, item: `${BASE_URL}${at(set.path)}` }]);
+        }
+      }
+      page(c, `/placement-test/${key}`, tests[key][lang], `<h1>${esc(tests[key][lang].h1)}</h1><p>${esc(tests[key][lang].description)}</p>`);
+      page(c, `/practice/${key}`, practice[key][lang], `<h1>${esc(practice[key][lang].h1)}</h1><p>${esc(practice[key][lang].description)}</p>${themes
+        .map((t) => `<h2>${esc(t[lang])}</h2><ul lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${t.rows.map((r) => `<li>${esc(r[c.col])}</li>`).join("")}</ul>`).join("")}`);
+    }
+  }
+  const missing = COURSE_PAGE_PATHS.filter((p) => !made.includes(p));
+  if (missing.length || new Set(made).size !== COURSE_PAGE_PATHS.length) throw new Error(`course pages and COURSE_PAGE_PATHS differ: ${missing.join(", ")}`);
 }
 
 const routes = [...MARKETING_ROUTES, ...blogRoutes];

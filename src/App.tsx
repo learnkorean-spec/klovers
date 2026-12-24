@@ -104,6 +104,10 @@ const TopikExamPage = lazy(() => import("./pages/TopikExamPage"));
 const KDramaLearningPage = lazy(() => import("./pages/KDramaLearningPage"));
 const LearnHungarianPage = lazy(() => import("./pages/LearnHungarianPage"));
 const HungarianLevelsPage = lazy(() => import("./pages/HungarianLevelsPage"));
+const CourseLevelsPage = lazy(() => import("./pages/CourseLevelsPage"));
+const CoursePlacementPage = lazy(() => import("./pages/CoursePlacementPage"));
+const CoursePracticePage = lazy(() => import("./pages/CoursePracticePage"));
+const TrialAnswerPage = lazy(() => import("./pages/TrialAnswerPage"));
 const LearnArabicPage = lazy(() => import("./pages/LearnArabicPage"));
 const LearnEnglishPage = lazy(() => import("./pages/LearnEnglishPage"));
 // Article libraries for Voca (English) and Buda (Hungarian), 18 Nov 2026.
@@ -260,6 +264,13 @@ const App = () => (
                 <Route path="/ar/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/ar/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/ar/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/ar/learn-english/levels" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/ar/learn-english/levels/:level" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/ar/learn-arabic/levels" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/ar/learn-arabic/levels/:level" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/ar/placement-test/:course" element={<CoursePlacementPage />} />
+                <Route path="/ar/practice/:course" element={<CoursePracticePage />} />
+                <Route path="/ar/trial-answer/:token" element={<TrialAnswerPage />} />
                 <Route path="/ar/learn-hungarian/levels" element={<HungarianLevelsPage />} />
                 <Route path="/ar/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/ar/learn-arabic" element={<LearnArabicPage />} />
@@ -354,6 +365,13 @@ const App = () => (
                 <Route path="/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/learn-english/levels" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/learn-english/levels/:level" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/learn-arabic/levels" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/learn-arabic/levels/:level" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/placement-test/:course" element={<CoursePlacementPage />} />
+                <Route path="/practice/:course" element={<CoursePracticePage />} />
+                <Route path="/trial-answer/:token" element={<TrialAnswerPage />} />
                 <Route path="/learn-hungarian/levels" element={<HungarianLevelsPage />} />
                 <Route path="/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/learn-arabic" element={<LearnArabicPage />} />

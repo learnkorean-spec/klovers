@@ -21,7 +21,7 @@ export const BASE_URL = "https://kloversegy.com";
  * Pages served under /ar that have no prerendered Arabic copy (24 Dec 2026):
  * without this /ar/enroll/english and /ar/exchange opened in English.
  */
-const APP_TWIN_RE = /^\/(enroll\/(english|arabic|hungarian)|exchange(\/app)?|join\/[^/]+)$/;
+const APP_TWIN_RE = /^\/(enroll\/(english|arabic|hungarian)|exchange(\/app)?|join\/[^/]+|trial-answer\/[^/]+)$/;
 
 export const arabicTwinOf = (path: string): string | null =>
   path === "/" ? "/ar" : APP_TWIN_RE.test(path) ? `/ar${path}` : twinOfPage(path);

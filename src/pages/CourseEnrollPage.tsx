@@ -60,6 +60,14 @@ const readDraft = (course: string | undefined): EnrollDraft | null => {
 const CourseEnrollPage = () => {
   const { course: raw } = useParams();
   const [draft] = useState(() => readDraft(raw));
+  // ?level=level_2&track=egyptian from the level pages and the level test.
+  const [asked] = useState(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (raw !== "english" && raw !== "arabic") return null;
+    const track: ArabicTrack = q.get("track") === "egyptian" ? "egyptian" : "fusha";
+    const level = levelsFor(raw, track).find((l) => l.key === q.get("level"));
+    return level ? { track, level: level.key as string, open: level.open } : null;
+  });
   const { language } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : de(en));
@@ -75,7 +83,7 @@ const CourseEnrollPage = () => {
       : "",
   });
 
-  const [classType, setClassType] = useState<ClassType>(draft ? "private" : "group");
+  const [classType, setClassType] = useState<ClassType>(asked ? (asked.open ? "group" : "private") : draft ? "private" : "group");
   const [months, setMonths] = useState<Duration>(draft?.months ?? 1);
   const [country, setCountry] = useState(() => {
     if (draft) return draft.country;
@@ -84,10 +92,10 @@ const CourseEnrollPage = () => {
     const c = normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
     return COUNTRIES.includes(c) ? c : "";
   });
-  const [step, setStep] = useState<1 | 2>(draft ? 2 : 1);
+  const [step, setStep] = useState<1 | 2>(draft && !asked ? 2 : 1);
   // Level and Arabic track (22 Dec 2026). Hungarian has Level 1 only for now.
-  const [track, setTrack] = useState<ArabicTrack>(draft?.track ?? "fusha");
-  const [level, setLevel] = useState(draft?.level ?? "level_1");
+  const [track, setTrack] = useState<ArabicTrack>(asked?.track ?? draft?.track ?? "fusha");
+  const [level, setLevel] = useState(asked?.level ?? draft?.level ?? "level_1");
 
   // Private times picked here, and whether she is signed in to book them.
   const navigate = useNavigate();

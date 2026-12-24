@@ -161,6 +161,30 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
   return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot, seat.timezone)}\n\n${price}${how}`;
 }
 
+/** Classes in one package, from its label, e.g. "$108 · 3 months (12 classes)". */
+export const packageClasses = (label: string | null) => Number(/\((\d+) classes\)/.exec(label ?? "")?.[1] ?? 4);
+
+/** The paid classes are used up: what was paid, taken and left, and how to go on.
+ * `took` counts only classes Re confirmed. Text in neutral Modern Standard Arabic. */
+export function renewalText(seat: HuSeat, slot: HuSlot, paidClasses: number, took: number): string {
+  const course = courseOf(slot);
+  const card = !isEgypt(seat) && huUsdPrice(seat, course) !== null;
+  const left = Math.max(0, paidClasses - took);
+  if (isEn(slot)) {
+    return `Hi ${seat.name} 👋\nYour paid classes in the Arabic group are finished.\n\n` +
+      `Paid: ${paidClasses} classes\nTaken: ${took}\nLeft: ${left}\n\nTo keep your seat, renew the same package${seat.price_label ? ` (${seat.price_label})` : ""}.\n` +
+      (card ? `Pay by card here:\n${huPayUrl(seat)}` : `Write to us here and we will send you the payment method.`) +
+      `\n\nWould you like to change the package or stop here? Just write to us in this chat.`;
+  }
+  const name = { hungarian: "المجرية", english: "الإنجليزية", arabic: "العربية" }[course];
+  return `مرحبًا ${seat.name} 👋\nاكتملت الحصص المدفوعة في مجموعة ${name}.\n\n` +
+    `عدد الحصص المدفوعة: ${paidClasses}\nالحصص التي تم حضورها: ${took}\nالمتبقي: ${left}\n\nللاحتفاظ بالمقعد، يمكن تجديد الباقة نفسها${seat.price_label ? ` (${seat.price_label})` : ""}.\n` +
+    (card ? `الدفع بالبطاقة من هذا الرابط:\n${huPayUrl(seat)}`
+      : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nثم إرسال صورة التحويل هنا.`
+      : `يكفي الرد هنا لنرسل طريقة الدفع المناسبة.`) +
+    `\n\nلتغيير الباقة أو التوقف، يكفي كتابة ذلك في هذه المحادثة.`;
+}
+
 /** The class started and she has not paid yet: the link, and how to pay. */
 export function startedUnpaidText(seat: HuSeat, slot: HuSlot): string {
   const card = !isEgypt(seat) && huUsdPrice(seat, courseOf(slot)) !== null;

@@ -12,6 +12,9 @@
 //                     live: the student is told once. Marker: pay_due_at is
 //                     cleared and pay_requested_at filled (a paid seat has no
 //                     further use for either).
+//   6. Renewal        the paid classes are used up (only classes Re confirmed
+//                     count): one Telegram message, never an email. Off until
+//                     app_settings course_group_renewal = 'on'.
 //   0. Expire         a student-suggested class still short of min_to_run after
 //                     14 days (expires_at) closes; seats are freed and each
 //                     student is offered a regular class or private.
@@ -19,7 +22,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { getTelegramConfig, sendText, tg } from "../_shared/telegram.ts";
 import { huGroupTitle, huInviteText } from "../_shared/huGroupInvite.ts";
-import { reminderDue, reminderText, liveText, paidText, paymentText, startedUnpaidText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
+import { packageClasses, renewalText, reminderDue, reminderText, liveText, paidText, paymentText, startedUnpaidText, suggestedClosedText, type HuSeat, type HuSlot } from "../_shared/huGroup.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -41,14 +44,18 @@ Deno.serve(async (req) => {
     console.error(e);
     return new Response(JSON.stringify({ error: "config error" }), { status: 500 });
   }
-  const out = { expired: 0, asked: 0, links: 0, invites: 0, paid_notes: 0, no_telegram: 0, reminders: 0, errors: [] as string[] };
+  const out = { expired: 0, asked: 0, links: 0, invites: 0, paid_notes: 0, renewals: 0, no_telegram: 0, reminders: 0, errors: [] as string[] };
   const now = Date.now();
+
+  const { data: renewalFlag, error: flagError } = await supabase.from("app_settings").select("value").eq("key", "course_group_renewal").maybeSingle();
+  if (flagError) out.errors.push(flagError.message);
+  const renewalOn = renewalFlag?.value === "on";
 
   const { data: slots } = await supabase.from("hu_group_slots").select("*").eq("is_active", true);
   for (const slot of (slots ?? []) as HuSlot[]) {
     const { data: seatRows } = await supabase.from("hu_group_seats").select("*")
       .eq("slot_id", slot.id).in("status", ["reserved", "payment_due", "paid", "active"]);
-    const seats = (seatRows ?? []) as (HuSeat & { pay_requested_at: string | null; pay_reminded_at: string | null; links_sent_at: string | null; payment_msg_sent_at: string | null; invite_sent_at: string | null })[];
+    const seats = (seatRows ?? []) as (HuSeat & { pay_requested_at: string | null; pay_reminded_at: string | null; links_sent_at: string | null; payment_msg_sent_at: string | null; invite_sent_at: string | null; renewals: number; renewal_asked_at: string | null })[];
 
     // 0. A student-suggested class that did not fill in time closes.
     if (slot.kind === "suggested" && slot.status === "forming" && slot.expires_at
@@ -153,6 +160,32 @@ Deno.serve(async (req) => {
           await supabase.from("hu_group_seats").update({ links_sent_at: new Date().toISOString(), ...(paid ? { pay_due_at: null } : {}) }).eq("id", seat.id);
           out.links++;
         } else out.errors.push(`link ${seat.id}: ${r.description}`);
+      }
+    }
+
+    // 6. The package is used up: ask once. The stamp comes first, and is given
+    // back when the message did not go.
+    if (renewalOn && slot.status === "live") {
+      const active = seats.filter((s) => s.status === "active" && !s.renewal_asked_at);
+      const { data: came, error: cameError } = active.length
+        ? await supabase.from("hu_group_attendance").select("seat_id").eq("status", "present").in("seat_id", active.map((s) => s.id))
+        : { data: [], error: null };
+      if (cameError) out.errors.push(cameError.message);
+      else for (const seat of active) {
+        const took = (came ?? []).filter((c) => c.seat_id === seat.id).length;
+        const paid = packageClasses(seat.price_label) * (1 + (seat.renewals ?? 0));
+        if (took < paid) continue;
+        const { data: claimed } = await supabase.from("hu_group_seats").update({ renewal_asked_at: new Date().toISOString() })
+          .eq("id", seat.id).is("renewal_asked_at", null).select("id");
+        if (!claimed?.length) continue;
+        const r = seat.chat_id
+          ? await sendText(cfg.bot_token, seat.chat_id, renewalText(seat, slot, paid, took))
+          : await sendText(cfg.bot_token, cfg.admin_chat_id, `⚠️ ${slot.name}: حصص ${seat.name} المدفوعة خلصت (${took} من ${paid})، ومش مربوط بتيليجرام. ابعتي له يدوي: ${seat.contact}`);
+        if (r.ok) out.renewals++;
+        else {
+          out.errors.push(`renewal ${seat.id}: ${r.description}`);
+          await supabase.from("hu_group_seats").update({ renewal_asked_at: null }).eq("id", seat.id);
+        }
       }
     }
 

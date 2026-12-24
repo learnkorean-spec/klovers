@@ -72,5 +72,15 @@ export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian|learn-ara
 /** The Hungarian level pages (14 Dec 2026), paired like the articles. */
 export const HU_LEVEL_PATH_RE = /^\/learn-hungarian\/levels(\/(a1|a2|b1|b2|c1|c2))?$/;
 
+/**
+ * The level pages, level tests and practice of the sister courses (24 Dec 2026).
+ * The list is what the prerender and the sitemap publish.
+ */
+export const COURSE_PAGE_PATHS = [
+  "/learn-english/levels", ...["a1", "a2", "b1", "b1-plus", "b2"].map((l) => `/learn-english/levels/${l}`),
+  "/learn-arabic/levels", ...["fusha", "egyptian"].flatMap((t) => ["a1", "a2", "b1", "b2"].map((l) => `/learn-arabic/levels/${t}-${l}`)),
+  ...["english", "arabic", "hungarian"].flatMap((c) => [`/placement-test/${c}`, `/practice/${c}`]),
+];
+
 export const arabicTwinOf = (path) =>
-  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) || HU_LEVEL_PATH_RE.test(path) ? "/ar" + path : null;
+  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) || HU_LEVEL_PATH_RE.test(path) || COURSE_PAGE_PATHS.includes(path) ? "/ar" + path : null;
