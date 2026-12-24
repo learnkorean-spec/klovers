@@ -401,6 +401,18 @@ serve(async (req) => {
         package_id: packageId || null,
         currency: session.currency?.toUpperCase() || "USD",
       }).select("id").single();
+      // One running paid enrolment per plan and length: this payment is an early
+      // renewal. Trying again would not help, so Re is told once.
+      if (enrollmentError?.code === "23505") {
+        await supabaseAdmin.from("admin_notifications").insert({
+          message: `Card payment received from ${name} (${email}): ${actualAmount} ${(session.currency || "usd").toUpperCase()}, ${plan.classesIncluded} ${plan.classType} classes. They already have a running package, so add this renewal by hand. Stripe: ${txRef}`,
+          type: "payment_received",
+          related_user_id: userId,
+        });
+        return new Response(JSON.stringify({ received: true, needs_admin: true }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       // Paid but not saved must not pass quietly: Stripe sends the event again.
       if (enrollmentError) throw new Error(`enrollment for ${session.id}: ${enrollmentError.message}`);
 

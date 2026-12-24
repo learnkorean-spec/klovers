@@ -402,6 +402,6 @@ export function buildTrialRebookEmail(p: EmailPayload) {
       ${noneSuit}
       <p style="margin: 0 0 16px;">If a class fills up before you book, we'll send the next set of dates automatically — <strong>your place on the list is kept</strong>.</p>
       ${contactLine}
-    `),
+    `, false),
   };
 }

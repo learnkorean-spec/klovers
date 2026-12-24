@@ -86,13 +86,15 @@ const UpcomingSessionsCard = ({ sessions: sessionsProp, zoomUrl: zoomUrlProp, sh
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) { setLoading(false); return; }
 
-      const [sessRes, zoomRes] = await Promise.all([
-        (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id }),
-        (supabase as any).from("app_settings").select("value").eq("key", "zoom_meeting_url").maybeSingle(),
-      ]);
-
+      const sessRes = await (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id });
+      if (sessRes.error) console.error("[UpcomingSessionsCard] classes:", sessRes.error.message);
       if (!sessRes.error && sessRes.data) setSessions(sessRes.data);
-      if (!zoomRes.error && zoomRes.data) setZoomUrl((zoomRes.data as any).value || null);
+      const groupId = sessRes.data?.[0]?.group_id;
+      if (groupId) {
+        const { data: room, error: roomError } = await supabase.from("pkg_groups").select("meeting_url").eq("id", groupId).maybeSingle();
+        if (roomError) console.error("[UpcomingSessionsCard] room:", roomError.message);
+        setZoomUrl(room?.meeting_url ?? null);
+      }
       setLoading(false);
     };
     load();

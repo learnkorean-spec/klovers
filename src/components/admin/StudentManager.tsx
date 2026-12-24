@@ -516,15 +516,19 @@ const StudentManager = () => {
 
   function openManualEnroll(u: StatusOverviewRow) {
     setEnrollTarget(u);
-    setEnrollForm({ group_id: "", level: u.level || "", sessions: "16", amount: "0", currency: "EGP", notes: "" });
+    setEnrollForm({ group_id: "", level: u.level || "", sessions: "4", amount: "", currency: "EGP", notes: "" });
     setManualEnrollOpen(true);
   }
 
   async function handleManualEnroll() {
     if (!enrollTarget || !enrollForm.group_id) return;
+    if (!(parseFloat(enrollForm.amount) > 0)) {
+      toast({ title: "Add the amount paid", description: "A paid enrolment needs an amount above 0.", variant: "destructive" });
+      return;
+    }
     setEnrollSaving(true);
     try {
-      const sessions = parseInt(enrollForm.sessions) || 16;
+      const sessions = parseInt(enrollForm.sessions) || 4;
       const amount = parseFloat(enrollForm.amount) || 0;
       const now = new Date().toISOString();
 
@@ -533,6 +537,9 @@ const StudentManager = () => {
         .insert({
           user_id: enrollTarget.user_id,
           plan_type: "group",
+          // Months of the package: 4, 12 and 24 classes are 1, 3 and 6 months.
+          duration: sessions <= 8 ? 1 : sessions <= 16 ? 3 : 6,
+          unit_price: Math.round((amount / sessions) * 100) / 100,
           status: "APPROVED",
           payment_status: "PAID",
           approval_status: "APPROVED",
@@ -544,7 +551,7 @@ const StudentManager = () => {
           amount,
           currency: enrollForm.currency,
           reviewed_at: now,
-          notes: enrollForm.notes || null,
+          admin_notes: enrollForm.notes || null,
         })
         .select("id")
         .single();

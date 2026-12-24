@@ -524,13 +524,15 @@ const StudentDashboard = () => {
       const nextRes = await (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id });
       if (!nextRes.error && Array.isArray(nextRes.data)) {
         setUpcomingSessions(nextRes.data as PrimarySession[]);
+      } else if (nextRes.error) console.error("[StudentDashboard] upcoming classes:", nextRes.error.message);
+      // The room of her own group. The shared app_settings link is the trial room
+      // and no group meets there (24 Dec 2026).
+      const nextGroup = Array.isArray(nextRes.data) ? nextRes.data[0]?.group_id : null;
+      if (nextGroup) {
+        const { data: room, error: roomError } = await supabase.from("pkg_groups").select("meeting_url").eq("id", nextGroup).maybeSingle();
+        if (roomError) console.error("[StudentDashboard] class room:", roomError.message);
+        setZoomUrl(room?.meeting_url ?? null);
       }
-      const zoomRes = await (supabase as any)
-        .from("app_settings")
-        .select("value")
-        .eq("key", "zoom_meeting_url")
-        .maybeSingle();
-      if (!zoomRes.error && zoomRes.data) setZoomUrl(((zoomRes.data as any).value as string) || null);
 
       setLoading(false);
       if (!isOnboardingDone()) setShowWelcome(true);
