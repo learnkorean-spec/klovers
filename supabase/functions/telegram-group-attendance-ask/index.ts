@@ -67,11 +67,11 @@ async function askAttendance(
 ) {
   const text = lang === "en"
     ? (studentName
-        ? `Hi ${studentName} 👋\nYour class today has finished.\nDid you attend? Please answer within 48 hours. With no answer, the class counts as attended.`
-        : "Hi 👋\nYour class today has finished.\nDid you attend? Please answer within 48 hours. With no answer, the class counts as attended.")
+        ? `Hi ${studentName} 👋\nYour class today has finished.\nDid you attend?`
+        : "Hi 👋\nYour class today has finished.\nDid you attend?")
     : (studentName
-        ? `مرحباً ${studentName} 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟ يرجى الرد خلال 48 ساعة، وإن لم يصل رد تُحتسب الحصة حاضرة.`
-        : "مرحباً 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟ يرجى الرد خلال 48 ساعة، وإن لم يصل رد تُحتسب الحصة حاضرة.");
+        ? `مرحباً ${studentName} 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟`
+        : "مرحباً 👋\nانتهى موعد حصتك اليوم.\nهل حضرت الحصة؟");
   const yesLabel = lang === "en" ? "✅ Yes, I attended" : "✅ نعم، حضرت";
   const noLabel = lang === "en" ? "❌ No, I didn't" : "❌ لا، لم أحضر";
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
