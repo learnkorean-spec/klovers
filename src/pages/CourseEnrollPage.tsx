@@ -159,7 +159,10 @@ const CourseEnrollPage = () => {
                 <Label className="mb-2 block">{tr("Class type", "نوع الحصص")}</Label>
                 <div className="grid grid-cols-2 gap-2">
                   {(["group", "private"] as ClassType[]).map((t) => (
-                    <button key={t} type="button" onClick={() => setClassType(t)}
+                    <button key={t} type="button" onClick={() => {
+                      setClassType(t);
+                      if (t === "group" && course !== "hungarian" && !levelsFor(course, track).find((l) => l.key === level)?.open) setLevel("level_1");
+                    }}
                       className="rounded-xl border px-4 py-3 text-start"
                       style={classType === t ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
                       <div className="font-semibold">{t === "group" ? tr("Group", "جماعي") : tr("Private (1:1)", "خاص (فردي)")}</div>
@@ -173,7 +176,8 @@ const CourseEnrollPage = () => {
                 </div>
               </div>
 
-              {course !== "hungarian" && classType === "group" && (
+              {/* Private students choose too (24 Dec 2026): their level and track never reached the teacher. */}
+              {course !== "hungarian" && (
                 <div>
                   {course === "arabic" && (
                     <>
@@ -193,7 +197,8 @@ const CourseEnrollPage = () => {
                   <Label className="mb-2 block">{tr("Your level", "مستواك")}</Label>
                   <div className="space-y-2">
                     {levelsFor(course, track).map((l) => (
-                      l.open ? (
+                      // Only a group waits for a level to open; a private class can be any level.
+                      l.open || classType === "private" ? (
                         <button key={l.key} type="button" onClick={() => setLevel(l.key)}
                           className="w-full rounded-xl border px-4 py-3 text-start"
                           style={level === l.key ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
