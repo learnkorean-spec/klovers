@@ -60,6 +60,22 @@ const trialOf = (brand) => brand.trial || "#trial";
 export const LANG_ARTICLES_DATE = "2026-11-18";
 /** The day the English editions and the /ar URLs shipped. */
 export const LANG_ARTICLES_MODIFIED = "2026-12-10";
+/**
+ * Later articles were appended in batches, the same number per site, so an
+ * article's place in the list tells the day it went live (commits a272d2b and
+ * 024ed96, 8f3e9a6, fef6ac3). One shared date claimed November for all 115.
+ * New batches: add a row here.
+ */
+const ARTICLE_BATCHES = [
+  { from: 0, date: LANG_ARTICLES_DATE },
+  { from: 18, date: "2026-12-10" },
+  { from: 48, date: "2026-12-12" },
+  { from: 70, date: "2026-12-13" },
+];
+export const articleDates = (index) => {
+  const published = ARTICLE_BATCHES.filter((b) => index >= b.from).at(-1).date;
+  return { published, modified: published > LANG_ARTICLES_MODIFIED ? published : LANG_ARTICLES_MODIFIED };
+};
 
 export const AUTHOR = { "@type": "Person", name: "Reham Elshrkawy", url: "https://kloversegy.com/about" };
 
@@ -266,8 +282,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
           ...(hero ? imageFields(hero, lang) : {}),
           articleLd: true,
           author: AUTHOR,
-          published: LANG_ARTICLES_DATE,
-          modified: LANG_ARTICLES_MODIFIED,
+          ...articleDates(i),
           breadcrumb: [
             { name: c.crumbHome, item: `${baseUrl}${lang === "ar" ? "/ar" : ""}` },
             { name: brand.name, item: `${baseUrl}${L(brand.path)}` },

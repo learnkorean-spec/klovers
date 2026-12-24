@@ -87,7 +87,9 @@ export function scoreRelatedness(a, b) {
 export const toCandidate = (post) => ({
   slug: post.slug,
   base: baseOf(post.slug),
-  lang: post.lang === "ar" ? "ar" : "en",
+  // Every blog language is its own pool. Folding "id" and "de" into "en" put
+  // Indonesian and German links under English articles (24 Dec 2026 audit).
+  lang: post.lang || "en",
   type: post.articleType ?? post.article_type ?? null,
   tokens: slugTokens(post.slug),
   phrases: keywordPhrases(post.keywords),

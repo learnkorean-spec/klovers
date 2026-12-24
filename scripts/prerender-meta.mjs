@@ -1667,9 +1667,15 @@ function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
     headingFloor: 2,
   });
 
+  // The hero, so crawlers that do not run JavaScript see the article's picture
+  // and its alt text. Same URL as the page's LCP preload: no second download.
+  const hero = route.post.heroImage
+    ? `\n      <figure><img src="${attr(route.post.heroImage)}" alt="${attr(route.post.heroAlt || route.title)}" decoding="async" /></figure>`
+    : "";
+
   return `<div id="article-prerendered" lang="${lang}" dir="${directionOf(lang)}">
       <h1>${text(route.title)}</h1>
-      <p>${text(route.description)}</p>
+      <p>${text(route.description)}</p>${hero}
 ${article}
       <nav aria-labelledby="related-articles">
         <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : "Related articles"}</h2>
