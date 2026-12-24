@@ -1,3 +1,8 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import OtherCourses from "@/components/OtherCourses";
+import CourseTrustLine from "@/components/CourseTrustLine";
+import StickyEnrollBar from "@/components/StickyEnrollBar";
+import CoursePricing from "@/components/CoursePricing";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -9,7 +14,6 @@ import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import CourseLevels from "@/components/CourseLevels";
-import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import cairoRooftop from "@/assets/arabic-cairo-rooftop.jpg";
 import ArabicJourneyMap from "@/components/maktub/ArabicJourneyMap";
@@ -155,10 +159,10 @@ const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; t
             className="hidden rounded-full font-semibold hover:brightness-95 sm:inline-flex"
             style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
           >
-            <a href="#start">{tr("Start lessons", "ابدأ الدروس")}</a>
+            <a href="#start">{tr("Start classes", "ابدأ الحصص")}</a>
           </Button>
           <Button size="sm" variant="outline" asChild className="hidden rounded-full font-semibold md:inline-flex">
-            <a href="#trial-booking">{tr("Free trial", "تجربة مجانية")}</a>
+            <a href="#trial-booking">{tr("Free trial", "حصة تجريبية مجانية")}</a>
           </Button>
         </div>
       </div>
@@ -330,7 +334,7 @@ const LearnArabicPage = () => {
 
   const steps = [
     {
-      title: tr("A free 30-minute call", "مكالمة تعارف مجانية مدتها ثلاثون دقيقة"),
+      title: tr("A free 30-minute group trial lesson", "حصة تجريبية جماعية مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about your goal, Fusha, Egyptian dialect, or both, and where you're starting from. Zero is completely fine.",
         "نتحدث عن هدفك: الفصحى أو العامية المصرية أو كلاهما، ومستواك الحالي، البدء من الصفر أمر طبيعي تمامًا.",
@@ -355,6 +359,7 @@ const LearnArabicPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <MaktubHeader isAr={isAr} tr={tr} toggleLanguage={toggleLanguage} />
+      <CourseLanguageBar current="arabic" />
       <main id="main-content">
         {/* Hero — maktub's shape: dark forest panel, real Cairo rooftop
             photo, lime/klovers-green accent, pill CTAs. */}
@@ -411,7 +416,7 @@ const LearnArabicPage = () => {
                   style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
                 >
                   <a href="#start">
-                    {tr("Start lessons now", "ابدأ الدروس الآن")}
+                    {tr("Start classes now", "ابدأ الحصص الآن")}
                   </a>
                 </Button>
                 <Button
@@ -434,6 +439,7 @@ const LearnArabicPage = () => {
                   </Link>
                 </Button>
               </div>
+              <CourseTrustLine className="text-white/85" />
             </div>
           </div>
         </section>
@@ -525,12 +531,11 @@ const LearnArabicPage = () => {
 
         {/* Pricing — added 24 Oct 2026, same tiers as Reham's private Korean
             lessons (src/lib/stripePrices.ts), shared across maktub/Voca/Buda. */}
-        <PersonalLessonPricing
+        <CoursePricing
+          course="arabic"
           tr={tr}
           id="pricing"
           ink="#1A1A1A"
-          signal={KLOVERS_GREEN}
-          signalText="#1A1A1A"
           headingStyle={headingFont}
           trialHref="#trial-booking"
           startHref="/enroll/arabic"
@@ -678,7 +683,7 @@ const LearnArabicPage = () => {
                 style={{ backgroundColor: KLOVERS_GREEN, color: "#1A1A1A" }}
               >
                 <a href="#start">
-                  {tr("Start lessons now", "ابدأ الدروس الآن")}
+                  {tr("Start classes now", "ابدأ الحصص الآن")}
                 </a>
               </Button>
               <Button
@@ -702,8 +707,10 @@ const LearnArabicPage = () => {
             </div>
           </div>
         </section>
+        <OtherCourses current="arabic" />
       </main>
       <MaktubFooter isAr={isAr} tr={tr} />
+      <StickyEnrollBar source="arabic" trialHref="#trial-booking" />
     </div>
   );
 };

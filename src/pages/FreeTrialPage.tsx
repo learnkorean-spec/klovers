@@ -1,3 +1,5 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import OtherCourses from "@/components/OtherCourses";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -307,6 +309,7 @@ const FreeTrialPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="main-content" className="pt-16">
+        <CourseLanguageBar current="korean" target="trial" />
 
         {/* ── HERO: the Conversation Café ── */}
         <section className="py-16 md:py-24 border-b border-border overflow-hidden bg-ivory dark:bg-background">
@@ -619,7 +622,7 @@ const FreeTrialPage = () => {
             </p>
           </div>
         </section>
-
+        <OtherCourses current="korean" />
       </main>
       <Footer />
     </div>

@@ -1,27 +1,22 @@
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { durationsFor, packagePrice, type PackageCourse, type PackagePrice } from "@/lib/coursePackages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import KloverIcon from "@/components/KloverIcon";
-import { normalizeCountry, tierCountries, type TierKey, type ClassType } from "@/lib/stripePrices";
+import { normalizeCountry, tierCountries, DURATION_CLASSES, type Duration, type TierKey, type ClassType } from "@/lib/stripePrices";
 import { toArabicDigits } from "@/lib/trustFigures";
 
 /**
- * Buda (Hungarian) pricing, in the same card design as the Klovers pricing page
- * (PricingSection). Re, 17 Dec 2026: add Egyptian pound prices here in that style.
- * Egypt reads EGP, every other country reads USD (the site rule of 30 Sep 2026).
- * Only the monthly plan exists for Hungarian, so there is one row per card.
+ * Prices of the Hungarian, English and Arabic courses, in the same card design
+ * as the Korean pricing page (PricingSection). It began as Hungarian only
+ * (17 Dec 2026); since 24 Dec 2026 every course uses it, so each visitor picks
+ * a country and sees the same amounts the enrol page charges
+ * (coursePackages.ts). Egypt reads EGP where the course has an EGP price.
  */
-export const HUNGARIAN_EGP: Record<ClassType, number> = { group: 1750, private: 3250 };
-
-export const HUNGARIAN_USD: Record<TierKey, Record<ClassType, number>> = {
-  local: { group: 32, private: 60 },
-  regional: { group: 40, private: 80 },
-  global: { group: 60, private: 120 },
-};
-
 const TIERS: TierKey[] = ["local", "regional", "global"];
 
 const TIER_TEXT = {
@@ -51,6 +46,7 @@ const seedCountry = (): string => {
 
 interface Props {
   tr: (en: string, ar: string) => string;
+  course?: PackageCourse;
   id?: string;
   background?: string;
   ink: string;
@@ -60,7 +56,7 @@ interface Props {
   startHref?: string;
 }
 
-const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "#trial", startHref = "#start" }: Props) => {
+const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingStyle, trialHref = "#trial", startHref = "#start" }: Props) => {
   const [country, setCountry] = useState(seedCountry);
   const [classType, setClassType] = useState<ClassType>("group");
   const isAr = tr("en", "ar") === "ar";
@@ -68,19 +64,28 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
   const activeTier = tierFor(country);
   const countries = TIERS.flatMap((t) => tierCountries[t]).sort((a, b) => a.localeCompare(b));
 
-  const priceText = (tier: TierKey) => {
-    // EGP belongs to Egypt's own card only; the other cards stay in USD.
-    if (tier === "local" && country === "Egypt") {
-      const n = HUNGARIAN_EGP[classType].toLocaleString("en-US");
-      return isAr ? `${toArabicDigits(n).replace(/,/g, "٬")} جنيه` : `${n} EGP`;
-    }
-    const usd = HUNGARIAN_USD[tier][classType];
-    return isAr ? `${toArabicDigits(usd)} دولار` : `$${usd}`;
+  const money = (p: PackagePrice) =>
+    p.currency === "EGP"
+      // toLocaleString first: Arabic digits with the Arabic thousands mark.
+      ? (isAr ? `${toArabicDigits(p.amount.toLocaleString("en-US")).replace(/,/g, "٬")} جنيه` : `${p.amount.toLocaleString("en-US")} EGP`)
+      : (isAr ? `${toArabicDigits(p.amount)} دولار` : `$${p.amount}`);
+  // EGP belongs to Egypt's own card only; every other card stays in USD, so a
+  // card is priced for the visitor's country or for the first one listed on it.
+  const priceText = (tier: TierKey, months: Duration) => {
+    const c = tierFor(country) === tier ? country : tierCountries[tier].find((x) => x !== "Egypt") ?? "";
+    const p = packagePrice(course, classType, months, c);
+    return p ? money(p) : "";
   };
+  const monthsText = (m: Duration) =>
+    m === 1 ? tr("1 Month", "شهر واحد") : tr(`${m} Months`, `${toArabicDigits(m)} أشهر`);
+  const classesText = (n: number) => tr(`${n} classes`, `${toArabicDigits(n)} ${n <= 10 ? "حصص" : "حصة"}`);
 
+  const explained = course === "arabic"
+    ? tr("Explained in English", "الشرح بالإنجليزية")
+    : tr("Explained in Arabic or English", "الشرح بالعربية أو الإنجليزية");
   const benefits = classType === "group"
-    ? [tr("One class a week", "حصة كل أسبوع"), tr("Learn with others at your level", "تتعلم مع آخرين في مستواك"), tr("Explained in Arabic or English", "الشرح بالعربية أو الإنجليزية")]
-    : [tr("One-to-one classes", "حصص فردية"), tr("Choose your days and times", "تختار الأيام والمواعيد"), tr("Explained in Arabic or English", "الشرح بالعربية أو الإنجليزية")];
+    ? [tr("One class a week", "حصة كل أسبوع"), tr("Learn with others at your level", "تتعلم مع آخرين في مستواك"), explained]
+    : [tr("One-to-one classes", "حصص فردية"), tr("Choose your days and times", "تختار الأيام والمواعيد"), explained];
 
   const toggle = (value: ClassType, label: string) => (
     <button
@@ -104,7 +109,9 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
             {tr("Pricing", "الأسعار")}
           </h2>
           <p className="max-w-2xl mx-auto mb-8 text-sm" style={{ color: `${ink}99` }}>
-            {tr("Priced by country. 4 classes a month, billed monthly.", "السعر حسب البلد. ٤ حصص في الشهر، والدفع شهريًا.")}
+            {durationsFor(course).length === 1
+              ? tr("Priced by country. 4 classes a month, billed monthly.", "السعر حسب البلد. ٤ حصص في الشهر، والدفع شهريًا.")
+              : tr("Priced by country. 4 classes a month: pay for 1, 3 or 6 months.", "السعر حسب البلد. ٤ حصص في الشهر: الدفع لشهر أو ٣ أو ٦ أشهر.")}
           </p>
           <div className="max-w-sm mx-auto">
             <Select value={country} onValueChange={setCountry}>
@@ -127,6 +134,7 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
           </div>
         </div>
 
+        {/* On a phone the visitor's own price comes first, not another country's. */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {TIERS.map((tier) => {
             const active = activeTier === tier;
@@ -136,7 +144,7 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
                 key={tier}
                 data-testid={`tier-${tier}`}
                 className={`relative transition-all duration-500 ${
-                  active ? "border-2 border-primary lg:scale-105 shadow-xl ring-2 ring-primary/20" : "opacity-90 border-border"
+                  active ? "order-first lg:order-none border-2 border-primary lg:scale-105 shadow-xl ring-2 ring-primary/20" : "opacity-90 border-border"
                 }`}
               >
                 <CardHeader className="text-center pt-6 pb-2">
@@ -156,12 +164,16 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
                   <p className="text-sm text-muted-foreground mt-2">{tr(text.desc[0], text.desc[1])}</p>
                 </CardHeader>
                 <CardContent className="pt-4">
-                  <div className={`flex items-center justify-between p-3 mb-6 rounded-lg ${active ? "bg-correct/10 border border-correct/25" : "bg-muted/50"}`}>
-                    <div>
-                      <p className="font-semibold text-foreground text-sm">{tr("1 Month", "شهر واحد")}</p>
-                      <p className="text-xs text-muted-foreground">{tr("4 classes", "٤ حصص")}</p>
-                    </div>
-                    <p className="font-bold text-lg text-foreground">{priceText(tier)}</p>
+                  <div className="mb-6 space-y-2">
+                    {durationsFor(course).map((m) => (
+                      <div key={m} className={`flex items-center justify-between p-3 rounded-lg ${active ? "bg-correct/10 border border-correct/25" : "bg-muted/50"}`}>
+                        <div>
+                          <p className="font-semibold text-foreground text-sm">{monthsText(m)}</p>
+                          <p className="text-xs text-muted-foreground">{classesText(DURATION_CLASSES[m])}</p>
+                        </div>
+                        <p className="font-bold text-lg text-foreground">{priceText(tier, m)}</p>
+                      </div>
+                    ))}
                   </div>
                   <ul className="space-y-2 mb-6">
                     {benefits.map((b) => (
@@ -189,7 +201,9 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
                     </div>
                   </div>
                   <Button asChild className="w-full" variant={active ? "default" : "outline"}>
-                    <a href={startHref}>{tr("Start classes now", "ابدأ الحصص الآن")}</a>
+                    {startHref.startsWith("#")
+                      ? <a href={startHref}>{tr("Start classes now", "ابدأ الحصص الآن")}</a>
+                      : <Link to={isAr ? `/ar${startHref}` : startHref}>{tr("Start classes now", "ابدأ الحصص الآن")}</Link>}
                   </Button>
                   <a href={trialHref} className="mt-3 block text-center text-sm font-semibold underline text-foreground/70 hover:text-foreground">
                     {tr("Or try a free trial lesson first", "أو جرّب حصة تجريبية مجانية أولًا")}
@@ -204,4 +218,4 @@ const HungarianPricing = ({ tr, id, background, ink, headingStyle, trialHref = "
   );
 };
 
-export default HungarianPricing;
+export default CoursePricing;

@@ -1,3 +1,8 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import OtherCourses from "@/components/OtherCourses";
+import CourseTrustLine from "@/components/CourseTrustLine";
+import StickyEnrollBar from "@/components/StickyEnrollBar";
+import CoursePricing from "@/components/CoursePricing";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -8,7 +13,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
-import HungarianPricing from "@/components/HungarianPricing";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
@@ -250,7 +254,7 @@ const LearnHungarianPage = () => {
       ),
     },
     {
-      title: tr("Built around what you actually need", "مبنية على ما تحتاجينه فعلًا"),
+      title: tr("Built around what you actually need", "مبنية على ما تحتاجه فعلًا"),
       body: tr(
         "Scholarship paperwork, everyday survival phrases, or conversation with family: the lessons follow your actual situation, not a fixed textbook order.",
         "أوراق المنحة، أو عبارات الحياة اليومية، أو الحديث مع الأسرة: تتبع الدروس وضعك الفعلي لا ترتيب كتاب ثابت.",
@@ -261,6 +265,7 @@ const LearnHungarianPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <BudaHeader isAr={isAr} tr={tr} toggleLanguage={toggleLanguage} />
+      <CourseLanguageBar current="hungarian" />
       <main id="main-content">
         {/* Hero — Danube-night navy, the bridge rule framing the one photo. */}
         <section className="relative overflow-hidden text-white" style={{ backgroundColor: DANUBE }}>
@@ -315,6 +320,7 @@ const LearnHungarianPage = () => {
                     </Link>
                   </Button>
                 </div>
+                <CourseTrustLine className="text-white/85" />
               </div>
 
               <div className="relative mx-auto max-w-sm lg:max-w-none">
@@ -474,7 +480,8 @@ const LearnHungarianPage = () => {
         </section>
 
         {/* Pricing: same card design as the Klovers pricing page, EGP for Egypt. */}
-        <HungarianPricing
+        <CoursePricing
+          course="hungarian"
           tr={tr}
           id="pricing"
           background={CREAM}
@@ -737,6 +744,14 @@ const LearnHungarianPage = () => {
                 asChild
                 className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
               >
+                <a href="#trial">{tr("Free trial lesson", "حصة تجريبية مجانية")}</a>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="rounded-full font-semibold border-white/70 text-white hover:bg-white/10 bg-transparent"
+              >
                 <Link to="/contact?subject=Hungarian+lessons" className="flex items-center gap-2">
                   {tr("Message me about lessons", "راسلني بخصوص الدروس")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Link>
@@ -744,6 +759,7 @@ const LearnHungarianPage = () => {
             </div>
           </div>
         </section>
+        <OtherCourses current="hungarian" />
       </main>
 
       {/* Buda is Klovers' Hungarian-lessons identity — added 24 Oct 2026 at
@@ -824,6 +840,7 @@ const LearnHungarianPage = () => {
       </footer>
 
       <Footer />
+      <StickyEnrollBar source="hungarian" trialHref="#trial" />
     </div>
   );
 };

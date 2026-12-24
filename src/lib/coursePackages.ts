@@ -1,5 +1,13 @@
-import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
 import { tierCountries, tierPrices, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
+
+/** Hungarian monthly prices. Egypt pays in EGP (Re, 17 Dec 2026), every other country in USD. */
+export const HUNGARIAN_EGP: Record<ClassType, number> = { group: 1750, private: 3250 };
+
+export const HUNGARIAN_USD: Record<TierKey, Record<ClassType, number>> = {
+  local: { group: 32, private: 60 },
+  regional: { group: 40, private: 80 },
+  global: { group: 60, private: 120 },
+};
 
 /** Courses sold on the /enroll/:course page (Re, 21 Dec 2026). */
 export type PackageCourse = "hungarian" | "english" | "arabic";

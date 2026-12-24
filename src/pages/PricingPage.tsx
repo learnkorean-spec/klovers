@@ -1,3 +1,5 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import OtherCourses from "@/components/OtherCourses";
 import { de } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
@@ -323,11 +325,13 @@ const PricingPage = () => {
     <div className="min-h-screen">
       <Header />
       <main id="main-content" className="pt-16">
+        <CourseLanguageBar current="korean" target="pricing" />
         <PricingStory />
         <PricingSection />
         <TestimonialsSection />
         <FAQ />
         <EnrollSection />
+        <OtherCourses current="korean" />
       </main>
       <Footer />
       <ScrollToTop />

@@ -1,3 +1,8 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import OtherCourses from "@/components/OtherCourses";
+import CourseTrustLine from "@/components/CourseTrustLine";
+import StickyEnrollBar from "@/components/StickyEnrollBar";
+import CoursePricing from "@/components/CoursePricing";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -10,7 +15,6 @@ import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import CourseLevels from "@/components/CourseLevels";
-import PersonalLessonPricing from "@/components/PersonalLessonPricing";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
 import rehamPhoto from "@/assets/reham-teacher.jpg";
 import englishConversationPhoto from "@/assets/english-conversation-practice.jpg";
@@ -173,10 +177,10 @@ const VocaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
             className="hidden rounded-full font-semibold hover:brightness-95 sm:inline-flex"
             style={{ backgroundColor: SIGNAL, color: "#111111" }}
           >
-            <a href="#start">{tr("Start lessons", "ابدأ الدروس")}</a>
+            <a href="#start">{tr("Start classes", "ابدأ الحصص")}</a>
           </Button>
           <Button size="sm" variant="outline" asChild className="hidden rounded-full font-semibold md:inline-flex">
-            <a href="#trial">{tr("Free trial", "تجربة مجانية")}</a>
+            <a href="#trial">{tr("Free trial", "حصة تجريبية مجانية")}</a>
           </Button>
         </div>
       </div>
@@ -251,7 +255,7 @@ const LearnEnglishPage = () => {
 
   const steps = [
     {
-      title: tr("A free 30-minute call", "مكالمة تعارف مجانية مدتها ثلاثون دقيقة"),
+      title: tr("A free 30-minute group trial lesson", "حصة تجريبية جماعية مجانية مدتها ثلاثون دقيقة"),
       body: tr(
         "We talk about why you're learning English and where you're starting from: beginner to advanced, it's fine either way.",
         "نتحدث عن سبب رغبتك في تعلّم الإنجليزية ومستواك الحالي: من المبتدئ إلى المتقدم، كله مناسب.",
@@ -276,6 +280,7 @@ const LearnEnglishPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <VocaHeader isAr={isAr} tr={tr} toggleLanguage={toggleLanguage} />
+      <CourseLanguageBar current="english" />
       <main id="main-content">
         {/* Hero — ink navy ground, the airmail rule framing the one photo. */}
         <section className="relative overflow-hidden text-white" style={{ backgroundColor: INK }}>
@@ -308,7 +313,7 @@ const LearnEnglishPage = () => {
                     className="rounded-full font-semibold hover:brightness-95"
                     style={{ backgroundColor: SIGNAL, color: "#111111" }}
                   >
-                    <a href="#start">{tr("Start lessons now", "ابدأ الدروس الآن")}</a>
+                    <a href="#start">{tr("Start classes now", "ابدأ الحصص الآن")}</a>
                   </Button>
                   <Button
                     size="lg"
@@ -330,6 +335,7 @@ const LearnEnglishPage = () => {
                     </Link>
                   </Button>
                 </div>
+                <CourseTrustLine className="text-white/85" />
               </div>
 
               <div className="relative mx-auto max-w-sm lg:max-w-none">
@@ -408,13 +414,12 @@ const LearnEnglishPage = () => {
 
         {/* Pricing — added 24 Oct 2026, same tiers as Reham's private Korean
             lessons (src/lib/stripePrices.ts), shared across maktub/Voca/Buda. */}
-        <PersonalLessonPricing
+        <CoursePricing
+          course="english"
           tr={tr}
           id="pricing"
           background={PAPER}
           ink={INK}
-          signal={SIGNAL}
-          signalText="#111111"
           headingStyle={displayFont}
           trialHref="#trial"
           startHref="/enroll/english"
@@ -641,7 +646,7 @@ const LearnEnglishPage = () => {
                 className="rounded-full font-semibold hover:brightness-95"
                 style={{ backgroundColor: SIGNAL, color: "#111111" }}
               >
-                <a href="#start">{tr("Start lessons now", "ابدأ الدروس الآن")}</a>
+                <a href="#start">{tr("Start classes now", "ابدأ الحصص الآن")}</a>
               </Button>
               <Button
                 size="lg"
@@ -664,6 +669,7 @@ const LearnEnglishPage = () => {
             </div>
           </div>
         </section>
+        <OtherCourses current="english" />
       </main>
 
       {/* Voca is Klovers' English-lessons identity — added 23 Oct 2026 at Re's
@@ -749,6 +755,7 @@ const LearnEnglishPage = () => {
       </footer>
 
       <Footer />
+      <StickyEnrollBar source="english" trialHref="#trial" />
     </div>
   );
 };

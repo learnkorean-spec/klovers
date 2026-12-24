@@ -1,12 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
-import HungarianPricing from "../HungarianPricing";
+import { MemoryRouter } from "react-router-dom";
+import CoursePricing from "../CoursePricing";
+import { tierPrices } from "@/lib/stripePrices";
 
 const tr = (en: string) => en;
 
-describe("HungarianPricing", () => {
+describe("CoursePricing", () => {
   it("shows EGP for Egypt and USD for the other price groups", () => {
-    render(<HungarianPricing tr={tr} ink="#111111" />);
+    render(<CoursePricing tr={tr} ink="#111111" />);
     fireEvent.click(screen.getByRole("button", { name: "Egypt" }));
     expect(within(screen.getByTestId("tier-local")).getByText("1,750 EGP")).toBeInTheDocument();
     expect(within(screen.getByTestId("tier-regional")).getByText("$40")).toBeInTheDocument();
@@ -16,8 +18,15 @@ describe("HungarianPricing", () => {
   });
 
   it("shows USD on the first card for a nearby country that is not Egypt", () => {
-    render(<HungarianPricing tr={tr} ink="#111111" />);
+    render(<CoursePricing tr={tr} ink="#111111" />);
     fireEvent.click(screen.getByRole("button", { name: "Jordan" }));
     expect(within(screen.getByTestId("tier-local")).getByText("$32")).toBeInTheDocument();
+  });
+
+  it("shows English and Arabic at the canonical 1, 3 and 6 month prices", () => {
+    render(<MemoryRouter><CoursePricing tr={tr} course="english" ink="#111111" startHref="/enroll/english" /></MemoryRouter>);
+    const card = within(screen.getByTestId("tier-global"));
+    for (const m of [1, 3, 6] as const) expect(card.getByText(`$${tierPrices.global.group[m]}`)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: "Start classes now" })).toHaveAttribute("href", "/enroll/english");
   });
 });

@@ -1,3 +1,7 @@
+import CourseLanguageBar from "@/components/CourseLanguageBar";
+import CourseTrustLine from "@/components/CourseTrustLine";
+import OtherCourses from "@/components/OtherCourses";
+import StickyEnrollBar from "@/components/StickyEnrollBar";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useSEO } from "@/hooks/useSEO";
@@ -116,7 +120,29 @@ const CoursesPage = () => {
     <div className="min-h-screen">
       <Header />
       <main id="main-content" className="pt-16">
+        <CourseLanguageBar current="korean" />
         <CoursesSection />
+        <section className="border-y border-border bg-card px-4 py-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Button size="lg" asChild className="rounded-full font-semibold">
+                <Link to={isAr ? "/ar/enroll-now" : "/enroll-now"}>{tr("Start classes now", "ابدأ الحصص الآن", "Mulai kelas sekarang")}</Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild className="rounded-full font-semibold">
+                <Link to={isAr ? "/ar/free-trial" : "/free-trial"}>{tr("Free trial lesson", "حصة تجريبية مجانية", "Kelas percobaan gratis")}</Link>
+              </Button>
+              <Button size="lg" variant="ghost" asChild className="rounded-full font-semibold">
+                <Link to="/contact?subject=Korean+lessons">{tr("Message me about lessons", "راسلني بخصوص الدروس", "Tanya soal kelas")}</Link>
+              </Button>
+            </div>
+            <CourseTrustLine className="justify-center text-muted-foreground" />
+            <p className="mt-3 text-sm">
+              <Link to={isAr ? "/ar/placement-test" : "/placement-test"} className="font-semibold underline underline-offset-4">
+                {tr("Not sure of your level? Take the free placement test", "لست متأكدًا من مستواك؟ اختبار تحديد المستوى مجاني", "Belum yakin levelmu? Ikuti tes penempatan gratis")}
+              </Link>
+            </p>
+          </div>
+        </section>
 
         {/* Story (canon: progression from real learning; Cluby is the memory keeper). */}
         <StoryMoment
@@ -198,8 +224,10 @@ const CoursesPage = () => {
         {/* Trust block: the real teacher bio and the real reviews, same components as the homepage and /pricing. */}
         <MeetTeacher />
         <TestimonialsSection />
+        <OtherCourses current="korean" />
       </main>
       <Footer />
+      <StickyEnrollBar source="courses" />
     </div>
   );
 };

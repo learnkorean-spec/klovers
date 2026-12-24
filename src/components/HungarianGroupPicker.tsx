@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS, type ArabicTrack } from "@/lib/courseLevels";
 import { normalizeCountry, tierCountries, tierPrices, type TierKey } from "@/lib/stripePrices";
-import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/components/HungarianPricing";
+import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/lib/coursePackages";
 import SuggestTime from "@/components/SuggestTime";
 
 /**

@@ -15,6 +15,8 @@
  * redirects here.
  */
 import { Link, useParams } from "react-router-dom";
+import OtherCourses from "@/components/OtherCourses";
+import StickyEnrollBar from "@/components/StickyEnrollBar";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
@@ -121,6 +123,9 @@ const Picture = ({ pic, isAr, eager }: { pic: ArticlePicture; isAr: boolean; eag
   </figure>
 );
 
+/** Which course an article library belongs to, for the links to the other languages. */
+const COURSE_OF = { voca: "english", buda: "hungarian", maktub: "arabic" } as const;
+
 /** The visitor's language: Arabic text for "ar", English for everything else. */
 const useArticleLang = (brand: Brand) => {
   const { language } = useLanguage();
@@ -225,7 +230,9 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
             ))}
           </div>
         </section>
+        <OtherCourses current={COURSE_OF[brand.key]} />
       </main>
+      <StickyEnrollBar source={`${brand.key}_articles`} trialHref={p(`${brand.path}${brand.trial ?? "#trial"}`)} />
       <Footer />
     </div>
   );
@@ -327,6 +334,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
           </div>
         </article>
       </main>
+      <StickyEnrollBar source={`${brand.key}_article`} trialHref={p(`${brand.path}${brand.trial ?? "#trial"}`)} />
       <Footer />
     </div>
   );
