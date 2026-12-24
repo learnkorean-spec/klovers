@@ -28,12 +28,13 @@
  *   AR: "الأسئلة الشائعة" (pairs with the `###` template)
  *       "أسئلة شائعة" — same heading, without the definite article "ال"
  *       (pairs with the `**bold**` template)
+ *   DE: "Häufige Fragen" (pairs with the `###` template, 24 Dec 2026)
  *
  * Total live coverage with both variants: 86/100 Arabic, 58/100 English.
  */
 
 const FAQ_SECTION_RE =
-  /##\s+(?:Frequently Asked Questions|Quick FAQ|الأسئلة الشائعة|أسئلة شائعة)\s*\n([\s\S]*?)(?=\n##\s|$)/i;
+  /##\s+(?:Frequently Asked Questions|Quick FAQ|Häufige Fragen|الأسئلة الشائعة|أسئلة شائعة)\s*\n([\s\S]*?)(?=\n##\s|$)/i;
 
 const H3_QA_RE = /###\s+(.+?)\n+([\s\S]*?)(?=\n###\s|\n##\s|$)/g;
 

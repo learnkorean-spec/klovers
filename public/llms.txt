@@ -54,8 +54,18 @@ Key facts:
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): about 200 articles in English and Arabic on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus the first articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
+
+## Koreanisch lernen (Artikel auf Deutsch)
+
+Korean classes are taught in English or Arabic; the website and these articles can be read in German.
+
+- [Koreanisch lernen für Anfänger](https://kloversegy.com/blog/koreanisch-lernen-anfaenger-fahrplan): Reihenfolge, Wochenplan, typische Fehler
+- [Hangul lernen](https://kloversegy.com/blog/hangul-lernen-koreanisches-alphabet): das koreanische Alphabet mit deutschen Aussprachebeispielen
+- [Koreanische Zahlen](https://kloversegy.com/blog/koreanische-zahlen-lernen): beide Zahlensysteme
+- [TOPIK in Deutschland](https://kloversegy.com/blog/topik-pruefung-deutschland): Stufen, Punkte, Orte, Anmeldung
+- [Koreanische Sätze für Alltag und Reise](https://kloversegy.com/blog/koreanische-saetze-alltag-reise)
 
 ## Optional
 

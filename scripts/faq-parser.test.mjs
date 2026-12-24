@@ -122,3 +122,8 @@ describe("buildFaqJsonLd", () => {
     expect(buildFaqJsonLd("## أسئلة شائعة\n\n| a | b |\n|---|---|\n| 1 | 2 |")).toBeNull();
   });
 });
+
+it("reads the German FAQ section and leaves other German headings alone", () => {
+  const de = "## Häufige Fehler\n\n### Kein FAQ\n\nText.\n\n## Häufige Fragen\n\n### Wie viele Buchstaben?\n\nEs sind 40.\n\n## Weiterlesen\n\n- [x](/blog/x)";
+  expect(extractFaqEntries(de)).toEqual([{ question: "Wie viele Buchstaben?", answer: "Es sind 40." }]);
+});
