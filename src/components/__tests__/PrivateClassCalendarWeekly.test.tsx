@@ -35,3 +35,11 @@ describe("weekly picker for a private student", () => {
     await waitFor(() => expect(rpc.mock.calls.filter((c) => c[0] === "suggest_class_time").length).toBe(2));
   });
 });
+
+describe("coming back from sign up", () => {
+  it("puts back the chosen times that are still free", async () => {
+    const onPicks = vi.fn();
+    render(<PrivateClassCalendar language="english" onPicks={onPicks} initialPicks={[at(3, 9), at(4, 9)]} initialTimezone="UTC" />);
+    await waitFor(() => expect(onPicks).toHaveBeenLastCalledWith([at(3, 9)], "UTC"));
+  });
+});

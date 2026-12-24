@@ -55,6 +55,21 @@ const validZone = (tz: string) => {
 };
 
 /** Her unpaid private enrollment for these choices, or why it cannot be made. */
+/**
+ * The level and Arabic track chosen on the page, as the "focus" line Re and the
+ * student read on Telegram. Not the `level` column: that one also moves the
+ * student's Korean level.
+ */
+export function courseFocus(body: Record<string, unknown>): string | null {
+  const ar = body.lang === "ar";
+  const parts: string[] = [];
+  if (body.course === "arabic" && body.track === "fusha") parts.push(ar ? "الفصحى" : "Fusha (Modern Standard Arabic)");
+  if (body.course === "arabic" && body.track === "egyptian") parts.push(ar ? "العامية المصرية" : "Egyptian Arabic");
+  const level = /^level_([1-5])$/.exec(String(body.level ?? ""))?.[1];
+  if (level && body.course !== "hungarian") parts.push(ar ? `المستوى ${level}` : `Level ${level}`);
+  return parts.length ? parts.join(ar ? "، " : ", ") : null;
+}
+
 export async function coursePrivateBooking(
   supabase: Db,
   userId: string,
@@ -111,6 +126,7 @@ export async function coursePrivateBooking(
     preferred_day: labels[0].split(" ")[0],
     preferred_time: preferred,
     timezone: zone,
+    ...(courseFocus(body) ? { study_focus: courseFocus(body) } : {}),
   };
 
   if (open_?.[0]) {

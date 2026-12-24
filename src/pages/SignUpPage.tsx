@@ -45,7 +45,9 @@ const SignUpPage = () => {
   const redirectTo = searchParams.get("redirect");
   // Preselected only when the link itself says the language (a Buda recording, a Korean trial).
   const [learning, setLearning] = useState<string>(
-    redirectTo?.startsWith("/hu") ? "hungarian" : redirectTo === "/trial-booking" ? "korean" : "",
+    redirectTo?.startsWith("/hu") ? "hungarian" : redirectTo === "/trial-booking" ? "korean"
+      // From a course's enrol page: "start learning Korean today" is wrong there.
+      : redirectTo?.match(/^(?:\/ar)?\/enroll\/(english|arabic|hungarian)$/)?.[1] ?? "",
   );
   // Capture referrer ID from URL param or localStorage (set by free-trial page)
   const referrerId = searchParams.get("ref") ?? localStorage.getItem("referrer_id");

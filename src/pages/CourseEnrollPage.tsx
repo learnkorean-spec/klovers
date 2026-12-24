@@ -40,8 +40,26 @@ const COURSES: Record<GroupCourse, { en: string; ar: string; page: string; color
 const TIERS: TierKey[] = ["local", "regional", "global"];
 const COUNTRIES = TIERS.flatMap((t) => tierCountries[t]).sort((a, b) => a.localeCompare(b));
 
+/**
+ * What was chosen before "Create an account to book", kept for a day in this
+ * browser. Without it a new student came back from sign up to an empty page
+ * and had to pick the package and the times again (24 Dec 2026).
+ */
+interface EnrollDraft {
+  at: number; months: Duration; country: string; track: ArabicTrack; level: string; picks: string[]; timezone: string;
+}
+const draftKey = (course: string) => `klovers_enroll_draft_${course}`;
+const readDraft = (course: string | undefined): EnrollDraft | null => {
+  try {
+    const d = JSON.parse(localStorage.getItem(draftKey(course ?? "")) ?? "null") as EnrollDraft | null;
+    return d && Date.now() - d.at < 24 * 60 * 60_000 && [1, 3, 6].includes(d.months) && COUNTRIES.includes(d.country)
+      && Array.isArray(d.picks) ? d : null;
+  } catch { return null; }
+};
+
 const CourseEnrollPage = () => {
   const { course: raw } = useParams();
+  const [draft] = useState(() => readDraft(raw));
   const { language } = useLanguage();
   const isAr = language === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : de(en));
@@ -57,18 +75,19 @@ const CourseEnrollPage = () => {
       : "",
   });
 
-  const [classType, setClassType] = useState<ClassType>("group");
-  const [months, setMonths] = useState<Duration>(1);
+  const [classType, setClassType] = useState<ClassType>(draft ? "private" : "group");
+  const [months, setMonths] = useState<Duration>(draft?.months ?? 1);
   const [country, setCountry] = useState(() => {
+    if (draft) return draft.country;
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* none */ }
     const c = normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
     return COUNTRIES.includes(c) ? c : "";
   });
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2>(draft ? 2 : 1);
   // Level and Arabic track (22 Dec 2026). Hungarian has Level 1 only for now.
-  const [track, setTrack] = useState<ArabicTrack>("fusha");
-  const [level, setLevel] = useState("level_1");
+  const [track, setTrack] = useState<ArabicTrack>(draft?.track ?? "fusha");
+  const [level, setLevel] = useState(draft?.level ?? "level_1");
 
   // Private times picked here, and whether she is signed in to book them.
   const navigate = useNavigate();
@@ -93,12 +112,19 @@ const CourseEnrollPage = () => {
   const booking = () => ({
     action: "course_private", course, duration: months, country,
     picks: picked.picks, timezone: picked.timezone, lang: isAr ? "ar" : "en",
+    level, track: course === "arabic" ? track : undefined,
   });
+  const saveDraft = () => {
+    try {
+      localStorage.setItem(draftKey(course), JSON.stringify({ at: Date.now(), months, country, track, level, ...picked } satisfies EnrollDraft));
+    } catch { /* storage blocked: the page still works, the choice is made again */ }
+  };
+  const forgetDraft = () => { try { localStorage.removeItem(draftKey(course)); } catch { /* storage blocked */ } };
   const payNow = async () => {
     setPayFailed(false);
     const { data, error } = await supabase.functions.invoke("pay-later", { body: { ...booking(), pay_now: true } });
     if (error || !data?.enrollment_id) setPayFailed(true);
-    else navigate(`/pay/${data.enrollment_id}`);
+    else { forgetDraft(); navigate(`/pay/${data.enrollment_id}`); }
   };
   const classesText = (n: number) => tr(deT`${n} classes`, `${n} ${n <= 10 ? "حصص" : "حصة"}`);
   const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(deT`${d} months`, `${d} أشهر`));
@@ -250,7 +276,7 @@ const CourseEnrollPage = () => {
                   {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {price && money(price)} · {monthsText(months)} ({classesText(DURATION_CLASSES[months])})
                 </p>
               </div>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)}>
+              <Button type="button" variant="ghost" size="sm" onClick={() => { forgetDraft(); setStep(1); }}>
                 <ArrowLeft className="h-4 w-4" /> {tr("Change", "تغيير")}
               </Button>
             </div>
@@ -262,6 +288,7 @@ const CourseEnrollPage = () => {
             ) : (
               <>
                 <PrivateClassCalendar language={course} accentColor={meta.color} standalone
+                  initialPicks={draft?.picks} initialTimezone={draft?.timezone}
                   onPicks={(picks, timezone) => setPicked({ picks, timezone })} />
                 {picked.picks.length > 0 && price && (
                   <div className="mt-4">
@@ -270,7 +297,7 @@ const CourseEnrollPage = () => {
                     </p>
                     {signedIn === false && (
                       <Button asChild size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }}>
-                        <Link to={`/signup?redirect=${encodeURIComponent(`/enroll/${course}`)}`}>{tr("Create an account to book", "أنشئ حساباً للحجز")}</Link>
+                        <Link onClick={saveDraft} to={`/signup?redirect=${encodeURIComponent(`${isAr ? "/ar" : ""}/enroll/${course}`)}`}>{tr("Create an account to book", "أنشئ حساباً للحجز")}</Link>
                       </Button>
                     )}
                     {signedIn && (

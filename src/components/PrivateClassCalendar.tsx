@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,9 @@ interface Props {
   standalone?: boolean;
   /** Set on the enrol page: the picks become a booking there, not a time request. */
   onPicks?: (picks: string[], timeZone: string) => void;
+  /** Times and zone chosen before signing up, put back when still free. */
+  initialPicks?: string[];
+  initialTimezone?: string;
 }
 
 const ERRORS: Record<string, [string, string]> = {
@@ -52,7 +55,7 @@ const ERRORS: Record<string, [string, string]> = {
 
 const dayKey = (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz });
 
-const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote, onPicks }: Props) => {
+const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote, onPicks, initialPicks, initialTimezone }: Props) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
   const tr = (en: string, ar: string) => (isAr ? ar : en);
@@ -62,13 +65,14 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
   const repeats = weekly || !!onPicks;
 
   const [times, setTimes] = useState<Date[] | null>(null);
-  const [tz, setTz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [tz, setTz] = useState(() => initialTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
   const [country, setCountry] = useState(
     () => COUNTRIES.find(([, z]) => z === Intl.DateTimeFormat().resolvedOptions().timeZone)?.[0] ?? "",
   );
   const [monthOffset, setMonthOffset] = useState(0);
   const [day, setDay] = useState("");
   const [picks, setPicks] = useState<string[]>([]);
+  const restored = useRef(false);
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
@@ -89,7 +93,14 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
   const load = async () => {
     const { data, error: e } = await (supabase as any).rpc("get_free_times");
     if (e) console.error("get_free_times:", e.message);
-    setTimes(((data as string[]) || []).map((s) => new Date(s)));
+    const free = ((data as string[]) || []).map((s) => new Date(s));
+    setTimes(free);
+    // Times chosen before signing up come back, minus any taken meanwhile.
+    if (initialPicks?.length && !restored.current) {
+      restored.current = true;
+      const open = new Set(free.map((t) => t.getTime()));
+      setPicks((p) => (p.length ? p : initialPicks.filter((x) => open.has(new Date(x).getTime())).slice(0, MAX_PICKS)));
+    }
   };
 
   useEffect(() => {
