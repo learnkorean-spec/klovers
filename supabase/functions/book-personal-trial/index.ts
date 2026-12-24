@@ -28,12 +28,16 @@ const corsHeaders = {
 };
 
 const RATE_LIMIT_MAX = 8;
+// Looking at the times only reads. Many visitors share one address (mobile
+// networks), and at 8 an hour the ninth was told there were no times at all.
+const LIST_RATE_LIMIT_MAX = 60;
 const LANGUAGES = new Set(["hungarian", "arabic", "english"]);
 
 async function checkRateLimit(
   supabase: Db,
   identifier: string,
   action: string,
+  max = RATE_LIMIT_MAX,
 ): Promise<boolean> {
   const windowStart = new Date();
   windowStart.setMinutes(0, 0, 0);
@@ -41,7 +45,7 @@ async function checkRateLimit(
     p_identifier: identifier,
     p_action: action,
     p_window_start: windowStart.toISOString(),
-    p_max_attempts: RATE_LIMIT_MAX,
+    p_max_attempts: max,
   });
   if (error) {
     console.warn("[book-personal-trial] rate limit check error:", error.message);
@@ -116,7 +120,7 @@ async function listOpenSlots(supabase: Db, language: string): Promise<OpenSlot[]
 
   const { data: slots, error: slotsError } = await supabase
     .from("personal_trial_slots")
-    .select("id, slot_date, start_time, duration_min, timezone, capacity, audience")
+    .select("id, slot_date, start_time, duration_min, timezone, capacity, audience, personal_trial_bookings(status)")
     .eq("is_active", true)
     .eq("course_language", language)
     .gte("slot_date", addDays(now.date, -1))
@@ -125,19 +129,10 @@ async function listOpenSlots(supabase: Db, language: string): Promise<OpenSlot[]
     .limit(120);
   if (slotsError) throw slotsError;
 
-  const slotIds = (slots ?? []).map((s: { id: string }) => s.id);
-  let bookedCounts: Record<string, number> = {};
-  if (slotIds.length > 0) {
-    const { data: bookings, error: bookingsError } = await supabase
-      .from("personal_trial_bookings")
-      .select("slot_id")
-      .eq("status", "confirmed")
-      .in("slot_id", slotIds);
-    if (bookingsError) throw bookingsError;
-    bookedCounts = (bookings ?? []).reduce((acc: Record<string, number>, row: { slot_id: string }) => {
-      acc[row.slot_id] = (acc[row.slot_id] ?? 0) + 1;
-      return acc;
-    }, {});
+  const bookedCounts: Record<string, number> = {};
+  for (const s of slots ?? []) {
+    bookedCounts[s.id] = (s.personal_trial_bookings ?? [])
+      .filter((b: { status: string }) => b.status === "confirmed").length;
   }
 
   return (slots ?? [])
@@ -167,41 +162,27 @@ type Busy = { start: number; end: number };
 async function loadBusy(supabase: Db, fromDate: string, toDate: string): Promise<Busy[]> {
   const busy: Busy[] = [];
 
-  const { data: sessions, error: sErr } = await supabase
-    .from("pkg_group_sessions")
-    .select("session_date, group_id")
-    .gte("session_date", addDays(fromDate, -1))
-    .lte("session_date", addDays(toDate, 1));
+  const [{ data: sessions, error: sErr }, { data: classes, error: cErr }] = await Promise.all([
+    supabase
+      .from("pkg_group_sessions")
+      .select("session_date, pkg_groups(is_active, schedule_packages(start_time, duration_min, timezone))")
+      .gte("session_date", addDays(fromDate, -1))
+      .lte("session_date", addDays(toDate, 1)),
+    supabase
+      .from("teacher_student_classes")
+      .select("weekday, start_time, duration_minutes, timezone, effective_from, effective_to"),
+  ]);
   if (sErr) throw sErr;
-  const groupIds = [...new Set((sessions ?? []).map((r: { group_id: string }) => r.group_id))];
-  if (groupIds.length > 0) {
-    const { data: groups, error: gErr } = await supabase
-      .from("pkg_groups")
-      .select("id, package_id, is_active")
-      .in("id", groupIds);
-    if (gErr) throw gErr;
-    const pkgIds = [...new Set((groups ?? []).map((g: { package_id: string }) => g.package_id))];
-    const { data: pkgs, error: pErr } = await supabase
-      .from("schedule_packages")
-      .select("id, start_time, duration_min, timezone")
-      .in("id", pkgIds);
-    if (pErr) throw pErr;
-    const groupById = new Map((groups ?? []).map((g: { id: string }) => [g.id, g]));
-    const pkgById = new Map((pkgs ?? []).map((p: { id: string }) => [p.id, p]));
-    for (const row of sessions ?? []) {
-      const g = groupById.get(row.group_id) as { package_id: string; is_active: boolean } | undefined;
-      if (!g || g.is_active === false) continue;
-      const p = pkgById.get(g.package_id) as { start_time: string; duration_min: number; timezone: string | null } | undefined;
-      if (!p) continue;
-      const start = slotInstant(row.session_date, p.start_time, p.timezone || "Africa/Cairo");
-      busy.push({ start, end: start + (p.duration_min || 60) * 60_000 });
-    }
+  if (cErr) throw cErr;
+  for (const row of sessions ?? []) {
+    const g = row.pkg_groups;
+    if (!g || g.is_active === false) continue;
+    const p = g.schedule_packages;
+    if (!p) continue;
+    const start = slotInstant(row.session_date, p.start_time, p.timezone || "Africa/Cairo");
+    busy.push({ start, end: start + (p.duration_min || 60) * 60_000 });
   }
 
-  const { data: classes, error: cErr } = await supabase
-    .from("teacher_student_classes")
-    .select("weekday, start_time, duration_minutes, timezone, effective_from, effective_to");
-  if (cErr) throw cErr;
   for (let d = addDays(fromDate, -1); d <= addDays(toDate, 1); d = addDays(d, 1)) {
     const weekday = new Date(`${d}T00:00:00Z`).getUTCDay();
     for (const c of classes ?? []) {
@@ -223,10 +204,11 @@ function clashes(start: number, durationMin: number, busy: Busy[]): boolean {
 
 /** Open slots that do not clash with Re's classes (her schedule may have changed since they were made). */
 async function listClearSlots(supabase: Db, language: string): Promise<OpenSlot[]> {
-  const slots = await listOpenSlots(supabase, language);
-  if (slots.length === 0) return slots;
   const today = teacherNow().date;
-  const busy = await loadBusy(supabase, addDays(today, -1), addDays(today, TOP_UP_HORIZON_DAYS + 1));
+  const [slots, busy] = await Promise.all([
+    listOpenSlots(supabase, language),
+    loadBusy(supabase, addDays(today, -1), addDays(today, TOP_UP_HORIZON_DAYS + 1)),
+  ]);
   return slots.filter((s) => !clashes(slotInstant(s.date, s.start_time, s.timezone), s.duration_min || 30, busy));
 }
 
@@ -277,6 +259,63 @@ async function rollForward(supabase: Db, language: string): Promise<void> {
   }
 }
 
+/** The times a visitor sees: open, clear of Re's classes, two days per audience. */
+async function visibleSlots(supabase: Db, language: string): Promise<OpenSlot[]> {
+  const openSlots = await listClearSlots(supabase, language);
+
+  // Re's rule: each audience gets 2 days to choose from (its next 2 open dates).
+  const shownSlots: OpenSlot[] = [];
+  const byAudience = new Map<string, OpenSlot[]>();
+  for (const s of openSlots) {
+    const a = s.audience ?? "";
+    if (!byAudience.has(a)) byAudience.set(a, []);
+    byAudience.get(a)!.push(s);
+  }
+  for (const list of byAudience.values()) {
+    const days = [...new Set(list.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
+    // Re, 22 Dec 2026: the time most people already booked goes first, so
+    // new students join it and the group starts sooner. Ties keep date order.
+    shownSlots.push(...list.filter((s) => days.includes(s.date)).sort((a, b) => b.booked - a.booked));
+  }
+  return shownSlots;
+}
+
+// Kept in this instance only. A time that fills up inside the minute is still
+// refused by book_personal_trial_slot, so a stale list can never overbook.
+const LIST_CACHE_MS = 60_000;
+const ROLL_EVERY_MS = 30 * 60_000;
+const listCache = new Map<string, { at: number; slots: Promise<OpenSlot[]> }>();
+const rolledAt = new Map<string, number>();
+
+function cachedList(language: string): Promise<OpenSlot[]> | null {
+  const hit = listCache.get(language);
+  return hit && Date.now() - hit.at < LIST_CACHE_MS ? hit.slots : null;
+}
+
+function startList(supabase: Db, language: string): Promise<OpenSlot[]> {
+  const slots = (async () => {
+    const found = await visibleSlots(supabase, language);
+    if (found.length === 0) {
+      // Nothing to offer: add the coming weeks first, then look again.
+      await rollForward(supabase, language);
+      return await visibleSlots(supabase, language);
+    }
+    if (Date.now() - (rolledAt.get(language) ?? 0) > ROLL_EVERY_MS) {
+      rolledAt.set(language, Date.now());
+      // The coming weeks are added after the visitor has her answer.
+      EdgeRuntime.waitUntil(rollForward(supabase, language).catch((e) => {
+        rolledAt.delete(language);
+        console.warn("[book-personal-trial] roll-forward failed:", e);
+      }));
+    }
+    return found;
+  })();
+  const entry = { at: Date.now(), slots };
+  listCache.set(language, entry);
+  slots.catch(() => { if (listCache.get(language) === entry) listCache.delete(language); });
+  return slots;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -304,14 +343,20 @@ Deno.serve(async (req) => {
 
     // ── List upcoming open slots ───────────────────────────────────────────
     if (action === "list") {
-      if (await checkRateLimit(supabase, ip, "personal_trial_list")) {
+      // Shared by everyone who looks within the same minute, so only the
+      // first of them waits for the database.
+      const language = body?.language;
+      const cached = LANGUAGES.has(language) ? cachedList(language) : null;
+      const listing = cached ?? (LANGUAGES.has(language) ? startList(supabase, language) : Promise.resolve([]));
+      // Awaited after the limit check; without this a failure there would be unhandled.
+      listing.catch(() => {});
+      if (!cached && await checkRateLimit(supabase, ip, "personal_trial_list", LIST_RATE_LIMIT_MAX)) {
         return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
           status: 429,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
 
-      const language = body?.language;
       if (!LANGUAGES.has(language)) {
         return new Response(JSON.stringify({ error: "Invalid language." }), {
           status: 400,
@@ -319,24 +364,7 @@ Deno.serve(async (req) => {
         });
       }
 
-      await rollForward(supabase, language);
-      const openSlots = await listClearSlots(supabase, language);
-
-      // Re's rule: each audience gets 2 days to choose from (its next 2 open dates).
-      const shownSlots: OpenSlot[] = [];
-      const byAudience = new Map<string, OpenSlot[]>();
-      for (const s of openSlots) {
-        const a = s.audience ?? "";
-        if (!byAudience.has(a)) byAudience.set(a, []);
-        byAudience.get(a)!.push(s);
-      }
-      for (const list of byAudience.values()) {
-        const days = [...new Set(list.map((s) => s.date))].slice(0, MIN_OPEN_DAYS);
-        // Re, 22 Dec 2026: the time most people already booked goes first, so
-        // new students join it and the group starts sooner. Ties keep date order.
-        shownSlots.push(...list.filter((s) => days.includes(s.date)).sort((a, b) => b.booked - a.booked));
-      }
-
+      const shownSlots = await listing;
       return new Response(JSON.stringify({ slots: shownSlots }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -397,6 +425,9 @@ Deno.serve(async (req) => {
         p_whatsapp: trimmedWhatsapp || null,
         p_notes: (notes || "").trim() || null,
       });
+
+      // Booked or refused, the list changed.
+      listCache.delete(language);
 
       // Attribution is best effort: a failure here must never lose the booking.
 

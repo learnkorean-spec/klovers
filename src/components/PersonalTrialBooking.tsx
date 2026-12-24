@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { withTimeout } from "@/lib/withTimeout";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 
@@ -123,6 +124,8 @@ const PersonalTrialBooking = ({
 
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [loadingSlots, setLoadingSlots] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -135,21 +138,31 @@ const PersonalTrialBooking = ({
     let cancelled = false;
     (async () => {
       setLoadingSlots(true);
-      const { data, error } = await supabase.functions.invoke("book-personal-trial", {
-        body: { action: "list", language },
-      });
-      if (cancelled) return;
-      if (error || !data?.slots) {
-        setSlots([]);
-      } else {
-        setSlots(data.slots as Slot[]);
+      setLoadFailed(false);
+      let found: Slot[] | null = null;
+      // A slow or failing server must not look like "no times left", and must
+      // not leave the visitor on a spinner: two tries, then a button.
+      for (let i = 0; i < 2 && !found && !cancelled; i++) {
+        try {
+          const { data, error } = await withTimeout(
+            supabase.functions.invoke("book-personal-trial", { body: { action: "list", language } }),
+            12000,
+            "trial times",
+          );
+          if (!error && data?.slots) found = data.slots as Slot[];
+        } catch (e) {
+          console.warn("[PersonalTrialBooking] times did not load:", e);
+        }
       }
+      if (cancelled) return;
+      setSlots(found ?? []);
+      setLoadFailed(!found);
       setLoadingSlots(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, [language]);
+  }, [language, attempt]);
 
   const defaultWaText = tr(
     "Hi! I'd like to book a trial lesson but none of the available times work for me, can we find another time?",
@@ -268,6 +281,15 @@ const PersonalTrialBooking = ({
           <div className="flex items-center gap-2 text-foreground/60 py-4">
             <Loader2 className="h-4 w-4 animate-spin" />
             {tr("Loading available times…", "جارٍ تحميل المواعيد المتاحة…")}
+          </div>
+        ) : loadFailed ? (
+          <div role="alert" className="space-y-3 py-2">
+            <p className="text-foreground/80">
+              {tr("The times didn't load. Please try again.", "لم يتم تحميل المواعيد. من فضلك حاول مرة أخرى.")}
+            </p>
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => setAttempt((n) => n + 1)}>
+              {tr("Try again", "حاول مرة أخرى")}
+            </Button>
           </div>
         ) : slots && slots.length > 0 ? (
           <form onSubmit={handleSubmit} className="space-y-5">
