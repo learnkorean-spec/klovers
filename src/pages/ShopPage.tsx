@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 /**
  * Klovers shop — /shop and /shop/:category (27 Sep 2026).
  *
@@ -49,14 +50,14 @@ export function ShopBar({ isAr, isId, products }: { isAr: boolean; isId?: boolea
       <div className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="container mx-auto flex h-12 items-center justify-between px-4">
           <Link to="/shop" className="font-display text-sm font-bold tracking-wide text-foreground">
-            {isAr ? "متجر كلوفرز" : isId ? "Toko Klovers" : "Klovers Supply"}
+            {isAr ? "متجر كلوفرز" : isId ? "Toko Klovers" : de("Klovers Supply")}
           </Link>
           <button
             type="button"
             onClick={() => setOpen(true)}
             className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {isAr ? "الحقيبة" : isId ? "Tas" : "Bag"}
+            {isAr ? "الحقيبة" : isId ? "Tas" : de("Bag")}
             <span className="grid min-w-6 place-items-center rounded-full bg-klovers-yellow px-1.5 text-xs font-bold text-charcoal">
               {count}
             </span>
@@ -82,10 +83,10 @@ function ProductGrid({ products, isAr, loading }: { products: ShopProduct[]; isA
     return (
       <div className="rounded-2xl border border-dashed border-border bg-ivory/60 px-6 py-12 text-center dark:bg-muted/30">
         <p className="font-display text-lg font-semibold text-foreground">
-          {isAr ? "يُجهَّز هذا الرف الآن." : isId ? "Rak ini sedang diisi." : "This shelf is being stocked."}
+          {isAr ? "يُجهَّز هذا الرف الآن." : isId ? "Rak ini sedang diisi." : de("This shelf is being stocked.")}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {isAr ? "تصل أولى الكتب قريبًا." : isId ? "Buku pertama akan segera tiba." : "The first books arrive soon."}
+          {isAr ? "تصل أولى الكتب قريبًا." : isId ? "Buku pertama akan segera tiba." : de("The first books arrive soon.")}
         </p>
       </div>
     );
@@ -103,10 +104,10 @@ function ShopUnavailable({ isAr }: { isAr: boolean }) {
   return (
     <div role="status" className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
       <p className="font-display text-lg font-semibold text-foreground">
-        {isAr ? "المتجر يستريح قليلًا." : isId ? "Toko sedang istirahat sebentar." : "The shop is taking a short break."}
+        {isAr ? "المتجر يستريح قليلًا." : isId ? "Toko sedang istirahat sebentar." : de("The shop is taking a short break.")}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        {isAr ? "يُرجى العودة بعد دقائق." : isId ? "Silakan kembali lagi dalam beberapa menit." : "Please come back in a few minutes."}
+        {isAr ? "يُرجى العودة بعد دقائق." : isId ? "Silakan kembali lagi dalam beberapa menit." : de("Please come back in a few minutes.")}
       </p>
     </div>
   );
@@ -116,7 +117,7 @@ export default function ShopPage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const { category } = useParams<{ category?: string }>();
   const [params, setParams] = useSearchParams();
   const order = params.get("order");
@@ -130,9 +131,9 @@ export default function ShopPage() {
 
   const catTitle = cat ? (catCopy ? tr(catCopy.title.en, catCopy.title.ar, catCopy.title.id) : tr(cat.replace(/-/g, " "), "مجموعة موسمية", "Koleksi musiman")) : "";
   useSEO({
-    title: cat ? tr(`${catTitle} · Klovers Supply`, `${catTitle} · متجر كلوفرز`, `${catTitle} · Toko Klovers`) : tr("Klovers Supply · Korean books and study goods", "متجر كلوفرز · كتب ومستلزمات لتعلّم الكورية", "Toko Klovers · Buku dan perlengkapan belajar bahasa Korea"),
+    title: cat ? tr(deT`${catTitle} · Klovers Supply`, `${catTitle} · متجر كلوفرز`, `${catTitle} · Toko Klovers`) : tr("Klovers Supply · Korean books and study goods", "متجر كلوفرز · كتب ومستلزمات لتعلّم الكورية", "Toko Klovers · Buku dan perlengkapan belajar bahasa Korea"),
     description: cat && catCopy
-      ? tr(`${catCopy.line.en}. Klovers books and study goods for learning Korean.`, `${catCopy.line.ar}. كتب ومستلزمات من كلوفرز لتعلّم الكورية.`, `${catCopy.line.id}. Buku dan perlengkapan Klovers untuk belajar bahasa Korea.`)
+      ? tr(deT`${catCopy.line.en}. Klovers books and study goods for learning Korean.`, `${catCopy.line.ar}. كتب ومستلزمات من كلوفرز لتعلّم الكورية.`, `${catCopy.line.id}. Buku dan perlengkapan Klovers untuk belajar bahasa Korea.`)
       : tr("Klovers books and study goods that take Korean beyond the classroom. Digital books go straight to My books in the student dashboard.",
            "كتب ومستلزمات من كلوفرز تحمل الكورية إلى ما بعد الحصة. الكتب الرقمية تُضاف مباشرة إلى «كتبي» في لوحة الطالب.",
            "Buku dan perlengkapan Klovers yang membawa bahasa Korea melampaui ruang kelas. Buku digital langsung masuk ke Buku Saya di dasbor siswa."),

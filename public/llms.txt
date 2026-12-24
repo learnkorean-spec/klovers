@@ -54,7 +54,7 @@ Key facts:
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 65 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 75 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
 
 ## Koreanisch lernen (Artikel auf Deutsch)
@@ -126,6 +126,16 @@ Korean classes are taught in English or Arabic; the website and these articles c
 - [Hobbys auf Koreanisch](https://kloversegy.com/blog/hobbys-auf-koreanisch)
 - [Jeong, Nunchi, Han](https://kloversegy.com/blog/jeong-nunchi-koreanische-begriffe)
 - [Am Flughafen in Korea](https://kloversegy.com/blog/flughafen-korea-koreanisch-saetze)
+- [Bitte auf Koreanisch](https://kloversegy.com/blog/bitte-auf-koreanisch)
+- [Berufe auf Koreanisch](https://kloversegy.com/blog/berufe-auf-koreanisch)
+- [Körperteile auf Koreanisch](https://kloversegy.com/blog/koerperteile-auf-koreanisch)
+- [Tiere auf Koreanisch](https://kloversegy.com/blog/tiere-auf-koreanisch)
+- [Obst und Gemüse auf Koreanisch](https://kloversegy.com/blog/obst-gemuese-auf-koreanisch)
+- [K-Beauty: Hautpflege-Wörter](https://kloversegy.com/blog/k-beauty-koreanische-hautpflege-woerter)
+- [Mit Webtoons Koreanisch lernen](https://kloversegy.com/blog/mit-webtoons-koreanisch-lernen)
+- [Koreanische Hochzeit](https://kloversegy.com/blog/koreanische-hochzeit-ablauf-geschenk)
+- [Vorstellungsgespräch auf Koreanisch](https://kloversegy.com/blog/vorstellungsgespraech-auf-koreanisch)
+- [Jeju Reisetipps](https://kloversegy.com/blog/jeju-reisetipps-insel-korea)
 
 ## Optional
 

@@ -423,7 +423,7 @@ const HeroSection = () => {
             height={CLUBY_BADGE.height}
             loading="lazy"
             decoding="async"
-            className="h-[84px] w-[65px] object-contain object-bottom drop-shadow-[0_10px_14px_rgba(46,46,46,0.4)] md:h-[120px] md:w-[92px]"
+            className="h-[84px] w-[65px] object-contain object-bottom drop-shadow-[0_10px_14px_rgba(46,46,46,0.4)] md:h-[120px] md:w-[92px] md:[@media(max-height:800px)]:h-[66px] md:[@media(max-height:800px)]:w-[51px]"
           />
         </div>
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">

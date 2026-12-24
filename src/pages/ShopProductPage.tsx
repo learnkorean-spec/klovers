@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 /**
  * Klovers shop — one product, /shop/products/:slug (27 Sep 2026).
  * Data, price and availability come from Stripe via useShopProducts().
@@ -21,7 +22,7 @@ export default function ShopProductPage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const { slug = "" } = useParams<{ slug: string }>();
   const { data, isLoading, isError } = useShopProducts();
   const cart = useCart();
@@ -43,7 +44,7 @@ export default function ShopProductPage() {
   const description = product ? productDescription(product, isAr) : null;
 
   useSEO({
-    title: product ? tr(`${name} · Klovers Supply`, `${name} · متجر كلوفرز`, `${name} · Toko Klovers`) : tr("Klovers Supply", "متجر كلوفرز", "Toko Klovers"),
+    title: product ? tr(deT`${name} · Klovers Supply`, `${name} · متجر كلوفرز`, `${name} · Toko Klovers`) : tr("Klovers Supply", "متجر كلوفرز", "Toko Klovers"),
     description: description?.slice(0, 155) || undefined,
     canonical,
     ogImage: product?.images[0],
@@ -133,7 +134,7 @@ export default function ShopProductPage() {
                           key={src}
                           type="button"
                           onClick={() => setImageIndex(i)}
-                          aria-label={tr(`Show image ${i + 1}`, `عرض الصورة ${i + 1}`, `Tampilkan gambar ${i + 1}`)}
+                          aria-label={tr(deT`Show image ${i + 1}`, `عرض الصورة ${i + 1}`, `Tampilkan gambar ${i + 1}`)}
                           aria-pressed={i === imageIndex}
                           className={`h-20 w-16 overflow-hidden rounded-lg border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${i === imageIndex ? "border-charcoal dark:border-ivory" : "border-transparent"}`}
                         >

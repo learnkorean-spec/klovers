@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { formatPrice, productName, type ShopProduct } from "@/lib/shop";
 import { productImages } from "@/lib/shopExtras";
@@ -35,7 +36,7 @@ export function ProductCard({ product, isAr, isId }: { product: ShopProduct; isA
         <div className="flex flex-wrap gap-1.5">
           {product.bookId && (
             <span className="w-fit rounded-full bg-klovers-yellow px-2.5 py-0.5 text-[11px] font-semibold text-charcoal">
-              {isAr ? "كتاب رقمي" : isId ? "Buku digital" : "Digital book"}
+              {isAr ? "كتاب رقمي" : isId ? "Buku digital" : de("Digital book")}
             </span>
           )}
         </div>

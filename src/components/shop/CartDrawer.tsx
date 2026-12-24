@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, X } from "lucide-react";
@@ -20,7 +21,7 @@ import { useAuth } from "@/hooks/useAuth";
 export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
   open: boolean; onOpenChange: (o: boolean) => void; products: ShopProduct[]; isAr: boolean; isId?: boolean;
 }) {
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const cart = useCart();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
       ? `مرحبًا، أريد الدفع يدويًا (بدون بطاقة) عن: ${items}.${total ? ` الإجمالي: ${total}.` : ""} سأحوّل بإنستا باي على ${INSTAPAY_NUMBER}، وأرسل الإيصال هنا.`
       : isId
       ? `Halo, saya ingin membayar secara manual (tanpa kartu) untuk: ${items}.${total ? ` Total: ${total}.` : ""} Saya akan mengirim bukti transfer di sini.`
-      : `Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
+      : deT`Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
     return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
   };
 
@@ -206,7 +207,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
                   <button
                     type="button"
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    aria-label={isAr ? `حذف ${productName(product, isAr)}` : isId ? `Hapus ${productName(product, isAr)}` : `Remove ${productName(product, isAr)}`}
+                    aria-label={isAr ? `حذف ${productName(product, isAr)}` : isId ? `Hapus ${productName(product, isAr)}` : deT`Remove ${productName(product, isAr)}`}
                     onClick={() => cartActions.remove(line.priceId)}
                   >
                     <X className="h-4 w-4" />
@@ -310,7 +311,7 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
   const [sender, setSender] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [problem, setProblem] = useState<string | null>(null);
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const amount = total / 100;
   const books = lines.map((x) => x.product.bookId).filter((b): b is string => !!b);
 
