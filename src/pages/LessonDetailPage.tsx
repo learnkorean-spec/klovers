@@ -1,3 +1,4 @@
+import { leagueName } from "@/lib/dashboardLocale";
 import { useEffect, useState, useCallback } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -364,7 +365,7 @@ const LessonDetailPage = () => {
             <div className="flex items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-3">
                 <XpBadge xp={progress.totalXp} />
-                <span className="text-xs text-muted-foreground">{league.name}</span>
+                <span className="text-xs text-muted-foreground">{leagueName(league, isAr ? "ar" : "en")}</span>
               </div>
               {lp && <LessonProgressDots progress={lp} />}
             </div>

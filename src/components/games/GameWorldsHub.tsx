@@ -318,7 +318,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                   {isAr ? `${num(totalXp)} من نقاط الخبرة` : deT`${totalXp.toLocaleString()} XP`}
                   {nextLeague && (isAr
                     ? ` · ${num(nextLeague.minXp - totalXp)} نقطة خبرة حتى ${leagueName(nextLeague, lang)}`
-                    : deT` · ${(nextLeague.minXp - totalXp).toLocaleString()} XP to ${nextLeague.name}`)}
+                    : deT` · ${(nextLeague.minXp - totalXp).toLocaleString()} XP to ${de(nextLeague.name)}`)}
                 </p>
               </div>
               <div className="sm:border-s sm:border-charcoal/10 dark:sm:border-border sm:ps-4">
