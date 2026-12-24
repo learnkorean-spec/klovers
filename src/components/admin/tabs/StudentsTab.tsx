@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { LEVEL_SELECT_OPTIONS } from "@/constants/levels";
+import { interestLabel, type CourseInterest } from "@/hooks/admin/useCourseInterest";
 import type { OverviewRow } from "@/types/admin";
 import { AT_RISK_SESSION_THRESHOLD, exportCSV } from "@/lib/admin-utils";
 import { formatMoney, formatDate } from "@/lib/format";
@@ -52,6 +53,8 @@ const STUDENT_COL_LABELS: Record<StudentCol, string> = {
 interface FilterOption { value: string; label: string }
 
 interface Props {
+  /** Answers from the first sign-in, by user id. */
+  interest: Map<string, CourseInterest>;
   overviewRows: OverviewRow[];
   filteredUsers: OverviewRow[];
   sortedUsers: OverviewRow[];
@@ -80,6 +83,7 @@ interface Props {
 }
 
 export const StudentsTab = memo(function StudentsTab({
+  interest,
   overviewRows, filteredUsers, sortedUsers, pagedUsers, totalPages,
   studentPage, setStudentPage, studentFilter, setStudentFilter,
   levelFilter, setLevelFilter, studentSearch, setStudentSearch,
@@ -186,8 +190,8 @@ export const StudentsTab = memo(function StudentsTab({
               </DropdownMenu>
               <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={() => {
                 exportCSV(
-                  ["Name", "Email", "Country", "Level", "Remaining Sessions", "Status", "Source", "Joined"],
-                  filteredUsers.map(u => [u.name, u.email, u.country, u.level, u.sessions_remaining, u.derived_status, u.source_label, new Date(u.joined_at).toLocaleDateString()]),
+                  ["Name", "Email", "Interested in", "Country", "Level", "Remaining Sessions", "Status", "Source", "Joined"],
+                  filteredUsers.map(u => [u.name, u.email, interestLabel(interest.get(u.user_id)), u.country, u.level, u.sessions_remaining, u.derived_status, u.source_label, new Date(u.joined_at).toLocaleDateString()]),
                   "students"
                 );
               }}>
@@ -261,6 +265,7 @@ export const StudentsTab = memo(function StudentsTab({
                           <Badge variant={getDerivedStatusBadgeVariant(u.derived_status)} className="text-xs shrink-0">{u.derived_status}</Badge>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                          {interestLabel(interest.get(u.user_id)) && <span className="font-semibold text-foreground">{interestLabel(interest.get(u.user_id))}</span>}
                           {u.level && <span className="px-1.5 py-0.5 rounded-full bg-muted font-medium">{u.level}</span>}
                           <span>Sessions: <span className="font-mono font-semibold text-foreground">{u.sessions_remaining}</span></span>
                           {u.amount_due > 0 && (
@@ -286,6 +291,7 @@ export const StudentsTab = memo(function StudentsTab({
                     <TableRow className="sticky top-0 bg-background/95 backdrop-blur z-10 border-b">
                       <TableHead className="py-3 px-3 font-semibold">Name</TableHead>
                       <TableHead className="py-3 px-3 font-semibold">Email</TableHead>
+                      <TableHead className="py-3 px-3 font-semibold whitespace-nowrap">Interested in</TableHead>
                       {visibleStudentCols.has("country") && (
                         <TableHead className="py-3 px-3 font-semibold">Country</TableHead>
                       )}
@@ -398,6 +404,9 @@ export const StudentsTab = memo(function StudentsTab({
                                 <Copy className="h-3 w-3" />
                               </button>
                             </div>
+                          </TableCell>
+                          <TableCell className="py-3 px-3 text-sm whitespace-nowrap">
+                            {interestLabel(interest.get(u.user_id)) || <span className="text-muted-foreground">—</span>}
                           </TableCell>
                           {visibleStudentCols.has("country") && (
                             <TableCell className="py-3 px-3 text-muted-foreground">{u.country || "—"}</TableCell>

@@ -194,6 +194,7 @@ import type { ProfileEntry } from "@/hooks/admin/useProfiles";
 import { StudentsTab } from "@/components/admin/tabs/StudentsTab";
 import { EnrollmentsTab } from "@/components/admin/tabs/EnrollmentsTab";
 import { useStudentOverview, buildOverviewByEmail } from "@/hooks/admin/useStudentOverview";
+import { useCourseInterest, wantsToStart } from "@/hooks/admin/useCourseInterest";
 import { useLeads } from "@/hooks/admin/useLeads";
 import { useEnrollments } from "@/hooks/admin/useEnrollments";
 import LoadError from "@/components/admin/LoadError";
@@ -292,6 +293,7 @@ const AdminDashboard = () => {
   const [studentSearch, setStudentSearch] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
   const adminTab = searchParams.get("tab") ?? "students";
+  const interest = useCourseInterest(adminTab === "students");
   const setAdminTab = useCallback((tab: string) => {
     setSearchParams({ tab }, { replace: true });
     // Immediately re-fetch trial stats when navigating to trials tab
@@ -1011,11 +1013,12 @@ const AdminDashboard = () => {
         : studentFilter === "active" ? u.derived_status === "ACTIVE"
         : studentFilter === "locked" ? u.derived_status === "LOCKED"
         : studentFilter === "completed" ? u.derived_status === "COMPLETED"
+        : studentFilter === "wants" ? wantsToStart(interest.get(u.user_id), u.derived_status)
         : true;
       const matchesLevel = levelFilter === "all" || normalizeLevel(u.level || "") === levelFilter;
       return matchesSearch && matchesFilter && matchesLevel;
     });
-  }, [overviewRows, debouncedStudentSearch, studentFilter, levelFilter]);
+  }, [overviewRows, debouncedStudentSearch, studentFilter, levelFilter, interest]);
 
   // Sorted users (after filter, before pagination)
   const sortedUsers = useMemo(() => {
@@ -1046,6 +1049,7 @@ const AdminDashboard = () => {
     { value: "all", label: `All (${overviewRows.length})` },
     { value: "confirmed", label: `Confirmed (${confirmedCount})` },
     { value: "leads", label: `Leads (${leadsProfileCount})` },
+    { value: "wants", label: `Wants to start (${overviewRows.filter(u => wantsToStart(interest.get(u.user_id), u.derived_status)).length})` },
     { value: "stripe", label: `Stripe (${stripeCount})` },
     { value: "egypt", label: `Egypt Manual (${egyptCount})` },
     { value: "overdue", label: `Outstanding Balance (${overdueCount})` },
@@ -1429,6 +1433,7 @@ const AdminDashboard = () => {
             <TabsContent value="students">
               <TabErrorBoundary name="Students">
               <StudentsTab
+                interest={interest}
                 overviewRows={overviewRows}
                 filteredUsers={filteredUsers}
                 sortedUsers={sortedUsers}
