@@ -203,15 +203,24 @@ const PersonalTrialBooking = ({
     setSubmitting(false);
 
     if (error || !data?.success) {
-      const message =
-        (error as { context?: { body?: { error?: string } } } | undefined)?.context?.body?.error ||
-        (data as { error?: string } | undefined)?.error ||
-        tr("Something went wrong. Please try again or message us on WhatsApp.", "حدث خطأ ما. من فضلك حاول مرة أخرى أو راسلنا على واتساب.");
-      toast({ title: message, variant: "destructive" });
-      // The slot may have just been taken — drop it from the list so the
-      // student isn't stuck looking at an option that no longer exists.
-      setSlots((prev) => (prev ? prev.filter((s) => s.id !== selectedSlotId) : prev));
-      setSelectedSlotId(null);
+      const reply = (error as { context?: Response } | null)?.context;
+      const code = typeof reply?.json === "function"
+        ? await reply.json().then((b: { error_code?: string }) => b?.error_code).catch(() => undefined)
+        : undefined;
+      if (code === "slot_taken") {
+        toast({
+          title: tr("That time was just taken. Please pick another one.", "تم حجز هذا الموعد للتو. من فضلك اختر موعدًا آخر."),
+          variant: "destructive",
+        });
+        // Only a time that is really gone leaves the list.
+        setSlots((prev) => (prev ? prev.filter((s) => s.id !== selectedSlotId) : prev));
+        setSelectedSlotId(null);
+        return;
+      }
+      toast({
+        title: tr("Something went wrong. Please try again or message us on WhatsApp.", "حدث خطأ ما. من فضلك حاول مرة أخرى أو راسلنا على واتساب."),
+        variant: "destructive",
+      });
       return;
     }
 

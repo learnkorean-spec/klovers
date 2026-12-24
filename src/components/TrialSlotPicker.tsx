@@ -17,6 +17,8 @@ import { Input } from "@/components/ui/input";
 import { convertDateTimeToTimezone } from "@/lib/admin-utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { logEngagementEvent } from "@/lib/leadTracking";
+import { withTimeout } from "@/lib/withTimeout";
+import { toast } from "@/hooks/use-toast";
 import KloverIcon from "@/components/KloverIcon";
 
 /**
@@ -62,6 +64,9 @@ interface TrialSlotPickerProps {
 // Only used when the backend row somehow omits capacity (shouldn't happen in prod).
 const DEFAULT_CAPACITY = 6;
 
+/** Longest wait for the times before the visitor gets a "try again" button. */
+const LOAD_TIMEOUT_MS = 15_000;
+
 /**
  * 27 Sep 2026 (brand guard): this step of the booking flow was English only,
  * on a site whose main script is Arabic. Every string now follows the page
@@ -78,20 +83,27 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
   const [slots, setSlots] = useState<TrialSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [selectedKey, setSelectedKey] = useState<string>("");
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
   const [waitlistDone, setWaitlistDone] = useState(false);
 
   useEffect(() => {
+    let cancelled = false; // a slow answer must not replace a newer one
     setSelectedKey(""); // reset selection when language changes
     const fetchSlots = async () => {
       setLoading(true);
       setError(null);
       try {
-        const { data, error: rpcError } = await supabase.rpc("get_trial_availability" as any, {
-          p_language: classLanguage ?? null,
-        });
+        const { data, error: rpcError } = await withTimeout(
+          Promise.resolve(supabase.rpc("get_trial_availability" as any, {
+            p_language: classLanguage ?? null,
+          })),
+          LOAD_TIMEOUT_MS,
+          "trial times",
+        );
+        if (cancelled) return;
         if (rpcError) throw rpcError;
         const rows = (data || []) as any[];
         const normalised: TrialSlot[] = rows.map((s) => ({
@@ -116,14 +128,18 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
           },
         });
       } catch (err: any) {
+        if (cancelled) return;
         console.error("Failed to fetch trial slots:", err);
         setError("load");
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     fetchSlots();
-  }, [classLanguage]);
+    return () => {
+      cancelled = true;
+    };
+  }, [classLanguage, attempt]);
 
   // RPC already filters full slots server-side; keep defensive client filter too.
   // Re, 22 Dec 2026: the session most people already booked is listed first
@@ -160,8 +176,11 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
     return (
       <div className="text-center py-8 space-y-3">
         <p className="text-sm text-destructive">
-          {tr("Could not load the available times. Please try again.", "تعذّر تحميل المواعيد المتاحة. المحاولة مرة أخرى بعد قليل.", "Gagal memuat jadwal yang tersedia. Coba lagi.")}
+          {tr("Could not load the available times. Please try again.", "تعذّر تحميل المواعيد المتاحة. يمكن المحاولة مرة أخرى.", "Gagal memuat jadwal yang tersedia. Coba lagi.")}
         </p>
+        <Button size="sm" className="me-2" onClick={() => setAttempt((n) => n + 1)}>
+          {tr("Try again", "إعادة المحاولة", "Coba lagi")}
+        </Button>
         <Button variant="outline" size="sm" onClick={onBack}>
           {tr("Go back", "الرجوع", "Kembali")}
         </Button>
@@ -174,19 +193,18 @@ const TrialSlotPicker = ({ onSelect, onBack, classLanguage, submitting = false }
       const trimmed = waitlistEmail.trim().toLowerCase();
       if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return;
       setWaitlistSubmitting(true);
-      // Best effort: a failed waitlist write is logged, and the visitor can
-      // still message on WhatsApp from the booking page.
-      const { error: waitlistError } = await supabase.from("leads").upsert(
-        {
-          email: trimmed,
-          name: trimmed.split("@")[0],
-          source: "trial_waitlist",
-          status: "waitlist",
-          goal: "Trial - notify when slot opens",
-        },
-        { onConflict: "email" }
-      );
-      if (waitlistError) console.error("trial waitlist:", waitlistError.message);
+      // Through submit-lead: visitors may not write to `leads` themselves, so
+      // the old direct write was always refused while the page said "you're on
+      // the list" (24 Dec 2026).
+      const { error: waitlistError } = await supabase.functions.invoke("submit-lead", {
+        body: { email: trimmed, name: trimmed.split("@")[0], source: "trial_waitlist", goal: "Trial - notify when slot opens" },
+      });
+      if (waitlistError) {
+        console.error("trial waitlist:", waitlistError.message);
+        toast({ title: tr("That did not save. Please try again.", "تعذّر الحفظ. يُرجى المحاولة مرة أخرى.", "Gagal menyimpan. Mohon coba lagi."), variant: "destructive" });
+        setWaitlistSubmitting(false);
+        return;
+      }
       setWaitlistSubmitting(false);
       setWaitlistDone(true);
     };

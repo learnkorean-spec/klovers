@@ -132,8 +132,8 @@ export function buildLetter(kind: LetterKind, b: TrialBooking, slot: TrialSlot, 
       `Thank you for booking a trial class. If you would like to go on with ${course}, choose a group or private classes and the days that suit you. You can reserve now and pay later.`,
       `شكرًا على حجز الحصة التجريبية. لمتابعة تعلّم ${course}، يمكن اختيار حصص جماعية أو خاصة والأيام المناسبة. الحجز متاح الآن والدفع لاحقًا.`,
     )}</p>${button(t("Choose my classes", "اختيار الحصص"), `${SITE_URL}${prefix}/enroll/${b.language}`)}${small(t(
-      `Missed the class? You can <a href="${SITE_URL}/learn-${b.language}#trial-booking" style="color: ${BRAND_DARK};">book another free trial</a>.`,
-      `لم يتيسر الحضور؟ يمكن <a href="${SITE_URL}/ar/learn-${b.language}#trial-booking" style="color: ${BRAND_DARK};">حجز حصة تجريبية أخرى</a>.`,
+      `Missed the class? You can <a href="${SITE_URL}/learn-${b.language}#${b.language === "arabic" ? "trial-booking" : "trial"}" style="color: ${BRAND_DARK};">book another free trial</a>.`,
+      `لم يتيسر الحضور؟ يمكن <a href="${SITE_URL}/ar/learn-${b.language}#${b.language === "arabic" ? "trial-booking" : "trial"}" style="color: ${BRAND_DARK};">حجز حصة تجريبية أخرى</a>.`,
     ))}`;
   }
   return { subject, html: brandWrapper(`${hello}${body}${unsubscribeFooter(token, isAr)}`, isAr, "Language Academy") };

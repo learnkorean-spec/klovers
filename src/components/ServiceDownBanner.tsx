@@ -4,7 +4,12 @@ import { WHATSAPP_NUMBER } from "@/lib/siteConfig";
 /**
  * Shown only while Supabase refuses requests (16 Dec 2026: 402, plan quota).
  * It checks on each visit, so it disappears by itself once the service is back.
+ * A good answer is remembered for ten minutes: asking again on every page
+ * opened was the most frequent request on the site (24 Dec 2026).
  */
+const OK_KEY = "klovers_service_ok_at";
+const OK_FOR_MS = 10 * 60_000;
+
 const ServiceDownBanner = () => {
   const [down, setDown] = useState(false);
 
@@ -12,8 +17,14 @@ const ServiceDownBanner = () => {
     const url = import.meta.env.VITE_SUPABASE_URL;
     const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
     if (!url || !key || import.meta.env.MODE === "test") return;
+    try {
+      if (Date.now() - Number(sessionStorage.getItem(OK_KEY) ?? 0) < OK_FOR_MS) return;
+    } catch { /* storage blocked: just ask */ }
     fetch(`${url}/auth/v1/health`, { headers: { apikey: key }, cache: "no-store" })
-      .then((res) => setDown(res.status === 402))
+      .then((res) => {
+        setDown(res.status === 402);
+        try { if (res.ok) sessionStorage.setItem(OK_KEY, String(Date.now())); } catch { /* storage blocked */ }
+      })
       // A refused request may carry no CORS headers, which surfaces as a failed fetch.
       .catch(() => setDown(navigator.onLine));
   }, []);

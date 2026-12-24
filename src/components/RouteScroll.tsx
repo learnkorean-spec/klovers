@@ -7,6 +7,12 @@ import { useLocation, useNavigationType } from "react-router-dom";
  * A followed link now opens at its #section, or at the top. Back and forward
  * keep the browser's own position.
  */
+/**
+ * The trial section is "trial" on the Hungarian and English pages and
+ * "trial-booking" on the Arabic one. Letters already sent use either.
+ */
+const TWIN_ID: Record<string, string> = { trial: "trial-booking", "trial-booking": "trial" };
+
 const RouteScroll = () => {
   const { pathname, hash } = useLocation();
   const type = useNavigationType();
@@ -22,7 +28,7 @@ const RouteScroll = () => {
     let steady = 0;
     // Wait for the section, then follow it until the content above it settles.
     const timer = window.setInterval(() => {
-      const el = document.getElementById(id);
+      const el = document.getElementById(id) ?? document.getElementById(TWIN_ID[id] ?? "");
       if (el) {
         const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
         steady = top === last ? steady + 1 : 0;

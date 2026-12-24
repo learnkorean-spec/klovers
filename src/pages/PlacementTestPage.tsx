@@ -541,7 +541,7 @@ const PlacementTestPage = () => {
     // this the placement test — a major top-of-funnel entry point — would
     // never carry a utm_source at all.
     const attribution = getAttribution();
-    await supabase.from("leads").insert({
+    const { error } = await supabase.from("leads").insert({
       name: leadName.trim(),
       email: leadEmail.trim(),
       level: result?.levelKey ?? "",
@@ -554,6 +554,11 @@ const PlacementTestPage = () => {
       gclid: attribution.gclid || null,
     });
     setLeadSaving(false);
+    if (error) {
+      console.error("[placement] lead:", error.message);
+      toast({ title: isAr ? "تعذّر الحفظ. يُرجى المحاولة مرة أخرى." : isId ? "Gagal menyimpan. Mohon coba lagi." : "We could not save that. Please try again.", variant: "destructive" });
+      return;
+    }
     setLeadSaved(true);
   };
 
