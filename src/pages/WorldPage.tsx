@@ -20,6 +20,8 @@ import { ControlsCard, DiscoveryToast, FoundToast, HelpButton, LettersChip, Obje
 import { cheer } from "@/game/systems/reactions";
 import { GATHER_SPOT, gatheringReady, mayBegin, turnSpot } from "@/game/config/gathering";
 import RushCard from "@/game/ui/RushCard";
+import WordAlbum from "@/game/ui/WordAlbum";
+import { albumCount, albumWords, ALBUM_UI } from "@/game/config/album";
 import GatheringCard from "@/game/ui/GatheringCard";
 import { MISSIONS, missionTarget, type MissionId } from "@/game/config/missions";
 import GardenReview from "@/game/ui/GardenReview";
@@ -355,6 +357,8 @@ const WorldPage = () => {
   const toGather = gathering && !saved.gathered && !activeMission;
   const [gatherOpen, setGatherOpen] = useState(false);
   const [rushOpen, setRushOpen] = useState(false);
+  const [albumOpen, setAlbumOpen] = useState(false);
+  const album = useMemo(() => albumWords(lang), [lang]);
   const rushed = useCallback((score: number) => {
     if (score > savedRef.current.rushBest) patch({ rushBest: score });
   }, [patch]);
@@ -711,7 +715,7 @@ const WorldPage = () => {
         setMapOpen((v) => !v);
         return;
       }
-      if (mapOpen || missionsOpen || gatherOpen || rushOpen) return;
+      if (mapOpen || missionsOpen || gatherOpen || rushOpen || albumOpen) return;
       if (e.code === "KeyE" || e.code === "Enter" || e.code === "NumpadEnter") {
         if (sequence) api.current?.skip();
         else interact();
@@ -719,7 +723,7 @@ const WorldPage = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [interact, sequence, card, mapOpen, missionsOpen, gatherOpen, rushOpen]);
+  }, [interact, sequence, card, mapOpen, missionsOpen, gatherOpen, rushOpen, albumOpen]);
 
   useEffect(() => {
     const onLock = () => setLocked(!!document.pointerLockElement);
@@ -748,7 +752,7 @@ const WorldPage = () => {
 
   // Onboarding: welcome once, then the controls taught one at a time.
   const welcoming = ready && !saved.welcomed && !sequence;
-  pausedRef.current = card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen;
+  pausedRef.current = card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen || albumOpen;
 
   // Everyone is waiting by the egg: it begins when the learner walks up to them.
   useEffect(() => {
@@ -885,7 +889,7 @@ const WorldPage = () => {
                 onSpeech={setSpeechKey}
                 onSequence={setSequence}
                 gathering={gathering}
-                paused={card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen}
+                paused={card !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen || albumOpen}
                 objective={objective}
                 progress={progress}
                 onDiscover={discover}
@@ -1017,6 +1021,20 @@ const WorldPage = () => {
                       {/* The letters share the Missions row: on a landscape phone a row of its own ran across the street's first exhibit board. */}
                       <div className="flex flex-wrap items-center gap-2">
                         <MissionsButton lang={lang} onClick={() => setMissionsOpen(true)} />
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.currentTarget.blur();
+                            if (document.pointerLockElement) document.exitPointerLock();
+                            setAlbumOpen(true);
+                          }}
+                          className="pointer-events-auto flex min-h-9 items-center gap-2 rounded-full border-2 border-klovers-yellow bg-charcoal/85 px-3 text-xs font-bold text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-klovers-yellow"
+                        >
+                          {ALBUM_UI[lang].button}
+                          <span dir="ltr" className="text-ivory/70">
+                            {albumCount(saved.words, album)}/{album.length}
+                          </span>
+                        </button>
                         {currentRoom === "hangul-village" && <LettersChip lang={lang} letters={VILLAGE_LETTERS} found={saved.letters} />}
                         {!showControls && !(isTouch && saved.tutorialDone) && <HelpButton lang={lang} onClick={() => setHelpOpen(true)} />}
                       </div>
@@ -1063,7 +1081,7 @@ const WorldPage = () => {
             {/* The walking map: a round radar that turns with the view. On a
                 phone it sits under the top-right controls (the joystick owns
                 the bottom-left); on a computer, bottom-left. */}
-            {ready && !welcoming && !card && !missionsOpen && !mapOpen && !sequence && (
+            {ready && !welcoming && !card && !missionsOpen && !mapOpen && !albumOpen && !sequence && (
               <div
                 // Phone: bottom right, above the round button (the joystick owns
                 // the bottom left, the HUD the top). Computer: bottom left.
@@ -1116,6 +1134,7 @@ const WorldPage = () => {
                 }}
               />
             )}
+            {albumOpen && <WordAlbum lang={lang} met={saved.words} onClose={() => setAlbumOpen(false)} />}
             {rushOpen && <RushCard lang={lang} best={saved.rushBest} onScore={rushed} onRight={() => currentRoom === "vocabulary-market" && api.current?.celebrate()} onClose={() => setRushOpen(false)} />}
             {gatherOpen && (
               <GatheringCard
