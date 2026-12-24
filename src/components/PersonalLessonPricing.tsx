@@ -97,7 +97,7 @@ const PersonalLessonPricing = ({
   const [classType, setClassType] = useState<ClassType>("private");
   const CLASS_TYPES: { key: ClassType; en: string; ar: string }[] = [
     { key: "private", en: "Private (1:1)", ar: "خاص (فردي)" },
-    { key: "group", en: "Group", ar: "جروب" },
+    { key: "group", en: "Group", ar: "مجموعة" },
   ];
   return (
     <section className="py-20 border-b scroll-mt-24" style={background ? { backgroundColor: background } : undefined} id={id}>
@@ -169,7 +169,7 @@ const PersonalLessonPricing = ({
           {classType === "group"
             ? tr(
                 "Group classes are shared with other learners at your level. Days and times are set with you on the free call.",
-                "حصص الجروب مع متعلمين آخرين في مستواك. الأيام والمواعيد نحددها معك في المكالمة المجانية.",
+                "حصص المجموعة مع متعلمين آخرين في مستواك. الأيام والمواعيد نحددها معك في المكالمة المجانية.",
               )
             : tr(
                 "Private lessons are one-to-one. You choose the days and times with your teacher.",

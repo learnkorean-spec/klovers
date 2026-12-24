@@ -213,7 +213,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
               {!level && levelLabel(course, s, tr) && (
                 <p className="mb-1 text-xs font-semibold text-foreground/80">{levelLabel(course, s, tr)}</p>
               )}
-              <p className="font-semibold">{isAr ? DAYS_AR[s.day_of_week] : DAYS_EN[s.day_of_week]}, {w.cairo}</p>
+              <p className="font-semibold">{isAr ? DAYS_AR[s.day_of_week] : DAYS_EN[s.day_of_week]}{isAr ? "،" : ","} {w.cairo}</p>
               <p className="text-xs text-foreground/60">{tr("Cairo time", "بتوقيت القاهرة")} · {s.duration_min} {tr("minutes", "دقيقة")}</p>
               {w.differs && <p className="mt-1 text-sm" dir="ltr">{tr("Your time: ", "بتوقيتك: ")}{w.mine}</p>}
               <div className="mt-3">
@@ -278,7 +278,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
               <DialogHeader>
                 <DialogTitle>{tr("Save your seat", "احجز مقعدك")}</DialogTitle>
                 <DialogDescription>
-                  {chosen && `${isAr ? DAYS_AR[chosen.day_of_week] : DAYS_EN[chosen.day_of_week]}, ${when(chosen).cairo} ${tr("Cairo time", "بتوقيت القاهرة")}. ${tr("Free to reserve. You pay only when the group is ready.", "الحجز مجاني. تدفع فقط عند اكتمال المجموعة.")}`}
+                  {chosen && `${isAr ? DAYS_AR[chosen.day_of_week] : DAYS_EN[chosen.day_of_week]}${isAr ? "،" : ","} ${when(chosen).cairo} ${tr("Cairo time", "بتوقيت القاهرة")}. ${tr("Free to reserve. You pay only when the group is ready.", "الحجز مجاني. تدفع فقط عند اكتمال المجموعة.")}`}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-3">

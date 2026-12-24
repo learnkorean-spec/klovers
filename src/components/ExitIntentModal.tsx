@@ -159,12 +159,12 @@ const ExitIntentModal = () => {
           <div className="text-center py-4">
             <div className="text-5xl mb-4">🎉</div>
             <h3 className="text-xl font-black text-foreground mb-2">
-              {isAr ? "وصلك! راجع بريدك 📩" : "On its way! Check your inbox 📩"}
+              {isAr ? "ورقة الهانغول جاهزة" : "Your Hangul sheet is ready"}
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {isAr
-                ? "هنبعتلك ورقة هانغول + ١٠٪ خصم على أول حصة مدفوعة."
-                : "We'll send you the Hangul sheet + 10% off your first paid class."}
+                ? "يمكن فتحها الآن من الزر أدناه."
+                : "Open it now with the button below."}
             </p>
             <Button asChild className="w-full gap-2 mb-3" onClick={() => setShow(false)}>
               <Link to="/hangul-starter">
@@ -184,17 +184,17 @@ const ExitIntentModal = () => {
               </div>
               <div>
                 <p className="text-xs font-bold text-primary uppercase tracking-widest mb-0.5">
-                  {isAr ? "قبل ما تمشي" : "Before you go"}
+                  {isAr ? "قبل المغادرة" : "Before you go"}
                 </p>
                 <h3 className="text-lg font-black text-foreground leading-tight">
-                  {isAr ? "خد ورقة هانغول مجانًا" : "Free Hangul Starter Sheet"}
+                  {isAr ? "ورقة هانغول مجانية" : "Free Hangul Starter Sheet"}
                 </h3>
               </div>
             </div>
 
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {isAr
-                ? "الحروف الكورية كاملة في ورقة واحدة، مع طريقة اللفظ الصح. بلاش بطاقة، بلاش التزامات."
+                ? "الحروف الكورية كاملة في ورقة واحدة، مع طريقة النطق الصحيحة. بلا بطاقة وبلا التزام."
                 : "The full Korean alphabet on one sheet, with pronunciation for each letter. No card, no commitment."}
             </p>
 
@@ -210,12 +210,12 @@ const ExitIntentModal = () => {
               {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
               <Button type="submit" size="lg" className="w-full gap-2 font-bold">
                 <Gift className="h-4 w-4" />
-                {isAr ? "أرسلوا لي الورقة" : "Send Me the Sheet"}
+                {isAr ? "الحصول على الورقة" : "Get the sheet"}
               </Button>
             </form>
 
             <p className="text-xs text-muted-foreground text-center mt-3">
-              {isAr ? "بريدك آمن معنا. لا سبام أبدًا." : "Your email is safe. No spam, ever."}
+              {isAr ? "البريد الإلكتروني محفوظ لدينا، بلا رسائل مزعجة." : "Your email is safe. No spam, ever."}
             </p>
           </>
         )}

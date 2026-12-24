@@ -1206,7 +1206,7 @@ const EnrollNowPage = () => {
                 />
                 <p className="text-xs text-muted-foreground">
                   {isAr
-                    ? "عشان نقدر نتواصل معاكِ لو احتجنا، حتى لو البريد الإلكتروني ما وصلش."
+                    ? "للتواصل عند الحاجة، حتى إن لم يصل البريد الإلكتروني."
                     : isId
                     ? "Supaya kami bisa menghubungi kamu bila diperlukan, meskipun email tidak sampai."
                     : de("So we can reach you if needed, even if an email doesn't arrive.")}

@@ -12,10 +12,17 @@ const COPY = {
   },
   ar: {
     title: "حمّل تطبيق كلوفرز",
-    free: "مجاني، ومن غير متجر تطبيقات.",
-    inApp: "افتح kloversegy.com الأول في Safari (آيفون) أو Chrome (أندرويد). المتصفح اللي جوه التطبيق ده مش بيقدر يثبّت تطبيقات.",
-    ios: ["افتح الصفحة دي في Safari.", "دوس على زر المشاركة (Share).", "اختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) وبعدين «إضافة»."],
-    other: ["افتح الصفحة دي في Chrome.", "دوس على قائمة ⋮.", "اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."],
+    free: "مجاني، ولا يحتاج إلى متجر تطبيقات.",
+    inApp: "افتح kloversegy.com أولًا في Safari (آيفون) أو Chrome (أندرويد). المتصفح داخل هذا التطبيق لا يستطيع تثبيت التطبيقات.",
+    ios: ["افتح هذه الصفحة في Safari.", "اضغط على زر المشاركة (Share).", "اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم «إضافة»."],
+    other: ["افتح هذه الصفحة في Chrome.", "اضغط على قائمة ⋮.", "اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."],
+  },
+  de: {
+    title: "Klovers-App installieren",
+    free: "Kostenlos. Kein App Store nötig.",
+    inApp: "Öffne kloversegy.com zuerst in Safari (iPhone) oder Chrome (Android). Der Browser in dieser App kann keine Apps installieren.",
+    ios: ["Öffne diese Seite in Safari.", "Tippe auf „Teilen“.", "Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“."],
+    other: ["Öffne diese Seite in Chrome.", "Tippe auf das Menü ⋮.", "Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“."],
   },
   id: {
     title: "Pasang aplikasi Klovers",
@@ -28,7 +35,7 @@ const COPY = {
 
 export default function InstallSteps({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { language } = useLanguage();
-  const lang = language === "ar" || language === "id" ? language : "en";
+  const lang = language === "ar" || language === "id" || language === "de" ? language : "en";
   const c = COPY[lang];
 
   return (

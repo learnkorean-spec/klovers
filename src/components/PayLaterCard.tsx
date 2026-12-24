@@ -42,11 +42,11 @@ export default function PayLaterCard(
               {isGroup
                 ? say(
                   "Not paying now? Keep your seat: when your group has 3 students we send the group link and payment details on Telegram.",
-                  "لن تدفع الآن؟ احتفظ بمقعدك، وعندما يصبح في مجموعتك 3 طلاب يصلك رابط الجروب وتفاصيل الدفع على تيليجرام.",
+                  "لن تدفع الآن؟ احتفظ بمقعدك، وعندما يصبح في مجموعتك 3 طلاب يصلك رابط المجموعة وتفاصيل الدفع على تيليجرام.",
                 )
                 : say(
                   "Not paying now? Keep your booking: your package and class days are sent to your Telegram group.",
-                  "لن تدفع الآن؟ احتفظ بحجزك، وستصلك الباقة والمواعيد في جروب تيليجرام.",
+                  "لن تدفع الآن؟ احتفظ بحجزك، وستصلك الباقة والمواعيد في مجموعة تيليجرام.",
                 )}
             </p>
             <Button variant="outline" className="w-full min-h-11" onClick={payLater} disabled={busy}>
@@ -69,7 +69,7 @@ export default function PayLaterCard(
             </p>
             {result.invite_link && (
               <Button asChild className="w-full min-h-11">
-                <a href={result.invite_link} target="_blank" rel="noopener noreferrer">{say("Join your group", "ادخل الجروب")}</a>
+                <a href={result.invite_link} target="_blank" rel="noopener noreferrer">{say("Join your group", "دخول المجموعة")}</a>
               </Button>
             )}
           </>
@@ -80,7 +80,7 @@ export default function PayLaterCard(
           </p>
         )}
         {result?.status === "no_group" && (
-          <p className="text-sm">{say("Your booking is saved. We will send your group link on Telegram soon.", "حجزك محفوظ، وسنرسل لك رابط الجروب على تيليجرام قريباً.")}</p>
+          <p className="text-sm">{say("Your booking is saved. We will send your group link on Telegram soon.", "حجزك محفوظ، وسنرسل لك رابط المجموعة على تيليجرام قريباً.")}</p>
         )}
         {failed && <p className="text-sm text-destructive">{say("Something went wrong. Try again.", "حدثت مشكلة، حاول مرة أخرى.")}</p>}
         {result && (

@@ -301,7 +301,7 @@ const CourseEnrollPage = () => {
                       "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو إنستا باي داخل مصر).")
                     : tr(
                       "Pay now or later. Your booking details go to your private Telegram group, and after payment you get your class link and dashboard. Each extra weekly day is charged as another package.",
-                      "ادفع الآن أو لاحقاً. تصلك تفاصيل الحجز في جروب تيليجرام الخاص بك، وبعد الدفع يصلك رابط الحصة ولوحتك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")}
+                      "ادفع الآن أو لاحقاً. تصلك تفاصيل الحجز في مجموعة تيليجرام الخاصة بك، وبعد الدفع يصلك رابط الحصة ولوحتك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")}
                 </p>
               </CardContent>
             </Card>
