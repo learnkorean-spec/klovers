@@ -541,6 +541,7 @@ export const WORLD_COPY = {
       waiting: "Finish this chapter: one of Cluby's memories is waiting here.",
       returned: "A memory has returned",
     },
+    sound: { on: "Turn sound on", off: "Turn sound off" },
     missionUi: {
       button: "Missions",
       title: "Missions",
@@ -1140,6 +1141,7 @@ export const WORLD_COPY = {
       waiting: "أكمل هذا الفصل: إحدى ذكريات كلوبي تنتظر هنا.",
       returned: "عادت ذكرى",
     },
+    sound: { on: "تشغيل الصوت", off: "إيقاف الصوت" },
     missionUi: {
       button: "المهام",
       title: "المهام",

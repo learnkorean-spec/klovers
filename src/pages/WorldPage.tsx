@@ -21,6 +21,7 @@ import { cheer } from "@/game/systems/reactions";
 import { GATHER_SPOT, gatheringReady, mayBegin, turnSpot } from "@/game/config/gathering";
 import RushCard from "@/game/ui/RushCard";
 import WordAlbum from "@/game/ui/WordAlbum";
+import { useSoundscape } from "@/game/systems/useSoundscape";
 import { albumCount, albumWords, ALBUM_UI } from "@/game/config/album";
 import GatheringCard from "@/game/ui/GatheringCard";
 import { MISSIONS, missionTarget, type MissionId } from "@/game/config/missions";
@@ -326,6 +327,22 @@ const WorldPage = () => {
     const t = window.setTimeout(() => setNotes((q) => q.slice(1)), 2600);
     return () => window.clearTimeout(t);
   }, [found, card]);
+
+  /* ── Sound ── */
+  const feet = useCallback(() => api.current?.pose() ?? null, []);
+  const { on: soundOn, toggle: toggleSound, reward } = useSoundscape(currentRoom, feet);
+  // A new word rings once; a finished mission or chapter rings fuller.
+  const wordCount = useRef(saved.words.length + saved.letters.length);
+  useEffect(() => {
+    const n = saved.words.length + saved.letters.length;
+    if (n > wordCount.current) reward("word");
+    wordCount.current = n;
+  }, [saved.words.length, saved.letters.length, reward]);
+  const doneCount = useRef(saved.missionsDone.length);
+  useEffect(() => {
+    if (saved.missionsDone.length > doneCount.current) reward("done");
+    doneCount.current = saved.missionsDone.length;
+  }, [saved.missionsDone.length, reward]);
 
   /* ── Missions and the map ── */
   const [missionsOpen, setMissionsOpen] = useState(false);
@@ -1034,6 +1051,19 @@ const WorldPage = () => {
                           <span dir="ltr" className="text-ivory/70">
                             {albumCount(saved.words, album)}/{album.length}
                           </span>
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={soundOn}
+                          aria-label={soundOn ? copy.sound.off : copy.sound.on}
+                          title={soundOn ? copy.sound.off : copy.sound.on}
+                          onClick={(e) => {
+                            e.currentTarget.blur();
+                            toggleSound();
+                          }}
+                          className="pointer-events-auto grid min-h-9 min-w-9 place-items-center rounded-full border-2 border-klovers-yellow bg-charcoal/85 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-klovers-yellow"
+                        >
+                          <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
                         </button>
                         {currentRoom === "hangul-village" && <LettersChip lang={lang} letters={VILLAGE_LETTERS} found={saved.letters} />}
                         {!showControls && !(isTouch && saved.tutorialDone) && <HelpButton lang={lang} onClick={() => setHelpOpen(true)} />}
