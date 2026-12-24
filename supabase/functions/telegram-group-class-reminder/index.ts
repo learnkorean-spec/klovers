@@ -32,6 +32,7 @@
 // "hasn't been reminded yet" filter in telegram_group_class_reminder_candidates
 // still works per student on partial failures/re-runs).
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { getMemberStatus, privateChatsOutsideGroup } from "../_shared/classReminder.ts";
 
 // A client built without a generated Database type. `ReturnType<typeof
 // createClient>` resolves every table and RPC to `never` under current
@@ -186,6 +187,14 @@ Deno.serve(async (req) => {
         .insert(group.map((r) => ({ session_id: r.session_id, user_id: r.user_id })));
       if (insErr) console.error("failed to log telegram_group_reminder_log", first.session_id, insErr);
       else sent += group.length;
+    }
+    if (first.chat_id < 0) {
+      const { data: links, error: linkErr } = await supabase.from("telegram_links")
+        .select("chat_id, tg_user_id").in("user_id", group.map((r) => r.user_id));
+      if (linkErr) console.error("telegram_links read failed", linkErr);
+      const outside = await privateChatsOutsideGroup(first.chat_id, links ?? [],
+        (c, u) => getMemberStatus(cfg.bot_token, c, u));
+      for (const chat of outside) await sendGroupReminder(cfg.bot_token, chat, first.meeting_url, whenLabel, lang);
     }
   }
 

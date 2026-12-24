@@ -19,6 +19,7 @@
 // (profiles.language, via telegram_student_locale) -- Namy (Malaysia) reads
 // English, everyone else Arabic.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { getMemberStatus, groupReminders, joinNames, privateChatsOutsideGroup } from "../_shared/classReminder.ts";
 
 // A client built without a generated Database type. `ReturnType<typeof
 // createClient>` resolves every table and RPC to `never` under current
@@ -159,18 +160,30 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Students taught together share one Telegram group: one message for the class,
+  // with every name in it, not one message each.
   let sent = 0;
-  for (const row of rows) {
+  for (const mates of groupReminders(rows)) {
+    const row = mates[0];
     const loc = locale.get(row.teacher_student_id) ?? { country: null, language: "ar" };
     const whenLabel = timeLabel(row.session_date, row.start_time, row.timezone, loc.country, loc.language);
-    const ok = await sendReminder(cfg.bot_token, row.chat_id, row.full_name, row.meeting_url, whenLabel, loc.language);
+    const ok = await sendReminder(cfg.bot_token, row.chat_id, joinNames(mates.map((m) => m.full_name), loc.language), row.meeting_url, whenLabel, loc.language);
     if (ok) {
       const { error: updErr } = await supabase
         .from("student_class_sessions")
         .update({ telegram_reminder_sent_at: new Date().toISOString() })
-        .eq("id", row.session_id);
+        .in("id", mates.map((m) => m.session_id));
       if (updErr) console.error("failed to mark telegram_reminder_sent_at", row.session_id, updErr);
       else sent++;
+
+      if (row.chat_id < 0) {
+        const { data: links, error: linkErr } = await supabase.from("telegram_links")
+          .select("chat_id, tg_user_id").in("teacher_student_id", mates.map((m) => m.teacher_student_id));
+        if (linkErr) console.error("telegram_links read failed", linkErr);
+        const outside = await privateChatsOutsideGroup(row.chat_id, links ?? [],
+          (c, u) => getMemberStatus(cfg.bot_token, c, u));
+        for (const chat of outside) await sendReminder(cfg.bot_token, chat, "", row.meeting_url, whenLabel, loc.language);
+      }
     }
   }
 

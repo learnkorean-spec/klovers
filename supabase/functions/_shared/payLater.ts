@@ -286,7 +286,7 @@ async function ensureGroup(
   const title: string | null = assigned.group ?? null;
   let id: number | null = null;
   if (assigned.status === "has_group") {
-    id = linkChat < 0 ? linkChat : null;
+    id = Number(assigned.chat_id) < 0 ? Number(assigned.chat_id) : linkChat < 0 ? linkChat : null;
   } else if (title) {
     const { data: chats } = await supabase.from("telegram_chats")
       .select("chat_id").eq("title", title).lt("chat_id", 0).limit(1);

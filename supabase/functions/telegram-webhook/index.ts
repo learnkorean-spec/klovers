@@ -587,6 +587,8 @@ Deno.serve(async (req) => {
         .update({ chat_id: migratedTo, updated_at: new Date().toISOString() }).eq("chat_id", chatId);
       await supabase.from("trial_telegram")
         .update({ invite_chat_id: migratedTo, updated_at: new Date().toISOString() }).eq("invite_chat_id", chatId);
+      await supabase.from("teacher_students")
+        .update({ telegram_group_chat_id: migratedTo }).eq("telegram_group_chat_id", chatId);
       // The class time it belongs to moves with it, or the group would be orphaned.
       const { data: before } = await supabase.from("telegram_chats")
         .select("pkg_group_id, hu_slot_id").eq("chat_id", chatId).maybeSingle();
@@ -767,6 +769,20 @@ Deno.serve(async (req) => {
           studentName = data?.full_name ?? "";
         }
 
+        // A private class: the group is saved beside her own chat with the bot,
+        // never over it. Reminders go to the group, questions stay private.
+        if (link.teacher_student_id) {
+          await refreshChat(supabase, cfg.bot_token, chatId);
+          const { error } = await supabase.from("teacher_students")
+            .update({ telegram_group_chat_id: chatId }).eq("id", link.teacher_student_id);
+          if (error) throw error;
+          await sendMessage(cfg.bot_token, chatId,
+            `تم ربط جروب "${msg.chat.title ?? "الجروب"}" بحصص ${studentName || "الطالب"} في Klovers بنجاح ✅\nسيصل هنا التذكير ورابط الحصة.`);
+          await sendMessage(cfg.bot_token, cfg.admin_chat_id,
+            `🔗 جروب "${msg.chat.title ?? ""}" اتربط بحصص ${studentName || "طالب"}`);
+          return new Response("ok");
+        }
+
         const alreadySameChat = link.chat_id === chatId;
         const { error } = await supabase.from("telegram_links").update({
           chat_id: chatId,
@@ -900,7 +916,7 @@ We'll send your trial class link here before it starts, and you can write to us 
         const handle = from?.username ? ` (@${from.username})` : "";
         await sendMessage(cfg.bot_token, cfg.admin_chat_id,
           `🔗 ${studentName || "طالب"} ربط تيليجرام${handle}` +
-          (link.chat_id && link.chat_id !== chatId ? "\n⚠️ اللينك كان مرتبطاً بحساب تيليجرام آخر، وتم نقله إلى الحساب الجديد." : ""));
+          (link.chat_id > 0 && link.chat_id !== chatId ? "\n⚠️ اللينك كان مرتبطاً بحساب تيليجرام آخر، وتم نقله إلى الحساب الجديد." : ""));
       }
       if (link.teacher_student_id) {
         await askForEmailIfNoAccount(supabase, cfg.bot_token, sendMessage, chatId, link.teacher_student_id);

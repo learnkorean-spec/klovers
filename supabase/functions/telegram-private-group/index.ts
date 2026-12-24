@@ -14,8 +14,8 @@
 //
 // No table of its own: a group is "assigned" once its title is the student's
 // title, which is also what stops a second payment taking a second group.
-// A student who already has a group chat linked (telegram_links.chat_id < 0)
-// is left alone.
+// A student whose class already has a group (teacher_students.telegram_group_chat_id,
+// or an old group link in telegram_links.chat_id) is left alone.
 //
 //   { action: "assign", teacher_student_id, auto?: boolean }
 //        auto = called by the payment flow: never re-sends a link to a student
@@ -134,14 +134,20 @@ Deno.serve(async (req) => {
   if (!UUID.test(studentId)) return json({ error: "teacher_student_id is required" }, 400);
 
   const { data: student } = await supabase.from("teacher_students")
-    .select("id, full_name, subject, status, meeting_url").eq("id", studentId).maybeSingle();
+    .select("id, full_name, subject, status, meeting_url, telegram_group_chat_id").eq("id", studentId).maybeSingle();
   if (!student) return json({ error: "Student not found" }, 404);
 
   const { data: links } = await supabase.from("telegram_links")
     .select("chat_id").eq("teacher_student_id", studentId);
   const chats = (links ?? []).map((l: { chat_id: number | null }) => l.chat_id).filter((c: number | null) => c != null) as number[];
-  if (chats.some((c) => Number(c) < 0)) {
-    return json({ status: "has_group", detail: "Her Telegram is already linked to a group chat." });
+  const title = `${student.full_name.trim()} ${SUBJECT_EN[student.subject] ?? ""}`.trim().slice(0, 120);
+  const { data: mine } = await supabase.from("telegram_chats")
+    .select("chat_id, title").eq("title", title).lt("chat_id", 0).limit(1);
+
+  // Her class has a group that this function did not name after her.
+  const groupChat = student.telegram_group_chat_id ?? chats.find((c) => Number(c) < 0) ?? null;
+  if (groupChat !== null && Number(groupChat) !== Number(mine?.[0]?.chat_id)) {
+    return json({ status: "has_group", chat_id: Number(groupChat), detail: "Her class already has a Telegram group." });
   }
   // Taught together with another student (same Meet link, e.g. two sisters):
   // they already have one group, so the automatic step never opens a second.
@@ -153,12 +159,8 @@ Deno.serve(async (req) => {
   }
   const privateChat = chats.find((c) => Number(c) > 0) ?? null;
 
-  const title = `${student.full_name.trim()} ${SUBJECT_EN[student.subject] ?? ""}`.trim().slice(0, 120);
-
   // Already given a group (title matches)? Paid-and-edited again must not
   // take a second one, or message her twice.
-  const { data: mine } = await supabase.from("telegram_chats")
-    .select("chat_id, title").eq("title", title).lt("chat_id", 0).limit(1);
   let chatId: number | null = mine?.[0] ? Number(mine[0].chat_id) : null;
   let reused = chatId !== null;
   if (reused && body.auto) return json({ status: "already", group: title });
@@ -180,6 +182,11 @@ Deno.serve(async (req) => {
       return json({ status: "no_free_group" }, 409);
     }
   }
+
+  // Class reminders go to this group from now on.
+  const { error: groupError } = await supabase.from("teacher_students")
+    .update({ telegram_group_chat_id: chatId }).eq("id", studentId);
+  if (groupError) console.error("telegram_group_chat_id not saved", groupError);
 
   const link = await tg<{ invite_link: string }>(cfg.bot_token, "createChatInviteLink", {
     chat_id: chatId,
