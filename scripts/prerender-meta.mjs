@@ -1217,6 +1217,20 @@ async function fetchPublishedPosts() {
   return live;
 }
 
+/** A slow database gets five tries over about two and a half minutes. */
+async function fetchPublishedPostsWithRetry() {
+  const waits = [5, 15, 45, 90];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetchPublishedPosts();
+    } catch (err) {
+      if (attempt >= waits.length || !SUPABASE_URL || !SUPABASE_ANON_KEY) throw err;
+      console.error(`Blog posts not read (${err.message}); trying again in ${waits[attempt]}s.`);
+      await new Promise((r) => setTimeout(r, waits[attempt] * 1000));
+    }
+  }
+}
+
 /** Turn a post row into a route entry. */
 const postToRoute = (p) => ({
   path: `/blog/${p.slug}`,
@@ -1240,7 +1254,7 @@ let blogRoutes;
 let usedCache = false;
 
 try {
-  const posts = await fetchPublishedPosts();
+  const posts = await fetchPublishedPostsWithRetry();
   blogRoutes = posts.map(postToRoute);
   writeFileSync(
     CACHE_FILE,
@@ -1252,6 +1266,17 @@ try {
   console.error("\n" + "!".repeat(72));
   console.error("!! PRERENDER WARNING: could not read blog posts from Supabase.");
   console.error(`!! Reason: ${err.message}`);
+
+  // On a production build the old cache is worse than no deploy: any article
+  // missing from it answers 404 (24 Dec 2026: 214 of 415 articles did, after a
+  // build ran during a database slowdown). Fail, so the last good deployment
+  // stays live.
+  if (process.env.VERCEL_ENV === "production") {
+    console.error("!! Production build: not using the old cache. Failing the build.");
+    console.error("!! The current deployment stays live. Redeploy once Supabase answers.");
+    console.error("!".repeat(72) + "\n");
+    process.exit(1);
+  }
 
   if (existsSync(CACHE_FILE)) {
     const cache = JSON.parse(readFileSync(CACHE_FILE, "utf-8"));

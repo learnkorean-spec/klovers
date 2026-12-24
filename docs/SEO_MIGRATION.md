@@ -47,7 +47,10 @@ environment variables. The anon key is a publishable key; it was previously
 hardcoded in `api/sitemap.xml.js` and has been moved to the environment there
 too.
 
-**Failure behaviour.** If the query fails the script falls back to
+**Failure behaviour.** The query is tried five times over about two and a half
+minutes. On a Vercel production build a final failure stops the build, so the
+last good deployment stays live (24 Dec 2026: a build that used the old cache
+left 214 of 415 articles answering 404). Everywhere else the script falls back to
 `scripts/prerender-routes.cache.json` and prints a loud multi-line warning. If
 there is no cache either it exits non-zero and fails the build. Emitting only
 the 19 marketing routes would silently de-list every blog post; a failed build
