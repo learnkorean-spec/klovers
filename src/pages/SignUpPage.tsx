@@ -24,7 +24,7 @@ import { countryFromTimezone } from "@/lib/stripePrices";
 import { trustCopy } from "@/lib/trustFigures";
 import KloverIcon from "@/components/KloverIcon";
 import { withTimeout, isServiceOutage } from "@/lib/withTimeout";
-import { LEARNING_LANGUAGES, homeFor } from "@/lib/learning";
+import { LEARNING_LANGUAGES } from "@/lib/learning";
 
 /** Icons for the three benefit pills, in the order of the pill labels. */
 const PILL_ICONS = ["growth-chart", "game-crown", "books-stack"] as const;
@@ -86,8 +86,9 @@ const SignUpPage = () => {
       toast({ title: isAr ? "اختر اللغة التي تريد أن تتعلمها" : isId ? "Pilih bahasa yang ingin kamu pelajari" : de("Choose the language you want to learn"), variant: "destructive" });
       return;
     }
-    // An explicit ?redirect wins (she scanned a recording); otherwise the chosen language's home.
-    const landing = safeRedirect(redirectTo) ?? homeFor(learning);
+    // An explicit ?redirect wins (she scanned a recording); otherwise /dashboard,
+    // which asks how she wants to start and then opens the chosen language's home.
+    const landing = safeRedirect(redirectTo) ?? "/dashboard";
     setLoading(true);
 
     // Treat "not_sure" as no level — we'll prompt again on the trial booking page.

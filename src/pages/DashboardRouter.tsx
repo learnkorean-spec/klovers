@@ -1,15 +1,16 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { MyCourse } from "@/lib/courseClasses";
 import { COURSE_LANGUAGES } from "@/lib/courses";
-import { homeFor } from "@/lib/learning";
+import { homeFor, type LearningLanguage } from "@/lib/learning";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
 import LevelConfirmBanner from "@/components/LevelConfirmBanner";
 import { withTimeout } from "@/lib/withTimeout";
 
 const StudentDashboard = lazy(() => import("./StudentDashboard"));
+const FirstVisit = lazy(() => import("@/components/FirstVisit"));
 const MyLessonsPage = lazy(() => import("./MyLessonsPage"));
 
 /**
@@ -39,6 +40,10 @@ const MyLessonsPage = lazy(() => import("./MyLessonsPage"));
  * studies Korean and which other language she has a booking, a group seat or a
  * roster row in. With both, she lands on Korean with a link to the other;
  * ?course= opens either one.
+ *
+ * 24 Dec 2026 (Re): the first sign-in asks which course she is interested in
+ * and how she wants to start (FirstVisit). Only someone with no course at all,
+ * and once: the answer is user_metadata.course_intent.
  */
 const DashboardRouter = () => {
   const [params] = useSearchParams();
@@ -50,6 +55,10 @@ const DashboardRouter = () => {
 
   // Where a new account that chose another language belongs.
   const [elsewhere, setElsewhere] = useState<string | null>(null);
+
+  const [ask, setAsk] = useState<{ learning: LearningLanguage | null } | null>(null);
+  const [round, setRound] = useState(0);
+  const answered = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,6 +83,16 @@ const DashboardRouter = () => {
         if (own.data?.other) {
           if (!cancelled) { setMine(own.data); setTrack("korean"); }
           return;
+        }
+
+        if (!own.error && own.data && !own.data.korean && !answered.current && !session.user.user_metadata?.course_intent) {
+          // The cached session may be older than an answer given on another device.
+          const fresh = await withTimeout(supabase.auth.getUser(), 8000, "user").catch(() => null);
+          const meta = fresh?.data?.user?.user_metadata;
+          if (meta && !meta.course_intent) {
+            if (!cancelled) setAsk({ learning: meta.learning_language ?? null });
+            return;
+          }
         }
 
         // Only someone with no enrollment is moved: an existing Korean student
@@ -112,7 +131,7 @@ const DashboardRouter = () => {
     };
     load();
     return () => { cancelled = true; };
-  }, []);
+  }, [round]);
 
   const spinner = (
     <div role="status" aria-label="Loading" className="min-h-screen flex items-center justify-center">
@@ -122,6 +141,17 @@ const DashboardRouter = () => {
   );
 
   if (elsewhere) return <Navigate to={elsewhere} replace />;
+
+  if (ask) {
+    return (
+      <Suspense fallback={spinner}>
+        <FirstVisit
+          learning={ask.learning}
+          onDone={() => { answered.current = true; setAsk(null); setRound((n) => n + 1); }}
+        />
+      </Suspense>
+    );
+  }
 
   if (track === null) return spinner;
 
