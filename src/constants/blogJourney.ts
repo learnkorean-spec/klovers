@@ -149,10 +149,12 @@ export const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s])) as R
 /** First match wins. Order matters: legends before drama (dokkaebi-…-kdrama is folklore). */
 const STAGE_RULES: [StageId, RegExp][] = [
   // German slugs (24 Dec 2026).
-  ["test", /(pruefung|wie-lange|fahrplan|studium|lernmethoden|sprachkurs)/],
-  ["drama", /(k-dramen|k-pop-)/],
-  ["speak", /(auf-koreanisch|saetze|begruessung|slang-jugendsprache)/],
-  ["experience", /(working-holiday|einreise|essen|reisetipps|alltag-in|leben-in|cafe-kultur|trinkkultur|knigge|jimjilbang)/],
+  ["test", /(pruefung|wie-lange|fahrplan|studium|lernmethoden|sprachkurs|kostenlos-lernen|online-kurs-oder|vokabeln-merken|hoerverstehen|typische-fehler)/],
+  ["drama", /(k-dramen|k-pop-|mit-webtoons)/],
+  ["understand", /(weil-auf-koreanisch|wenn-saetze|wollen-koennen)/],
+  ["speak", /(auf-koreanisch|-saetze|begruessung|slang-jugendsprache|sprechen-ueben|kosenamen|komplimente|nach-dem-weg|vorschlaege)/],
+  ["discover", /(aberglaube|mythen-legenden|joseon-dynastie|hallyu-koreanische|dmz-besuchen|koreanische-hochzeit|jeong-nunchi|sprichwoerter|dialekte-satoori|templestay)/],
+  ["experience", /(working-holiday|einreise|essen|streetfood|bbq-regeln|zutaten-gewuerze|wohnung-mieten|einkaufen-in|bank-post|k-beauty|ubahn-seoul|reisetipps|alltag-in|leben-in|cafe-kultur|trinkkultur|knigge|jimjilbang)/],
   ["discover", /(feiertage|geschichte|hanbok-|seollal-|chuseok-|koreanische-namen)/],
   ["discover", /(myth|legend|dokkaebi|gumiho|ghost|jeoseung|shamanism|superstition|zodiac)/],
   ["test", /(topik|how-long|learn-korean-faster|3-months|apps-comparison|learning-apps|free-resources|arabic-speakers|easier-than|best-classes)/],
@@ -185,13 +187,13 @@ export const DESTINATIONS: Destination[] = [
   { id: "seoul", label: { ar: "سيول", en: "Seoul" }, ko: "서울", match: /(seoul|transportation|hallyu)/ },
   { id: "history", label: { ar: "التاريخ", en: "History" }, ko: "역사", match: /(joseon|silla|gojoseon|hanok|hanbok)/ },
   { id: "legends", label: { ar: "الأساطير", en: "Legends" }, ko: "전설", match: /(myth|legend|dokkaebi|gumiho|ghost|jeoseung|shamanism)/ },
-  { id: "culture", label: { ar: "التقاليد", en: "Traditions" }, ko: "전통", match: /(holidays|seollal|wedding|birthday|funeral|tattoo|zodiac|superstition|military|age-system)/ },
-  { id: "food", label: { ar: "الطعام", en: "Food" }, ko: "음식", match: /(food|cafe|coffee|soju|drinking|restaurant|convenience)/ },
+  { id: "culture", label: { ar: "التقاليد", en: "Traditions" }, ko: "전통", match: /(holidays|seollal|wedding|birthday|funeral|tattoo|zodiac|superstition|military|age-system|feiertage|hochzeit|aberglaube|chuseok)/ },
+  { id: "food", label: { ar: "الطعام", en: "Food" }, ko: "음식", match: /(food|bbq|zutaten|essen|cafe|coffee|soju|drinking|restaurant|convenience)/ },
   { id: "daily", label: { ar: "الحياة اليومية", en: "Daily life" }, ko: "일상", match: /(education|workplace|housing|shopping|phone|body-language|gaming|skincare|money|directions|family|weather)/ },
   { id: "words", label: { ar: "الكلمات", en: "Words" }, ko: "단어", match: /(jeong|nunchi|proverbs|essential-korean-words|adjectives|vocabulary)/ },
   { id: "grammar", label: { ar: "القواعد", en: "Grammar" }, ko: "문법", match: /(grammar|particles|verb|tense|negation|conditional|connectors|honorific|speech-levels|sentence-structure|question-words|counting|numbers|telling-time|hangul|alphabet|pronunciation)/ },
   { id: "drama", label: { ar: "الدراما", en: "K-drama" }, ko: "드라마", match: /(kdrama|drama|webtoon|dating)/ },
-  { id: "kpop", label: { ar: "الكيبوب", en: "K-pop" }, ko: "케이팝", match: /(kpop|songs|idol)/ },
+  { id: "kpop", label: { ar: "الكيبوب", en: "K-pop" }, ko: "케이팝", match: /(kpop|k-pop|songs|idol)/ },
   { id: "expressions", label: { ar: "التعابير", en: "Expressions" }, ko: "표현", match: /(greetings|slang|texting|introduce|compliment|interview|small-talk)/ },
 ];
 
@@ -203,6 +205,8 @@ export const DESTINATIONS: Destination[] = [
  * the newest post.
  */
 export const FEATURED_PREFERENCE = [
+  // German readers: their own Jeong story comes before the English one.
+  "jeong-nunchi-koreanische-begriffe",
   "what-is-jeong-korean-untranslatable-concept",
   "hanok-traditional-korean-house",
   "nunchi-korean-social-superpower-guide",
