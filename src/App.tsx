@@ -18,6 +18,7 @@ import ServiceDownBanner from "./components/ServiceDownBanner";
 import CookieBanner from "./components/CookieBanner";
 import InstallPrompt from "./components/InstallPrompt";
 import LanguageUrlSync from "./components/LanguageUrlSync";
+import RouteScroll from "@/components/RouteScroll";
 
 // Route guards — kept eager (tiny, needed immediately)
 import ProtectedRoute from "./components/admin/ProtectedRoute";
@@ -231,6 +232,7 @@ const App = () => (
           <CookieBanner />
           <PageViewTracker />
           <LanguageUrlSync />
+          <RouteScroll />
           <InstallPrompt />
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>

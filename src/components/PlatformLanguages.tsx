@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { de } from "@/i18n/deRuntime";
+import { logEngagementEvent } from "@/lib/leadTracking";
+import koreanPhoto from "@/assets/languages/korean.webp";
+import englishPhoto from "@/assets/languages/english.webp";
+import arabicPhoto from "@/assets/languages/arabic.webp";
+import hungarianPhoto from "@/assets/languages/hungarian.webp";
 
 /*
  * 18 Nov 2026 (Re, StartIT incubation review): the page used to read as one
@@ -16,61 +22,89 @@ import { useLanguage } from "@/contexts/LanguageContext";
  * the games are still Korean-only; do not claim them for the other three
  * until they really exist.
  *
- * Canon: homepage slot 2 ("live-class-trust", no characters). Deliberately
- * typographic, no mascot and no illustration.
+ * 24 Dec 2026 (Re: "improve this section to choose your course language"):
+ * now a chooser. The question is the heading, every card has a photo, what the
+ * course covers, its free trial and its course page. An Arabic reader sees
+ * Arabic last, since that course is for non-native speakers.
+ *
+ * Canon: homepage slot 2 ("live-class-trust", no characters), so the photos
+ * are places and learners, never Adam, Lina or Cluby.
  *
  * Every number is real and checked against the live database on 18 Nov 2026:
  * textbook_lessons = 314, lesson_vocabulary = 4,329, profiles with a real
- * country = Egypt, US, Japan, Oman, Vietnam (5). 200+ is the students Reham
+ * country = 24 on 24 Dec 2026 (sign-ups, not only students in class). 200+ is the students Reham
  * has taught herself (same figure as the hero/teacher section). Re-check
  * before raising any of them; never round up past what the data says.
  */
 
+type Copy = { lang: string; note: string };
 type School = {
+  key: "korean" | "english" | "arabic" | "hungarian";
+  photo: string;
+  /** Part of the photo to keep in the narrow phone crop. */
+  focus: string;
   script: string;
-  scriptDir?: "rtl" | "ltr";
+  scriptLang: string;
   brand: string;
-  en: { lang: string; note: string };
-  ar: { lang: string; note: string };
-  id: { lang: string; note: string };
+  en: Copy;
+  ar: Copy;
+  id: Copy;
   href: string;
-  flagship?: boolean;
+  trial: string;
 };
 
 const SCHOOLS: School[] = [
   {
+    key: "korean",
+    photo: koreanPhoto,
+    focus: "34% 50%",
     script: "한국어",
+    scriptLang: "ko",
     brand: "Klovers",
-    en: { lang: "Korean", note: "Live private and group classes, Hangul to Level 6" },
-    ar: { lang: "الكورية", note: "حصص خاصة وجماعية مباشرة، من الهانغول إلى المستوى السادس" },
-    id: { lang: "Korea", note: "Kelas langsung privat dan grup, dari Hangul hingga Level 6" },
+    en: { lang: "Korean", note: "From the Hangul alphabet to Level 6" },
+    ar: { lang: "الكورية", note: "من حروف الهانغول إلى المستوى السادس" },
+    id: { lang: "Korea", note: "Dari huruf Hangul hingga Level 6" },
     href: "/courses",
-    flagship: true,
+    trial: "/free-trial",
   },
   {
-    script: "العربية",
-    scriptDir: "rtl",
-    brand: "maktub",
-    en: { lang: "Arabic", note: "Private and group classes for non-native speakers" },
-    ar: { lang: "العربية", note: "حصص خاصة وجماعية لغير الناطقين بها" },
-    id: { lang: "Arab", note: "Kelas privat dan grup untuk penutur bukan asli" },
-    href: "/learn-arabic",
-  },
-  {
+    key: "english",
+    photo: englishPhoto,
+    focus: "72% 50%",
     script: "English",
+    scriptLang: "en",
     brand: "Voca",
-    en: { lang: "English", note: "Private and group classes, grammar to fluency" },
-    ar: { lang: "الإنجليزية", note: "حصص خاصة وجماعية، من القواعد إلى الطلاقة" },
-    id: { lang: "Inggris", note: "Kelas privat dan grup, dari tata bahasa hingga lancar" },
+    en: { lang: "English", note: "Grammar and speaking, starting from A1" },
+    ar: { lang: "الإنجليزية", note: "قواعد ومحادثة، بداية من مستوى A1" },
+    id: { lang: "Inggris", note: "Tata bahasa dan percakapan, mulai dari A1" },
     href: "/learn-english",
+    trial: "/learn-english#trial",
   },
   {
+    key: "arabic",
+    photo: arabicPhoto,
+    focus: "38% 50%",
+    script: "العربية",
+    scriptLang: "ar",
+    brand: "maktub",
+    en: { lang: "Arabic", note: "Fusha or Egyptian, for non-native speakers" },
+    ar: { lang: "العربية", note: "الفصحى أو المصرية، لغير الناطقين بها" },
+    id: { lang: "Arab", note: "Fusha atau dialek Mesir, untuk penutur bukan asli" },
+    href: "/learn-arabic",
+    trial: "/learn-arabic#trial-booking",
+  },
+  {
+    key: "hungarian",
+    photo: hungarianPhoto,
+    focus: "50% 50%",
     script: "Magyar",
+    scriptLang: "hu",
     brand: "Buda",
-    en: { lang: "Hungarian", note: "Private and group classes from the first word" },
-    ar: { lang: "المجرية", note: "حصص خاصة وجماعية من الكلمة الأولى" },
-    id: { lang: "Hungaria", note: "Kelas privat dan grup sejak kata pertama" },
+    en: { lang: "Hungarian", note: "From zero, starting with your first word" },
+    ar: { lang: "المجرية", note: "من الصفر، بداية من الكلمة الأولى" },
+    id: { lang: "Hungaria", note: "Dari nol, mulai dari kata pertama" },
     href: "/learn-hungarian",
+    trial: "/learn-hungarian#trial",
   },
 ];
 
@@ -78,84 +112,110 @@ const STATS = [
   { value: "200+", valueAr: "+٢٠٠", en: "students taught live", ar: "طالب درسوا مباشرة", id: "siswa yang diajar secara langsung" },
   { value: "314", valueAr: "٣١٤", en: "textbook lessons written in-house", ar: "درسًا في كتبنا الخاصة", id: "pelajaran buku teks ditulis sendiri" },
   { value: "4,300+", valueAr: "+٤٣٠٠", en: "vocabulary items across our lessons", ar: "كلمة في دروسنا", id: "kosakata di seluruh pelajaran kami" },
-  { value: "5", valueAr: "٥", en: "countries our learners join from", ar: "دول يدرس منها طلابنا", id: "negara asal siswa kami" },
+  { value: "20+", valueAr: "+٢٠", en: "countries with Klovers members", ar: "دولة سجّل منها أعضاؤنا", id: "negara asal anggota yang mendaftar" },
 ];
+
+const track = (label: string) => {
+  try { void logEngagementEvent({ source_type: "homepage", cta_label: label }); } catch { /* never block the click */ }
+};
 
 const PlatformLanguages = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
+  const tr = (en: string, ar: string, id: string) => (isAr ? ar : isId ? id : de(en));
+  const schools = isAr ? [...SCHOOLS].sort((a, b) => Number(a.key === "arabic") - Number(b.key === "arabic")) : SCHOOLS;
 
   return (
-    <section aria-labelledby="platform-title" className="bg-background px-4 pt-20 pb-16 md:pt-24">
+    <section aria-labelledby="platform-title" className="bg-background px-4 pt-16 pb-16 md:pt-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-charcoal px-3 py-1 text-xs font-bold uppercase tracking-widest text-klovers-yellow">
-            {isAr ? "منصة واحدة · أربع لغات" : isId ? "Satu platform · Empat bahasa" : "One platform · Four languages"}
-          </span>
-          <h2 id="platform-title" className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-charcoal md:text-5xl">
-            {isAr ? "منصة تعليم واحدة، تدير أربع مدارس لغات" : isId ? "Satu platform belajar, mengelola empat sekolah bahasa." : "One teaching platform. Four language schools."}
+          <h2 id="platform-title" className="font-display text-balance text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl">
+            {tr("Which language do you want to learn?", "أي لغة تريد أن تتعلم؟", "Bahasa apa yang ingin kamu pelajari?")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-            {isAr
-              ? "بدأت Klovers بالكورية: حصص جماعية وفردية مباشرة، واختبار تحديد مستوى، وكتب من تأليفنا، وألعاب، ولوحة طالب. والعربية والإنجليزية والمجرية تعمل اليوم بالأسعار نفسها واللوحة نفسها كحصص خاصة وجماعية، وكل لغة منها تكبر حتى تكتمل لها المنظومة كلها. وفي حكاية كلوفرز، تبدأ رحلة آدم ولينا وكلوبي من كوريا، ثم يسافرون مع كل لغة جديدة."
-              : isId
-              ? "Klovers dimulai dengan bahasa Korea: kelas grup dan privat langsung, tes penempatan, buku teks buatan sendiri, permainan, dan dashboard siswa. Bahasa Arab, Inggris, dan Hungaria kini berjalan dengan harga dan dashboard yang sama dengan kelas privat dan grup, dan masing-masing akan tumbuh menjadi sistem lengkap berikutnya. Dalam kisah Klovers, Adam, Lina, dan Cluby memulai perjalanan mereka di Korea, lalu bepergian dengan setiap bahasa baru."
-              : "Klovers started with Korean: live group and private classes, a placement test, our own textbooks, games and a student dashboard. Arabic, English and Hungarian run on the same pricing and dashboard with private and group classes today, and each one grows into the full system next. In the Klovers story, Adam, Lina and Cluby start their journey in Korea, then travel with every new language."}
-          </p>
-          {/* 18 Nov 2026 (Re): the language-journey line (canon languageJourney).
-              Text only: slot 2 stays typographic, no characters drawn here. */}
-          <p className="mt-5 font-display text-xl font-extrabold text-charcoal md:text-2xl">
-            <span className="bg-klovers-yellow px-2 box-decoration-clone">
-              {isAr ? "كوريا أولًا. ثم العالم." : isId ? "Korea dulu. Lalu dunia." : "Korea first. Then the world."}
-            </span>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+            {tr(
+              "Learn live with a real teacher, one to one or in a small group that starts once enough students join. Your first class is free.",
+              "تعلّم مباشرة مع معلمة حقيقية، في حصص خاصة أو في مجموعة صغيرة تبدأ عند اكتمال العدد. الحصة الأولى مجانية.",
+              "Belajar langsung dengan guru sungguhan, privat atau dalam grup kecil yang dimulai setelah pesertanya cukup. Kelas pertamamu gratis.",
+            )}
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SCHOOLS.map((s) => {
-            const copy = isAr ? s.ar : isId ? s.id : s.en;
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
+          {schools.map((s) => {
+            const copy = isAr ? s.ar : isId ? s.id : { lang: de(s.en.lang), note: de(s.en.note) };
             return (
-              <li key={s.brand}>
-                <Link
-                  to={s.href}
-                  className={`group flex h-full flex-col rounded-2xl border p-6 transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(46,46,46,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
-                    s.flagship ? "border-charcoal bg-klovers-yellow" : "border-charcoal/10 bg-ivory"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-widest text-charcoal/70">{s.brand}</span>
-                    {s.flagship && (
-                      <span className="rounded-full bg-charcoal px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-klovers-yellow">
-                        {isAr ? "الأساسية" : isId ? "Unggulan" : "Flagship"}
-                      </span>
-                    )}
-                  </div>
-                  {/* The script sits in an inline span with its own dir, so an RTL
-                      word (العربية) still lines up with the other three cards. */}
-                  <p className="mt-6 font-display text-4xl font-extrabold text-charcoal">
-                    <span dir={s.scriptDir ?? "ltr"} lang={s.brand === "Klovers" ? "ko" : undefined} className="inline-block">
-                      {s.script}
-                    </span>
+              // The course link covers the whole card (after:inset-0); the trial
+              // link sits above it, so there is no link inside a link.
+              <li
+                key={s.key}
+                className="group relative grid grid-cols-[6.75rem_1fr] overflow-hidden rounded-2xl border border-foreground/15 bg-card transition hover:border-foreground focus-within:border-foreground sm:flex sm:flex-col"
+              >
+                <div className="relative overflow-hidden bg-charcoal sm:aspect-[16/10]">
+                  <img
+                    src={s.photo}
+                    alt=""
+                    width={800}
+                    height={500}
+                    style={{ objectPosition: s.focus }}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
+                  <p className="absolute inset-x-0 bottom-0 p-2.5 font-display text-xl font-extrabold leading-tight text-white sm:p-4 sm:text-4xl" aria-hidden="true">
+                    <span lang={s.scriptLang} dir="auto" className="inline-block">{s.script}</span>
                   </p>
-                  <p className="mt-4 text-lg font-bold text-charcoal">{copy.lang}</p>
-                  <p className="mt-1 flex-1 text-sm leading-relaxed text-charcoal/80">{copy.note}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-charcoal">
-                    {isAr ? "اكتشف" : isId ? "Jelajahi" : "Explore"}
-                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-display text-xl font-extrabold text-foreground">
+                      <Link
+                        to={s.href}
+                        onClick={() => track(`language_course_${s.key}`)}
+                        className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
+                      >
+                        {copy.lang}
+                      </Link>
+                    </h3>
+                    <span className="text-xs font-semibold text-muted-foreground" dir="ltr">{s.brand}</span>
+                  </div>
+                  <p className="mt-1 flex-1 text-pretty text-sm leading-relaxed text-muted-foreground">{copy.note}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-4 sm:flex-col sm:items-stretch">
+                    <Link
+                      to={s.trial}
+                      onClick={() => track(`language_trial_${s.key}`)}
+                      aria-label={`${tr("Free trial", "تجربة مجانية", "Coba gratis")}: ${copy.lang}`}
+                      className="relative z-10 inline-flex min-h-11 items-center justify-center rounded-full bg-klovers-yellow px-4 text-sm font-bold text-charcoal ring-1 ring-charcoal transition hover:bg-charcoal hover:text-klovers-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {tr("Free trial", "تجربة مجانية", "Coba gratis")}
+                    </Link>
+                    <span className="inline-flex items-center justify-center gap-1 text-sm font-bold text-foreground group-hover:underline" aria-hidden="true">
+                      <span className="sm:hidden">{tr("Details", "التفاصيل", "Detail")}</span>
+                      <span className="hidden sm:inline">{tr("See the course", "تفاصيل الدورة", "Lihat kursus")}</span>
+                      <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                    </span>
+                  </div>
+                </div>
               </li>
             );
           })}
         </ul>
 
-        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/10 lg:grid-cols-4">
+        {/* 18 Nov 2026 (Re): the language-journey line (canon languageJourney),
+            moved under the choice so it introduces the numbers. */}
+        <p className="mt-14 text-center font-display text-xl font-extrabold text-charcoal md:text-2xl">
+          <span className="bg-klovers-yellow px-2 box-decoration-clone">
+            {tr("Korea first. Then the world.", "كوريا أولًا. ثم العالم.", "Korea dulu. Lalu dunia.")}
+          </span>
+        </p>
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/10 lg:grid-cols-4">
           {STATS.map((st) => (
             <div key={st.en} className="bg-background px-5 py-6 text-center">
-              <dt className="sr-only">{isAr ? st.ar : isId ? st.id : st.en}</dt>
-              <dd className="font-display text-3xl font-extrabold text-charcoal md:text-4xl">{isAr ? st.valueAr : st.value}</dd>
-              <dd className="mt-1 text-sm text-muted-foreground">{isAr ? st.ar : isId ? st.id : st.en}</dd>
+              <dt className="sr-only">{isAr ? st.ar : isId ? st.id : de(st.en)}</dt>
+              <dd className="font-display text-3xl font-extrabold text-foreground md:text-4xl">{isAr ? st.valueAr : st.value}</dd>
+              <dd className="mt-1 text-sm text-muted-foreground">{isAr ? st.ar : isId ? st.id : de(st.en)}</dd>
             </div>
           ))}
         </dl>
