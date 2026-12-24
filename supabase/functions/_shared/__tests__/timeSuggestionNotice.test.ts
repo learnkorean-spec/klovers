@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { buildNotice, noticeText, otherTimesLink, type Suggestion } from "../timeSuggestionNotice.ts";
 import { tierCountries } from "../../../../src/lib/stripePrices";
-import { HUNGARIAN_EGP, HUNGARIAN_USD } from "../../../../src/components/HungarianPricing";
+import { HUNGARIAN_EGP, HUNGARIAN_USD } from "../../../../src/lib/coursePackages";
 
 const base: Suggestion = {
   name: "Smoke Test", contact: "smoke@test.local", source: "hu_group",

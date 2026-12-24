@@ -77,12 +77,12 @@ const SITE_NAME = "Klovers";
 /**
  * Per-lesson Offer objects for the three personal 1:1 lesson pages
  * (/learn-hungarian, /learn-english, /learn-arabic) — added 25 Oct 2026 as
- * part of the GEO pass making the PersonalLessonPricing section (shipped 24
+ * part of the GEO pass making the CoursePricing section (shipped 24
  * Oct 2026) visible to non-JS crawlers. Hardcoded here (this script only
  * imports from ./lib/*.mjs, not src/*.ts) from the same tier figures as
  * src/lib/stripePrices.ts's tierPrices.private[1] (local/regional/global:
  * $50/$80/$120 per month of 4 lessons) and src/components/
- * PersonalLessonPricing.tsx. If those canonical prices ever change, update
+ * CoursePricing.tsx. If those canonical prices ever change, update
  * this constant too.
  */
 const PERSONAL_LESSON_OFFERS = [
