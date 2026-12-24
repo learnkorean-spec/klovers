@@ -667,7 +667,7 @@ const AdminToday = () => {
           {/* HUNGARIAN GROUPS (19 Dec 2026): seats reserved on learn-hungarian, payments, go live. */}
           <section className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">HUNGARIAN GROUPS</h2>
+              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">HUNGARIAN, ENGLISH AND ARABIC GROUPS</h2>
               <p className="text-xs text-muted-foreground">the bot asks for payment at 3 seats and sends the class link when you go live</p>
             </div>
             <LazyMount><HungarianGroups /></LazyMount>

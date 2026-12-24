@@ -149,33 +149,16 @@ export async function getAvailableClassSlots(
 
   // Fetch member counts per package via pkg_groups
   const pkgIds = (packages || []).map((p: any) => p.id);
-  let memberCounts: Record<string, number> = {};
+  const memberCounts: Record<string, number> = {};
 
   if (pkgIds.length > 0) {
-    const { data: groups } = await (supabase as any)
-      .from("pkg_groups")
-      .select("id, package_id, capacity")
+    const { data: groups, error: groupsError } = await (supabase as any)
+      .rpc("group_directory")
       .in("package_id", pkgIds)
       .eq("is_active", true);
-
-    const groupIds = (groups || []).map((g: any) => g.id);
-    if (groupIds.length > 0) {
-      const { data: members } = await (supabase as any)
-        .from("pkg_group_members")
-        .select("group_id")
-        .in("group_id", groupIds)
-        .eq("member_status", "active");
-
-      (members || []).forEach((m: any) => {
-        memberCounts[m.group_id] = (memberCounts[m.group_id] || 0) + 1;
-      });
-
-      // Roll up to package level
-      const pkgCounts: Record<string, number> = {};
-      (groups || []).forEach((g: any) => {
-        pkgCounts[g.package_id] = (pkgCounts[g.package_id] || 0) + (memberCounts[g.id] || 0);
-      });
-      memberCounts = pkgCounts;
+    if (groupsError) console.error("[scheduleSlotEngine] groups:", groupsError.message);
+    for (const g of (groups as any[]) || []) {
+      memberCounts[g.package_id] = (memberCounts[g.package_id] || 0) + (g.active_members || 0);
     }
   }
 

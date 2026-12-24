@@ -196,7 +196,7 @@ const MySchedulePage = () => {
       }
 
       // Check group membership
-      const { data: groups } = await (supabase as any).from("pkg_groups").select("id, name, package_id");
+      const { data: groups } = await (supabase as any).rpc("group_directory").select("id, name, package_id");
       const groupIds = (groups || []).map((g: any) => g.id);
       if (groupIds.length > 0) {
         const { data: membership } = await (supabase as any).from("pkg_group_members").select("group_id, member_status").eq("user_id", session.user.id).in("group_id", groupIds).maybeSingle();
@@ -225,17 +225,9 @@ const MySchedulePage = () => {
               const pkgIds2 = (allPkgs || []).map((p: any) => p.id);
               const pkgCount: Record<string, number> = {};
               if (pkgIds2.length > 0) {
-                const { data: gs } = await (supabase as any).from("pkg_groups").select("id, package_id").in("package_id", pkgIds2);
-                const gIds2 = (gs || []).map((g: any) => g.id);
-                const gPkg: Record<string, string> = {};
-                (gs || []).forEach((g: any) => { gPkg[g.id] = g.package_id; });
-                if (gIds2.length > 0) {
-                  const { data: mems } = await (supabase as any).from("pkg_group_members").select("group_id, member_status").in("group_id", gIds2).eq("member_status", "active");
-                  (mems || []).forEach((m: any) => {
-                    const pid = gPkg[m.group_id];
-                    if (pid) pkgCount[pid] = (pkgCount[pid] || 0) + 1;
-                  });
-                }
+                const { data: gs, error: gsError } = await (supabase as any).rpc("group_directory").in("package_id", pkgIds2);
+                if (gsError) console.error("[MySchedulePage] groups:", gsError.message);
+                for (const g of (gs as any[]) || []) pkgCount[g.package_id] = (pkgCount[g.package_id] || 0) + (g.active_members || 0);
               }
               const alts: AlternativePkg[] = (allPkgs || [])
                 .filter((p: any) => p.id !== pref?.package_id && p.class_language === ((allPkgs || []).find((x: any) => x.id === pref?.package_id)?.class_language ?? p.class_language))
@@ -522,7 +514,7 @@ const MySchedulePage = () => {
                             <p className="text-sm font-medium text-foreground">
                               {DAY_NAMES[aLcl.dayIndex] ?? DAY_NAMES[alt.day_of_week]} · <bdi>{localClock(aLcl.timeFormatted, language)}</bdi>
                             </p>
-                            <p className="text-xs text-muted-foreground"><bdi>{alt.duration_min} {t("mySchedule.minutes")}</bdi> · {tzLabel(aTz, language)} · {alt.seats_left} {t("mySchedule.seatsLeft")}</p>
+                            <p className="text-xs text-muted-foreground"><bdi>{alt.duration_min} {t("mySchedule.minutes")}</bdi> · {tzLabel(aTz, language)}</p>
                           </div>
                           <Button size="sm" disabled={assigning} onClick={() => handleAssignToAlternative(alt)}>
                             {assigning ? <Loader2 className="h-4 w-4 animate-spin" /> : <><ArrowRight className="h-4 w-4 mr-1" /> {t("mySchedule.choose")}</>}

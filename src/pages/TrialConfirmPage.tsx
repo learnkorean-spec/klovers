@@ -282,17 +282,13 @@ const TrialConfirmPage = () => {
   const [hasAccount, setHasAccount] = useState<boolean | null>(null);
 
   const fetchClassLink = useCallback(async (trialDate: string | null, startTime: string | null) => {
-    if (!trialDate || !startTime) return;
-    const { data: slotRow, error } = await supabase
-      .from("trial_slots")
-      .select("meeting_url")
-      .eq("trial_date", trialDate)
-      .eq("start_time", startTime)
-      .maybeSingle();
+    if (!trialDate || !startTime || !token) return;
+    // The room is for the holder of this link only; the table no longer gives it out.
+    const { data, error } = await (supabase.rpc as any)("trial_room_by_token", { p_token: token });
     if (error) return;
-    const url = (slotRow as { meeting_url?: string | null } | null)?.meeting_url ?? null;
+    const url = typeof data === "string" ? data : null;
     if (url) setClassLink(url);
-  }, []);
+  }, [token]);
 
   /**
    * The days on offer. Read-only and safe to prefetch, like the booking read

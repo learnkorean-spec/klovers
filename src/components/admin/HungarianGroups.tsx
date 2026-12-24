@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
+import { wallToInstant } from "@/lib/courseClasses";
 
 type Slot = {
   id: string; name: string; day_of_week: number; start_time: string; timezone: string; duration_min: number;
   capacity: number; min_to_run: number; status: "forming" | "live" | "closed"; meeting_url: string | null;
   telegram_invite_url: string | null; start_date: string | null; is_active: boolean;
   kind?: "core" | "suggested"; expires_at?: string | null;
+  course_language?: string | null; level?: string | null; track?: string | null;
 };
 type Seat = {
   id: string; slot_id: string; name: string; contact: string; country: string | null; status: string;
@@ -21,6 +23,32 @@ export type SwapHint = {
   suggested_slot: string; suggested_day: number; suggested_time: string;
   suggested_taken: number; suggested_status: string;
 };
+
+const COURSE_LABEL: Record<string, string> = { hungarian: "Hungarian", english: "English", arabic: "Arabic" };
+const courseLabel = (s: Slot) => [
+  COURSE_LABEL[s.course_language ?? "hungarian"] ?? s.course_language,
+  s.track && s.track[0].toUpperCase() + s.track.slice(1),
+  s.level && s.level.replace("level_", "Level "),
+].filter(Boolean).join(" · ");
+
+/** Dates of the classes a seat has had: weekly from the start date (or from when she joined), already over. */
+export function pastClassDates(
+  slot: Pick<Slot, "day_of_week" | "start_time" | "timezone" | "duration_min" | "start_date" | "status">, joined: string, now = new Date(),
+): string[] {
+  if (slot.status !== "live" || !slot.start_date) return [];
+  const from = [slot.start_date, joined.slice(0, 10)].sort()[1];
+  const out: string[] = [];
+  for (let d = new Date(`${from}T00:00:00Z`); d.getTime() <= now.getTime() + 86_400_000; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (d.getUTCDay() !== slot.day_of_week) continue;
+    const date = d.toISOString().slice(0, 10);
+    const end = wallToInstant(date, slot.start_time, slot.timezone).getTime() + slot.duration_min * 60_000;
+    if (end < now.getTime()) out.push(date);
+  }
+  return out;
+}
+
+/** Classes in the package on the seat: "(12 classes)" in its label, or one month of 4. */
+export const packageClasses = (label: string | null) => Number(/\((\d+) classes\)/.exec(label ?? "")?.[1] ?? 4);
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const STATUS_LABEL: Record<string, string> = {
@@ -36,24 +64,29 @@ export function swapHintText(h: SwapHint): string {
 }
 
 /**
- * Hungarian group classes (same flow as the Korean groups): see who reserved a
- * seat, confirm each payment, and press one button to make the group live. The
- * bot does the rest: it asks for payment at 3 seats, frees unpaid seats after
- * 48 hours, and sends the class link to every paid student when she goes live.
+ * Group classes of Hungarian, English and Arabic (same flow as the Korean
+ * groups): who reserved a seat, payments, going live, and attendance. The bot
+ * asks for payment at 3 seats and sends the class link. A class counts for a
+ * student only after Re confirms here that they came (Re, 24 Dec 2026).
  */
 export default function HungarianGroups() {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [seats, setSeats] = useState<Seat[]>([]);
+  const [marks, setMarks] = useState<{ seat_id: string; class_date: string; status: "present" | "absent" }[]>([]);
+  const [show, setShow] = useState("all");
   const [hints, setHints] = useState<SwapHint[]>([]);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState<Record<string, { meeting: string; tg: string; start: string }>>({});
 
   const load = useCallback(async () => {
-    const [{ data: s }, { data: q }, { data: h }] = await Promise.all([
+    const [{ data: s }, { data: q }, { data: h }, { data: a, error: aError }] = await Promise.all([
       (supabase as any).from("hu_group_slots").select("*").eq("is_active", true).order("day_of_week"),
       (supabase as any).from("hu_group_seats").select("*").neq("status", "released").order("created_at"),
       (supabase as any).rpc("admin_hu_swap_hints"),
+      (supabase as any).from("hu_group_attendance").select("seat_id, class_date, status"),
     ]);
+    if (aError) console.error("[HungarianGroups] attendance:", aError.message);
+    setMarks(a ?? []);
     setSlots((s ?? []) as Slot[]);
     setSeats((q ?? []) as Seat[]);
     setHints((h ?? []) as SwapHint[]);
@@ -72,7 +105,16 @@ export default function HungarianGroups() {
     void load();
   };
 
-  if (slots.length === 0) return <p className="text-sm text-muted-foreground">No Hungarian classes set up yet.</p>;
+  const mark = async (seatIds: string[], date: string, status: "present" | "absent") => {
+    setBusy(true);
+    const { error } = await (supabase as any).from("hu_group_attendance")
+      .upsert(seatIds.map((seat_id) => ({ seat_id, class_date: date, status })), { onConflict: "seat_id,class_date" });
+    setBusy(false);
+    if (error) toast({ title: "Couldn't save that", description: error.message, variant: "destructive" });
+    void load();
+  };
+
+  if (slots.length === 0) return <p className="text-sm text-muted-foreground">No group classes set up yet.</p>;
 
   // One hint per student class: the empty regular class that has waited longest.
   const shownHints = hints.filter((h, i) => hints.findIndex((x) => x.suggested_slot === h.suggested_slot) === i);
@@ -90,8 +132,15 @@ export default function HungarianGroups() {
         </Button>
       </div>
     ))}
+    <div className="flex flex-wrap gap-1">
+      {["all", ...Object.keys(COURSE_LABEL)].map((c) => (
+        <Button key={c} type="button" size="sm" variant={show === c ? "default" : "outline"} onClick={() => setShow(c)}>
+          {c === "all" ? "All" : COURSE_LABEL[c]}
+        </Button>
+      ))}
+    </div>
     <div className="grid gap-3 md:grid-cols-2">
-      {slots.map((slot) => {
+      {slots.filter((s) => show === "all" || (s.course_language ?? "hungarian") === show).map((slot) => {
         const mine = seats.filter((q) => q.slot_id === slot.id);
         const paid = mine.filter((q) => q.status === "paid").length;
         const f = form[slot.id] ?? { meeting: slot.meeting_url ?? "", tg: slot.telegram_invite_url ?? "", start: slot.start_date ?? "" };
@@ -100,6 +149,7 @@ export default function HungarianGroups() {
           <div key={slot.id} className="space-y-3 rounded-lg border bg-card p-4 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
+                <p className="text-xs font-semibold text-muted-foreground">{courseLabel(slot)}</p>
                 <p className="font-semibold">{DAYS[slot.day_of_week]} {slot.start_time.slice(0, 5)} Cairo</p>
                 <p className="text-xs text-muted-foreground">{slot.duration_min} min · {mine.length} of {slot.capacity} seats · starts at {slot.min_to_run}</p>
               </div>
@@ -118,19 +168,54 @@ export default function HungarianGroups() {
               <div className="flex items-center justify-between gap-2">
                 <p className="text-muted-foreground">Nobody yet.</p>
                 <Button size="sm" variant="ghost" disabled={busy}
-                  onClick={() => { if (confirm(`Retire ${DAYS[slot.day_of_week]} ${slot.start_time.slice(0, 5)}? It disappears from the Buda page.`)) void call("admin_hu_retire_slot", { _slot: slot.id }, "Class retired"); }}>
+                  onClick={() => { if (confirm(`Retire ${DAYS[slot.day_of_week]} ${slot.start_time.slice(0, 5)}? Students no longer see it.`)) void call("admin_hu_retire_slot", { _slot: slot.id }, "Class retired"); }}>
                   Retire this class
                 </Button>
               </div>
             ) : (
+              <>
+              {[...new Set(mine.flatMap((q) => pastClassDates(slot, q.created_at)
+                .filter((d) => !marks.some((m) => m.seat_id === q.id && m.class_date === d))))].sort().map((d) => (
+                <Button key={d} type="button" size="sm" disabled={busy}
+                  onClick={() => void mark(mine.filter((q) => pastClassDates(slot, q.created_at).includes(d)
+                    && !marks.some((m) => m.seat_id === q.id && m.class_date === d)).map((q) => q.id), d, "present")}>
+                  {d.slice(8)}/{d.slice(5, 7)}: everyone left came
+                </Button>
+              ))}
               <ul className="divide-y">
-                {mine.map((q) => (
+                {mine.map((q) => {
+                  const dates = pastClassDates(slot, q.created_at);
+                  const markOf = (d: string) => marks.find((m) => m.seat_id === q.id && m.class_date === d)?.status;
+                  const took = dates.filter((d) => markOf(d) === "present").length;
+                  const waiting = dates.filter((d) => !markOf(d)).length;
+                  const total = packageClasses(q.price_label);
+                  const paidUp = q.status === "paid" || q.status === "active";
+                  return (
                   <li key={q.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <div>
                       <p className="font-medium">{q.name} <span className="font-normal text-muted-foreground">· {q.country || "?"}{q.price_label ? ` · ${q.price_label}` : ""}</span></p>
                       <p className="text-xs text-muted-foreground" dir="ltr">
                         {q.contact} · {q.chat_id ? "Telegram linked" : "No Telegram yet"}
                       </p>
+                      {slot.status === "live" && (
+                        <p className={`text-xs ${paidUp && total - took <= 0 ? "font-semibold text-destructive" : ""}`}>
+                          {paidUp
+                            ? `Paid ${q.price_label ?? ""} = ${total} classes · took ${took} · ${Math.max(0, total - took)} paid classes left`
+                            : `Not paid yet · took ${took}`}
+                          {waiting > 0 && <span className="font-semibold"> · {waiting} to confirm</span>}
+                        </p>
+                      )}
+                      {dates.slice(-6).map((d) => (
+                        <div key={d} className="mt-1 flex items-center gap-1 text-xs" role="group" aria-label={`${q.name}: class on ${d}`}>
+                          <span className="w-12">{d.slice(8)}/{d.slice(5, 7)}</span>
+                          {(["present", "absent"] as const).map((st) => (
+                            <Button key={st} type="button" size="sm" disabled={busy} aria-pressed={markOf(d) === st}
+                              variant={markOf(d) === st ? "default" : "outline"} onClick={() => void mark([q.id], d, st)}>
+                              {st === "present" ? "Came" : "Absent"}
+                            </Button>
+                          ))}
+                        </div>
+                      ))}
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">{STATUS_LABEL[q.status] ?? q.status}</Badge>
@@ -140,8 +225,10 @@ export default function HungarianGroups() {
                       <Button size="sm" variant="ghost" disabled={busy} onClick={() => call("admin_hu_release_seat", { _seat: q.id }, `${q.name}: seat released`)}>Release</Button>
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
+              </>
             )}
 
             {slot.status === "forming" ? (

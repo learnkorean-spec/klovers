@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +53,8 @@ const SchedulePicker = ({
   selectedLevel,
   classLanguage,
 }: SchedulePickerProps) => {
+  const { language } = useLanguage();
+  const tx = (en: string, ar: string) => (language === "ar" ? ar : en);
   const [packages, setPackages] = useState<SchedulePackage[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmed, setConfirmed] = useState<SchedulePackage | null>(null);
@@ -101,29 +104,16 @@ const SchedulePicker = ({
       // Count active members per package (via pkg_groups → pkg_group_members)
       const pkgIds = (pkgs as any[]).map((p: any) => p.id);
 
-      // Get groups for these packages
-      const { data: groups } = await (supabase as any)
-        .from("pkg_groups")
-        .select("id, package_id, capacity, min_to_run")
+      // Head counts come from the database: a student can only read her own
+      // membership, so counting here showed every group as empty to her.
+      const { data: groups, error: groupsError } = await (supabase as any)
+        .rpc("group_directory")
         .in("package_id", pkgIds)
         .eq("is_active", true);
+      if (groupsError) console.error("[SchedulePicker] groups:", groupsError.message);
 
       const groupList = (groups as any[]) || [];
-      const groupIds = groupList.map((g: any) => g.id);
-
-      // Count active members per group
-      const memberCounts: Record<string, number> = {};
-      if (groupIds.length > 0) {
-        const { data: members } = await (supabase as any)
-          .from("pkg_group_members")
-          .select("group_id")
-          .in("group_id", groupIds)
-          .eq("member_status", "active");
-
-        for (const m of (members as any[]) || []) {
-          memberCounts[m.group_id] = (memberCounts[m.group_id] || 0) + 1;
-        }
-      }
+      const memberCounts: Record<string, number> = Object.fromEntries(groupList.map((g: any) => [g.id, g.active_members || 0]));
 
       // Compute seats_left per package: capacity - total active members across all its groups
       const pkgMemberCount: Record<string, number> = {};
@@ -493,7 +483,7 @@ const SchedulePicker = ({
                 )}
                 {pkg.priority && (
                   <Badge className="text-xs mt-1">
-                    Starts soon · needs {pkg.needs_more} more {pkg.needs_more === 1 ? "student" : "students"} / يبدأ قريباً
+                    {tx("Starts soon", "يبدأ قريبًا")}
                   </Badge>
                 )}
               </div>
@@ -505,7 +495,7 @@ const SchedulePicker = ({
                 }
               >
                 <Users className="h-3 w-3 mr-1" />
-                {pkg.seats_left > 0 ? `${pkg.seats_left} seats` : "Full"}
+                {pkg.seats_left > 0 ? tx("Open", "متاح") : tx("Full", "مكتمل")}
               </Badge>
             </div>
           </button>
@@ -554,7 +544,7 @@ const SchedulePicker = ({
                       </p>
                     </div>
                     <Badge variant="secondary" className="text-xs">
-                      <Users className="h-3 w-3 mr-1" /> {alt.seats_left} seats
+                      <Users className="h-3 w-3 mr-1" /> {tx("Open", "متاح")}
                     </Badge>
                   </div>
                 </button>
