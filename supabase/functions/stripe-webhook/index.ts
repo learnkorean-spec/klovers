@@ -238,10 +238,10 @@ serve(async (req) => {
           });
         }
         const txRef = (session.payment_intent as string) || session.id;
-        const bookIds = (meta.book_ids || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const bookIds = (meta.book_ids || "").split(",").map((s: string) => s.trim()).filter(Boolean);
         if (bookIds.length > 0) {
           const { error: bookErr } = await supabaseAdmin.from("book_assignments").upsert(
-            bookIds.map((book_id) => ({
+            bookIds.map((book_id: string) => ({
               user_id: meta.user_id,
               book_id,
               available_from: new Date().toISOString(),
@@ -338,12 +338,16 @@ serve(async (req) => {
       const level = meta?.level || null;
       const packageId = meta?.package_id || null;
 
-      // Find or create user
+      // Find or create user. supabase-js has no getUserByEmail: calling it threw
+      // here, so a card payment never became an enrollment (found 24 Dec 2026).
       let userId: string;
-      const { data: existingUserData } = await supabaseAdmin.auth.admin.getUserByEmail(email);
+      const cleanEmail = String(email).trim().toLowerCase();
+      const { data: known, error: knownError } = await supabaseAdmin.from("profiles")
+        .select("user_id").ilike("email", cleanEmail.replace(/[\\%_]/g, "\\$&")).limit(1).maybeSingle();
+      if (knownError) throw new Error(`profile lookup: ${knownError.message}`);
 
-      if (existingUserData?.user) {
-        userId = existingUserData.user.id;
+      if (known?.user_id) {
+        userId = known.user_id;
       } else {
         const tempPassword = crypto.randomUUID().slice(0, 12) + "A1!";
         const { data: newUser, error: createError } = await supabaseAdmin.auth.admin.createUser({
@@ -353,22 +357,24 @@ serve(async (req) => {
           user_metadata: { name },
         });
 
-        if (createError || !newUser.user) {
-          throw new Error(`Failed to create user: ${createError?.message}`);
+        if (newUser?.user) {
+          userId = newUser.user.id;
+        } else {
+          // An account without this email in its profile: a link request returns
+          // the account, and sends nothing.
+          const { data: link, error: linkError } = await supabaseAdmin.auth.admin.generateLink({ type: "recovery", email: cleanEmail });
+          if (!link?.user) throw new Error(`Failed to create user: ${createError?.message}; ${linkError?.message}`);
+          userId = link.user.id;
         }
-
-        userId = newUser.user.id;
 
         await supabaseAdmin
           .from("profiles")
           .update({ name, email })
           .eq("user_id", userId);
-
-        await supabaseAdmin.auth.admin.generateLink({ type: "recovery", email });
       }
 
       // Create enrollment with schedule data from metadata
-      const { data: newEnrollment } = await supabaseAdmin.from("enrollments").insert({
+      const { data: newEnrollment, error: enrollmentError } = await supabaseAdmin.from("enrollments").insert({
         user_id: userId,
         plan_type: plan.classType,
         duration: plan.duration,
@@ -395,6 +401,8 @@ serve(async (req) => {
         package_id: packageId || null,
         currency: session.currency?.toUpperCase() || "USD",
       }).select("id").single();
+      // Paid but not saved must not pass quietly: Stripe sends the event again.
+      if (enrollmentError) throw new Error(`enrollment for ${session.id}: ${enrollmentError.message}`);
 
       // Save level to profile if provided.
       // Stripe metadata carries the canonical course key (hangul, l1..l6)
