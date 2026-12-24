@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { WHATSAPP_NUMBER } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -34,7 +35,7 @@ const WhatsAppButton = () => {
         className={`pointer-events-none absolute top-1/2 -translate-y-1/2 bg-foreground text-background text-xs font-semibold px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg hidden sm:block ${isAr ? "left-[calc(100%+0.75rem)]" : "right-[calc(100%+0.75rem)]"}`}
         aria-hidden="true"
       >
-        {isAr ? "التواصل عبر واتساب" : isId ? "Hubungi kami" : "Chat with us"}
+        {isAr ? "التواصل عبر واتساب" : isId ? "Hubungi kami" : de("Chat with us")}
       </span>
       {/* WhatsApp SVG icon */}
       <svg viewBox="0 0 32 32" fill="#2E2E2E" className="w-7 h-7" aria-hidden="true">

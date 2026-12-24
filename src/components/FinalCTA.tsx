@@ -161,7 +161,7 @@ const FinalCTA = () => {
 
           <div className="animate-stamp absolute -end-2 -top-8 z-20 grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-klovers-yellow bg-charcoal text-center shadow-lg md:-end-5 md:-top-10 md:h-24 md:w-24" aria-hidden="true">
             <span>
-              <span className="block text-xl font-extrabold leading-none text-klovers-yellow md:text-2xl">{isAr ? "مجاناً" : isId ? "GRATIS" : "FREE"}</span>
+              <span className="block text-xl font-extrabold leading-none text-klovers-yellow md:text-2xl">{isAr ? "مجاناً" : isId ? "GRATIS" : de("FREE")}</span>
               <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-widest text-ivory">{isAr ? "أول حصة" : isId ? "Kelas pertama" : de("1st class")}</span>
             </span>
           </div>

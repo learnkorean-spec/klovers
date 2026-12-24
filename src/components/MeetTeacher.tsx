@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowRight } from "lucide-react";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
@@ -57,10 +58,10 @@ const MeetTeacher = () => {
         {/* Section header */}
         <div className="text-center mb-16">
           <span className="inline-block bg-klovers-yellow text-charcoal text-xs font-bold tracking-[0.2em] uppercase px-5 py-2 rounded-full mb-5 border border-charcoal/10 shadow-sm">
-            {isAr ? "المعلمة" : isId ? "Gurumu" : "Your teacher"}
+            {isAr ? "المعلمة" : isId ? "Gurumu" : de("Your teacher")}
           </span>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight">
-            {isAr ? "التعرّف على المعلمة" : isId ? "Kenalan dengan Gurumu" : "Meet Your Teacher"}
+            {isAr ? "التعرّف على المعلمة" : isId ? "Kenalan dengan Gurumu" : de("Meet Your Teacher")}
           </h2>
         </div>
 
@@ -87,7 +88,7 @@ const MeetTeacher = () => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white ring-1 ring-charcoal/10 w-64 sm:w-72 md:w-80 lg:w-96">
                 <img
                   src={rehamPhoto}
-                  alt={isAr ? "ريهام الشرقاوي، معلمة اللغة الكورية" : isId ? "Reham Elshrkawy, guru bahasa Korea" : "Reham Elshrkawy, Korean teacher"}
+                  alt={isAr ? "ريهام الشرقاوي، معلمة اللغة الكورية" : isId ? "Reham Elshrkawy, guru bahasa Korea" : de("Reham Elshrkawy, Korean teacher")}
                   loading="lazy"
                   decoding="async"
                   className="w-full aspect-[4/5] object-cover object-top"
@@ -98,11 +99,11 @@ const MeetTeacher = () => {
                   <div className="flex items-center gap-2 mb-1">
                     <KloverIcon name="diploma-scroll" className="h-6 w-6" />
                     <span className="text-klovers-yellow text-xs font-bold tracking-wider uppercase">
-                      {isAr ? "خريجة الألسن، قسم اللغة الكورية" : isId ? "Lulusan Al-Alsun, Bahasa Korea" : "Al-Alsun Korean graduate"}
+                      {isAr ? "خريجة الألسن، قسم اللغة الكورية" : isId ? "Lulusan Al-Alsun, Bahasa Korea" : de("Al-Alsun Korean graduate")}
                     </span>
                   </div>
-                  <p className="text-white font-bold text-lg leading-tight">{isAr ? "ريهام الشرقاوي" : "Reham Elshrkawy"}</p>
-                  <p className="text-white/85 text-sm font-semibold mt-0.5">{isAr ? "مؤسسة كلوفرز ومعلمة الكورية" : isId ? "Pendiri & guru bahasa Korea" : "Founder & Korean teacher"}</p>
+                  <p className="text-white font-bold text-lg leading-tight">{isAr ? "ريهام الشرقاوي" : de("Reham Elshrkawy")}</p>
+                  <p className="text-white/85 text-sm font-semibold mt-0.5">{isAr ? "مؤسسة كلوفرز ومعلمة الكورية" : isId ? "Pendiri & guru bahasa Korea" : de("Founder & Korean teacher")}</p>
                 </div>
               </div>
             </div>
@@ -120,21 +121,21 @@ const MeetTeacher = () => {
                   ? `تدرّس ريهام اللغة الكورية منذ ${toArabicDigits(TEACHING_YEARS_COUNT)} عامًا، وتعلّم معها أكثر من ${toArabicDigits(STUDENTS_TAUGHT.replace("+", ""))} طالب. تخرّجت في كلية الألسن، قسم اللغة الكورية وآدابها.`
                   : isId
                   ? `Reham telah mengajar bahasa Korea selama ${TEACHING_YEARS_COUNT} tahun dan telah mengajar lebih dari ${STUDENTS_TAUGHT.replace("+", "")} siswa secara langsung. Ia belajar bahasa dan sastra Korea di Fakultas Al-Alsun.`
-                  : `Reham has taught Korean for ${TEACHING_YEARS_COUNT} years and has taught more than ${STUDENTS_TAUGHT.replace("+", "")} students herself. She studied Korean language and literature at the Faculty of Al-Alsun.`}
+                  : deT`Reham has taught Korean for ${TEACHING_YEARS_COUNT} years and has taught more than ${STUDENTS_TAUGHT.replace("+", "")} students herself. She studied Korean language and literature at the Faculty of Al-Alsun.`}
               </p>
               <p>
                 {isAr
                   ? "الحصة معها حديث حقيقي من الدقيقة الأولى: الشرح بالعربية أو الإنجليزية، وتصحيح النطق أثناء الكلام، وفي المجموعة الصغيرة يأخذ كل طالب دوره."
                   : isId
                   ? "Kelasnya dibangun di sekitar berbicara sejak menit pertama: ia menjelaskan setiap poin dengan sederhana, membetulkan pelafalanmu saat kamu berbicara, dan dalam kelompok kecil setiap siswa mendapat gilirannya."
-                  : "Her classes are built around speaking from the first minute: she explains every point simply, corrects your pronunciation while you talk, and in a small group everyone gets their turn."}
+                  : de("Her classes are built around speaking from the first minute: she explains every point simply, corrects your pronunciation while you talk, and in a small group everyone gets their turn.")}
               </p>
               <p>
                 {isAr
                   ? "بعد كل حصة تتضح الخطوة التالية، من الهانغول حتى المستوى السادس."
                   : isId
                   ? "Setelah setiap kelas kamu tahu langkah berikutnya, dari Hangul sampai Level 6."
-                  : "After every class you know what comes next: from Hangul all the way to Level 6."}
+                  : de("After every class you know what comes next: from Hangul all the way to Level 6.")}
               </p>
             </div>
 
@@ -149,7 +150,7 @@ const MeetTeacher = () => {
                     <KloverIcon name={icon} className="h-10 w-10" />
                   </div>
                   <span className="text-foreground font-extrabold text-base sm:text-xl leading-none" dir={isAr && valueAr ? "rtl" : "ltr"}>{isAr ? (valueAr ?? toArabicDigits(value)) : isId ? (valueId ?? value) : value}</span>
-                  <span className="text-muted-foreground text-xs md:text-sm mt-1 leading-snug">{isAr ? ar : isId ? id : en}</span>
+                  <span className="text-muted-foreground text-xs md:text-sm mt-1 leading-snug">{isAr ? ar : isId ? id : de(en)}</span>
                 </div>
               ))}
             </div>
@@ -157,7 +158,7 @@ const MeetTeacher = () => {
             {/* Typical path — in Klovers levels, see the note above */}
             <div className="bg-muted/50 rounded-2xl p-4 border border-border">
               <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
-                {isAr ? "مسار طالب مبتدئ" : isId ? "Perjalanan bulan-bulan pertama" : "A beginner's first months"}
+                {isAr ? "مسار طالب مبتدئ" : isId ? "Perjalanan bulan-bulan pertama" : de("A beginner's first months")}
               </p>
               <div className="flex gap-0 items-stretch">
                 {(isAr ? [
@@ -179,8 +180,8 @@ const MeetTeacher = () => {
                       <div className="w-3 h-3 rounded-full bg-primary border-2 border-background shrink-0" />
                       <div className={`h-px flex-1 bg-border ${i === arr.length - 1 ? "opacity-0" : ""}`} />
                     </div>
-                    <p className="text-[11px] font-bold text-foreground/75">{m}</p>
-                    <p className="text-[11px] text-muted-foreground leading-tight">{desc}</p>
+                    <p className="text-[11px] font-bold text-foreground/75">{de(m)}</p>
+                    <p className="text-[11px] text-muted-foreground leading-tight">{de(desc)}</p>
                   </div>
                 ))}
               </div>
@@ -194,7 +195,7 @@ const MeetTeacher = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "free_trial", cta_label: "meet_teacher_cta", metadata: { language } }); } catch {} }}
               >
                 <Link to="/free-trial">
-                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : "Book a Free Class"}
+                  {isAr ? "حجز حصة مجانية" : isId ? "Pesan Kelas Gratis" : de("Book a Free Class")}
                   <ArrowRight className="h-5 w-5 rtl:rotate-180" />
                 </Link>
               </Button>
@@ -205,17 +206,17 @@ const MeetTeacher = () => {
                 competes with the Korean group-class CTA above it — these are
                 a separate, lighter offering for a different need. */}
             <p className="text-sm text-muted-foreground -mt-4">
-              {isAr ? "تدرّس ريهام أيضًا دروسًا فردية في " : isId ? "Reham juga mengajar les 1:1 dalam bahasa " : "Reham also teaches 1:1 lessons in "}
+              {isAr ? "تدرّس ريهام أيضًا دروسًا فردية في " : isId ? "Reham juga mengajar les 1:1 dalam bahasa " : de("Reham also teaches 1:1 lessons in ")}
               <Link to="/learn-hungarian" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "المجرية" : isId ? "Hungaria" : "Hungarian"}
+                {isAr ? "المجرية" : isId ? "Hungaria" : de("Hungarian")}
               </Link>
               {isAr ? "، و" : isId ? ", " : ", "}
               <Link to="/learn-english" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "الإنجليزية" : isId ? "Inggris" : "English"}
+                {isAr ? "الإنجليزية" : isId ? "Inggris" : de("English")}
               </Link>
-              {isAr ? "، و" : isId ? ", dan " : " and "}
+              {isAr ? "، و" : isId ? ", dan " : de(" and ")}
               <Link to="/learn-arabic" className="font-medium text-foreground underline underline-offset-2 hover:text-primary">
-                {isAr ? "العربية" : isId ? "Arab" : "Arabic"}
+                {isAr ? "العربية" : isId ? "Arab" : de("Arabic")}
               </Link>
               .
             </p>

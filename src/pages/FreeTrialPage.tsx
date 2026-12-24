@@ -110,7 +110,7 @@ const FreeTrialPage = () => {
     return ordered.map((slot) => ({
       key: `${slot.date}-${slot.startTime}-${slot.language ?? "any"}`,
       day: slot.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz }),
-      time: slot.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }),
+      time: slot.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: language !== "de", timeZone: tz }),
       languageLabel: [
         slot.language === "arabic"
           ? (isAr ? "الحصة بالعربية" : isId ? "Kelas berbahasa Arab" : de("Class in Arabic"))
@@ -328,7 +328,7 @@ const FreeTrialPage = () => {
                   {tr("Conversation Café · the first stop", "مقهى المحادثة · المحطة الأولى", "Conversation Café · pemberhentian pertama")}
                 </span>
 
-                <h1 className="font-display text-5xl md:text-7xl font-black text-foreground leading-[0.95] tracking-tight mb-5">
+                <h1 className={`font-display ${language === "de" ? "text-4xl md:text-5xl lg:text-6xl" : "text-5xl md:text-7xl"} font-black text-foreground leading-[0.95] tracking-tight mb-5`}>
                   {tr("Your first Korean class,", "أول حصة كورية", "Kelas Korea pertamamu,")}
                   <br />
                   <span className="relative inline-block mt-2">

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState, useRef, useEffect } from "react";
 import { ArrowRight, Clock, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -137,7 +138,7 @@ const LearningRoadmap = () => {
 
   const active = STAGES[activeStep] ?? STAGES[0];
   const activeMeta = getMeta(active.key);
-  const activeChips = chipsFrom(isAr ? active.eyebrow_ar : active.eyebrow_en);
+  const activeChips = chipsFrom(isAr ? active.eyebrow_ar : de(active.eyebrow_en));
   const activeWorld = LEVEL_WORLDS.get(active.key);
   const activeWorldImg = activeWorld ? WORLD_IMAGES[activeWorld.world] : undefined;
 
@@ -156,8 +157,8 @@ const LearningRoadmap = () => {
       >
         <span className="flex flex-col items-center gap-0.5 whitespace-nowrap rounded-2xl bg-charcoal px-3 py-2 text-center text-[11px] font-bold leading-tight text-ivory shadow-md">
           <KloverIcon name="game-crown" className="h-5 w-5" />
-          <span>{isAr ? "المستوى ٦" : isId ? "Level 6" : "Level 6"}</span>
-          <span className="font-medium text-ivory/70">{isAr ? "وما بعده" : isId ? "dan seterusnya" : "and beyond"}</span>
+          <span>{isAr ? "المستوى ٦" : isId ? "Level 6" : de("Level 6")}</span>
+          <span className="font-medium text-ivory/70">{isAr ? "وما بعده" : isId ? "dan seterusnya" : de("and beyond")}</span>
         </span>
       </div>
 
@@ -167,7 +168,7 @@ const LearningRoadmap = () => {
         const meta = getMeta(stage.key);
         const isActive = i === activeStep;
         const isStart = i === 0;
-        const label = isAr ? stage.title_ar : stage.title_en;
+        const label = isAr ? stage.title_ar : de(stage.title_en);
 
         return (
           <button
@@ -228,7 +229,7 @@ const LearningRoadmap = () => {
                 ? `${toArabicDigits(STAGES.length)} محطات · من الهانغول للمستوى ٦`
                 : isId
                 ? `${STAGES.length} pemberhentian · Hangul → Level 6`
-                : `${STAGES.length} stops · Hangul → Level 6`}
+                : deT`${STAGES.length} stops · Hangul → Level 6`}
             </span>
             <h2 className="mt-4 text-4xl font-extrabold leading-tight text-foreground md:text-5xl">
               {t("roadmap", "title")}
@@ -250,7 +251,7 @@ const LearningRoadmap = () => {
                 ivory ground this line measured 4.13:1 at `text-sm` - under the
                 4.5:1 AA floor for body text. */}
             <p className="mt-1 text-sm text-muted-foreground">
-              {isAr ? "الضغط على أي محطة يعرض تفاصيلها" : isId ? "Ketuk pemberhentian mana pun di jalur untuk detailnya" : "Tap any stop on the path for its details"}
+              {isAr ? "الضغط على أي محطة يعرض تفاصيلها" : isId ? "Ketuk pemberhentian mana pun di jalur untuk detailnya" : de("Tap any stop on the path for its details")}
             </p>
           </div>
 
@@ -282,7 +283,7 @@ const LearningRoadmap = () => {
                 </span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-bold leading-tight text-foreground sm:text-lg">
-                    {isAr ? active.title_ar : active.title_en}
+                    {isAr ? active.title_ar : de(active.title_en)}
                   </h3>
                   {activeWorld && (
                     <p className="mt-1 text-xs font-semibold text-muted-foreground">
@@ -306,7 +307,7 @@ const LearningRoadmap = () => {
                   </div>
 
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {isAr ? active.blurb_ar : active.blurb_en}
+                    {isAr ? active.blurb_ar : de(active.blurb_en)}
                   </p>
 
                   {activeWorld && activeWorldImg && (
@@ -316,7 +317,7 @@ const LearningRoadmap = () => {
                       alt={
                         isAr
                           ? `رسمة ${WORLD_NAMES[activeWorld.world].ar} من عالم كلوفرز`
-                          : `${WORLD_NAMES[activeWorld.world].en}, a painted scene from the Klovers world`
+                          : deT`${WORLD_NAMES[activeWorld.world].en}, a painted scene from the Klovers world`
                       }
                       width={1600}
                       height={900}

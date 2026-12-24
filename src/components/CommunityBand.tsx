@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Send, Facebook } from "lucide-react";
 import { logLeadEvent } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -50,7 +51,7 @@ const CommunityBand = () => {
     ? "صديقان مع كلوبي في نزهة على ضفاف نهر الهان"
     : isId
       ? "Dua sahabat dan Cluby piknik di tepi sungai Han"
-      : "Two friends and Cluby at a picnic by the Han river";
+      : de("Two friends and Cluby at a picnic by the Han river");
 
   return (
     <section className="relative overflow-hidden border-y border-charcoal/10 bg-primary dark:bg-klovers-yellow/90">
@@ -90,7 +91,7 @@ const CommunityBand = () => {
                 ? `أكثر من ${toArabicDigits(COMMUNITY.replace(/[^0-9]/g, ""))} متابع في مجتمع كلوفرز`
                 : isId
                   ? `Bergabunglah dengan ${COMMUNITY} orang di komunitas Klovers`
-                  : `Join ${COMMUNITY} people in the Klovers community`}
+                  : deT`Join ${COMMUNITY} people in the Klovers community`}
             </p>
             {/* /70, not /65. Charcoal at 65% over this band's bg-primary
                 (yellow) measured 4.40:1 in light and 4.00:1 over the dark
@@ -102,7 +103,7 @@ const CommunityBand = () => {
                 ? "متابعونا على وسائل التواصل: أسئلة، وتدريب، ومتعلّمون يتعلّمون معًا"
                 : isId
                   ? "Pengikut kami di media sosial: tanya jawab, latihan, dan sesama pembelajar"
-                  : "Our followers across social media: questions, practice, and people learning alongside you"}
+                  : de("Our followers across social media: questions, practice, and people learning alongside you")}
             </p>
 
             {/* These two stay on logLeadEvent: clicking through to the
@@ -118,7 +119,7 @@ const CommunityBand = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "community", cta_label: "community_band_telegram" }); } catch {} }}
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                {isAr ? "تيليجرام" : isId ? "Telegram" : "Telegram"}
+                {isAr ? "تيليجرام" : isId ? "Telegram" : de("Telegram")}
               </a>
               <a
                 href="https://www.facebook.com/kloversegy"
@@ -128,7 +129,7 @@ const CommunityBand = () => {
                 onClick={() => { try { logLeadEvent({ source_type: "community", cta_label: "community_band_facebook" }); } catch {} }}
               >
                 <Facebook className="h-4 w-4" aria-hidden="true" />
-                {isAr ? "فيسبوك" : isId ? "Facebook" : "Facebook"}
+                {isAr ? "فيسبوك" : isId ? "Facebook" : de("Facebook")}
               </a>
             </div>
           </div>

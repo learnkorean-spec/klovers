@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
@@ -41,17 +42,17 @@ const PlacementTestCTA = () => {
   const LEVELS = [
     // 25 Sep 2026 (QA): Klovers levels, the ones /placement-test measures
     // (Hangul to Level 4). The card showed CEFR A1-C2, which the test does not.
-    { label: isAr ? "تأسيس الهانغول" : isId ? "Dasar Hangul" : "Hangul Foundation", color: "bg-klovers-yellow/35", width: "w-[20%]" },
-    { label: isAr ? "المستوى ١" : isId ? "Level 1" : "Level 1", color: "bg-klovers-yellow/55", width: "w-[40%]" },
-    { label: isAr ? "المستوى ٢" : isId ? "Level 2" : "Level 2", color: "bg-klovers-yellow/75", width: "w-[60%]" },
-    { label: isAr ? "المستوى ٣" : isId ? "Level 3" : "Level 3", color: "bg-klovers-yellow", width: "w-[80%]" },
-    { label: isAr ? "المستوى ٤" : isId ? "Level 4" : "Level 4", color: "bg-foreground", width: "w-[100%]" },
+    { label: isAr ? "تأسيس الهانغول" : isId ? "Dasar Hangul" : de("Hangul Foundation"), color: "bg-klovers-yellow/35", width: "w-[20%]" },
+    { label: isAr ? "المستوى ١" : isId ? "Level 1" : de("Level 1"), color: "bg-klovers-yellow/55", width: "w-[40%]" },
+    { label: isAr ? "المستوى ٢" : isId ? "Level 2" : de("Level 2"), color: "bg-klovers-yellow/75", width: "w-[60%]" },
+    { label: isAr ? "المستوى ٣" : isId ? "Level 3" : de("Level 3"), color: "bg-klovers-yellow", width: "w-[80%]" },
+    { label: isAr ? "المستوى ٤" : isId ? "Level 4" : de("Level 4"), color: "bg-foreground", width: "w-[100%]" },
   ];
 
   const FEATURES = [
-    { icon: "game-checklist-pencil" as KloverIconName, label: isAr ? "أسئلة بأسلوب الامتحانات" : isId ? "Soal bergaya ujian asli" : "Real exam-style questions" },
-    { icon: "calendar-check" as KloverIconName, label: isAr ? "إنهاء الاختبار في أي وقت" : isId ? "Selesaikan kapan saja" : "Finish when you like" },
-    { icon: "growth-chart" as KloverIconName, label: isAr ? "حسب مستويات كلوفرز" : isId ? "Disesuaikan dengan level kami" : "Matched to our levels" },
+    { icon: "game-checklist-pencil" as KloverIconName, label: isAr ? "أسئلة بأسلوب الامتحانات" : isId ? "Soal bergaya ujian asli" : de("Real exam-style questions") },
+    { icon: "calendar-check" as KloverIconName, label: isAr ? "إنهاء الاختبار في أي وقت" : isId ? "Selesaikan kapan saja" : de("Finish when you like") },
+    { icon: "growth-chart" as KloverIconName, label: isAr ? "حسب مستويات كلوفرز" : isId ? "Disesuaikan dengan level kami" : de("Matched to our levels") },
     { icon: "lightbulb-sprout" as KloverIconName, label: t("placementCta.featureInstant") },
   ];
 
@@ -138,7 +139,7 @@ const PlacementTestCTA = () => {
                 ? "اختبار قراءة مجاني يحدّد المستوى من الهانغول حتى المستوى الرابع، ويوضّح نقطة البداية المناسبة. الإجابة عمّا هو معروف، والتوقف عندما تصبح الأسئلة أصعب."
                 : isId
                 ? "Tes membaca gratis yang menempatkanmu dari Hangul hingga Level 4 dan menunjukkan di mana harus memulai. Jawab yang kamu bisa, dan berhenti saat soal mulai lebih sulit."
-                : "A free reading test that places you from Hangul to Level 4 and tells you where to start with us. Answer what you can, and stop when the questions get ahead of you."}
+                : de("A free reading test that places you from Hangul to Level 4 and tells you where to start with us. Answer what you can, and stop when the questions get ahead of you.")}
             </p>
 
             {/* Feature pills */}
@@ -175,8 +176,8 @@ const PlacementTestCTA = () => {
                     <KloverIcon name="game-checklist-pencil" className="h-8 w-8" />
                   </div>
                   <div>
-                    <p className="text-white font-bold text-sm">{isAr ? "اختبار تحديد المستوى" : isId ? "Tes Penempatan Bahasa Korea" : "Korean Placement Test"}</p>
-                    <p className="text-white/70 text-xs">{isAr ? "كلوفرز" : "Klovers"}</p>
+                    <p className="text-white font-bold text-sm">{isAr ? "اختبار تحديد المستوى" : isId ? "Tes Penempatan Bahasa Korea" : de("Korean Placement Test")}</p>
+                    <p className="text-white/70 text-xs">{isAr ? "كلوفرز" : de("Klovers")}</p>
                   </div>
                 </div>
 
@@ -211,7 +212,7 @@ const PlacementTestCTA = () => {
                   {/* Read from the bank, not typed. topikPapers.ts throws at
                       import if EXAM_MAX stops being 52, so this line and the
                       real test can never disagree. */}
-                  <span className="text-xs text-muted-foreground">{isAr ? `${toArabicDigits(EXAM_MAX)} سؤالًا · الإنهاء متاح في أي وقت` : isId ? `${EXAM_MAX} soal · bisa selesai lebih awal kapan saja` : `${EXAM_MAX} questions · finish early any time`}</span>
+                  <span className="text-xs text-muted-foreground">{isAr ? `${toArabicDigits(EXAM_MAX)} سؤالًا · الإنهاء متاح في أي وقت` : isId ? `${EXAM_MAX} soal · bisa selesai lebih awal kapan saja` : deT`${EXAM_MAX} questions · finish early any time`}</span>
                   <span className="text-xs font-bold text-foreground">{t("placementCta.free")}</span>
                 </div>
               </div>

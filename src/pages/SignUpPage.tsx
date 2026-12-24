@@ -295,7 +295,7 @@ const SignUpPage = () => {
             </p>
             {/* Benefit pills */}
             <div className={`flex-wrap justify-center gap-2 pt-3 ${learning && learning !== "korean" || redirectTo?.startsWith("/hu") ? "hidden" : "flex"}`}>
-              {(isAr ? ["اختبار مستوى مجاني", "ألعاب تعليمية تفاعلية", "كتاب دراسي كامل"] : isId ? ["Tes penempatan gratis", "Game belajar interaktif", "Akses buku pelajaran lengkap"] : ["Free placement test", "Interactive learning games", "Full textbook access"]).map((b, i) => {
+              {(isAr ? ["اختبار مستوى مجاني", "ألعاب تعليمية تفاعلية", "كتاب دراسي كامل"] : isId ? ["Tes penempatan gratis", "Game belajar interaktif", "Akses buku pelajaran lengkap"] : ["Free placement test", "Interactive learning games", "Full textbook access"].map((x) => de(x))).map((b, i) => {
                 const pillIcon = PILL_ICONS[i] ?? "growth-chart";
                 return (
                   <span key={b} className="inline-flex items-center gap-1 text-[11px] bg-muted text-muted-foreground px-2.5 py-1 rounded-full font-medium">

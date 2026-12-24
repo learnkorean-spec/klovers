@@ -1,3 +1,4 @@
+import { de, deDeep } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight, Briefcase, Clapperboard, GraduationCap, Plane, Sprout, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -119,7 +120,7 @@ const WhyLearnKorean = () => {
   // Article links (CARDS[...].href) only have ar/en twins, so Bahasa routes
   // to the English article like any other non-Arabic visitor.
   const lang = isAr ? "ar" : "en";
-  const copy = isId ? COPY.id : COPY[lang];
+  const copy = isId ? COPY.id : (deDeep(COPY[lang]) as typeof COPY.en);
 
   return (
     <section className="relative overflow-hidden bg-charcoal py-16 md:py-28">
@@ -214,7 +215,7 @@ const WhyLearnKorean = () => {
         <figure className="mx-auto mt-12 grid max-w-5xl items-center gap-6 overflow-hidden rounded-3xl border border-klovers-yellow/40 bg-ivory/[0.06] md:mt-16 md:grid-cols-[2fr_3fr]">
           <img
             src="/assets/story/trio-journey-start.webp"
-            alt={isAr ? "آدم ولينا وكلوبي بحقائب سفر صفراء أمام خريطة العالم، ومسافر يلوّح لهم" : isId ? "Adam, Lina dan Cluby dengan koper kuning di depan peta dunia, seorang musafir melambai ke arah mereka" : "Adam, Lina and Cluby with yellow suitcases in front of a world map, a fellow traveler waving to them"}
+            alt={isAr ? "آدم ولينا وكلوبي بحقائب سفر صفراء أمام خريطة العالم، ومسافر يلوّح لهم" : isId ? "Adam, Lina dan Cluby dengan koper kuning di depan peta dunia, seorang musafir melambai ke arah mereka" : de("Adam, Lina and Cluby with yellow suitcases in front of a world map, a fellow traveler waving to them")}
             width={720}
             height={800}
             loading="lazy"
@@ -223,17 +224,17 @@ const WhyLearnKorean = () => {
           />
           <figcaption className="px-6 pb-7 text-center md:py-8 md:pe-10 md:ps-0 md:text-start">
             <span className="inline-block rounded-full bg-klovers-yellow px-3 py-1 text-xs font-bold uppercase tracking-widest text-charcoal">
-              {isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : "The Klovers story"}
+              {isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : de("The Klovers story")}
             </span>
             <p className="mt-4 font-display text-2xl font-extrabold leading-tight text-ivory md:text-4xl">
-              {isAr ? "كوريا أولًا. ثم العالم." : isId ? "Korea dulu. Lalu dunia." : "Korea first. Then the world."}
+              {isAr ? "كوريا أولًا. ثم العالم." : isId ? "Korea dulu. Lalu dunia." : de("Korea first. Then the world.")}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ivory/70 md:text-base">
               {isAr
                 ? "آدم ولينا صديقان يتعلّمان معًا، وكلوبي رفيقهما الذي يتذكّر كل ما يتعلّمانه. بدأت رحلتهم من كوريا، ومع كل لغة جديدة في كلوفرز يسافرون إلى بلدها، ويتقدّم كل جزء من الحكاية مع تقدّمك الحقيقي في التعلّم."
                 : isId
                   ? "Adam dan Lina adalah sahabat yang belajar bersama, dan Cluby adalah teman yang mengingat semua yang mereka pelajari. Perjalanan mereka dimulai dari Korea, dan dengan setiap bahasa baru di Klovers mereka berpindah ke negara bahasa itu, setiap bagian kisahnya maju seiring kemajuan belajarmu yang sesungguhnya."
-                  : "Adam and Lina are friends who learn together, and Cluby is the companion who remembers everything they learn. Their journey starts in Korea. With every new language at Klovers, they travel to its country, and each part of the story moves forward only as your real learning does."}
+                  : de("Adam and Lina are friends who learn together, and Cluby is the companion who remembers everything they learn. Their journey starts in Korea. With every new language at Klovers, they travel to its country, and each part of the story moves forward only as your real learning does.")}
             </p>
           </figcaption>
         </figure>

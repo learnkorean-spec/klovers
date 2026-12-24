@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 
 /**
@@ -325,7 +326,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                     onClick={() => choose(nextStop.key)}
                     className="inline-flex items-center justify-center rounded-full border border-[#1A1A1A]/20 px-6 py-3 text-sm font-semibold hover:bg-neutral-100"
                   >
-                    {tr(`Next stop: ${nextStop.en}`, `المحطة التالية: ${nextStop.ar}`)} {isAr ? "←" : "→"}
+                    {tr(deT`Next stop: ${nextStop.en}`, `المحطة التالية: ${nextStop.ar}`)} {isAr ? "←" : "→"}
                   </button>
                 )}
               </div>

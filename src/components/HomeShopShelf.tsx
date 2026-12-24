@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -48,7 +49,7 @@ const HomeShopShelf = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : en);
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : de(en));
 
   const sectionRef = useRef<HTMLElement>(null);
   const [listings, setListings] = useState<Listing[] | null>(null);
@@ -135,7 +136,7 @@ const HomeShopShelf = () => {
             <div className="mt-8 flex items-end gap-4 border-b-4 border-charcoal/80 pb-3 dark:border-foreground/60">
               <img
                 src={BOOK_COVERS[bookId]}
-                alt={isAr ? `غلاف كتاب ${book.titleAr}` : `Cover of ${book.titleEn}`}
+                alt={isAr ? `غلاف كتاب ${book.titleAr}` : deT`Cover of ${book.titleEn}`}
                 width={300}
                 height={388}
                 loading="lazy"
@@ -144,7 +145,7 @@ const HomeShopShelf = () => {
               />
               <div className="min-w-0 pb-1">
                 <p className="font-display text-lg font-bold leading-snug">
-                  {isAr ? book.titleAr : book.titleEn}
+                  {isAr ? book.titleAr : de(book.titleEn)}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {/* Both lines are the book's own, from src/constants/books.ts.
@@ -153,7 +154,7 @@ const HomeShopShelf = () => {
                       including its page count — so the shelf and the book it
                       advertises were two independent copies of the same facts.
                       Only the trailing format note is ours. */}
-                  {isAr ? `${book.subtitleAr} · كتاب رقمي` : `${book.subtitleEn} · digital book`}
+                  {isAr ? `${book.subtitleAr} · كتاب رقمي` : deT`${book.subtitleEn} · digital book`}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {tr("Answer key included. Opens in My books after purchase.", "مع مفتاح الإجابات. يُفتح في «كتبي» بعد الشراء.", "Termasuk kunci jawaban. Terbuka di Buku Saya setelah pembelian.")}

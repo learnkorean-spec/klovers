@@ -120,7 +120,7 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
         ) : isId ? (
           <>Kelas kelompok langsung mulai dari <strong className="text-foreground">{amount}/bulan</strong> · 4 kelas langsung</>
         ) : (
-          <>Live group classes from <strong className="text-foreground">{amount}/month</strong> · 4 live classes</>
+          <>{de("Live group classes from")} <strong className="text-foreground">{amount}{de("/month")}</strong> {de("· 4 live classes")}</>
         )
       ) : isAr ? (
         "الأسعار حسب البلد"

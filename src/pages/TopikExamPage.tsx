@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import KloverIcon from "@/components/KloverIcon";
 import { useSEO } from "@/hooks/useSEO";
@@ -46,19 +47,19 @@ const TopikExamPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
 
   useSEO({
     title: isAr
       ? "التحضير لاختبار TOPIK: الشكل والدرجات وخطة الدراسة"
       : isId
       ? "Persiapan Ujian TOPIK: Format, Penilaian & Rencana Belajar"
-      : "TOPIK Exam Preparation: Format, Scoring & Study Plan",
+      : de("TOPIK Exam Preparation: Format, Scoring & Study Plan"),
     description: isAr
       ? "كيف يعمل اختبار TOPIK للغة الكورية: المستويان الأول والثاني، والأقسام، والتوقيت، والدرجة المطلوبة لكل مستوى، مع مسار كلوفرز للتحضير بنماذج سابقة وتدريب على الكتابة."
       : isId
       ? "Cara kerja ujian TOPIK: TOPIK I dan II, bagian-bagiannya, waktu, dan nilai yang dibutuhkan tiap level, plus jalur TOPIK Klovers dengan soal ujian lama dan latihan menulis."
-      : "How the TOPIK exam works: TOPIK I and II, sections, timing and the score for each level, plus the Klovers TOPIK track with past papers and writing practice.",
+      : de("How the TOPIK exam works: TOPIK I and II, sections, timing and the score for each level, plus the Klovers TOPIK track with past papers and writing practice."),
     canonical: "https://kloversegy.com/topik-exam-preparation",
   });
 
@@ -126,7 +127,7 @@ const TopikExamPage = () => {
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   {TOPIK_I.map((l) => (
                     <div key={l.level} className="rounded-xl bg-klovers-yellow px-3 py-2 text-center">
-                      <p className="text-xs font-bold text-charcoal">{tr(`Level ${l.level}`, `المستوى ${toArabicDigits(l.level)}`, `Level ${l.level}`)}</p>
+                      <p className="text-xs font-bold text-charcoal">{tr(deT`Level ${l.level}`, `المستوى ${toArabicDigits(l.level)}`, `Level ${l.level}`)}</p>
                       <p className="text-sm font-extrabold text-charcoal" dir="ltr">{isAr ? toArabicDigits(l.score) : l.score}</p>
                     </div>
                   ))}
@@ -143,7 +144,7 @@ const TopikExamPage = () => {
                 <div className="mt-5 grid grid-cols-2 gap-2">
                   {TOPIK_II.map((l) => (
                     <div key={l.level} className="rounded-xl bg-klovers-yellow px-3 py-2 text-center">
-                      <p className="text-xs font-bold text-charcoal">{tr(`Level ${l.level}`, `المستوى ${toArabicDigits(l.level)}`, `Level ${l.level}`)}</p>
+                      <p className="text-xs font-bold text-charcoal">{tr(deT`Level ${l.level}`, `المستوى ${toArabicDigits(l.level)}`, `Level ${l.level}`)}</p>
                       <p className="text-sm font-extrabold text-charcoal" dir="ltr">{isAr ? toArabicDigits(l.score) : l.score}</p>
                     </div>
                   ))}

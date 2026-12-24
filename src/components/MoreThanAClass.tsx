@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -124,17 +125,17 @@ const MoreThanAClass = () => {
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <span className="mb-4 inline-block rounded-full border border-charcoal/10 bg-klovers-yellow px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-charcoal">
-            {isAr ? "أكثر من مجرد حصص" : isId ? "Lebih dari sekadar kelas langsung" : "More than live classes"}
+            {isAr ? "أكثر من مجرد حصص" : isId ? "Lebih dari sekadar kelas langsung" : de("More than live classes")}
           </span>
           <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl">
-            {isAr ? "كل ما يلزم للاستمرار" : isId ? "Semua yang membuatmu terus maju" : "Everything that keeps you going"}
+            {isAr ? "كل ما يلزم للاستمرار" : isId ? "Semua yang membuatmu terus maju" : de("Everything that keeps you going")}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
             {isAr
               ? "الحصة هي البداية، والتدريب والألعاب والثقافة لتثبيت الدروس."
               : isId
               ? "Kelas adalah awalnya. Latihan, permainan, dan budaya membuatnya melekat."
-              : "The class is where it starts. Practice, games and culture make it stick."}
+              : de("The class is where it starts. Practice, games and culture make it stick.")}
           </p>
         </div>
 
@@ -162,10 +163,10 @@ const MoreThanAClass = () => {
                   <KloverIcon name={d.icon} className="mb-2 h-11 w-11 sm:h-12 sm:w-12" />
                 ) : null}
                 <h3 className="flex items-center gap-1 font-display text-base font-bold">
-                  {isAr ? d.titleAr : isId ? d.titleId : d.titleEn}
+                  {isAr ? d.titleAr : isId ? d.titleId : de(d.titleEn)}
                   <ArrowRight className="h-4 w-4 opacity-60 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true" />
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-charcoal/70">{isAr ? d.bodyAr : isId ? d.bodyId : d.bodyEn}</p>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-charcoal/70">{isAr ? d.bodyAr : isId ? d.bodyId : de(d.bodyEn)}</p>
               </Link>
             ))}
           </div>
@@ -173,7 +174,7 @@ const MoreThanAClass = () => {
           {/* The hanok-alley scene, end side, large screens only. */}
           <img
             src="/assets/cluby/scene-hanok.webp"
-            alt={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : isId ? "Adam, Lina, dan Cluby berjalan di gang hanok di bawah bunga sakura" : "Adam, Lina and Cluby walking through a hanok alley under cherry blossoms"}
+            alt={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : isId ? "Adam, Lina, dan Cluby berjalan di gang hanok di bawah bunga sakura" : de("Adam, Lina and Cluby walking through a hanok alley under cherry blossoms")}
             width={1086}
             height={1448}
             loading="lazy"
@@ -190,13 +191,13 @@ const MoreThanAClass = () => {
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
           >
             <KloverIcon name="flashcard-ga" className="h-6 w-6" />
-            {isAr ? "بداية مع الهانغول؟ ورقة البداية المجانية" : isId ? "Baru mengenal Hangul? Dapatkan lembar awal gratis" : "New to Hangul? Get the free starter sheet"}
+            {isAr ? "بداية مع الهانغول؟ ورقة البداية المجانية" : isId ? "Baru mengenal Hangul? Dapatkan lembar awal gratis" : de("New to Hangul? Get the free starter sheet")}
           </Link>
           <Link
             to="/blog"
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground/70"
           >
-            {isAr ? "قراءة المدونة" : isId ? "Baca Jurnal" : "Read the Journal"}
+            {isAr ? "قراءة المدونة" : isId ? "Baca Jurnal" : de("Read the Journal")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </p>

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
@@ -286,7 +287,7 @@ const TestimonialsSection = () => {
         >
           <KloverIcon name="game-chat-smile" className="h-5 w-5" />
           <span className="text-sm font-semibold text-charcoal">
-            {isAr ? "المراجعات على فيسبوك" : isId ? "Ulasan di Facebook" : "Reviews on Facebook"}
+            {isAr ? "المراجعات على فيسبوك" : isId ? "Ulasan di Facebook" : de("Reviews on Facebook")}
           </span>
         </a>
 
@@ -339,7 +340,7 @@ const TestimonialsSection = () => {
               ? `من ${toArabicDigits(FACEBOOK_RECOMMENDATIONS.count)} مراجعة على فيسبوك`
               : isId
               ? `dari ${FACEBOOK_RECOMMENDATIONS.count} ulasan di Facebook`
-              : `from ${FACEBOOK_RECOMMENDATIONS.count} reviews on Facebook`}
+              : deT`from ${FACEBOOK_RECOMMENDATIONS.count} reviews on Facebook`}
           </span>
         </div>
 

@@ -2,6 +2,7 @@ import CourseLanguageBar from "@/components/CourseLanguageBar";
 import CourseTrustLine from "@/components/CourseTrustLine";
 import OtherCourses from "@/components/OtherCourses";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useSEO } from "@/hooks/useSEO";
@@ -25,12 +26,12 @@ const CoursesPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "دورات اللغة الكورية" : isId ? "Kursus Bahasa Korea" : "Korean Courses",
+    title: isAr ? "دورات اللغة الكورية" : isId ? "Kursus Bahasa Korea" : de("Korean Courses"),
     description: isAr
       ? "دورات كلوفرز الكورية: الحروف الكورية (الهانغول) في أربع حصص، ثم المستويات من ١ إلى ٦ تمهيدًا لاختبار TOPIK من ١ إلى ٦. حصص مباشرة مع المعلمة بالعربية أو الإنجليزية."
       : isId
       ? "Kursus bahasa Korea Klovers: alfabet Hangul dalam empat kelas, lalu Level 1-6 menuju TOPIK 1-6. Kelas langsung bersama pengajar, dalam bahasa Arab atau Inggris."
-      : "Klovers Korean courses: the Hangul alphabet in four classes, then Levels 1-6 preparing you toward TOPIK 1-6. Live classes with a teacher, in Arabic or English.",
+      : de("Klovers Korean courses: the Hangul alphabet in four classes, then Levels 1-6 preparing you toward TOPIK 1-6. Live classes with a teacher, in Arabic or English."),
     canonical: "https://kloversegy.com/courses",
   });
 
@@ -54,7 +55,7 @@ const CoursesPage = () => {
     script.text = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: isAr ? "دورات اللغة الكورية في كلوفرز" : "Korean Language Courses at Klovers",
+      name: isAr ? "دورات اللغة الكورية في كلوفرز" : de("Korean Language Courses at Klovers"),
       url: pageUrl,
       ...(isAr ? { inLanguage: "ar" } : {}),
       itemListElement: LEVELS.map((level, index) => {
@@ -70,7 +71,7 @@ const CoursesPage = () => {
               ? card.blurb_ar
               : level.description_en.replace(/\s*\(≈ CEFR [A-C][12]\)/, ""),
             inLanguage: ["ar", "en"],
-            teaches: isAr ? "اللغة الكورية" : "Korean",
+            teaches: isAr ? "اللغة الكورية" : de("Korean"),
             provider: { "@id": "https://kloversegy.com/#organization" },
             url: `${pageUrl}#${level.key}`,
           },
@@ -81,7 +82,7 @@ const CoursesPage = () => {
     return () => { document.getElementById("courses-schema")?.remove(); };
   }, [isAr]);
 
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
 
   // World mode + brand guard (27 Sep 2026): the week is told as three stops
   // in the Klovers world, in neutral MSA, with Klovers icons instead of
@@ -151,14 +152,14 @@ const CoursesPage = () => {
             ? "آدم ولينا وكلوبي يصعدون درجات طريق حجري نحو جناح هانوك على قمة تلّة في سيول"
             : isId
             ? "Adam, Lina dan Cluby menaiki jalan batu menuju paviliun hanok di atas bukit Seoul"
-            : "Adam, Lina and Cluby climbing a stone path toward a hanok pavilion on a Seoul hilltop"}
-          eyebrow={isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : "The Klovers story"}
-          title={isAr ? "مستوى بعد مستوى، مثل آدم ولينا" : isId ? "Level demi level, seperti Adam dan Lina" : "One level at a time, like Adam and Lina"}
+            : de("Adam, Lina and Cluby climbing a stone path toward a hanok pavilion on a Seoul hilltop")}
+          eyebrow={isAr ? "حكاية كلوفرز" : isId ? "Kisah Klovers" : de("The Klovers story")}
+          title={isAr ? "مستوى بعد مستوى، مثل آدم ولينا" : isId ? "Level demi level, seperti Adam dan Lina" : de("One level at a time, like Adam and Lina")}
           body={isAr
             ? "آدم ولينا يصعدان الطريق نفسه الذي تصعده: الهانغول أولًا، ثم المستويات من ١ إلى ٦. وكلوبي يمشي معهما ويتذكّر كل كلمة يتعلّمانها. في كلوفرز، تتقدّم الحكاية فقط عندما يتقدّم تعلّمك الحقيقي."
             : isId
             ? "Adam dan Lina menempuh jalan yang sama denganmu: Hangul lebih dulu, lalu Level 1 sampai 6. Cluby berjalan bersama mereka dan mengingat setiap kata yang mereka pelajari. Di Klovers, kisah ini hanya berlanjut saat pembelajaranmu yang sesungguhnya juga berlanjut."
-            : "Adam and Lina climb the same path you do: Hangul first, then Levels 1 to 6. Cluby walks with them and remembers every word they learn. At Klovers, the story moves forward only when your real learning does."}
+            : de("Adam and Lina climb the same path you do: Hangul first, then Levels 1 to 6. Cluby walks with them and remembers every word they learn. At Klovers, the story moves forward only when your real learning does.")}
         />
 
         {/* The journey map (Re, 18 Nov 2026), same idea on every site. Canon: languageJourney.korean. */}

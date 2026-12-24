@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 /**
  * "The journey continues" (Re, 19 Nov 2026: "add my characters to continue
  * the journey to meet people to share interests"). Lina, Adam and Cluby, who
@@ -84,12 +85,12 @@ const CHAPTERS: Chapter[] = [
 
 /** Full section for the PolyglotMatch landing page. */
 export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: boolean }) {
-  const t = (v: { en: string; ar: string; id: string }) => (isAr ? v.ar : isId ? v.id : v.en);
+  const t = (v: { en: string; ar: string; id: string }) => (isAr ? v.ar : isId ? v.id : de(v.en));
   return (
     <section className="relative mx-auto max-w-6xl px-6 pb-14 sm:pb-24" aria-labelledby="pm-journey-title">
       <div className="mb-10 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFE600]/40 bg-[#FFE600]/10 px-4 py-1.5 text-[13px] font-bold text-[#FFE600]">
-          🍀 {isAr ? "رحلة كلوفرز مستمرة" : isId ? "Perjalanan KLOVERS berlanjut" : "The KLOVERS journey continues"}
+          🍀 {isAr ? "رحلة كلوفرز مستمرة" : isId ? "Perjalanan KLOVERS berlanjut" : de("The KLOVERS journey continues")}
         </span>
         <h2 id="pm-journey-title" className="pm-display mt-5 text-[26px] font-bold sm:text-[34px]">
           {isAr ? (
@@ -111,7 +112,7 @@ export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: 
             ? "تعلّموا الكورية معًا من قرية الهانغول حتى سيول. الآن تبدأ الرحلة التالية: أشخاص حقيقيون من بلاد مختلفة يشاركونهم نفس الاهتمامات. وأنت معهم."
             : isId
             ? "Mereka belajar bahasa Korea bersama, dari Desa Hangul hingga Seoul. Sekarang perjalanan berikutnya dimulai: orang-orang sungguhan dari berbagai tempat yang punya minat yang sama. Dan kamu ikut juga."
-            : "They learned Korean together, from Hangul Village all the way to Seoul. Now the next trip starts: real people from different places who share the same interests. And you are coming too."}
+            : de("They learned Korean together, from Hangul Village all the way to Seoul. Now the next trip starts: real people from different places who share the same interests. And you are coming too.")}
         </p>
       </div>
 
@@ -188,7 +189,7 @@ export function ExchangeJourneyStrip({
   className?: string;
   tone?: "midnight" | "classic";
 }) {
-  const faces = CHAPTERS.map((c) => ({ src: c.face, alt: isAr ? c.name.ar : isId ? c.name.id : c.name.en }));
+  const faces = CHAPTERS.map((c) => ({ src: c.face, alt: isAr ? c.name.ar : isId ? c.name.id : de(c.name.en) }));
   const classic = tone === "classic";
   return (
     <div
@@ -223,7 +224,7 @@ export function ExchangeJourneyStrip({
           </>
         ) : (
           <>
-            <span className={`font-extrabold ${classic ? "text-klovers-yellow" : "text-[#FFE600]"}`}>Our journey continues:</span> after Korea, we meet friends who share our interests. Pick yours and come along.
+            <span className={`font-extrabold ${classic ? "text-klovers-yellow" : "text-[#FFE600]"}`}>{de("Our journey continues:")}</span>{" "}{de("after Korea, we meet friends who share our interests. Pick yours and come along.")}
           </>
         )}
       </p>

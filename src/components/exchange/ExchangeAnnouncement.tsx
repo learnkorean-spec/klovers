@@ -1,3 +1,4 @@
+import { deDeep } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, X } from "lucide-react";
@@ -54,7 +55,7 @@ const dismissed = () => {
 export default function ExchangeAnnouncement({ isAr, isId = false, surface }: { isAr: boolean; isId?: boolean; surface: "korean_dashboard" | "english_dashboard" }) {
   const [hidden, setHidden] = useState(dismissed);
   if (hidden) return null;
-  const c = COPY[isAr ? "ar" : isId ? "id" : "en"];
+  const c = deDeep(COPY[isAr ? "ar" : isId ? "id" : "en"]) as typeof COPY.en;
 
   const hide = () => {
     try {

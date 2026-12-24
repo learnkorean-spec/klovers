@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -221,12 +222,12 @@ const KoreanPlacementPage = () => {
   const { toast } = useToast();
 
   useSEO({
-    title: isAr ? "اختبار تحديد المستوى في اللغة الكورية" : isId ? "Tes Penempatan Bahasa Korea" : "Korean Placement Test",
+    title: isAr ? "اختبار تحديد المستوى في اللغة الكورية" : isId ? "Tes Penempatan Bahasa Korea" : de("Korean Placement Test"),
     description: isAr
       ? "اختبار مجاني لتحديد المستوى في اللغة الكورية من كلوفرز: أسئلة قراءة بصيغ امتحان TOPIK تحدّد المستوى من تأسيس الهانغول حتى المستوى الرابع، مع ترشيح الدورة المناسبة."
       : isId
       ? "Ikuti tes penempatan bahasa Korea gratis dari Klovers. Temukan level TOPIK kamu dan dapatkan kelas yang paling cocok untuk perjalanan belajarmu."
-      : "Take the free Klovers Korean placement test. Discover your TOPIK level and find the perfect course for your learning journey.",
+      : de("Take the free Klovers Korean placement test. Discover your TOPIK level and find the perfect course for your learning journey."),
     canonical: "https://kloversegy.com/placement-test",
   });
 
@@ -288,17 +289,17 @@ const KoreanPlacementPage = () => {
     script.text = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Quiz",
-      "name": isAr ? "اختبار تحديد مستوى الكورية المجاني" : "Free Korean Language Placement Test",
+      "name": isAr ? "اختبار تحديد مستوى الكورية المجاني" : de("Free Korean Language Placement Test"),
       "description": isAr
         ? "اختبار مجاني لتحديد المستوى في اللغة الكورية من كلوفرز: أسئلة قراءة بصيغ امتحان TOPIK تحدّد المستوى من تأسيس الهانغول حتى المستوى الرابع، مع ترشيح الدورة المناسبة."
-        : "Take the free Klovers Korean placement test to discover your TOPIK level and find the perfect course.",
+        : de("Take the free Klovers Korean placement test to discover your TOPIK level and find the perfect course."),
       "url": isAr ? "https://kloversegy.com/ar/placement-test" : "https://kloversegy.com/placement-test",
       "inLanguage": isAr ? "ar" : "en",
       "provider": { "@id": "https://kloversegy.com/#organization" },
       "educationalAlignment": {
         "@type": "AlignmentObject",
         "educationalFramework": "TOPIK",
-        "targetName": isAr ? "إتقان اللغة الكورية" : "Korean Language Proficiency"
+        "targetName": isAr ? "إتقان اللغة الكورية" : de("Korean Language Proficiency")
       }
     });
     document.head.appendChild(script);
@@ -341,7 +342,7 @@ const KoreanPlacementPage = () => {
           setStep(Math.min(Math.max(d.step ?? 0, 0), EXAM_SECTIONS.length - 1));
           setStartedAt(d.startedAt ?? Date.now());
           setPhase("test");
-          toast({ title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : "Test resumed", description: isAr ? "استُعيد التقدّم السابق." : isId ? "Progres sebelumnya telah dipulihkan." : "Your previous progress has been restored." });
+          toast({ title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : de("Test resumed"), description: isAr ? "استُعيد التقدّم السابق." : isId ? "Progres sebelumnya telah dipulihkan." : de("Your previous progress has been restored.") });
         }
       }
     } catch { /* ignore */ }
@@ -381,7 +382,7 @@ const KoreanPlacementPage = () => {
     if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setMicError(isAr
         ? "لا يدعم هذا المتصفح التسجيل الصوتي. يمكن تخطّي هذا القسم، وستقيّمه المعلّمة في الحصة."
-        : "This browser cannot record audio. Skip this part, your teacher will assess it live.");
+        : de("This browser cannot record audio. Skip this part, your teacher will assess it live."));
       return;
     }
     try {
@@ -399,7 +400,7 @@ const KoreanPlacementPage = () => {
     } catch {
       setMicError(isAr
         ? "تعذّر الوصول إلى الميكروفون. يُرجى السماح للمتصفح باستخدامه، أو تخطّي هذا القسم."
-        : "Microphone access was denied. Allow it, or skip this part.");
+        : de("Microphone access was denied. Allow it, or skip this part."));
       setRecordingId(null);
     }
   };
@@ -517,12 +518,12 @@ const KoreanPlacementPage = () => {
       setSectionsSeen(parked.sectionsSeen);
       setPhase("result");
       toast({
-        title: isAr ? "حُفظت النتيجة" : isId ? "Hasil tersimpan" : "Your result is saved",
+        title: isAr ? "حُفظت النتيجة" : isId ? "Hasil tersimpan" : de("Your result is saved"),
         description: isAr
           ? "هذه نتيجة الاختبار الذي أُنجز للتو، وقد سُجّلت في الحساب."
           : isId
           ? "Ini hasil tes yang baru saja kamu selesaikan, sudah tersimpan di akunmu."
-          : "This is the test you just took, now on your account.",
+          : de("This is the test you just took, now on your account."),
       });
     })();
     return () => { cancelled = true; };
@@ -640,10 +641,10 @@ const KoreanPlacementPage = () => {
     const info = TOPIK_GRADES[res.grade];
     const text = isAr
       ? `أُنجز اختبار تحديد المستوى في اللغة الكورية من كلوفرز.\nالمستوى: ${info.labelAr}\nالاختبار متاح مجانًا: ${SITE_URL}/placement-test`
-      : `I took the Klovers Korean Placement Test!\nMy level: ${info.labelEn}\nFind yours → ${SITE_URL}/placement-test`;
+      : deT`I took the Klovers Korean Placement Test!\nMy level: ${info.labelEn}\nFind yours → ${SITE_URL}/placement-test`;
     navigator.clipboard.writeText(text)
-      .then(() => toast({ title: isAr ? "تم النسخ!" : isId ? "Berhasil disalin!" : "Copied to clipboard!", description: isAr ? "أصبحت مشاركة المستوى مع الأصدقاء متاحة." : isId ? "Sekarang kamu bisa bagikan levelmu ke teman." : "Share your level with friends." }))
-      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "يمكن نسخ الرابط لمشاركة النتيجة." : isId ? "Salin link ini untuk membagikan hasilmu." : "Copy the link to share your result." }));
+      .then(() => toast({ title: isAr ? "تم النسخ!" : isId ? "Berhasil disalin!" : de("Copied to clipboard!"), description: isAr ? "أصبحت مشاركة المستوى مع الأصدقاء متاحة." : isId ? "Sekarang kamu bisa bagikan levelmu ke teman." : de("Share your level with friends.") }))
+      .catch(() => toast({ title: `${SITE_URL}/placement-test`, description: isAr ? "يمكن نسخ الرابط لمشاركة النتيجة." : isId ? "Salin link ini untuk membagikan hasilmu." : de("Copy the link to share your result.") }));
   };
 
   const handleWhatsAppEnroll = (res: ExamResult) => {
@@ -652,7 +653,7 @@ const KoreanPlacementPage = () => {
       ? `مرحبًا، أُنجز اختبار تحديد المستوى والنتيجة: ${info.labelAr}. ما خطوات الحجز؟`
       : isId
       ? `Halo, saya sudah menyelesaikan tes penempatan dan level saya: ${info.labelEn}. Bagaimana cara booking?`
-      : `Hello! I finished the placement test and my level is: ${info.labelEn}. Can I book a place?`);
+      : deT`Hello! I finished the placement test and my level is: ${info.labelEn}. Can I book a place?`);
     trackAndOpenWhatsApp(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, { cta_label: "placement_enroll", metadata: { level: info.levelKey, score: res.score } });
   };
 
@@ -672,7 +673,7 @@ const KoreanPlacementPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-${res.grade}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل البطاقة!" : isId ? "Kartu berhasil diunduh!" : "Card downloaded!", description: isAr ? "يمكن مشاركة المستوى على مواقع التواصل." : isId ? "Bagikan levelmu di media sosial." : "Share your level on social media." });
+    toast({ title: isAr ? "تم تحميل البطاقة!" : isId ? "Kartu berhasil diunduh!" : de("Card downloaded!"), description: isAr ? "يمكن مشاركة المستوى على مواقع التواصل." : isId ? "Bagikan levelmu di media sosial." : de("Share your level on social media.") });
   };
 
   const handleDownloadCertificate = (res: ExamResult) => {
@@ -692,12 +693,12 @@ const KoreanPlacementPage = () => {
     a.href = canvas.toDataURL("image/png");
     a.download = `klovers-certificate-${res.grade}.png`;
     a.click();
-    toast({ title: isAr ? "تم تحميل الشهادة!" : isId ? "Sertifikat berhasil diunduh!" : "Certificate downloaded!", description: isAr ? "يمكن مشاركة الإنجاز على لينكدإن أو في السيرة الذاتية." : isId ? "Bagikan pencapaianmu di LinkedIn atau CV." : "Share your achievement on LinkedIn or CV." });
+    toast({ title: isAr ? "تم تحميل الشهادة!" : isId ? "Sertifikat berhasil diunduh!" : de("Certificate downloaded!"), description: isAr ? "يمكن مشاركة الإنجاز على لينكدإن أو في السيرة الذاتية." : isId ? "Bagikan pencapaianmu di LinkedIn atau CV." : de("Share your achievement on LinkedIn or CV.") });
   };
 
   const handleLeadSubmit = async () => {
     if (!leadName.trim() || !leadEmail.trim()) {
-      toast({ title: isAr ? "يُرجى إدخال الاسم والبريد الإلكتروني." : isId ? "Mohon masukkan nama dan email." : "Please enter your name and email.", variant: "destructive" }); return;
+      toast({ title: isAr ? "يُرجى إدخال الاسم والبريد الإلكتروني." : isId ? "Mohon masukkan nama dan email." : de("Please enter your name and email."), variant: "destructive" }); return;
     }
     setLeadSaving(true);
     const levelKey = result ? TOPIK_GRADES[result.grade].levelKey : "";
@@ -712,7 +713,7 @@ const KoreanPlacementPage = () => {
     });
     setLeadSaving(false);
     if (error) {
-      toast({ title: isAr ? "تعذّر الحفظ. يُرجى المحاولة مرة أخرى." : isId ? "Gagal menyimpan. Mohon coba lagi." : "We could not save that. Please try again.", variant: "destructive" });
+      toast({ title: isAr ? "تعذّر الحفظ. يُرجى المحاولة مرة أخرى." : isId ? "Gagal menyimpan. Mohon coba lagi." : de("We could not save that. Please try again."), variant: "destructive" });
       return;
     }
     setLeadSaved(true);
@@ -765,14 +766,14 @@ const KoreanPlacementPage = () => {
 
     setSavingExtras(false);
     if (error) {
-      toast({ variant: "destructive", title: isAr ? "لم يتم الحفظ" : isId ? "Tidak tersimpan" : "Could not save", description: isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Mohon coba lagi." : "Please try again." });
+      toast({ variant: "destructive", title: isAr ? "لم يتم الحفظ" : isId ? "Tidak tersimpan" : de("Could not save"), description: isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Mohon coba lagi." : de("Please try again.") });
       return;
     }
     if (!attemptId) setAttemptId(id);
     setExtrasSaved(true);
   };
 
-  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : en);
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : de(en));
 
   // ---- question renderer ---------------------------------------------------
   const renderQuestion = (q: ExamQuestion) => (
@@ -831,7 +832,7 @@ const KoreanPlacementPage = () => {
   if (phase === "intro") {
     const FEATURES = [
       { icon: Target, text: t("أسئلة بصيغ امتحان TOPIK الحقيقي", "Questions in the real TOPIK reading formats", "Soal dengan format TOPIK asli") },
-      { icon: Clock,  text: t("٥٢ سؤالًا، مع إمكانية الإنهاء مبكرًا", `${EXAM_MAX} questions, and you can finish early`, `${EXAM_MAX} soal, bisa selesai lebih awal`) },
+      { icon: Clock,  text: t("٥٢ سؤالًا، مع إمكانية الإنهاء مبكرًا", deT`${EXAM_MAX} questions, and you can finish early`, `${EXAM_MAX} soal, bisa selesai lebih awal`) },
       { icon: Save,   text: t("الإغلاق والعودة لاحقًا: التقدّم محفوظ", "Close it and come back, saved", "Tutup dan kembali lagi nanti, progres tersimpan") },
       { icon: Ban,    text: t("دون قاموس أو مترجم", "No dictionary, no translator", "Tanpa kamus atau penerjemah") },
     ];
@@ -864,7 +865,7 @@ const KoreanPlacementPage = () => {
                   and nothing may push "Start the test" further down. */}
               <img
                 src="/assets/story/world-hangul-village.webp"
-                alt={isAr ? "قرية الهانغول، أول محطة في رحلة كلوفرز" : isId ? "Desa Hangul, perhentian pertama dalam perjalanan Klovers" : "Hangul Village, the first stop on the Klovers journey"}
+                alt={isAr ? "قرية الهانغول، أول محطة في رحلة كلوفرز" : isId ? "Desa Hangul, perhentian pertama dalam perjalanan Klovers" : de("Hangul Village, the first stop on the Klovers journey")}
                 width={1600}
                 height={900}
                 decoding="async"
@@ -891,7 +892,7 @@ const KoreanPlacementPage = () => {
 
                   <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
                     {t("أسئلة قراءة بصيغ امتحان TOPIK الحقيقي: اختبار واحد من ٥٢ سؤالًا، يبدأ بالأسهل ويغطّي المستويات من الأول إلى الرابع، ويمكن إنهاؤه في أي لحظة بعد أن تتجاوز الأسئلةُ المستوى الحالي.",
-                       `Reading questions in the real TOPIK formats. One test of ${EXAM_MAX} questions, easiest first, covering levels 1 to 4, and once the questions are past you, you can finish it yourself.`,
+                       deT`Reading questions in the real TOPIK formats. One test of ${EXAM_MAX} questions, easiest first, covering levels 1 to 4, and once the questions are past you, you can finish it yourself.`,
                        `Soal membaca dengan format TOPIK asli. Satu tes berisi ${EXAM_MAX} soal, dimulai dari yang termudah, mencakup level 1 sampai 4, dan begitu soal sudah melewati levelmu, kamu bisa mengakhirinya sendiri.`)}
                   </p>
                 </div>
@@ -914,7 +915,7 @@ const KoreanPlacementPage = () => {
                         <BrandIcon name={l.icon} className="h-7 w-7 mx-auto" eager />
                         <div className="text-sm font-bold leading-tight" dir="ltr">{l.ko}</div>
                         <div className="text-[10px] text-muted-foreground leading-tight">
-                          {isAr ? l.ar : l.en}
+                          {isAr ? l.ar : de(l.en)}
                         </div>
                       </div>
                     ))}
@@ -1008,7 +1009,7 @@ const KoreanPlacementPage = () => {
           <Card dir={isAr ? "rtl" : "ltr"} className="overflow-hidden">
             <img
               src={`/assets/story/${GRADE_WORLD[result.grade]}.webp`}
-              alt={isAr ? "عالم القصة الذي يبدأ منه هذا المستوى" : "The story world where your level begins"}
+              alt={isAr ? "عالم القصة الذي يبدأ منه هذا المستوى" : de("The story world where your level begins")}
               width={1600}
               height={900}
               decoding="async"
@@ -1019,14 +1020,14 @@ const KoreanPlacementPage = () => {
               <p className="text-sm font-semibold text-center text-foreground">
                 {isAr
                   ? `يبدأ الطريق في عالم كلوفرز من ${GRADE_WORLD_NAME[result.grade].ar}.`
-                  : `Your road through the Klovers world begins in ${GRADE_WORLD_NAME[result.grade].en}.`}
+                  : deT`Your road through the Klovers world begins in ${GRADE_WORLD_NAME[result.grade].en}.`}
               </p>
               <div className="rounded-xl border border-primary/30 bg-primary/5 p-6 text-center space-y-2">
                 <BrandIcon name={GRADE_ICON[result.grade]} className="h-12 w-12 mx-auto" eager />
                 <p className="text-sm text-muted-foreground">{t("المستوى:", "Your level", "Levelmu")}</p>
                 <p className="text-3xl font-bold" dir="ltr">{info.labelKo}</p>
-                <p className="text-sm font-medium">{isAr ? info.labelAr : info.labelEn}</p>
-                <p className="text-sm text-muted-foreground">{isAr ? info.noteAr : info.noteEn}</p>
+                <p className="text-sm font-medium">{isAr ? info.labelAr : de(info.labelEn)}</p>
+                <p className="text-sm text-muted-foreground">{isAr ? info.noteAr : de(info.noteEn)}</p>
               </div>
 
               {/* The breakdown is skipped for the student who was never shown a
@@ -1044,7 +1045,7 @@ const KoreanPlacementPage = () => {
                   <div className="space-y-1.5">
                     {seenSections.map((s) => (
                       <div key={s.id} className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm">
-                        <span>{isAr ? s.titleAr : s.titleEn}</span>
+                        <span>{isAr ? s.titleAr : de(s.titleEn)}</span>
                         <Badge variant="secondary" dir="ltr">{isAr ? toArabicDigits(`${result.sectionScores[s.id] ?? 0} / ${s.max}`) : `${result.sectionScores[s.id] ?? 0} / ${s.max}`}</Badge>
                       </div>
                     ))}
@@ -1076,7 +1077,7 @@ const KoreanPlacementPage = () => {
               <ScholarshipMatches
                 levelKey={info.levelKey}
                 signedIn={!!userId}
-                levelLabel={isAr ? info.labelAr : info.labelEn}
+                levelLabel={isAr ? info.labelAr : de(info.labelEn)}
               />
 
               {/* The first ask for a visitor who is not signed in, and the only
@@ -1126,7 +1127,7 @@ const KoreanPlacementPage = () => {
                             ? `يكفي ترك الاسم والبريد الإلكتروني لتصل خطة مخصّصة لمستوى ${info.labelAr}. (الإجابات نفسها لن تُحفظ.)`
                             : isId
                             ? `Cukup tinggalkan nama dan email, dan kami akan kirimkan rencana belajar untuk level ${info.labelEn}. (Jawabanmu sendiri tidak disimpan.)`
-                            : `Leave your name and email and we'll send a plan built for ${info.labelEn}. (Your answers themselves are not saved.)`}
+                            : deT`Leave your name and email and we'll send a plan built for ${info.labelEn}. (Your answers themselves are not saved.)`}
                         </p>
                       </div>
                       <div className="grid sm:grid-cols-2 gap-2">
@@ -1319,11 +1320,11 @@ const KoreanPlacementPage = () => {
         <Card dir={isAr ? "rtl" : "ltr"}>
           <CardContent className="pt-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-bold">{isAr ? section.titleAr : section.titleEn}</h2>
+              <h2 className="text-lg font-bold">{isAr ? section.titleAr : de(section.titleEn)}</h2>
               <Badge variant="outline" dir="ltr" className="shrink-0">{section.gradeKo}</Badge>
             </div>
             <p className="text-xs text-muted-foreground" dir="ltr">{section.titleKo}</p>
-            <p className="text-sm text-muted-foreground">{isAr ? section.instrAr : section.instrEn}</p>
+            <p className="text-sm text-muted-foreground">{isAr ? section.instrAr : de(section.instrEn)}</p>
             {section.focusKo && <p className="text-xs text-muted-foreground" dir="ltr">※ {section.focusKo}</p>}
 
             {step === 0 && (

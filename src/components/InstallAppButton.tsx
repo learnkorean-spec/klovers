@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { lazy, Suspense, useState } from "react";
 import { Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -21,7 +22,7 @@ export default function InstallAppButton() {
         className="mb-4 inline-flex items-center gap-2 rounded-lg bg-klovers-yellow px-4 py-2.5 text-sm font-semibold text-charcoal"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
-        {language === "ar" ? "حمّل تطبيق كلوفرز" : language === "id" ? "Pasang aplikasi Klovers" : "Get the Klovers app"}
+        {language === "ar" ? "حمّل تطبيق كلوفرز" : language === "id" ? "Pasang aplikasi Klovers" : de("Get the Klovers app")}
       </button>
       {steps && (
         <Suspense fallback={null}>

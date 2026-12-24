@@ -1,3 +1,4 @@
+import { deDeep } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { TapCluby } from "@/components/TapCluby";
 import { ArrowRight, Lock } from "lucide-react";
@@ -57,7 +58,7 @@ const ScholarshipsSection = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
+  const copy = deDeep(COPY[isAr ? "ar" : isId ? "id" : "en"]) as typeof COPY.en;
 
   return (
     <section id="scholarships" className="relative overflow-hidden bg-charcoal py-16 md:py-24">

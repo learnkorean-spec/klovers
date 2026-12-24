@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
@@ -49,9 +50,9 @@ const buildMessage = (
   isAr: boolean,
   isId = false,
 ) => {
-  const from = isAr ? "الاسم" : isId ? "Nama" : "Name";
-  const email = isAr ? "البريد الإلكتروني" : isId ? "Email" : "Email";
-  const subject = isAr ? "الموضوع" : isId ? "Subjek" : "Subject";
+  const from = isAr ? "الاسم" : isId ? "Nama" : de("Name");
+  const email = isAr ? "البريد الإلكتروني" : isId ? "Email" : de("Email");
+  const subject = isAr ? "الموضوع" : isId ? "Subjek" : de("Subject");
   return [`${from}: ${f.name}`, `${email}: ${f.email}`, `${subject}: ${f.subject}`, "", f.message].join("\n");
 };
 
@@ -69,12 +70,12 @@ const ContactPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "التواصل" : isId ? "Hubungi Kami: Pertanyaan Tentang Kelas Bahasa Korea" : "Contact Us: Questions About Korean Classes",
+    title: isAr ? "التواصل" : isId ? "Hubungi Kami: Pertanyaan Tentang Kelas Bahasa Korea" : de("Contact Us: Questions About Korean Classes"),
     description: isAr
       ? "للتواصل مع كلوفرز بشأن دورات الكورية والتسجيل وأي سؤال آخر: يمكن إرسال رسالة أو مراسلتنا على واتساب، وسنردّ في أقرب وقت."
       : isId
       ? "Hubungi Klovers mengenai kursus bahasa Korea, pendaftaran, atau pertanyaan lainnya. Kirim pesan atau hubungi kami di WhatsApp dan kami akan membalas."
-      : "Get in touch with Klovers about Korean courses, enrollment or any other question. Send a message or write to us on WhatsApp and we will reply.",
+      : de("Get in touch with Klovers about Korean courses, enrollment or any other question. Send a message or write to us on WhatsApp and we will reply."),
     canonical: "https://kloversegy.com/contact",
   });
   const { toast } = useToast();
@@ -105,7 +106,7 @@ const ContactPage = () => {
           // `goal` is capped at 500 chars server-side. Trimmed to fit rather
           // than rejected: a 400 would fall through to WhatsApp with nothing
           // lost, but a silent reject would not.
-          goal: [`${isAr ? "الموضوع" : isId ? "Subjek" : "Subject"}: ${form.subject.trim()}`, "", form.message.trim()].join("\n").slice(0, 500),
+          goal: [`${isAr ? "الموضوع" : isId ? "Subjek" : de("Subject")}: ${form.subject.trim()}`, "", form.message.trim()].join("\n").slice(0, 500),
           // `source` is named explicitly and the attribution fields are mapped
           // one by one, following EnrollNowPage. A `...attribution` spread here
           // would clobber `source` with whatever the stored attribution held,
@@ -139,8 +140,8 @@ const ContactPage = () => {
       setSent(true);
       setForm({ name: "", email: "", subject: "", message: "" });
       toast({
-        title: isAr ? "تم استلام الرسالة" : isId ? "Pesan telah diterima" : "Message received",
-        description: isAr ? "سيصل الرد في أقرب وقت." : isId ? "Kami akan segera membalas." : "We'll get back to you shortly.",
+        title: isAr ? "تم استلام الرسالة" : isId ? "Pesan telah diterima" : de("Message received"),
+        description: isAr ? "سيصل الرد في أقرب وقت." : isId ? "Kami akan segera membalas." : de("We'll get back to you shortly."),
       });
     } catch (err) {
       // Nothing cleared, no success claimed. The visitor keeps their text and
@@ -148,12 +149,12 @@ const ContactPage = () => {
       setFailed(true);
       console.error("[contact] submit-lead failed:", err);
       toast({
-        title: isAr ? "تعذّر الإرسال" : isId ? "Tidak dapat mengirim" : "Could not send",
+        title: isAr ? "تعذّر الإرسال" : isId ? "Tidak dapat mengirim" : de("Could not send"),
         description: isAr
           ? "تعذّر الإرسال، والرسالة محفوظة. الإرسال متاح عبر واتساب من الزر بالأسفل."
           : isId
           ? "Pesan Anda tidak terkirim, dan tidak hilang. Kirim lewat WhatsApp menggunakan tombol di bawah."
-          : "Your message was not sent, and has not been lost. Send it on WhatsApp using the button below.",
+          : de("Your message was not sent, and has not been lost. Send it on WhatsApp using the button below."),
         variant: "destructive",
       });
     } finally {
@@ -190,8 +191,8 @@ const ContactPage = () => {
                   <MessageCircle className="h-6 w-6" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-bold text-lg leading-tight">{isAr ? "التواصل عبر واتساب" : isId ? "Hubungi via WhatsApp" : "Contact on WhatsApp"}</p>
-                  <p className="text-primary-foreground/80 text-sm">{isAr ? "أسرع طريقة للتواصل" : isId ? "Cara tercepat untuk menghubungi kami" : "The fastest way to reach us"}</p>
+                  <p className="font-bold text-lg leading-tight">{isAr ? "التواصل عبر واتساب" : isId ? "Hubungi via WhatsApp" : de("Contact on WhatsApp")}</p>
+                  <p className="text-primary-foreground/80 text-sm">{isAr ? "أسرع طريقة للتواصل" : isId ? "Cara tercepat untuk menghubungi kami" : de("The fastest way to reach us")}</p>
                 </div>
                 <svg viewBox="0 0 24 24" className="h-5 w-5 opacity-70 rtl:rotate-180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><path d="M9 18l6-6-6-6"/></svg>
               </a>
@@ -208,15 +209,15 @@ const ContactPage = () => {
                   <KloverIcon name="chat-annyeong" className="h-5 w-5 text-primary" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold text-foreground text-sm">{isAr ? "مجتمع واتساب" : isId ? "Komunitas WhatsApp" : "WhatsApp Community"}</p>
-                  <p className="text-muted-foreground text-xs">{isAr ? "التواصل عبر المجموعة والحصول على التحديثات" : isId ? "Obrolan komunitas dan info terbaru" : "Community chat and updates"}</p>
+                  <p className="font-semibold text-foreground text-sm">{isAr ? "مجتمع واتساب" : isId ? "Komunitas WhatsApp" : de("WhatsApp Community")}</p>
+                  <p className="text-muted-foreground text-xs">{isAr ? "التواصل عبر المجموعة والحصول على التحديثات" : isId ? "Obrolan komunitas dan info terbaru" : de("Community chat and updates")}</p>
                 </div>
                 <svg viewBox="0 0 24 24" className="h-4 w-4 text-muted-foreground rtl:rotate-180" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><path d="M9 18l6-6-6-6"/></svg>
               </a>
 
               {/* ── Tertiary: Contact form ── */}
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground text-center mb-4">{isAr ? "أو كتابة رسالة" : isId ? "Atau kirim pesan" : "Or send us a message"}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground text-center mb-4">{isAr ? "أو كتابة رسالة" : isId ? "Atau kirim pesan" : de("Or send us a message")}</p>
                 <Card className="border-border">
                   <CardContent className="p-6">
                     <form onSubmit={handleSubmit} className="space-y-4">
@@ -284,13 +285,13 @@ const ContactPage = () => {
                             ? `${toArabicDigits(form.message.length)} / ${toArabicDigits(MESSAGE_MAX)} حرف`
                             : isId
                             ? `${form.message.length} / ${MESSAGE_MAX} karakter`
-                            : `${form.message.length} / ${MESSAGE_MAX} characters`}
+                            : deT`${form.message.length} / ${MESSAGE_MAX} characters`}
                         </p>
                       </div>
                       <Button type="submit" className="w-full gap-2" disabled={sending}>
                         <Send className="h-4 w-4" />
                         {sending
-                          ? isAr ? "جارٍ الإرسال…" : isId ? "Mengirim…" : "Sending…"
+                          ? isAr ? "جارٍ الإرسال…" : isId ? "Mengirim…" : de("Sending…")
                           : t("contactPage", "form.send")}
                       </Button>
 
@@ -310,7 +311,7 @@ const ContactPage = () => {
                               ? "تعذّر الإرسال عبر الموقع، والرسالة محفوظة في النموذج. الإرسال متاح الآن عبر واتساب."
                               : isId
                               ? "Mengirim lewat situs tidak berhasil. Tidak ada yang hilang, kirim lewat WhatsApp sekarang."
-                              : "Sending through the site did not work. Nothing was lost, send it on WhatsApp now."}
+                              : de("Sending through the site did not work. Nothing was lost, send it on WhatsApp now.")}
                           </p>
                           <a
                             href={`${WHATSAPP_BASE}?text=${encodeURIComponent(buildMessage(form, isAr, isId))}`}
@@ -319,7 +320,7 @@ const ContactPage = () => {
                             className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
                           >
                             <MessageCircle className="h-4 w-4" />
-                            {isAr ? "إرسال عبر واتساب" : isId ? "Kirim lewat WhatsApp" : "Send on WhatsApp"}
+                            {isAr ? "إرسال عبر واتساب" : isId ? "Kirim lewat WhatsApp" : de("Send on WhatsApp")}
                           </a>
                         </div>
                       )}
@@ -330,7 +331,7 @@ const ContactPage = () => {
                             ? "تم استلام الرسالة. سنرد قريبًا."
                             : isId
                             ? "Pesan telah diterima. Kami akan membalas segera."
-                            : "Message received. We'll reply soon."}
+                            : de("Message received. We'll reply soon.")}
                         </p>
                       )}
                     </form>

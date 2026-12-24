@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -57,15 +58,15 @@ const KDramaLearningPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
 
   useSEO({
-    title: isAr ? "تعلُّم الكورية من خلال الدراما الكورية" : isId ? "Belajar Bahasa Korea Lewat Drama Korea" : "Learn Korean Through K-Dramas",
+    title: isAr ? "تعلُّم الكورية من خلال الدراما الكورية" : isId ? "Belajar Bahasa Korea Lewat Drama Korea" : de("Learn Korean Through K-Dramas"),
     description: isAr
       ? "طريقة بسيطة قابلة للتكرار لدراسة الكورية بالدراما: مشهد واحد في كل مرة، مع ترجمة كورية، وتقليد النطق، ودفتر للعبارات، ودور الحصص المباشرة في استكمال القواعد."
       : isId
         ? "Cara sederhana belajar bahasa Korea lewat drama Korea: satu adegan setiap kali, subtitel Korea, menirukan ucapan, dan buku catatan ungkapan, dengan kelas langsung untuk melengkapi tata bahasa."
-        : "A simple way to study Korean with K-dramas: one scene at a time, Korean subtitles, shadowing and a phrase notebook, with live classes to fill in the grammar.",
+        : de("A simple way to study Korean with K-dramas: one scene at a time, Korean subtitles, shadowing and a phrase notebook, with live classes to fill in the grammar."),
     canonical: "https://kloversegy.com/learn-korean-kdramas",
   });
 
@@ -113,7 +114,7 @@ const KDramaLearningPage = () => {
                       ? "شارع ثقافي كوري مرسوم بألوان دافئة، كأنه مشهد من دراما"
                       : isId
                         ? "Jalan budaya Korea yang dilukis dengan warna hangat, seperti adegan dari drama"
-                        : "A painted Korean culture street glowing like a scene from a drama"
+                        : de("A painted Korean culture street glowing like a scene from a drama")
                   }
                   className="h-full w-full object-cover aspect-video"
                   loading="eager"
@@ -130,7 +131,7 @@ const KDramaLearningPage = () => {
             <h2 className="text-3xl font-bold mb-8">{tr("One scene at a time", "مشهد واحد في كل مرة", "Satu adegan setiap kali")}</h2>
             <ol className="space-y-4">
               {STEPS.map((s, i) => {
-                const [title, body] = isAr ? s.ar : isId ? s.id : s.en;
+                const [title, body] = isAr ? s.ar : isId ? s.id : s.en.map(de);
                 return (
                   <li key={s.en[0]} className="p-6 rounded-2xl border bg-card flex items-start gap-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-charcoal font-bold text-klovers-yellow">

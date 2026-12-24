@@ -1,3 +1,4 @@
+import { de, deDeep } from "@/i18n/deRuntime";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
@@ -66,7 +67,7 @@ const COPY = {
  * a first-impression one for a not-yet-convinced homepage visitor.
  */
 export default function ExchangeEntryCard({ isAr, isId = false, compact = false }: ExchangeEntryCardProps) {
-  const copy = COPY[isAr ? "ar" : isId ? "id" : "en"];
+  const copy = deDeep(COPY[isAr ? "ar" : isId ? "id" : "en"]) as typeof COPY.en;
   const homeVariant = useExchangeCardVariant();
   const variant = compact ? "midnight" : homeVariant;
   const classic = variant === "classic";
@@ -140,7 +141,7 @@ export default function ExchangeEntryCard({ isAr, isId = false, compact = false 
           <div className={`relative order-first overflow-hidden md:order-last ${compact ? "h-40" : "h-56"} md:h-auto md:min-h-[320px]`}>
             <img
               src="/assets/exchange/exchange-meetup.webp"
-              alt={isAr ? "آدم ولينا وكلوبي مع أصدقاء جدد في لقاء تبادل لغة في مقهى في سول" : isId ? "Adam, Lina, dan Cluby bersama teman baru di pertemuan pertukaran bahasa di kafe Seoul" : "Adam, Lina and Cluby with new friends at a language-exchange meetup in a Seoul café"}
+              alt={isAr ? "آدم ولينا وكلوبي مع أصدقاء جدد في لقاء تبادل لغة في مقهى في سول" : isId ? "Adam, Lina, dan Cluby bersama teman baru di pertemuan pertukaran bahasa di kafe Seoul" : de("Adam, Lina and Cluby with new friends at a language-exchange meetup in a Seoul café")}
               width={1376}
               height={768}
               loading="lazy"

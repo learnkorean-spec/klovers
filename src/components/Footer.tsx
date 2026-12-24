@@ -92,7 +92,7 @@ const Footer = () => {
               {learnLinks.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} className="inline-block py-1 text-background/65 hover:text-primary text-sm transition-colors">
-                    {label}
+                    {de(label)}
                   </Link>
                 </li>
               ))}
@@ -106,7 +106,7 @@ const Footer = () => {
               {personalLessonLinks.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} className="inline-block py-1 text-background/65 hover:text-primary text-sm transition-colors">
-                    {label}
+                    {de(label)}
                   </Link>
                 </li>
               ))}
@@ -120,7 +120,7 @@ const Footer = () => {
               {companyLinks.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} className="inline-block py-1 text-background/65 hover:text-primary text-sm transition-colors">
-                    {label}
+                    {de(label)}
                   </Link>
                 </li>
               ))}

@@ -134,7 +134,7 @@ const HeroSection = () => {
     const tz = viewerTimezone();
     const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US";
     const day = next.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz });
-    const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz });
+    const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: language !== "de", timeZone: tz });
     let zoneName = "";
     try {
       zoneName = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -113,7 +114,7 @@ const HangulStarterPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : de(en));
   const navigate = useNavigate();
   const [adding, setAdding] = useState(false);
 
@@ -145,12 +146,12 @@ const HangulStarterPage = () => {
   };
 
   useSEO({
-    title: isAr ? "ورقة الهانغول المجانية: الأبجدية الكورية" : isId ? "Lembar Hangul Gratis: Alfabet Korea | Klovers" : "Free Hangul Starter Sheet: Korean Alphabet | Klovers",
+    title: isAr ? "ورقة الهانغول المجانية: الأبجدية الكورية" : isId ? "Lembar Hangul Gratis: Alfabet Korea | Klovers" : de("Free Hangul Starter Sheet: Korean Alphabet | Klovers"),
     description: isAr
       ? "تعلُّم الأبجدية الكورية (الهانغول) مجانًا: الحروف الساكنة والمتحركة كاملة مع مقطع مثال لكل حرف وشرح مبسّط، وقابلة للطباعة."
       : isId
       ? "Pelajari alfabet Korea (Hangul) secara gratis. Konsonan dan vokal lengkap dengan panduan pengucapan, dijelaskan secara sederhana. Dapat dicetak."
-      : "Learn the Korean alphabet (Hangul) for free. Complete consonants, vowels, and pronunciation guide, explained simply. Printable.",
+      : de("Learn the Korean alphabet (Hangul) for free. Complete consonants, vowels, and pronunciation guide, explained simply. Printable."),
     canonical: isAr ? "https://kloversegy.com/ar/hangul-starter" : "https://kloversegy.com/hangul-starter",
     alternates: { en: "https://kloversegy.com/hangul-starter", ar: "https://kloversegy.com/ar/hangul-starter" },
   });
@@ -272,22 +273,22 @@ const HangulStarterPage = () => {
 
             <LetterGrid
               items={CONSONANTS}
-              label={isAr ? "الحروف الساكنة الأساسية (١٤)" : isId ? "Konsonan Dasar (14)" : "Basic Consonants (14)"}
+              label={isAr ? "الحروف الساكنة الأساسية (١٤)" : isId ? "Konsonan Dasar (14)" : de("Basic Consonants (14)")}
               isAr={isAr}
             />
             <LetterGrid
               items={DOUBLE_CONSONANTS}
-              label={isAr ? "الحروف الساكنة المضاعفة (٥)" : isId ? "Konsonan Ganda (5)" : "Double Consonants (5)"}
+              label={isAr ? "الحروف الساكنة المضاعفة (٥)" : isId ? "Konsonan Ganda (5)" : de("Double Consonants (5)")}
               isAr={isAr}
             />
             <LetterGrid
               items={VOWELS}
-              label={isAr ? "حروف المد الأساسية (١٠)" : isId ? "Vokal Dasar (10)" : "Basic Vowels (10)"}
+              label={isAr ? "حروف المد الأساسية (١٠)" : isId ? "Vokal Dasar (10)" : de("Basic Vowels (10)")}
               isAr={isAr}
             />
             <LetterGrid
               items={COMPOUND_VOWELS}
-              label={isAr ? "حروف المد المركبة (١١)" : isId ? "Vokal Gabungan (11)" : "Compound Vowels (11)"}
+              label={isAr ? "حروف المد المركبة (١١)" : isId ? "Vokal Gabungan (11)" : de("Compound Vowels (11)")}
               isAr={isAr}
             />
 
@@ -306,7 +307,7 @@ const HangulStarterPage = () => {
                   <li key={i} className="flex gap-3 break-inside-avoid border border-border rounded-xl p-3">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-klovers-yellow font-black text-charcoal">{isAr ? toArabicDigits(i + 1) : i + 1}</span>
                     <div>
-                      <p className="font-bold">{isAr ? r.ar : isId ? r.id : r.en}</p>
+                      <p className="font-bold">{isAr ? r.ar : isId ? r.id : de(r.en)}</p>
                       <p className="mt-1 font-ko text-lg" lang="ko" dir="ltr">{r.ex}</p>
                     </div>
                   </li>
