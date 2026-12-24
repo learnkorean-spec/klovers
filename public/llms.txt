@@ -54,7 +54,7 @@ Key facts:
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 45 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 55 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
 
 ## Koreanisch lernen (Artikel auf Deutsch)
@@ -106,6 +106,16 @@ Korean classes are taught in English or Arabic; the website and these articles c
 - [U-Bahn in Seoul](https://kloversegy.com/blog/ubahn-seoul-fahren-saetze)
 - [Beim Arzt in Korea](https://kloversegy.com/blog/beim-arzt-in-korea-koreanisch)
 - [Studium in Südkorea](https://kloversegy.com/blog/studium-in-suedkorea-fuer-deutsche)
+- [Uhrzeit auf Koreanisch](https://kloversegy.com/blog/koreanische-uhrzeit-sagen)
+- [Familie auf Koreanisch](https://kloversegy.com/blog/koreanische-familie-verwandte)
+- [Koreanischer Satzbau](https://kloversegy.com/blog/koreanischer-satzbau)
+- [Batchim: koreanische Endkonsonanten](https://kloversegy.com/blog/batchim-regeln-hangul)
+- [Wollen, können, müssen auf Koreanisch](https://kloversegy.com/blog/wollen-koennen-muessen-koreanisch)
+- [Auf Koreanisch telefonieren](https://kloversegy.com/blog/koreanisch-telefonieren-saetze)
+- [Im koreanischen Café bestellen](https://kloversegy.com/blog/koreanisches-cafe-bestellen)
+- [Koreanische Lautmalerei](https://kloversegy.com/blog/koreanische-lautmalerei-woerter)
+- [Komplimente auf Koreanisch](https://kloversegy.com/blog/koreanische-komplimente)
+- [Gefühle auf Koreanisch](https://kloversegy.com/blog/gefuehle-auf-koreanisch)
 
 ## Optional
 
