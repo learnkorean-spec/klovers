@@ -54,7 +54,7 @@ Key facts:
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 55 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 65 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
 
 ## Koreanisch lernen (Artikel auf Deutsch)
@@ -116,6 +116,16 @@ Korean classes are taught in English or Arabic; the website and these articles c
 - [Koreanische Lautmalerei](https://kloversegy.com/blog/koreanische-lautmalerei-woerter)
 - [Komplimente auf Koreanisch](https://kloversegy.com/blog/koreanische-komplimente)
 - [Gefühle auf Koreanisch](https://kloversegy.com/blog/gefuehle-auf-koreanisch)
+- [TOPIK I: Aufbau, Punkte, Lernplan](https://kloversegy.com/blog/topik-1-tipps-vorbereitung)
+- [Hanbok: Bedeutung und Ausleihen in Seoul](https://kloversegy.com/blog/hanbok-tragen-bedeutung-seoul)
+- [Einkaufen in Korea und Tax Refund](https://kloversegy.com/blog/einkaufen-in-korea-koreanisch)
+- [Soju und koreanische Trinkkultur](https://kloversegy.com/blog/koreanische-trinkkultur-soju)
+- [Jimjilbang: Ablauf und Regeln](https://kloversegy.com/blog/jimjilbang-regeln-ablauf)
+- [Koreanische Sprichwörter](https://kloversegy.com/blog/koreanische-sprichwoerter)
+- [Vergleiche auf Koreanisch](https://kloversegy.com/blog/koreanisch-vergleiche-superlativ)
+- [Hobbys auf Koreanisch](https://kloversegy.com/blog/hobbys-auf-koreanisch)
+- [Jeong, Nunchi, Han](https://kloversegy.com/blog/jeong-nunchi-koreanische-begriffe)
+- [Am Flughafen in Korea](https://kloversegy.com/blog/flughafen-korea-koreanisch-saetze)
 
 ## Optional
 
