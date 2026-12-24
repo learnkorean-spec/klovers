@@ -136,6 +136,8 @@ Deno.serve(async (req) => {
   const { data: student } = await supabase.from("teacher_students")
     .select("id, full_name, subject, status, meeting_url, telegram_group_chat_id").eq("id", studentId).maybeSingle();
   if (!student) return json({ error: "Student not found" }, 404);
+  // Paused or left: she may still finish her account, but takes no free group.
+  if (body.auto && student.status !== "active") return json({ status: "not_active" });
 
   const { data: links } = await supabase.from("telegram_links")
     .select("chat_id").eq("teacher_student_id", studentId);
