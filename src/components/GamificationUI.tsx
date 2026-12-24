@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LEAGUES, getLeague, getLeagueProgress, BADGES } from "@/constants/gamification";
@@ -216,7 +217,7 @@ export function BadgeGrid({ earnedBadges, loading = false, detailed = false }: {
       {locked.length > 0 && (
         <div>
           <p className="mb-1 text-[11px] text-muted-foreground">
-            {language === "ar" ? `لم تُفتح بعد (${locked.length})` : `Locked (${locked.length})`}
+            {language === "ar" ? `لم تُفتح بعد (${locked.length})` : deT`Locked (${locked.length})`}
           </p>
           <ul className="flex flex-wrap gap-1">
             {locked.map((b) => {

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -40,7 +41,7 @@ function getLast12Weeks(): Date[][] {
 export function StreakCalendar() {
   const { user } = useAuth();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
   const [activeDates, setActiveDates] = useState<Set<string>>(new Set());
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
@@ -127,7 +128,7 @@ export function StreakCalendar() {
           </span>
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="gap-1 text-orange-600 dark:text-orange-400 border-orange-300 dark:border-orange-600">
-              🔥 {tr(`${currentStreak} day streak`, `الأيام المتتالية: ${currentStreak}`)}
+              🔥 {tr(deT`${currentStreak} day streak`, `الأيام المتتالية: ${currentStreak}`)}
             </Badge>
             {longestStreak > 0 && (
               <Badge variant="outline" className="text-xs text-muted-foreground">
@@ -179,7 +180,7 @@ export function StreakCalendar() {
                     return (
                       <div
                         key={di}
-                        title={`${dateStr}${isActive ? (language === "ar" ? " ✓ نشط" : " ✓ Active") : ""}`}
+                        title={`${dateStr}${isActive ? (language === "ar" ? " ✓ نشط" : de(" ✓ Active")) : ""}`}
                         className={cn(
                           "h-3.5 rounded-sm transition-all animate-cell-pop",
                           getColor(dateStr),

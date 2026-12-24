@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import KloverIcon from "@/components/KloverIcon";
 import { cn } from "@/lib/utils";
@@ -92,7 +93,7 @@ const GamesLeaderboard = ({ isLoggedIn, isAr, isId = false, loading, allTime, we
   const rest = board.slice(3);
   const leaderXp = Math.max(1, board[0]?.value ?? 1);
   const meInBoard = board.some((p) => p.isCurrentUser);
-  const you = isAr ? "أنت" : isId ? "Kamu" : "You";
+  const you = isAr ? "أنت" : isId ? "Kamu" : de("You");
 
   // Podium order: 2nd, 1st, 3rd - only the places that exist.
   const podium = [top[1], top[0], top[2]]
@@ -113,17 +114,17 @@ const GamesLeaderboard = ({ isLoggedIn, isAr, isId = false, loading, allTime, we
           <div>
             <h2 className="flex items-center gap-2 font-display text-2xl font-extrabold text-foreground md:text-3xl">
               <KloverIcon name="game-crown" className="h-9 w-9" />
-              {isLoggedIn ? (isAr ? "أفضل اللاعبين" : isId ? "Pemain Terbaik" : "Top Players") : (isAr ? "الترتيب" : isId ? "Papan Peringkat" : "Leaderboard")}
+              {isLoggedIn ? (isAr ? "أفضل اللاعبين" : isId ? "Pemain Terbaik" : de("Top Players")) : (isAr ? "الترتيب" : isId ? "Papan Peringkat" : de("Leaderboard"))}
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              {isAr ? "الترتيب حسب نقاط الخبرة من الألعاب والدروس" : isId ? "Diurutkan berdasarkan XP dari permainan dan pelajaran" : "Ranked by XP from games and lessons"}
+              {isAr ? "الترتيب حسب نقاط الخبرة من الألعاب والدروس" : isId ? "Diurutkan berdasarkan XP dari permainan dan pelajaran" : de("Ranked by XP from games and lessons")}
             </p>
           </div>
           {isLoggedIn && (
             <div className="inline-flex rounded-full border border-border bg-card p-1" role="tablist">
               {([
-                ["all", isAr ? "كل الوقت" : isId ? "Sepanjang waktu" : "All time"],
-                ["week", isAr ? "هذا الأسبوع" : isId ? "Minggu ini" : "This week"],
+                ["all", isAr ? "كل الوقت" : isId ? "Sepanjang waktu" : de("All time")],
+                ["week", isAr ? "هذا الأسبوع" : isId ? "Minggu ini" : de("This week")],
               ] as const).map(([key, label]) => (
                 <button
                   key={key}
@@ -152,25 +153,25 @@ const GamesLeaderboard = ({ isLoggedIn, isAr, isId = false, loading, allTime, we
                   ? "إنشاء حساب يفتح جمع النقاط ودخول الترتيب."
                   : isId
                   ? "Daftar untuk mulai mengumpulkan XP dan mendapatkan tempatmu di papan peringkat."
-                  : "Sign up to start earning XP and take your place on the leaderboard."}
+                  : de("Sign up to start earning XP and take your place on the leaderboard.")}
               </p>
               <a
                 href="/signup"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-charcoal px-6 text-sm font-bold text-klovers-yellow dark:bg-klovers-yellow dark:text-charcoal"
               >
                 <KloverIcon name="game-crown" className="h-5 w-5" />
-                {isAr ? "إنشاء حساب لعرض الترتيب" : isId ? "Daftar untuk melihat peringkatmu" : "Sign up to see your rank"}
+                {isAr ? "إنشاء حساب لعرض الترتيب" : isId ? "Daftar untuk melihat peringkatmu" : de("Sign up to see your rank")}
               </a>
             </div>
           ) : loading ? (
-            <div className="py-12 text-center text-sm text-muted-foreground">{isAr ? "جارٍ تحميل الترتيب..." : isId ? "Memuat papan peringkat…" : "Loading leaderboard…"}</div>
+            <div className="py-12 text-center text-sm text-muted-foreground">{isAr ? "جارٍ تحميل الترتيب..." : isId ? "Memuat papan peringkat…" : de("Loading leaderboard…")}</div>
           ) : board.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-10 text-center">
               <Mascot className="h-20" />
               <p className="text-sm text-muted-foreground">
                 {tab === "week"
-                  ? (isAr ? "لم يلعب أحد هذا الأسبوع بعد، والمركز الأول ما زال متاحًا." : isId ? "Belum ada yang bermain minggu ini, posisi pertama masih terbuka." : "No one has played this week yet. Be the first!")
-                  : (isAr ? "لا توجد بيانات بعد. كل لعبة تضيف نقاط الخبرة." : isId ? "Belum ada data. Mainkan permainan untuk mendapatkan XP!" : "No data yet. Play games to earn XP!")}
+                  ? (isAr ? "لم يلعب أحد هذا الأسبوع بعد، والمركز الأول ما زال متاحًا." : isId ? "Belum ada yang bermain minggu ini, posisi pertama masih terbuka." : de("No one has played this week yet. Be the first!"))
+                  : (isAr ? "لا توجد بيانات بعد. كل لعبة تضيف نقاط الخبرة." : isId ? "Belum ada data. Mainkan permainan untuk mendapatkan XP!" : de("No data yet. Play games to earn XP!"))}
               </p>
             </div>
           ) : (
@@ -259,7 +260,7 @@ const GamesLeaderboard = ({ isLoggedIn, isAr, isId = false, loading, allTime, we
               {/* Outside the top ten: the real rank, from the server */}
               {tab === "all" && !meInBoard && myRank !== null && (
                 <p className="border-t border-border bg-klovers-yellow/25 dark:bg-klovers-yellow/10 px-4 py-3 text-center text-sm font-semibold text-foreground">
-                  {isAr ? `الترتيب الحالي: #${myRank}، مواصلة اللعب ترفع الترتيب.` : isId ? `Peringkatmu: #${myRank}, terus bermain untuk naik peringkat!` : `Your rank: #${myRank}, keep playing to climb!`}
+                  {isAr ? `الترتيب الحالي: #${myRank}، مواصلة اللعب ترفع الترتيب.` : isId ? `Peringkatmu: #${myRank}, terus bermain untuk naik peringkat!` : deT`Your rank: #${myRank}, keep playing to climb!`}
                 </p>
               )}
             </>

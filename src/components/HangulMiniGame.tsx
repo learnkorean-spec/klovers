@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Check, Flame, RotateCcw, X, Zap } from "lucide-react";
@@ -61,7 +62,7 @@ const buildRound = () =>
 const HangulMiniGame = ({ totalGames }: { totalGames: number }) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   const [round, setRound] = useState(buildRound);
   const [i, setI] = useState(0);
@@ -133,7 +134,7 @@ const HangulMiniGame = ({ totalGames }: { totalGames: number }) => {
           <p className="text-3xl font-extrabold text-klovers-yellow" dir="ltr">+{xp} XP</p>
           <p className="max-w-xs text-sm text-ivory/80">
             {tr(
-              `That was one of ${totalGames} games. The rest are free to try too, and your XP is saved when you sign in.`,
+              deT`That was one of ${totalGames} games. The rest are free to try too, and your XP is saved when you sign in.`,
               `هذه لعبة واحدة من ${totalGames}. البقية مجانية أيضًا، وتُحفظ النقاط عند تسجيل الدخول.`
             )}
           </p>
@@ -143,7 +144,7 @@ const HangulMiniGame = ({ totalGames }: { totalGames: number }) => {
               onClick={() => navigate("/games")}
               className="inline-flex items-center gap-2 rounded-full bg-klovers-yellow px-5 py-2.5 text-sm font-extrabold text-charcoal transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              {tr(`Play all ${totalGames} games`, `العب كل الـ ${totalGames} لعبة`)}
+              {tr(deT`Play all ${totalGames} games`, `العب كل الـ ${totalGames} لعبة`)}
             </button>
             <button
               type="button"
@@ -196,7 +197,7 @@ const HangulMiniGame = ({ totalGames }: { totalGames: number }) => {
           </div>
 
           <p className="sr-only" aria-live="polite">
-            {picked === null ? "" : picked === q.rom ? tr("Correct", "صح") : tr(`Not quite, it is ${q.rom}`, `لأ، الصح ${q.rom}`)}
+            {picked === null ? "" : picked === q.rom ? tr("Correct", "صح") : tr(deT`Not quite, it is ${q.rom}`, `لأ، الصح ${q.rom}`)}
           </p>
         </div>
       )}

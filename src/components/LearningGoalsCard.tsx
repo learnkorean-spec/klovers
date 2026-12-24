@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ export function LearningGoalsCard() {
     getDaysRemaining,
   } = useLearningGoals();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   const [isOpen, setIsOpen] = useState(false);
   const [newGoal, setNewGoal] = useState({
@@ -273,10 +274,10 @@ export function LearningGoalsCard() {
               <Progress value={percentage} className="h-2" />
 
               <div className="flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">{tr(`${percentage}% Complete`, `مكتمل ${percentage}%`)}</span>
+                <span className="text-muted-foreground">{tr(deT`${percentage}% Complete`, `مكتمل ${percentage}%`)}</span>
                 <div className="flex items-center gap-1 text-muted-foreground">
                   <Clock className="h-3 w-3" />
-                  {tr(`${daysRemaining} days left`, `الأيام المتبقية: ${daysRemaining}`)}
+                  {tr(deT`${daysRemaining} days left`, `الأيام المتبقية: ${daysRemaining}`)}
                 </div>
               </div>
             </div>

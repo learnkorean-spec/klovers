@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Button } from "@/components/ui/button";
 import imgJeju from "@/assets/blog/jeju-island.jpg";
 import imgBBQ from "@/assets/blog/korean-bbq.jpg";
@@ -40,7 +41,7 @@ export const VocabOfTheDayCard = ({
         <div className="flex-1 min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-white/50">{t("dashboardPage.wordOfDay")}</p>
           <p className="text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">{today.ko}</p>
-          <p className="text-xs text-white/70"><span dir="ltr">{today.rom}</span> · {language === "ar" ? today.ar : today.en}</p>
+          <p className="text-xs text-white/70"><span dir="ltr">{today.rom}</span> · {language === "ar" ? today.ar : de(today.en)}</p>
         </div>
         <Button size="sm" disabled={vocabClaimed} onClick={onClaim}
           className={`shrink-0 ${vocabClaimed ? "bg-white/20 text-white/60 hover:bg-white/20" : "bg-white text-black hover:bg-white/90"}`}

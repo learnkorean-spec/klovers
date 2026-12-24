@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { BookOpen, CalendarPlus, Headphones, Layers, Users, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,7 @@ export function CourseSeatCard({ seat, tr, locale }: { seat: CourseSeat; tr: Tr;
     reserved: tr("Your seat is reserved. The group starts when 3 students join, then we send you the payment details.",
       "مقعدك محجوز. تبدأ المجموعة عند اكتمال 3 طلاب، ثم نرسل لك تفاصيل الدفع."),
     payment_due: due
-      ? tr(`Your group is complete. Please pay before ${due}. The details are in your Telegram.`, `اكتملت مجموعتك. يُرجى الدفع قبل ${due}. التفاصيل على تيليجرام.`)
+      ? tr(deT`Your group is complete. Please pay before ${due}. The details are in your Telegram.`, `اكتملت مجموعتك. يُرجى الدفع قبل ${due}. التفاصيل على تيليجرام.`)
       : tr("Your group is complete. The payment details are in your Telegram.", "اكتملت مجموعتك. تفاصيل الدفع على تيليجرام."),
     paid: tr("Payment confirmed. Your seat is yours.", "تم تأكيد الدفع، ومقعدك محجوز لك."),
     active: tr("Your group has started.", "بدأت مجموعتك."),

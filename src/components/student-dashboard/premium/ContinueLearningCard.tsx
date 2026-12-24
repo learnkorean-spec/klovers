@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -55,10 +56,10 @@ export function ContinueLearningCard({
 
 function ContinueBody({ next, lang, c }: { next: ContinueLesson; lang: "en" | "ar"; c: ReturnType<typeof useDashCopy>["c"] }) {
   const { lesson } = next;
-  const title = (lang === "ar" ? lesson.title_ar || lesson.title_en : lesson.title_en) || "";
+  const title = (lang === "ar" ? lesson.title_ar || lesson.title_en : de(lesson.title_en)) || "";
   const band = lesson.topik_level ?? 0;
   const levelKey = band === 0 ? "hangul" : `l${band}`;
-  const levelLabel = LEVELS.some(l => l.key === levelKey) ? getLevelShortLabel(levelKey, lang) : "";
+  const levelLabel = LEVELS.some(l => l.key === levelKey) ? de(getLevelShortLabel(levelKey, lang)) : "";
   const reason = next.reason === "in_progress" ? c("reasonInProgress") : next.reason === "next_after_completed" ? c("reasonNext") : c("reasonStart");
 
   return (

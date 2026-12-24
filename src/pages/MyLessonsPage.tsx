@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -187,8 +188,8 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
-  const c = isAr ? COPY.ar : isId ? COPY.id : COPY.en;
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
+  const c = isAr ? COPY.ar : isId ? COPY.id : de(COPY.en);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -368,11 +369,11 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const lastCoveredIndex = balance ? balance.remaining_classes - 1 : -1;
   const inWorld = !course && isKoreanSubject(roster?.subject);
   const voca = course ? course === "english" : isEnglishSubject(roster?.subject);
-  const ct = (en: string, ar: string) => (isAr ? ar : en);
+  const ct = (en: string, ar: string) => (isAr ? ar : de(en));
   const courseInfo = COURSE_LANGUAGES.find((l) => l.key === course);
   const name = roster?.full_name ?? "";
   const heading = `${c.title}${courseInfo ? ` (${ct(courseInfo.en, courseInfo.ar)})` : ""}${name ? `: ${name}` : ""}`;
-  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : "en-GB";
+  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-GB";
   const tz = getUserTimezone();
   const show = (at: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: tz }).format(at);
   // A package that ended today has no time left to show.
@@ -499,7 +500,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
                       </span>
                     </li>
                   ))}
-                  <li className="text-xs text-muted-foreground">{isAr ? "بتوقيتك المحلي." : isId ? "Dalam waktu lokalmu." : "Shown in your local time."}</li>
+                  <li className="text-xs text-muted-foreground">{isAr ? "بتوقيتك المحلي." : isId ? "Dalam waktu lokalmu." : de("Shown in your local time.")}</li>
                 </ul>
               )}
               {roster?.meeting_url && (

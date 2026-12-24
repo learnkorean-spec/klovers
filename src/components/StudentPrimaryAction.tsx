@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { studentCalendarDaysUntil } from "@/lib/studentDashboardDate";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,7 +71,7 @@ function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) 
   const days = daysUntil(d);
   if (days === 0) return t("dashboardPage.todayPlain");
   if (days === 1) return t("dashboardPage.tomorrowPlain");
-  const locale = language === "ar" ? "ar-EG-u-nu-latn" : "en-US";
+  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-US";
   return date.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" });
 }
 
@@ -282,7 +283,7 @@ export const StudentPrimaryAction = ({
                 <span dir="ltr">{userTz.replace(/_/g, " ")}</span>
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                {nextSession.group_name} · {getLevelShortLabel(nextSession.level, language) || nextSession.level}
+                {nextSession.group_name} · {de(getLevelShortLabel(nextSession.level, language)) || nextSession.level}
               </p>
               {remaining !== null && remaining <= 0 && (
                 <p className="mt-2 text-sm text-muted-foreground">

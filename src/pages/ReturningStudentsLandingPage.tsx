@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -60,12 +61,12 @@ const ReturningStudentsLandingPage = () => {
       ? "أهلًا بالعودة: عرض الطلاب العائدين"
       : isId
       ? "Selamat Kembali: Penawaran Murid Lama"
-      : "Welcome Back: Returning Students Offer",
+      : de("Welcome Back: Returning Students Offer"),
     description: isAr
       ? "خصم ٢٠٪ للطلاب العائدين إلى كلوفرز، وخصم إضافي عند مشاركة الصفحة مع الأصدقاء. اختبار المستوى اختياري."
       : isId
       ? "Murid lama Klovers mendapat diskon 20%. Daftar sekarang, bagikan ke teman, dan hemat hingga 35%. Tanpa tes penempatan wajib."
-      : "Returning Klovers students get 20% off. Enroll now, share with friends, and save up to 35%. No placement test required.",
+      : de("Returning Klovers students get 20% off. Enroll now, share with friends, and save up to 35%. No placement test required."),
     canonical: isAr ? `${SITE_URL}/ar/welcome-back` : PAGE_URL,
     alternates: { en: PAGE_URL, ar: `${SITE_URL}/ar/welcome-back` },
   });
@@ -146,7 +147,7 @@ const ReturningStudentsLandingPage = () => {
         ? `عرض حصري للطلاب العائدين في كلوفرز! خصم ٢٠٪\n${shareUrl}`
         : isId
         ? `Penawaran eksklusif untuk murid lama Klovers! Diskon 20%\n${shareUrl}`
-        : `Exclusive offer for returning Klovers students! 20% off\n${shareUrl}`
+        : deT`Exclusive offer for returning Klovers students! 20% off\n${shareUrl}`
     );
     trackAndOpenWhatsApp(`https://wa.me/?text=${msg}`, { cta_label: "returning_share" });
   };
@@ -252,7 +253,7 @@ const ReturningStudentsLandingPage = () => {
                     ? "آدم ولينا وأصدقاؤهما وكلوبي في نزهة على نهر الهان"
                     : isId
                     ? "Adam, Lina, teman-teman sekelas mereka dan Cluby sedang piknik di tepi sungai Han"
-                    : "Adam, Lina, their classmates and Cluby having a picnic by the Han river"
+                    : de("Adam, Lina, their classmates and Cluby having a picnic by the Han river")
                 }
                 width={1600}
                 height={900}
@@ -290,7 +291,7 @@ const ReturningStudentsLandingPage = () => {
               <Card className="border-border/60 flex items-center">
                 <CardContent className="pt-6 w-full space-y-4">
                   <p className="text-sm font-medium text-center text-muted-foreground mb-2">
-                    {isAr ? "مشاركة هذه الصفحة مع الأصدقاء" : isId ? "Bagikan halaman ini ke teman-temanmu" : "Share this page with your friends"}
+                    {isAr ? "مشاركة هذه الصفحة مع الأصدقاء" : isId ? "Bagikan halaman ini ke teman-temanmu" : de("Share this page with your friends")}
                   </p>
 
                   {/* Referral progress (logged-in users only) */}
@@ -302,14 +303,14 @@ const ReturningStudentsLandingPage = () => {
                           ? `تمت إضافة خصم إحالة بنسبة ${toArabicDigits(referralStats.bonusPercent)}٪`
                           : isId
                           ? `Kamu mendapat bonus referral +${referralStats.bonusPercent}%!`
-                          : `You've earned +${referralStats.bonusPercent}% referral bonus!`}
+                          : deT`You've earned +${referralStats.bonusPercent}% referral bonus!`}
                       </p>
                       <p className="text-xs text-charcoal/70 dark:text-muted-foreground mt-1">
                         {isAr
                           ? `أصدقاء انضموا: ${toArabicDigits(referralStats.conversions)} · زيارات للرابط: ${toArabicDigits(Math.max(0, referralStats.clicks - referralStats.conversions))}`
                           : isId
                           ? `${referralStats.conversions} teman mendaftar · ${Math.max(0, referralStats.clicks - referralStats.conversions)} pengunjung link`
-                          : `${referralStats.conversions} friend${referralStats.conversions !== 1 ? "s" : ""} enrolled · ${Math.max(0, referralStats.clicks - referralStats.conversions)} link visitor${Math.max(0, referralStats.clicks - referralStats.conversions) !== 1 ? "s" : ""}`}
+                          : deT`${referralStats.conversions} friend${referralStats.conversions !== 1 ? "s" : ""} enrolled · ${Math.max(0, referralStats.clicks - referralStats.conversions)} link visitor${Math.max(0, referralStats.clicks - referralStats.conversions) !== 1 ? "s" : ""}`}
                       </p>
                     </div>
                   )}
@@ -321,7 +322,7 @@ const ReturningStudentsLandingPage = () => {
                       ) : isId ? (
                         <><Link to="/login?redirect=/welcome-back" className="underline font-medium text-foreground">Masuk</Link> untuk mendapatkan link referral pribadimu</>
                       ) : (
-                        <><Link to="/login?redirect=/welcome-back" className="underline font-medium text-foreground">Log in</Link> to get your personal referral link</>
+                        <><Link to="/login?redirect=/welcome-back" className="underline font-medium text-foreground">{de("Log in")}</Link> {de("to get your personal referral link")}</>
                       )}
                     </p>
                   )}

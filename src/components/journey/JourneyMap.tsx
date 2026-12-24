@@ -1,4 +1,4 @@
-import { deT } from "@/i18n/deRuntime";
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 
 /**
@@ -211,7 +211,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                     className="cursor-pointer transition-colors duration-150"
                     {...handlers(c.key)}
                   >
-                    <title>{isAr ? c.ar : c.en}</title>
+                    <title>{isAr ? c.ar : de(c.en)}</title>
                   </path>
                 ))}
               {p.places
@@ -220,7 +220,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                   <g key={`pin-${c.key}`} className="cursor-pointer" {...handlers(c.key)}>
                     <circle cx={c.cx} cy={c.cy} r={c.key === selected ? 12 : 9} fill={pinFill(c.key)} stroke={t.panel} strokeWidth={2.5} />
                     <circle cx={c.cx} cy={c.cy} r={3} fill={t.panel} pointerEvents="none" />
-                    <title>{isAr ? c.ar : c.en}</title>
+                    <title>{isAr ? c.ar : de(c.en)}</title>
                   </g>
                 ))}
             </svg>
@@ -260,7 +260,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                   }
                 >
                   {visited.includes(c.key) && c.key !== selected && <span aria-hidden="true">✓ </span>}
-                  {isAr ? c.ar : c.en}
+                  {isAr ? c.ar : de(c.en)}
                 </button>
               ))}
             </div>
@@ -272,7 +272,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                 key={current.key}
                 src={`/assets/${p.imageDir}/${current.key}.webp`}
                 alt={tr(
-                  `Adam, Lina and Cluby in ${current.en} (${current.placeEn}), in traditional dress`,
+                  deT`Adam, Lina and Cluby in ${de(current.en)} (${de(current.placeEn)}), in traditional dress`,
                   `آدم ولينا وكلوبي في ${current.ar} (${current.placeAr}) بالزي التقليدي`,
                 )}
                 width={1200}
@@ -283,9 +283,9 @@ const JourneyMap = (p: JourneyMapProps) => {
               />
             </div>
             <div className="p-6">
-              <p className="text-sm text-[#1A1A1A]/60">{isAr ? current.placeAr : current.placeEn}</p>
+              <p className="text-sm text-[#1A1A1A]/60">{isAr ? current.placeAr : de(current.placeEn)}</p>
               <h3 className="mt-1 text-2xl font-bold" style={heading}>
-                {isAr ? current.ar : current.en}
+                {isAr ? current.ar : de(current.en)}
               </h3>
               <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 {current.facts.map((f) => (
@@ -298,7 +298,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                         </span>
                       )}
                       <span className={f.native ? "block text-[#1A1A1A]/60 font-normal" : ""}>
-                        {isAr ? f.valueAr : f.valueEn}
+                        {isAr ? f.valueAr : de(f.valueEn)}
                       </span>
                     </dd>
                   </div>
@@ -326,7 +326,7 @@ const JourneyMap = (p: JourneyMapProps) => {
                     onClick={() => choose(nextStop.key)}
                     className="inline-flex items-center justify-center rounded-full border border-[#1A1A1A]/20 px-6 py-3 text-sm font-semibold hover:bg-neutral-100"
                   >
-                    {tr(deT`Next stop: ${nextStop.en}`, `المحطة التالية: ${nextStop.ar}`)} {isAr ? "←" : "→"}
+                    {tr(deT`Next stop: ${de(nextStop.en)}`, `المحطة التالية: ${nextStop.ar}`)} {isAr ? "←" : "→"}
                   </button>
                 )}
               </div>

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -105,7 +106,7 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
           <button
             onClick={handleClose}
             className="absolute top-3 end-3 h-7 w-7 rounded-full bg-primary-foreground/15 flex items-center justify-center hover:bg-primary-foreground/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label={isAr ? "إغلاق" : isId ? "Tutup" : "Close"}
+            aria-label={isAr ? "إغلاق" : isId ? "Tutup" : de("Close")}
           >
             <X className="h-4 w-4 text-primary-foreground" />
           </button>
@@ -122,7 +123,7 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
               from the icon set is the same mark at every size on every platform,
               and at 24px only the flag itself is legible, which is the point. */}
           <h2 className="text-xl font-extrabold text-primary-foreground mb-1">
-            {isAr ? "أهلًا بك في كلوفرز!" : isId ? "Selamat datang di Klovers!" : "Welcome to Klovers!"}
+            {isAr ? "أهلًا بك في كلوفرز!" : isId ? "Selamat datang di Klovers!" : de("Welcome to Klovers!")}
             <img
               src="/assets/icons/flag-korea.webp"
               srcSet="/assets/icons/flag-korea@2x.webp 2x"
@@ -134,7 +135,7 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
             />
           </h2>
           <p className="text-primary-foreground/80 text-sm">
-            {isAr ? "إليك كيف تبدأ رحلتك الكورية" : isId ? "Begini cara memulai perjalanan bahasa Koreamu" : "Here's how to kick off your Korean journey"}
+            {isAr ? "إليك كيف تبدأ رحلتك الكورية" : isId ? "Begini cara memulai perjalanan bahasa Koreamu" : de("Here's how to kick off your Korean journey")}
           </p>
 
           {/* Step dots */}
@@ -143,7 +144,7 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
               <button
                 key={i}
                 onClick={() => setStep(i)}
-                aria-label={isAr ? `الخطوة ${i + 1} من ${STEPS.length}` : isId ? `Langkah ${i + 1} dari ${STEPS.length}` : `Step ${i + 1} of ${STEPS.length}`}
+                aria-label={isAr ? `الخطوة ${i + 1} من ${STEPS.length}` : isId ? `Langkah ${i + 1} dari ${STEPS.length}` : deT`Step ${i + 1} of ${STEPS.length}`}
                 aria-current={i === step ? "step" : undefined}
                 className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background h-2 rounded-full transition-all duration-300 ${
                   i === step ? "w-6 bg-primary-foreground" : "w-2 bg-primary-foreground/40"
@@ -161,10 +162,10 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
             </div>
             <div>
               <h3 className="font-bold text-foreground text-base leading-tight mb-1.5">
-                {isAr ? current.titleAr : isId ? current.titleId : current.titleEn}
+                {isAr ? current.titleAr : isId ? current.titleId : de(current.titleEn)}
               </h3>
               <p id="welcome-desc" className="text-muted-foreground text-sm leading-relaxed">
-                {isAr ? current.descAr : isId ? current.descId : current.descEn}
+                {isAr ? current.descAr : isId ? current.descId : de(current.descEn)}
               </p>
             </div>
           </div>
@@ -175,13 +176,13 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
               onClick={() => handleCta(current.cta)}
               className="flex-1 gap-1.5 h-10"
             >
-              {isAr ? current.ctaAr : isId ? current.ctaId : current.ctaEn}
+              {isAr ? current.ctaAr : isId ? current.ctaId : de(current.ctaEn)}
               <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Button>
             <Button variant="outline" onClick={handleNext} className="h-10 px-4 text-sm">
               {step < STEPS.length - 1
-                ? (isAr ? "التالي" : isId ? "Berikutnya" : "Next")
-                : (isAr ? "تم" : isId ? "Selesai" : "Done")}
+                ? (isAr ? "التالي" : isId ? "Berikutnya" : de("Next"))
+                : (isAr ? "تم" : isId ? "Selesai" : de("Done"))}
             </Button>
           </div>
 
@@ -190,7 +191,7 @@ const WelcomeModal = ({ open, onClose }: WelcomeModalProps) => {
             onClick={handleClose}
             className="w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            {isAr ? "تخطي جولة الترحيب" : isId ? "Lewati tur selamat datang" : "Skip welcome tour"}
+            {isAr ? "تخطي جولة الترحيب" : isId ? "Lewati tur selamat datang" : de("Skip welcome tour")}
           </button>
         </div>
       </DialogContent>

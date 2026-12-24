@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -82,7 +83,7 @@ export function TodaysMissions({
                   {m.id === "word" ? (
                     <p className="text-xs text-muted-foreground">
                       <span lang="ko" dir="ltr" className="font-ko text-sm font-bold text-foreground">{word.ko}</span>
-                      {" · "}<span dir="ltr">{word.rom}</span>{" · "}{lang === "ar" ? word.ar : word.en}
+                      {" · "}<span dir="ltr">{word.rom}</span>{" · "}{lang === "ar" ? word.ar : de(word.en)}
                     </p>
                   ) : (
                     <p className="text-xs text-muted-foreground">{m.id === "lesson" ? c("missionLessonSub") : c("missionGameSub")}</p>

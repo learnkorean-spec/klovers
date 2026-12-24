@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { studentCalendarDaysUntil } from "@/lib/studentDashboardDate";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -39,7 +40,7 @@ function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) 
   const days = daysUntil(d);
   if (days === 0) return t("dashboardPage.todayPlain");
   if (days === 1) return t("dashboardPage.tomorrowPlain");
-  const locale = language === "ar" ? "ar-EG-u-nu-latn" : "en-US";
+  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-US";
   return date.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" });
 }
 
@@ -157,7 +158,7 @@ const UpcomingSessionsCard = ({ sessions: sessionsProp, zoomUrl: zoomUrlProp, sh
                 <span dir="ltr">{localizeClock(nextLocal.timeFormatted, language)}</span> · {next.duration_min} {t("dashboardPage.minutesShort")} · <span dir="ltr">{userTz.replace(/_/g, " ")}</span>
               </p>
               <p className="text-[11px] text-muted-foreground break-words">({formatDate(next.session_date, language, t)} <span dir="ltr">{localizeClock(formatTime(next.start_time), language)}</span> <span dir="ltr">{(next.timezone || "Africa/Cairo").replace(/_/g, " ")}</span>)</p>
-              <p className="text-xs text-muted-foreground mt-1">{next.group_name} · {getLevelShortLabel(next.level, language) || next.level}</p>
+              <p className="text-xs text-muted-foreground mt-1">{next.group_name} · {de(getLevelShortLabel(next.level, language)) || next.level}</p>
 
               {/* Join Class button */}
               {showJoinAction && zoomUrl && days === 0 && (

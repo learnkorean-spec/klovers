@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 /**
  * What a student can say for herself — and what saying it does NOT do.
  *
@@ -212,7 +213,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
   const methodLabel = (m: string) => (isAr ? PAYMENT_METHOD_AR[m] ?? m : isId ? PAYMENT_METHOD_ID[m] ?? m : m);
   const currencyLabel = (c: string | null | undefined) => (c ? (isAr ? CURRENCY_AR[c] ?? c : isId ? CURRENCY_ID[c] ?? c : c) : "");
 
@@ -457,7 +458,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
           {bundle && (
             <p className="text-sm text-muted-foreground">
               {tr(
-                `${used} of ${bundle.total_classes} taught · ${remaining} left`,
+                deT`${used} of ${bundle.total_classes} taught · ${remaining} left`,
                 `المُنجَز ${used} من ${bundle.total_classes} · المتبقي ${remaining}`,
                 `${used} dari ${bundle.total_classes} selesai · sisa ${remaining}`,
               )}
@@ -568,14 +569,14 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                   {remaining === 0
                     ? tr("This package is fully used.", "استُخدمت الباقة بالكامل.", "Paket ini sudah habis dipakai.")
                     : tr(
-                        `${remaining} lesson${remaining === 1 ? "" : "s"} left on this package.`,
+                        deT`${remaining} lesson${remaining === 1 ? "" : "s"} left on this package.`,
                         `المتبقي في الباقة: ${remaining} ${remaining === 1 ? "حصة" : "حصص"}.`,
                         `Sisa ${remaining} kelas di paket ini.`,
                       )}
                 </p>
               )}
               <p className="mt-1 text-xs text-muted-foreground">
-                {tr(`${allTaught} lessons in total since the start.`, `إجمالي الحصص منذ البداية: ${allTaught}.`, `Total ${allTaught} kelas sejak awal.`)}
+                {tr(deT`${allTaught} lessons in total since the start.`, `إجمالي الحصص منذ البداية: ${allTaught}.`, `Total ${allTaught} kelas sejak awal.`)}
               </p>
             </div>
           )}
@@ -603,7 +604,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <p className="text-sm font-medium">
                   {tr(
-                    `${bundle.total_price} ${bundle.currency ?? ""} due for this package.`,
+                    deT`${bundle.total_price} ${bundle.currency ?? ""} due for this package.`,
                     `المستحق: ${bundle.total_price} ${currencyLabel(bundle.currency)}`,
                     `${bundle.total_price} ${currencyLabel(bundle.currency)} belum dibayar untuk paket ini.`,
                   )}

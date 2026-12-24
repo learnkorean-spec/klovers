@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -16,7 +17,7 @@ interface AvatarUploadProps {
 const AvatarUpload = ({ userId, currentUrl, name, onUploaded }: AvatarUploadProps) => {
   const [uploading, setUploading] = useState(false);
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

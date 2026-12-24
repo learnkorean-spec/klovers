@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { getSessionId } from "@/lib/leadSession";
 import SuggestTime from "@/components/SuggestTime";
 import { useEffect, useState } from "react";
@@ -109,7 +110,7 @@ function formatSlotTime(slot: { date: string; start_time: string; timezone: stri
   });
 }
 
-const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : "your time");
+const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : de("your time"));
 
 /** Bookable for at least two more hours, the same limit as the server. */
 const stillOpen = (s: Slot) => slotInstant(s.date, s.start_time, s.timezone).getTime() >= Date.now() + 2 * 3600_000;
@@ -134,7 +135,7 @@ const PersonalTrialBooking = ({
 }: PersonalTrialBookingProps) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const { toast } = useToast();
 
   const [slots, setSlots] = useState<Slot[] | null>(null);
@@ -267,7 +268,7 @@ const PersonalTrialBooking = ({
           </h3>
           <p className="text-foreground/70">
             {tr(
-              `${formatSlotDate(booked, false)} at ${formatSlotTime(booked, false)} (${yourTime(false)})`,
+              deT`${formatSlotDate(booked, false)} at ${formatSlotTime(booked, false)} (${yourTime(false)})`,
               `${formatSlotDate(booked, true)} الساعة ${formatSlotTime(booked, true)} (${yourTime(true)})`,
             )}
           </p>
@@ -351,7 +352,7 @@ const PersonalTrialBooking = ({
                         >
                           {(slot.booked ?? 0) > 0 && (
                             <div className="mb-1 text-xs font-semibold" style={{ color: accentColor }}>
-                              {tr(`Most chosen: ${slot.booked} already booked`, `الأكثر اختيارًا: حجز ${slot.booked} بالفعل`)}
+                              {tr(deT`Most chosen: ${slot.booked} already booked`, `الأكثر اختيارًا: حجز ${slot.booked} بالفعل`)}
                             </div>
                           )}
                           <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>

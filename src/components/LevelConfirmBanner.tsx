@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -185,36 +186,36 @@ const LevelConfirmBanner = () => {
               <div className="flex-1">
                 <p className="font-semibold flex items-center gap-2">
                   <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-                  {isAr ? "تم تأكيد مستواك" : isId ? "Level kamu sudah dikonfirmasi" : "Your level is confirmed"}
+                  {isAr ? "تم تأكيد مستواك" : isId ? "Level kamu sudah dikonfirmasi" : de("Your level is confirmed")}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isAr
                     ? "اختيار الموعد المناسب الآن."
                     : isId
                     ? "Sekarang pilih jadwal kelas yang paling cocok untukmu."
-                    : "Now choose the class time that suits you."}
+                    : de("Now choose the class time that suits you.")}
                 </p>
                 <Button className="mt-3" onClick={() => navigate("/enroll-now")}>
-                  {isAr ? "اختيار الموعد" : isId ? "Pilih jadwalmu" : "Choose your time"}
+                  {isAr ? "اختيار الموعد" : isId ? "Pilih jadwalmu" : de("Choose your time")}
                 </Button>
               </div>
             ) : (
               <div className="flex-1">
                 <p className="font-semibold">
-                  {isAr ? "أكّد مستواك" : isId ? "Konfirmasi levelmu" : "Confirm your level"}
+                  {isAr ? "أكّد مستواك" : isId ? "Konfirmasi levelmu" : de("Confirm your level")}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {isAr
                     ? "هذا هو المستوى الذي ستُسجَّلين به. تأكّدي منه قبل اختيار ميعادك."
                     : isId
                     ? "Ini adalah level yang akan kamu daftarkan. Periksa dulu sebelum memilih jadwal kelas."
-                    : "This is the level you will be enrolled at. Check it before you pick a class time."}
+                    : de("This is the level you will be enrolled at. Check it before you pick a class time.")}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-2 mt-3 sm:items-center">
                   <Select value={chosen} onValueChange={setChosen}>
                     <SelectTrigger className="w-full sm:w-64">
-                      <SelectValue placeholder={isAr ? "اختيار المستوى" : isId ? "Pilih levelmu" : "Select your level"} />
+                      <SelectValue placeholder={isAr ? "اختيار المستوى" : isId ? "Pilih levelmu" : de("Select your level")} />
                     </SelectTrigger>
                     <SelectContent>
                       {levels.map((key) => (
@@ -227,7 +228,7 @@ const LevelConfirmBanner = () => {
 
                   <Button onClick={confirm} disabled={!chosen || saving}>
                     {saving && <Loader2 className="h-4 w-4 animate-spin me-2" aria-hidden="true" />}
-                    {isAr ? "تأكيد" : isId ? "Konfirmasi" : "Confirm"}
+                    {isAr ? "تأكيد" : isId ? "Konfirmasi" : de("Confirm")}
                   </Button>
                 </div>
 
@@ -237,7 +238,7 @@ const LevelConfirmBanner = () => {
                       ? "لم يُحفظ المستوى. حاولي مرة أخرى، أو راسلينا على واتساب."
                       : isId
                       ? "Gagal disimpan. Coba lagi, atau hubungi kami di WhatsApp."
-                      : "That did not save. Try again, or message us on WhatsApp."}
+                      : de("That did not save. Try again, or message us on WhatsApp.")}
                   </p>
                 )}
               </div>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
@@ -23,13 +24,13 @@ const ScholarshipCard = ({ item, t }: { item: Scholarship; t: (s: string, k?: st
       <div className="flex flex-wrap items-center gap-2">
         {kind && (
           <span className="rounded-full bg-klovers-yellow px-3 py-1 text-xs font-bold text-charcoal">
-            {kind.label[lang]}
+            {de(kind.label[lang])}
           </span>
         )}
-        <span className="text-xs font-semibold text-charcoal/55">{item.provider[lang]}</span>
+        <span className="text-xs font-semibold text-charcoal/55">{de(item.provider[lang])}</span>
       </div>
 
-      <h3 className="text-lg font-extrabold leading-snug sm:text-xl">{item.name[lang]}</h3>
+      <h3 className="text-lg font-extrabold leading-snug sm:text-xl">{de(item.name[lang])}</h3>
 
       <div>
         <p className="text-xs font-bold uppercase tracking-wide text-charcoal/55">
@@ -39,7 +40,7 @@ const ScholarshipCard = ({ item, t }: { item: Scholarship; t: (s: string, k?: st
           {item.covers[lang].map((line) => (
             <li key={line} className="flex gap-2 text-sm leading-relaxed text-charcoal/85">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-klovers-yellow" />
-              <span>{line}</span>
+              <span>{de(line)}</span>
             </li>
           ))}
         </ul>
@@ -50,7 +51,7 @@ const ScholarshipCard = ({ item, t }: { item: Scholarship; t: (s: string, k?: st
           <p className="text-xs font-bold uppercase tracking-wide text-charcoal/60">
             {t("scholarships", "figures")}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-charcoal/85">{item.figures[lang]}</p>
+          <p className="mt-1 text-sm leading-relaxed text-charcoal/85">{de(item.figures[lang])}</p>
         </div>
       ) : (
         <p className="rounded-2xl border border-charcoal/10 bg-charcoal/[0.04] p-3 text-xs leading-relaxed text-charcoal/70">
@@ -60,9 +61,9 @@ const ScholarshipCard = ({ item, t }: { item: Scholarship; t: (s: string, k?: st
 
       <div className="space-y-3 border-t border-charcoal/10 pt-4">
         {[
-          { label: t("scholarships", "eligibility"), body: item.eligibility[lang] },
-          { label: t("scholarships", "language"), body: item.language[lang] },
-          { label: t("scholarships", "timeline"), body: item.timeline[lang] },
+          { label: t("scholarships", "eligibility"), body: de(item.eligibility[lang]) },
+          { label: t("scholarships", "language"), body: de(item.language[lang]) },
+          { label: t("scholarships", "timeline"), body: de(item.timeline[lang]) },
         ].map((row) => (
           <div key={row.label}>
             <p className="text-xs font-bold uppercase tracking-wide text-charcoal/55">{row.label}</p>
@@ -74,14 +75,14 @@ const ScholarshipCard = ({ item, t }: { item: Scholarship; t: (s: string, k?: st
       {item.note && (
         <p className="rounded-2xl border border-klovers-yellow bg-klovers-yellow/15 p-3 text-sm leading-relaxed text-charcoal/85">
           <span className="font-bold">{t("scholarships", "note")}: </span>
-          {item.note[lang]}
+          {de(item.note[lang])}
         </p>
       )}
 
       <div className="mt-auto space-y-3 pt-2">
         <p className="text-sm leading-relaxed text-charcoal/70">
           <span className="font-bold text-charcoal/80">{t("scholarships", "whoFor")}: </span>
-          {item.whoFor[lang]}
+          {de(item.whoFor[lang])}
         </p>
         <Button asChild variant="outline" className="h-11 w-full gap-2 rounded-full border-charcoal/25 text-charcoal">
           <a href={item.officialUrl} target="_blank" rel="noopener noreferrer">

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { Check, Lock, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -163,7 +164,7 @@ const WORLD_BADGE: Record<WorldKey, string> = {
 const PREVIEW_COUNT = 4;
 
 const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak, onPlay }: Props) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   // leagueName() only supports "en"/"ar" today (documented dictionary gap),
   // so Bahasa falls back to English there same as elsewhere in the sweep.
   const lang = isAr ? "ar" : "en";
@@ -243,14 +244,14 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
 
   // Today's missions - counted, never assumed.
   const todayIds = new Set(playedToday);
-  const currentWorldName = current ? (isAr ? current.world.nameAr : current.world.name) : "";
+  const currentWorldName = current ? (isAr ? current.world.nameAr : de(current.world.name)) : "";
   const missions = [
-    { label: isAr ? "إكمال لعبة واحدة اليوم" : isId ? "Selesaikan satu game hari ini" : "Complete one game today", done: playedToday.length >= 1 },
+    { label: isAr ? "إكمال لعبة واحدة اليوم" : isId ? "Selesaikan satu game hari ini" : de("Complete one game today"), done: playedToday.length >= 1 },
     {
-      label: isAr ? `لعب لعبة في ${currentWorldName}` : isId ? `Mainkan game di ${currentWorldName}` : `Play a game in ${currentWorldName}`,
+      label: isAr ? `لعب لعبة في ${currentWorldName}` : isId ? `Mainkan game di ${currentWorldName}` : deT`Play a game in ${currentWorldName}`,
       done: !!current && current.world.gameIds.some((id) => todayIds.has(id)),
     },
-    { label: isAr ? `لعب ${num(3)} ألعاب اليوم` : isId ? "Mainkan 3 game hari ini" : "Play 3 games today", done: playedToday.length >= 3 },
+    { label: isAr ? `لعب ${num(3)} ألعاب اليوم` : isId ? "Mainkan 3 game hari ini" : de("Play 3 games today"), done: playedToday.length >= 3 },
   ];
   const missionsDone = missions.filter((m) => m.done).length;
 
@@ -261,8 +262,8 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
   };
 
   const welcome = isLoggedIn
-    ? (isAr ? `مرحبًا بالعودة${firstName ? ` يا ${firstName}` : ""}` : isId ? `Selamat datang kembali${firstName ? `, ${firstName}` : ""}!` : `Welcome back${firstName ? `, ${firstName}` : ""}!`)
-    : (isAr ? "تعلُّم الكورية باللعب" : isId ? "Belajar bahasa Korea sambil bermain!" : "Play your way into Korean!");
+    ? (isAr ? `مرحبًا بالعودة${firstName ? ` يا ${firstName}` : ""}` : isId ? `Selamat datang kembali${firstName ? `, ${firstName}` : ""}!` : deT`Welcome back${firstName ? `, ${firstName}` : ""}!`)
+    : (isAr ? "تعلُّم الكورية باللعب" : isId ? "Belajar bahasa Korea sambil bermain!" : de("Play your way into Korean!"));
 
   return (
     <div className="max-w-6xl mx-auto px-4 space-y-6">
@@ -272,8 +273,8 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
           <img
             src={clubyAwake ? BANNER_AFTER_HATCH : BANNER_BEFORE_HATCH}
             alt={clubyAwake
-              ? (isAr ? "آدم ولينا وأصدقاؤهما وكلوبي في نزهة على ضفاف نهر الهان" : isId ? "Adam, Lina, teman-teman sekelas mereka, dan Cluby sedang piknik di tepi Sungai Han" : "Adam, Lina, their classmates and Cluby having a picnic by the Han river")
-              : (isAr ? "الصديقان يكتشفان بيضة البرسيم المضيئة في ساحة هانوك" : isId ? "Kedua teman menemukan telur semanggi yang bercahaya di halaman hanok" : "The two friends discovering the glowing clover egg in a hanok courtyard")}
+              ? (isAr ? "آدم ولينا وأصدقاؤهما وكلوبي في نزهة على ضفاف نهر الهان" : isId ? "Adam, Lina, teman-teman sekelas mereka, dan Cluby sedang piknik di tepi Sungai Han" : de("Adam, Lina, their classmates and Cluby having a picnic by the Han river"))
+              : (isAr ? "الصديقان يكتشفان بيضة البرسيم المضيئة في ساحة هانوك" : isId ? "Kedua teman menemukan telur semanggi yang bercahaya di halaman hanok" : de("The two friends discovering the glowing clover egg in a hanok courtyard"))}
             width={1600}
             height={900}
             decoding="async"
@@ -291,8 +292,8 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
             <p className="mt-2 font-display text-3xl font-extrabold leading-tight md:text-4xl">{welcome}</p>
             <p className={cn("mt-1 text-sm md:text-base", clubyAwake ? "text-charcoal/80" : "text-ivory/90")}>
               {clubyAwake
-                ? (isAr ? "لعبٌ وتعلُّمٌ، وخطوةٌ أقرب إلى كوريا." : isId ? "Ayo bermain, belajar, dan semakin dekat dengan Korea!" : "Let's play, learn, and get closer to Korea!")
-                : (isAr ? "تستيقظ بيضة البرسيم قليلًا مع كل كلمة كورية جديدة…" : isId ? "Telur semanggi itu bergerak sedikit lagi setiap kali kamu mempelajari kata baru dalam bahasa Korea…" : "The clover egg stirs a little more with every Korean word you learn…")}
+                ? (isAr ? "لعبٌ وتعلُّمٌ، وخطوةٌ أقرب إلى كوريا." : isId ? "Ayo bermain, belajar, dan semakin dekat dengan Korea!" : de("Let's play, learn, and get closer to Korea!"))
+                : (isAr ? "تستيقظ بيضة البرسيم قليلًا مع كل كلمة كورية جديدة…" : isId ? "Telur semanggi itu bergerak sedikit lagi setiap kali kamu mempelajari kata baru dalam bahasa Korea…" : de("The clover egg stirs a little more with every Korean word you learn…"))}
             </p>
           </div>
         </div>
@@ -309,22 +310,22 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                   aria-valuenow={pct}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-label={isAr ? "التقدّم نحو الدوري التالي" : isId ? "Progres menuju liga berikutnya" : "Progress to next league"}
+                  aria-label={isAr ? "التقدّم نحو الدوري التالي" : isId ? "Progres menuju liga berikutnya" : de("Progress to next league")}
                 >
                   <div className="h-full rounded-full bg-klovers-green" style={{ width: `${pct}%` }} />
                 </div>
                 <p className="mt-1.5 text-[11px] text-charcoal/70 dark:text-muted-foreground">
-                  {isAr ? `${num(totalXp)} من نقاط الخبرة` : `${totalXp.toLocaleString()} XP`}
+                  {isAr ? `${num(totalXp)} من نقاط الخبرة` : deT`${totalXp.toLocaleString()} XP`}
                   {nextLeague && (isAr
                     ? ` · ${num(nextLeague.minXp - totalXp)} نقطة خبرة حتى ${leagueName(nextLeague, lang)}`
-                    : ` · ${(nextLeague.minXp - totalXp).toLocaleString()} XP to ${nextLeague.name}`)}
+                    : deT` · ${(nextLeague.minXp - totalXp).toLocaleString()} XP to ${nextLeague.name}`)}
                 </p>
               </div>
               <div className="sm:border-s sm:border-charcoal/10 dark:sm:border-border sm:ps-4">
                 <p className="flex items-center gap-1 text-xl font-extrabold">
                   <BrandIcon name="streak" className="h-6 w-6" /> {num(streak)}
                 </p>
-                <p className="text-[11px] text-charcoal/70 dark:text-muted-foreground">{isAr ? "يوم متتالي" : isId ? "hari beruntun" : "day streak"}</p>
+                <p className="text-[11px] text-charcoal/70 dark:text-muted-foreground">{isAr ? "يوم متتالي" : isId ? "hari beruntun" : de("day streak")}</p>
               </div>
               {continueGame && (
                 <button
@@ -332,7 +333,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                   onClick={() => onPlay(continueGame)}
                   className="min-h-11 rounded-full bg-charcoal px-6 text-sm font-bold text-klovers-yellow dark:bg-klovers-yellow dark:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 >
-                  {isAr ? "مواصلة الرحلة" : isId ? "Lanjutkan Perjalanan" : "Continue Journey"}
+                  {isAr ? "مواصلة الرحلة" : isId ? "Lanjutkan Perjalanan" : de("Continue Journey")}
                 </button>
               )}
             </div>
@@ -341,7 +342,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
               <p className="text-sm font-extrabold">
                 {isAr
                   ? `${num(FREE_GAME_IDS.length)} ألعاب مجانية بلا حساب`
-                  : `${FREE_GAME_IDS.length} games free, no account needed`}
+                  : deT`${FREE_GAME_IDS.length} games free, no account needed`}
               </p>
               <div className="flex flex-wrap gap-2">
                 {continueGame && (
@@ -350,11 +351,11 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                     onClick={() => onPlay(continueGame)}
                     className="min-h-10 rounded-full bg-charcoal px-4 text-sm font-bold text-klovers-yellow dark:bg-klovers-yellow dark:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
-                    {isAr ? "بدء اللعب" : isId ? "Mulai bermain" : "Start playing"}
+                    {isAr ? "بدء اللعب" : isId ? "Mulai bermain" : de("Start playing")}
                   </button>
                 )}
                 <a href="/signup" className="inline-flex min-h-10 items-center rounded-full border-2 border-charcoal bg-klovers-yellow px-4 text-sm font-bold text-charcoal">
-                  {isAr ? "إنشاء حساب مجاني" : isId ? "Daftar gratis" : "Sign up free"}
+                  {isAr ? "إنشاء حساب مجاني" : isId ? "Daftar gratis" : de("Sign up free")}
                 </a>
               </div>
             </div>
@@ -371,14 +372,14 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
               <img src={EGG} alt="" aria-hidden="true" width={512} height={512} loading="lazy" className="h-16 w-auto object-contain" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="font-bold text-foreground">{isAr ? "بيضة البرسيم" : isId ? "Telur semanggi" : "The clover egg"}</h2>
+              <h2 className="font-bold text-foreground">{isAr ? "بيضة البرسيم" : isId ? "Telur semanggi" : de("The clover egg")}</h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {isLoggedIn
-                  ? (isAr ? "تتابع لوحة الطالب البيضة: أول كلمة، ثم أول جملة، ثم أول محادثة… وبعدها يظهر مَن في داخلها." : isId ? "Ikuti telur itu di dashboard-mu: kata pertama, lalu kalimat pertama, lalu percakapan pertama… setelah itu kita akan lihat siapa yang ada di dalamnya." : "Follow the egg on your dashboard: first word, first sentence, first conversation… then we'll see who's inside.")
-                  : (isAr ? "إنشاء حساب وبدء التعلّم يوقظان البيضة." : isId ? "Daftar dan mulai belajar untuk membangunkan telurnya." : "Sign up and start learning to wake the egg.")}
+                  ? (isAr ? "تتابع لوحة الطالب البيضة: أول كلمة، ثم أول جملة، ثم أول محادثة… وبعدها يظهر مَن في داخلها." : isId ? "Ikuti telur itu di dashboard-mu: kata pertama, lalu kalimat pertama, lalu percakapan pertama… setelah itu kita akan lihat siapa yang ada di dalamnya." : de("Follow the egg on your dashboard: first word, first sentence, first conversation… then we'll see who's inside."))
+                  : (isAr ? "إنشاء حساب وبدء التعلّم يوقظان البيضة." : isId ? "Daftar dan mulai belajar untuk membangunkan telurnya." : de("Sign up and start learning to wake the egg."))}
               </p>
               <a href={isLoggedIn ? "/dashboard" : "/signup"} className="mt-2 inline-block text-xs font-semibold text-foreground underline">
-                {isLoggedIn ? (isAr ? "الانتقال إلى اللوحة" : isId ? "Ke dashboard saya" : "Go to my dashboard") : (isAr ? "إنشاء حساب مجاني" : isId ? "Daftar gratis" : "Sign up free")}
+                {isLoggedIn ? (isAr ? "الانتقال إلى اللوحة" : isId ? "Ke dashboard saya" : de("Go to my dashboard")) : (isAr ? "إنشاء حساب مجاني" : isId ? "Daftar gratis" : de("Sign up free"))}
               </a>
             </div>
           </div>
@@ -399,10 +400,10 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-bold text-foreground">{isAr ? "الزي التالي" : isId ? "Kostum berikutnya" : "Next outfit"}</h2>
+            <h2 className="font-bold text-foreground">{isAr ? "الزي التالي" : isId ? "Kostum berikutnya" : de("Next outfit")}</h2>
             <p className="text-xs text-muted-foreground">
               {current
-                ? (isAr ? `${num(current.done)} / ${num(current.total)} ${arGames(current.total)} في ${currentWorldName}` : isId ? `${current.done} / ${current.total} game di ${currentWorldName}` : `${current.done} / ${current.total} games in ${currentWorldName}`)
+                ? (isAr ? `${num(current.done)} / ${num(current.total)} ${arGames(current.total)} في ${currentWorldName}` : isId ? `${current.done} / ${current.total} game di ${currentWorldName}` : deT`${current.done} / ${current.total} games in ${currentWorldName}`)
                 : ""}
             </p>
             <div className="mt-2 flex gap-1">
@@ -411,7 +412,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
               ))}
             </div>
             <p className="mt-2 text-[11px] text-muted-foreground">
-              {isAr ? "إنهاء هذا العالم يفتح زي كلوبي التالي، قريبًا." : isId ? "Selesaikan dunia ini untuk membuka kostum Cluby berikutnya, segera hadir." : "Finish this world to unlock Cluby's next outfit, coming soon."}
+              {isAr ? "إنهاء هذا العالم يفتح زي كلوبي التالي، قريبًا." : isId ? "Selesaikan dunia ini untuk membuka kostum Cluby berikutnya, segera hadir." : de("Finish this world to unlock Cluby's next outfit, coming soon.")}
             </p>
           </div>
         </div>
@@ -420,7 +421,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
         {/* Today's Missions */}
         <div className="rounded-2xl border border-border bg-card p-4">
           <div className="flex items-baseline justify-between">
-            <h2 className="font-bold text-foreground">{isAr ? "مهام اليوم" : isId ? "Misi Hari Ini" : "Today's Missions"}</h2>
+            <h2 className="font-bold text-foreground">{isAr ? "مهام اليوم" : isId ? "Misi Hari Ini" : de("Today's Missions")}</h2>
             {isLoggedIn && <span className="text-sm font-extrabold text-foreground">{num(missionsDone)} / {num(missions.length)}</span>}
           </div>
           <ul className="mt-2 space-y-1.5">
@@ -432,7 +433,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                     m.done ? "border-charcoal bg-klovers-green" : "border-border",
                   )}
                 >
-                  {m.done && <Check className="h-3 w-3 text-charcoal" strokeWidth={3} aria-label={isAr ? "مكتملة" : isId ? "Selesai" : "Done"} />}
+                  {m.done && <Check className="h-3 w-3 text-charcoal" strokeWidth={3} aria-label={isAr ? "مكتملة" : isId ? "Selesai" : de("Done")} />}
                 </span>
                 {m.label}
               </li>
@@ -440,7 +441,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
           </ul>
           {!isLoggedIn && (
             <a href="/signup" className="mt-2 inline-block text-xs font-semibold text-foreground underline">
-              {isAr ? "إنشاء حساب لاحتساب المهام" : isId ? "Daftar untuk melacak misimu" : "Sign up to track your missions"}
+              {isAr ? "إنشاء حساب لاحتساب المهام" : isId ? "Daftar untuk melacak misimu" : de("Sign up to track your missions")}
             </a>
           )}
         </div>
@@ -451,16 +452,16 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
           <div className="flex items-center gap-3">
             <img src={CLUBY_3D} alt="" aria-hidden="true" width={230} height={286} loading="lazy" className="h-12 w-auto object-contain" />
             <div className="min-w-0 flex-1">
-              <h2 className="font-bold text-foreground">{isAr ? "أزياء كلوبي" : isId ? "Kostum Cluby" : "Cluby's outfits"}</h2>
+              <h2 className="font-bold text-foreground">{isAr ? "أزياء كلوبي" : isId ? "Kostum Cluby" : de("Cluby's outfits")}</h2>
               <p className="text-xs text-muted-foreground">
-                {isAr ? `${num(CLUBY_OUTFITS.length)} أزياء` : isId ? `${CLUBY_OUTFITS.length} kostum` : `${CLUBY_OUTFITS.length} outfits`}
+                {isAr ? `${num(CLUBY_OUTFITS.length)} أزياء` : isId ? `${CLUBY_OUTFITS.length} kostum` : deT`${CLUBY_OUTFITS.length} outfits`}
               </p>
             </div>
-            <span className="rounded bg-klovers-yellow px-2 py-0.5 text-[11px] font-bold text-charcoal">{isAr ? "قريبًا" : isId ? "Segera hadir" : "Coming soon"}</span>
+            <span className="rounded bg-klovers-yellow px-2 py-0.5 text-[11px] font-bold text-charcoal">{isAr ? "قريبًا" : isId ? "Segera hadir" : de("Coming soon")}</span>
           </div>
           <div className="mt-3 grid grid-cols-8 gap-1.5">
             {CLUBY_OUTFITS.map((o) => (
-              <div key={o.key} className="relative aspect-square rounded-lg bg-muted p-0.5" title={isAr ? o.nameAr : o.name}>
+              <div key={o.key} className="relative aspect-square rounded-lg bg-muted p-0.5" title={isAr ? o.nameAr : de(o.name)}>
                 <img
                   src={`${ASSET}/cluby-${o.key}.webp`}
                   alt=""
@@ -482,10 +483,10 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
         <div className="grid items-end gap-4 md:grid-cols-[11rem_minmax(0,1fr)_9rem]">
           <div>
             <h2 className="font-display text-2xl font-extrabold leading-tight text-charcoal dark:text-foreground">
-              {isAr ? "الرحلة الكورية" : isId ? "Perjalanan Korea Kamu" : "Your Korean Journey"}
+              {isAr ? "الرحلة الكورية" : isId ? "Perjalanan Korea Kamu" : de("Your Korean Journey")}
             </h2>
             <p className="mt-1 text-xs text-charcoal/70 dark:text-muted-foreground">
-              {isAr ? "استكشاف ولعب وإتقان للكورية، خطوة بعد خطوة." : isId ? "Jelajahi, bermain, dan kuasai bahasa Korea selangkah demi selangkah!" : "Explore, play, and master Korean step by step!"}
+              {isAr ? "استكشاف ولعب وإتقان للكورية، خطوة بعد خطوة." : isId ? "Jelajahi, bermain, dan kuasai bahasa Korea selangkah demi selangkah!" : de("Explore, play, and master Korean step by step!")}
             </p>
           </div>
 
@@ -541,15 +542,15 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                       {num(String(i + 1).padStart(2, "0"))}
                     </span>
                     <span className="mt-1 text-xs font-extrabold text-charcoal dark:text-foreground sm:text-sm">
-                      {isAr ? s.world.nameAr : s.world.name}
+                      {isAr ? s.world.nameAr : de(s.world.name)}
                     </span>
                     {state === "current" && (
                       <span className="mt-0.5 rounded-full bg-klovers-yellow px-2 text-[11px] font-extrabold text-charcoal">
-                        {isAr ? "المحطة الحالية" : isId ? "Kamu di sini!" : "You are here!"}
+                        {isAr ? "المحطة الحالية" : isId ? "Kamu di sini!" : de("You are here!")}
                       </span>
                     )}
                     {state === "done" && (
-                      <span className="mt-0.5 text-[11px] text-muted-foreground">{isAr ? "مكتمل" : isId ? "Selesai" : "Completed"}</span>
+                      <span className="mt-0.5 text-[11px] text-muted-foreground">{isAr ? "مكتمل" : isId ? "Selesai" : de("Completed")}</span>
                     )}
                   </button>
                 </li>
@@ -575,8 +576,8 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
             </div>
           </div>
         </div>
-        <p className="cluby-note mt-3 text-end text-sm text-charcoal/70 dark:text-muted-foreground" lang={lang}>
-          {isAr ? "الخطوات الصغيرة نفسها، ونسخة أكبر من الأمس" : isId ? "Langkah kecil yang sama, kamu yang lebih besar." : "Same small steps, a bigger you."}
+        <p className="cluby-note mt-3 text-end text-sm text-charcoal/70 dark:text-muted-foreground" lang={language}>
+          {isAr ? "الخطوات الصغيرة نفسها، ونسخة أكبر من الأمس" : isId ? "Langkah kecil yang sama, kamu yang lebih besar." : de("Same small steps, a bigger you.")}
         </p>
       </section>
 
@@ -606,15 +607,15 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                   <span className={cn("grid h-7 w-7 place-items-center rounded-full text-xs font-extrabold", WORLD_BADGE[s.world.key])}>
                     {num(String(i + 1).padStart(2, "0"))}
                   </span>
-                  <h3 className="mt-2 font-display text-xl font-extrabold leading-tight">{isAr ? s.world.nameAr : s.world.name}</h3>
-                  <p className="text-xs text-charcoal/80 dark:text-foreground/80">{isAr ? s.world.descriptionAr : s.world.description}</p>
+                  <h3 className="mt-2 font-display text-xl font-extrabold leading-tight">{isAr ? s.world.nameAr : de(s.world.name)}</h3>
+                  <p className="text-xs text-charcoal/80 dark:text-foreground/80">{isAr ? s.world.descriptionAr : de(s.world.description)}</p>
                 </div>
               </div>
 
               <div className="flex flex-1 flex-col p-4 pt-3">
                 <div className="flex items-center gap-3">
                   <p className="shrink-0 text-xs font-semibold text-foreground">
-                    {isAr ? `${num(s.done)} / ${num(s.total)} ${arGames(s.total)} مكتملة` : isId ? `${s.done} / ${s.total} game selesai` : `${s.done} / ${s.total} games completed`}
+                    {isAr ? `${num(s.done)} / ${num(s.total)} ${arGames(s.total)} مكتملة` : isId ? `${s.done} / ${s.total} game selesai` : deT`${s.done} / ${s.total} games completed`}
                   </p>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                     <div className={cn("h-full rounded-full", WORLD_BAR[s.world.key])} style={{ width: `${s.total ? (s.done / s.total) * 100 : 0}%` }} />
@@ -639,17 +640,17 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center gap-1 text-sm font-bold leading-tight text-foreground">
                               {entry ? t(entry.titleKey) : id}
-                              {done && <Check className="h-4 w-4 shrink-0 rounded-full bg-klovers-green p-0.5 text-charcoal" strokeWidth={3} aria-label={isAr ? "تم لعبها" : isId ? "Sudah dimainkan" : "Played"} />}
+                              {done && <Check className="h-4 w-4 shrink-0 rounded-full bg-klovers-green p-0.5 text-charcoal" strokeWidth={3} aria-label={isAr ? "تم لعبها" : isId ? "Sudah dimainkan" : de("Played")} />}
                             </span>
                             <span className="block truncate text-[11px] text-muted-foreground">{entry ? t(entry.descKey) : ""}</span>
                           </span>
                           {open ? (
                             <span className="shrink-0 rounded-full bg-klovers-yellow px-2.5 py-1 text-xs font-bold text-charcoal">
-                              {isAr ? "لعب" : isId ? "Main" : "Play"}
+                              {isAr ? "لعب" : isId ? "Main" : de("Play")}
                             </span>
                           ) : (
                             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
-                              {isAr ? "مقفلة" : isId ? "Terkunci" : "Locked"} <Lock className="h-3 w-3" aria-hidden="true" />
+                              {isAr ? "مقفلة" : isId ? "Terkunci" : de("Locked")} <Lock className="h-3 w-3" aria-hidden="true" />
                             </span>
                           )}
                         </button>
@@ -663,7 +664,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
                   onClick={seeAll}
                   className="mt-3 inline-flex items-center gap-1 self-start rounded text-sm font-bold text-foreground hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 >
-                  {isAr ? `عرض الكل (${num(s.total)})` : isId ? `Lihat semua (${s.total})` : `See all (${s.total})`}
+                  {isAr ? `عرض الكل (${num(s.total)})` : isId ? `Lihat semua (${s.total})` : deT`See all (${s.total})`}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </button>
               </div>
@@ -673,9 +674,9 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
 
         {/* Cluby's quote (before he hatches: the same line, no signature, the egg) */}
         <aside className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-ivory p-4 dark:bg-card sm:flex-row md:col-span-3 xl:col-span-1 xl:flex-col xl:items-stretch">
-          <p className={cn("text-base leading-snug text-charcoal dark:text-foreground", clubyAwake ? "cluby-note" : "font-semibold")} lang={lang}>
-            {isAr ? "“كل لعبة خطوةٌ أقرب إلى الحلم الكوري.”" : isId ? "“Setiap game membawamu lebih dekat ke impian Korea-mu.”" : "“Every game brings you closer to your Korean dream.”"}
-            {clubyAwake && <span className="mt-1 block text-sm">{isAr ? "كلوبي" : isId ? "Cluby" : "Cluby"}</span>}
+          <p className={cn("text-base leading-snug text-charcoal dark:text-foreground", clubyAwake ? "cluby-note" : "font-semibold")} lang={language}>
+            {isAr ? "“كل لعبة خطوةٌ أقرب إلى الحلم الكوري.”" : isId ? "“Setiap game membawamu lebih dekat ke impian Korea-mu.”" : de("“Every game brings you closer to your Korean dream.”")}
+            {clubyAwake && <span className="mt-1 block text-sm">{isAr ? "كلوبي" : isId ? "Cluby" : de("Cluby")}</span>}
           </p>
           {clubyAwake ? (
             <img src={CLUBY_3D_WAVE} alt="" aria-hidden="true" width={230} height={286} loading="lazy" className="h-28 w-auto self-end object-contain" />
@@ -687,7 +688,7 @@ const GameWorldsHub = ({ title, isLoggedIn, isAr, isId = false, totalXp, streak,
             onClick={seeAll}
             className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-charcoal bg-klovers-yellow px-4 py-2 text-sm font-bold text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            {isAr ? `كل الألعاب (${num(totalGames)})` : isId ? `Semua ${totalGames} game` : `All ${totalGames} games`}
+            {isAr ? `كل الألعاب (${num(totalGames)})` : isId ? `Semua ${totalGames} game` : deT`All ${totalGames} games`}
           </button>
         </aside>
       </section>

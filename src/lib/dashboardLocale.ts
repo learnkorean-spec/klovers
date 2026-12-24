@@ -2,6 +2,7 @@
  * Arabic display helpers for the student dashboard. Data (league/badge keys,
  * clock strings) stays English internally; only what the student sees changes.
  */
+import { de } from "@/i18n/deRuntime";
 type Lang = "en" | "ar";
 
 /** "7:00 PM" → "7:00 م" in Arabic; unchanged in English. */
@@ -45,7 +46,7 @@ const BADGE_AR: Record<string, { name: string; description: string }> = {
 
 export function leagueName(league: { key: string; name: string } | null | undefined, language: Lang): string {
   if (!league) return "";
-  return language === "ar" ? LEAGUE_AR[league.key] ?? league.name : league.name;
+  return language === "ar" ? LEAGUE_AR[league.key] ?? league.name : de(league.name);
 }
 
 export function badgeText(
@@ -53,5 +54,5 @@ export function badgeText(
   language: Lang,
 ): { name: string; description: string } {
   if (language === "ar" && BADGE_AR[badge.key]) return BADGE_AR[badge.key];
-  return { name: badge.name, description: badge.description };
+  return { name: de(badge.name), description: de(badge.description) };
 }

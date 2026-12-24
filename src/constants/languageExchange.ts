@@ -7,6 +7,7 @@
  * src/i18n/translations.ts for a single page.
  */
 
+import { de } from "@/i18n/deRuntime";
 import { ALL_AVATAR_DEFS, EXCHANGE_AVATAR_DEFS } from "@/components/exchange/AvatarArt";
 
 export interface LanguageOption {
@@ -34,7 +35,7 @@ export const EXCHANGE_LANGUAGES: LanguageOption[] = [
 ];
 
 export const languageLabel = (code: string, lang: "en" | "ar" | "id"): string =>
-  EXCHANGE_LANGUAGES.find((l) => l.code === code)?.[lang] ?? code;
+  de(EXCHANGE_LANGUAGES.find((l) => l.code === code)?.[lang]) ?? code;
 
 export interface InterestOption {
   key: string;
@@ -65,7 +66,7 @@ export const EXCHANGE_INTERESTS: InterestOption[] = [
 ];
 
 export const interestLabel = (key: string, lang: "en" | "ar" | "id"): string =>
-  EXCHANGE_INTERESTS.find((i) => i.key === key)?.[lang] ?? key;
+  de(EXCHANGE_INTERESTS.find((i) => i.key === key)?.[lang]) ?? key;
 
 export const EXCHANGE_MIN_AGE = 16;
 export const EXCHANGE_MAX_AGE = 100;
@@ -94,7 +95,7 @@ export const EXCHANGE_GOALS: GoalOption[] = [
 ];
 
 export const goalLabel = (key: string, lang: "en" | "ar" | "id"): string =>
-  EXCHANGE_GOALS.find((g) => g.key === key)?.[lang] ?? key;
+  de(EXCHANGE_GOALS.find((g) => g.key === key)?.[lang]) ?? key;
 
 export const EXCHANGE_MAX_GOALS = 3;
 /**
@@ -135,10 +136,10 @@ export const EXCHANGE_LOOKING_FOR_GENDERS: GenderOption[] = [
 ];
 
 export const genderLabel = (key: string | null | undefined, lang: "en" | "ar" | "id"): string =>
-  EXCHANGE_GENDERS.find((g) => g.key === key)?.[lang] ?? (key ?? "");
+  de(EXCHANGE_GENDERS.find((g) => g.key === key)?.[lang]) ?? (key ?? "");
 
 export const lookingForGenderLabel = (key: string, lang: "en" | "ar" | "id"): string =>
-  EXCHANGE_LOOKING_FOR_GENDERS.find((g) => g.key === key)?.[lang] ?? key;
+  de(EXCHANGE_LOOKING_FOR_GENDERS.find((g) => g.key === key)?.[lang]) ?? key;
 
 /** Days and time-of-day buckets used to build an availability slot token
  *  ("Monday:evening"). Day names in English/Arabic mirror MySchedulePage's
@@ -170,7 +171,9 @@ export function formatAvailabilitySlot(token: string, lang: "en" | "ar" | "id"):
   if (!day || !bucket) return token;
   if (lang === "ar") return `${day.ar} ${bucket.ar}`;
   if (lang === "id") return `${day.id} ${bucket.id}`;
-  return `${day.en} ${bucket.en}`;
+  const time = de(bucket.en);
+  // German writes the time of day in lower case after the weekday.
+  return `${de(day.en)} ${time === bucket.en ? time : time.toLowerCase()}`;
 }
 
 /** Short, friendly timezone label ("Bangkok", "Cairo") for display next to an

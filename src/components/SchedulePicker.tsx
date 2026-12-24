@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,7 +55,7 @@ const SchedulePicker = ({
   classLanguage,
 }: SchedulePickerProps) => {
   const { language } = useLanguage();
-  const tx = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tx = (en: string, ar: string) => (language === "ar" ? ar : de(en));
   const [packages, setPackages] = useState<SchedulePackage[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmed, setConfirmed] = useState<SchedulePackage | null>(null);

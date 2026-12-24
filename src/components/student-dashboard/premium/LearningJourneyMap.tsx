@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { Check, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ import { BrandIcon } from "./primitives";
  */
 /** The Seoul Journey stops show "Part 2" under the name only once per world. */
 function worldShort(s: JourneyStop, lang: "en" | "ar") {
-  return s.part && s.part > 1 ? (lang === "ar" ? `الجزء ${s.part}` : `Part ${s.part}`) : worldLabel({ world: s.world, part: null }, lang);
+  return s.part && s.part > 1 ? (lang === "ar" ? `الجزء ${s.part}` : deT`Part ${s.part}`) : worldLabel({ world: s.world, part: null }, lang);
 }
 
 export function LearningJourneyMap({
@@ -53,7 +54,7 @@ export function LearningJourneyMap({
           style={{ width: `${reach * 0.86}%` }}
         />
         {stops.map(s => {
-          const level = lang === "ar" ? s.labelAr : s.labelEn;
+          const level = lang === "ar" ? s.labelAr : de(s.labelEn);
           const world = worldLabel(s, lang);
           const label = `${world}: ${level}`;
           const stateText = s.state === "completed" ? c("stateCompleted") : s.state === "current" ? c("stateCurrent") : c("stateLocked");
@@ -91,7 +92,7 @@ export function LearningJourneyMap({
               <span className={cn("mt-1.5 block text-center text-[11px] leading-tight sm:text-xs", s.state === "current" ? "font-bold text-foreground" : "text-muted-foreground")}>
                 <span className="hidden sm:block">{worldShort(s, lang)}</span>
                 <span className="hidden sm:block text-[11px] font-normal text-muted-foreground">{level}</span>
-                <span className="sm:hidden" aria-hidden="true">{s.order === 0 ? (lang === "ar" ? "هانغل" : "Hangul") : s.order}</span>
+                <span className="sm:hidden" aria-hidden="true">{s.order === 0 ? (lang === "ar" ? "هانغل" : de("Hangul")) : s.order}</span>
                 <span className="sr-only">{label}</span>
               </span>
               <span className="sr-only">, {stateText}</span>
