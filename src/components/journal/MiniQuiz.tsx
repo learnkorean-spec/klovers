@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, RotateCcw, X } from "lucide-react";
@@ -83,12 +84,12 @@ export default function MiniQuiz({
               ? "عمل رائع! اكتملت كل التحديات"
               : isId
                 ? "Kerja bagus! Semua tantangan selesai"
-                : "Well done, every challenge complete"
+                : de("Well done, every challenge complete")
             : isAr
               ? "انتهت الجولة"
               : isId
                 ? "Putaran selesai"
-                : "Round complete"}
+                : de("Round complete")}
         </h3>
         <p className="mt-2 text-muted-foreground">
           {earned > 0
@@ -96,22 +97,22 @@ export default function MiniQuiz({
               ? `+${num(earned, true)} نقطة للرحلة في هذه الجولة.`
               : isId
                 ? `+${earned} XP perjalanan di putaran ini.`
-                : `+${earned} journey XP this round.`
+                : deT`+${earned} journey XP this round.`
             : isAr
               ? "يمكن إعادة الجولة في أي وقت لتثبيت الدرس."
               : isId
                 ? "Ulangi kapan saja untuk memperkuat yang sudah kamu pelajari."
-                : "Replay any time to lock in what you learned."}
+                : de("Replay any time to lock in what you learned.")}
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 rounded-full px-7 font-bold">
             <Link to="/placement-test" onClick={() => trackJourney("course_cta_clicked", { cta: "placement_after_quiz" })}>
-              {isAr ? "اكتشاف المستوى الحقيقي مجانًا" : isId ? "Temukan level aslimu: gratis" : "Find your real level: free"}
+              {isAr ? "اكتشاف المستوى الحقيقي مجانًا" : isId ? "Temukan level aslimu: gratis" : de("Find your real level: free")}
             </Link>
           </Button>
           <Button variant="outline" size="lg" className="h-12 rounded-full px-6 font-bold" onClick={restart}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            {isAr ? "إعادة الجولة" : isId ? "Main lagi" : "Play again"}
+            {isAr ? "إعادة الجولة" : isId ? "Main lagi" : de("Play again")}
           </Button>
         </div>
       </div>
@@ -122,7 +123,7 @@ export default function MiniQuiz({
     <div className="rounded-[2rem] border border-border bg-card p-5 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-bold text-foreground/70">
-          {isAr ? `سؤال ${num(idx + 1, true)} من ${num(questions.length, true)}` : isId ? `Pertanyaan ${idx + 1} dari ${questions.length}` : `Question ${idx + 1} of ${questions.length}`}
+          {isAr ? `سؤال ${num(idx + 1, true)} من ${num(questions.length, true)}` : isId ? `Pertanyaan ${idx + 1} dari ${questions.length}` : deT`Question ${idx + 1} of ${questions.length}`}
         </p>
         <ol className="flex gap-1.5" aria-hidden="true">
           {questions.map((x, i) => (
@@ -187,9 +188,9 @@ export default function MiniQuiz({
             <div>
               <p className="flex items-center gap-2 font-extrabold text-correct">
                 <Check className="h-5 w-5" aria-hidden="true" />
-                {isAr ? "صحيح" : isId ? "Benar" : "Correct"}
+                {isAr ? "صحيح" : isId ? "Benar" : de("Correct")}
                 {justEarned && (
-                  <span className="journal-pop rounded-full bg-primary px-2.5 py-0.5 text-sm text-charcoal">{isAr ? `+${num(XP.quizCorrect, true)} نقاط للرحلة` : isId ? `+${XP.quizCorrect} XP` : `+${XP.quizCorrect} XP`}</span>
+                  <span className="journal-pop rounded-full bg-primary px-2.5 py-0.5 text-sm text-charcoal">{isAr ? `+${num(XP.quizCorrect, true)} نقاط للرحلة` : isId ? `+${XP.quizCorrect} XP` : deT`+${XP.quizCorrect} XP`}</span>
                 )}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-foreground">{q.explain[L]}</p>
@@ -200,19 +201,19 @@ export default function MiniQuiz({
                   ? "السؤال التالي"
                   : isId
                     ? "Pertanyaan berikutnya"
-                    : "Next question"
+                    : de("Next question")
                 : isAr
                   ? "النتيجة"
                   : isId
                     ? "Lihat hasil"
-                    : "See result"}
+                    : de("See result")}
             </Button>
           </div>
         )}
         {picked && !correct && (
           <p className="flex items-center gap-2 rounded-2xl bg-wrong-surface p-4 font-bold text-wrong">
             <X className="h-5 w-5" aria-hidden="true" />
-            {isAr ? "محاولة أخرى" : isId ? "Coba lagi" : "Try again"}
+            {isAr ? "محاولة أخرى" : isId ? "Coba lagi" : de("Try again")}
           </p>
         )}
       </div>

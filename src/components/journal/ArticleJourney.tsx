@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 /**
  * The article template's learning layer: what you'll learn (top), tappable
  * Korean words (inline), what you learned (end), and "your next stop" in place
@@ -43,10 +44,10 @@ export function ArticleLearningIntro({
   const s = STAGE_BY_ID[stage];
   const items: string[] = [];
   if (vocabCount) items.push(wordsLabel(vocabCount, isAr, isId));
-  if (CULTURAL.includes(stage)) items.push(isAr ? "مفهوم ثقافي" : isId ? "satu wawasan budaya" : "a cultural insight");
+  if (CULTURAL.includes(stage)) items.push(isAr ? "مفهوم ثقافي" : isId ? "satu wawasan budaya" : de("a cultural insight"));
   return (
     <aside
-      aria-label={isAr ? "ما يقدّمه المقال" : isId ? "Yang ditawarkan artikel ini" : "What you'll learn"}
+      aria-label={isAr ? "ما يقدّمه المقال" : isId ? "Yang ditawarkan artikel ini" : de("What you'll learn")}
       className="mb-8 rounded-3xl border border-border bg-card p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -58,17 +59,17 @@ export function ArticleLearningIntro({
             ? `المحطة ${num(Number(s.num), true)} · ${s.title.ar}`
             : isId
               ? `Stasiun ${s.num} · ${s.title.en}`
-              : `Stop ${s.num} · ${s.title.en}`}
+              : deT`Stop ${s.num} · ${de(s.title.en)}`}
         </Link>
         <p className="text-xs font-semibold text-muted-foreground">
           {minutes ? `${minutesLabel(minutes, isAr, isId)} · ` : ""}
-          {isAr ? LEVEL_LABEL[level].ar : isId ? LEVEL_LABEL_ID[level] : LEVEL_LABEL[level].en}
+          {isAr ? LEVEL_LABEL[level].ar : isId ? LEVEL_LABEL_ID[level] : de(LEVEL_LABEL[level].en)}
         </p>
       </div>
       {items.length > 0 && (
         <>
           <p className="mt-4 text-sm font-bold text-foreground">
-            {isAr ? "ما يقدّمه هذا المقال:" : isId ? "Yang ditawarkan artikel ini:" : "In this article you'll learn:"}
+            {isAr ? "ما يقدّمه هذا المقال:" : isId ? "Yang ditawarkan artikel ini:" : de("In this article you'll learn:")}
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {items.map((i) => (
@@ -85,7 +86,7 @@ export function ArticleLearningIntro({
             ? "الضغط على أي كلمة كورية في المقال يعرض معناها ويتيح حفظها."
             : isId
               ? "Ketuk kata Korea mana pun di artikel untuk melihat artinya dan menyimpannya."
-              : "Tap any Korean word in the article to see its meaning and save it."}
+              : de("Tap any Korean word in the article to see its meaning and save it.")}
         </p>
       )}
     </aside>
@@ -101,7 +102,7 @@ function SpeakButton({ text, isAr, isId = false }: { text: string; isAr: boolean
     <button
       type="button"
       onClick={() => speakKorean(text, { rate: 0.85 })}
-      aria-label={isAr ? `الاستماع: ${text}` : isId ? `Dengarkan: ${text}` : `Listen: ${text}`}
+      aria-label={isAr ? `الاستماع: ${text}` : isId ? `Dengarkan: ${text}` : deT`Listen: ${text}`}
       className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Volume2 className="h-5 w-5" aria-hidden="true" />
@@ -149,12 +150,12 @@ export function KoreanWord({ item, from, isAr, isId = false, children }: { item:
           >
             {saved ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
             {saved
-              ? (isAr ? "في المجموعة" : isId ? "Sudah tersimpan" : "Saved")
+              ? (isAr ? "في المجموعة" : isId ? "Sudah tersimpan" : de("Saved"))
               : isAr
                 ? "حفظ الكلمة"
                 : isId
                   ? "Simpan kata"
-                  : "Save word"}
+                  : de("Save word")}
           </button>
         </div>
       </PopoverContent>
@@ -258,10 +259,10 @@ export function ArticleLearnedToday({
         </div>
         <div>
           <p className="text-xs font-bold text-primary">
-            {isAr ? "قراءة ← تعلّم ← جمع" : isId ? "Baca → Pelajari → Kumpulkan" : "Read → Learn → Collect"}
+            {isAr ? "قراءة ← تعلّم ← جمع" : isId ? "Baca → Pelajari → Kumpulkan" : de("Read → Learn → Collect")}
           </p>
           <h2 id="learned-today" className="font-display text-2xl font-extrabold">
-            {isAr ? "حصيلة اليوم" : isId ? "Yang kamu pelajari hari ini" : "Today you learned"}
+            {isAr ? "حصيلة اليوم" : isId ? "Yang kamu pelajari hari ini" : de("Today you learned")}
           </h2>
         </div>
       </div>
@@ -279,7 +280,7 @@ export function ArticleLearnedToday({
             ? `تم حفظ ${justSaved} كلمة`
             : isId
               ? `${justSaved} kata tersimpan`
-              : `${justSaved} words saved`
+              : deT`${justSaved} words saved`
           : ""}
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -299,15 +300,15 @@ export function ArticleLearnedToday({
               ? "الكلمات في المجموعة"
               : isId
                 ? "Kata-kata tersimpan"
-                : "Words saved"
+                : de("Words saved")
             : isAr
               ? "حفظ الكلمات"
               : isId
                 ? "Simpan kata-kata"
-                : "Save the words"}
+                : de("Save the words")}
         </Button>
         <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-ivory/30 bg-transparent px-6 font-bold text-ivory hover:bg-ivory/10 hover:text-ivory">
-          <Link to="/blog#stage-test">{isAr ? "اختبار الذات" : isId ? "Uji diri sendiri" : "Test yourself"}</Link>
+          <Link to="/blog#stage-test">{isAr ? "اختبار الذات" : isId ? "Uji diri sendiri" : de("Test yourself")}</Link>
         </Button>
         {hasNextStop && (
           <Button
@@ -316,7 +317,7 @@ export function ArticleLearnedToday({
             className="h-12 rounded-full border-ivory/30 bg-transparent px-6 font-bold text-ivory hover:bg-ivory/10 hover:text-ivory"
             onClick={() => document.getElementById("next-stop")?.scrollIntoView({ behavior: "smooth", block: "start" })}
           >
-            {isAr ? "المحطة التالية" : isId ? "Stasiun berikutnya" : "Next stop"}
+            {isAr ? "المحطة التالية" : isId ? "Stasiun berikutnya" : de("Next stop")}
           </Button>
         )}
       </div>
@@ -343,7 +344,7 @@ export function NextStop({ post, isAr, isId = false, fromSlug }: { post: NextSto
     <div id="next-stop" className="scroll-mt-24">
       <h2 className="mb-4 flex items-center gap-3 font-display text-2xl font-extrabold text-foreground">
         <KlobiFigure pose="wave" className="h-12 w-auto" />
-        {isAr ? "المحطة القادمة" : isId ? "Stasiun berikutnya" : "Your next stop"}
+        {isAr ? "المحطة القادمة" : isId ? "Stasiun berikutnya" : de("Your next stop")}
       </h2>
       <Link
         to={`/blog/${post.slug}`}
@@ -357,13 +358,13 @@ export function NextStop({ post, isAr, isId = false, fromSlug }: { post: NextSto
               ? `المحطة ${num(Number(stage.num), true)} · ${stage.title.ar}`
               : isId
                 ? `Stasiun ${stage.num} · ${stage.title.en}`
-                : `Stop ${stage.num} · ${stage.title.en}`}
+                : deT`Stop ${stage.num} · ${de(stage.title.en)}`}
           </span>
           <h3 className="text-xl font-bold leading-snug text-foreground">{post.title}</h3>
           <LearningMeta learning={learning} isAr={isAr} isId={isId} className="text-sm" />
           <p className="text-sm text-muted-foreground line-clamp-2">{post.description}</p>
           <span className="mt-auto inline-flex h-11 w-fit items-center gap-2 rounded-full bg-charcoal px-5 text-sm font-bold text-ivory">
-            {isAr ? "متابعة الرحلة" : isId ? "Lanjutkan perjalanan" : "Continue the journey"}
+            {isAr ? "متابعة الرحلة" : isId ? "Lanjutkan perjalanan" : de("Continue the journey")}
             <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
           </span>
         </div>
@@ -373,7 +374,7 @@ export function NextStop({ post, isAr, isId = false, fromSlug }: { post: NextSto
           ? `اكتمل حتى الآن ${num(articlesRead.length, true)} ${articlesRead.length >= 3 && articlesRead.length <= 10 ? "محطات" : "محطة"} في هذه الرحلة.`
           : isId
             ? `Kamu telah menyelesaikan ${articlesRead.length} stasiun dalam perjalanan ini sejauh ini.`
-            : `You've completed ${articlesRead.length} stop${articlesRead.length === 1 ? "" : "s"} on your journey so far.`}
+            : deT`You've completed ${articlesRead.length} stop${articlesRead.length === 1 ? "" : "s"} on your journey so far.`}
       </p>
     </div>
   );

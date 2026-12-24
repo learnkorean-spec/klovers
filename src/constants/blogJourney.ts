@@ -148,6 +148,12 @@ export const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s])) as R
 
 /** First match wins. Order matters: legends before drama (dokkaebi-…-kdrama is folklore). */
 const STAGE_RULES: [StageId, RegExp][] = [
+  // German slugs (24 Dec 2026).
+  ["test", /(pruefung|wie-lange|fahrplan|studium|lernmethoden|sprachkurs)/],
+  ["drama", /(k-dramen|k-pop-)/],
+  ["speak", /(auf-koreanisch|saetze|begruessung|slang-jugendsprache)/],
+  ["experience", /(working-holiday|einreise|essen|reisetipps|alltag-in|leben-in|cafe-kultur|trinkkultur|knigge|jimjilbang)/],
+  ["discover", /(feiertage|geschichte|hanbok-|seollal-|chuseok-|koreanische-namen)/],
   ["discover", /(myth|legend|dokkaebi|gumiho|ghost|jeoseung|shamanism|superstition|zodiac)/],
   ["test", /(topik|how-long|learn-korean-faster|3-months|apps-comparison|learning-apps|free-resources|arabic-speakers|easier-than|best-classes)/],
   ["drama", /(kdrama|drama|kpop|songs|idol|webtoon|dating-phrases)/],

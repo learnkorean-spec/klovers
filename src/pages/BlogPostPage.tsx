@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
 import { arabicTwinOf } from "@/lib/arabicRoutes";
@@ -516,12 +517,12 @@ const BlogPostPage = () => {
         <main id="main-content" className="pt-24 pb-16 flex items-center justify-center px-4">
           <div className="text-center space-y-4 max-w-sm">
             <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-            <h1 className="font-semibold text-foreground">{isAr ? "تعذر تحميل هذا المقال" : isId ? "Artikel ini tidak dapat dimuat" : "Couldn't load this article"}</h1>
+            <h1 className="font-semibold text-foreground">{isAr ? "تعذر تحميل هذا المقال" : isId ? "Artikel ini tidak dapat dimuat" : de("Couldn't load this article")}</h1>
             <p className="text-sm text-muted-foreground">{fetchError}</p>
             <div className="flex flex-col sm:flex-row gap-2 justify-center">
-              <Button onClick={() => window.location.reload()} variant="outline">{isAr ? "إعادة المحاولة" : isId ? "Coba lagi" : "Try again"}</Button>
+              <Button onClick={() => window.location.reload()} variant="outline">{isAr ? "إعادة المحاولة" : isId ? "Coba lagi" : de("Try again")}</Button>
               <Button asChild variant="ghost">
-                <Link to="/blog"><ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "العودة للمدونة" : isId ? "Kembali ke Blog" : "Back to Blog"}</Link>
+                <Link to="/blog"><ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "العودة للمدونة" : isId ? "Kembali ke Blog" : de("Back to Blog")}</Link>
               </Button>
             </div>
           </div>
@@ -560,10 +561,10 @@ const BlogPostPage = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <main id="main-content" className="pt-24 pb-16 text-center px-4">
-          <h1 className="text-2xl font-bold text-foreground mb-4">{isAr ? "المقال غير موجود" : isId ? "Artikel tidak ditemukan" : "Article not found"}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-4">{isAr ? "المقال غير موجود" : isId ? "Artikel tidak ditemukan" : de("Article not found")}</h1>
           <Button asChild variant="outline">
             <Link to="/blog">
-              <ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "العودة للمدونة" : isId ? "Kembali ke Blog" : "Back to Blog"}
+              <ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "العودة للمدونة" : isId ? "Kembali ke Blog" : de("Back to Blog")}
             </Link>
           </Button>
         </main>
@@ -594,8 +595,8 @@ const BlogPostPage = () => {
     <div className="mt-12 p-8 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-2xl text-center space-y-4">
       <p className="text-sm font-bold text-foreground uppercase tracking-widest">
         {post.cta_text
-          ? (isAr ? "هل حان وقت البدء؟" : isId ? "Siap untuk mulai?" : "Ready to start?")
-          : (isAr ? "تعلّم الكورية يبدأ اليوم" : isId ? "Belajar bahasa Korea dimulai hari ini" : "Start learning Korean today")}
+          ? (isAr ? "هل حان وقت البدء؟" : isId ? "Siap untuk mulai?" : de("Ready to start?"))
+          : (isAr ? "تعلّم الكورية يبدأ اليوم" : isId ? "Belajar bahasa Korea dimulai hari ini" : de("Start learning Korean today"))}
       </p>
       <h3 className="text-xl font-bold text-foreground">
         {post.cta_text ||
@@ -603,7 +604,7 @@ const BlogPostPage = () => {
             ? "اكتشاف المستوى عبر اختبار تحديد المستوى المجاني، مع معلمة درّست أكثر من 200 طالب على مدى 13 عامًا."
             : isId
               ? "Temukan levelmu lewat tes penempatan gratis kami, bersama guru yang sudah mengajar lebih dari 200 murid selama 13 tahun."
-              : "Find your level with our free placement test with a teacher who has taught 200+ students over 13 years.")}
+              : de("Find your level with our free placement test with a teacher who has taught 200+ students over 13 years."))}
       </h3>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
         <Button asChild size="lg" className="gap-2">
@@ -612,8 +613,8 @@ const BlogPostPage = () => {
             onClick={() => trackJourney("course_cta_clicked", { cta: "article_cta_primary", position, slug: post.slug })}
           >
             {post.cta_url
-              ? (isAr ? "البدء الآن" : isId ? "Mulai Sekarang" : "Get Started")
-              : (isAr ? "اختبار تحديد المستوى المجاني" : isId ? "Ikuti Tes Penempatan Gratis" : "Take the Free Placement Test")}{" "}
+              ? (isAr ? "البدء الآن" : isId ? "Mulai Sekarang" : de("Get Started"))
+              : (isAr ? "اختبار تحديد المستوى المجاني" : isId ? "Ikuti Tes Penempatan Gratis" : de("Take the Free Placement Test"))}{" "}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>
@@ -622,7 +623,7 @@ const BlogPostPage = () => {
             to={isRtl ? "/ar/pricing" : "/enroll"}
             onClick={() => trackJourney("course_cta_clicked", { cta: "article_cta_pricing", position, slug: post.slug })}
           >
-            {isAr ? "عرض الدورات والأسعار" : isId ? "Lihat Kursus & Harga" : "View Courses & Pricing"}
+            {isAr ? "عرض الدورات والأسعار" : isId ? "Lihat Kursus & Harga" : de("View Courses & Pricing")}
           </Link>
         </Button>
       </div>
@@ -642,11 +643,11 @@ const BlogPostPage = () => {
           <nav aria-label="breadcrumb" className="mb-6">
             <ol className="flex items-center gap-1 text-sm text-muted-foreground flex-wrap">
               <li>
-                <Link to="/" className="hover:text-foreground transition-colors">{isAr ? "الرئيسية" : isId ? "Beranda" : "Home"}</Link>
+                <Link to="/" className="hover:text-foreground transition-colors">{isAr ? "الرئيسية" : isId ? "Beranda" : de("Home")}</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" /></li>
               <li>
-                <Link to="/blog" className="hover:text-foreground transition-colors">{isAr ? "المدونة" : isId ? "Blog" : "Blog"}</Link>
+                <Link to="/blog" className="hover:text-foreground transition-colors">{isAr ? "المدونة" : isId ? "Blog" : de("Blog")}</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" /></li>
               <li className="text-foreground font-medium truncate max-w-[260px]" aria-current="page">
@@ -658,7 +659,7 @@ const BlogPostPage = () => {
           {/* Type badge */}
           <div className="mb-4">
             <span className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full border ${TYPE_COLOR[post.article_type] || "bg-muted text-muted-foreground border-border"}`}>
-              {(isAr ? TYPE_LABEL_AR : isId ? TYPE_LABEL_ID : TYPE_LABEL)[post.article_type] || post.article_type}
+              {de((isAr ? TYPE_LABEL_AR : isId ? TYPE_LABEL_ID : TYPE_LABEL)[post.article_type]) || post.article_type}
             </span>
           </div>
 
@@ -687,7 +688,7 @@ const BlogPostPage = () => {
             {readingTime && (
               <span className="flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" />
-                {isAr ? `${readingTime} دقيقة قراءة` : isId ? `${readingTime} menit baca` : `${readingTime} min read`}
+                {isAr ? `${readingTime} دقيقة قراءة` : isId ? `${readingTime} menit baca` : deT`${readingTime} min read`}
               </span>
             )}
           </div>
@@ -789,14 +790,14 @@ const BlogPostPage = () => {
           {/* Share row */}
           <div className="mt-8 pt-6 border-t border-border flex items-center gap-3 flex-wrap">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-              <Share2 className="h-3.5 w-3.5" /> {isAr ? "مشاركة" : isId ? "Bagikan" : "Share"}
+              <Share2 className="h-3.5 w-3.5" /> {isAr ? "مشاركة" : isId ? "Bagikan" : de("Share")}
             </span>
             <button
               onClick={handleCopyLink}
               className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border hover:bg-accent transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-foreground" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? (isAr ? "تم النسخ!" : isId ? "Tersalin!" : "Copied!") : (isAr ? "نسخ الرابط" : isId ? "Salin tautan" : "Copy link")}
+              {copied ? (isAr ? "تم النسخ!" : isId ? "Tersalin!" : de("Copied!")) : (isAr ? "نسخ الرابط" : isId ? "Salin tautan" : de("Copy link"))}
             </button>
             <a
               href={`https://wa.me/?text=${encodeURIComponent(post.title + " — " + window.location.href)}`}
@@ -824,10 +825,10 @@ const BlogPostPage = () => {
           <div className="my-10 bg-primary/5 border border-primary/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-foreground/70 uppercase tracking-wider mb-1">
-                {isAr ? "تعلم الكورية مع مدرس حقيقي" : isId ? "Belajar bahasa Korea bersama guru sungguhan" : "Learn Korean with a real teacher"}
+                {isAr ? "تعلم الكورية مع مدرس حقيقي" : isId ? "Belajar bahasa Korea bersama guru sungguhan" : de("Learn Korean with a real teacher")}
               </p>
               <p className="font-bold text-foreground text-base leading-snug">
-                {isAr ? "أول حصة مجانية، دون بطاقة بنكية" : isId ? "Kelas pertamamu gratis, tanpa kartu kredit" : "Your first class is free, no credit card"}
+                {isAr ? "أول حصة مجانية، دون بطاقة بنكية" : isId ? "Kelas pertamamu gratis, tanpa kartu kredit" : de("Your first class is free, no credit card")}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
                 {isAr ? "مجموعات صغيرة، وشرح بالعربية، وجدول مرن." : isId ? "Kelompok kecil, pengajaran yang jelas, dan jadwal fleksibel." : "Small groups, Arabic instruction, flexible schedule."}
@@ -838,7 +839,7 @@ const BlogPostPage = () => {
                 to={localPath("/free-trial")}
                 onClick={() => trackJourney("course_cta_clicked", { cta: "article_free_trial", slug: post.slug })}
               >
-                {isAr ? "الحجز مجانًا" : isId ? "Pesan Kelas Gratis" : "Book Free Class"}
+                {isAr ? "الحجز مجانًا" : isId ? "Pesan Kelas Gratis" : de("Book Free Class")}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -858,11 +859,11 @@ const BlogPostPage = () => {
               <>
               <h2 className="text-lg font-bold text-foreground mb-1 mt-10">
                 {relatedIsCurated
-                  ? (isAr ? "محطات قريبة" : isId ? "Stasiun terdekat" : "Nearby stops")
-                  : (isAr ? "قد يعجبك أيضاً" : isId ? "Kamu mungkin juga suka" : "You might also like")}
+                  ? (isAr ? "محطات قريبة" : isId ? "Stasiun terdekat" : de("Nearby stops"))
+                  : (isAr ? "قد يعجبك أيضاً" : isId ? "Kamu mungkin juga suka" : de("You might also like"))}
               </h2>
               <p className="text-sm text-muted-foreground mb-5">
-                {isAr ? "مقالات في الموضوع نفسه" : isId ? "Lebih lanjut tentang topik yang sama" : "More on the same topic"}
+                {isAr ? "مقالات في الموضوع نفسه" : isId ? "Lebih lanjut tentang topik yang sama" : de("More on the same topic")}
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {nearbyCards.map((rp) => (
@@ -881,7 +882,7 @@ const BlogPostPage = () => {
                     </div>
                     <div className="p-3">
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${TYPE_COLOR[rp.article_type] || "bg-muted text-muted-foreground border-border"}`}>
-                        {(isAr ? TYPE_LABEL_AR : isId ? TYPE_LABEL_ID : TYPE_LABEL)[rp.article_type] || rp.article_type}
+                        {de((isAr ? TYPE_LABEL_AR : isId ? TYPE_LABEL_ID : TYPE_LABEL)[rp.article_type]) || rp.article_type}
                       </span>
                       <h3 className="text-sm font-semibold text-foreground mt-2 line-clamp-2 leading-snug group-hover:underline decoration-primary decoration-2 underline-offset-2">
                         {rp.title}
@@ -903,7 +904,7 @@ const BlogPostPage = () => {
               {extraLinks.length > 0 && (
                 <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {isAr ? "المزيد في الموضوع نفسه" : isId ? "Layak dibaca juga" : "Also worth reading"}
+                    {isAr ? "المزيد في الموضوع نفسه" : isId ? "Layak dibaca juga" : de("Also worth reading")}
                   </span>
                   {extraLinks.map((rp) => (
                     <Link
@@ -926,7 +927,7 @@ const BlogPostPage = () => {
           <div className="mt-8">
             <Button asChild variant="outline" size="sm">
               <Link to="/blog">
-                <ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "جميع المقالات" : isId ? "Semua Artikel" : "All Articles"}
+                <ArrowLeft className="h-4 w-4 mr-2" />{isAr ? "جميع المقالات" : isId ? "Semua Artikel" : de("All Articles")}
               </Link>
             </Button>
           </div>

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -42,32 +43,32 @@ export default function JourneyMilestone({
                     ? "الرحلة مستمرة"
                     : isId
                       ? "Perjalananmu terus berlanjut"
-                      : "Your journey continues"
+                      : de("Your journey continues")
                   : p.articlesRead.length === 0
                     ? isAr
                       ? "مرّت الرحلة بكل المحطات، والخطوة التالية اختيار قصة للبدء"
                       : isId
                         ? "Kamu sudah melewati semua stasiun, saatnya pilih cerita untuk mulai"
-                        : "You've passed every stop, pick a story to begin"
+                        : de("You've passed every stop, pick a story to begin")
                     : isAr
                       ? "اكتملت زيارة كل محطات الرحلة!"
                       : isId
                         ? "Kamu sudah mengunjungi semua stasiun!"
-                        : "You've visited every stop!"}
+                        : de("You've visited every stop!")}
               </h2>
               <p className="mt-2 text-muted-foreground">
                 {isAr
                   ? `${num(p.articlesRead.length, true)} مقالة مكتملة · ${num(p.words.length, true)} كلمة في المجموعة · ${num(journeyXp(p), true)} نقطة`
                   : isId
                     ? `${p.articlesRead.length} artikel selesai · ${p.words.length} kata terkumpul · ${journeyXp(p)} XP`
-                    : `${p.articlesRead.length} articles finished · ${p.words.length} words collected · ${journeyXp(p)} XP`}
+                    : deT`${p.articlesRead.length} articles finished · ${p.words.length} words collected · ${journeyXp(p)} XP`}
               </p>
             </div>
           </div>
 
           {recent.length > 0 && (
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-foreground/70">{isAr ? "أحدث الكلمات" : isId ? "Kata-kata terbarumu" : "Your latest words"}</h3>
+              <h3 className="text-sm font-bold text-foreground/70">{isAr ? "أحدث الكلمات" : isId ? "Kata-kata terbarumu" : de("Your latest words")}</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {recent.map((w) => (
                   <li key={w.ko} className="rounded-2xl border border-border bg-background px-3.5 py-2">
@@ -82,16 +83,16 @@ export default function JourneyMilestone({
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {nextStage && (
               <Button size="lg" className="h-12 rounded-full px-7 font-bold" onClick={() => onGoToStage(nextStage.id)}>
-                {isAr ? `متابعة الرحلة: ${nextStage.title.ar}` : isId ? `Lanjutkan: ${nextStage.title.en}` : `Continue: ${nextStage.title.en}`}
+                {isAr ? `متابعة الرحلة: ${nextStage.title.ar}` : isId ? `Lanjutkan: ${nextStage.title.en}` : deT`Continue: ${de(nextStage.title.en)}`}
               </Button>
             )}
             <Button asChild size="lg" variant={nextStage ? "outline" : "default"} className="h-12 rounded-full border-foreground/30 px-7 font-bold">
               <Link to="/free-trial" onClick={() => trackJourney("course_cta_clicked", { cta: "milestone_free_trial" })}>
-                {isAr ? "بدء تعلّم الكورية مع مدرّس" : isId ? "Mulai belajar bahasa Korea dengan guru" : "Start learning Korean with a teacher"}
+                {isAr ? "بدء تعلّم الكورية مع مدرّس" : isId ? "Mulai belajar bahasa Korea dengan guru" : de("Start learning Korean with a teacher")}
               </Link>
             </Button>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">{isAr ? "الحصة الأولى مجانية، دون بطاقة بنكية." : isId ? "Kelas pertamamu gratis, tanpa kartu." : "Your first class is free, no card needed."}</p>
+          <p className="mt-3 text-xs text-muted-foreground">{isAr ? "الحصة الأولى مجانية، دون بطاقة بنكية." : isId ? "Kelas pertamamu gratis, tanpa kartu." : de("Your first class is free, no card needed.")}</p>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ export default function AllArticles({
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE);
   const { bookmarks } = useJourneyProgress();
-  const categoryLabel = (id: StageId) => (isAr ? STAGE_CATEGORY[id].ar : isId ? STAGE_CATEGORY_ID[id] : STAGE_CATEGORY[id].en);
+  const categoryLabel = (id: StageId) => (isAr ? STAGE_CATEGORY[id].ar : isId ? STAGE_CATEGORY_ID[id] : de(STAGE_CATEGORY[id].en));
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -55,9 +56,9 @@ export default function AllArticles({
   }, [posts, filter, query, bookmarks]);
 
   const chips: { id: ArticleFilter; label: string; n: number }[] = [
-    { id: "all", label: isAr ? "الكل" : isId ? "Semua" : "All", n: posts.length },
+    { id: "all", label: isAr ? "الكل" : isId ? "Semua" : de("All"), n: posts.length },
     ...STAGES.filter((s) => counts[s.id]).map((s) => ({ id: s.id as ArticleFilter, label: categoryLabel(s.id), n: counts[s.id] })),
-    { id: "saved", label: isAr ? "المحفوظة" : isId ? "Tersimpan" : "Saved", n: posts.filter((p) => bookmarks.includes(baseSlug(p.slug))).length },
+    { id: "saved", label: isAr ? "المحفوظة" : isId ? "Tersimpan" : de("Saved"), n: posts.filter((p) => bookmarks.includes(baseSlug(p.slug))).length },
   ];
 
   return (
@@ -66,29 +67,29 @@ export default function AllArticles({
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="all-articles-title" className="font-display text-3xl font-extrabold sm:text-4xl">
-              {isAr ? "مكتبة الرحلة" : isId ? "Perpustakaan perjalanan" : "The journey library"}
+              {isAr ? "مكتبة الرحلة" : isId ? "Perpustakaan perjalanan" : de("The journey library")}
             </h2>
             <p className="mt-2 text-muted-foreground">
               {isAr
                 ? `كل المقالات، من الأحدث إلى الأقدم: ${num(posts.length, true)} مقالة.`
                 : isId
                   ? `Semua artikel, dari yang terbaru: ${posts.length} artikel semuanya.`
-                  : `Every article, newest first: ${posts.length} in all.`}
+                  : deT`Every article, newest first: ${posts.length} in all.`}
             </p>
           </div>
           <div className="relative w-full md:w-80">
-            <label htmlFor="journal-search" className="sr-only">{isAr ? "البحث في المقالات" : isId ? "Cari artikel" : "Search articles"}</label>
+            <label htmlFor="journal-search" className="sr-only">{isAr ? "البحث في المقالات" : isId ? "Cari artikel" : de("Search articles")}</label>
             <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <input
               id="journal-search"
               type="search"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }}
-              placeholder={isAr ? "بحث: هانوك، TOPIK، الدراما…" : isId ? "Cari: hanok, TOPIK, drama…" : "Search: hanok, TOPIK, drama…"}
+              placeholder={isAr ? "بحث: هانوك، TOPIK، الدراما…" : isId ? "Cari: hanok, TOPIK, drama…" : de("Search: hanok, TOPIK, drama…")}
               className="h-12 w-full rounded-full border border-border bg-card ps-10 pe-10 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label={isAr ? "مسح البحث" : isId ? "Hapus pencarian" : "Clear search"} className="absolute top-1/2 end-1.5 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              <button type="button" onClick={() => setQuery("")} aria-label={isAr ? "مسح البحث" : isId ? "Hapus pencarian" : de("Clear search")} className="absolute top-1/2 end-1.5 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
@@ -96,7 +97,7 @@ export default function AllArticles({
         </div>
 
         <div className="mt-6 -mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
-          <div className="flex w-max gap-2" role="group" aria-label={isAr ? "تصفية حسب الموضوع" : isId ? "Filter berdasarkan topik" : "Filter by topic"}>
+          <div className="flex w-max gap-2" role="group" aria-label={isAr ? "تصفية حسب الموضوع" : isId ? "Filter berdasarkan topik" : de("Filter by topic")}>
             {chips.map((c) => (
               <button
                 key={c.id}
@@ -116,7 +117,7 @@ export default function AllArticles({
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {isAr ? `${num(results.length, true)} نتيجة` : isId ? `${results.length} hasil` : `${results.length} results`}
+          {isAr ? `${num(results.length, true)} نتيجة` : isId ? `${results.length} hasil` : deT`${results.length} results`}
         </p>
 
         {loading ? (
@@ -138,12 +139,12 @@ export default function AllArticles({
                 ? "لا توجد مقالات محفوظة بعد. يكفي الضغط على رمز الحفظ في أي بطاقة."
                 : isId
                   ? "Belum ada yang disimpan, ketuk ikon bookmark di kartu mana pun."
-                  : "Nothing saved yet, tap the bookmark on any card."
+                  : de("Nothing saved yet, tap the bookmark on any card.")
               : isAr
                 ? "لا توجد نتائج. يمكن تجربة كلمة أخرى."
                 : isId
                   ? "Tidak ada hasil. Coba kata lain."
-                  : "No results. Try another word."}
+                  : de("No results. Try another word.")}
           </p>
         ) : (
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -162,7 +163,7 @@ export default function AllArticles({
                 ? `عرض المزيد (${num(results.length - shown, true)})`
                 : isId
                   ? `Tampilkan lebih banyak (${results.length - shown})`
-                  : `Show more (${results.length - shown})`}
+                  : deT`Show more (${results.length - shown})`}
             </Button>
           </div>
         )}

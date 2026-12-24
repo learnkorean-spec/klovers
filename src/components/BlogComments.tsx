@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState, FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -67,7 +68,7 @@ const T = {
 };
 
 const BlogComments = ({ postId, isAr, isId = false }: BlogCommentsProps) => {
-  const t = isAr ? T.ar : isId ? T.id : T.en;
+  const t = isAr ? T.ar : isId ? T.id : de(T.en);
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [name, setName] = useState("");
   const [body, setBody] = useState("");

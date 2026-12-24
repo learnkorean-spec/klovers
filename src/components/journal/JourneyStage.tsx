@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { useEffect, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
@@ -81,7 +82,7 @@ export default function JourneyStage({
             </span>
             <div>
               <p className={cn("flex items-center gap-3 text-sm font-bold", dark ? "text-primary" : "text-foreground/70")}>
-                <span className="font-display text-base">{isAr ? `المحطة ${num(Number(stage.num), true)}` : isId ? `Stasiun ${stage.num}` : `Stop ${stage.num}`}</span>
+                <span className="font-display text-base">{isAr ? `المحطة ${num(Number(stage.num), true)}` : isId ? `Stasiun ${stage.num}` : deT`Stop ${stage.num}`}</span>
                 <span aria-hidden="true" className={cn("h-px w-8", dark ? "bg-ivory/30" : "bg-charcoal/25")} />
                 <span>{stage.short[L]}</span>
               </p>
@@ -114,7 +115,7 @@ export default function JourneyStage({
                   ? `كل مقالات هذه المحطة (${num(count, true)})`
                   : isId
                     ? `Semua artikel di stasiun ini (${count})`
-                    : `All articles in this stop (${count})`}
+                    : deT`All articles in this stop (${count})`}
                 <Arrow className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>

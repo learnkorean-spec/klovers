@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -58,12 +59,12 @@ const BlogPage = () => {
       ? "مجلة كلوفرز: كوريا واللغة الكورية"
       : isId
         ? "Jurnal Klovers: Temukan Korea, Belajar Bahasa Korea"
-        : "Klovers Journal: Discover Korea, Learn Korean",
+        : de("Klovers Journal: Discover Korea, Learn Korean"),
     description: isAr
       ? "مقالات وكلمات وقصص وتجارب عن كوريا واللغة الكورية بالعربية، في رحلة من ست محطات مع كلوفرز."
       : isId
         ? "Artikel, kata, cerita dan pengalaman tentang Korea dan bahasa Korea: perjalanan enam stasiun bersama Klovers."
-        : "Articles, words, stories and experiences about Korea and the Korean language: a six-stop journey with Klovers.",
+        : de("Articles, words, stories and experiences about Korea and the Korean language: a six-stop journey with Klovers."),
     canonical: "https://kloversegy.com/blog",
   });
 
@@ -213,17 +214,17 @@ const BlogPage = () => {
           <div className="flex flex-col items-center justify-center space-y-4 px-4 pb-20 pt-32 text-center">
             <AlertTriangle className="h-10 w-10 text-destructive" aria-hidden="true" />
             <h1 className="font-semibold text-foreground">
-              {isAr ? "تعذّر تحميل المقالات" : isId ? "Artikel gagal dimuat" : "Couldn't load articles"}
+              {isAr ? "تعذّر تحميل المقالات" : isId ? "Artikel gagal dimuat" : de("Couldn't load articles")}
             </h1>
             <p className="max-w-xs text-sm text-muted-foreground">
               {isAr
                 ? "حدث خطأ مؤقت في الاتصال. تُرجى إعادة المحاولة بعد قليل."
                 : isId
                   ? "Ada masalah koneksi sementara. Coba lagi sebentar lagi."
-                  : "A temporary connection problem. Please try again shortly."}
+                  : de("A temporary connection problem. Please try again shortly.")}
             </p>
             <Button onClick={() => window.location.reload()} variant="outline">
-              {isAr ? "إعادة المحاولة" : isId ? "Coba lagi" : "Try again"}
+              {isAr ? "إعادة المحاولة" : isId ? "Coba lagi" : de("Try again")}
             </Button>
           </div>
         ) : (
@@ -325,7 +326,7 @@ const BlogPage = () => {
                 {study.length > 0 && (
                   <div>
                     <h3 className="mb-3 text-sm font-bold text-charcoal/70 dark:text-foreground/70">
-                      {isAr ? "استعداد للخطوة التالية" : isId ? "Siap untuk langkah berikutnya" : "Ready for the next step"}
+                      {isAr ? "استعداد للخطوة التالية" : isId ? "Siap untuk langkah berikutnya" : de("Ready for the next step")}
                     </h3>
                     <ul className="grid gap-2">
                       {study.map((p) => (

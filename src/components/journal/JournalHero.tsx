@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { ArrowDown, } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export default function JournalHero({
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold text-foreground">
               <KloverIcon name="books-stack" className="h-3.5 w-3.5" />
-              {isAr ? "شارع الثقافة · مجلة كلوفرز" : isId ? "Jalan Budaya · Jurnal Klovers" : "Culture Street · The Klovers Journal"}
+              {isAr ? "شارع الثقافة · مجلة كلوفرز" : isId ? "Jalan Budaya · Jurnal Klovers" : de("Culture Street · The Klovers Journal")}
               <span aria-hidden="true" className="text-foreground/40">·</span>
               <Ko className="font-medium">한국 여행</Ko>
             </p>
@@ -87,7 +88,7 @@ export default function JournalHero({
                 ? "تُضاء الفوانيس على امتداد شارع الثقافة مع نهاية النهار. كلّ مقال باب مفتوح: كلمة، أو قصة، أو عادة، أو مشهد من يوم كوري عادي."
                 : isId
                   ? "Lampion menyala di sepanjang Jalan Budaya saat hari berakhir. Setiap artikel adalah pintu terbuka: sebuah kata, cerita, kebiasaan, atau adegan dari hari biasa di Korea."
-                  : "Lanterns come on along Culture Street as the day ends. Every article is an open door: a word, a story, a custom, a scene from an ordinary Korean day."}
+                  : de("Lanterns come on along Culture Street as the day ends. Every article is an open door: a word, a story, a custom, a scene from an ordinary Korean day.")}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button
@@ -99,18 +100,18 @@ export default function JournalHero({
                   onStart();
                 }}
               >
-                {isAr ? "بدء الرحلة" : isId ? "Mulai perjalananmu" : "Start your journey"}
+                {isAr ? "بدء الرحلة" : isId ? "Mulai perjalananmu" : de("Start your journey")}
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </Button>
               <Button size="lg" variant="outline" className="h-12 rounded-full border-foreground/30 bg-card px-7 text-base font-bold" onClick={onBrowse}>
-                {isAr ? "استكشاف المقالات" : isId ? "Jelajahi artikel" : "Browse articles"}
+                {isAr ? "استكشاف المقالات" : isId ? "Jelajahi artikel" : de("Browse articles")}
               </Button>
             </div>
             <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               {[
                 { v: loading ? "—" : num(totalPosts, isAr), l: isAr ? "مقالة" : isId ? "artikel" : "articles" },
                 { v: num(6, isAr), l: isAr ? "محطات" : isId ? "stasiun" : "stops" },
-                { v: isAr ? "العربية" : "AR · EN", l: isAr ? "لغة المقالات" : isId ? "dalam bahasamu" : "in your language" },
+                { v: isAr ? "العربية" : de("AR · EN"), l: isAr ? "لغة المقالات" : isId ? "dalam bahasamu" : de("in your language") },
               ].map((s) => (
                 <div key={s.l} className="flex items-baseline gap-1.5">
                   <dt className="sr-only">{s.l}</dt>
@@ -125,7 +126,7 @@ export default function JournalHero({
             <div className="relative rotate-[1.5deg] overflow-hidden rounded-[2rem] border-4 border-card shadow-xl">
               <img
                 src="/assets/story/world-culture-street.webp"
-                alt={isAr ? "شارع الثقافة الكورية من عالم قصة كلوفرز" : isId ? "Jalan Budaya, jalan Korea dari dunia kisah Klovers" : "Culture Street, a Korean street from the Klovers story world"}
+                alt={isAr ? "شارع الثقافة الكورية من عالم قصة كلوفرز" : isId ? "Jalan Budaya, jalan Korea dari dunia kisah Klovers" : de("Culture Street, a Korean street from the Klovers story world")}
                 width={1600}
                 height={900}
                 decoding="async"
@@ -146,7 +147,7 @@ export default function JournalHero({
                   ? "أنا كلوبي. كلّ شارع هنا يبدو مألوفًا، ولا أذكر السبب بعد."
                   : isId
                     ? "Aku Cluby. Setiap jalan di sini terasa familier, dan aku belum ingat kenapa."
-                    : "I'm Cluby. Every street here feels familiar, and I can't remember why yet."}
+                    : de("I'm Cluby. Every street here feels familiar, and I can't remember why yet.")}
               </p>
               <div className="rounded-full border border-border bg-card p-2 shadow-lg journal-klobi-enter">
                 {/* Re's reading pose, wired up 25 Sep 2026: pose="reading" resolves to
