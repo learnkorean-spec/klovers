@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import CoursePricing from "../CoursePricing";
-import { tierPrices } from "@/lib/stripePrices";
+import { COURSE_GLOBAL_USD } from "@/lib/coursePackages";
 
 const tr = (en: string) => en;
 
@@ -23,10 +23,10 @@ describe("CoursePricing", () => {
     expect(within(screen.getByTestId("tier-local")).getByText("$32")).toBeInTheDocument();
   });
 
-  it("shows English and Arabic at the canonical 1, 3 and 6 month prices", () => {
+  it("shows English and Arabic at their own 1, 3 and 6 month prices", () => {
     render(<MemoryRouter><CoursePricing tr={tr} course="english" ink="#111111" startHref="/enroll/english" /></MemoryRouter>);
     const card = within(screen.getByTestId("tier-global"));
-    for (const m of [1, 3, 6] as const) expect(card.getByText(`$${tierPrices.global.group[m]}`)).toBeInTheDocument();
+    for (const m of [1, 3, 6] as const) expect(card.getByText(`$${COURSE_GLOBAL_USD.english.group[m]}`)).toBeInTheDocument();
     expect(card.getByRole("link", { name: "Start classes now" })).toHaveAttribute("href", "/enroll/english");
   });
 });

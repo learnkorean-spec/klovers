@@ -361,25 +361,27 @@ export const LEARN_ENGLISH_BODY_HTML = `<div id="learn-english-prerendered" lang
       </ul>
       <h2>How lessons work</h2>
       <ol>
-        <li><strong>A free 20-minute call</strong> — We talk about why you're learning English and where you're starting from — beginner to advanced, it's fine either way.</li>
+        <li><strong>A free 30-minute group trial lesson</strong> — We talk about why you're learning English and where you're starting from — beginner to advanced, it's fine either way.</li>
         <li><strong>Grammar explained in Arabic, practice in English</strong> — Rules that never quite made sense in a classroom get explained plainly in Arabic first, then practiced out loud until they're automatic.</li>
         <li><strong>Built around what you actually need</strong> — Job interviews, exam sections, or everyday conversation — the lessons follow your actual situation, not a fixed textbook order.</li>
       </ol>
       <h2>Pricing</h2>
-      <p>Priced by region, same lessons everywhere. 4 lessons a month, billed monthly. Choose private (1:1) or group.</p>
+      <p>Priced by region, same lessons everywhere. 4 lessons a month, for 1, 3 or 6 months. Choose private (1:1) or group.</p>
       <h3>Private (1:1)</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
+        <li><strong>Egypt</strong>: 2,000 EGP/month</li>
+        <li><strong>Near Egypt</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;30/lesson, &#36;120/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;22.50/lesson, &#36;90/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong>: &#36;6.25/lesson, &#36;25/month</li>
+        <li><strong>Egypt</strong>: 900 EGP/month</li>
+        <li><strong>Near Egypt</strong>: &#36;6.25/lesson, &#36;25/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;12.50/lesson, &#36;50/month</li>
       </ul>
-      <p>Group days and times are set with you on the free call.</p>
+      <p>Each open group level has two weekly days to choose from.</p>
       <h2>Not a textbook — a guide who's done this</h2>
       <p>Years of Korean-Arabic interpreting and international operations meant English was never optional for me — it was the language a deadline or a document had to be right in. That's the same standard I bring to a lesson.</p>
       <p>I also founded and run Klovers, an online academy teaching Korean to students in more than fifteen countries since 2013 — English lessons follow the same one-on-one, real-conversation approach.</p>
@@ -403,25 +405,27 @@ export const LEARN_ARABIC_BODY_HTML = `<div id="learn-arabic-prerendered" lang="
       </ul>
       <h2>How lessons work</h2>
       <ol>
-        <li><strong>A free 20-minute call</strong> — We talk about your goal — Fusha, Egyptian dialect, or both — and where you're starting from. Zero is completely fine.</li>
+        <li><strong>A free 30-minute group trial lesson</strong> — We talk about your goal — Fusha, Egyptian dialect, or both — and where you're starting from. Zero is completely fine.</li>
         <li><strong>Explained in English, in the register you actually need</strong> — Fusha grammar and script, or real spoken dialect — every phrase is explained in English first, then practiced the way it's actually used.</li>
         <li><strong>Built around what you actually need</strong> — Exam prep, reading religious texts, travel, work, family, or everyday conversation — the lessons follow your actual goal, not a fixed textbook order.</li>
       </ol>
       <h2>Pricing</h2>
-      <p>Priced by region, same lessons everywhere. 4 lessons a month, billed monthly. Choose private (1:1) or group.</p>
+      <p>Priced by region, same lessons everywhere. 4 lessons a month, for 1, 3 or 6 months. Choose private (1:1) or group.</p>
       <h3>Private (1:1)</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
+        <li><strong>Egypt</strong>: 2,350 EGP/month</li>
+        <li><strong>Near Egypt</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;30/lesson, &#36;120/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;25/lesson, &#36;100/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong>: &#36;6.25/lesson, &#36;25/month</li>
+        <li><strong>Egypt</strong>: 1,200 EGP/month</li>
+        <li><strong>Near Egypt</strong>: &#36;6.25/lesson, &#36;25/month</li>
         <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
       </ul>
-      <p>Group days and times are set with you on the free call.</p>
+      <p>Each open group level has two weekly days to choose from.</p>
       <h2>Not a textbook — a guide who's done this</h2>
       <p>Years of Korean-Arabic interpreting and international operations taught me exactly where a translation breaks down between languages — the same gap that makes textbook Arabic feel nothing like real use, whether you're writing formally or speaking day to day.</p>
       <p>I also founded and run Klovers, an online academy teaching Korean to students in more than fifteen countries since 2013 — Arabic lessons follow the same one-on-one, real-conversation approach.</p>

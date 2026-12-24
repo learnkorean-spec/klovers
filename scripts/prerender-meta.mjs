@@ -91,6 +91,13 @@ const PERSONAL_LESSON_OFFERS = [
   { "@type": "Offer", name: "Gulf, US, UK & Europe", price: "30.00", priceCurrency: "USD" },
 ];
 
+/** English and Arabic (24 Dec 2026): EGP in Egypt, and their own Gulf/US/Europe price. */
+const courseLessonOffers = (egp, global) => [
+  { "@type": "Offer", name: "Egypt", price: egp, priceCurrency: "EGP" },
+  ...PERSONAL_LESSON_OFFERS.map((o) =>
+    o.name === "Egypt & nearby" ? { ...o, name: "Near Egypt" } : o.name.startsWith("Gulf") ? { ...o, price: global } : o),
+];
+
 /** Hungarian (Buda) local tier differs: Re set $15 private on 10 Dec 2026. */
 const HUNGARIAN_LESSON_OFFERS = PERSONAL_LESSON_OFFERS.map((o) =>
   o.name === "Egypt & nearby" ? { ...o, price: "15.00" } : o,
@@ -1012,7 +1019,7 @@ const MARKETING_ROUTES = [
       inLanguage: ["en", "ar"],
       courseMode: "online",
       teaches: "English, for work, interviews, travel, or IELTS/TOEFL exam preparation",
-      offers: PERSONAL_LESSON_OFFERS,
+      offers: courseLessonOffers("500", "22.50"),
     },
   },
   {
@@ -1040,7 +1047,7 @@ const MARKETING_ROUTES = [
       inLanguage: ["ar", "en"],
       courseMode: "online",
       teaches: "Arabic — Modern Standard Arabic (Fusha) and Egyptian dialect, for learners worldwide",
-      offers: PERSONAL_LESSON_OFFERS,
+      offers: courseLessonOffers("587.50", "25.00"),
     },
   },
   // Added in A1 — live routes that were missing from the prerender list.

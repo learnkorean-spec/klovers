@@ -16,10 +16,13 @@ const TIER_COUNTRIES: Record<Tier, string[]> = {
   regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
   global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "China"],
 };
-const PRIVATE_USD: Record<Tier, Record<number, number>> = {
-  local: { 1: 50, 3: 140, 6: 250 },
-  regional: { 1: 80, 3: 220, 6: 380 },
-  global: { 1: 120, 3: 330, 6: 580 },
+const PRIVATE_USD: Record<"english" | "arabic", Record<Tier, Record<number, number>>> = {
+  english: { local: { 1: 50, 3: 140, 6: 250 }, regional: { 1: 80, 3: 220, 6: 380 }, global: { 1: 90, 3: 250, 6: 435 } },
+  arabic: { local: { 1: 50, 3: 140, 6: 250 }, regional: { 1: 80, 3: 220, 6: 380 }, global: { 1: 100, 3: 275, 6: 480 } },
+};
+const PRIVATE_EGP: Record<"english" | "arabic", Record<number, number>> = {
+  english: { 1: 2000, 3: 5600, 6: 10000 },
+  arabic: { 1: 2350, 3: 6600, 6: 11750 },
 };
 const HUNGARIAN_EGP_PRIVATE = 3250;
 const HUNGARIAN_USD_PRIVATE: Record<Tier, number> = { local: 60, regional: 80, global: 120 };
@@ -33,8 +36,9 @@ export function privatePrice(course: Course, months: number, country: string) {
     if (country === "Egypt") return { amount: HUNGARIAN_EGP_PRIVATE, currency: "EGP" };
     return tier ? { amount: HUNGARIAN_USD_PRIVATE[tier], currency: "USD" } : null;
   }
-  const amount = tier ? PRIVATE_USD[tier][months] : undefined;
-  return amount ? { amount, currency: "USD" } : null;
+  const egypt = country === "Egypt";
+  const amount = egypt ? PRIVATE_EGP[course][months] : tier ? PRIVATE_USD[course][tier][months] : undefined;
+  return amount ? { amount, currency: egypt ? "EGP" : "USD" } : null;
 }
 
 /** "2030-01-06T14:00Z" -> "Sunday 22:00" in her time zone. */

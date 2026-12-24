@@ -81,13 +81,13 @@ export function isEgypt(seat: HuSeat): boolean {
 }
 
 // Group USD price per tier, same numbers as HUNGARIAN_USD in
-// src/components/HungarianPricing.tsx and the same countries as tierCountries
+// src/lib/coursePackages.ts and the same countries as tierCountries
 // in src/lib/stripePrices.ts (plus the English names Intl.DisplayNames gives
 // for UAE, Korea and Turkey, which the suggest-a-time form stores).
-// English and Arabic groups use the canonical group prices in src/lib/stripePrices.ts.
+// English and Arabic: the one-month group prices of packagePrice() in the same file.
 const GROUP_USD: Record<HuCourse, { local: number; regional: number; global: number }> = {
   hungarian: { local: 32, regional: 40, global: 60 },
-  english: { local: 25, regional: 40, global: 60 },
+  english: { local: 25, regional: 40, global: 50 },
   arabic: { local: 25, regional: 40, global: 60 },
 };
 const HU_TIER_COUNTRIES: Record<"local" | "regional" | "global", string[]> = {

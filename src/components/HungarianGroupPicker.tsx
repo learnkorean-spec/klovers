@@ -6,8 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS, type ArabicTrack } from "@/lib/courseLevels";
-import { normalizeCountry, tierCountries, tierPrices, type TierKey } from "@/lib/stripePrices";
-import { HUNGARIAN_EGP, HUNGARIAN_USD } from "@/lib/coursePackages";
+import { normalizeCountry, tierCountries, type TierKey } from "@/lib/stripePrices";
+import { packagePrice } from "@/lib/coursePackages";
 import SuggestTime from "@/components/SuggestTime";
 
 /**
@@ -144,10 +144,8 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
     // A package chosen on the enrol page (e.g. "$108 · 3 months (12 classes)") wins.
     if (packageLabel) return packageLabel;
     if (!country) return null;
-    const tier = TIERS.find((t) => tierCountries[t].includes(country));
-    if (course !== "hungarian") return tier ? `$${tierPrices[tier].group[1]}` : null;
-    if (country === "Egypt") return `${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP`;
-    return tier ? `$${HUNGARIAN_USD[tier].group}` : null;
+    const p = packagePrice(course, "group", 1, country);
+    return p ? (p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} EGP` : `$${p.amount}`) : null;
   };
 
   const when = (s: Slot) => {
