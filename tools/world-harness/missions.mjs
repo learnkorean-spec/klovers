@@ -18,15 +18,19 @@ const PAY = 'دفع';
 const report = {};
 for (const m of data.missions.filter(m => !only.length || only.includes(m.id))) {
   const t0 = Date.now();
-  await page.getByRole("button",{name:"المهام",exact:true}).click();
+  await page.getByRole("button",{name:"المهام",exact:true}).click({ force: true }).catch(()=>{});
   await page.waitForTimeout(600);
   const title = await page.evaluate(async (id) => (await import("/src/game/config/copy.ts")).WORLD_COPY.ar.missions[id].title, m.id);
   const row = page.locator('[role=dialog] button, [role=dialog] li').filter({ hasText: title }).first();
   const startBtn = page.locator('[role=dialog] li, [role=dialog] div').filter({ hasText: title }).filter({ has: page.locator("button") }).last().locator("button").first();
-  await startBtn.click({ timeout: 8000 }).catch(async () => row.click());
+  // force: true throughout — see the note on the step-answer click below:
+  // the ever-repainting 3D scene behind the dialog can make Playwright's
+  // normal "wait for stable" actionability check stall indefinitely even
+  // though the button itself is perfectly clickable.
+  await startBtn.click({ timeout: 8000, force: true }).catch(() => row.click({ timeout: 8000, force: true }).catch(()=>{}));
   await page.waitForTimeout(600);
   let st = await state();
-  if (st.mission?.id !== m.id) { report[m.id] = "could not start: " + (await card()); await page.keyboard.press("Escape"); continue; }
+  if (st.mission?.id !== m.id) { report[m.id] = "could not start: " + (await card()); await page.keyboard.press("Escape").catch(()=>{}); continue; }
   const problems = [];
   for (const step of m.steps) {
     console.log("  step", step, new Date().toISOString().slice(11,19));
@@ -43,6 +47,7 @@ for (const m of data.missions.filter(m => !only.length || only.includes(m.id))) 
     }
     // Answer whatever card came up: try its buttons until the step counts.
     let tried = new Set();
+    let sameLabelStreak = 0, lastLabel = null;
     for (let n = 0; n < 40 && !(ok = await done()); n++) {
       const d = page.locator('[role=dialog]').last();
       if (!(await d.count())) break;
@@ -59,11 +64,21 @@ for (const m of data.missions.filter(m => !only.length || only.includes(m.id))) 
       if (await notes.count()) { pick = notes.last(); label = "NOTE"; }
       else if (await payBtn.count()) { pick = payBtn.first(); label = "PAY"; }
       if (!pick) break;
+      // A right pick on a quiz card can disable every option but "close" (which
+      // we deliberately never click here) without this loop seeing `done()`
+      // flip yet, so if the only candidate keeps repeating for a while with
+      // nothing new on screen, stop insisting — one more click won't help.
+      if (label === lastLabel) { if (++sameLabelStreak >= 5) break; } else { sameLabelStreak = 0; lastLabel = label; }
       if (n === 14) { console.log(await d.evaluate(e=>e.innerText+" || "+[...e.querySelectorAll("button")].map(b=>b.innerText.replace(/\n/g," ")+(b.disabled?"(x)":"")).join(" | "))); await shot(page, "shopdbg"); }
       tried.add(label);
       console.log("    click", JSON.stringify(label.slice(0,40)));
       if (tried.size > 25) break;
-      await pick.click({ timeout: 4000 }).catch(()=>{});
+      // force: true — Playwright's normal actionability wait can stall
+      // indefinitely on this page because the 3D scene behind the dialog
+      // keeps repainting every frame, which its stability check can read as
+      // the button itself never settling. Confirmed with quiz-isolate.mjs:
+      // the same click lands immediately and correctly once forced.
+      await pick.click({ timeout: 4000, force: true }).catch(()=>{});
       await page.waitForTimeout(500);
       if (/التالي|متابعة|ردّ|ادفع/.test(label)) tried = new Set();
     }
