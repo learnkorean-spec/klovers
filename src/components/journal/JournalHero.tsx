@@ -75,9 +75,9 @@ export default function JournalHero({
                 </>
               ) : (
                 <>
-                  Discover Korea,{" "}
+                  {de("Discover Korea,")}{" "}
                   <span className="relative inline-block">
-                    <span className="relative z-10 dark:text-primary">step by step</span>
+                    <span className="relative z-10 dark:text-primary">{de("step by step")}</span>
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-3 rounded-sm bg-primary dark:hidden sm:h-4" />
                   </span>
                 </>
@@ -109,8 +109,8 @@ export default function JournalHero({
             </div>
             <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               {[
-                { v: loading ? "—" : num(totalPosts, isAr), l: isAr ? "مقالة" : isId ? "artikel" : "articles" },
-                { v: num(6, isAr), l: isAr ? "محطات" : isId ? "stasiun" : "stops" },
+                { v: loading ? "—" : num(totalPosts, isAr), l: isAr ? "مقالة" : isId ? "artikel" : de("articles") },
+                { v: num(6, isAr), l: isAr ? "محطات" : isId ? "stasiun" : de("stops") },
                 { v: isAr ? "العربية" : de("AR · EN"), l: isAr ? "لغة المقالات" : isId ? "dalam bahasamu" : de("in your language") },
               ].map((s) => (
                 <div key={s.l} className="flex items-baseline gap-1.5">

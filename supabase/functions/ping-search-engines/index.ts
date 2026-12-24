@@ -56,20 +56,33 @@ Deno.serve(async (req) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase    = createClient(supabaseUrl, supabaseKey);
 
-    const { data: posts } = await supabase
-      .from("blog_posts")
-      .select("slug")
-      .eq("published", true)
-      .order("published_at", { ascending: false });
+    // A blog publish submits only that article (and the blog list). Submitting
+    // every URL on each publish made a 30-article batch send the whole site to
+    // the crawlers 30 times; a crawler wave and a database slowdown followed.
+    const body = await req.json().catch(() => ({}));
+    const publishedSlug =
+      body?.trigger === "blog_publish" && typeof body?.slug === "string" && /^[a-z0-9-]+$/i.test(body.slug)
+        ? body.slug
+        : null;
 
-    const blogUrls = (posts || []).map(
-      (p: { slug: string }) => `${SITE_URL}/blog/${p.slug}`
-    );
+    let allUrls: string[];
+    if (publishedSlug) {
+      allUrls = [`${SITE_URL}/blog/${publishedSlug}`, `${SITE_URL}/blog`];
+    } else {
+      const { data: posts } = await supabase
+        .from("blog_posts")
+        .select("slug")
+        .eq("published", true)
+        .order("published_at", { ascending: false });
 
-    const allUrls = [...STATIC_URLS, ...blogUrls];
+      allUrls = [
+        ...STATIC_URLS,
+        ...(posts || []).map((p: { slug: string }) => `${SITE_URL}/blog/${p.slug}`),
+      ];
+    }
 
     // ── 2. Ping Bing with sitemap URL ──────────────────────────────────
-    try {
+    if (!publishedSlug) try {
       const bingRes = await fetch(
         `https://www.bing.com/ping?sitemap=${encodeURIComponent(SITEMAP_URL)}`
       );
@@ -101,7 +114,7 @@ Deno.serve(async (req) => {
     }
 
     // ── 4. Also submit to Bing IndexNow endpoint directly ──────────────
-    try {
+    if (!publishedSlug) try {
       const bingIndexNowRes = await fetch(
         `https://www.bing.com/indexnow?url=${encodeURIComponent(SITE_URL)}&key=${INDEXNOW_KEY}`
       );

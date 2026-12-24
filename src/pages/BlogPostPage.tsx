@@ -682,7 +682,7 @@ const BlogPostPage = () => {
             <span className="flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" />
               <time dateTime={post.published_at || post.created_at}>
-                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
               </time>
             </span>
             {readingTime && (
@@ -831,7 +831,7 @@ const BlogPostPage = () => {
                 {isAr ? "أول حصة مجانية، دون بطاقة بنكية" : isId ? "Kelas pertamamu gratis, tanpa kartu kredit" : de("Your first class is free, no credit card")}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                {isAr ? "مجموعات صغيرة، وشرح بالعربية، وجدول مرن." : isId ? "Kelompok kecil, pengajaran yang jelas, dan jadwal fleksibel." : "Small groups, Arabic instruction, flexible schedule."}
+                {isAr ? "مجموعات صغيرة، وشرح بالعربية، وجدول مرن." : isId ? "Kelompok kecil, pengajaran yang jelas, dan jadwal fleksibel." : de("Small groups, Arabic instruction, flexible schedule.")}
               </p>
             </div>
             <Button asChild className="gap-2 shrink-0">
@@ -892,7 +892,7 @@ const BlogPostPage = () => {
                       </p>
                       <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
                         <CalendarDays className="h-3 w-3" />
-                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                     </div>
                   </Link>
