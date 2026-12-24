@@ -146,6 +146,9 @@ export default function RushCard({ lang, best, onScore, onRight, onClose }: { la
               <span className="w-9 whitespace-nowrap tabular-nums">
                 {left} {u.seconds}
               </span>
+              <button type="button" aria-label={u.close} onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-charcoal/30 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal">
+                ✕
+              </button>
             </div>
             <div className={`flex min-h-14 items-center justify-center gap-3 rounded-2xl p-2 ${verdict === "right" ? "bg-klovers-green" : "bg-white"}`} dir="ltr">
               <button type="button" aria-label={u.hear} onClick={() => hear(order)} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-charcoal text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal">
