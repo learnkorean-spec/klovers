@@ -26,12 +26,13 @@ export const TelegramLinkButton = ({
 }) => {
   const getCode = useTelegramLinkCode();
 
-  if (link?.chat_id) {
+  // A negative id is her class group: she still has to press Start herself.
+  if (Number(link?.chat_id) > 0) {
     return (
       <Badge
         variant="outline"
         className="text-[11px] bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/30 dark:text-sky-200"
-        title={link.tg_username ? `@${link.tg_username}` : "Linked to Telegram"}
+        title={link?.tg_username ? `@${link.tg_username}` : "Linked in private"}
       >
         <Send className="h-3 w-3 mr-1" /> Telegram ✓
       </Badge>
@@ -62,9 +63,9 @@ export const TelegramLinkButton = ({
       className="h-8"
       onClick={copy}
       disabled={getCode.isPending}
-      title="Copy this student's personal Telegram link"
+      title="Not linked in private yet. Copy this student's personal Telegram link"
     >
-      <Send className="h-3.5 w-3.5 mr-1" /> Telegram
+      <Send className="h-3.5 w-3.5 mr-1" /> Telegram: not linked
     </Button>
   );
 };

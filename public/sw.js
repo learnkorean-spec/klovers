@@ -97,7 +97,14 @@ self.addEventListener("fetch", (event) => {
       caches.match(request).then(
         (cached) =>
           cached ||
-          fetch(request).then((response) => {
+          fetch(request)
+            // A 404 from the moment between two deploys is kept by the browser
+            // for a year (the host marks it immutable). Ask the server itself
+            // once before believing a script is gone (24 Dec 2026).
+            .then((response) =>
+              response.status === 404 ? fetch(request.url, { cache: "reload" }) : response
+            )
+            .then((response) => {
             if (response.ok) {
               const clone = response.clone();
               caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));

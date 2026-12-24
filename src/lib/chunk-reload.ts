@@ -62,6 +62,24 @@ function reloadWouldLoop(): boolean {
   return last !== null && Date.now() - last < COOLDOWN_MS;
 }
 
+/**
+ * A script asked for in the seconds between two deploys gets a 404, and the
+ * host sends that 404 with the same one-year "immutable" header as a real file.
+ * The browser then answers 404 from its own cache after the file exists, and no
+ * plain reload can get past it (24 Dec 2026, the admin). Ask for each failed
+ * script again, past the cache, before reloading.
+ */
+export async function refetchFailedScripts(): Promise<void> {
+  const failed = performance.getEntriesByType("resource").filter((e) => {
+    const status = (e as PerformanceResourceTiming & { responseStatus?: number }).responseStatus ?? 0;
+    return status >= 400 && new URL(e.name, location.href).origin === location.origin && /\/assets\/.+\.(js|css)$/.test(new URL(e.name, location.href).pathname);
+  });
+  await Promise.race([
+    Promise.allSettled(failed.map((e) => fetch(e.name, { cache: "reload" }))),
+    new Promise((done) => setTimeout(done, 4000)),
+  ]);
+}
+
 export function installChunkReload(): () => void {
   const onPreloadError = (event: Event) => {
     if (reloadWouldLoop()) {
@@ -75,7 +93,7 @@ export function installChunkReload(): () => void {
     event.preventDefault();
     recordAttempt();
     console.warn("[chunk-reload] stale chunk after a deploy — reloading");
-    window.location.reload();
+    refetchFailedScripts().catch(() => {}).finally(() => window.location.reload());
   };
 
   window.addEventListener("vite:preloadError", onPreloadError);

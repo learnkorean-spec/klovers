@@ -20,11 +20,9 @@ import { installJsonLdDedupe } from "./lib/jsonLdDedupe";
 // configuration.
 initSentry();
 
-// Reload the page when a lazy-loaded chunk fails to fetch (stale deploy).
-// Vite fires this event when a dynamic import 404s after a new production build.
-window.addEventListener("vite:preloadError", () => {
-  window.location.reload();
-});
+// A lazy chunk that fails to load is handled by installChunkReload (App.tsx),
+// which reloads once and stops. A second, unguarded listener used to sit here
+// and reloaded forever: on 24 Dec 2026 it kept the admin on "Loading...".
 
 /**
  * Send stray domains to kloversegy.com — but not the preview deployments.

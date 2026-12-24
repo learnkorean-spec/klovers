@@ -1947,7 +1947,7 @@ const MyStudentsManager = () => {
                   )}
                 </p>
               </div>
-              <div className="flex items-center gap-0.5 shrink-0 ml-auto">
+              <div className="flex flex-wrap items-center gap-x-0.5 gap-y-1.5 min-w-0 ml-auto">
                 <Button
                   variant="ghost" size="sm" className="h-8 mr-1"
                   aria-expanded={expandedIds.has(student.id)}
