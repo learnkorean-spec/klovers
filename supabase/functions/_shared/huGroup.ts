@@ -177,8 +177,12 @@ export function renewalText(seat: HuSeat, slot: HuSlot, paidClasses: number, too
       `\n\nWould you like to change the package or stop here? Just write to us in this chat.`;
   }
   const name = { hungarian: "المجرية", english: "الإنجليزية", arabic: "العربية" }[course];
+  // The stored label is in English ("900 EGP · 1 month (4 classes)"); the message is not.
+  const classes = packageClasses(seat.price_label);
+  const amount = (seat.price_label ?? "").split("·")[0].replace(/EGP|E£/g, "").trim();
+  const price = amount ? ` (${classes} ${classes <= 10 ? "حصص" : "حصة"} مقابل ${amount}${isEgypt(seat) ? " جنيه" : ""})` : "";
   return `مرحبًا ${seat.name} 👋\nاكتملت الحصص المدفوعة في مجموعة ${name}.\n\n` +
-    `عدد الحصص المدفوعة: ${paidClasses}\nالحصص التي تم حضورها: ${took}\nالمتبقي: ${left}\n\nللاحتفاظ بالمقعد، يمكن تجديد الباقة نفسها${seat.price_label ? ` (${seat.price_label})` : ""}.\n` +
+    `عدد الحصص المدفوعة: ${paidClasses}\nالحصص التي تم حضورها: ${took}\nالمتبقي: ${left}\n\nللاحتفاظ بالمقعد، يمكن تجديد الباقة نفسها${price}.\n` +
     (card ? `الدفع بالبطاقة من هذا الرابط:\n${huPayUrl(seat)}`
       : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nثم إرسال صورة التحويل هنا.`
       : `يكفي الرد هنا لنرسل طريقة الدفع المناسبة.`) +
