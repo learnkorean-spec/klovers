@@ -48,8 +48,6 @@ async function check(step, fn) {
   }
 }
 
-const cairoToday = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
 
 const rest = async (path) => {
   const r = await fetch(`${SB}/rest/v1/${path}`, {
@@ -70,11 +68,16 @@ for (const p of PAGES) {
 }
 
 await check("trial slot bookable", async () => {
-  const rows = await rest(
-    `trial_slots?select=trial_date,start_time&is_active=eq.true&trial_date=gte.${cairoToday()}&order=trial_date&limit=1`,
-  );
-  if (!rows.length) throw new Error("no active trial slot today or later: nobody can book a trial");
-  return `${rows[0].trial_date} ${String(rows[0].start_time).slice(0, 5)}`;
+  // Through the function the site uses: the table itself holds the room links.
+  const r = await fetch(`${SB}/rest/v1/rpc/get_trial_availability`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: ANON },
+    body: "{}",
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const rows = await r.json();
+  if (!rows.length) throw new Error("no open trial time: nobody can book a trial");
+  return `${rows[0].next_trial_date} ${String(rows[0].start_time).slice(0, 5)}`;
 });
 
 await check("class time to enrol into", async () => {
