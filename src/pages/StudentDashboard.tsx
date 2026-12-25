@@ -140,7 +140,7 @@ interface PlacementTestResult {
 const AttendanceHistoryCard = ({ dates }: { dates: AttendanceDate[] }) => {
   const { t, tInterpolate, language } = useLanguage();
   const [open, setOpen] = useState(false);
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <Card>
@@ -721,7 +721,7 @@ const StudentDashboard = () => {
     return plan;
   };
 
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   const todayStr = new Date().toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long" });
 
   const handleExportProgress = () => {

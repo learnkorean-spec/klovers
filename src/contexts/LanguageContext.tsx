@@ -9,7 +9,8 @@ import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/
 // separate landing page, so none of the AR_HOME/twin logic below applies to it.
 // "de" is German, a display language like "id" (23 Dec 2026). Its strings are
 // a flat English -> German table, see src/i18n/deRuntime.ts.
-type Language = "en" | "ar" | "id" | "de";
+// "zh" is Simplified Chinese, built the same way (25 Dec 2026).
+type Language = "en" | "ar" | "id" | "de" | "zh";
 
 /**
  * The Arabic homepage (24 Sep 2026). The one URL whose language is fixed by
@@ -60,6 +61,8 @@ function getPluralCategory(count: number, lang: Language): PluralCategory {
   }
   // Indonesian/Malay (CLDR: a single "other" category — no plural inflection).
   if (lang === "id") return "other";
+  // Chinese has a single form too.
+  if (lang === "zh") return "other";
   // English (and fallback for other languages)
   return count === 1 ? "one" : "other";
 }
@@ -103,7 +106,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-import { deDeep, loadGerman, setGermanActive } from "@/i18n/deRuntime";
+import { deDeep, isFlatLanguage, loadFlatLanguage, setFlatLanguage } from "@/i18n/deRuntime";
 import { translations as baseTranslations } from "@/i18n/translations";
 import { dashboardPageExtra } from "@/i18n/dashboardPageExtra";
 
@@ -137,14 +140,20 @@ const prefersArabicOnFirstVisit = (): boolean => {
   }
 };
 
-/** The same, for a browser whose first language is German. */
-const prefersGermanOnFirstVisit = (): boolean => {
+/**
+ * The same, for a browser whose first language is German or Simplified Chinese.
+ * Traditional Chinese browsers (Taiwan, Hong Kong, Macau) are left on English:
+ * their readers can still pick Chinese from the menu.
+ */
+const flatLanguageOnFirstVisit = (): "de" | "zh" | null => {
   try {
-    if (/bot|crawl|spider|slurp|lighthouse|headlesschrome|prerender/i.test(navigator.userAgent || "")) return false;
-    const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    return first.toLowerCase().startsWith("de");
+    if (/bot|crawl|spider|slurp|lighthouse|headlesschrome|prerender/i.test(navigator.userAgent || "")) return null;
+    const first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    if (first.startsWith("de")) return "de";
+    if (/^zh\b/.test(first) && !/hant|-(tw|hk|mo)\b/.test(first)) return "zh";
+    return null;
   } catch {
-    return false;
+    return null;
   }
 };
 
@@ -179,7 +188,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const asked = languageFromSearch(window.location.search);
     if (asked) return asked;
     const saved = localStorage.getItem("k-lovers-lang");
-    if (saved === "ar" || saved === "en" || saved === "id" || saved === "de") return saved;
+    if (saved === "ar" || saved === "en" || saved === "id" || saved === "de" || saved === "zh") return saved;
     // First visit, nothing chosen yet (24 Nov 2026): a browser set to Arabic
     // reads Arabic. Arabic posts, Arabic emails and WhatsApp links all point at
     // the English URLs ("/free-trial", "/enroll-now"), so an Arabic reader on a
@@ -195,18 +204,17 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       }
       return "ar";
     }
-    if (prefersGermanOnFirstVisit()) return "de";
-    return "en";
+    return flatLanguageOnFirstVisit() ?? "en";
   });
 
-  // The German table is loaded only for German visitors; re-render when it
+  // The German or Chinese table is loaded only for its visitors; re-render when it
   // arrives. Set during render so every child sees the right answer.
-  setGermanActive(language === "de");
-  const [, setGermanReady] = useState(false);
+  setFlatLanguage(language);
+  const [, setFlatReady] = useState<string | null>(null);
   useEffect(() => {
-    if (language !== "de") return;
+    if (!isFlatLanguage(language)) return;
     let cancelled = false;
-    void loadGerman().then(() => !cancelled && setGermanReady(true));
+    void loadFlatLanguage(language).then(() => !cancelled && setFlatReady(language));
     return () => {
       cancelled = true;
     };
@@ -214,7 +222,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = language;
+    // "zh-CN" makes the browser use Simplified Chinese letter shapes.
+    document.documentElement.lang = language === "zh" ? "zh-CN" : language;
     localStorage.setItem("k-lovers-lang", language);
     // 23 Sep 2026: lets every GA4 report be split English / Arabic.
     window.gtag?.("set", "user_properties", { site_language: language });
@@ -278,8 +287,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
         const { error: writeError } = await supabase
           .from("profiles")
           // Emails and the bot write only in Arabic or English, and treat any
-          // other value as Arabic, so a German reader is stored as English.
-          .update({ language: language === "de" ? "en" : language })
+          // other value as Arabic, so a German or Chinese reader is stored as English.
+          .update({ language: isFlatLanguage(language) ? "en" : language })
           .eq("user_id", userId);
         if (writeError) {
           console.error("language: profile write failed:", writeError.message);
@@ -337,8 +346,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       // New: t("section.nested.key")
       allKeys = sectionOrPath.split(".");
     }
-    // German has no nested block: it reads the English one and maps the text.
-    let result: any = translations[language === "de" ? "en" : language] as any;
+    // German and Chinese have no nested block: they read the English one and map the text.
+    let result: any = translations[isFlatLanguage(language) ? "en" : language] as any;
     for (const k of allKeys) {
       result = result?.[k];
     }
@@ -351,7 +360,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
         result = result?.[k];
       }
     }
-    return language === "de" ? deDeep(result) : result;
+    return isFlatLanguage(language) ? deDeep(result) : result;
   };
 
   const t = (sectionOrPath: string, key?: string): string => {

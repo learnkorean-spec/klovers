@@ -96,9 +96,10 @@ const BlogPage = () => {
       // journal to an `id` reader, fall back to the English library until
       // Bahasa articles exist for a given slug — same "graceful fallback"
       // principle already used for untranslated UI strings elsewhere.
-      if (((data?.length ?? 0) === 0 && language === "id") || language === "de") {
+      if (((data?.length ?? 0) === 0 && language === "id") || language === "de" || language === "zh") {
         // German readers get the German articles first, then the English ones,
-        // until there are enough German articles to fill the journey.
+        // until there are enough German articles to fill the journey. Chinese
+        // readers get the English ones (no Chinese articles yet, 25 Dec 2026).
         const { data: enData, error: enError } = await supabase
           .from("blog_posts")
           .select(COLUMNS)

@@ -1,7 +1,7 @@
 import { de, deT } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { format } from "date-fns";
-import { arEG, de as deLocale } from "date-fns/locale";
+import { arEG, de as deLocale, zhCN } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -175,7 +175,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
   const [deleting, setDeleting] = useState<string | null>(null);
   const { isAr, isId, tr } = useTr();
   const { language } = useLanguage();
-  const dateFnsLocale = isAr ? arEG : language === "de" ? deLocale : undefined;
+  const dateFnsLocale = isAr ? arEG : language === "de" ? deLocale : language === "zh" ? zhCN : undefined;
 
   const loadData = useCallback(async () => {
     const [eligible, privateStudent] = await Promise.all([
@@ -316,7 +316,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
-    return d.toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    return d.toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   };
 
   if (loading) return <LoadingSkeleton />;

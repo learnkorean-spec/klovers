@@ -373,7 +373,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const courseInfo = COURSE_LANGUAGES.find((l) => l.key === course);
   const name = roster?.full_name ?? "";
   const heading = `${c.title}${courseInfo ? ` (${ct(courseInfo.en, courseInfo.ar)})` : ""}${name ? `: ${name}` : ""}`;
-  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-GB";
+  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   const tz = getUserTimezone();
   const show = (at: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: tz }).format(at);
   // A package that ended today has no time left to show.

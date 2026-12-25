@@ -163,7 +163,7 @@ export function AchievementMilestoneCard() {
 
                       {milestone.is_achieved && milestone.achieved_at && (
                         <p className="text-xs text-muted-foreground">
-                          {new Date(milestone.achieved_at).toLocaleDateString(language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : "en-GB")}
+                          {new Date(milestone.achieved_at).toLocaleDateString(language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB")}
                         </p>
                       )}
                     </div>

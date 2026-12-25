@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
-import { ar as arLocale, id as idLocale, enUS } from "date-fns/locale";
+import { ar as arLocale, de as deLocale, id as idLocale, enUS, zhCN } from "date-fns/locale";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CalendarPlus, CheckCircle2, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -101,7 +101,7 @@ const SuggestTime = ({ source, className, description, plan }: Props) => {
     return map;
   }, [times, tz, locale]);
 
-  const dayPickerLocale = isAr ? arLocale : language === "id" ? idLocale : enUS;
+  const dayPickerLocale = isAr ? arLocale : language === "id" ? idLocale : language === "de" ? deLocale : language === "zh" ? zhCN : enUS;
   const dayDate = (key: string) => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d); };
   const selectedDate = day ? dayDate(day) : undefined;
   const sortedKeys = useMemo(() => [...days.keys()].sort(), [days]);

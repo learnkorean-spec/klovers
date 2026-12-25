@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -60,7 +61,7 @@ const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingS
   const [country, setCountry] = useState(seedCountry);
   const [classType, setClassType] = useState<ClassType>("group");
   const isAr = tr("en", "ar") === "ar";
-  const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : c);
+  const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : de(c));
   const activeTier = tierFor(country);
   const countries = TIERS.flatMap((t) => tierCountries[t]).sort((a, b) => a.localeCompare(b));
 

@@ -674,7 +674,7 @@ const BlogPostPage = () => {
             <span className="flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" />
               <time dateTime={post.published_at || post.created_at}>
-                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
               </time>
             </span>
             {readingTime && (
@@ -884,7 +884,7 @@ const BlogPostPage = () => {
                       </p>
                       <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
                         <CalendarDays className="h-3 w-3" />
-                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                     </div>
                   </Link>
