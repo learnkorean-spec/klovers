@@ -155,8 +155,18 @@ function LoadingVeil({ lang, visible, onExit }: { lang: WorldLang; visible: bool
 }
 
 function Notice({ title, line, children }: { title: string; line: string; children: ReactNode }) {
+  // Same centred-overlay/cookie-banner issue as every other full-screen card
+  // this push has fixed (InteractionCard, GardenReview, RushCard, the
+  // welcome card): confirmed live that the no-WebGL and error screens' own
+  // "back to games" button sat fully under an unanswered banner on a short
+  // phone, with no way out of the page. Same fix, same tuned reserve.
+  const bottomSlotActive = useAnyBottomSlotActive();
   return (
-    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory">
+    <div
+      className={`absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory transition-[padding] ${
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
+      }`}
+    >
       <h1 className="font-display text-2xl font-bold">{title}</h1>
       <p className="max-w-md text-sm text-ivory/80">{line}</p>
       <div className="flex flex-wrap justify-center gap-3">{children}</div>
