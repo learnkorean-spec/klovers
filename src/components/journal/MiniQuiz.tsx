@@ -137,13 +137,13 @@ export default function MiniQuiz({
 
       <fieldset className="mt-5">
         <legend className="font-display text-xl font-extrabold leading-snug sm:text-2xl">
-          {q.prompt[L]}
+          {de(q.prompt[L])}
         </legend>
         {q.scene && (
           <p className="mt-3 rounded-2xl bg-muted/70 px-4 py-3 text-[0.95rem] leading-relaxed text-foreground">
             <Ko className="font-bold">{q.ko}</Ko>
             <span aria-hidden="true">: </span>
-            {q.scene[L]}
+            {de(q.scene[L])}
           </p>
         )}
         <div className="mt-5 grid gap-3">
@@ -175,7 +175,7 @@ export default function MiniQuiz({
                 >
                   {isRight ? <Check className="h-4 w-4" /> : isWrong ? <X className="h-4 w-4" /> : isAr ? ["أ", "ب", "ج", "د"][i] : "ABCD"[i]}
                 </span>
-                {o.label[L]}
+                {de(o.label[L])}
               </button>
             );
           })}
@@ -193,7 +193,7 @@ export default function MiniQuiz({
                   <span className="journal-pop rounded-full bg-primary px-2.5 py-0.5 text-sm text-charcoal">{isAr ? `+${num(XP.quizCorrect, true)} نقاط للرحلة` : isId ? `+${XP.quizCorrect} XP` : deT`+${XP.quizCorrect} XP`}</span>
                 )}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">{q.explain[L]}</p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground">{de(q.explain[L])}</p>
             </div>
             <Button onClick={next} className="h-11 shrink-0 rounded-full px-6 font-bold">
               {idx + 1 < questions.length

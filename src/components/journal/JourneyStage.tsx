@@ -1,4 +1,4 @@
-import { deT } from "@/i18n/deRuntime";
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
@@ -84,19 +84,19 @@ export default function JourneyStage({
               <p className={cn("flex items-center gap-3 text-sm font-bold", dark ? "text-primary" : "text-foreground/70")}>
                 <span className="font-display text-base">{isAr ? `المحطة ${num(Number(stage.num), true)}` : isId ? `Stasiun ${stage.num}` : deT`Stop ${stage.num}`}</span>
                 <span aria-hidden="true" className={cn("h-px w-8", dark ? "bg-ivory/30" : "bg-charcoal/25")} />
-                <span>{stage.short[L]}</span>
+                <span>{de(stage.short[L])}</span>
               </p>
               <div className="mt-3 flex items-center gap-4">
                 <KloverIcon name={stage.icon} className={cn("journal-icon h-14 w-14 sm:h-16 sm:w-16", dark && "rounded-2xl bg-ivory p-1")} />
                 <h2 id={`stage-${id}-title`} className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-                  {stage.title[L]}
+                  {de(stage.title[L])}
                 </h2>
               </div>
               <p className={cn("mt-4 max-w-2xl text-base leading-relaxed sm:text-lg", dark ? "text-ivory/80" : "text-muted-foreground")}>
-                {stage.blurb[L]}
+                {de(stage.blurb[L])}
               </p>
             </div>
-            {aside ?? (stage.guide && <KlobiGuide pose={stage.guide.pose} line={stage.guide.line[L]} tone={dark ? "dark" : "light"} />)}
+            {aside ?? (stage.guide && <KlobiGuide pose={stage.guide.pose} line={de(stage.guide.line[L])} tone={dark ? "dark" : "light"} />)}
           </header>
 
           {children}
