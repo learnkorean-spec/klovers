@@ -120,6 +120,7 @@ export const WORLD_COPY = {
       back: "Pick something else",
       /** The café counter: its own welcome, a "here or to go?", its own goodbye. */
       cafe: {
+        close: "Back to the café",
         ask: { ko: "어서 오세요! 주문하시겠어요?", gloss: "Welcome! Would you like to order?" },
         stay: { ko: "여기서 드세요?", gloss: "For here?" },
         here: { ko: "네, 여기서요.", gloss: "Yes, for here." },
@@ -541,6 +542,7 @@ export const WORLD_COPY = {
       waiting: "Finish this chapter: one of Cluby's memories is waiting here.",
       returned: "A memory has returned",
     },
+    sound: { on: "Turn sound on", off: "Turn sound off" },
     missionUi: {
       button: "Missions",
       title: "Missions",
@@ -728,6 +730,7 @@ export const WORLD_COPY = {
       note: "주세요 (جوسيو) تعني: «أعطني من فضلك».",
       back: "اختيار شيء آخر",
       cafe: {
+        close: "العودة إلى المقهى",
         ask: { ko: "어서 오세요! 주문하시겠어요?", gloss: "أهلًا وسهلًا! هل تريدون الطلب؟" },
         stay: { ko: "여기서 드세요?", gloss: "هنا أم للأخذ؟" },
         here: { ko: "네, 여기서요.", gloss: "نعم، هنا." },
@@ -1140,6 +1143,7 @@ export const WORLD_COPY = {
       waiting: "أكمل هذا الفصل: إحدى ذكريات كلوبي تنتظر هنا.",
       returned: "عادت ذكرى",
     },
+    sound: { on: "تشغيل الصوت", off: "إيقاف الصوت" },
     missionUi: {
       button: "المهام",
       title: "المهام",

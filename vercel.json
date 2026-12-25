@@ -19,6 +19,7 @@
     ],
     "minimumCacheTTL": 2592000
   },
+  "git": { "deploymentEnabled": { "feat/klovers-world-rounds": false } },
   "buildCommand": "npm run build",
   "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
   "outputDirectory": "dist",

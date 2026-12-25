@@ -415,7 +415,7 @@ export const KLOVERS_WORLD = {
       { id: "cafe-regular-junho", name: { en: "Junho", ar: "جون هو", ko: "준호" }, role: "student_at_the_next_table", world: "conversation-cafe", neverUseAs: ["teacher", "romantic_interest"] },
       { id: "stall-cook-choi", name: { en: "Mrs. Choi", ar: "السيدة تشوي", ko: "최 아주머니" }, role: "street_food_stall_cook", world: "culture-street", neverUseAs: ["teacher", "romantic_interest"] },
       { id: "station-attendant-donghyun", name: { en: "Donghyun", ar: "دونغ هيون", ko: "동현" }, role: "subway_station_attendant", world: "seoul-journey", neverUseAs: ["teacher", "romantic_interest"] },
-      { id: "alley-grandfather-oh", name: { en: "Grandpa Oh", ar: "الجدّ أو", ko: "오 할아버지" }, role: "grandfather_on_the_alley_bench", world: "seoul-journey", neverUseAs: ["teacher", "romantic_interest"] },
+      { id: "alley-grandfather-oh", name: { en: "Grandpa Oh", ar: "الجدّ أوه", ko: "오 할아버지" }, role: "grandfather_on_the_alley_bench", world: "seoul-journey", neverUseAs: ["teacher", "romantic_interest"] },
       { id: "namsan-grandmother-han", name: { en: "Grandma Han", ar: "الجدّة هان", ko: "한 할머니" }, role: "grandmother_on_the_lookout_bench", world: "seoul-journey", neverUseAs: ["teacher", "romantic_interest"] },
     ],
     /**
