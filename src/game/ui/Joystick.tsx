@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { resetTouchStick, touchStick } from "../systems/touchInput";
 
 /**
@@ -21,6 +22,14 @@ export default function Joystick({ label, pulse = false }: { label: string; puls
   const R = 52;
   /** Half the ring's size: the ring is kept inside the zone. */
   const HALF = 64;
+  // The zone's own bottom-left corner sits under the cookie banner once it
+  // shows (confirmed live: a touch starting in that corner lands on the
+  // banner's text, not the zone, swallowed by its higher z-index — a dead
+  // spot for starting a drag there, not just a visual overlap). Lifting the
+  // zone's bottom edge clear of the banner, same fixed offset GatheringCard
+  // uses for the same reason, removes the dead spot; move() re-measures the
+  // zone's rect on every touch, so the ring math needs no separate change.
+  const bottomSlotActive = useAnyBottomSlotActive();
 
   useEffect(() => resetTouchStick, []);
 
@@ -60,7 +69,9 @@ export default function Joystick({ label, pulse = false }: { label: string; puls
       aria-label={label}
       data-stick-zone=""
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      className="pointer-events-auto absolute bottom-0 left-0 h-[58%] w-1/2 touch-none select-none"
+      className={`pointer-events-auto absolute left-0 h-[58%] w-1/2 touch-none select-none transition-[bottom] ${
+        bottomSlotActive ? "bottom-[21rem]" : "bottom-0"
+      }`}
       onPointerDown={(e) => {
         if (active.current !== null) return;
         active.current = e.pointerId;
