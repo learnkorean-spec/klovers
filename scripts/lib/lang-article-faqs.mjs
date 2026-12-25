@@ -12,6 +12,61 @@
  */
 const ROWS = {
   voca: {
+    "english-for-work-emails-meetings": [
+      ["How do I start a work email in English?", "Greet the person, then give your reason in the first line: Hi Sara, I'm writing about the meeting on Monday.", "كيف أبدأ إيميل عمل بالإنجليزية؟", "بالتحية ثم سبب الكتابة في السطر الأول: Hi Sara, I'm writing about the meeting on Monday."],
+      ["How do I ask for something politely in an email?", "Use could or would: Could you send me the file, please? It sounds better than Send me the file.", "كيف أطلب شيئًا بأدب في الإيميل؟", "استخدم could أو would مثل: Could you send me the file, please? فهي ألطف من Send me the file."],
+      ["What can I say in a meeting if I didn't understand?", "Say: Could you repeat that, please? Or: Sorry, do you mean...?", "ماذا أقول في الاجتماع إذا لم أفهم؟", "قل: Could you repeat that, please? أو: Sorry, do you mean...?"],
+    ],
+    "confusing-english-words": [
+      ["What does actually mean?", "It means in fact, not currently. For the time meaning, say currently or at the moment.", "ما معنى actually؟", "تعني «في الواقع» وليس «حاليًا». وللمعنى الزمني قل currently أو at the moment."],
+      ["What is the difference between fun and funny?", "Fun means enjoyable: The party was fun. Funny means it makes you laugh: The joke was funny.", "ما الفرق بين fun و funny؟", "fun تعني ممتع: The party was fun. و funny تعني مضحك: The joke was funny."],
+      ["Is it \"he said me\" or \"he told me\"?", "He told me. Tell takes the person directly, while say takes the words: He said something.", "هل نقول he said me أم he told me؟", "الصحيح He told me، لأن tell يأتي بعدها الشخص مباشرة، أما say فيأتي بعدها الكلام."],
+    ],
+    "reported-speech-english": [
+      ["How does the tense change in reported speech?", "It usually moves one step back: I work becomes he said he worked, will becomes would, and can becomes could.", "كيف يتغير الزمن في الكلام المنقول؟", "يرجع خطوة إلى الماضي غالبًا: I work تصبح he said he worked، و will تصبح would، و can تصبح could."],
+      ["How do I report a question in English?", "Use ask and normal sentence order: She asked where I lived. For yes and no questions add if: He asked if I was ready.", "كيف أنقل سؤالًا بالإنجليزية؟", "استخدم ask مع ترتيب الجملة العادي: She asked where I lived. ومع أسئلة نعم ولا أضف if: He asked if I was ready."],
+      ["Do I always change the tense?", "No. It can stay the same if the fact is still true or the reporting verb is in the present: He says he is busy.", "هل أغيّر الزمن دائمًا؟", "لا، يمكن أن يبقى كما هو إذا كانت الحقيقة قائمة أو كان فعل النقل في المضارع: He says he is busy."],
+    ],
+    "english-from-zero-first-month": [
+      ["What can I learn in one month of English?", "You can introduce yourself in short sentences, understand simple questions like Where are you from?, and read a very short text with a dictionary.", "ماذا أتعلم في أول شهر من الإنجليزية؟", "أن تعرّف بنفسك بجمل قصيرة، وتفهم أسئلة بسيطة مثل Where are you from?، وتقرأ نصًا قصيرًا جدًا بمساعدة القاموس."],
+      ["How many new words should a beginner learn each day?", "About ten, with a review of yesterday's words. Write each one in a short sentence.", "كم كلمة جديدة يحفظ المبتدئ يوميًا؟", "نحو عشر كلمات مع مراجعة كلمات الأمس، واكتب كل كلمة داخل جملة قصيرة."],
+      ["Why is \"I happy\" wrong?", "English needs a verb in every sentence, so say I am happy. Arabic doesn't use a verb there, which causes the mistake.", "لماذا I happy خطأ؟", "لأن الجملة الإنجليزية تحتاج إلى فعل، فنقول I am happy. والعربية لا تستخدم فعلًا هنا، ومن هنا يأتي الخطأ."],
+    ],
+    "ielts-or-toefl": [
+      ["Should I take IELTS or TOEFL?", "Check first which one your university, employer or immigration office asks for. If both are accepted, try the official practice material and pick the format you find easier.", "هل أختار IELTS أم TOEFL؟", "راجع أولًا ما تطلبه الجامعة أو جهة العمل أو الهجرة. وإذا كان الاثنان مقبولين فجرّب المواد الرسمية واختر الشكل الأسهل لك."],
+      ["How is the speaking test different in IELTS and TOEFL?", "IELTS speaking is usually an interview with an examiner. In TOEFL you speak to a computer that records you.", "ما الفرق في اختبار التحدث بين IELTS و TOEFL؟", "في IELTS مقابلة مع ممتحن عادة، وفي TOEFL تتحدث إلى كمبيوتر يسجل كلامك."],
+      ["What is the difference between IELTS Academic and General Training?", "Academic is for study. General Training is for other purposes, such as some work and immigration applications.", "ما الفرق بين IELTS Academic و General Training؟", "Academic للدراسة، و General Training لأغراض أخرى مثل بعض طلبات العمل والهجرة."],
+    ],
+    "writing-sentence-to-paragraph": [
+      ["How do I write a good paragraph in English?", "Start with a sentence that gives the main idea, add sentences that explain it or give examples, then close with a final sentence.", "كيف أكتب فقرة جيدة بالإنجليزية؟", "ابدأ بجملة تعرض الفكرة الأساسية، ثم جمل تشرحها أو تعطي أمثلة، ثم جملة ختامية."],
+      ["How long should an English sentence be?", "Keep it to one idea. If you have joined several ideas with and, split them into shorter sentences.", "ما الطول المناسب للجملة الإنجليزية؟", "فكرة واحدة في كل جملة. وإذا ربطت عدة أفكار بـ and فقسّمها إلى جمل أقصر."],
+      ["Can a sentence start with Because?", "Yes, if the main part follows. Because I was tired. is incomplete on its own.", "هل يمكن بدء الجملة بـ Because؟", "نعم إذا جاءت بعدها الجملة الأساسية. أما Because I was tired. وحدها فناقصة."],
+    ],
+    "twenty-minutes-a-day-routine": [
+      ["Is 20 minutes a day enough to learn English?", "It builds a solid foundation if you keep going for months. It won't make you fluent quickly.", "هل تكفي 20 دقيقة يوميًا لتعلّم الإنجليزية؟", "تبني أساسًا قويًا إذا استمررت شهورًا، لكنها لا توصلك إلى الطلاقة بسرعة."],
+      ["How should I split 20 minutes of English practice?", "Five minutes each for review, listening, something new, and speaking or writing.", "كيف أقسم 20 دقيقة من دراسة الإنجليزية؟", "خمس دقائق لكل من المراجعة، والاستماع، وشيء جديد، والتحدث أو الكتابة."],
+      ["What do I do if I miss a day?", "Go back to your normal twenty minutes the next day. Don't try to make up the time, and try not to miss two days in a row.", "ماذا أفعل إذا فاتني يوم؟", "ارجع إلى العشرين دقيقة المعتادة في اليوم التالي دون تعويض، وحاول ألا يفوتك يومان متتاليان."],
+    ],
+    "pronunciation-mistakes-arabic-speakers": [
+      ["How do I pronounce p correctly?", "Let a small puff of air leave your lips. Hold a thin paper in front of your mouth and say pen: the paper should move.", "كيف أنطق حرف p صحيحًا؟", "أخرج دفعة هواء صغيرة من الشفتين. ضع ورقة رقيقة أمام فمك وقل pen، ويجب أن تتحرك الورقة."],
+      ["What is the difference between v and f?", "Both use the upper teeth on the lower lip. With v your throat vibrates, and with f there is only air.", "ما الفرق بين v و f؟", "كلاهما بوضع الأسنان العليا على الشفة السفلى، لكن الحلق يهتز مع v، أما f فهواء فقط."],
+      ["Why do Arabic speakers say estreet for street?", "Arabic words don't start with two consonants, so a vowel slips in. Stretch the first sound, sssss-treet, then shorten it slowly.", "لماذا ينطق بعض العرب street على أنها estreet؟", "لأن الكلمة العربية لا تبدأ بحرفين ساكنين. مدّ الصوت الأول sssss-treet ثم قصّره تدريجيًا."],
+    ],
+    "one-to-one-or-group-lessons": [
+      ["Are one-to-one English lessons better than group lessons?", "They suit you if you want to speak most of the time, have a specific goal or feel shy in front of others. A group suits you if classmates keep you going.", "هل الدروس الفردية أفضل من الجماعية؟", "تناسبك إذا أردت التحدث معظم الوقت أو كان لديك هدف محدد أو تخجل أمام الآخرين. والمجموعة تناسبك إذا كان الزملاء يشجعونك."],
+      ["What are the disadvantages of a group lesson?", "You get less speaking time, the pace follows the average, and levels drift apart after a few weeks.", "ما عيوب الدروس الجماعية؟", "وقت كلام أقل، وسرعة تناسب المتوسط، ومستويات تتباعد بعد أسابيع قليلة."],
+      ["Can I switch between private and group lessons?", "Yes. Some learners build a foundation one-to-one and then join a group, and others do the opposite.", "هل يمكن الانتقال بين الدروس الفردية والجماعية؟", "نعم، بعض المتعلمين يبنون الأساس في دروس فردية ثم ينضمون إلى مجموعة، وغيرهم يفعل العكس."],
+    ],
+    "learning-from-films-and-series": [
+      ["Can I learn English by watching series?", "Yes, if you watch actively. Watching with subtitles in your own language is fun but teaches little.", "هل يمكن تعلّم الإنجليزية من المسلسلات؟", "نعم إذا شاهدت بانتباه. أما المشاهدة بترجمة لغتك فممتعة لكنها تعلّم القليل."],
+      ["How do I study with a film scene?", "Take two to three minutes. Watch with English subtitles, watch again without them, then copy three sentences aloud.", "كيف أدرس بمشهد من فيلم؟", "اختر دقيقتين إلى ثلاث، شاهدها بترجمة إنجليزية، ثم من دونها، ثم قلّد ثلاث جمل بصوت عالٍ."],
+      ["What should beginners watch in English?", "Content made for learners first, then everyday comedies and family shows. Crime and science fiction use many special words.", "ماذا يشاهد المبتدئ بالإنجليزية؟", "محتوى مخصص للمتعلمين أولًا، ثم المسلسلات الكوميدية والعائلية. أما الجريمة والخيال العلمي ففيهما كلمات متخصصة كثيرة."],
+    ],
+    "english-for-it-and-programmers": [
+      ["What English does a programmer need?", "Enough to read documentation and error messages, write short clear messages and pull requests, and speak in daily meetings.", "ما الإنجليزية التي يحتاجها المبرمج؟", "ما يكفي لقراءة التوثيق ورسائل الخطأ، وكتابة رسائل و pull requests قصيرة وواضحة، والتحدث في الاجتماعات اليومية."],
+      ["What do I say in a daily stand-up?", "Three things: Yesterday I finished the login page. Today I'm working on the tests. I'm blocked by the API.", "ماذا أقول في اجتماع stand-up اليومي؟", "ثلاثة أشياء: Yesterday I finished the login page. ثم Today I'm working on the tests. ثم I'm blocked by the API."],
+      ["How do I report a bug in English?", "Give the steps, the result you expected and the result you got.", "كيف أبلغ عن خطأ برمجي بالإنجليزية؟", "اذكر الخطوات، ثم النتيجة المتوقعة، ثم النتيجة الفعلية."],
+    ],
     "english-weather-vocabulary": [
       ["How do you ask about the weather in English?", "Say: What's the weather like today? A simple answer is: It's sunny and warm. To talk about the future, say: It's going to rain this afternoon.", "كيف أسأل عن الطقس بالإنجليزية؟", "نقول: What's the weather like today? والجواب البسيط: It's sunny and warm. وللحديث عن المستقبل: It's going to rain this afternoon."],
       ["Is it \"the weather is raining\" or \"it's raining\"?", "It's raining is correct. English uses the subject it for the weather, so The weather is raining is a mistake.", "هل نقول The weather is raining أم It's raining؟", "الصحيح It's raining، لأن الإنجليزية تستخدم الفاعل it مع الطقس. أما The weather is raining فخطأ."],
@@ -74,6 +129,46 @@ const ROWS = {
     ],
   },
   buda: {
+    "budapest-transport-shopping-words": [
+      ["How do I ask where the stop is in Hungarian?", "Say: Elnézést, hol van a megálló? It means: Excuse me, where is the stop?", "كيف أسأل عن المحطة بالمجرية؟", "قل: Elnézést, hol van a megálló? أي: عفوًا، أين المحطة؟"],
+      ["How do I ask the price in Hungarian?", "Say: Mennyibe kerül? For one kilo at the market say: Egy kilót kérek.", "كيف أسأل عن السعر بالمجرية؟", "قل: Mennyibe kerül? ولطلب كيلو في السوق قل: Egy kilót kérek."],
+      ["What do Bejárat and Kijárat mean?", "Bejárat is the entrance and Kijárat is the exit.", "ما معنى Bejárat و Kijárat؟", "Bejárat تعني المدخل، و Kijárat تعني المخرج."],
+    ],
+    "hungarian-possessive-owner-and-plural-things": [
+      ["How do I say Anna's book in Hungarian?", "Anna könyve. The owner comes first with no ending, and the thing owned takes the ending.", "كيف أقول كتاب آنا بالمجرية؟", "Anna könyve. يأتي المالك أولًا دون لاحقة، ويأخذ الشيء المملوك اللاحقة."],
+      ["What is the difference between könyvem and könyveim?", "Könyvem is my book. Könyveim is my books. The letter i shows that there are several.", "ما الفرق بين könyvem و könyveim؟", "könyvem تعني كتابي، و könyveim تعني كتبي. وحرف i هو علامة الجمع."],
+      ["How do I say mine and yours in Hungarian?", "Az enyém is mine and a tiéd is yours: Ez a könyv az enyém means This book is mine.", "كيف أقول «لي» و«لك» بالمجرية؟", "az enyém تعني «لي» و a tiéd تعني «لك»: Ez a könyv az enyém أي هذا الكتاب لي."],
+    ],
+    "hungarian-utilities-bills-repairs-words": [
+      ["What does rezsi mean in Hungarian?", "It is the everyday word for the monthly running costs of a home, such as electricity, gas, water and heating.", "ما معنى rezsi بالمجرية؟", "كلمة يومية تعني مصاريف البيت الشهرية مثل الكهرباء والغاز والماء والتدفئة."],
+      ["How do I say the heating isn't working in Hungarian?", "Nem működik a fűtés. For no hot water, say: Nincs meleg víz.", "كيف أقول إن التدفئة لا تعمل بالمجرية؟", "Nem működik a fűtés. وإذا لم يوجد ماء ساخن قل: Nincs meleg víz."],
+      ["How do I ask if utilities are included in the rent?", "Ask: Benne van a rezsi a bérleti díjban? Then check the contract.", "كيف أسأل إن كانت المصاريف ضمن الإيجار؟", "اسأل: Benne van a rezsi a bérleti díjban? ثم راجع العقد."],
+    ],
+    "daily-life-hungary-how-much-hungarian": [
+      ["Is English enough to live in Hungary?", "In central Budapest and at universities you can often manage. In smaller towns, offices and clinics you will need some Hungarian.", "هل تكفي الإنجليزية للعيش في المجر؟", "في وسط بودابست والجامعات تكفي في مواقف كثيرة. أما في المدن الصغيرة والمكاتب والعيادات فتحتاج إلى بعض المجرية."],
+      ["What Hungarian should I learn before moving?", "Greetings, thanks, numbers, prices and asking where things are. Start with: Mennyibe kerül? and Hol van a megálló?", "ماذا أتعلم من المجرية قبل الانتقال؟", "التحيات والشكر والأرقام والأسعار والسؤال عن الأماكن. ابدأ بـ Mennyibe kerül? و Hol van a megálló?"],
+      ["How do I ask if someone speaks English in Hungarian?", "Say: Beszél angolul? It is the polite form.", "كيف أسأل شخصًا إن كان يتحدث الإنجليزية؟", "قل: Beszél angolul? وهي الصيغة المهذبة."],
+    ],
+    "hungarian-cases-made-simple": [
+      ["What are Hungarian cases?", "They are endings that do the job of English prepositions: boltban is in the shop, and boltból is from the shop.", "ما هي الحالات في المجرية؟", "لواحق تؤدي عمل حروف الجر: boltban تعني في المتجر، و boltból تعني من المتجر."],
+      ["Why is it Budapesten and not Budapestben?", "Most Hungarian cities take the surface endings -ra, -on and -ról. Foreign cities usually take the inside group: Kairóban.", "لماذا نقول Budapesten وليس Budapestben؟", "لأن معظم المدن المجرية تأخذ لواحق السطح ‎-ra و ‎-on و ‎-ról، أما المدن الأجنبية فتأخذ لواحق الداخل غالبًا: Kairóban."],
+      ["What does the ending -t mean in Hungarian?", "It marks the object of the verb: kávé becomes kávét and alma becomes almát.", "ما معنى اللاحقة ‎-t في المجرية؟", "علامة المفعول به: kávé تصبح kávét، و alma تصبح almát."],
+    ],
+    "hungarian-for-work-in-hungary": [
+      ["Can I work in Hungary without Hungarian?", "In some international companies the working language is English. Jobs with customers, in healthcare or in shops often need Hungarian, so check with the employer.", "هل يمكن العمل في المجر دون المجرية؟", "في بعض الشركات الدولية لغة العمل هي الإنجليزية. أما العمل مع العملاء أو في الصحة أو المتاجر فيحتاج إلى المجرية غالبًا، فاسأل جهة العمل."],
+      ["How do I start a formal email in Hungarian?", "Write Tisztelt before the name and finish with Üdvözlettel.", "كيف أبدأ إيميلًا رسميًا بالمجرية؟", "اكتب Tisztelt قبل الاسم، واختم بـ Üdvözlettel."],
+      ["Should I use te or ön at work?", "Start formally with your manager and with customers, then follow what your colleagues do.", "هل أستخدم te أم ön في العمل؟", "ابدأ بالصيغة الرسمية مع المدير والعملاء، ثم اتبع ما يفعله زملاؤك."],
+    ],
+    "common-mistakes-arabic-speakers-hungarian": [
+      ["How do I pronounce s and sz in Hungarian?", "The letter s sounds like sh, and sz sounds like s.", "كيف أنطق s و sz بالمجرية؟", "حرف s يُنطق «ش»، و sz يُنطق «س»."],
+      ["Is the noun plural after a number in Hungarian?", "No. Say öt könyv (five books), not öt könyvek.", "هل يُجمع الاسم بعد العدد في المجرية؟", "لا، نقول öt könyv (خمسة كتب) وليس öt könyvek."],
+      ["Where is the stress in Hungarian words?", "Always on the first syllable.", "أين يقع النبر في الكلمات المجرية؟", "على المقطع الأول دائمًا."],
+    ],
+    "official-hungarian-language-exams": [
+      ["Which exams test Hungarian as a foreign language?", "ECL and Origó are two accredited systems. Their levels usually follow the European framework from A1 to C2.", "ما اختبارات اللغة المجرية للأجانب؟", "من الأنظمة المعتمدة ECL و Origó، وتعتمد مستوياتها عادة على الإطار الأوروبي من A1 إلى C2."],
+      ["What does a Hungarian language exam include?", "Usually reading, writing, listening and speaking. Some exams add a mediation or translation part.", "ماذا يشمل اختبار اللغة المجرية؟", "القراءة والكتابة والاستماع والتحدث عادة، وتضيف بعض الاختبارات جزءًا للترجمة أو الوساطة اللغوية."],
+      ["How do I know which Hungarian certificate I need?", "Ask the university, employer or office that wants the certificate, then confirm dates and fees with the exam centre.", "كيف أعرف الشهادة المطلوبة مني؟", "اسأل الجامعة أو جهة العمل التي تطلبها، ثم تأكد من المواعيد والرسوم من مركز الاختبار."],
+    ],
     "hungarian-holidays-traditions": [
       ["How do you say Merry Christmas in Hungarian?", "Boldog karácsonyt! For a greeting that suits everyone, say Kellemes ünnepeket!, which means happy holidays.", "كيف نقول عيد ميلاد مجيد بالمجرية؟", "Boldog karácsonyt! وللتهنئة التي تناسب الجميع نقول Kellemes ünnepeket! أي أعيادًا سعيدة."],
       ["What does BÚÉK mean?", "It is short for Boldog új évet kívánok, a New Year greeting. People often write it in messages.", "ما معنى BÚÉK؟", "اختصار لعبارة Boldog új évet kívánok، وهي تهنئة بالعام الجديد تُكتب كثيرًا في الرسائل."],
@@ -136,6 +231,51 @@ const ROWS = {
     ],
   },
   maktub: {
+    "fusha-quranic-arabic-religious-study": [
+      ["Is Quranic Arabic the same as Modern Standard Arabic?", "No, but they are close. Modern Standard Arabic comes from Classical Arabic, the language of the Quran, and shares most of its grammar and core vocabulary. The style and some of the words differ.", "هل عربية القرآن هي نفسها الفصحى الحديثة؟", "لا، لكنهما متقاربتان. الفصحى الحديثة امتداد للعربية الكلاسيكية، لغة القرآن، وتشترك معها في معظم القواعد والمفردات الأساسية، ويختلف الأسلوب وبعض الكلمات."],
+      ["What should I learn first to read the Quran in Arabic?", "Start with the grammar of Modern Standard Arabic: verbs, sentence structure and case endings. Then add the vocabulary and style of religious texts.", "بماذا أبدأ لقراءة القرآن بالعربية؟", "ابدأ بقواعد الفصحى: الأفعال وتركيب الجملة والإعراب، ثم أضف مفردات النصوص الدينية وأسلوبها."],
+      ["Should I tell my teacher that my goal is religious study?", "Yes, from the first lesson. It changes which vocabulary and texts the teacher puts first.", "هل أخبر معلمي أن هدفي دراسة دينية؟", "نعم، من الدرس الأول، لأن ذلك يغيّر المفردات والنصوص التي يبدأ بها المعلم."],
+    ],
+    "inna-and-her-sisters-arabic": [
+      ["What does inna do in an Arabic sentence?", "It puts the subject in the accusative and leaves the predicate in the nominative: إِنَّ الطالِبَ مُجْتَهِدٌ.", "ماذا تفعل إنّ في الجملة؟", "تنصب المبتدأ ويسمى اسمها، ويبقى الخبر مرفوعًا ويسمى خبرها: إِنَّ الطالِبَ مُجْتَهِدٌ."],
+      ["When do I use إِنَّ and when أَنَّ?", "Use إِنَّ at the start of a sentence and after قالَ. Use أَنَّ in the middle of a sentence after verbs such as سَمِعَ and عَلِمَ.", "متى نستخدم إِنَّ ومتى أَنَّ؟", "إِنَّ في أول الجملة وبعد قالَ، و أَنَّ في وسط الجملة بعد أفعال مثل سَمِعَ و عَلِمَ."],
+      ["What are the sisters of inna?", "أَنَّ (that), لَكِنَّ (but), كَأَنَّ (as if), لَيْتَ (if only) and لَعَلَّ (perhaps).", "ما أخوات إنّ؟", "أَنَّ و لَكِنَّ و كَأَنَّ و لَيْتَ و لَعَلَّ."],
+    ],
+    "traveling-to-egypt-how-much-arabic": [
+      ["Can I visit Egypt without speaking Arabic?", "Yes. Large hotels, airports and tour operators in the main tourist areas usually work in English.", "هل يمكن زيارة مصر دون معرفة العربية؟", "نعم، فالفنادق الكبيرة والمطارات وشركات السياحة في المناطق السياحية تتعامل عادة بالإنجليزية."],
+      ["Which Arabic phrases should I learn before a trip to Egypt?", "Greetings, shukran (thank you), the basic numbers for the market, and a polite way to say you don't understand and ask someone to repeat.", "ما العبارات العربية المفيدة قبل السفر إلى مصر؟", "التحيات، وكلمة شكرًا، والأرقام الأساسية للسوق، وعبارة مهذبة لقول إنك لم تفهم وطلب الإعادة."],
+      ["Do I need to read Arabic for a short trip?", "Not really. Most signs in tourist areas are also in English. Reading is worth learning for a long stay or a move.", "هل أحتاج إلى قراءة العربية في رحلة قصيرة؟", "ليس ضروريًا، فمعظم لافتات المناطق السياحية مكتوبة بالإنجليزية أيضًا. أما الإقامة الطويلة فتستحق تعلّم القراءة."],
+    ],
+    "arabic-calligraphy-styles": [
+      ["What are the main styles of Arabic calligraphy?", "Five are most useful to a learner: Naskh, Ruq'a, Thuluth, Diwani and Kufi.", "ما أشهر أنواع الخط العربي؟", "خمسة أنواع تهم المتعلم: النسخ والرقعة والثلث والديواني والكوفي."],
+      ["Which Arabic script is used in books?", "Naskh. It is clear and rounded, and most printed books, newspapers and screen fonts are based on it.", "ما الخط المستخدم في الكتب العربية؟", "خط النسخ، فهو واضح ومستدير، وعليه تعتمد معظم الكتب والصحف وخطوط الشاشات."],
+      ["What does everyday Arabic handwriting look like?", "In Egypt and the Levant it is usually close to Ruq'a: fast and compact, with two dots often written as one short dash.", "ما خط الكتابة اليومية باليد؟", "قريب من الرقعة غالبًا في مصر وبلاد الشام: خط سريع ومختصر تُكتب فيه النقطتان شرطة قصيرة."],
+    ],
+    "common-beginner-mistakes-learning-arabic": [
+      ["Should I learn Fusha and a dialect at the same time?", "Not without a clear reason. Pick one main goal first, reading and writing or conversation, and add the other when the first feels solid.", "هل أتعلم الفصحى والعامية معًا؟", "ليس دون سبب واضح. اختر هدفًا أساسيًا أولًا، القراءة والكتابة أو المحادثة، ثم أضف الآخر عندما يثبت الأول."],
+      ["Is it a good idea to learn Arabic with Latin letters?", "No. Several Arabic sounds don't exist in English, so Latin letters teach you the wrong sound. Listen to a native speaker and imitate.", "هل تعلّم العربية بالحروف اللاتينية مفيد؟", "لا، فبعض الأصوات العربية لا يوجد لها مقابل في الإنجليزية. استمع إلى متحدث أصلي وقلّده."],
+      ["When should I start speaking Arabic?", "Early, even with mistakes. Learners who try full sentences with a teacher's correction usually become comfortable sooner.", "متى أبدأ التحدث بالعربية؟", "مبكرًا، حتى مع الأخطاء. من يحاول تكوين جمل كاملة مع تصحيح المعلم يرتاح في الكلام أسرع عادة."],
+    ],
+    "starting-arabic-from-zero": [
+      ["How long does it take to learn the Arabic alphabet?", "Most learners who practise steadily for two weeks stop finding the script mysterious. It has 28 letters, and most change shape with their place in the word.", "كم يستغرق تعلّم الحروف العربية؟", "معظم من يتدرب بانتظام أسبوعين يعتاد الكتابة. عدد الحروف 28، ومعظمها يتغير شكله حسب موقعه في الكلمة."],
+      ["What are the hardest Arabic sounds for beginners?", "Sounds made further back in the throat, such as ع and ح and ق. Listening and imitating helps more than reading about them.", "ما أصعب الأصوات العربية على المبتدئين؟", "الأصوات التي تخرج من عمق الحلق مثل ع و ح و ق. والاستماع والتقليد أفيد من القراءة عنها."],
+      ["What is the most common mistake in the first month of Arabic?", "Studying Fusha grammar and spoken conversation together with no clear goal. Choose the goal first.", "ما أكثر خطأ شائع في الشهر الأول؟", "دراسة قواعد الفصحى والمحادثة معًا دون هدف واضح. حدد الهدف أولًا."],
+    ],
+    "arabic-for-english-speakers-challenges": [
+      ["What is hard about Arabic for English speakers?", "Three things last longer than the alphabet: words built from roots and patterns, the gap between Fusha and the dialects, and a different sentence structure.", "ما الصعب في العربية على الناطقين بالإنجليزية؟", "ثلاثة أمور تستمر بعد الحروف: بناء الكلمات من الجذر والوزن، والفرق بين الفصحى واللهجات، واختلاف تركيب الجملة."],
+      ["Is the Arabic alphabet hard to learn?", "It looks hard, but it is a mechanical skill. The 28 letters join in a regular way and become automatic with practice.", "هل الحروف العربية صعبة؟", "تبدو صعبة، لكنها مهارة آلية. تتصل الحروف الـ28 بطريقة منتظمة وتصبح تلقائية مع التدريب."],
+      ["Does Arabic have a verb for is and are?", "Usually not in the present tense. Arabic says \"the house big\" for \"the house is big\".", "هل في العربية فعل يقابل is و are؟", "لا يظهر عادة في المضارع، فنقول «البيت كبير» مباشرة."],
+    ],
+    "one-on-one-tutoring-vs-classroom-arabic": [
+      ["Is it better to learn Arabic one-on-one or in a class?", "For a beginner with a specific goal, one-on-one usually works better, because pronunciation needs direct correction and goals differ a lot.", "هل تعلّم العربية في درس فردي أفضل من الصف؟", "للمبتدئ صاحب الهدف المحدد يكون الدرس الفردي أنسب غالبًا، لأن النطق يحتاج إلى تصحيح مباشر والأهداف تختلف كثيرًا."],
+      ["When is a group Arabic class a good choice?", "For conversation practice once you have a foundation, or if classmates keep you motivated. It also costs less.", "متى يكون الصف الجماعي مناسبًا؟", "للتدرب على المحادثة بعد بناء الأساس، أو إذا كان وجود الزملاء يشجعك. وهو أقل تكلفة أيضًا."],
+      ["Why does Arabic pronunciation need a teacher?", "Sounds such as ع and ح and ق don't exist in English. A teacher hears your attempt and corrects it on the spot.", "لماذا يحتاج النطق العربي إلى معلم؟", "لأن أصواتًا مثل ع و ح و ق غير موجودة في الإنجليزية، والمعلم يسمع محاولتك ويصححها فورًا."],
+    ],
+    "how-much-does-learning-arabic-cost": [
+      ["Why do online Arabic lesson prices vary so much?", "Mainly because of three things: private or group lessons, the teacher's background, and the commission a marketplace platform adds.", "لماذا تختلف أسعار دروس العربية كثيرًا؟", "لثلاثة أسباب أساسية: هل الدرس فردي أم جماعي، وخبرة المعلم، والعمولة التي تضيفها منصات الدروس."],
+      ["Is a private Arabic lesson worth the higher price?", "It depends on your goal. It costs more per hour, but the whole hour is spent on what you need.", "هل يستحق الدرس الفردي سعره الأعلى؟", "حسب هدفك. سعر الساعة أعلى، لكن الساعة كلها مخصصة لما تحتاجه."],
+      ["What should I ask for before paying for Arabic lessons?", "A short free first call that checks your level and goal before anyone sells you a package.", "ماذا أطلب قبل دفع ثمن دروس العربية؟", "مكالمة أولى قصيرة ومجانية تحدد مستواك وهدفك قبل عرض أي باقة."],
+    ],
     "arabic-greetings-and-etiquette": [
       ["What is the most common Arabic greeting?", "As-salamu alaykum (السلام عليكم), and the reply is wa alaykum as-salam. People use it every day, not only in religious settings.", "ما أشهر تحية في العربية؟", "«السلام عليكم»، والرد «وعليكم السلام». يستخدمها الناس كل يوم وليس في المواقف الدينية فقط."],
       ["Can I just say marhaba?", "Yes. Marhaba (مرحبا) means hello, and it is understood everywhere, so it is a safe choice when you are not sure.", "هل يكفي أن أقول «مرحبا»؟", "نعم، فهي مفهومة في كل مكان، ولذلك هي اختيار آمن عندما لا تكون متأكدًا."],

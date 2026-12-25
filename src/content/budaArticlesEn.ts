@@ -497,7 +497,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Pronunciation mistakes",
     "paragraphs": [
-     "The first mistake is reading s as s, as in English. In Hungarian s is sh and sz is s: sajt (cheese) is pronounced \"shite\". The fix: write on a big card that s is sh and sz is s, and keep it in front of you for a whole week.",
+     "The first mistake is reading s as s, as in English. In Hungarian s is sh and sz is s: sajt (cheese) is pronounced roughly \"shoyt\". The fix: write on a big card that s is sh and sz is s, and keep it in front of you for a whole week.",
      "The second mistake is pronouncing ö and ü like a plain o or u, so öt (five) comes out close to ot. The fix: say \"e\" and then round your lips without moving your tongue. The third is shortening long vowels, which loses the difference between kor and kór. The fourth is stressing the end of the word, while Hungarian stress is always on the first syllable: MA-gyar-or-szág."
     ]
    },
