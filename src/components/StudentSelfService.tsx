@@ -213,7 +213,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
   const methodLabel = (m: string) => (isAr ? PAYMENT_METHOD_AR[m] ?? m : isId ? PAYMENT_METHOD_ID[m] ?? m : m);
   const currencyLabel = (c: string | null | undefined) => (c ? (isAr ? CURRENCY_AR[c] ?? c : isId ? CURRENCY_ID[c] ?? c : c) : "");
 

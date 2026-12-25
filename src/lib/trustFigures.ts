@@ -91,7 +91,7 @@ const AR: typeof EN = {
 };
 
 /** Bilingual trust copy, built from the constants above. */
-export const trustCopy = (language: string): typeof EN => (language === "ar" ? AR : language === "de" || language === "zh" ? (deDeep(EN) as typeof EN) : EN);
+export const trustCopy = (language: string): typeof EN => (language === "ar" ? AR : (deDeep(EN) as typeof EN));
 
 /**
  * Claims the site cannot back with data, and what each becomes. Used on copy

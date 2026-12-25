@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { RETIRED_SLUGS } from "../scripts/lib/retired-arabic-slugs.mjs";
 import { ARABIC_TWIN_PATHS, COURSE_PAGE_PATHS } from "../scripts/lib/arabic-page-meta.mjs";
+import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localAlternatesOf, localTwinOf } from "../scripts/lib/language-page-meta.mjs";
 import { LANG_ARTICLE_PATHS } from "../scripts/lib/lang-articles.mjs";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -136,6 +137,16 @@ for (const path of ARABIC_TWIN_PATHS) {
   STATIC_PAGES.splice(i + 1, 0, { ...STATIC_PAGES[i], loc: `/ar${path}`, alternates });
 }
 
+// German, Bahasa and Chinese pages (26 Dec 2026): right after the English page.
+// Their hreflang lines are added in buildSitemap, on every page of the cluster.
+for (const lang of PAGE_LANGUAGES) {
+  for (const { path } of LANGUAGE_PAGE_META[lang]) {
+    const i = STATIC_PAGES.findIndex((p) => p.loc === path);
+    if (i === -1) throw new Error(`language-page-meta.mjs names ${path}, which is not in STATIC_PAGES`);
+    STATIC_PAGES.splice(i + 1, 0, { ...STATIC_PAGES[i], loc: localTwinOf(path, lang) });
+  }
+}
+
 const xmlEscape = (s) =>
   String(s)
     .replace(/&/g, "&amp;")
@@ -210,10 +221,14 @@ export function buildSitemap(posts, today) {
   const demoted = new Set(duplicateArabic);
 
   const staticTags = STATIC_PAGES.map((p) => {
+    const local = (p.alternates ? localAlternatesOf(p.alternates.en) : [])
+      .map(([hreflang, path]) => `
+    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${BASE}${path}" />`)
+      .join("");
     const alts = p.alternates
       ? `
     <xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(`${BASE}${p.alternates.en}`)}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${xmlEscape(`${BASE}${p.alternates.ar}`)}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="${xmlEscape(`${BASE}${p.alternates.ar}`)}" />${local}
     <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(`${BASE}${p.alternates.en}`)}" />`
       : "";
     return `  <url>

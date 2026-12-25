@@ -82,7 +82,7 @@ const CoursesPage = () => {
     return () => { document.getElementById("courses-schema")?.remove(); };
   }, [isAr]);
 
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? de(en)) : de(en));
 
   // World mode + brand guard (27 Sep 2026): the week is told as three stops
   // in the Klovers world, in neutral MSA, with Klovers icons instead of

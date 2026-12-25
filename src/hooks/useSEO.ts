@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { arabicMetaFor, arabicTwinOf, englishTwinOf } from "@/lib/arabicRoutes";
+import { englishOfLocal, localMetaFor } from "@/lib/languageRoutes";
+import { localAlternatesOf } from "../../scripts/lib/language-page-meta.mjs";
 
 interface SEOProps {
   title: string;
@@ -81,6 +83,17 @@ export const useSEO = ({
   if (!alternates && enTwin) alternates = { en: `${BASE_URL}${enTwin}`, ar: `${BASE_URL}${path}` };
   if (!alternates && arTwin) alternates = { en: `${BASE_URL}${path}`, ar: `${BASE_URL}${arTwin}` };
 
+  // German, Bahasa and Chinese URLs (26 Dec 2026): the same title, description
+  // and canonical as the prerendered page, and every member of the cluster.
+  const localMeta = localMetaFor(path);
+  const enPath = englishOfLocal(path) ?? englishTwinOf(path) ?? path;
+  if (localMeta) {
+    title = localMeta.title;
+    description = localMeta.description;
+    canonical = `${BASE_URL}${path}`;
+    alternates = { en: `${BASE_URL}${enPath}`, ar: `${BASE_URL}${arabicTwinOf(enPath)}` };
+  }
+
   const altEn = alternates?.en;
   const altAr = alternates?.ar;
 
@@ -148,6 +161,7 @@ export const useSEO = ({
       document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
       createHreflang("en", altEn);
       createHreflang("ar", altAr);
+      for (const [lang, twin] of localAlternatesOf(enPath)) createHreflang(lang, `${BASE_URL}${twin}`);
       createHreflang("x-default", altEn);
     } else if (hreflangAr) {
       createHreflang("en", canonicalHref);
@@ -161,5 +175,5 @@ export const useSEO = ({
       setMeta('meta[name="description"]', "content", DEFAULT_DESC);
       hreflangEls.forEach(el => el.remove());
     };
-  }, [title, description, canonical, ogImage, type, hreflangAr, altEn, altAr, path]);
+  }, [title, description, canonical, ogImage, type, hreflangAr, altEn, altAr, enPath, path]);
 };

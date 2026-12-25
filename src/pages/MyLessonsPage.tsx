@@ -188,7 +188,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const { language, toggleLanguage } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
   const c = isAr ? COPY.ar : isId ? COPY.id : de(COPY.en);
 
   const [loading, setLoading] = useState(true);

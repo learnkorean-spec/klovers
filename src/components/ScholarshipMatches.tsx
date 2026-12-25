@@ -82,7 +82,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId ? (id ?? de(en)) : de(en));
   const [degree, setDegree] = useState<DegreeIntent | null>(readStoredDegree);
 
   const rows = useMemo(

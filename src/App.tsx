@@ -305,6 +305,37 @@ const App = () => (
                 {/* The journey hub and its five stations (6 Oct 2026). */}
                 <Route path="/ar/journey" element={<JourneyHubPage />} />
                 <Route path="/ar/journey/:eraId" element={<EraPage />} />
+                {/* German, Bahasa and Chinese URLs (26 Dec 2026), same pages; see src/lib/languageRoutes.ts. */}
+                <Route path="/de" element={<Index />} />
+                <Route path="/de/courses" element={<CoursesPage />} />
+                <Route path="/de/pricing" element={<PricingPage />} />
+                <Route path="/de/free-trial" element={<FreeTrialPage />} />
+                <Route path="/de/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/de/placement-test" element={<KoreanPlacementPage />} />
+                <Route path="/de/about" element={<AboutPage />} />
+                <Route path="/de/contact" element={<ContactPage />} />
+                <Route path="/de/topik-exam-preparation" element={<TopikExamPage />} />
+                <Route path="/de/blog" element={<BlogPage />} />
+                <Route path="/id" element={<Index />} />
+                <Route path="/id/courses" element={<CoursesPage />} />
+                <Route path="/id/pricing" element={<PricingPage />} />
+                <Route path="/id/free-trial" element={<FreeTrialPage />} />
+                <Route path="/id/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/id/placement-test" element={<KoreanPlacementPage />} />
+                <Route path="/id/about" element={<AboutPage />} />
+                <Route path="/id/contact" element={<ContactPage />} />
+                <Route path="/id/topik-exam-preparation" element={<TopikExamPage />} />
+                <Route path="/id/blog" element={<BlogPage />} />
+                <Route path="/zh" element={<Index />} />
+                <Route path="/zh/courses" element={<CoursesPage />} />
+                <Route path="/zh/pricing" element={<PricingPage />} />
+                <Route path="/zh/free-trial" element={<FreeTrialPage />} />
+                <Route path="/zh/enroll-now" element={<EnrollNowPage />} />
+                <Route path="/zh/placement-test" element={<KoreanPlacementPage />} />
+                <Route path="/zh/about" element={<AboutPage />} />
+                <Route path="/zh/contact" element={<ContactPage />} />
+                <Route path="/zh/topik-exam-preparation" element={<TopikExamPage />} />
+                <Route path="/zh/blog" element={<BlogPage />} />
                 {/* Printed in the books as a QR — never change this path. */}
                 <Route path="/c/:code" element={<ConversationPage />} />
                 <Route path="/courses" element={<CoursesPage />} />

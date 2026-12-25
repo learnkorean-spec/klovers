@@ -49,7 +49,7 @@ const useTr = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  return { isAr, isId, tr: (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en)) };
+  return { isAr, isId, tr: (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en)) };
 };
 
 interface EligibleEnrollment {
