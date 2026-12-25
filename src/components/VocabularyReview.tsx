@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { cloudVoiceFits, playCloudKorean } from "@/lib/cloudVoice";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +29,7 @@ export function VocabularyReview({
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
 
   // The session's deck: the cards as they were when it started. The parent's
   // list is re-fetched after every answer and shrinks (an answered card is no
@@ -104,7 +105,7 @@ export function VocabularyReview({
       <div className="text-center py-12">
         <h3 className="text-2xl font-bold mb-2">{tr("Review complete!", "اكتملت المراجعة!", "Ulasan selesai!")}</h3>
         <p className="text-muted-foreground mb-6">
-          {isAr ? `تمت مراجعة ${deck.length} من المفردات اليوم.` : isId ? `Kamu sudah meninjau ${deck.length} kosakata hari ini.` : `You reviewed ${deck.length} vocabulary items today.`}
+          {isAr ? `تمت مراجعة ${deck.length} من المفردات اليوم.` : isId ? `Kamu sudah meninjau ${deck.length} kosakata hari ini.` : deT`You reviewed ${deck.length} vocabulary items today.`}
         </p>
         <Button
           onClick={() => {
@@ -132,7 +133,7 @@ export function VocabularyReview({
       <div className="space-y-2">
         <div className="flex justify-between text-sm">
           <span className="font-medium">
-            {isAr ? `البطاقة ${currentIndex + 1} من ${deck.length}` : isId ? `Kartu ${currentIndex + 1} dari ${deck.length}` : `Card ${currentIndex + 1} of ${deck.length}`}
+            {isAr ? `البطاقة ${currentIndex + 1} من ${deck.length}` : isId ? `Kartu ${currentIndex + 1} dari ${deck.length}` : deT`Card ${currentIndex + 1} of ${deck.length}`}
           </span>
           <span className="text-muted-foreground">
             {Math.round(progress)}%
@@ -186,7 +187,7 @@ export function VocabularyReview({
                 ? `النقر لقلب البطاقة · رُوجعت ${currentCard.review_count} مرة`
                 : isId
                   ? `Ketuk untuk membalik · Diulang ${currentCard.review_count} kali`
-                  : `Click to flip • Reviewed ${currentCard.review_count} times`}
+                  : deT`Click to flip • Reviewed ${currentCard.review_count} times`}
             </p>
           </CardContent>
         </Card>
@@ -207,7 +208,7 @@ export function VocabularyReview({
               className="text-xs"
               title={isAr ? r.titleAr : isId ? r.titleId : r.title}
             >
-              {isAr ? r.ar : isId ? r.id : r.en}
+              {isAr ? r.ar : isId ? r.id : de(r.en)}
             </Button>
           ))}
         </div>

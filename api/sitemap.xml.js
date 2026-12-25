@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { RETIRED_SLUGS } from "../scripts/lib/retired-arabic-slugs.mjs";
-import { ARABIC_TWIN_PATHS } from "../scripts/lib/arabic-page-meta.mjs";
+import { ARABIC_TWIN_PATHS, COURSE_PAGE_PATHS } from "../scripts/lib/arabic-page-meta.mjs";
 import { LANG_ARTICLE_PATHS } from "../scripts/lib/lang-articles.mjs";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -104,6 +104,13 @@ const STATIC_PAGES = [
       alternates: { en: path, ar: `/ar${path}` },
     }));
   }),
+  // Level pages, level tests and practice of the sister courses (24 Dec 2026).
+  ...COURSE_PAGE_PATHS.flatMap((path) => [path, `/ar${path}`].map((loc) => ({
+    loc,
+    priority: "0.6",
+    changefreq: "monthly",
+    alternates: { en: path, ar: `/ar${path}` },
+  }))),
   ...LANG_ARTICLE_PATHS.flatMap((path) => {
     const page = {
       priority: path.endsWith("/articles") ? "0.6" : "0.5",

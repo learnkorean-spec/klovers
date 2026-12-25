@@ -104,15 +104,25 @@ const TopikExamPage = lazy(() => import("./pages/TopikExamPage"));
 const KDramaLearningPage = lazy(() => import("./pages/KDramaLearningPage"));
 const LearnHungarianPage = lazy(() => import("./pages/LearnHungarianPage"));
 const HungarianLevelsPage = lazy(() => import("./pages/HungarianLevelsPage"));
+const CourseLevelsPage = lazy(() => import("./pages/CourseLevelsPage"));
+const CoursePlacementPage = lazy(() => import("./pages/CoursePlacementPage"));
+const CoursePracticePage = lazy(() => import("./pages/CoursePracticePage"));
+const TrialAnswerPage = lazy(() => import("./pages/TrialAnswerPage"));
 const LearnArabicPage = lazy(() => import("./pages/LearnArabicPage"));
 const LearnEnglishPage = lazy(() => import("./pages/LearnEnglishPage"));
 // Article libraries for Voca (English) and Buda (Hungarian), 18 Nov 2026.
-const VocaArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.VocaArticlesIndexPage })));
-const VocaArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.VocaArticlePage })));
-const BudaArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.BudaArticlesIndexPage })));
-const BudaArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.BudaArticlePage })));
-const MaktubArticlesIndexPage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.MaktubArticlesIndexPage })));
-const MaktubArticlePage = lazy(() => import("./pages/LangArticlesPages").then(m => ({ default: m.MaktubArticlePage })));
+const VocaArticlesIndexPage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlesIndexPage })));
+const VocaArticlesIndexPageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlesIndexPageAr })));
+const VocaArticlePage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlePage })));
+const VocaArticlePageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlePageAr })));
+const BudaArticlesIndexPage = lazy(() => import("./pages/lang-articles/BudaArticles").then(m => ({ default: m.BudaArticlesIndexPage })));
+const BudaArticlesIndexPageAr = lazy(() => import("./pages/lang-articles/BudaArticlesAr").then(m => ({ default: m.BudaArticlesIndexPageAr })));
+const BudaArticlePage = lazy(() => import("./pages/lang-articles/BudaArticles").then(m => ({ default: m.BudaArticlePage })));
+const BudaArticlePageAr = lazy(() => import("./pages/lang-articles/BudaArticlesAr").then(m => ({ default: m.BudaArticlePageAr })));
+const MaktubArticlesIndexPage = lazy(() => import("./pages/lang-articles/MaktubArticles").then(m => ({ default: m.MaktubArticlesIndexPage })));
+const MaktubArticlesIndexPageAr = lazy(() => import("./pages/lang-articles/MaktubArticlesAr").then(m => ({ default: m.MaktubArticlesIndexPageAr })));
+const MaktubArticlePage = lazy(() => import("./pages/lang-articles/MaktubArticles").then(m => ({ default: m.MaktubArticlePage })));
+const MaktubArticlePageAr = lazy(() => import("./pages/lang-articles/MaktubArticlesAr").then(m => ({ default: m.MaktubArticlePageAr })));
 // The scholarships page carries a real Arabic twin (/ar/scholarships), listed in
 // scripts/lib/arabic-page-meta.mjs and scripts/lib/arabic-pages.mjs.
 const ScholarshipsPage = lazy(() => import("./pages/ScholarshipsPage"));
@@ -260,16 +270,23 @@ const App = () => (
                 <Route path="/ar/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/ar/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/ar/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/ar/learn-english/levels" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/ar/learn-english/levels/:level" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/ar/learn-arabic/levels" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/ar/learn-arabic/levels/:level" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/ar/placement-test/:course" element={<CoursePlacementPage />} />
+                <Route path="/ar/practice/:course" element={<CoursePracticePage />} />
+                <Route path="/ar/trial-answer/:token" element={<TrialAnswerPage />} />
                 <Route path="/ar/learn-hungarian/levels" element={<HungarianLevelsPage />} />
                 <Route path="/ar/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/ar/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/ar/learn-english" element={<LearnEnglishPage />} />
-                <Route path="/ar/learn-english/articles" element={<VocaArticlesIndexPage />} />
-                <Route path="/ar/learn-english/articles/:slug" element={<VocaArticlePage />} />
-                <Route path="/ar/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />
-                <Route path="/ar/learn-hungarian/articles/:slug" element={<BudaArticlePage />} />
-                <Route path="/ar/learn-arabic/articles" element={<MaktubArticlesIndexPage />} />
-                <Route path="/ar/learn-arabic/articles/:slug" element={<MaktubArticlePage />} />
+                <Route path="/ar/learn-english/articles" element={<VocaArticlesIndexPageAr />} />
+                <Route path="/ar/learn-english/articles/:slug" element={<VocaArticlePageAr />} />
+                <Route path="/ar/learn-hungarian/articles" element={<BudaArticlesIndexPageAr />} />
+                <Route path="/ar/learn-hungarian/articles/:slug" element={<BudaArticlePageAr />} />
+                <Route path="/ar/learn-arabic/articles" element={<MaktubArticlesIndexPageAr />} />
+                <Route path="/ar/learn-arabic/articles/:slug" element={<MaktubArticlePageAr />} />
                 {/* Klovers Supply index (6 Oct 2026). Category pages stay English-URL only. */}
                 <Route path="/ar/shop" element={<ShopPage />} />
                 <Route path="/ar/hangul-starter" element={<HangulStarterPage />} />
@@ -354,6 +371,13 @@ const App = () => (
                 <Route path="/topik-exam-preparation" element={<TopikExamPage />} />
                 <Route path="/learn-korean-kdramas" element={<KDramaLearningPage />} />
                 <Route path="/learn-hungarian" element={<LearnHungarianPage />} />
+                <Route path="/learn-english/levels" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/learn-english/levels/:level" element={<CourseLevelsPage key="english" course="english" />} />
+                <Route path="/learn-arabic/levels" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/learn-arabic/levels/:level" element={<CourseLevelsPage key="arabic" course="arabic" />} />
+                <Route path="/placement-test/:course" element={<CoursePlacementPage />} />
+                <Route path="/practice/:course" element={<CoursePracticePage />} />
+                <Route path="/trial-answer/:token" element={<TrialAnswerPage />} />
                 <Route path="/learn-hungarian/levels" element={<HungarianLevelsPage />} />
                 <Route path="/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/learn-arabic" element={<LearnArabicPage />} />

@@ -1,3 +1,5 @@
+import { de } from "@/i18n/deRuntime";
+
 /** Arabic names for the countries the site lists, so Arabic pages stay in one language. */
 export const COUNTRY_AR: Record<string, string> = {
   Algeria: "الجزائر", Argentina: "الأرجنتين", Australia: "أستراليا", Bahrain: "البحرين", Brazil: "البرازيل",
@@ -9,4 +11,4 @@ export const COUNTRY_AR: Record<string, string> = {
   "United Kingdom": "المملكة المتحدة", "United States": "الولايات المتحدة", Vietnam: "فيتنام", Yemen: "اليمن",
 };
 
-export const countryLabel = (country: string, isAr: boolean): string => (isAr ? COUNTRY_AR[country] ?? country : country);
+export const countryLabel = (country: string, isAr: boolean): string => (isAr ? COUNTRY_AR[country] ?? country : de(country));

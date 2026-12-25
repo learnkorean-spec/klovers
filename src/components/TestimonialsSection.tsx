@@ -352,8 +352,8 @@ const TestimonialsSection = () => {
         >
           {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
           {paused
-            ? isAr ? "تشغيل حركة المراجعات" : isId ? "Lanjutkan gerakan ulasan" : "Resume review motion"
-            : isAr ? "إيقاف حركة المراجعات" : isId ? "Jeda gerakan ulasan" : "Pause review motion"}
+            ? isAr ? "تشغيل حركة المراجعات" : isId ? "Lanjutkan gerakan ulasan" : de("Resume review motion")
+            : isAr ? "إيقاف حركة المراجعات" : isId ? "Jeda gerakan ulasan" : de("Pause review motion")}
         </button>
       </div>
 

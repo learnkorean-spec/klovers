@@ -16,6 +16,7 @@ type Slot = {
 type Seat = {
   id: string; slot_id: string; name: string; contact: string; country: string | null; status: string;
   chat_id: number | null; price_label: string | null; pay_due_at: string | null; created_at: string;
+  renewals?: number; renewal_asked_at?: string | null;
 };
 
 export type SwapHint = {
@@ -188,7 +189,7 @@ export default function HungarianGroups() {
                   const markOf = (d: string) => marks.find((m) => m.seat_id === q.id && m.class_date === d)?.status;
                   const took = dates.filter((d) => markOf(d) === "present").length;
                   const waiting = dates.filter((d) => !markOf(d)).length;
-                  const total = packageClasses(q.price_label);
+                  const total = packageClasses(q.price_label) * (1 + (q.renewals ?? 0));
                   const paidUp = q.status === "paid" || q.status === "active";
                   return (
                   <li key={q.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -200,7 +201,7 @@ export default function HungarianGroups() {
                       {slot.status === "live" && (
                         <p className={`text-xs ${paidUp && total - took <= 0 ? "font-semibold text-destructive" : ""}`}>
                           {paidUp
-                            ? `Paid ${q.price_label ?? ""} = ${total} classes · took ${took} · ${Math.max(0, total - took)} paid classes left`
+                            ? `Paid ${q.price_label ?? ""}${q.renewals ? ` × ${q.renewals + 1}` : ""} = ${total} classes · took ${took} · ${Math.max(0, total - took)} paid classes left`
                             : `Not paid yet · took ${took}`}
                           {waiting > 0 && <span className="font-semibold"> · {waiting} to confirm</span>}
                         </p>
@@ -221,6 +222,9 @@ export default function HungarianGroups() {
                       <Badge variant="outline">{STATUS_LABEL[q.status] ?? q.status}</Badge>
                       {(q.status === "reserved" || q.status === "payment_due") && (
                         <Button size="sm" disabled={busy} onClick={() => call("admin_hu_confirm_payment", { _seat: q.id }, `${q.name}: payment confirmed`)}>Payment received</Button>
+                      )}
+                      {q.status === "active" && (q.renewal_asked_at || took >= total) && (
+                        <Button size="sm" disabled={busy} onClick={() => { if (confirm(`${q.name} paid for one more package?`)) void call("admin_hu_renewal_paid", { _seat: q.id }, `${q.name}: one more package added`); }}>Renewal received</Button>
                       )}
                       <Button size="sm" variant="ghost" disabled={busy} onClick={() => call("admin_hu_release_seat", { _seat: q.id }, `${q.name}: seat released`)}>Release</Button>
                     </div>

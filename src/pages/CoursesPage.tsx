@@ -26,7 +26,7 @@ const CoursesPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "دورات اللغة الكورية" : isId ? "Kursus Bahasa Korea" : de("Korean Courses"),
+    title: isAr ? "دورات اللغة الكورية" : isId ? "Kursus Bahasa Korea" : de("Korean Courses Online: Hangul to Level 6"),
     description: isAr
       ? "دورات كلوفرز الكورية: الحروف الكورية (الهانغول) في أربع حصص، ثم المستويات من ١ إلى ٦ تمهيدًا لاختبار TOPIK من ١ إلى ٦. حصص مباشرة مع المعلمة بالعربية أو الإنجليزية."
       : isId

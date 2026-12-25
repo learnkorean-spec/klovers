@@ -46,7 +46,7 @@ export const ARABIC_PAGE_META = [
   // Seven more twins (15 Oct 2026). Each title and description is the page's
   // own Arabic useSEO, so the static head and the live page agree.
   { path: "/enroll-now", title: "التسجيل في حصص الكورية", description: "التسجيل في كلوفرز: اختيار نوع الحصة والجدول، ثم بدء التحدث بالكورية بثقة في حصص مباشرة عبر الإنترنت مع معلمة حقيقية." },
-  { path: "/games", title: "ألعاب تعلّم الكورية", description: "تدريب على الكورية بألعاب تفاعلية في كلوفرز: الذاكرة، والهانغول، وترتيب الكلمات، وغيرها." },
+  { path: "/games", title: "ألعاب تعلّم الكورية", description: "ثلاثون لعبة تفاعلية للتدريب على الكورية: الهانغول والمفردات والأرقام وترتيب الكلمات وتصريف الأفعال. عشر ألعاب مفتوحة دون تسجيل." },
   { path: "/affiliate", title: "برنامج الشركاء: عمولة ٢٠٪", description: "الانضمام إلى برنامج شركاء كلوفرز: رابط إحالة خاص وعمولة ٢٠٪ من أول دفعة لكل طالب جديد في دورات اللغة الكورية." },
   { path: "/interview-training", title: "التدريب على مقابلة العمل بالكورية", description: "تدريب على أسئلة مقابلات العمل بالكورية: أسئلة وأجوبة مخصّصة بالذكاء الاصطناعي، مع سؤالين مجانيين وإمكانية فتح أسئلة إضافية." },
   { path: "/welcome-back", title: "أهلًا بالعودة: عرض الطلاب العائدين", description: "خصم ٢٠٪ للطلاب العائدين إلى كلوفرز، وخصم إضافي عند مشاركة الصفحة مع الأصدقاء. اختبار المستوى اختياري." },
@@ -72,5 +72,15 @@ export const LANG_ARTICLE_PATH_RE = /^\/(learn-english|learn-hungarian|learn-ara
 /** The Hungarian level pages (14 Dec 2026), paired like the articles. */
 export const HU_LEVEL_PATH_RE = /^\/learn-hungarian\/levels(\/(a1|a2|b1|b2|c1|c2))?$/;
 
+/**
+ * The level pages, level tests and practice of the sister courses (24 Dec 2026).
+ * The list is what the prerender and the sitemap publish.
+ */
+export const COURSE_PAGE_PATHS = [
+  "/learn-english/levels", ...["a1", "a2", "b1", "b1-plus", "b2"].map((l) => `/learn-english/levels/${l}`),
+  "/learn-arabic/levels", ...["fusha", "egyptian"].flatMap((t) => ["a1", "a2", "b1", "b2"].map((l) => `/learn-arabic/levels/${t}-${l}`)),
+  ...["english", "arabic", "hungarian"].flatMap((c) => [`/placement-test/${c}`, `/practice/${c}`]),
+];
+
 export const arabicTwinOf = (path) =>
-  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) || HU_LEVEL_PATH_RE.test(path) ? "/ar" + path : null;
+  ARABIC_TWIN_PATHS.includes(path) || LANG_ARTICLE_PATH_RE.test(path) || HU_LEVEL_PATH_RE.test(path) || COURSE_PAGE_PATHS.includes(path) ? "/ar" + path : null;

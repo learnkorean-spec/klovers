@@ -48,4 +48,13 @@ describe("personal trial letters", () => {
     expect(buildLetter("followup", booking, slot).html).toContain("/ar/enroll/hungarian");
     expect(whenLabel({ ...slot, audience: "americas" }, false)).toMatch(/10:00 New York time/);
   });
+
+  it("asks who is coming only when the question is switched on, and not after a yes", () => {
+    const b = { ...booking, answer_token: "tok" };
+    for (const kind of ["confirmation", "reminder"] as const) {
+      expect(buildLetter(kind, b, slot).html).not.toContain("trial-answer");
+      expect(buildLetter(kind, b, slot, undefined, true).html).toContain("/ar/trial-answer/tok");
+      expect(buildLetter(kind, { ...b, answer: "yes" }, slot, undefined, true).html).not.toContain("trial-answer");
+    }
+  });
 });

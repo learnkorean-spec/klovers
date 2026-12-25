@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link, useLocation } from "react-router-dom";
 import { WORLD_COPY } from "@/game/config/copy";
 
@@ -26,7 +27,9 @@ interface WorldEntryCardProps {
  * and plinth the 3D lobby is built on.
  */
 export default function WorldEntryCard({ isAr, isId = false, compact = false }: WorldEntryCardProps) {
-  const copy = WORLD_COPY[isAr ? "ar" : "en"];
+  const source = WORLD_COPY[isAr ? "ar" : "en"];
+  // Only this card's four lines are read; the 3D game itself stays in English.
+  const copy = isAr ? source : { ...source, entryEyebrow: de(source.entryEyebrow), entryTitle: de(source.entryTitle), entryLine: de(source.entryLine), entryCta: de(source.entryCta), entryNote: de(source.entryNote) };
   const { pathname } = useLocation();
 
   return (
@@ -34,7 +37,7 @@ export default function WorldEntryCard({ isAr, isId = false, compact = false }: 
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-border bg-charcoal text-ivory md:grid-cols-[1.1fr_1fr]">
         <img
           src="/assets/story/egg-teaser.webp"
-          alt={isAr ? "الصديقان أمام بيضة البرسيم في ساحة الهانوك" : isId ? "Kedua teman di dekat telur semanggi di halaman hanok" : "The two friends beside the clover egg in the hanok courtyard"}
+          alt={isAr ? "الصديقان أمام بيضة البرسيم في ساحة الهانوك" : isId ? "Kedua teman di dekat telur semanggi di halaman hanok" : de("The two friends beside the clover egg in the hanok courtyard")}
           width={1600}
           height={900}
           loading="lazy"

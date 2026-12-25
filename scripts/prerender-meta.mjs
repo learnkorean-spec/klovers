@@ -28,7 +28,10 @@ import { transform } from "esbuild";
 import { createClient } from "@supabase/supabase-js";
 import { baseOf, buildRelatedMap, RELATED_MIN } from "./lib/related-posts.mjs";
 import { RETIRED_SLUGS } from "./lib/retired-arabic-slugs.mjs";
+import { blogAuthorLd } from "./lib/blog-author.mjs";
+import { PAGE_FAQS, PAGE_FAQ_HEADING, pageFaq, levelFaq } from "./lib/page-faqs.mjs";
 import { buildFaqJsonLd } from "./lib/faq-parser.mjs";
+import { withTopikWords } from "./lib/topik-words.mjs";
 import { PRELOAD_PATTERN, preloadTagFor } from "./lib/lcp-preload.mjs";
 import { markdownToHtml } from "./lib/markdown-to-html.mjs";
 import { MARKER_START, MARKER_END } from "./lib/related-links.mjs";
@@ -60,6 +63,7 @@ import {
   BLOG_INDEX_ARTICLES_MARKER,
   arabicTwinOf,
 } from "./lib/arabic-pages.mjs";
+import { COURSE_PAGE_PATHS } from "./lib/arabic-page-meta.mjs";
 import {
   HTML_TAG_PATTERN,
   languageOf,
@@ -103,26 +107,6 @@ const HUNGARIAN_LESSON_OFFERS = PERSONAL_LESSON_OFFERS.map((o) =>
   o.name === "Egypt & nearby" ? { ...o, price: "15.00" } : o,
 );
 
-/**
- * Blog author as JSON-LD (GEO-09, 27 Sep 2026). Posts Reham wrote carry a real
- * Person, so answer engines can tie the article to a named teacher. Every other
- * post is the one Klovers Organization with one spelling, "Klovers" (Arabic
- * "كلوفرز" as alternateName) - not "Klovers Team" / "فريق كلوفرز" / other
- * variants typed as six different organizations.
- */
-const REHAM = "Reham Elshrkawy";
-function blogAuthorLd(name) {
-  if (name === REHAM) {
-    return {
-      "@type": "Person",
-      name: REHAM,
-      url: `${BASE_URL}/about`,
-      jobTitle: "Korean language teacher, founder of Klovers",
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Faculty of Al-Alsun, Ain Shams University" },
-    };
-  }
-  return { "@type": "Organization", name: SITE_NAME, alternateName: "كلوفرز", url: BASE_URL };
-}
 const DEFAULT_IMAGE = `${BASE_URL}/klovers-logo.jpg`;
 
 /**
@@ -825,7 +809,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/courses",
-    title: "Korean Courses",
+    title: "Korean Courses Online: Hangul to Level 6",
     description:
       "Klovers Korean courses: Hangul in four classes, then Levels 1 to 6. Live classes with a teacher, once a week.",
     body: COURSES_BODY_HTML,
@@ -1111,7 +1095,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/before-korea",
-    title: "Before Korea",
+    title: "Before Korea: Dangun, Gojoseon and Three Kingdoms",
     description:
       "The legend of Dangun, the first kingdom of Gojoseon, four centuries of Chinese rule in the north, and the Three Kingdoms: where Korea's story begins.",
     // A drawn illustration, not a photo (docs note: dangun-myth.jpg is
@@ -1125,7 +1109,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/ancient-korea",
-    title: "Ancient Korea",
+    title: "Ancient Korea: Silla, the Kingdom of Gold",
     description:
       "Silla, the kingdom of gold crowns, star-watching towers and Buddhist temples that lasted almost a thousand years, from 57 BCE to 935 CE.",
     image: "/assets/blog/buddhist-temple.jpg",
@@ -1136,7 +1120,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/joseon",
-    title: "The Joseon Era",
+    title: "The Joseon Era: Kings, Scholars and Hangul",
     description:
       "The Joseon dynasty, 1392 to 1897: kings, Confucian scholars, the yangban class, and King Sejong's invention of Hangul.",
     image: "/assets/blog/joseon-dynasty.jpg",
@@ -1147,7 +1131,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/traditional-life",
-    title: "Traditional Life",
+    title: "Traditional Korean Life: Inside the Hanok House",
     description:
       "Inside the hanok, the traditional Korean house: mountain-and-river placement, ondol floor heating, the cool maru hall, and clay tile roofs.",
     image: "/assets/blog/korean-hanok.jpg",
@@ -1158,7 +1142,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/modern-korea",
-    title: "Modern Korea",
+    title: "Modern Korea: Hallyu, the Korean Wave",
     description:
       "Hallyu, the Korean wave: from the 1990s to Winter Sonata, Gangnam Style, Parasite and Squid Game, and why so many people now learn Korean.",
     image: "/assets/story/world-culture-street.webp",
@@ -1253,7 +1237,7 @@ const postToRoute = (p) => ({
     author: p.author || SITE_NAME,
     publishedAt: p.published_at || null,
     updatedAt: p.updated_at || p.published_at || null,
-    content: p.content || "",
+    content: withTopikWords(p.slug, p.content || ""),
   },
 });
 
@@ -1400,7 +1384,8 @@ for (const page of ARABIC_PAGES) {
     alternates: { en: page.path, ar: `/ar${page.path}` },
     ...(page.path === "/faq" ? { faq: ARABIC_FAQ } : page.faq ? { faq: page.faq } : {}),
     ...(en.breadcrumb ? { breadcrumb: [{ name: "الرئيسية", item: `${BASE_URL}/ar` }] } : {}),
-    ...(en.pageLd ? { pageLd: { ...en.pageLd, inLanguage: "ar" } } : {}),
+    // A twin of a page whose only schema is its FAQ (affiliate, welcome-back) still says what it is.
+    ...(en.pageLd ? { pageLd: { ...en.pageLd, inLanguage: "ar" } } : en.faq && !page.faq && page.path !== "/faq" ? { pageLd: { "@type": "WebPage", inLanguage: "ar" } } : {}),
     // The three landing pages are Articles in English; their twins are too
     // (5 Oct 2026: they shipped with no JSON-LD at all).
     ...(en.articleLd ? { articleLd: true, published: en.published, modified: en.modified } : {}),
@@ -1467,7 +1452,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
     const L = labels[lang];
     const at = (p) => (lang === "ar" ? `/ar${p}` : p);
     const base = "/learn-hungarian/levels";
-    const page = (path, title, description, inner, crumbs) =>
+    const page = (path, title, description, inner, faq, crumbs) =>
       MARKETING_ROUTES.push({
         path: at(path),
         lang,
@@ -1477,23 +1462,106 @@ async function loadLangArticles(file, exportName, kind = "list") {
         alternates: { en: path, ar: `/ar${path}` },
         articleLd: false,
         published: "2026-12-14",
-        modified: "2026-12-14",
+        modified: "2026-12-25",
+        ...(faq ? { faq } : {}),
         breadcrumb: [{ name: "Buda", item: `${BASE_URL}${at("/learn-hungarian")}` }, ...crumbs],
       });
     page(base, meta[lang].title, meta[lang].description,
       `<h1>${esc(meta[lang].h1)}</h1><p>${esc(meta[lang].intro)}</p><ul>${levels
         .map((l) => `<li><a href="${at(`${base}/${l.id}`)}">${l.id.toUpperCase()} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])} ${esc(l.hours[lang])}</li>`)
-        .join("")}</ul>`, []);
+        .join("")}</ul>`, null, []);
     for (const l of levels) {
       const code = l.id.toUpperCase();
       page(`${base}/${l.id}`,
         lang === "ar" ? `المجرية ${code} (${l.name.ar}): ماذا تتعلم | Buda` : `Hungarian ${code} (${l.name.en}): what you learn | Buda`,
-        lang === "ar" ? `${l.summary.ar} ساعات الدراسة من الصفر: ${l.hours.ar}.` : `${l.summary.en} Study hours from zero: ${l.hours.en}.`,
+        lang === "ar" ? `${l.summary.ar} ${l.can.ar[0]}. ساعات الدراسة من الصفر: ${l.hours.ar}.` : `${l.summary.en} ${l.can.en[0]}. Study hours from zero: ${l.hours.en}.`,
         `<p><a href="${at(base)}">${esc(L.all)}</a></p><h1>${code} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p><p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` +
           `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
           `<h2>${esc(L.example)}</h2><p lang="hu" dir="ltr">${esc(l.example.hu)}</p><p>${esc(l.example[lang])}</p><p>${esc(l.ecl ? L.ecl : L.noEcl)}</p>`,
-        [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
+        levelFaq("hungarian", l, lang), [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
     }
+  }
+}
+
+// The English and Arabic level pages, and the level test and practice of every
+// sister course (24 Dec 2026), both languages.
+{
+  const load = (file, name, kind) => loadLangArticles(file, name, kind);
+  const sets = await load("courseLevelPages.ts", "COURSE_LEVEL_SETS", "map");
+  const labels = await load("courseLevelPages.ts", "COURSE_LEVEL_LABELS", "map");
+  const tests = await load("courseLevelPages.ts", "PLACEMENT_META", "map");
+  const practice = await load("courseLevelPages.ts", "PRACTICE_META", "map");
+  const themes = await load("coursePractice.ts", "PRACTICE_THEMES");
+  const courses = {
+    english: { brand: "Voca", home: "/learn-english", trial: "/learn-english#trial", levels: "/learn-english/levels", lang: "en", col: "en" },
+    arabic: { brand: "maktub", home: "/learn-arabic", trial: "/learn-arabic#trial-booking", levels: "/learn-arabic/levels", lang: "ar", col: "fusha" },
+    hungarian: { brand: "Buda", home: "/learn-hungarian", trial: "/learn-hungarian#trial", levels: "/learn-hungarian/levels", lang: "hu", col: "hu" },
+  };
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const ul = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const made = [];
+  for (const lang of ["en", "ar"]) {
+    const L = labels[lang];
+    const at = (p) => (lang === "ar" ? `/ar${p}` : p);
+    const page = (c, path, { title, description }, inner, crumbs = [], faq = null) => {
+      made.push(path);
+      MARKETING_ROUTES.push({
+        path: at(path), lang, title, description,
+        body: `<div id="course-pages-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p><a href="${at(c.levels)}">${esc(L.all)}</a></p><p><a href="${at(c.trial)}">${esc(L.trial)}</a></p></main></div>`,
+        alternates: { en: path, ar: `/ar${path}` },
+        articleLd: false, published: "2026-12-24", modified: "2026-12-25",
+        ...(faq ? { faq } : {}),
+        breadcrumb: [{ name: c.brand, item: `${BASE_URL}${at(c.home)}` }, ...crumbs],
+      });
+    };
+    for (const [key, c] of Object.entries(courses)) {
+      const set = sets[key];
+      if (set) {
+        page(c, set.path, set[lang], `<h1>${esc(set[lang].h1)}</h1><p>${esc(set[lang].intro)}</p><ul>${set.pages
+          .map((l) => `<li><a href="${at(`${set.path}/${l.id}`)}">${esc(l.code)} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])}</li>`).join("")}</ul><p>${esc(set[lang].note)}</p>`);
+        for (const l of set.pages) {
+          // Same words as courseLevelMeta() in courseLevelPages.ts.
+          const meta = lang === "ar"
+            ? { title: `${key === "english" ? "الإنجليزية " : ""}${l.code} (${l.name.ar}): ماذا تتعلم | ${c.brand}`, description: `${l.summary.ar} ${l.can.ar.slice(0, 3).join("، و")}.` }
+            : { title: `${key === "english" ? "English " : ""}${l.code} (${l.name.en}): what you learn | ${c.brand}`, description: `${l.summary.en} ${l.can.en.slice(0, 2).join(". ")}.` };
+          page(c, `${set.path}/${l.id}`, meta,
+            `<h1>${esc(l.code)} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p>${l.hours ? `<p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` : ""}` +
+              `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
+              `<h2>${esc(L.example)}</h2><p lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${esc(l.example.text)}</p><p>${esc(l.example[lang])}</p>`,
+            [{ name: set[lang].h1, item: `${BASE_URL}${at(set.path)}` }], levelFaq(key, l, lang));
+        }
+      }
+      page(c, `/placement-test/${key}`, tests[key][lang], `<h1>${esc(tests[key][lang].h1)}</h1><p>${esc(tests[key][lang].description)}</p>`);
+      page(c, `/practice/${key}`, practice[key][lang], `<h1>${esc(practice[key][lang].h1)}</h1><p>${esc(practice[key][lang].description)}</p>${themes
+        .map((t) => `<h2>${esc(t[lang])}</h2><ul lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${t.rows.map((r) => `<li>${esc(r[c.col])}</li>`).join("")}</ul>`).join("")}`);
+    }
+  }
+  const missing = COURSE_PAGE_PATHS.filter((p) => !made.includes(p));
+  if (missing.length || new Set(made).size !== COURSE_PAGE_PATHS.length) throw new Error(`course pages and COURSE_PAGE_PATHS differ: ${missing.join(", ")}`);
+}
+
+// The questions under the main pages and the level pages (25 Dec 2026). Same source as
+// src/components/PageFaq.tsx: visible text here, FAQPage JSON-LD from route.faq below.
+{
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const block = (items, lang) =>
+    `<section><h2>${PAGE_FAQ_HEADING[lang]}</h2>${items.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>`;
+  const byPath = new Map(MARKETING_ROUTES.map((r) => [r.path, r]));
+  for (const path of Object.keys(PAGE_FAQS)) {
+    for (const lang of ["en", "ar"]) {
+      const route = byPath.get(lang === "ar" ? `/ar${path}` : path);
+      if (!route) throw new Error(`page-faqs.mjs names ${path} (${lang}), which has no route`);
+      if (route.faq) throw new Error(`${route.path} already has its own FAQ`);
+      route.faq = pageFaq(path, lang);
+    }
+  }
+  const LEVEL = /^(?:\/ar)?\/learn-(?:hungarian|english|arabic)\/levels\/[^/]+$/;
+  for (const route of MARKETING_ROUTES) {
+    const lang = route.path.startsWith("/ar/") ? "ar" : "en";
+    if (!route.faq || !(PAGE_FAQS[route.path.replace(/^\/ar(?=\/)/, "")] || LEVEL.test(route.path))) continue;
+    const at = route.body.lastIndexOf(route.body.includes("</main>") ? "</main>" : "</div>");
+    if (at < 0) throw new Error(`${route.path}: no place for its FAQ`);
+    route.body = route.body.slice(0, at) + block(route.faq, lang) + route.body.slice(at);
   }
 }
 
@@ -1610,12 +1678,18 @@ function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
     headingFloor: 2,
   });
 
-  return `<div id="article-prerendered" lang="${lang}" dir="${directionOf(lang)}">
+  // The hero, so crawlers that do not run JavaScript see the article's picture
+  // and its alt text. Same URL as the page's LCP preload: no second download.
+  const hero = route.post.heroImage
+    ? `\n      <figure><img src="${attr(route.post.heroImage)}" alt="${attr(route.post.heroAlt || route.title)}" decoding="async" /></figure>`
+    : "";
+
+  return `<div id="article-prerendered" lang="${lang === "zh" ? "zh-CN" : lang}" dir="${directionOf(lang)}">
       <h1>${text(route.title)}</h1>
-      <p>${text(route.description)}</p>
+      <p>${text(route.description)}</p>${hero}
 ${article}
       <nav aria-labelledby="related-articles">
-        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : "Related articles"}</h2>
+        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : lang === "zh" ? "相关文章" : "Related articles"}</h2>
         <ul>
 ${items}
         </ul>
@@ -1817,7 +1891,7 @@ function buildHeadTags(route) {
         headline: route.title,
         description,
         image: [image],
-        inLanguage: p.lang === "ar" || p.lang === "id" || p.lang === "de" ? p.lang : "en",
+        inLanguage: p.lang === "ar" || p.lang === "id" || p.lang === "de" ? p.lang : p.lang === "zh" ? "zh-CN" : "en",
         ...(p.articleType ? { articleSection: p.articleType } : {}),
         ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
         ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useCallback } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -161,11 +162,11 @@ export function useDashCopy() {
   const lang: "en" | "ar" | "id" = language === "ar" ? "ar" : language === "id" ? "id" : "en";
   const c = useCallback(
     (key: CopyKey, vars?: Record<string, string | number>) => {
-      let s: string = COPY[key][lang];
+      let s: string = lang === "en" ? de(COPY[key].en) : COPY[key][lang];
       if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
       return s;
     },
-    [lang],
+    [lang, language],
   );
   return { c, lang };
 }

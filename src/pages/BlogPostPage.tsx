@@ -1,3 +1,4 @@
+import { blogAuthorLd, blogByline } from "../../scripts/lib/blog-author.mjs";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
@@ -20,7 +21,7 @@ import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { trackJourney } from "@/lib/journeyAnalytics";
 import { extractRelatedBlock, splitMarkdownAtHeading } from "@/lib/markdownContent";
 import { buildFaqJsonLd } from "../../scripts/lib/faq-parser.mjs";
-import { extractArticleVocab, articleLevel } from "@/lib/articleVocab";
+import { extractArticleVocab, articleLevel, countWords, readingMinutes } from "@/lib/articleVocab";
 import { stageForSlug } from "@/constants/blogJourney";
 import {
   ArticleEndSentinel,
@@ -203,6 +204,25 @@ const BlogPostPage = () => {
     fetchPost();
   }, [slug, language]);
 
+  // The TOPIK 1 word list lives in one file shared with the crawler HTML. It is
+  // loaded only on the two posts that show it.
+  useEffect(() => {
+    const listSlug = post?.slug;
+    if (!listSlug?.startsWith("topik-1-vocabulary-list-800-words")) return;
+    let cancelled = false;
+    void import("../../scripts/lib/topik-words.mjs").then(({ withTopikWords }) => {
+      if (cancelled) return;
+      setPost((p) => {
+        if (!p || p.slug !== listSlug) return p;
+        const content = withTopikWords(p.slug, p.content);
+        return content === p.content ? p : { ...p, content };
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [post?.slug]);
+
   // Related articles, in order of preference:
   //   1. the slugs in the article's own related-links block — picked by shared
   //      keywords weighted by term rarity, and the only set that is language-
@@ -322,8 +342,8 @@ const BlogPostPage = () => {
       el.content = content;
     };
 
-    const locale = post.lang === "ar" ? "ar_EG" : post.lang === "id" ? "id_ID" : post.lang === "de" ? "de_DE" : "en_US";
-    const wordCount = post.content ? post.content.split(/\s+/).length : 0;
+    const locale = post.lang === "ar" ? "ar_EG" : post.lang === "id" ? "id_ID" : post.lang === "de" ? "de_DE" : post.lang === "zh" ? "zh_CN" : "en_US";
+    const wordCount = countWords(post.content);
 
     const fallbackImage = "https://kloversegy.com/klovers-logo.jpg";
     const ogImage = post.hero_image || fallbackImage;
@@ -348,7 +368,7 @@ const BlogPostPage = () => {
     // Article meta
     setMeta("article:published_time", post.published_at || post.created_at, "property");
     if (post.updated_at) setMeta("article:modified_time", post.updated_at, "property");
-    setMeta("article:author", post.author, "property");
+    setMeta("article:author", blogByline(post.author, "en"), "property");
     setMeta("article:section", TYPE_LABEL[post.article_type] || post.article_type, "property");
 
     // article:tag — one per keyword (requires multiple elements)
@@ -413,16 +433,7 @@ const BlogPostPage = () => {
       headline: post.title,
       description: post.description,
       image: [ogImage],
-      author:
-        post.author === "Reham Elshrkawy"
-          ? {
-              "@type": "Person",
-              name: "Reham Elshrkawy",
-              url: "https://kloversegy.com/about",
-              jobTitle: "Korean language teacher, founder of Klovers",
-            }
-          : // GEO-09: one Klovers Organization, one spelling, whatever the byline says.
-            { "@type": "Organization", name: "Klovers", alternateName: "كلوفرز", url: "https://kloversegy.com" },
+      author: blogAuthorLd(post.author),
       publisher: {
         "@type": "Organization",
         name: "Klovers",
@@ -482,7 +493,7 @@ const BlogPostPage = () => {
     };
   }, [post, partnerSlug]);
 
-  const readingTime = post?.content ? Math.max(1, Math.ceil(post.content.split(/\s+/).length / 200)) : null;
+  const readingTime = post?.content ? readingMinutes(countWords(post.content)) : null;
   const isRtl = post?.lang === "ar";
   const isPostId = post?.lang === "id";
 
@@ -637,7 +648,7 @@ const BlogPostPage = () => {
         <article
           className="container mx-auto px-4 max-w-[720px]"
           dir={isRtl ? "rtl" : "ltr"}
-          lang={post.lang || "en"}
+          lang={post.lang === "zh" ? "zh-CN" : post.lang || "en"}
         >
           {/* Breadcrumb */}
           <nav aria-label="breadcrumb" className="mb-6">
@@ -677,12 +688,12 @@ const BlogPostPage = () => {
           <div className="flex items-center gap-4 text-sm text-muted-foreground border-y border-border py-3 mb-8 flex-wrap">
             <span className="flex items-center gap-1.5">
               <User className="h-3.5 w-3.5" />
-              <span>{post.author}</span>
+              <span>{blogByline(post.author, post.lang)}</span>
             </span>
             <span className="flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" />
               <time dateTime={post.published_at || post.created_at}>
-                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
+                {new Date(post.published_at || post.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { year: "numeric", month: "long", day: "numeric" })}
               </time>
             </span>
             {readingTime && (
@@ -892,7 +903,7 @@ const BlogPostPage = () => {
                       </p>
                       <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
                         <CalendarDays className="h-3 w-3" />
-                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        {new Date(rp.published_at || rp.created_at).toLocaleDateString(isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                     </div>
                   </Link>

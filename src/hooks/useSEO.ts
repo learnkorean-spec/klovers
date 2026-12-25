@@ -45,7 +45,10 @@ const DEFAULT_DESC =
 export const withBrand = (title: string): string => {
   if (title.includes("Klovers") || title.includes("كلوفرز")) return title;
   // Arabic titles carry the Arabic name, so the tab reads in one language.
-  return /\p{Script=Arabic}/u.test(title) ? `${title} | كلوفرز` : `${title} | Klovers`;
+  const full = /\p{Script=Arabic}/u.test(title) ? `${title} | كلوفرز` : `${title} | Klovers`;
+  // Same 65-character limit as brandTitle in scripts/prerender-meta.mjs, so the
+  // browser title matches the one crawlers read.
+  return [...full].length > 65 ? title : full;
 };
 
 export const useSEO = ({

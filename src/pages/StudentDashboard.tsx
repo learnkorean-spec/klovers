@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import React, { lazy, Suspense, useEffect, useState, useMemo, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useResetGate } from "@/hooks/useResetGate";
@@ -139,7 +140,7 @@ interface PlacementTestResult {
 const AttendanceHistoryCard = ({ dates }: { dates: AttendanceDate[] }) => {
   const { t, tInterpolate, language } = useLanguage();
   const [open, setOpen] = useState(false);
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <Card>
@@ -523,13 +524,15 @@ const StudentDashboard = () => {
       const nextRes = await (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id });
       if (!nextRes.error && Array.isArray(nextRes.data)) {
         setUpcomingSessions(nextRes.data as PrimarySession[]);
+      } else if (nextRes.error) console.error("[StudentDashboard] upcoming classes:", nextRes.error.message);
+      // The room of her own group. The shared app_settings link is the trial room
+      // and no group meets there (24 Dec 2026).
+      const nextGroup = Array.isArray(nextRes.data) ? nextRes.data[0]?.group_id : null;
+      if (nextGroup) {
+        const { data: room, error: roomError } = await supabase.from("pkg_groups").select("meeting_url").eq("id", nextGroup).maybeSingle();
+        if (roomError) console.error("[StudentDashboard] class room:", roomError.message);
+        setZoomUrl(room?.meeting_url ?? null);
       }
-      const zoomRes = await (supabase as any)
-        .from("app_settings")
-        .select("value")
-        .eq("key", "zoom_meeting_url")
-        .maybeSingle();
-      if (!zoomRes.error && zoomRes.data) setZoomUrl(((zoomRes.data as any).value as string) || null);
 
       setLoading(false);
       if (!isOnboardingDone()) setShowWelcome(true);
@@ -690,12 +693,12 @@ const StudentDashboard = () => {
   // profile photo and a phone number exist, neon green once they do.
   const profileComplete = !!avatarUrl && !!profilePhone;
   const profileBadgeHint = profileComplete
-    ? (language === "ar" ? "الملف الشخصي مكتمل" : "Profile complete")
+    ? (language === "ar" ? "الملف الشخصي مكتمل" : de("Profile complete"))
     : !profilePhone && !avatarUrl
-      ? (language === "ar" ? "أضف صورتك ورقم هاتفك" : "Add your photo and phone number")
+      ? (language === "ar" ? "أضف صورتك ورقم هاتفك" : de("Add your photo and phone number"))
       : !profilePhone
-        ? (language === "ar" ? "أضف رقم هاتفك" : "Add your phone number")
-        : (language === "ar" ? "أضف صورتك الشخصية" : "Add your profile photo");
+        ? (language === "ar" ? "أضف رقم هاتفك" : de("Add your phone number"))
+        : (language === "ar" ? "أضف صورتك الشخصية" : de("Add your profile photo"));
   const handleProfileBadgeClick = () => {
     if (!profilePhone) {
       navigate("/complete-profile");
@@ -718,7 +721,7 @@ const StudentDashboard = () => {
     return plan;
   };
 
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   const todayStr = new Date().toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long" });
 
   const handleExportProgress = () => {
@@ -810,7 +813,7 @@ const StudentDashboard = () => {
   const changeClassButton = (
     <Button variant="outline" className="w-full min-h-11" onClick={() => navigate("/dashboard/schedule?change=1")}>
       <RefreshCw className="h-4 w-4 me-1.5" aria-hidden="true" />
-      {language === "ar" ? "تغيير موعد الحصة" : language === "id" ? "Ganti kelas" : "Change my class"}
+      {language === "ar" ? "تغيير موعد الحصة" : language === "id" ? "Ganti kelas" : de("Change my class")}
     </Button>
   );
   const classBlock = isPrivate ? (
@@ -1063,7 +1066,7 @@ const StudentDashboard = () => {
             ) : starter ? (
               <>
                 <NewStudentStart
-                  levelLabel={profileLevel ? (getLevelShortLabel(profileLevel, language) || profileLevel) : null}
+                  levelLabel={profileLevel ? (de(getLevelShortLabel(profileLevel, language)) || profileLevel) : null}
                   lessonHref={continueHref}
                 />
                 <MyTrialClassCard />
@@ -1141,7 +1144,7 @@ const StudentDashboard = () => {
                         {profileLevel ? (
                           <div className="flex items-center justify-between">
                             <div>
-                              <Badge className="text-sm px-3 py-1">{getLevelShortLabel(profileLevel, language) || profileLevel}</Badge>
+                              <Badge className="text-sm px-3 py-1">{de(getLevelShortLabel(profileLevel, language)) || profileLevel}</Badge>
                               {/* No score out of anything: the old test scored out of 30 and the
                                   merged one out of up to 62, so a fixed "/40" was wrong either
                                   way. The date is what a student can act on — how stale it is. */}
@@ -1300,7 +1303,7 @@ const StudentDashboard = () => {
                     {profileLevel ? (
                       <div className="flex items-center justify-between">
                         <div>
-                          <Badge className="text-sm px-3 py-1">{getLevelShortLabel(profileLevel, language) || profileLevel}</Badge>
+                          <Badge className="text-sm px-3 py-1">{de(getLevelShortLabel(profileLevel, language)) || profileLevel}</Badge>
                           {/* No score out of anything: the old test scored out of 30 and the
                               merged one out of up to 62, so a fixed "/40" was wrong either
                               way. The date is what a student can act on — how stale it is. */}

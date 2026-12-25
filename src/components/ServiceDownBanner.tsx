@@ -23,7 +23,7 @@ const ServiceDownBanner = () => {
     fetch(`${url}/auth/v1/health`, { headers: { apikey: key }, cache: "no-store" })
       .then((res) => {
         setDown(res.status === 402);
-        try { if (res.ok) sessionStorage.setItem(OK_KEY, String(Date.now())); } catch { /* storage blocked */ }
+        try { if (res.status < 500 && res.status !== 402) sessionStorage.setItem(OK_KEY, String(Date.now())); } catch { /* storage blocked */ }
       })
       // A refused request may carry no CORS headers, which surfaces as a failed fetch.
       .catch(() => setDown(navigator.onLine));

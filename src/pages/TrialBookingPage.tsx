@@ -306,13 +306,13 @@ const TrialBookingPage = () => {
   const [classLanguage, setClassLanguage] = useState<"arabic" | "english">(() =>
     // German readers get the classes taught in English, wherever they are
     // (Re, 23 Dec 2026). They can still switch.
-    language === "de" ? "english" : defaultLanguageForCountry(guessCountryFromTz())
+    language === "de" || language === "zh" ? "english" : defaultLanguageForCountry(guessCountryFromTz())
   );
 
   // Keep class language in sync when user changes country
   const handleCountryChange = (country: string) => {
     setSelectedCountry(country);
-    setClassLanguage(language === "de" ? "english" : defaultLanguageForCountry(country));
+    setClassLanguage(language === "de" || language === "zh" ? "english" : defaultLanguageForCountry(country));
   };
 
   useEffect(() => {
@@ -339,7 +339,7 @@ const TrialBookingPage = () => {
         const profileCountry = (data as any)?.country?.trim();
         if (profileCountry && ALL_COUNTRIES.includes(profileCountry)) {
           setSelectedCountry(profileCountry);
-          setClassLanguage(language === "de" ? "english" : defaultLanguageForCountry(profileCountry));
+          setClassLanguage(language === "de" || language === "zh" ? "english" : defaultLanguageForCountry(profileCountry));
         }
         setProfileLoaded(true);
       });

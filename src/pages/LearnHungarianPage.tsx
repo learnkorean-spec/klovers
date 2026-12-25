@@ -15,6 +15,7 @@ import PersonalTrialBooking from "@/components/PersonalTrialBooking";
 import PrivateClassCalendar from "@/components/PrivateClassCalendar";
 import HungarianGroupPicker from "@/components/HungarianGroupPicker";
 import ArticlesTeaser from "@/components/ArticlesTeaser";
+import { CourseTools } from "@/components/CourseLevels";
 import budapestParliamentPhoto from "@/assets/hungarian-parliament-budapest.jpg";
 import fishermansBastionPhoto from "@/assets/hungarian-fishermans-bastion.jpg";
 import StoryMoment from "@/components/StoryMoment";
@@ -424,6 +425,7 @@ const LearnHungarianPage = () => {
                 );
               })}
             </ul>
+            <CourseTools course="hungarian" tr={tr} color={DANUBE} />
 
             <div
               className="mt-10 rounded-2xl p-6 sm:p-8"

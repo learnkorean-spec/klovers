@@ -45,6 +45,7 @@ interface BookingRow {
   status: string;
   created_at: string;
   attended: boolean | null;
+  answer: "yes" | "no" | null;
   personal_trial_slots: { slot_date: string; start_time: string; timezone: string } | null;
 }
 
@@ -101,7 +102,7 @@ const PersonalTrialManager = () => {
           .order("start_time", { ascending: true }),
         supabase
           .from("personal_trial_bookings")
-          .select("id, slot_id, language, name, email, whatsapp, notes, status, created_at, attended, personal_trial_slots(slot_date, start_time, timezone)")
+          .select("id, slot_id, language, name, email, whatsapp, notes, status, created_at, attended, answer, personal_trial_slots(slot_date, start_time, timezone)")
           .order("created_at", { ascending: false })
           .limit(50),
       ]);
@@ -369,6 +370,7 @@ const PersonalTrialManager = () => {
                           cancelled
                         </Badge>
                       )}
+                      {b.answer && <Badge variant="outline" className="ml-1">{b.answer === "yes" ? "will come" : "said no"}</Badge>}
                       <div className="mt-0.5 text-xs text-muted-foreground">
                         {slot ? `${slot.slot_date} · ${formatTime12h(slot.start_time)}` : "(no time)"}
                       </div>

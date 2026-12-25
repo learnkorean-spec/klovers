@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -35,7 +36,7 @@ const ScholarshipsPage = () => {
   const { t, tArray, language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const lang = isAr ? "ar" : "en";
 
   useSEO({
@@ -43,12 +44,12 @@ const ScholarshipsPage = () => {
       ? "منح كوريا: ستة برامج رسمية | كلوفرز"
       : isId
       ? "Beasiswa Korea: Enam Program Resmi | Klovers"
-      : "Korean Scholarships: Six Official Programmes | Klovers",
+      : de("Korean Scholarships: Six Official Programmes | Klovers"),
     description: isAr
       ? "ست منح كورية رسمية بالتفصيل: منحة الحكومة الكورية، وKAIST، ومؤسسة كوريا، وKOICA، والتبادل الطلابي. بما تغطيه كل منحة وشروطها ومواعيدها ومصادرها الرسمية."
       : isId
       ? "Enam beasiswa resmi Korea: GKS, KAIST, Korea Foundation, KOICA dan program pertukaran. Apa yang ditanggung, siapa yang memenuhi syarat, kapan mendaftar, dan sumber resminya."
-      : "Six official Korean scholarships: GKS, KAIST, the Korea Foundation, KOICA and exchange. What each covers, who qualifies, when to apply and the official source.",
+      : de("Six official Korean scholarships: GKS, KAIST, the Korea Foundation, KOICA and exchange. What each covers, who qualifies, when to apply and the official source."),
     canonical: isAr ? "https://kloversegy.com/ar/scholarships" : "https://kloversegy.com/scholarships",
     alternates: {
       en: "https://kloversegy.com/scholarships",
@@ -146,7 +147,7 @@ const ScholarshipsPage = () => {
             />
 
             <p className="mt-4 text-xs text-ivory/60">
-              {t("scholarships", "verified")}: {VERIFIED_AT[lang]} · {t("scholarships", "disclaimer")}
+              {t("scholarships", "verified")}: {de(VERIFIED_AT[lang])} · {t("scholarships", "disclaimer")}
             </p>
           </div>
         </section>
@@ -241,7 +242,7 @@ const ScholarshipsPage = () => {
               ))}
             </ul>
             <p className="mt-6 text-xs leading-relaxed text-charcoal/60">
-              {t("scholarships", "verified")}: {VERIFIED_AT[lang]} · {t("scholarships", "disclaimer")}
+              {t("scholarships", "verified")}: {de(VERIFIED_AT[lang])} · {t("scholarships", "disclaimer")}
             </p>
           </div>
         </section>

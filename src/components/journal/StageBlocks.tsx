@@ -114,9 +114,9 @@ export function WordStories({ words, isAr, isId = false, resolve }: { words: Wor
                   {w.rom}
                 </p>
               )}
-              <h3 className="mt-3 text-center font-display text-[0.95rem] font-bold leading-snug sm:mt-4 sm:text-lg">{w.hook[L]}</h3>
+              <h3 className="mt-3 text-center font-display text-[0.95rem] font-bold leading-snug sm:mt-4 sm:text-lg">{de(w.hook[L])}</h3>
               <div id={`word-${i}`} hidden={!isOpen} className="mt-3 text-center text-sm leading-relaxed">
-                {w.meaning[L]}
+                {de(w.meaning[L])}
                 {slug && (
                   <Link
                     to={`/blog/${slug}`}
@@ -139,7 +139,7 @@ export function WordStories({ words, isAr, isId = false, resolve }: { words: Wor
                     {isAr ? "اكتشاف المعنى" : isId ? "Temukan artinya" : de("Discover the meaning")}
                   </button>
                 ) : (
-                  <SaveWordButton ko={w.ko} rom={w.rom} meaning={w.meaning[L]} isAr={isAr} isId={isId} />
+                  <SaveWordButton ko={w.ko} rom={w.rom} meaning={de(w.meaning[L])} isAr={isAr} isId={isId} />
                 )}
               </div>
             </li>
@@ -176,7 +176,7 @@ export function DramaLines({ lines, isAr, isId = false, resolve }: { lines: Expr
                 </span>
                 <div className="text-center">
                   <Ko className="block text-3xl font-black text-ivory drop-shadow sm:text-4xl">{l.ko}</Ko>
-                  <p className="mt-2 inline-block rounded bg-black/55 px-2.5 py-1 text-base font-bold text-primary">{l.meaning[L]}</p>
+                  <p className="mt-2 inline-block rounded bg-black/55 px-2.5 py-1 text-base font-bold text-primary">{de(l.meaning[L])}</p>
                 </div>
               </div>
               <div className="p-5">
@@ -188,12 +188,12 @@ export function DramaLines({ lines, isAr, isId = false, resolve }: { lines: Expr
                     </>
                   )}
                   {isAr ? "حرفيًا: " : isId ? "Harfiah: " : de("Literally: ")}
-                  {l.literal[L]}
+                  {de(l.literal[L])}
                 </p>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-ivory/90">{l.context[L]}</p>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ivory/90">{de(l.context[L])}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <ListenButton text={l.ko} isAr={isAr} isId={isId} tone="dark" />
-                  <SaveWordButton ko={l.ko} rom={l.rom} meaning={l.meaning[L]} isAr={isAr} isId={isId} tone="dark" />
+                  <SaveWordButton ko={l.ko} rom={l.rom} meaning={de(l.meaning[L])} isAr={isAr} isId={isId} tone="dark" />
                   {slug && (
                     <Link
                       to={`/blog/${slug}`}
@@ -242,13 +242,13 @@ export function SpeakPhrases({ phrases, isAr, isId = false, resolve }: { phrases
               {/* The meaning, as your reply bubble on the other side. */}
               <div className="mt-3 flex justify-end">
                 <p className="max-w-[85%] rounded-3xl rounded-se-md bg-primary px-5 py-3 font-display text-base font-extrabold text-charcoal">
-                  {p.meaning[L]}
+                  {de(p.meaning[L])}
                 </p>
               </div>
-              <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">{p.context[L]}</p>
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">{de(p.context[L])}</p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <ListenButton text={p.ko} isAr={isAr} isId={isId} />
-                <SaveWordButton ko={p.ko} rom={p.rom} meaning={p.meaning[L]} isAr={isAr} isId={isId} />
+                <SaveWordButton ko={p.ko} rom={p.rom} meaning={de(p.meaning[L])} isAr={isAr} isId={isId} />
                 {slug && (
                   <Link
                     to={`/blog/${slug}`}

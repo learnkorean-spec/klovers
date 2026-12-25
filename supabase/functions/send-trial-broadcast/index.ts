@@ -438,9 +438,10 @@ serve(async (req) => {
           utm_source: "email",
           utm_medium: "broadcast",
         }));
-        await supabase.from("lead_events").insert(events).catch((e: unknown) =>
-          console.warn("lead_events insert failed:", e)
-        );
+        // A query builder has no .catch: calling it threw, so a batch that was sent
+        // counted as failed and the "already sent" record below was never saved.
+        const { error: eventsError } = await supabase.from("lead_events").insert(events);
+        if (eventsError) console.warn("lead_events insert failed:", eventsError.message);
       } catch (e: unknown) {
         const msg = e instanceof Error ? e.message : String(e);
         console.error(`[trial-broadcast] Batch ${i}-${i + BATCH_SIZE} failed:`, msg);
@@ -450,12 +451,13 @@ serve(async (req) => {
     }
 
     // ── Record broadcast for idempotency ──────────────────────────────────────
-    await supabase.from("trial_broadcasts").insert({
+    const { error: recordError } = await supabase.from("trial_broadcasts").insert({
       broadcast_key,
       sent_count: totalSent,
       error_count: totalErrors,
       triggered_by: user.id,
-    }).catch((e: unknown) => console.warn("trial_broadcasts insert failed:", e));
+    });
+    if (recordError) console.error("trial_broadcasts insert failed:", recordError.message);
 
     console.log(
       `[trial-broadcast] key=${broadcast_key} sent=${totalSent} errors=${totalErrors} ` +

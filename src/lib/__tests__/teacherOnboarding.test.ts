@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  availabilityReady, buildTeacherEmail, cleanAvailability, cleanLink, cleanTimezone, parseApplication, profileReady,
+  availabilityReady, buildTeacherEmail, TEACHER_WHATSAPP, cleanAvailability, cleanLink, cleanTimezone, parseApplication, profileReady,
 } from "../../../supabase/functions/_shared/teacherOnboarding";
+import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { TEACHABLE_LEVELS } from "@/lib/teacherCourses";
 
 const good = {
@@ -41,6 +42,9 @@ describe("teacher application rules", () => {
       expect(m.html).not.toContain("<b>Sam");
       expect(m.html + m.subject + m.text).not.toMatch(/[—–]/);
       expect(m.text).toContain("/teach-with-us/my/x");
+      expect(TEACHER_WHATSAPP).toBe(WHATSAPP_BASE);
+      expect(m.html).toContain(WHATSAPP_BASE);
+      expect(m.text).toContain(WHATSAPP_BASE);
     }
   });
 });

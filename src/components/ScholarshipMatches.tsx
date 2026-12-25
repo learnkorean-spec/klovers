@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Lock, GraduationCap, CheckCircle2, Clock } from "lucide-react";
@@ -81,7 +82,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : en);
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
   const [degree, setDegree] = useState<DegreeIntent | null>(readStoredDegree);
 
   const rows = useMemo(
@@ -109,7 +110,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
   const hasLevel = monthsBetween(levelKey, "l1") !== null;
   const timeline = studyTimeline(levelKey);
   const guides = usePublishedScholarshipArticle();
-  const guideSlug = isAr ? guides.ar : guides.en;
+  const guideSlug = isAr ? guides.ar : language === "de" ? "studium-in-suedkorea-fuer-deutsche" : guides.en;
   if (!hasLevel) {
     return (
       <section className="rounded-xl border border-border bg-card p-4 space-y-3 text-start">
@@ -184,7 +185,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
           {timeline.nextKey &&
             t(
               `من ${getLevelShortLabel(timeline.currentKey, "ar")} إلى ${getLevelShortLabel(timeline.nextKey, "ar")} في نحو ${timeline.monthsToNext} شهور، المستوى ٢٤ حصة، وحصة واحدة في الأسبوع.`,
-              `from ${getLevelShortLabel(timeline.currentKey, "en")} to ${getLevelShortLabel(timeline.nextKey, "en")} in about ${timeline.monthsToNext} months: a level is 24 classes, one class a week.`,
+              `from ${de(getLevelShortLabel(timeline.currentKey, "en"))} to ${de(getLevelShortLabel(timeline.nextKey, "en"))} in about ${timeline.monthsToNext} months: a level is 24 classes, one class a week.`,
               `dari ${getLevelShortLabel(timeline.currentKey, "en")} ke ${getLevelShortLabel(timeline.nextKey, "en")} dalam sekitar ${timeline.monthsToNext} bulan: satu level adalah 24 kelas, satu kelas per minggu.`,
             )}
           {!timeline.nextKey &&
@@ -214,7 +215,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                   active ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary/60"
                 }`}
               >
-                {isAr ? o.ar : isId ? o.id_ : o.en}
+                {isAr ? o.ar : isId ? o.id_ : de(o.en)}
               </button>
             );
           })}
@@ -262,7 +263,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                     <span className="text-sm font-semibold">{programme.name[isAr ? "ar" : "en"]}</span>
                     {signedIn ? (
                       <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${status.className}`}>
-                        {isAr ? status.ar : isId ? status.id_ : status.en}
+                        {isAr ? status.ar : isId ? status.id_ : de(status.en)}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-semibold text-muted-foreground">

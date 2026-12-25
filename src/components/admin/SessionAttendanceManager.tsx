@@ -159,6 +159,7 @@ const SessionAttendanceManager = () => {
     const load = async () => {
       setLoading(true);
       const { data, error } = await (supabase as any).rpc("get_session_roster", { p_session_id: selectedSessionId });
+      if (error) toast({ title: "Couldn't load the students of this class", description: error.message, variant: "destructive" });
       if (!error && data) {
         setRoster(data);
         const initial: Record<string, AttendanceStatus> = {};

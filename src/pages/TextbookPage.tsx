@@ -1,3 +1,4 @@
+import { leagueName } from "@/lib/dashboardLocale";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Header from "@/components/Header";
@@ -160,7 +161,7 @@ const TextbookPage = () => {
                   </div>
                   <span className="text-sm text-muted-foreground">
                     {/* needs Klovers icon: league badge (was league.emoji) */}
-                    <Trophy className="me-1 inline h-4 w-4 align-[-3px]" aria-hidden="true" />{league.name}
+                    <Trophy className="me-1 inline h-4 w-4 align-[-3px]" aria-hidden="true" />{leagueName(league, isAr ? "ar" : "en")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

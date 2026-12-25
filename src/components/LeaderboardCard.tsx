@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -31,7 +32,7 @@ interface EntryRowProps {
 
 function EntryRow({ rank, name, avatarUrl, value, unit, isCurrentUser }: EntryRowProps) {
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
   return (
     <div
       className={cn(
@@ -96,7 +97,7 @@ export function LeaderboardCard() {
     loading,
   } = useLeaderboard();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   return (
     <Card>

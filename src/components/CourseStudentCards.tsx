@@ -1,5 +1,6 @@
+import { deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
-import { BookOpen, CalendarPlus, Headphones, Layers, Users, Video } from "lucide-react";
+import { BookOpen, CalendarPlus, Dumbbell, Headphones, Layers, Users, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { nextClasses, type CourseSeat, type OtherCourse } from "@/lib/courseClasses";
@@ -20,7 +21,7 @@ export function CourseSeatCard({ seat, tr, locale }: { seat: CourseSeat; tr: Tr;
     reserved: tr("Your seat is reserved. The group starts when 3 students join, then we send you the payment details.",
       "مقعدك محجوز. تبدأ المجموعة عند اكتمال 3 طلاب، ثم نرسل لك تفاصيل الدفع."),
     payment_due: due
-      ? tr(`Your group is complete. Please pay before ${due}. The details are in your Telegram.`, `اكتملت مجموعتك. يُرجى الدفع قبل ${due}. التفاصيل على تيليجرام.`)
+      ? tr(deT`Your group is complete. Please pay before ${due}. The details are in your Telegram.`, `اكتملت مجموعتك. يُرجى الدفع قبل ${due}. التفاصيل على تيليجرام.`)
       : tr("Your group is complete. The payment details are in your Telegram.", "اكتملت مجموعتك. تفاصيل الدفع على تيليجرام."),
     paid: tr("Payment confirmed. Your seat is yours.", "تم تأكيد الدفع، ومقعدك محجوز لك."),
     active: tr("Your group has started.", "بدأت مجموعتك."),
@@ -63,10 +64,15 @@ const LINKS: Record<OtherCourse, { to: string; ar: string; en: string; icon: typ
   hungarian: [
     { to: "/hu/listen", en: "Recordings and my progress", ar: "التسجيلات وتقدّمي", icon: Headphones, twin: false },
     { to: "/learn-hungarian/levels", en: "Hungarian levels", ar: "مستويات المجرية", icon: Layers, twin: true },
+    { to: "/practice/hungarian", en: "Practise", ar: "تدرّب", icon: Dumbbell, twin: true },
     { to: "/learn-hungarian/articles", en: "Hungarian articles", ar: "مقالات عن المجرية", icon: BookOpen, twin: true },
   ],
-  english: [{ to: "/learn-english/articles", en: "English articles", ar: "مقالات عن الإنجليزية", icon: BookOpen, twin: true }],
-  arabic: [{ to: "/learn-arabic/articles", en: "Arabic articles", ar: "مقالات عن العربية", icon: BookOpen, twin: true }],
+  english: [{ to: "/practice/english", en: "Practise", ar: "تدرّب", icon: Dumbbell, twin: true },
+    { to: "/learn-english/levels", en: "English levels", ar: "مستويات الإنجليزية", icon: Layers, twin: true },
+    { to: "/learn-english/articles", en: "English articles", ar: "مقالات عن الإنجليزية", icon: BookOpen, twin: true }],
+  arabic: [{ to: "/practice/arabic", en: "Practise", ar: "تدرّب", icon: Dumbbell, twin: true },
+    { to: "/learn-arabic/levels", en: "Arabic levels", ar: "مستويات العربية", icon: Layers, twin: true },
+    { to: "/learn-arabic/articles", en: "Arabic articles", ar: "مقالات عن العربية", icon: BookOpen, twin: true }],
 };
 
 /** What there is to study in her own language, and how to book more. */

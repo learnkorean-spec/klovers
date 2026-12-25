@@ -47,6 +47,7 @@ export default function FacebookPostsPanel() {
   const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
   const [refreshNote, setRefreshNote] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const { data, error, isLoading } = useQuery({
     queryKey: ["fb-post-performance"],
@@ -124,7 +125,7 @@ export default function FacebookPostsPanel() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((r) => (
+                {(showAll ? rows : rows.slice(0, 10)).map((r) => (
                   <tr key={r.post_id} className="border-b last:border-0 align-top">
                     <td className="whitespace-nowrap py-1.5 pr-3">{day(r.posted_at)}</td>
                     <td className="py-1.5 pr-3">
@@ -149,6 +150,11 @@ export default function FacebookPostsPanel() {
                 ))}
               </tbody>
             </table>
+            {rows.length > 10 && (
+              <Button variant="ghost" size="sm" className="mt-2" onClick={() => setShowAll((v) => !v)}>
+                {showAll ? "Show fewer" : `Show all ${rows.length} posts`}
+              </Button>
+            )}
           </div>
         )}
 

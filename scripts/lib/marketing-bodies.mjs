@@ -229,7 +229,7 @@ export const ARABIC_SPEAKERS_BODY_HTML = `<div id="learn-korean-arabic-speakers-
         <li><strong>One class a week</strong> — 60 minutes, live, in a small group or privately</li>
       </ul>
       <p>Your teacher is Reham Elshrkawy, an Al-Alsun Korean language and literature graduate who has taught Korean for 13 years. She explains in Arabic or English and compares Korean with Arabic wherever that makes a point clearer. In Egypt: InstaPay with a receipt upload (activated after a manual check), or card payment through Stripe (activated automatically). Outside Egypt: card payment through Stripe, activated automatically.</p>
-      <p><a href="/free-trial">Book a free class</a> · <a href="/placement-test">Find your level</a> · <a href="/courses">See all levels</a> · <a href="/pricing">Pricing</a> · <a href="/blog/korean-for-arabic-speakers-difficulty-guide">Is Korean hard for Arabic speakers?</a></p>
+      <p><a href="/free-trial">Book a free class</a> · <a href="/placement-test">Find your level</a> · <a href="/courses">See all levels</a> · <a href="/pricing">Pricing</a> · <a href="/blog/how-long-to-learn-korean-arabic-speakers">Is Korean hard for Arabic speakers?</a></p>
     </div>`;
 
 export const TOPIK_BODY_HTML = `<div id="topik-exam-preparation-prerendered" lang="en" dir="ltr">

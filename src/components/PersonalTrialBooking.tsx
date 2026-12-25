@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { getSessionId } from "@/lib/leadSession";
 import SuggestTime from "@/components/SuggestTime";
 import { useEffect, useState } from "react";
@@ -11,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { withTimeout } from "@/lib/withTimeout";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
+import { readLevelResult } from "@/lib/courseBrand";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 
 /**
@@ -58,13 +60,16 @@ export type PersonalTrialLanguage = "hungarian" | "arabic" | "english";
 /**
  * Trial guide shown on the "booked" screen (10 Dec 2026). Personal-trial
  * bookings get no confirmation email, so the success screen is the one place
- * every new trial student is sure to see. Built by books/trial-guide-hu/build.py.
+ * every new trial student is sure to see. Built by books/trial-guide-hu/build.py
+ * and books/trial-guide-courses/build.py.
  */
 const TRIAL_GUIDES: Partial<Record<PersonalTrialLanguage, { en: string; ar: string }>> = {
   hungarian: {
     en: "/books/Klovers-Hungarian-Trial-Guide-EN.pdf",
     ar: "/books/Klovers-Hungarian-Trial-Guide-AR.pdf",
   },
+  english: { en: "/books/Klovers-English-Trial-Guide-EN.pdf", ar: "/books/Klovers-English-Trial-Guide-AR.pdf" },
+  arabic: { en: "/books/Klovers-Arabic-Trial-Guide-EN.pdf", ar: "/books/Klovers-Arabic-Trial-Guide-AR.pdf" },
 };
 
 interface PersonalTrialBookingProps {
@@ -109,7 +114,7 @@ function formatSlotTime(slot: { date: string; start_time: string; timezone: stri
   });
 }
 
-const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : "your time");
+const yourTime = (isAr: boolean) => (isAr ? "بتوقيتك" : de("your time"));
 
 /** Bookable for at least two more hours, the same limit as the server. */
 const stillOpen = (s: Slot) => slotInstant(s.date, s.start_time, s.timezone).getTime() >= Date.now() + 2 * 3600_000;
@@ -134,7 +139,7 @@ const PersonalTrialBooking = ({
 }: PersonalTrialBookingProps) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const { toast } = useToast();
 
   const [slots, setSlots] = useState<Slot[] | null>(null);
@@ -216,6 +221,7 @@ const PersonalTrialBooking = ({
     }
 
     setSubmitting(true);
+    const levelResult = readLevelResult(language);
     const { data, error } = await supabase.functions.invoke("book-personal-trial", {
       body: {
         action: "book",
@@ -224,6 +230,8 @@ const PersonalTrialBooking = ({
         name: name.trim(),
         email: email.trim() || undefined,
         whatsapp: whatsapp.trim() || undefined,
+        // The level test result kept in this browser, so the teacher sees it.
+        notes: levelResult ? `Level test: ${levelResult}` : undefined,
         // Ties this booking to its lead_events visit (sister-site trial click, utm).
         session_id: getSessionId(),
         source_page: window.location.pathname,
@@ -267,7 +275,7 @@ const PersonalTrialBooking = ({
           </h3>
           <p className="text-foreground/70">
             {tr(
-              `${formatSlotDate(booked, false)} at ${formatSlotTime(booked, false)} (${yourTime(false)})`,
+              deT`${formatSlotDate(booked, false)} at ${formatSlotTime(booked, false)} (${yourTime(false)})`,
               `${formatSlotDate(booked, true)} الساعة ${formatSlotTime(booked, true)} (${yourTime(true)})`,
             )}
           </p>
@@ -351,7 +359,7 @@ const PersonalTrialBooking = ({
                         >
                           {(slot.booked ?? 0) > 0 && (
                             <div className="mb-1 text-xs font-semibold" style={{ color: accentColor }}>
-                              {tr(`Most chosen: ${slot.booked} already booked`, `الأكثر اختيارًا: حجز ${slot.booked} بالفعل`)}
+                              {tr(deT`Most chosen: ${slot.booked} already booked`, `الأكثر اختيارًا: حجز ${slot.booked} بالفعل`)}
                             </div>
                           )}
                           <div className="font-semibold text-foreground">{formatSlotDate(slot, isAr)}</div>

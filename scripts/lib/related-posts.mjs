@@ -50,6 +50,8 @@ const STOPWORDS = new Set([
   "korean", "korea", "learn", "learning", "guide", "complete", "explained",
   "best", "how", "to", "for", "in", "of", "and", "with", "your", "the", "a",
   "is", "what", "why", "2026", "meaning", "tips",
+  // Every Chinese slug ends in "-zh" (26 Dec 2026).
+  "zh", "chinese", "speakers",
 ]);
 
 const meaningful = (words) => words.filter((w) => w && !STOPWORDS.has(w));
@@ -87,7 +89,9 @@ export function scoreRelatedness(a, b) {
 export const toCandidate = (post) => ({
   slug: post.slug,
   base: baseOf(post.slug),
-  lang: post.lang === "ar" ? "ar" : "en",
+  // Every blog language is its own pool. Folding "id" and "de" into "en" put
+  // Indonesian and German links under English articles (24 Dec 2026 audit).
+  lang: post.lang || "en",
   type: post.articleType ?? post.article_type ?? null,
   tokens: slugTokens(post.slug),
   phrases: keywordPhrases(post.keywords),

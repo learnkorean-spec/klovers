@@ -30,7 +30,7 @@ export const JOURNEY_ARABIC_PAGES = [
   },
   {
     path: "/journey/before-korea",
-    title: "قبل كوريا | كلوفرز",
+    title: "قبل كوريا: دانغون وغوجوسون والممالك الثلاث | كلوفرز",
     description: "أسطورة دانغون، ومملكة غوجوسون الأولى، وأربعة قرون من الحكم الصيني في الشمال، وعصر الممالك الثلاث: من هنا تبدأ قصة كوريا.",
     body: `<div id="era-prerendered" lang="ar" dir="rtl">
       <h1>قبل كوريا</h1>
@@ -62,7 +62,7 @@ export const JOURNEY_ARABIC_PAGES = [
   },
   {
     path: "/journey/ancient-korea",
-    title: "كوريا القديمة | كلوفرز",
+    title: "كوريا القديمة: سيلا، مملكة الذهب | كلوفرز",
     description: "سيلا، مملكة التيجان الذهبية وأبراج رصد النجوم والمعابد البوذية، التي استمرت نحو ألف عام من ٥٧ ق.م إلى ٩٣٥ م.",
     body: `<div id="era-prerendered" lang="ar" dir="rtl">
       <h1>كوريا القديمة</h1>
@@ -94,7 +94,7 @@ export const JOURNEY_ARABIC_PAGES = [
   },
   {
     path: "/journey/joseon",
-    title: "عصر جوسون | كلوفرز",
+    title: "عصر جوسون: الملوك والعلماء والهانغول | كلوفرز",
     description: "أسرة جوسون من ١٣٩٢ إلى ١٨٩٧: ملوك وعلماء كونفوشيوسيون وطبقة اليانغبان، واختراع الملك سيجونغ للهانغول.",
     body: `<div id="era-prerendered" lang="ar" dir="rtl">
       <h1>عصر جوسون</h1>
@@ -125,7 +125,7 @@ export const JOURNEY_ARABIC_PAGES = [
   },
   {
     path: "/journey/traditional-life",
-    title: "الحياة التقليدية | كلوفرز",
+    title: "الحياة الكورية التقليدية: داخل بيت الهانوك | كلوفرز",
     description: "داخل الهانوك، البيت الكوري التقليدي: موقعه بين الجبل والنهر، وتدفئة الأوندول، وقاعة المارو الباردة، وأسقف القرميد.",
     body: `<div id="era-prerendered" lang="ar" dir="rtl">
       <h1>الحياة التقليدية</h1>
@@ -157,7 +157,7 @@ export const JOURNEY_ARABIC_PAGES = [
   },
   {
     path: "/journey/modern-korea",
-    title: "كوريا الحديثة | كلوفرز",
+    title: "كوريا الحديثة: هاليو، الموجة الكورية | كلوفرز",
     description: "هاليو، الموجة الكورية: من التسعينيات إلى سوناتا الشتاء وغانغنام ستايل وطفيلي ولعبة الحبار، ولماذا يتعلم الكثيرون الكورية اليوم.",
     body: `<div id="era-prerendered" lang="ar" dir="rtl">
       <h1>كوريا الحديثة</h1>

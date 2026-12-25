@@ -1,4 +1,4 @@
-import { de } from "@/i18n/deRuntime";
+import { de, isFlatLanguage } from "@/i18n/deRuntime";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -43,6 +43,8 @@ import { ArticleCard, Reveal, type JournalPost } from "@/components/journal/shar
  * into #root; createRoot replaces it on mount) all still apply.
  */
 
+/** Below this many own-language articles, the English ones fill the journey. */
+const OWN_LIBRARY = 40;
 const COLUMNS =
   "id, title, slug, description, keywords, article_type, hero_image, hero_alt, lang, published_at, created_at, featured";
 
@@ -96,9 +98,9 @@ const BlogPage = () => {
       // journal to an `id` reader, fall back to the English library until
       // Bahasa articles exist for a given slug — same "graceful fallback"
       // principle already used for untranslated UI strings elsewhere.
-      if (((data?.length ?? 0) === 0 && language === "id") || language === "de") {
-        // German readers get the German articles first, then the English ones,
-        // until there are enough German articles to fill the journey.
+      if (((data?.length ?? 0) === 0 && language === "id") || (isFlatLanguage(language) && (data?.length ?? 0) < OWN_LIBRARY)) {
+        // German and Chinese readers see only articles in their own language now
+        // that both have enough of them (one language per page, 26 Dec 2026).
         const { data: enData, error: enError } = await supabase
           .from("blog_posts")
           .select(COLUMNS)

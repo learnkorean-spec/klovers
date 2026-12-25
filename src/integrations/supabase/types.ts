@@ -3276,6 +3276,9 @@ export type Database = {
       }
       personal_trial_bookings: {
         Row: {
+          answer: string | null
+          answer_token: string
+          answered_at: string | null
           created_at: string
           email: string | null
           id: string
@@ -3287,6 +3290,9 @@ export type Database = {
           whatsapp: string | null
         }
         Insert: {
+          answer?: string | null
+          answer_token?: string
+          answered_at?: string | null
           created_at?: string
           email?: string | null
           id?: string
@@ -3298,6 +3304,9 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          answer?: string | null
+          answer_token?: string
+          answered_at?: string | null
           created_at?: string
           email?: string | null
           id?: string

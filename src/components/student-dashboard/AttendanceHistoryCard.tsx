@@ -11,7 +11,7 @@ import type { AttendanceDate } from "./types";
 export const AttendanceHistoryCard = ({ dates }: { dates: AttendanceDate[] }) => {
   const { t, tInterpolate, language } = useLanguage();
   const [open, setOpen] = useState(false);
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <Card>

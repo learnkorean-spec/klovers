@@ -64,6 +64,8 @@ export function languageOf(route) {
   if (route?.post?.lang === "id") return "id";
   // 23 Dec 2026: the same for German posts.
   if (route?.post?.lang === "de") return "de";
+  // 26 Dec 2026: Simplified Chinese posts.
+  if (route?.post?.lang === "zh") return "zh";
   return route?.post?.lang === "ar" ? "ar" : "en";
 }
 
@@ -84,13 +86,17 @@ export function directionOf(lang) {
 export function ogLocaleOf(lang) {
   if (lang === "id") return "id_ID";
   if (lang === "de") return "de_DE";
+  if (lang === "zh") return "zh_CN";
   return lang === "ar" ? "ar_AR" : "en_US";
 }
 
 /** The opposite language, for the alternate locale of a translated page. */
 export const otherLanguage = (lang) => (lang === "ar" ? "en" : "ar");
 
+/** The language tag to print in markup: Chinese is declared as Simplified. */
+export const htmlLangOf = (lang) => (lang === "zh" ? "zh-CN" : lang);
+
 /** The complete document element for a language. */
 export function htmlTagFor(lang) {
-  return `<html lang="${lang}" dir="${directionOf(lang)}">`;
+  return `<html lang="${htmlLangOf(lang)}" dir="${directionOf(lang)}">`;
 }

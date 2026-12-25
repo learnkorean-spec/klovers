@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -34,7 +35,7 @@ export function AnalyticsSection() {
     loading,
   } = useAnalytics();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   if (loading) {
     return (

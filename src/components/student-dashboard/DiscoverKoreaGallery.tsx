@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useLanguage } from "@/contexts/LanguageContext";
 import imgJeju from "@/assets/blog/jeju-island.jpg";
 import imgBBQ from "@/assets/blog/korean-bbq.jpg";
@@ -25,7 +26,7 @@ export function DiscoverKoreaGallery() {
     { img: imgTea,         ko: "차 문화",  en: "Tea Culture",        caption: "Calm & tradition",     arName: "ثقافة الشاي",     arCaption: "هدوء وتقاليد" },
     { img: imgMarket,      ko: "전통시장", en: "Traditional Market", caption: "Colors & local life",  arName: "السوق التقليدي",  arCaption: "ألوان وحياة محلية" },
   ].map(({ en, caption, arName, arCaption, ...rest }) =>
-    language === "ar" ? { ...rest, en: arName, caption: arCaption } : { ...rest, en, caption }
+    language === "ar" ? { ...rest, en: arName, caption: arCaption } : { ...rest, en: de(en), caption: de(caption) }
   );
   return (
     <div>

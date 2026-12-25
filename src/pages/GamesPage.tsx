@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState, useCallback, useEffect, useRef, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -153,7 +154,7 @@ const GamesPage = () => {
   const { t, language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  useSEO({ title: isAr ? "ألعاب تعلّم الكورية" : isId ? "Game Belajar Bahasa Korea" : "Korean Learning Games", description: isAr ? "تدريب على الكورية بألعاب تفاعلية في كلوفرز: الذاكرة، والهانغول، وترتيب الكلمات، وغيرها." : isId ? "Berlatih bahasa Korea dengan game interaktif di Klovers: mencocokkan ingatan, kuis Hangul, menyusun kata, dan banyak lagi." : "Practice Korean with interactive games on Klovers. Memory match, Hangul quiz, word scramble, and more fun vocabulary games.", canonical: isAr ? "https://kloversegy.com/ar/games" : "https://kloversegy.com/games", alternates: { en: "https://kloversegy.com/games", ar: "https://kloversegy.com/ar/games" } });
+  useSEO({ title: isAr ? "ألعاب تعلّم الكورية" : isId ? "Game Belajar Bahasa Korea" : de("Korean Learning Games"), description: isAr ? "تدريب على الكورية بألعاب تفاعلية في كلوفرز: الذاكرة، والهانغول، وترتيب الكلمات، وغيرها." : isId ? "Berlatih bahasa Korea dengan game interaktif di Klovers: mencocokkan ingatan, kuis Hangul, menyusun kata, dan banyak lagi." : de("Practice Korean with interactive games on Klovers. Memory match, Hangul quiz, word scramble, and more fun vocabulary games."), canonical: isAr ? "https://kloversegy.com/ar/games" : "https://kloversegy.com/games", alternates: { en: "https://kloversegy.com/games", ar: "https://kloversegy.com/ar/games" } });
   const [activeGame, setActiveGame] = useState<string>("match");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showSignupNudge, setShowSignupNudge] = useState(false);
@@ -306,7 +307,7 @@ const GamesPage = () => {
       const xp = await awardGameXp(gameId, score, totalRounds);
       if (xp && xp > 0) {
         setXpFloat(xp);
-        sonnerToast.success(isAr ? `+${toArabicDigits(xp)} نقطة خبرة` : `+${xp} XP`, { description: leagueName(league, isAr ? "ar" : "en") });
+        sonnerToast.success(isAr ? `+${toArabicDigits(xp)} نقطة خبرة` : deT`+${xp} XP`, { description: leagueName(league, isAr ? "ar" : "en") });
       }
       // Show perfect score overlay
       if (score === totalRounds && totalRounds > 0) {
@@ -382,17 +383,17 @@ const GamesPage = () => {
             <Lock className="h-7 w-7 text-muted-foreground" />
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-bold text-foreground">{game && <KloverIcon name={gameIconName(game.id)} className="me-2 inline-block h-9 w-9 align-middle" />}{game?.title} {isAr ? "للأعضاء فقط" : isId ? "khusus anggota" : "is for members"}</h3>
+            <h3 className="text-xl font-bold text-foreground">{game && <KloverIcon name={gameIconName(game.id)} className="me-2 inline-block h-9 w-9 align-middle" />}{game?.title} {isAr ? "للأعضاء فقط" : isId ? "khusus anggota" : de("is for members")}</h3>
             <p className="text-muted-foreground max-w-sm text-sm">
-              {isAr ? `حساب مجاني يفتح جميع الألعاب الـ ${toArabicDigits(games.length)}، ويحفظ نقاط الخبرة، ويبني السلسلة اليومية.` : isId ? `Buat akun gratis untuk membuka semua ${games.length} game, menyimpan XP-mu, dan membangun rentetan harianmu.` : `Create a free account to unlock all ${games.length} games, save your XP, and build your daily streak.`}
+              {isAr ? `حساب مجاني يفتح جميع الألعاب الـ ${toArabicDigits(games.length)}، ويحفظ نقاط الخبرة، ويبني السلسلة اليومية.` : isId ? `Buat akun gratis untuk membuka semua ${games.length} game, menyimpan XP-mu, dan membangun rentetan harianmu.` : deT`Create a free account to unlock all ${games.length} games, save your XP, and build your daily streak.`}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <Button size="lg" asChild>
-              <a href="/signup">{isAr ? "إنشاء حساب مجاني" : isId ? "Daftar Gratis" : "Sign Up Free"}</a>
+              <a href="/signup">{isAr ? "إنشاء حساب مجاني" : isId ? "Daftar Gratis" : de("Sign Up Free")}</a>
             </Button>
             <Button variant="outline" asChild>
-              <a href="/login">{isAr ? "تسجيل الدخول" : isId ? "Masuk" : "Log In"}</a>
+              <a href="/login">{isAr ? "تسجيل الدخول" : isId ? "Masuk" : de("Log In")}</a>
             </Button>
           </div>
           {/* It read "200+ students already joined". "Already joined" scopes
@@ -401,7 +402,7 @@ const GamesPage = () => {
               activity is ~102 accounts. 200+ is every student Reham has
               taught across 13 years, so the line now says that, from
               @/lib/trustFigures. */}
-          <p className="text-xs text-muted-foreground">{isAr ? "بدون بطاقة ائتمان" : isId ? "Tanpa kartu kredit" : "No credit card needed"} · {trustCopy(language).studentsTaught}</p>
+          <p className="text-xs text-muted-foreground">{isAr ? "بدون بطاقة ائتمان" : isId ? "Tanpa kartu kredit" : de("No credit card needed")} · {trustCopy(language).studentsTaught}</p>
         </div>
       );
     }
@@ -468,7 +469,7 @@ const GamesPage = () => {
         <section id="all-games" className="py-10 px-4 scroll-mt-24">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-lg font-bold text-foreground mb-4">
-              {isAr ? `كل الألعاب (${toArabicDigits(games.length)})` : isId ? `Semua game (${games.length})` : `All games (${games.length})`}
+              {isAr ? `كل الألعاب (${toArabicDigits(games.length)})` : isId ? `Semua game (${games.length})` : deT`All games (${games.length})`}
             </h2>
             {/* Grouped by world, in journey order. Same catalog, same gate:
                 every id comes from gameWorlds(), which is GAMES_CATALOG grouped
@@ -485,7 +486,7 @@ const GamesPage = () => {
                       <KloverIcon name={world.icon} className="h-9 w-9" />
                       <h3 className="text-base md:text-lg font-bold text-foreground">{isAr ? world.nameAr : world.name}</h3>
                       <span className="text-xs text-muted-foreground">
-                        {isAr ? `${toArabicDigits(worldGames.length)} ${arGames(worldGames.length)}` : isId ? `${worldGames.length} game` : `${worldGames.length} games`}
+                        {isAr ? `${toArabicDigits(worldGames.length)} ${arGames(worldGames.length)}` : isId ? `${worldGames.length} game` : deT`${worldGames.length} games`}
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -521,7 +522,7 @@ const GamesPage = () => {
                               )}
                               {isFree && !isLoggedIn && (
                                 <div className="absolute top-3 end-3">
-                                  <span className="rounded bg-klovers-yellow text-charcoal border border-charcoal px-1.5 py-0.5 text-[10px] font-extrabold">{isAr ? "مجاني" : isId ? "GRATIS" : "FREE"}</span>
+                                  <span className="rounded bg-klovers-yellow text-charcoal border border-charcoal px-1.5 py-0.5 text-[10px] font-extrabold">{isAr ? "مجاني" : isId ? "GRATIS" : de("FREE")}</span>
                                 </div>
                               )}
                               <div className="flex items-start gap-3">
@@ -534,7 +535,7 @@ const GamesPage = () => {
                                     {isActive ? (
                                       <span className="text-[11px] font-bold rounded-full bg-charcoal text-klovers-yellow px-2.5 py-0.5">{t("games.playing")}</span>
                                     ) : !isLocked ? (
-                                      <span className="text-[11px] font-bold rounded-full bg-klovers-yellow text-charcoal border-2 border-charcoal px-2.5 py-0.5">{isAr ? "لعب" : isId ? "Main" : "Play"}</span>
+                                      <span className="text-[11px] font-bold rounded-full bg-klovers-yellow text-charcoal border-2 border-charcoal px-2.5 py-0.5">{isAr ? "لعب" : isId ? "Main" : de("Play")}</span>
                                     ) : null}
                                   </div>
                                 </div>
@@ -604,7 +605,7 @@ const GamesPage = () => {
                 className="w-14 h-14 rounded-full border-[3px] border-klovers-yellow bg-ivory dark:bg-muted object-contain p-1 shadow-sm shrink-0"
               />
               <p className="bg-muted text-foreground rounded-2xl px-4 py-2.5 text-sm">
-                {isAr ? "لنرَ ما تحفظه الذاكرة." : isId ? "Ayo lihat apa yang masih kamu ingat." : "Let's see what you remember."}
+                {isAr ? "لنرَ ما تحفظه الذاكرة." : isId ? "Ayo lihat apa yang masih kamu ingat." : de("Let's see what you remember.")}
               </p>
             </div>
           )}
@@ -637,21 +638,21 @@ const GamesPage = () => {
             no story/world content. */}
         <section className="mx-auto mt-10 max-w-2xl px-4" aria-labelledby="games-guides-heading">
           <h2 id="games-guides-heading" className="text-lg font-bold text-foreground mb-3">
-            {isAr ? "أدلة للدراسة بعد اللعب" : isId ? "Panduan belajar untuk melengkapi game" : "Study guides to go with the games"}
+            {isAr ? "أدلة للدراسة بعد اللعب" : isId ? "Panduan belajar untuk melengkapi game" : de("Study guides to go with the games")}
           </h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {[
-              { slug: "learn-korean-alphabet-hangul-guide", en: "Learn the Korean alphabet (Hangul)", ar: "تعلّم الأبجدية الكورية (هانغول)" },
-              { slug: "50-essential-korean-words-beginners", en: "50 basic Korean words for beginners", ar: "50 كلمة كورية أساسية للمبتدئين" },
-              { slug: "korean-food-vocabulary", en: "Food in Korean: 60 food words", ar: "مفردات الطعام الكوري: 60 كلمة" },
-              { slug: "how-to-learn-korean-faster", en: "10 practical ways to learn Korean faster", ar: "10 طرق عملية لتعلّم الكورية أسرع" },
+              { slug: "learn-korean-alphabet-hangul-guide", slugDe: "hangul-lernen-koreanisches-alphabet", en: "Learn the Korean alphabet (Hangul)", ar: "تعلّم الأبجدية الكورية (هانغول)" },
+              { slug: "50-essential-korean-words-beginners", slugDe: "50-koreanische-woerter-anfaenger", en: "50 basic Korean words for beginners", ar: "50 كلمة كورية أساسية للمبتدئين" },
+              { slug: "korean-food-vocabulary", slugDe: "koreanisches-essen-gerichte-bestellen", en: "Food in Korean: 60 food words", ar: "مفردات الطعام الكوري: 60 كلمة" },
+              { slug: "how-to-learn-korean-faster", slugDe: "koreanisch-lernen-anfaenger-fahrplan", en: "10 practical ways to learn Korean faster", ar: "10 طرق عملية لتعلّم الكورية أسرع" },
             ].map((g) => (
               <li key={g.slug}>
                 <Link
-                  to={`/blog/${g.slug}${isAr ? "-ar" : ""}`}
+                  to={`/blog/${language === "de" ? g.slugDe : `${g.slug}${isAr ? "-ar" : ""}`}`}
                   className="block rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  {isAr ? g.ar : g.en}
+                  {isAr ? g.ar : de(g.en)}
                 </Link>
               </li>
             ))}
@@ -701,7 +702,7 @@ const GamesPage = () => {
                 setShowSignupNudge(false);
               }}
               className="absolute top-3 end-3 z-10 p-1.5 rounded-full bg-background/80 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label={isAr ? "إغلاق" : isId ? "Tutup" : "Close"}
+              aria-label={isAr ? "إغلاق" : isId ? "Tutup" : de("Close")}
             >
               <X className="h-4 w-4 text-muted-foreground" />
             </button>
@@ -711,7 +712,7 @@ const GamesPage = () => {
                   the two friends finding the glowing clover egg. */}
               <img
                 src={EGG_TEASER}
-                alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : isId ? "Dua teman menemukan telur semanggi yang bercahaya di malam hari" : "Two friends discovering a glowing clover egg at night"}
+                alt={isAr ? "صديقان يكتشفان بيضة البرسيم المضيئة في الليل" : isId ? "Dua teman menemukan telur semanggi yang bercahaya di malam hari" : de("Two friends discovering a glowing clover egg at night")}
                 width={1600}
                 height={900}
                 decoding="async"
@@ -719,17 +720,17 @@ const GamesPage = () => {
               />
               <h2 className="text-xl font-bold text-foreground">
                 {cheered
-                  ? (isAr ? "عمل رائع! 잘했어요" : isId ? "Kerja bagus! 잘했어요" : "Nice work! 잘했어요")
-                  : (isAr ? "قريب جدًا، والمحاولة التالية أقرب" : isId ? "Hampir berhasil, coba lagi!" : "So close, try again!")}
+                  ? (isAr ? "عمل رائع! 잘했어요" : isId ? "Kerja bagus! 잘했어요" : de("Nice work! 잘했어요"))
+                  : (isAr ? "قريب جدًا، والمحاولة التالية أقرب" : isId ? "Hampir berhasil, coba lagi!" : de("So close, try again!"))}
               </h2>
-              <p className="text-sm text-muted-foreground">{isAr ? `حساب مجاني يحفظ التقدّم ويفتح جميع الألعاب الـ ${toArabicDigits(games.length)}.` : isId ? `Buat akun gratis untuk menyimpan progresmu dan membuka semua ${games.length} game.` : `Create a free account to save your progress and unlock all ${games.length} games.`}</p>
+              <p className="text-sm text-muted-foreground">{isAr ? `حساب مجاني يحفظ التقدّم ويفتح جميع الألعاب الـ ${toArabicDigits(games.length)}.` : isId ? `Buat akun gratis untuk menyimpan progresmu dan membuka semua ${games.length} game.` : deT`Create a free account to save your progress and unlock all ${games.length} games.`}</p>
             </div>
 
             <div className="space-y-2">
               {[
-                { icon: "achievement-star" as const, text: isAr ? "حفظ نقاط الخبرة والسلسلة اليومية" : isId ? "Simpan XP dan rentetan harianmu" : "Save your XP and streak" },
-                { icon: "controller" as const, text: isAr ? `فتح جميع الألعاب الكورية الـ ${toArabicDigits(games.length)}` : isId ? `Buka semua ${games.length} game bahasa Korea` : `Unlock all ${games.length} Korean games` },
-                { icon: "progress" as const, text: isAr ? "تتبّع التقدّم في التعلّم" : isId ? "Lacak progres belajarmu" : "Track your learning progress" },
+                { icon: "achievement-star" as const, text: isAr ? "حفظ نقاط الخبرة والسلسلة اليومية" : isId ? "Simpan XP dan rentetan harianmu" : de("Save your XP and streak") },
+                { icon: "controller" as const, text: isAr ? `فتح جميع الألعاب الكورية الـ ${toArabicDigits(games.length)}` : isId ? `Buka semua ${games.length} game bahasa Korea` : deT`Unlock all ${games.length} Korean games` },
+                { icon: "progress" as const, text: isAr ? "تتبّع التقدّم في التعلّم" : isId ? "Lacak progres belajarmu" : de("Track your learning progress") },
               ].map(({ icon, text }) => (
                 <div key={text} className="flex items-center gap-2 text-sm text-foreground">
                   <BrandIcon name={icon} className="h-7 w-7" />
@@ -749,7 +750,7 @@ const GamesPage = () => {
                   href={`/signup?redirect=${encodeURIComponent(window.location.pathname)}`}
                   onClick={() => void logGameEvent({ source_type: "signup_nudge_clicked", cta_label: "signup" })}
                 >
-                  {isAr ? "إنشاء حساب مجاني" : isId ? "Daftar Gratis" : "Sign Up Free"}
+                  {isAr ? "إنشاء حساب مجاني" : isId ? "Daftar Gratis" : de("Sign Up Free")}
                 </a>
               </Button>
               {/* Right under Sign Up, not at the bottom: on a phone the
@@ -762,7 +763,7 @@ const GamesPage = () => {
                   href={`/login?redirect=${encodeURIComponent(window.location.pathname)}`}
                   onClick={() => void logGameEvent({ source_type: "signup_nudge_clicked", cta_label: "login" })}
                 >
-                  {isAr ? "حساب موجود بالفعل؟ تسجيل الدخول" : isId ? "Sudah punya akun? Masuk" : "Already have an account? Log in"}
+                  {isAr ? "حساب موجود بالفعل؟ تسجيل الدخول" : isId ? "Sudah punya akun? Masuk" : de("Already have an account? Log in")}
                 </a>
               </Button>
             </div>
@@ -774,7 +775,7 @@ const GamesPage = () => {
               }}
               className="w-full text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              {isAr ? "مواصلة اللعب كضيف" : isId ? "Lanjutkan bermain sebagai tamu" : "Continue playing as guest"}
+              {isAr ? "مواصلة اللعب كضيف" : isId ? "Lanjutkan bermain sebagai tamu" : de("Continue playing as guest")}
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -51,7 +52,7 @@ function milestoneLabel(m: { milestone_type: string; milestone_name: string; tar
 export function AchievementMilestoneCard() {
   const { groupedMilestones, completionPercentage, newlyAchieved } = useMilestones();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   if (groupedMilestones.length === 0) {
     return (
@@ -162,7 +163,7 @@ export function AchievementMilestoneCard() {
 
                       {milestone.is_achieved && milestone.achieved_at && (
                         <p className="text-xs text-muted-foreground">
-                          {new Date(milestone.achieved_at).toLocaleDateString(language === "ar" ? "ar-EG-u-nu-latn" : "en-GB")}
+                          {new Date(milestone.achieved_at).toLocaleDateString(language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB")}
                         </p>
                       )}
                     </div>
@@ -177,7 +178,7 @@ export function AchievementMilestoneCard() {
             <p className="text-xs text-muted-foreground">
               {completionPercentage === 100
                 ? tr("🌟 Amazing! You've achieved all milestones!", "🌟 رائع! حققت كل الإنجازات!")
-                : tr(`${100 - completionPercentage}% to go! Keep learning and unlock more achievements.`, `باقي ${100 - completionPercentage}%! واصل التعلّم لفتح إنجازات أكثر.`)}
+                : tr(deT`${100 - completionPercentage}% to go! Keep learning and unlock more achievements.`, `باقي ${100 - completionPercentage}%! واصل التعلّم لفتح إنجازات أكثر.`)}
             </p>
           </div>
         </CardContent>

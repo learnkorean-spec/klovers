@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { studentCalendarDaysUntil } from "@/lib/studentDashboardDate";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -39,7 +40,7 @@ function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) 
   const days = daysUntil(d);
   if (days === 0) return t("dashboardPage.todayPlain");
   if (days === 1) return t("dashboardPage.tomorrowPlain");
-  const locale = language === "ar" ? "ar-EG-u-nu-latn" : "en-US";
+  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US";
   return date.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" });
 }
 
@@ -85,13 +86,15 @@ const UpcomingSessionsCard = ({ sessions: sessionsProp, zoomUrl: zoomUrlProp, sh
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) { setLoading(false); return; }
 
-      const [sessRes, zoomRes] = await Promise.all([
-        (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id }),
-        (supabase as any).from("app_settings").select("value").eq("key", "zoom_meeting_url").maybeSingle(),
-      ]);
-
+      const sessRes = await (supabase as any).rpc("get_student_upcoming_sessions", { p_user_id: session.user.id });
+      if (sessRes.error) console.error("[UpcomingSessionsCard] classes:", sessRes.error.message);
       if (!sessRes.error && sessRes.data) setSessions(sessRes.data);
-      if (!zoomRes.error && zoomRes.data) setZoomUrl((zoomRes.data as any).value || null);
+      const groupId = sessRes.data?.[0]?.group_id;
+      if (groupId) {
+        const { data: room, error: roomError } = await supabase.from("pkg_groups").select("meeting_url").eq("id", groupId).maybeSingle();
+        if (roomError) console.error("[UpcomingSessionsCard] room:", roomError.message);
+        setZoomUrl(room?.meeting_url ?? null);
+      }
       setLoading(false);
     };
     load();
@@ -157,7 +160,7 @@ const UpcomingSessionsCard = ({ sessions: sessionsProp, zoomUrl: zoomUrlProp, sh
                 <span dir="ltr">{localizeClock(nextLocal.timeFormatted, language)}</span> · {next.duration_min} {t("dashboardPage.minutesShort")} · <span dir="ltr">{userTz.replace(/_/g, " ")}</span>
               </p>
               <p className="text-[11px] text-muted-foreground break-words">({formatDate(next.session_date, language, t)} <span dir="ltr">{localizeClock(formatTime(next.start_time), language)}</span> <span dir="ltr">{(next.timezone || "Africa/Cairo").replace(/_/g, " ")}</span>)</p>
-              <p className="text-xs text-muted-foreground mt-1">{next.group_name} · {getLevelShortLabel(next.level, language) || next.level}</p>
+              <p className="text-xs text-muted-foreground mt-1">{next.group_name} · {de(getLevelShortLabel(next.level, language)) || next.level}</p>
 
               {/* Join Class button */}
               {showJoinAction && zoomUrl && days === 0 && (

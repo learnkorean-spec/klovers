@@ -133,7 +133,7 @@ export default function MyJourney({
                       )}
                     >
                       <Ko className={cn("text-xs", d.found ? "text-charcoal/70" : "text-ivory/45")}>{d.ko}</Ko>
-                      {d.label[isAr ? "ar" : "en"]}
+                      {de(d.label[isAr ? "ar" : "en"])}
                       {d.found && <span className="sr-only">{isAr ? " (مكتشفة)" : isId ? " (ditemukan)" : " (discovered)"}</span>}
                     </li>
                   ))}
@@ -192,8 +192,8 @@ export default function MyJourney({
                       >
                         {s.num}
                       </span>
-                      <span className="hidden text-center text-xs font-semibold text-ivory/80 sm:block">{s.short[isAr ? "ar" : "en"]}</span>
-                      <span className="sr-only sm:hidden">{s.title[isAr ? "ar" : "en"]}</span>
+                      <span className="hidden text-center text-xs font-semibold text-ivory/80 sm:block">{de(s.short[isAr ? "ar" : "en"])}</span>
+                      <span className="sr-only sm:hidden">{de(s.title[isAr ? "ar" : "en"])}</span>
                     </button>
                   </li>
                 );

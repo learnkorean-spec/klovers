@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -154,15 +155,15 @@ function ExchangeAppNav({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
     <div dir="ltr" className="relative mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
-      <Link to={isAr ? "/ar/exchange" : "/exchange"} className="flex min-h-11 items-center gap-2.5" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : "Back to PolyglotMatch"}>
+      <Link to={isAr ? "/ar/exchange" : "/exchange"} className="flex min-h-11 items-center gap-2.5" aria-label={isAr ? "العودة إلى PolyglotMatch" : isId ? "Kembali ke PolyglotMatch" : de("Back to PolyglotMatch")}>
         <span className="flex h-9 w-9 items-center justify-center pm-fuse rounded-lg text-sm font-extrabold text-[#0C0A16]">P</span>
         <span className="flex flex-col leading-tight">
           <span className="text-[15px] font-extrabold tracking-tight">PolyglotMatch</span>
-          <span className="text-[11px] font-bold text-[#FFE600]">{isAr ? "من كلوفرز" : isId ? "dari Klovers" : "by Klovers"}</span>
+          <span className="text-[11px] font-bold text-[#FFE600]">{isAr ? "من كلوفرز" : isId ? "dari Klovers" : de("by Klovers")}</span>
         </span>
       </Link>
       <Link to={isAr ? "/ar" : "/"} className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-[13px] font-bold text-[#D9D4F0] transition hover:border-white/40">
-        {isAr ? "موقع كلوفرز" : isId ? "Situs Klovers" : "Klovers home"}
+        {isAr ? "موقع كلوفرز" : isId ? "Situs Klovers" : de("Klovers home")}
       </Link>
     </div>
   );
@@ -199,7 +200,7 @@ function ExchangeAppFooter({ isAr }: { isAr: boolean }) {
   const isId = useLanguage().language === "id";
   return (
     <div className="border-t border-white/[0.08] px-4 py-5 text-center text-[12px] text-[#A79FC9]">
-      {isAr ? "PolyglotMatch © ٢٠٢٦، من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : "PolyglotMatch © 2026, by Klovers"}
+      {isAr ? "PolyglotMatch © ٢٠٢٦، من كلوفرز" : isId ? "PolyglotMatch © 2026, dari Klovers" : de("PolyglotMatch © 2026, by Klovers")}
     </div>
   );
 }
@@ -270,7 +271,7 @@ export default function LanguageExchangePage() {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId && id ? id : de(en));
 
   useSEO({
     title: tr("Language Exchange | Klovers", "تبادل اللغة | كلوفرز", "Pertukaran Bahasa | Klovers"),
@@ -591,7 +592,7 @@ function DiscoverDeck({
     } else {
       const passedProfile = current;
       toast({
-        description: tr(`Passed on ${passedProfile.display_name}`, `تخطّيت ${passedProfile.display_name}`, `Melewati ${passedProfile.display_name}`),
+        description: tr(deT`Passed on ${passedProfile.display_name}`, `تخطّيت ${passedProfile.display_name}`, `Melewati ${passedProfile.display_name}`),
         action: (
           <ToastAction altText={tr("Undo", "تراجع", "Batalkan")} onClick={() => undoPass(passedProfile)}>
             <Undo2 className="me-1 h-3.5 w-3.5" />
@@ -733,7 +734,7 @@ function DiscoverDeck({
           <DialogHeader>
             <DialogTitle className="pm-animate-pop text-2xl">{tr("It's a match! 🎉", "لقد تطابقتما! 🎉", "Ini kecocokan! 🎉")}</DialogTitle>
             <DialogDescription>
-              {tr(`You and ${matchedWith?.display_name} both liked each other. Find them in Matches.`, `أنت و${matchedWith?.display_name} أعجب كل منكما بالآخر. ستجد المحادثة في التطابقات.`, `Kamu dan ${matchedWith?.display_name} sama-sama menyukai satu sama lain. Temukan mereka di Kecocokan.`)}
+              {tr(deT`You and ${matchedWith?.display_name} both liked each other. Find them in Matches.`, `أنت و${matchedWith?.display_name} أعجب كل منكما بالآخر. ستجد المحادثة في التطابقات.`, `Kamu dan ${matchedWith?.display_name} sama-sama menyukai satu sama lain. Temukan mereka di Kecocokan.`)}
             </DialogDescription>
           </DialogHeader>
           <CastLine who="cluby" isAr={isAr} compact>
@@ -1260,7 +1261,7 @@ function ChatDialog({
 
   // Put in the text box, not sent: the learner can change it first.
   const icebreakers = [
-    tr(`Hi ${partner.display_name}! Why did you start learning a language?`, `أهلًا ${partner.display_name}! ما سبب اهتمامك بتعلّم اللغات؟`, `Hai ${partner.display_name}! Kenapa kamu mulai belajar bahasa?`),
+    tr(deT`Hi ${partner.display_name}! Why did you start learning a language?`, `أهلًا ${partner.display_name}! ما سبب اهتمامك بتعلّم اللغات؟`, `Hai ${partner.display_name}! Kenapa kamu mulai belajar bahasa?`),
     tr("Which word did you learn this week?", "ما الكلمة الجديدة التي تعلّمتها هذا الأسبوع؟", "Kata apa yang kamu pelajari minggu ini?"),
     tr("Shall we practice for 10 minutes this week?", "هل نتدرّب معًا 10 دقائق هذا الأسبوع؟", "Mau berlatih 10 menit minggu ini?"),
   ];
@@ -1513,7 +1514,7 @@ function ProfileEditor({
     { id: "ex-avatar", step: 0, done: !!draft.avatar_url, label: tr("avatar", "الصورة الرمزية", "avatar") },
     { id: "ex-gender", step: 0, done: !!draft.gender, label: tr("gender", "الجنس", "jenis kelamin") },
     { id: "ex-name", step: 0, done: draft.display_name.trim().length >= 2, label: tr("name", "الاسم", "nama") },
-    { id: "ex-age", step: 0, done: draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE, label: tr(`age (${EXCHANGE_MIN_AGE}+)`, `العمر (${EXCHANGE_MIN_AGE}+)`, `usia (${EXCHANGE_MIN_AGE}+)`) },
+    { id: "ex-age", step: 0, done: draft.age != null && draft.age >= EXCHANGE_MIN_AGE && draft.age <= EXCHANGE_MAX_AGE, label: tr(deT`age (${EXCHANGE_MIN_AGE}+)`, `العمر (${EXCHANGE_MIN_AGE}+)`, `usia (${EXCHANGE_MIN_AGE}+)`) },
     { id: "ex-speak", step: 1, done: draft.native_languages.length > 0, label: tr("languages you speak", "اللغات المُتحدَّثة", "bahasa yang kamu kuasai") },
     { id: "ex-learn", step: 1, done: draft.learning_languages.length > 0, label: tr("languages you're learning", "اللغات قيد التعلّم", "bahasa yang kamu pelajari") },
     { id: "ex-goals", step: 2, done: draft.goals.length > 0, label: tr("what you're looking for", "ما تبحث عنه", "yang kamu cari") },
@@ -1577,7 +1578,7 @@ function ProfileEditor({
         <div>
           <div className="mb-2 flex items-center justify-between text-sm">
             <h2 className="text-lg font-extrabold">{stepTitles[step]}</h2>
-            <span className="text-muted-foreground">{tr(`Step ${step + 1} of 3`, `الخطوة ${step + 1} من 3`, `Langkah ${step + 1} dari 3`)}</span>
+            <span className="text-muted-foreground">{tr(deT`Step ${step + 1} of 3`, `الخطوة ${step + 1} من 3`, `Langkah ${step + 1} dari 3`)}</span>
           </div>
           <div className="flex gap-1.5" aria-hidden="true">
             {stepTitles.map((t, n) => (
@@ -1608,8 +1609,8 @@ function ProfileEditor({
                     : "border-[#FFE600]/50 opacity-85 hover:border-[#FFE600] hover:opacity-100"
                 }`}
                 style={{ backgroundColor: style.bg }}
-                aria-label={style.label ? (isAr ? style.label.ar : style.label.en) : style.key}
-                title={style.label ? (isAr ? style.label.ar : style.label.en) : undefined}
+                aria-label={style.label ? (isAr ? style.label.ar : de(style.label.en)) : style.key}
+                title={style.label ? (isAr ? style.label.ar : de(style.label.en)) : undefined}
                 aria-pressed={selected}
               >
                 <AvatarArt avatarKey={style.key} className="h-full w-full" />
@@ -1658,7 +1659,7 @@ function ProfileEditor({
                 aria-pressed={draft.gender === g.key}
                 onClick={() => setDraft((d) => ({ ...d, gender: g.key }))}
               >
-                {isAr ? g.ar : isId ? g.id : g.en}
+                {isAr ? g.ar : isId ? g.id : de(g.en)}
               </Button>
             ))}
           </div>
@@ -1676,7 +1677,7 @@ function ProfileEditor({
             <SelectContent className="dark pm-night text-foreground">
               {EXCHANGE_LOOKING_FOR_GENDERS.map((g) => (
                 <SelectItem key={g.key} value={g.key}>
-                  {isAr ? g.ar : isId ? g.id : g.en}
+                  {isAr ? g.ar : isId ? g.id : de(g.en)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -1686,7 +1687,7 @@ function ProfileEditor({
 
       <p className="flex items-start gap-3 rounded-2xl border border-[#FF3EA5]/30 bg-[#FF3EA5]/5 p-3.5 text-[13px] leading-relaxed text-[#D9D4F0]">
         <img src="/assets/exchange/avatars/adam-classic.webp" alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#FF3EA5]/60" />
-        <span><strong>{tr("Adam: keep it safe.", "آدم: حافظ على سلامتك.", "Adam: tetap aman.")}</strong>{" "}{tr(`You must be ${EXCHANGE_MIN_AGE} or older. Never send money or passwords, and report anyone who makes you uncomfortable.`, `يجب ألا يقل العمر عن ${EXCHANGE_MIN_AGE} عامًا. لا ترسل أموالًا أو كلمات مرور، وأبلغ عن أي شخص يزعجك.`, `Usiamu harus ${EXCHANGE_MIN_AGE} tahun ke atas. Jangan kirim uang atau kata sandi, dan laporkan siapa pun yang membuatmu tidak nyaman.`)}</span>
+        <span><strong>{tr("Adam: keep it safe.", "آدم: حافظ على سلامتك.", "Adam: tetap aman.")}</strong>{" "}{tr(deT`You must be ${EXCHANGE_MIN_AGE} or older. Never send money or passwords, and report anyone who makes you uncomfortable.`, `يجب ألا يقل العمر عن ${EXCHANGE_MIN_AGE} عامًا. لا ترسل أموالًا أو كلمات مرور، وأبلغ عن أي شخص يزعجك.`, `Usiamu harus ${EXCHANGE_MIN_AGE} tahun ke atas. Jangan kirim uang atau kata sandi, dan laporkan siapa pun yang membuatmu tidak nyaman.`)}</span>
       </p>
       </div>
 
@@ -1696,7 +1697,7 @@ function ProfileEditor({
         <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_LANGUAGES.map((l) => (
             <ToggleChip key={l.code} on={draft.native_languages.includes(l.code)} onToggle={() => toggleFromList("native_languages", l.code)}>
-              {isAr ? l.ar : isId ? l.id : l.en}
+              {isAr ? l.ar : isId ? l.id : de(l.en)}
             </ToggleChip>
           ))}
         </div>
@@ -1707,7 +1708,7 @@ function ProfileEditor({
         <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_LANGUAGES.map((l) => (
             <ToggleChip key={l.code} on={draft.learning_languages.includes(l.code)} onToggle={() => toggleFromList("learning_languages", l.code)}>
-              {isAr ? l.ar : isId ? l.id : l.en}
+              {isAr ? l.ar : isId ? l.id : de(l.en)}
             </ToggleChip>
           ))}
         </div>
@@ -1719,12 +1720,12 @@ function ProfileEditor({
       <div id="ex-goals">
         <Label>{tr("What are you looking for?", "ما الذي تبحث عنه؟", "Apa yang kamu cari?")} *</Label>
         <p className="mt-1 text-xs text-muted-foreground">
-          {tr(`Pick up to ${EXCHANGE_MAX_GOALS}: a study partner, a culture friend, TOPIK prep, or whatever fits.`, `اختر حتى ${EXCHANGE_MAX_GOALS}: شريك دراسة، صديق ثقافي، تحضير TOPIK، أو ما يناسبك.`, `Pilih hingga ${EXCHANGE_MAX_GOALS}: teman belajar, teman budaya, persiapan TOPIK, atau yang lainnya.`)}
+          {tr(deT`Pick up to ${EXCHANGE_MAX_GOALS}: a study partner, a culture friend, TOPIK prep, or whatever fits.`, `اختر حتى ${EXCHANGE_MAX_GOALS}: شريك دراسة، صديق ثقافي، تحضير TOPIK، أو ما يناسبك.`, `Pilih hingga ${EXCHANGE_MAX_GOALS}: teman belajar, teman budaya, persiapan TOPIK, atau yang lainnya.`)}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_GOALS.map((g) => (
             <ToggleChip key={g.key} on={draft.goals.includes(g.key)} onToggle={() => toggleFromList("goals", g.key, EXCHANGE_MAX_GOALS)}>
-              {isAr ? g.ar : isId ? g.id : g.en}
+              {isAr ? g.ar : isId ? g.id : de(g.en)}
             </ToggleChip>
           ))}
         </div>
@@ -1745,7 +1746,7 @@ function ProfileEditor({
                     return { ...d, availability_slots: on ? kept : [...kept, ...q.slots].slice(-EXCHANGE_AVAILABILITY_MAX) };
                   })
                 }>
-                {isAr ? q.ar : isId ? q.id : q.en}
+                {isAr ? q.ar : isId ? q.id : de(q.en)}
               </ToggleChip>
             );
           })}
@@ -1761,12 +1762,12 @@ function ProfileEditor({
               <div key={idx} className="grid grid-cols-2 gap-2">
                 <Select dir={isAr ? "rtl" : "ltr"} value={day} onValueChange={(v) => setSlotPart(idx, "day", v)}>
                   <SelectTrigger>
-                    <SelectValue placeholder={tr(`Day ${idx + 1}`, `اليوم ${idx + 1}`, `Hari ${idx + 1}`)} />
+                    <SelectValue placeholder={tr(deT`Day ${idx + 1}`, `اليوم ${idx + 1}`, `Hari ${idx + 1}`)} />
                   </SelectTrigger>
                   <SelectContent className="dark pm-night text-foreground">
                     {EXCHANGE_DAYS.map((d) => (
                       <SelectItem key={d.en} value={d.en}>
-                        {isAr ? d.ar : isId ? d.id : d.en}
+                        {isAr ? d.ar : isId ? d.id : de(d.en)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1778,7 +1779,7 @@ function ProfileEditor({
                   <SelectContent className="dark pm-night text-foreground">
                     {EXCHANGE_TIME_BUCKETS.map((b) => (
                       <SelectItem key={b.key} value={b.key}>
-                        {isAr ? b.ar : isId ? b.id : b.en}
+                        {isAr ? b.ar : isId ? b.id : de(b.en)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1799,7 +1800,7 @@ function ProfileEditor({
         <div className="mt-2 flex flex-wrap gap-2">
           {EXCHANGE_INTERESTS.map((i) => (
             <ToggleChip key={i.key} on={draft.interests.includes(i.key)} onToggle={() => toggleFromList("interests", i.key, 8)}>
-              {isAr ? i.ar : isId ? i.id : i.en}
+              {isAr ? i.ar : isId ? i.id : de(i.en)}
             </ToggleChip>
           ))}
         </div>
@@ -1935,7 +1936,7 @@ function ReportDialog({
             <SelectContent className="dark pm-night text-foreground">
               {REPORT_REASONS.map((r) => (
                 <SelectItem key={r.key} value={r.key}>
-                  {isAr ? r.ar : isId ? r.id : r.en}
+                  {isAr ? r.ar : isId ? r.id : de(r.en)}
                 </SelectItem>
               ))}
             </SelectContent>

@@ -562,9 +562,10 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
   const dateLabel = (d: string | null) =>
     d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) : "";
 
-  const resolvePrivate = async (sessionId: string, outcome: "attended" | "cancelled_no_charge" | "no_show_charged") => {
+  const resolvePrivate = async (sessionId: string, outcome: "attended" | "cancelled_no_charge" | "absent_excused") => {
     setBusyId(sessionId);
-    const counted = outcome === "attended" || outcome === "no_show_charged";
+    // Re, 24 Dec 2026: a private class the student missed is not counted (a group class is).
+    const counted = outcome === "attended";
     const { error } = await supabase
       .from("student_class_sessions")
       .update({ outcome, counted, confirmed_at: new Date().toISOString() })
@@ -621,7 +622,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
             <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "cancelled_no_charge")} title="Class did not happen. No credit is used.">
               Cancel
             </Button>
-            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "no_show_charged")} title="Student did not come. The class is counted.">
+            <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "absent_excused")} title="Student did not come. A private class is not counted.">
               No show
             </Button>
           </div>
@@ -639,7 +640,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
             <Button size="sm" variant="outline" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "excused")} title="Class did not happen. No charge.">
               Cancel
             </Button>
-            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "absent")} title="Student did not come.">
+            <Button size="sm" variant="destructive" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "absent")} title="Student did not come. A group class is counted.">
               No show
             </Button>
           </div>

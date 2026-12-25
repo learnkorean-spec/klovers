@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +33,7 @@ export const KoreanLevelCard = ({
       {profileLevel ? (
         <div className="flex items-center justify-between">
           <div>
-            <Badge className="text-sm px-3 py-1">{getLevelShortLabel(profileLevel, language) || profileLevel}</Badge>
+            <Badge className="text-sm px-3 py-1">{de(getLevelShortLabel(profileLevel, language)) || profileLevel}</Badge>
             {/* No score out of anything: the old test scored out of 30 and the
                 merged one out of up to 62, so a fixed "/40" was wrong either
                 way. The date is what a student can act on — how stale it is. */}

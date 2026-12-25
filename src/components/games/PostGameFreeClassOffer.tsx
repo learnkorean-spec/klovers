@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
@@ -39,14 +40,14 @@ export const offerCopy = ({ isAr, isId }: Copy) => ({
     ? "تريد أن تتعلم الكورية فعلًا؟ جرّب حصة أولى مجانية مع معلمة حقيقية."
     : isId
       ? "Mau benar-benar belajar bahasa Korea? Coba kelas pertama gratis bersama guru sungguhan."
-      : "Want to really learn Korean? Try a free first class with a real teacher.",
-  button: isAr ? "احجز حصتك المجانية" : isId ? "Pesan kelas gratismu" : "Book my free class",
+      : de("Want to really learn Korean? Try a free first class with a real teacher."),
+  button: isAr ? "احجز حصتك المجانية" : isId ? "Pesan kelas gratismu" : de("Book my free class"),
   nudgeLink: isAr
     ? "أو احجز حصة مجانية مع معلمة حقيقية"
     : isId
       ? "Atau pesan kelas gratis bersama guru sungguhan"
-      : "Or book a free class with a real teacher",
-  dismiss: isAr ? "إغلاق" : isId ? "Tutup" : "Dismiss",
+      : de("Or book a free class with a real teacher"),
+  dismiss: isAr ? "إغلاق" : isId ? "Tutup" : de("Dismiss"),
 });
 
 const logClick = (gameId: string, placement: OfferPlacement) =>

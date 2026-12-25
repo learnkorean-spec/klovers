@@ -1,6 +1,7 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { format } from "date-fns";
-import { arEG } from "date-fns/locale";
+import { arEG, de as deLocale, zhCN } from "date-fns/locale";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -48,7 +49,7 @@ const useTr = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  return { isAr, isId, tr: (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en) };
+  return { isAr, isId, tr: (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en)) };
 };
 
 interface EligibleEnrollment {
@@ -138,7 +139,7 @@ const NegativeBalanceBanner = ({ remaining }: { remaining: number }) => {
         <p className="text-sm font-medium text-foreground">{tr("Balance negative", "الرصيد بالسالب", "Saldo negatif")} (<span dir="ltr">{remaining}</span>)</p>
         <p className="text-xs text-muted-foreground">
           {tr(
-            `You've exceeded your package by ${overCount} ${overCount === 1 ? "class" : "classes"}. Allowed until −3. A reminder will be sent.`,
+            deT`You've exceeded your package by ${overCount} ${overCount === 1 ? "class" : "classes"}. Allowed until −3. A reminder will be sent.`,
             `تجاوزت باقتك، الحصص الإضافية: ${overCount}. المسموح حتى −3، وسيصلك تذكير.`,
             `Kamu melebihi paketmu sebanyak ${overCount} kelas. Diperbolehkan hingga −3, dan kamu akan menerima pengingat.`,
           )}
@@ -173,7 +174,8 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
   const { isAr, isId, tr } = useTr();
-  const dateFnsLocale = isAr ? arEG : undefined;
+  const { language } = useLanguage();
+  const dateFnsLocale = isAr ? arEG : language === "de" ? deLocale : language === "zh" ? zhCN : undefined;
 
   const loadData = useCallback(async () => {
     const [eligible, privateStudent] = await Promise.all([
@@ -252,12 +254,12 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
         title: approved ? tr("Attendance confirmed!", "تم تأكيد الحضور!", "Kehadiran dikonfirmasi!") : tr("Attendance submitted!", "تم إرسال الحضور!", "Kehadiran terkirim!"),
         description: approved
           ? tr(
-              `${format(date, "MMM d, yyyy")} confirmed automatically: ${result.sessions_remaining} session(s) left.`,
+              deT`${format(date, "MMM d, yyyy")} confirmed automatically: ${result.sessions_remaining} session(s) left.`,
               `${format(date, "d MMMM yyyy", { locale: dateFnsLocale })} تم تأكيده تلقائيًا، الحصص المتبقية: ${result.sessions_remaining}.`,
               `${format(date, "d MMMM yyyy")} dikonfirmasi otomatis: ${result.sessions_remaining} sesi tersisa.`,
             )
           : tr(
-              `${format(date, "MMM d, yyyy")} sent for review.`,
+              deT`${format(date, "MMM d, yyyy")} sent for review.`,
               `${format(date, "d MMMM yyyy", { locale: dateFnsLocale })} أُرسل للمراجعة.`,
               `${format(date, "d MMMM yyyy")} dikirim untuk ditinjau.`,
             ),
@@ -314,7 +316,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
-    return d.toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : "en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    return d.toLocaleDateString(isAr ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   };
 
   if (loading) return <LoadingSkeleton />;
@@ -416,7 +418,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
                               size="icon"
                               className="h-8 w-8"
                               disabled={deleting === r.id}
-                              aria-label={tr(`Cancel request for ${formatDate(r.request_date)}`, `إلغاء طلب ${formatDate(r.request_date)}`, `Batalkan permintaan untuk ${formatDate(r.request_date)}`)}
+                              aria-label={tr(deT`Cancel request for ${formatDate(r.request_date)}`, `إلغاء طلب ${formatDate(r.request_date)}`, `Batalkan permintaan untuk ${formatDate(r.request_date)}`)}
                             >
                               {deleting === r.id ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -430,7 +432,7 @@ const StudentAttendanceRequest = ({ userId }: StudentAttendanceRequestProps) => 
                               <AlertDialogTitle>{tr("Cancel this request?", "إلغاء هذا الطلب؟", "Batalkan permintaan ini?")}</AlertDialogTitle>
                               <AlertDialogDescription>
                                 {tr(
-                                  `This will remove your pending attendance request for ${formatDate(r.request_date)}.`,
+                                  deT`This will remove your pending attendance request for ${formatDate(r.request_date)}.`,
                                   `سيتم حذف طلب الحضور المعلّق بتاريخ ${formatDate(r.request_date)}.`,
                                   `Ini akan menghapus permintaan kehadiranmu yang tertunda untuk ${formatDate(r.request_date)}.`,
                                 )}

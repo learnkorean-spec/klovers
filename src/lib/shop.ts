@@ -114,7 +114,7 @@ export async function startCheckout(lines: CartLine[], currency: ShopCurrency = 
   const { data, error } = await supabase.functions.invoke("shop-checkout", {
     body: {
       items: lines.map((l) => ({ priceId: l.priceId, quantity: l.quantity })),
-      lang: typeof document !== "undefined" && document.documentElement.lang === "en" ? "en" : "ar",
+      lang: typeof document !== "undefined" && document.documentElement.lang === "ar" ? "ar" : "en",
       // Charge in the currency the bag showed (EGP on Arabic, USD on English).
       currency,
     },

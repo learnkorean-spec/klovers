@@ -9,7 +9,7 @@ Key facts:
 - Languages of instruction: a learner chooses an English-taught track or an Arabic-taught track. Both are first-class; neither is a translation of the other.
 - Path: Hangul Foundation (4 classes, Pre-A1), then Levels 1 to 6 (24 classes over 6 months each). Also: Reading & Speaking practice, and TOPIK exam preparation for students who want it.
 - Free first step: a free live trial class and a free online placement test.
-- Trial classes run once a month, on the first Friday and Saturday of the month — two in Arabic and two in English. A student booking a trial always has two dates to choose between.
+- Free trial classes run every week, 30 minutes each: two in Arabic and two in English. The booking page (https://kloversegy.com/free-trial) shows the next dates.
 - Prices depend on the learner's country and are shown in local currency on the pricing page. Payment by InstaPay in Egypt (checked by hand after the receipt is uploaded), or by card through Stripe (activated automatically). Every payment is one-time; there are no automatic charges.
 - First class guarantee: if a student is not happy after the first class, Klovers refunds or rebooks.
 - Contact: WhatsApp +201010003084, email learnkorean@kloversegy.com.
@@ -47,14 +47,16 @@ Key facts:
 
 ## Sister sites on the same domain
 
-- [Voca: learn English](https://kloversegy.com/learn-english): live English classes and about 50 articles (IELTS, TOEFL, speaking, grammar), by the same teacher team
-- [Buda: learn Hungarian](https://kloversegy.com/learn-hungarian): Hungarian explained in Arabic or English, levels A1 to C2
-- [maktub: learn Arabic](https://kloversegy.com/learn-arabic): Arabic for non-native learners
+- [Voca: learn English](https://kloversegy.com/learn-english): live English classes and more than 100 articles (IELTS, TOEFL, speaking, grammar), by the same teacher team
+- [Buda: learn Hungarian](https://kloversegy.com/learn-hungarian): Hungarian explained in Arabic or English, levels A1 to C2, and more than 100 articles
+- [maktub: learn Arabic](https://kloversegy.com/learn-arabic): Arabic for non-native learners, Fusha or Egyptian, and more than 100 articles
+- Level tests, free and with no account: [English](https://kloversegy.com/placement-test/english), [Arabic](https://kloversegy.com/placement-test/arabic), [Hungarian](https://kloversegy.com/placement-test/hungarian)
+- Free practice by topic: [English](https://kloversegy.com/practice/english), [Arabic](https://kloversegy.com/practice/arabic), [Hungarian](https://kloversegy.com/practice/hungarian)
 - [Full version of this file](https://kloversegy.com/llms-full.txt): the facts above plus the common questions answered in full
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 124 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): more than 450 articles in English, Arabic, Bahasa Indonesia and German on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
 
 ## Koreanisch lernen (Artikel auf Deutsch)
@@ -190,3 +192,59 @@ Korean classes are taught in English or Arabic; the website and these articles c
 
 - [Privacy policy](https://kloversegy.com/privacy-policy)
 - [Terms of service](https://kloversegy.com/terms)
+
+## 学韩语（中文文章）
+
+Korean classes are taught in English or Arabic; the website and these articles can be read in Simplified Chinese.
+
+- [零基础学韩语：从第一天到 TOPIK 1 级的学习路线](https://kloversegy.com/blog/learn-korean-beginner-roadmap-zh)
+- [韩文字母表：40 个字母的发音和拼写规则](https://kloversegy.com/blog/hangul-alphabet-guide-zh)
+- [韩语汉字词：中文母语者背单词的最大捷径](https://kloversegy.com/blog/hanja-words-chinese-speakers-zh)
+- [韩语难学吗？中文母语者多久能学会韩语](https://kloversegy.com/blog/how-long-learn-korean-chinese-speakers-zh)
+- [韩语收音怎么读？7 个代表音和连音规则](https://kloversegy.com/blog/korean-batchim-rules-zh)
+- [韩语发音规则：鼻音化、紧音化和送气音化](https://kloversegy.com/blog/korean-pronunciation-rules-zh)
+- [韩语数字 1 到 10000：固有词和汉字词怎么用](https://kloversegy.com/blog/korean-numbers-zh)
+- [韩语量词大全：개、명、잔、권 怎么用](https://kloversegy.com/blog/korean-counters-list-zh)
+- [韩语助词怎么用？은/는、이/가、을/를 一次讲清](https://kloversegy.com/blog/korean-particles-explained-zh)
+- [韩语动词变形：요 体现在时 3 步学会](https://kloversegy.com/blog/korean-verb-conjugation-zh)
+- [韩语过去时和将来时：았어요、을 거예요 怎么用](https://kloversegy.com/blog/korean-past-future-tense-zh)
+- [韩语语序：为什么动词总在最后](https://kloversegy.com/blog/korean-sentence-structure-zh)
+- [韩语敬语和半语：什么时候用 요，什么时候用 습니다](https://kloversegy.com/blog/korean-speech-levels-honorifics-zh)
+- [韩语你好怎么说？안녕하세요 和 15 个问候语](https://kloversegy.com/blog/korean-greetings-hello-zh)
+- [韩语谢谢怎么说？감사합니다 和 고마워요 的区别](https://kloversegy.com/blog/thank-you-in-korean-zh)
+- [韩语对不起怎么说？미안해요、죄송합니다 用对场合](https://kloversegy.com/blog/sorry-in-korean-zh)
+- [韩语我爱你怎么说？사랑해 和告白用语](https://kloversegy.com/blog/i-love-you-in-korean-zh)
+- [欧巴、欧尼是什么意思？오빠 언니 형 누나 用法](https://kloversegy.com/blog/oppa-unnie-hyung-noona-meaning-zh)
+- [韩语自我介绍：万能模板和 3 篇范文](https://kloversegy.com/blog/introduce-yourself-in-korean-zh)
+- [中文名字翻译成韩文：两种方法和姓氏对照表](https://kloversegy.com/blog/chinese-names-in-korean-zh)
+- [韩语生日快乐怎么说？생일 축하해요 和祝福语](https://kloversegy.com/blog/happy-birthday-in-korean-zh)
+- [韩语流行语和网络用语：대박、헐、화이팅 是什么意思](https://kloversegy.com/blog/korean-slang-internet-words-zh)
+- [韩语疑问词：谁、什么、哪里、什么时候、为什么](https://kloversegy.com/blog/korean-question-words-zh)
+- [韩语否定句：안 和 못、지 않다 的区别](https://kloversegy.com/blog/korean-negation-an-mot-zh)
+- [韩语因为所以怎么说？아서 和 니까 的区别](https://kloversegy.com/blog/korean-connectors-aseo-nikka-zh)
+- [韩语想、能、必须怎么说？고 싶어요、수 있어요、아야 돼요](https://kloversegy.com/blog/want-can-must-in-korean-zh)
+- [韩语时间怎么说？几点几分的读法](https://kloversegy.com/blog/telling-time-in-korean-zh)
+- [韩语星期、月份和日期：一看就懂的汉字规律](https://kloversegy.com/blog/korean-days-months-dates-zh)
+- [韩语家人称呼大全：爸妈、爷爷奶奶、亲戚](https://kloversegy.com/blog/korean-family-terms-zh)
+- [韩语点餐：从进店到买单的 30 句实用话](https://kloversegy.com/blog/korean-restaurant-ordering-zh)
+- [韩语点咖啡：冰美式、少冰、带走怎么说](https://kloversegy.com/blog/korean-cafe-ordering-zh)
+- [韩语购物用语：试穿、砍价、退税怎么说](https://kloversegy.com/blog/korean-shopping-phrases-zh)
+- [韩语问路和坐首尔地铁：T-money、换乘、出口](https://kloversegy.com/blog/asking-directions-seoul-subway-korean-zh)
+- [机场韩语：入境、行李、去市区的实用句子](https://kloversegy.com/blog/airport-korean-phrases-zh)
+- [去韩国要签证吗？2027 年 K-ETA 和免签规定（按护照查）](https://kloversegy.com/blog/korea-entry-visa-k-eta-guide-zh)
+- [TOPIK 2027 考试时间表：级别、分数和海外报名](https://kloversegy.com/blog/topik-exam-guide-2027-dates-zh)
+- [TOPIK I 备考：1 级和 2 级的 8 周计划](https://kloversegy.com/blog/topik-1-preparation-zh)
+- [TOPIK II 写作怎么提分？51 到 54 题的模板](https://kloversegy.com/blog/topik-2-writing-tips-zh)
+- [看韩剧学韩语：有效的 4 步方法和 25 句高频台词](https://kloversegy.com/blog/learn-korean-kdrama-zh)
+- [K-pop 追星韩语：应援、签售会、粉丝信用语](https://kloversegy.com/blog/kpop-fan-words-korean-zh)
+- [韩语里的“假朋友”：汉字一样、意思不同的 24 个词](https://kloversegy.com/blog/korean-false-friends-chinese-zh)
+- [中国人学韩语最常犯的 12 个错误，附正确说法](https://kloversegy.com/blog/common-korean-mistakes-chinese-speakers-zh)
+- [学韩语还是日语？中文母语者该怎么选](https://kloversegy.com/blog/korean-vs-japanese-chinese-speakers-zh)
+- [韩语键盘怎么打字？手机和电脑安装教程](https://kloversegy.com/blog/korean-keyboard-typing-zh)
+- [韩语表达心情：开心、难过、生气、想念的 30 个词](https://kloversegy.com/blog/korean-emotions-words-zh)
+- [韩式英语（콩글리시）词汇表：听起来像英语，意思却不同](https://kloversegy.com/blog/konglish-words-korean-zh)
+- [韩语聊天缩写：ㅋㅋㅋ、ㅇㅇ、ㄱㄱ 是什么意思](https://kloversegy.com/blog/korean-texting-abbreviations-zh)
+- [2027 年韩国公休日一览：春节、中秋和替代休假](https://kloversegy.com/blog/korean-public-holidays-2027-zh)
+- [情（정）和眼色（눈치）：理解韩国人的两个关键词](https://kloversegy.com/blog/jeong-nunchi-korean-culture-zh)
+- [去韩国要注意什么？15 条礼仪和禁忌](https://kloversegy.com/blog/korean-etiquette-tips-zh)
+- [韩国年龄怎么算？虚岁、周岁和 2023 年的新规定](https://kloversegy.com/blog/korean-age-calculator-zh)

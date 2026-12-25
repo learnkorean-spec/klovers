@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,7 +21,7 @@ export default function PayLaterCard(
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [failed, setFailed] = useState(false);
-  const say = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const say = (en: string, ar: string) => (language === "ar" ? ar : de(en));
 
   const payLater = async () => {
     setBusy(true);

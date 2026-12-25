@@ -111,8 +111,8 @@ const SignUpPage = () => {
           // 107 rows sat on the 'ar' default, so every language-aware letter went
           // out in Arabic — including to students on the English track.
           // handle_new_user accepts 'ar' and 'en' only.
-          // the database and emails know only en/ar/id; German reads English
-          language: language === "de" ? "en" : language,
+          // the database and emails know only en/ar/id; German and Chinese read English
+          language: language === "de" || language === "zh" ? "en" : language,
           learning_language: learning,
         },
         emailRedirectTo: `${window.location.origin}${landing}`,

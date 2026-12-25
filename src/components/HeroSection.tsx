@@ -132,9 +132,9 @@ const HeroSection = () => {
     const next = mine ?? slots[0];
     if (!next) return null;
     const tz = viewerTimezone();
-    const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : "en-US";
+    const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US";
     const day = next.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz });
-    const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: language !== "de", timeZone: tz });
+    const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: language !== "de" && language !== "zh", timeZone: tz });
     let zoneName = "";
     try {
       zoneName = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })

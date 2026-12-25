@@ -10,6 +10,7 @@
  * Kept free of React and Supabase so every rule is unit-tested
  * (src/lib/__tests__/dashboardProgress.test.ts).
  */
+import { de, deT } from "@/i18n/deRuntime";
 import { LEAGUES, BADGES, getLeague } from "@/constants/gamification";
 import { LEVELS, normalizeLevel } from "@/constants/levels";
 import { KLOVERS_WORLD } from "@/config/klovers-world";
@@ -329,9 +330,9 @@ export interface JourneyStop {
 
 /** "Seoul Journey · Part 2" / "رحلة سيول · الجزء ٢". */
 export function worldLabel(stop: Pick<JourneyStop, "world" | "part">, lang: "en" | "ar"): string {
-  const name = WORLD_NAMES[stop.world][lang];
+  const name = de(WORLD_NAMES[stop.world][lang]);
   if (stop.part === null) return name;
-  return lang === "ar" ? `${name} · الجزء ${toArabicDigits(stop.part)}` : `${name} · Part ${stop.part}`;
+  return lang === "ar" ? `${name} · الجزء ${toArabicDigits(stop.part)}` : `${name} · ${deT`Part ${stop.part}`}`;
 }
 
 /** Seven stops = the seven course levels in constants/levels.ts. */

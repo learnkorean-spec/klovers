@@ -151,6 +151,10 @@ export default function TrialSlotProposals() {
         .from('trial_slot_proposals')
         .select('*')
         .eq('status', 'pending')
+        // A suggestion that was never answered keeps status 'pending' for ever.
+        // Once its date has passed, opening it would create a class in the past,
+        // so only today and later are shown (Cairo date).
+        .gte('trial_date', new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()))
         .order('created_at', { ascending: true });
       if (error) throw error;
       return (data ?? []) as Proposal[];

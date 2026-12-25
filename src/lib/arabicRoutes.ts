@@ -21,7 +21,7 @@ export const BASE_URL = "https://kloversegy.com";
  * Pages served under /ar that have no prerendered Arabic copy (24 Dec 2026):
  * without this /ar/enroll/english and /ar/exchange opened in English.
  */
-const APP_TWIN_RE = /^\/(enroll\/(english|arabic|hungarian)|exchange(\/app)?|join\/[^/]+)$/;
+const APP_TWIN_RE = /^\/(enroll\/(english|arabic|hungarian)|exchange(\/app)?|join\/[^/]+|trial-answer\/[^/]+)$/;
 
 export const arabicTwinOf = (path: string): string | null =>
   path === "/" ? "/ar" : APP_TWIN_RE.test(path) ? `/ar${path}` : twinOfPage(path);
@@ -50,7 +50,7 @@ export const arabicMetaFor = (path: string) => {
  * /en/... to the unprefixed URL with ?lang=en, and this lets that choice win
  * over a saved Arabic preference instead of bouncing straight to /ar.
  */
-export const languageFromSearch = (search: string): "en" | "ar" | "id" | "de" | null => {
+export const languageFromSearch = (search: string): "en" | "ar" | "id" | "de" | "zh" | null => {
   const value = new URLSearchParams(search).get("lang");
-  return value === "en" || value === "ar" || value === "id" || value === "de" ? value : null;
+  return value === "en" || value === "ar" || value === "id" || value === "de" || value === "zh" ? value : null;
 };

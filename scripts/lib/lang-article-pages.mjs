@@ -31,9 +31,15 @@
  * related-posts.mjs).
  */
 import { articleLead } from "./article-lead.mjs";
+import { langArticleFaq, langArticleAnswer, FAQ_HEADING, ANSWER_HEADING } from "./lang-article-faqs.mjs";
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
+/** Past 65 characters Google cuts the title, so a long one ships without the brand (same rule as brandTitle in prerender-meta.mjs). */
+export const articleTitle = (title) => {
+  const full = `${title} | ${TITLE_BRAND}`;
+  return [...full].length > 65 ? title : full;
+};
 
 export const LANG_BRANDS = [
   { key: "voca", name: "Voca", path: "/learn-english", langAr: "الإنجليزية", langEn: "English" },
@@ -60,6 +66,22 @@ const trialOf = (brand) => brand.trial || "#trial";
 export const LANG_ARTICLES_DATE = "2026-11-18";
 /** The day the English editions and the /ar URLs shipped. */
 export const LANG_ARTICLES_MODIFIED = "2026-12-10";
+/**
+ * Later articles were appended in batches, the same number per site, so an
+ * article's place in the list tells the day it went live (commits a272d2b and
+ * 024ed96, 8f3e9a6, fef6ac3). One shared date claimed November for all 115.
+ * New batches: add a row here.
+ */
+const ARTICLE_BATCHES = [
+  { from: 0, date: LANG_ARTICLES_DATE },
+  { from: 18, date: "2026-12-10" },
+  { from: 48, date: "2026-12-12" },
+  { from: 70, date: "2026-12-13" },
+];
+export const articleDates = (index) => {
+  const published = ARTICLE_BATCHES.filter((b) => index >= b.from).at(-1).date;
+  return { published, modified: published > LANG_ARTICLES_MODIFIED ? published : LANG_ARTICLES_MODIFIED };
+};
 
 export const AUTHOR = { "@type": "Person", name: "Reham Elshrkawy", url: "https://kloversegy.com/about" };
 
@@ -121,7 +143,7 @@ export function indexMeta(brand, count, lang = "ar") {
     title: `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${TITLE_BRAND}`,
     description: brand.forArabicLearners
       ? `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
-      : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
+      : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، المفردات اليومية، والتعلّم مع مدرّسة.`,
   };
 }
 
@@ -173,6 +195,13 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
         `</section>`
     )
     .join("");
+  // Same questions the page shows (src/pages/LangArticlesPages.tsx) and the FAQPage JSON-LD carries.
+  const faq = langArticleFaq(brand.key, article.slug, lang);
+  const faqHtml = faq
+    ? `<section><h2>${esc(FAQ_HEADING[lang])}</h2>` + faq.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("") + `</section>`
+    : "";
+  const answer = langArticleAnswer(brand.key, article.slug, lang);
+  const answerHtml = answer ? `<section><h2>${esc(ANSWER_HEADING[lang])}</h2><p>${esc(answer)}</p></section>` : "";
   return (
     `<div id="lang-article-prerendered" ${wrapAttrs(lang)}><main><article>` +
     `<p><a href="${escAttr(L(`${brand.path}/articles`))}">${esc(c.allArticles)}</a></p>` +
@@ -180,7 +209,9 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
     `<p>${esc(article.description)}</p>` +
     `<p>${esc(c.minutes(article.minutes))}</p>` +
     (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
+    answerHtml +
     sections +
+    faqHtml +
     `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
     `<a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `<p>${esc(c.next)}: <a href="${escAttr(L(`${brand.path}/articles/${next.slug}`))}">${esc(next.title)}</a></p>` +
@@ -255,10 +286,11 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         const next = list[(i + 1) % list.length];
         const path = `${brand.path}/articles/${a.slug}`;
         const hero = images[a.slug]?.hero;
+        const faq = langArticleFaq(brand.key, a.slug, lang);
         routes.push({
           path: L(path),
           lang,
-          title: `${a.title} | ${TITLE_BRAND}`,
+          title: articleTitle(a.title),
           headline: a.title,
           description: a.description,
           body: buildArticleBody(brand, a, next, moreArticles(list, i), lang, images),
@@ -266,8 +298,8 @@ export function buildLangArticleRoutes(baseUrl, brands) {
           ...(hero ? imageFields(hero, lang) : {}),
           articleLd: true,
           author: AUTHOR,
-          published: LANG_ARTICLES_DATE,
-          modified: LANG_ARTICLES_MODIFIED,
+          ...(faq ? { faq } : {}),
+          ...articleDates(i),
           breadcrumb: [
             { name: c.crumbHome, item: `${baseUrl}${lang === "ar" ? "/ar" : ""}` },
             { name: brand.name, item: `${baseUrl}${L(brand.path)}` },

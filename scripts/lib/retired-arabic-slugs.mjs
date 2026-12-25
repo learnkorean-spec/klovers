@@ -134,7 +134,28 @@ export const RETIRED_ARABIC_SLUGS = [
 ];
 
 /**
+ * 25 Dec 2026, Reham's decision: 13 posts that competed with a stronger post on the same topic were
+ * merged into it. What was useful moved into the survivor's content, the old slug redirects, and the
+ * old row stays in the database, unpublished.
+ */
+export const MERGED_POSTS = [
+  { from: "learn-korean-alphabet-hangul", to: "learn-korean-alphabet-hangul-guide" },
+  { from: "korean-learning-apps-comparison-2026", to: "korean-learning-apps-comparison-2026-duolingo-rosetta-stone" },
+  { from: "korean-cafe-culture", to: "korean-cafe-coffee-culture" },
+  { from: "topik-exam-preparation-complete-guide-2026", to: "topik-exam-guide" },
+  { from: "topik-exam-preparation-complete-guide-2026-ar", to: "topik-exam-guide-ar" },
+  { from: "korean-pronunciation-guide-speaking", to: "korean-pronunciation-guide-beginners" },
+  { from: "korean-pronunciation-guide-speaking-ar", to: "korean-pronunciation-guide-beginners-ar" },
+  { from: "korean-honorifics-formality-levels-grammar", to: "korean-speech-levels-honorifics-guide" },
+  { from: "korean-honorifics-formality-levels-grammar-ar", to: "korean-speech-levels-honorifics-guide-ar" },
+  { from: "korean-saju-fortune-telling", to: "korean-zodiac-fortune-telling-guide" },
+  { from: "korean-saju-fortune-telling-ar", to: "korean-zodiac-fortune-telling-guide-ar" },
+  { from: "korean-for-arabic-speakers-difficulty-guide", to: "how-long-to-learn-korean-arabic-speakers" },
+  { from: "korean-for-arabic-speakers-difficulty-guide-ar", to: "how-long-to-learn-korean-arabic-speakers-ar" },
+];
+
+/**
  * Slugs a fresh build must never give their own `<loc>` or prerendered page -
  * every slug that carries a live 301 in vercel.json.
  */
-export const RETIRED_SLUGS = new Set(RETIRED_ARABIC_SLUGS.map((r) => r.from));
+export const RETIRED_SLUGS = new Set([...RETIRED_ARABIC_SLUGS, ...MERGED_POSTS].map((r) => r.from));

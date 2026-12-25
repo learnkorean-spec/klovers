@@ -1,7 +1,26 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { courseHref } from "@/lib/courses";
 import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS, notifyLevelUrl, type ArabicTrack, type CourseLevel } from "@/lib/courseLevels";
 
 type Tr = (en: string, ar: string) => string;
+
+/** The level test, the free practice and the trial guide of a course, as buttons. */
+export const CourseTools = ({ course, tr, color }: { course: "english" | "arabic" | "hungarian"; tr: Tr; color: string }) => {
+  const { language } = useLanguage();
+  return (
+    <div className="mt-5 flex flex-wrap justify-center gap-3">
+      {([[`/placement-test/${course}`, tr("Test your level", "اختبر مستواك")], [`/practice/${course}`, tr("Practise for free", "تدرّب مجانًا")]] as const).map(([to, label]) => (
+        <Link key={to} to={courseHref(to, language)} className="inline-flex min-h-11 items-center rounded-full border-2 px-5 text-sm font-semibold" style={{ borderColor: color, color }}>{label}</Link>
+      ))}
+      {course !== "hungarian" && (
+        <a href={`/books/Klovers-${course === "english" ? "English" : "Arabic"}-Trial-Guide-${language === "ar" ? "AR" : "EN"}.pdf`} download target="_blank" rel="noopener"
+          className="inline-flex min-h-11 items-center rounded-full border-2 px-5 text-sm font-semibold" style={{ borderColor: color, color }}>{tr("Trial class guide (PDF)", "دليل الحصة التجريبية (PDF)")}</a>
+      )}
+    </div>
+  );
+};
 
 /**
  * The levels of the English or Arabic course, explained (Re, 22 Dec 2026):
@@ -11,6 +30,7 @@ type Tr = (en: string, ar: string) => string;
 const CourseLevels = ({ course, tr, accentColor, enrollHref }: {
   course: "english" | "arabic"; tr: Tr; accentColor: string; enrollHref: string;
 }) => {
+  const { language } = useLanguage();
   const [track, setTrack] = useState<ArabicTrack>("fusha");
   const levels: CourseLevel[] = course === "english" ? ENGLISH_LEVELS : ARABIC_LEVELS[track];
   const courseName = course === "english" ? "English" : `Arabic ${track === "fusha" ? "Fusha" : "Egyptian"}`;
@@ -51,6 +71,8 @@ const CourseLevels = ({ course, tr, accentColor, enrollHref }: {
                 {tr(l.name.en, l.name.ar)} <span className="text-xs font-normal text-foreground/60">CEFR {l.cefr}</span>
               </p>
               <p className="text-sm text-foreground/70">{tr("By the end: ", "في النهاية: ")}{tr(l.canDo.en, l.canDo.ar)}</p>
+              <Link to={courseHref(`/learn-${course}/levels/${course === "arabic" ? `${track}-` : ""}${l.cefr.toLowerCase().replace("+", "-plus")}`, language)}
+                className="inline-flex min-h-8 items-center text-xs font-semibold underline">{tr("What you learn", "ماذا تتعلم")}</Link>
               {l.book && <p className="text-xs text-foreground/50" dir="ltr">{l.book}</p>}
             </div>
             {l.open ? (
@@ -66,6 +88,7 @@ const CourseLevels = ({ course, tr, accentColor, enrollHref }: {
           </li>
         ))}
       </ol>
+      <CourseTools course={course} tr={tr} color={accentColor} />
     </div>
   );
 };

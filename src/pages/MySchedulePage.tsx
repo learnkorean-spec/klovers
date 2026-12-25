@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -386,7 +387,7 @@ const MySchedulePage = () => {
           <div className="relative aspect-[16/7] max-h-80 overflow-hidden rounded-2xl border border-border bg-ivory dark:bg-card">
             <img
               src="/assets/cluby/cafe.webp"
-              alt={language === "ar" ? "مقهى المحادثة في عالم كلوفرز" : "The Conversation Café in the Klovers world"}
+              alt={language === "ar" ? "مقهى المحادثة في عالم كلوفرز" : de("The Conversation Café in the Klovers world")}
               width={1200}
               height={800}
               loading="lazy"
@@ -395,9 +396,9 @@ const MySchedulePage = () => {
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/50 to-transparent rtl:bg-gradient-to-l" />
             <div className="relative max-w-xs p-4">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-klovers-yellow">{language === "ar" ? "مقهى المحادثة" : "Conversation Café"}</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-klovers-yellow">{language === "ar" ? "مقهى المحادثة" : de("Conversation Café")}</p>
               <p className="mt-1 text-sm leading-snug text-white">
-                {language === "ar" ? "كل أسبوع تُحجز طاولة لكل مجموعة، وهنا يظهر الموعد." : "Each week a table is kept for every group. The time is right here."}
+                {language === "ar" ? "كل أسبوع تُحجز طاولة لكل مجموعة، وهنا يظهر الموعد." : de("Each week a table is kept for every group. The time is right here.")}
               </p>
             </div>
           </div>
@@ -418,7 +419,7 @@ const MySchedulePage = () => {
                   const sameZone = packageDetails.timezone === uTz;
                   return (
                 <div className="flex flex-wrap gap-3 items-center">
-                  <Badge variant="outline" className="text-sm">{getLevelShortLabel(packageDetails.level, language)}</Badge>
+                  <Badge variant="outline" className="text-sm">{de(getLevelShortLabel(packageDetails.level, language))}</Badge>
                   <span className="text-sm text-foreground font-medium">{dayName}</span>
                   <span className="text-sm text-muted-foreground">
                     <bdi>{localClock(lcl.timeFormatted, language)}</bdi> · <bdi>{packageDetails.duration_min} {t("mySchedule.minutes")}</bdi>

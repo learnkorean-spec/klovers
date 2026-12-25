@@ -103,7 +103,7 @@ export function ExchangeJourney({ isAr, isId = false }: { isAr: boolean; isId?: 
             </>
           ) : (
             <>
-              Lina, Adam and Cluby <span className="pm-fuse-text">meet new friends</span>
+              {de("Lina, Adam and Cluby")} <span className="pm-fuse-text">{de("meet new friends")}</span>
             </>
           )}
         </h2>

@@ -216,7 +216,7 @@ const Header = () => {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="min-h-11 gap-1.5 text-xs px-2 xl:px-3">
                   <Globe className="h-3.5 w-3.5" />
-                  {language === "ar" ? "العربية" : language === "id" ? "Bahasa" : language === "de" ? "Deutsch" : "English"}
+                  {language === "ar" ? "العربية" : language === "id" ? "Bahasa" : language === "de" ? "Deutsch" : language === "zh" ? "中文" : "English"}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -224,6 +224,7 @@ const Header = () => {
                 <DropdownMenuItem onClick={() => selectLanguage("ar")}>العربية</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => selectLanguage("id")}>Bahasa (Melayu/Indonesia)</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => selectLanguage("de")}>Deutsch</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => selectLanguage("zh")} lang="zh-CN">中文（简体）</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -341,13 +342,14 @@ const Header = () => {
              language buttons sit first so they never depend on scrolling. */
           <nav className="lg:hidden fixed inset-x-0 top-[65px] bottom-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] bg-background px-4 pt-3 pb-[calc(6rem+env(safe-area-inset-bottom))] animate-in slide-in-from-top-2 duration-200">
             <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 min-h-11">
+              <div className="flex flex-wrap items-center gap-1.5 min-h-11">
                 <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
                 {([
                   ["en", "English"],
                   ["ar", "العربية"],
                   ["id", "Bahasa"],
                   ["de", "Deutsch"],
+                  ["zh", "中文"],
                 ] as const).map(([code, label]) => (
                   <Button
                     key={code}

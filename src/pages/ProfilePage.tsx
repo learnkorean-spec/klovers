@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -161,16 +162,16 @@ const ProfilePage = () => {
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
               <h1 className="text-2xl font-bold text-foreground">
-                {isAr ? "ملفي الشخصي" : isId ? "Profil Saya" : "My Profile"}
+                {isAr ? "ملفي الشخصي" : isId ? "Profil Saya" : de("My Profile")}
               </h1>
               <p className="text-muted-foreground text-sm mt-1">
-                {isAr ? "إدارة المعلومات الشخصية وإعدادات التعلّم" : isId ? "Kelola informasi pribadi dan pengaturan belajarmu" : "Manage your personal information and learning settings"}
+                {isAr ? "إدارة المعلومات الشخصية وإعدادات التعلّم" : isId ? "Kelola informasi pribadi dan pengaturan belajarmu" : de("Manage your personal information and learning settings")}
               </p>
             </div>
             {/* World mode: a small Conversation Café accent (the learners' usual table). */}
             <img
               src="/assets/cluby/cafe.webp"
-              alt={isAr ? "طاولة في مقهى المحادثة بعالم كلوفرز" : isId ? "Meja di Conversation Café di dunia Klovers" : "A table at the Conversation Café in the Klovers world"}
+              alt={isAr ? "طاولة في مقهى المحادثة بعالم كلوفرز" : isId ? "Meja di Conversation Café di dunia Klovers" : de("A table at the Conversation Café in the Klovers world")}
               width={1200}
               height={800}
               loading="lazy"
@@ -184,7 +185,7 @@ const ProfilePage = () => {
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <User className="h-4 w-4 text-primary" />
-                {isAr ? "الصورة الشخصية والاسم" : isId ? "Foto & Nama" : "Photo & Name"}
+                {isAr ? "الصورة الشخصية والاسم" : isId ? "Foto & Nama" : de("Photo & Name")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -196,11 +197,11 @@ const ProfilePage = () => {
                   onUploaded={(url) => setAvatarUrl(url)}
                 />
                 <div className="flex-1">
-                  <p className="text-xs text-muted-foreground mb-1">{isAr ? "الاسم الكامل" : isId ? "Nama lengkap" : "Full name"}</p>
+                  <p className="text-xs text-muted-foreground mb-1">{isAr ? "الاسم الكامل" : isId ? "Nama lengkap" : de("Full name")}</p>
                   <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder={isAr ? "إدخال الاسم" : isId ? "Masukkan namamu" : "Enter your name"}
+                    placeholder={isAr ? "إدخال الاسم" : isId ? "Masukkan namamu" : de("Enter your name")}
                     className="max-w-xs"
                   />
                 </div>
@@ -213,16 +214,16 @@ const ProfilePage = () => {
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
-                {isAr ? "البريد الإلكتروني" : isId ? "Alamat Email" : "Email Address"}
+                {isAr ? "البريد الإلكتروني" : isId ? "Alamat Email" : de("Email Address")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3 bg-muted/50 rounded-lg px-3 py-2.5">
                 <span className="text-sm text-foreground font-medium">{email}</span>
-                <Badge variant="secondary" className="text-xs">{isAr ? "مؤكد" : isId ? "Terverifikasi" : "Verified"}</Badge>
+                <Badge variant="secondary" className="text-xs">{isAr ? "مؤكد" : isId ? "Terverifikasi" : de("Verified")}</Badge>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
-                {isAr ? "لتغيير البريد الإلكتروني، يُرجى التواصل مع الدعم" : isId ? "Untuk mengubah alamat email, hubungi dukungan" : "To change your email address, contact support"}
+                {isAr ? "لتغيير البريد الإلكتروني، يُرجى التواصل مع الدعم" : isId ? "Untuk mengubah alamat email, hubungi dukungan" : de("To change your email address, contact support")}
               </p>
             </CardContent>
           </Card>
@@ -232,15 +233,15 @@ const ProfilePage = () => {
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <GraduationCap className="h-4 w-4 text-primary" />
-                {isAr ? "معلومات التعلم" : isId ? "Info Belajar" : "Learning Info"}
+                {isAr ? "معلومات التعلم" : isId ? "Info Belajar" : de("Learning Info")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <p className="text-xs text-muted-foreground mb-1.5">{isAr ? "مستوى الكورية" : isId ? "Level Korea" : "Korean Level"}</p>
+                <p className="text-xs text-muted-foreground mb-1.5">{isAr ? "مستوى الكورية" : isId ? "Level Korea" : de("Korean Level")}</p>
                 <Select value={level} onValueChange={setLevel}>
                   <SelectTrigger className="max-w-xs">
-                    <SelectValue placeholder={isAr ? "اختيار المستوى" : isId ? "Pilih levelmu" : "Select your level"} />
+                    <SelectValue placeholder={isAr ? "اختيار المستوى" : isId ? "Pilih levelmu" : de("Select your level")} />
                   </SelectTrigger>
                   <SelectContent>
                     {levelOptions.map((l) => (
@@ -253,11 +254,11 @@ const ProfilePage = () => {
               <div>
                 <p className="text-xs text-muted-foreground mb-1.5">
                   <Globe className="h-3 w-3 inline mr-1" />
-                  {isAr ? "الدولة" : isId ? "Negara" : "Country"}
+                  {isAr ? "الدولة" : isId ? "Negara" : de("Country")}
                 </p>
                 <Select value={country} onValueChange={setCountry}>
                   <SelectTrigger className="max-w-xs">
-                    <SelectValue placeholder={isAr ? "اختيار الدولة" : isId ? "Pilih negara" : "Select country"} />
+                    <SelectValue placeholder={isAr ? "اختيار الدولة" : isId ? "Pilih negara" : de("Select country")} />
                   </SelectTrigger>
                   <SelectContent>
                     {COUNTRIES.map((c) => (
@@ -267,7 +268,7 @@ const ProfilePage = () => {
                 </Select>
                 {timezone && (
                   <p className="text-xs text-muted-foreground mt-1.5">
-                    {isAr ? "المنطقة الزمنية: " : isId ? "Zona waktu: " : "Timezone: "}
+                    {isAr ? "المنطقة الزمنية: " : isId ? "Zona waktu: " : de("Timezone: ")}
                     <span className="font-medium text-foreground">{timezone}</span>
                   </p>
                 )}
@@ -277,21 +278,21 @@ const ProfilePage = () => {
 
           {/* Save button */}
           <Button onClick={handleSave} disabled={saving} className="w-full h-11">
-            {saving ? (isAr ? "جاري الحفظ..." : isId ? "Menyimpan..." : "Saving...") : (isAr ? "حفظ التغييرات" : isId ? "Simpan Perubahan" : "Save Changes")}
+            {saving ? (isAr ? "جاري الحفظ..." : isId ? "Menyimpan..." : de("Saving...")) : (isAr ? "حفظ التغييرات" : isId ? "Simpan Perubahan" : de("Save Changes"))}
           </Button>
 
           {/* Quick Navigation */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">{isAr ? "روابط سريعة" : isId ? "Tautan Cepat" : "Quick Links"}</CardTitle>
+              <CardTitle className="text-base">{isAr ? "روابط سريعة" : isId ? "Tautan Cepat" : de("Quick Links")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { icon: LayoutDashboard, label: isAr ? "لوحة التحكم" : isId ? "Dasbor" : "Dashboard",      href: "/dashboard" },
-                  { icon: CalendarDays,    label: isAr ? "جدولي" : isId ? "Jadwalku" : "My Schedule",           href: "/dashboard/schedule" },
-                  { icon: BookOpen,        label: isAr ? "الكتاب المدرسي" : isId ? "Buku Teks" : "Textbook",     href: "/textbook" },
-                  { icon: Gamepad2,        label: isAr ? "الألعاب" : isId ? "Permainan" : "Games",               href: "/games" },
+                  { icon: LayoutDashboard, label: isAr ? "لوحة التحكم" : isId ? "Dasbor" : de("Dashboard"),      href: "/dashboard" },
+                  { icon: CalendarDays,    label: isAr ? "جدولي" : isId ? "Jadwalku" : de("My Schedule"),           href: "/dashboard/schedule" },
+                  { icon: BookOpen,        label: isAr ? "الكتاب المدرسي" : isId ? "Buku Teks" : de("Textbook"),     href: "/textbook" },
+                  { icon: Gamepad2,        label: isAr ? "الألعاب" : isId ? "Permainan" : de("Games"),               href: "/games" },
                 ].map(({ icon: Icon, label, href }) => (
                   <button
                     key={href}
@@ -311,7 +312,7 @@ const ProfilePage = () => {
             <CardContent className="pt-6">
               <Button variant="outline" onClick={handleLogout} className="gap-2 text-destructive border-destructive/30 hover:bg-destructive/5">
                 <LogOut className="h-4 w-4" />
-                {isAr ? "تسجيل الخروج" : isId ? "Keluar" : "Sign Out"}
+                {isAr ? "تسجيل الخروج" : isId ? "Keluar" : de("Sign Out")}
               </Button>
             </CardContent>
           </Card>

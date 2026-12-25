@@ -20,10 +20,12 @@ Deno.serve(async (req) => {
 
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: seat } = await supabase.from("hu_group_seats")
-    .select("id, name, status, country, price_label, slot_id").eq("link_code", code).maybeSingle();
+    .select("id, name, status, country, price_label, slot_id, renewal_asked_at").eq("link_code", code).maybeSingle();
   if (!seat) return page("Invalid link.", 404);
-  if (seat.status === "paid" || seat.status === "active") return page("This seat is already paid. Thank you!", 200);
-  if (seat.status !== "payment_due") return page("This seat is not open for payment right now. Please message us on Telegram.", 409);
+  // An active seat pays again only after the renewal message (24 Dec 2026).
+  const renewal = seat.status === "active" && !!seat.renewal_asked_at;
+  if (!renewal && (seat.status === "paid" || seat.status === "active")) return page("This seat is already paid. Thank you!", 200);
+  if (!renewal && seat.status !== "payment_due") return page("This seat is not open for payment right now. Please message us on Telegram.", 409);
 
   if (isEgypt(seat as any)) return page("Egypt pays by InstaPay. Please check the Telegram message.", 409);
   // Country first (a suggested-class seat has no label), label second.

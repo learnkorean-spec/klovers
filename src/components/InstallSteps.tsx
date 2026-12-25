@@ -24,6 +24,13 @@ const COPY = {
     ios: ["Öffne diese Seite in Safari.", "Tippe auf „Teilen“.", "Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“."],
     other: ["Öffne diese Seite in Chrome.", "Tippe auf das Menü ⋮.", "Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“."],
   },
+  zh: {
+    title: "安装 Klovers 应用",
+    free: "免费，无需应用商店。",
+    inApp: "请先在 Safari（iPhone）或 Chrome（Android）中打开 kloversegy.com。当前应用内的浏览器无法安装应用。",
+    ios: ["在 Safari 中打开这个页面。", "点击“分享”按钮。", "选择“添加到主屏幕”，然后点击“添加”。"],
+    other: ["在 Chrome 中打开这个页面。", "点击 ⋮ 菜单。", "选择“添加到主屏幕”或“安装应用”。"],
+  },
   id: {
     title: "Pasang aplikasi Klovers",
     free: "Gratis. Tanpa toko aplikasi.",
@@ -35,7 +42,7 @@ const COPY = {
 
 export default function InstallSteps({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { language } = useLanguage();
-  const lang = language === "ar" || language === "id" || language === "de" ? language : "en";
+  const lang = language === "ar" || language === "id" || language === "de" || language === "zh" ? language : "en";
   const c = COPY[lang];
 
   return (

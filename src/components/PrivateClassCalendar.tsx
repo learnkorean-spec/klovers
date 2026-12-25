@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -58,7 +59,7 @@ const dayKey = (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone
 const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, standalone = false, packageNote, onPicks, initialPicks, initialTimezone }: Props) => {
   const { language: siteLanguage } = useLanguage();
   const isAr = siteLanguage === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const locale = isAr ? "ar" : "en";
   const weekly = language === "student";
   // Booking here or weekly class days: the picks repeat, one time per weekday.
@@ -261,7 +262,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
           <p role="status" className="mt-5 flex items-start gap-2 text-sm font-medium text-foreground">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             {tr(
-              `Sent ${sentCount} time${sentCount > 1 ? "s" : ""}. You'll get a message once each one is confirmed.`,
+              deT`Sent ${sentCount} time${sentCount > 1 ? "s" : ""}. You'll get a message once each one is confirmed.`,
               `تم إرسال ${sentCount} من المواعيد. ستصلك رسالة عند تأكيد كل موعد.`,
             )}
           </p>
@@ -409,7 +410,7 @@ const PrivateClassCalendar = ({ language, accentColor = "#0C1D2E", className, st
                       disabled={busy}
                       onClick={submit}
                     >
-                      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : tr(`Send ${picks.length} time${picks.length > 1 ? "s" : ""}`, `إرسال ${picks.length} من المواعيد`)}
+                      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : tr(deT`Send ${picks.length} time${picks.length > 1 ? "s" : ""}`, `إرسال ${picks.length} من المواعيد`)}
                     </Button>
                     </>)}
                   </div>

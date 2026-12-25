@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useSEO } from "@/hooks/useSEO";
@@ -15,12 +16,12 @@ const NotFound = () => {
   const isId = language === "id";
 
   const QUICK_LINKS = [
-    { href: "/", label: isAr ? "الرئيسية" : isId ? "Beranda" : "Home", icon: Home, desc: isAr ? "العودة للبداية" : isId ? "Kembali ke awal" : "Back to the start" },
-    { href: "/free-trial", label: isAr ? "حصة مجانية" : isId ? "Kelas Percobaan" : "Free Trial", icon: BookOpen, desc: isAr ? "احجز حصة مجانية" : isId ? "Pesan kelas percobaan gratis" : "Book a free class", badge: isAr ? "مجاني" : isId ? "Gratis" : "Free" },
-    { href: "/games", label: isAr ? "ألعاب مجانية" : isId ? "Permainan Gratis" : "Free Games", icon: Gamepad2, desc: isAr ? "العب بدون تسجيل" : isId ? "Main tanpa perlu mendaftar" : "Play without logging in" },
-    { href: "/placement-test", label: isAr ? "اختبار المستوى" : isId ? "Tes Penempatan" : "Placement Test", icon: BookOpen, desc: isAr ? "اعرف مستواك" : isId ? "Temukan levelmu" : "Find your level" },
-    { href: "/pricing", label: isAr ? "الأسعار" : isId ? "Harga" : "Pricing", icon: FileText, desc: isAr ? "الخطط والأسعار" : isId ? "Lihat paket dan harga" : "See plans & costs" },
-    { href: "/faq", label: isAr ? "الأسئلة الشائعة" : isId ? "FAQ" : "FAQ", icon: HelpCircle, desc: isAr ? "أسئلة شائعة" : isId ? "Pertanyaan umum" : "Common questions" },
+    { href: "/", label: isAr ? "الرئيسية" : isId ? "Beranda" : de("Home"), icon: Home, desc: isAr ? "العودة للبداية" : isId ? "Kembali ke awal" : de("Back to the start") },
+    { href: "/free-trial", label: isAr ? "حصة مجانية" : isId ? "Kelas Percobaan" : de("Free Trial"), icon: BookOpen, desc: isAr ? "احجز حصة مجانية" : isId ? "Pesan kelas percobaan gratis" : de("Book a free class"), badge: isAr ? "مجاني" : isId ? "Gratis" : de("Free") },
+    { href: "/games", label: isAr ? "ألعاب مجانية" : isId ? "Permainan Gratis" : de("Free Games"), icon: Gamepad2, desc: isAr ? "العب بدون تسجيل" : isId ? "Main tanpa perlu mendaftar" : de("Play without logging in") },
+    { href: "/placement-test", label: isAr ? "اختبار المستوى" : isId ? "Tes Penempatan" : de("Placement Test"), icon: BookOpen, desc: isAr ? "اعرف مستواك" : isId ? "Temukan levelmu" : de("Find your level") },
+    { href: "/pricing", label: isAr ? "الأسعار" : isId ? "Harga" : de("Pricing"), icon: FileText, desc: isAr ? "الخطط والأسعار" : isId ? "Lihat paket dan harga" : de("See plans & costs") },
+    { href: "/faq", label: isAr ? "الأسئلة الشائعة" : isId ? "FAQ" : de("FAQ"), icon: HelpCircle, desc: isAr ? "أسئلة شائعة" : isId ? "Pertanyaan umum" : de("Common questions") },
   ];
 
   useEffect(() => {
@@ -48,10 +49,10 @@ const NotFound = () => {
                 </span>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">{isAr ? "잠깐!: \"انتظر!\" بالكورية" : isId ? "잠깐!: \"Tunggu!\" dalam bahasa Korea" : "잠깐!: \"Wait!\" in Korean"}</p>
-            <h1 className="text-3xl font-extrabold text-foreground">{isAr ? "الصفحة غير موجودة" : isId ? "Halaman tidak ditemukan" : "Page not found"}</h1>
+            <p className="text-xs text-muted-foreground">{isAr ? "잠깐!: \"انتظر!\" بالكورية" : isId ? "잠깐!: \"Tunggu!\" dalam bahasa Korea" : de("잠깐!: \"Wait!\" in Korean")}</p>
+            <h1 className="text-3xl font-extrabold text-foreground">{isAr ? "الصفحة غير موجودة" : isId ? "Halaman tidak ditemukan" : de("Page not found")}</h1>
             <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-              {isAr ? "هذه الصفحة غير موجودة أو تم نقلها. إليك بعض الأماكن التي قد تبحث عنها:" : isId ? "Halaman ini tidak ada atau sudah dipindahkan. Berikut beberapa tempat yang mungkin kamu cari:" : "This page doesn't exist or has been moved. Here are some places you might be looking for:"}
+              {isAr ? "هذه الصفحة غير موجودة أو تم نقلها. إليك بعض الأماكن التي قد تبحث عنها:" : isId ? "Halaman ini tidak ada atau sudah dipindahkan. Berikut beberapa tempat yang mungkin kamu cari:" : de("This page doesn't exist or has been moved. Here are some places you might be looking for:")}
             </p>
           </div>
 
@@ -80,7 +81,7 @@ const NotFound = () => {
           </div>
 
           <Button asChild size="lg" className="gap-2">
-            <Link to="/"><Home className="h-4 w-4" /> {isAr ? "العودة للرئيسية" : isId ? "Kembali ke Beranda" : "Back to Home"}</Link>
+            <Link to="/"><Home className="h-4 w-4" /> {isAr ? "العودة للرئيسية" : isId ? "Kembali ke Beranda" : de("Back to Home")}</Link>
           </Button>
 
         </div>

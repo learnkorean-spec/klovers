@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -178,7 +179,7 @@ const DashboardRouter = () => {
           <Link to={`/dashboard?course=${mine.other}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
             {language === "ar"
               ? `افتح لوحة ${COURSE_LANGUAGES.find((l) => l.key === mine.other)?.ar}`
-              : `Open my ${COURSE_LANGUAGES.find((l) => l.key === mine.other)?.en} dashboard`}
+              : deT`Open my ${COURSE_LANGUAGES.find((l) => l.key === mine.other)?.en} dashboard`}
           </Link>
         </p>
       )}

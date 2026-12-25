@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { BOOKS, BOOK_COVERS as COVERS, type BookId } from "@/constants/books";
@@ -100,7 +101,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
       .createSignedUrl(book.path, 60 * 60, { download: book.fileName });
     setBusy(null);
     if (err || !data?.signedUrl) {
-      setError(isAr ? "تعذّر تحميل الكتاب الآن. يُرجى المحاولة بعد قليل." : isId ? "Buku tidak bisa diunduh sekarang. Coba lagi sebentar lagi." : "The book could not be downloaded right now. Please try again shortly.");
+      setError(isAr ? "تعذّر تحميل الكتاب الآن. يُرجى المحاولة بعد قليل." : isId ? "Buku tidak bisa diunduh sekarang. Coba lagi sebentar lagi." : de("The book could not be downloaded right now. Please try again shortly."));
       return;
     }
     // Cluby's gift book: count the download (admin Books library shows the total).
@@ -136,13 +137,13 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
           <div className="min-w-0">
             <h2 id="dash-books-title" className="font-display text-base font-bold text-foreground sm:text-lg">
               {allBought
-                ? (isAr ? "كتبي" : isId ? "Buku-bukuku" : "My books")
-                : (isAr ? "هدية الانضمام إلى الدورة" : isId ? "Hadiah untuk bergabung dengan kursus kami" : "A gift for joining our course")}
+                ? (isAr ? "كتبي" : isId ? "Buku-bukuku" : de("My books"))
+                : (isAr ? "هدية الانضمام إلى الدورة" : isId ? "Hadiah untuk bergabung dengan kursus kami" : de("A gift for joining our course"))}
             </h2>
             <p className="text-sm text-muted-foreground">
               {allBought
-                ? (isAr ? "الكتب جاهزة للتحميل الآن" : isId ? "Buku-bukumu siap diunduh" : "Your books are ready to download")
-                : (isAr ? "الكتاب جاهز للتحميل الآن" : isId ? "Bukumu sudah siap, unduh sekarang" : "Your book is ready: download it now")}
+                ? (isAr ? "الكتب جاهزة للتحميل الآن" : isId ? "Buku-bukumu siap diunduh" : de("Your books are ready to download"))
+                : (isAr ? "الكتاب جاهز للتحميل الآن" : isId ? "Bukumu sudah siap, unduh sekarang" : de("Your book is ready: download it now"))}
             </p>
           </div>
         </div>
@@ -158,8 +159,8 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
                       (content-data, no Bahasa variant yet), so this line stays
                       on the existing isAr/English fallback, same principle as
                       the rest of the Bahasa sweep. */}
-                  <p className="text-sm font-semibold leading-snug text-foreground">{isAr ? book.titleAr : book.titleEn}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{isAr ? book.subtitleAr : book.subtitleEn}</p>
+                  <p className="text-sm font-semibold leading-snug text-foreground">{isAr ? book.titleAr : de(book.titleEn)}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{isAr ? book.subtitleAr : de(book.subtitleEn)}</p>
                   {asksForReview(r) && (
                     <a
                       href={`${WHATSAPP_BASE}?text=${encodeURIComponent(isAr ? `رأيي في كتاب «${book.titleAr}»: ` : isId ? `Ulasanku tentang buku "${book.titleEn}": ` : `My review of “${book.titleEn}”: `)}`}
@@ -168,7 +169,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
                       onClick={() => { void logEngagementEvent({ source_type: "shop", cta_label: "review_tap", metadata: { book_id: id } }); }}
                       className="mt-1 inline-block text-xs font-semibold text-foreground underline underline-offset-4"
                     >
-                      {isAr ? "ما رأيك في الكتاب؟ رسالة قصيرة عبر واتساب" : isId ? "Bagaimana bukunya? Beri tahu kami lewat WhatsApp" : "How is the book? Tell us on WhatsApp"}
+                      {isAr ? "ما رأيك في الكتاب؟ رسالة قصيرة عبر واتساب" : isId ? "Bagaimana bukunya? Beri tahu kami lewat WhatsApp" : de("How is the book? Tell us on WhatsApp")}
                     </a>
                   )}
                 </div>
@@ -178,7 +179,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
                   disabled={busy === id}
                   className="min-h-11 shrink-0 rounded-xl border-2 border-charcoal bg-klovers-yellow px-4 text-sm font-bold text-charcoal disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground max-sm:w-full"
                 >
-                  {busy === id ? (isAr ? "جارٍ التحميل…" : isId ? "Sedang menyiapkan…" : "Preparing…") : (isAr ? "التحميل الآن" : isId ? "Unduh sekarang" : "Download now")}
+                  {busy === id ? (isAr ? "جارٍ التحميل…" : isId ? "Sedang menyiapkan…" : de("Preparing…")) : (isAr ? "التحميل الآن" : isId ? "Unduh sekarang" : de("Download now"))}
                 </button>
               </li>
             );
@@ -190,7 +191,7 @@ export function MyBooksCard(_props: { clubyAwake?: boolean }) {
             onClick={() => setShowAll(true)}
             className="mt-3 text-sm font-semibold text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           >
-            {isAr ? `عرض كل الكتب (${hiddenCount})` : isId ? `Lihat semua buku (${hiddenCount})` : `Show all books (${hiddenCount})`}
+            {isAr ? `عرض كل الكتب (${hiddenCount})` : isId ? `Lihat semua buku (${hiddenCount})` : deT`Show all books (${hiddenCount})`}
           </button>
         )}
         {error && <p className="mt-2 text-xs text-destructive" role="alert">{error}</p>}

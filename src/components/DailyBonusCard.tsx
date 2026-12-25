@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ const STREAK_BONUSES = [
 export function DailyBonusCard() {
   const { user } = useAuth();
   const { language } = useLanguage();
-  const tr = (en: string, ar: string) => (language === "ar" ? ar : en);
+  const tr = (en: string, ar: string) => (language === "ar" ? ar : de(en));
   const [claimed, setClaimed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [claiming, setClaiming] = useState(false);
@@ -68,7 +69,7 @@ export function DailyBonusCard() {
     for (const tier of STREAK_BONUSES) {
       if (streak >= tier.days) {
         bonus = tier.bonus;
-        bonusLabel = language === "ar" ? tier.labelAr : tier.label;
+        bonusLabel = language === "ar" ? tier.labelAr : de(tier.label);
       }
     }
     setStreakBonus(bonus);
@@ -126,11 +127,11 @@ export function DailyBonusCard() {
               </p>
               <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                 <Badge variant="outline" className="text-xs gap-1 text-yellow-600 dark:text-yellow-400 border-yellow-300 dark:border-yellow-600 ring-1 ring-black/10">
-                  <Zap className="h-3 w-3" /> {tr(`+${bonusXp} XP base`, `+${bonusXp} نقطة أساسية`)}
+                  <Zap className="h-3 w-3" /> {tr(deT`+${bonusXp} XP base`, `+${bonusXp} نقطة أساسية`)}
                 </Badge>
                 {streakBonus > 0 && (
                   <Badge variant="outline" className="text-xs gap-1 text-orange-600 dark:text-orange-400 border-orange-300 dark:border-orange-600 ring-1 ring-black/10">
-                    🔥 {tr(`+${streakBonus} XP`, `+${streakBonus} نقطة`)} ({streakBonusLabel})
+                    🔥 {tr(deT`+${streakBonus} XP`, `+${streakBonus} نقطة`)} ({streakBonusLabel})
                   </Badge>
                 )}
               </div>
@@ -144,11 +145,11 @@ export function DailyBonusCard() {
               disabled={claiming}
               className="flex-shrink-0"
             >
-              {claiming ? tr("Claiming...", "جارٍ الاستلام...") : tr(`Claim +${totalBonus} XP`, `استلم +${totalBonus} نقطة`)}
+              {claiming ? tr("Claiming...", "جارٍ الاستلام...") : tr(deT`Claim +${totalBonus} XP`, `استلم +${totalBonus} نقطة`)}
             </Button>
           ) : (
             <Badge className="bg-green-600 dark:bg-green-500 flex-shrink-0">
-              {tr(`+${totalBonus} XP earned`, `+${totalBonus} نقطة مكتسبة`)}
+              {tr(deT`+${totalBonus} XP earned`, `+${totalBonus} نقطة مكتسبة`)}
             </Badge>
           )}
         </div>

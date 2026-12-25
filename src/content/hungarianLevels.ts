@@ -118,7 +118,7 @@ export const HU_LEVELS_PATH = "/learn-hungarian/levels";
 
 export const HU_LEVELS_META = {
   en: {
-    title: "Hungarian levels A1 to C2: what you learn and how long it takes | Buda",
+    title: "Hungarian levels A1 to C2: study hours and grammar | Buda",
     description: "The six Hungarian levels from A1 to C2: what you can do at each one, the grammar you meet, the approximate study hours and the ECL exam.",
     h1: "Hungarian levels from A1 to C2",
     intro: "Languages are measured in six European levels (CEFR). Choose a level to see what you can do there, what you learn and roughly how long it takes.",
@@ -140,5 +140,5 @@ export const HU_LEVEL_LABELS = {
 
 export const huLevelMeta = (level: HuLevel, lang: "en" | "ar") =>
   lang === "ar"
-    ? { title: `المجرية ${level.id.toUpperCase()} (${level.name.ar}): ماذا تتعلم | Buda`, description: `${level.summary.ar} ساعات الدراسة من الصفر: ${level.hours.ar}.` }
-    : { title: `Hungarian ${level.id.toUpperCase()} (${level.name.en}): what you learn | Buda`, description: `${level.summary.en} Study hours from zero: ${level.hours.en}.` };
+    ? { title: `المجرية ${level.id.toUpperCase()} (${level.name.ar}): ماذا تتعلم | Buda`, description: `${level.summary.ar} ${level.can.ar[0]}. ساعات الدراسة من الصفر: ${level.hours.ar}.` }
+    : { title: `Hungarian ${level.id.toUpperCase()} (${level.name.en}): what you learn | Buda`, description: `${level.summary.en} ${level.can.en[0]}. Study hours from zero: ${level.hours.en}.` };
