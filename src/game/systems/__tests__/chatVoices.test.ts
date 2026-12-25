@@ -32,6 +32,10 @@ const PENDING_VOICE = new Set([
   // same reason, same fallback, same thing to remove once recorded.
   "chat/cafe-3.mp3",
   "chat/cafe-3-r0.mp3",
+  // The neighbour's (Mrs. Yoon's) own fourth turn, reused by both hello and
+  // consonants (round 7, 25 Dec 2026): same reason, same fallback.
+  "chat/neighbour-3.mp3",
+  "chat/neighbour-3-r0.mp3",
 ]);
 
 /** Every line a person says has its recording, and no recording is left over. */
