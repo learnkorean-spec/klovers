@@ -317,7 +317,7 @@ export const ARABIC_PAGES = [
         <li><strong>حصة واحدة أسبوعيًا</strong>: ٦٠ دقيقة مباشرة، في مجموعة صغيرة أو حصة خاصة</li>
       </ul>
       <p>المعلمة هي ريهام الشرقاوي، خريجة قسم اللغة والأدب الكوري بكلية الألسن، وتدرّس الكورية منذ ١٣ عامًا. تشرح بالعربية أو بالإنجليزية، وتقارن الكورية بالعربية حيثما يوضّح ذلك الفكرة. الدفع داخل مصر بإنستا باي مع رفع الإيصال، ويُفعَّل الاشتراك بعد مراجعة يدوية. وخارج مصر بالبطاقة عبر Stripe ويُفعَّل تلقائيًا.</p>
-      <p><a href="/ar/free-trial">حجز حصة مجانية</a> · <a href="/ar/placement-test">تحديد المستوى</a> · <a href="/ar/courses">كل المستويات</a> · <a href="/ar/pricing">الأسعار</a> · <a href="/blog/korean-for-arabic-speakers-difficulty-guide-ar">هل الكورية صعبة على الناطقين بالعربية؟</a></p>
+      <p><a href="/ar/free-trial">حجز حصة مجانية</a> · <a href="/ar/placement-test">تحديد المستوى</a> · <a href="/ar/courses">كل المستويات</a> · <a href="/ar/pricing">الأسعار</a> · <a href="/blog/how-long-to-learn-korean-arabic-speakers-ar">هل الكورية صعبة على الناطقين بالعربية؟</a></p>
     </div>`,
   },
   {

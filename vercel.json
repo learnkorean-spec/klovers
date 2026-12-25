@@ -135,6 +135,71 @@
       "permanent": true
     },
     {
+      "source": "/blog/learn-korean-alphabet-hangul",
+      "destination": "/blog/learn-korean-alphabet-hangul-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-learning-apps-comparison-2026",
+      "destination": "/blog/korean-learning-apps-comparison-2026-duolingo-rosetta-stone",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-cafe-culture",
+      "destination": "/blog/korean-cafe-coffee-culture",
+      "permanent": true
+    },
+    {
+      "source": "/blog/topik-exam-preparation-complete-guide-2026",
+      "destination": "/blog/topik-exam-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/topik-exam-preparation-complete-guide-2026-ar",
+      "destination": "/blog/topik-exam-guide-ar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-pronunciation-guide-speaking",
+      "destination": "/blog/korean-pronunciation-guide-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-pronunciation-guide-speaking-ar",
+      "destination": "/blog/korean-pronunciation-guide-beginners-ar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-honorifics-formality-levels-grammar",
+      "destination": "/blog/korean-speech-levels-honorifics-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-honorifics-formality-levels-grammar-ar",
+      "destination": "/blog/korean-speech-levels-honorifics-guide-ar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-saju-fortune-telling",
+      "destination": "/blog/korean-zodiac-fortune-telling-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-saju-fortune-telling-ar",
+      "destination": "/blog/korean-zodiac-fortune-telling-guide-ar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-for-arabic-speakers-difficulty-guide",
+      "destination": "/blog/how-long-to-learn-korean-arabic-speakers",
+      "permanent": true
+    },
+    {
+      "source": "/blog/korean-for-arabic-speakers-difficulty-guide-ar",
+      "destination": "/blog/how-long-to-learn-korean-arabic-speakers-ar",
+      "permanent": true
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy-policy",
       "permanent": true
