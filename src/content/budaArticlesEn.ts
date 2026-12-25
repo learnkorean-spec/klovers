@@ -1390,7 +1390,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "The word comes after the noun",
     "paragraphs": [
-     "In English and Arabic you say under the table and in front of the house, with the little word before the noun. Hungarian does the opposite: az asztal alatt (under the table), a ház előtt (in front of the house). These words are called postpozíciók, postpositions, and the noun before them usually has no ending.",
+     "In English and Arabic you say under the table and in front of the house, with the little word before the noun. Hungarian does the opposite: az asztal alatt (under the table), a ház előtt (in front of the house). These words are called névutók, postpositions, and the noun before them usually has no ending.",
      "The most important ones to start with: alatt (under), fölött (above), mellett (next to), előtt (in front of, before), mögött (behind), után (after) and között (between). Examples: A macska az ágy alatt alszik (The cat is sleeping under the bed), A bolt a posta mellett van (The shop is next to the post office), A két épület között van egy park (There's a park between the two buildings)."
     ]
    },
@@ -4470,7 +4470,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "paragraphs": [
      "Common mistakes: capitals in days and months, dropping the marks on letters, writing sz and s the wrong way round, building val without doubling the consonant, and forgetting the comma before hogy. Avoid writing Hungarian with an Arabic keyboard using approximate letters, and use a Hungarian layout instead.",
      "Exercise: write a five line message to a lecturer or landlord and check it for these six mistakes. In a free trial lesson with Buda we correct your writing and practise spelling and formal messages.",
-     "A good tip is to read short texts aloud and rewrite them from memory, then compare. This old method, dictálás (dictation), works well, and a teacher can dictate sentences to us and correct them together."
+     "A good tip is to read short texts aloud and rewrite them from memory, then compare. This old method, diktálás (dictation), works well, and a teacher can dictate sentences to us and correct them together."
     ]
    }
   ]

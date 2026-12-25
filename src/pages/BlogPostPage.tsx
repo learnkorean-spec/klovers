@@ -204,6 +204,25 @@ const BlogPostPage = () => {
     fetchPost();
   }, [slug, language]);
 
+  // The TOPIK 1 word list lives in one file shared with the crawler HTML. It is
+  // loaded only on the two posts that show it.
+  useEffect(() => {
+    const listSlug = post?.slug;
+    if (!listSlug?.startsWith("topik-1-vocabulary-list-800-words")) return;
+    let cancelled = false;
+    void import("../../scripts/lib/topik-words.mjs").then(({ withTopikWords }) => {
+      if (cancelled) return;
+      setPost((p) => {
+        if (!p || p.slug !== listSlug) return p;
+        const content = withTopikWords(p.slug, p.content);
+        return content === p.content ? p : { ...p, content };
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [post?.slug]);
+
   // Related articles, in order of preference:
   //   1. the slugs in the article's own related-links block — picked by shared
   //      keywords weighted by term rarity, and the only set that is language-

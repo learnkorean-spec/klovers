@@ -31,6 +31,7 @@ import { RETIRED_SLUGS } from "./lib/retired-arabic-slugs.mjs";
 import { blogAuthorLd } from "./lib/blog-author.mjs";
 import { PAGE_FAQS, PAGE_FAQ_HEADING, pageFaq, levelFaq } from "./lib/page-faqs.mjs";
 import { buildFaqJsonLd } from "./lib/faq-parser.mjs";
+import { withTopikWords } from "./lib/topik-words.mjs";
 import { PRELOAD_PATTERN, preloadTagFor } from "./lib/lcp-preload.mjs";
 import { markdownToHtml } from "./lib/markdown-to-html.mjs";
 import { MARKER_START, MARKER_END } from "./lib/related-links.mjs";
@@ -1236,7 +1237,7 @@ const postToRoute = (p) => ({
     author: p.author || SITE_NAME,
     publishedAt: p.published_at || null,
     updatedAt: p.updated_at || p.published_at || null,
-    content: p.content || "",
+    content: withTopikWords(p.slug, p.content || ""),
   },
 });
 
