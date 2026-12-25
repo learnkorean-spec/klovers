@@ -23,17 +23,18 @@ import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { VOCA_ARTICLES, type LangArticle, type LangArticleText } from "@/content/vocaArticles";
-import { BUDA_ARTICLES } from "@/content/budaArticles";
-import { VOCA_ARTICLES_EN } from "@/content/vocaArticlesEn";
-import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
-import { MAKTUB_ARTICLES } from "@/content/maktubArticles";
-import { MAKTUB_ARTICLES_EN } from "@/content/maktubArticlesEn";
+import type { LangArticle, LangArticleText } from "@/content/vocaArticles";
 import { articleLead } from "../../scripts/lib/article-lead.mjs";
-import { langArticleFaq, FAQ_HEADING } from "../../scripts/lib/lang-article-faqs.mjs";
+import type { ArticleQARows } from "../../scripts/lib/lang-article-faqs.mjs";
+import { faqFrom, answerFrom, FAQ_HEADING, ANSWER_HEADING } from "../../scripts/lib/lang-article-qa.mjs";
 import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
-interface Brand {
+/**
+ * 26 Dec 2026: the articles are NOT imported here. All three libraries in one
+ * chunk was a 3 MB download for one article. Each brand has its own small file
+ * in src/pages/lang-articles/ that brings its own texts and passes them in.
+ */
+export interface Brand {
   key: "voca" | "buda" | "maktub";
   name: string;
   langAr: string;
@@ -45,6 +46,8 @@ interface Brand {
   signalText: string;
   articles: LangArticle[];
   articlesEn: Record<string, LangArticleText>;
+  /** Quick answers and questions, scripts/lib/lang-article-qa/<key>.mjs. */
+  qa: ArticleQARows;
   /** Booking anchor on the landing page (default "#trial"). */
   trial?: string;
   /** The readers are learning Arabic, so the Arabic copy never says "explained in Arabic". */
@@ -53,7 +56,9 @@ interface Brand {
   hubNoteAr?: string;
 }
 
-export const VOCA_BRAND: Brand = {
+type BrandLook = Omit<Brand, "articles" | "articlesEn" | "qa">;
+
+export const VOCA_BRAND: BrandLook = {
   key: "voca",
   name: "Voca",
   langAr: "الإنجليزية",
@@ -63,11 +68,9 @@ export const VOCA_BRAND: Brand = {
   paper: "#FFF9EC",
   signal: "#FFFF00",
   signalText: "#111111",
-  articles: VOCA_ARTICLES,
-  articlesEn: VOCA_ARTICLES_EN,
 };
 
-export const BUDA_BRAND: Brand = {
+export const BUDA_BRAND: BrandLook = {
   key: "buda",
   name: "Buda",
   langAr: "المجرية",
@@ -79,12 +82,10 @@ export const BUDA_BRAND: Brand = {
   paper: "#F5F0E6",
   signal: "#D9A648",
   signalText: "#111111",
-  articles: BUDA_ARTICLES,
-  articlesEn: BUDA_ARTICLES_EN,
 };
 
 /** maktub keeps its official forest green and lime (same colours as LearnArabicPage). */
-export const MAKTUB_BRAND: Brand = {
+export const MAKTUB_BRAND: BrandLook = {
   key: "maktub",
   name: "maktub",
   langAr: "العربية",
@@ -94,8 +95,6 @@ export const MAKTUB_BRAND: Brand = {
   paper: "#eadfcb",
   signal: "#39FF14",
   signalText: "#1A1A1A",
-  articles: MAKTUB_ARTICLES,
-  articlesEn: MAKTUB_ARTICLES_EN,
   trial: "#trial-booking",
   forArabicLearners: true,
 };
@@ -159,7 +158,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
   );
 };
 
-const ArticlesIndex = ({ brand }: { brand: Brand }) => {
+export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
   useSisterSiteFunnel(brand.key, "articles_index");
   useSEO({
@@ -239,7 +238,7 @@ const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   );
 };
 
-const ArticleView = ({ brand }: { brand: Brand }) => {
+export const ArticleView = ({ brand }: { brand: Brand }) => {
   const { slug } = useParams();
   const i = brand.articles.findIndex((a) => a.slug === slug);
   const a = i >= 0 ? brand.articles[i] : undefined;
@@ -247,7 +246,8 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   useSisterSiteFunnel(brand.key, "article");
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
-  const faq = a ? langArticleFaq(brand.key, a.slug, isAr ? "ar" : "en") : null;
+  const faq = a ? faqFrom(brand.qa, a.slug, lang) : null;
+  const answer = a ? answerFrom(brand.qa, a.slug, lang) : null;
   useSEO({
     title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
@@ -292,6 +292,12 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
           </header>
           <div className="container mx-auto max-w-3xl px-4 py-12">
             {pics?.hero && <Picture pic={pics.hero} isAr={isAr} eager />}
+            {answer && (
+              <section className="mb-10 rounded-2xl border-2 p-5" style={{ borderColor: brand.ink, backgroundColor: brand.paper }}>
+                <h2 className="text-lg font-bold" style={{ color: brand.ink }}>{ANSWER_HEADING[lang]}</h2>
+                <p className="mt-2 text-lg leading-loose text-[#111]">{answer}</p>
+              </section>
+            )}
             {t.sections.map((s, k) => (
               <section key={k} className="mb-10">
                 {s.heading && <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{s.heading}</h2>}
@@ -303,7 +309,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
             ))}
             {faq && (
               <section className="mb-10">
-                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[isAr ? "ar" : "en"]}</h2>
+                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[lang]}</h2>
                 {faq.map(({ q, a: answer }) => (
                   <div key={q} className="mt-6">
                     <h3 className="text-lg font-bold" style={{ color: brand.ink }}>{q}</h3>
@@ -352,10 +358,3 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
     </div>
   );
 };
-
-export const VocaArticlesIndexPage = () => <ArticlesIndex brand={VOCA_BRAND} />;
-export const VocaArticlePage = () => <ArticleView brand={VOCA_BRAND} />;
-export const BudaArticlesIndexPage = () => <ArticlesIndex brand={BUDA_BRAND} />;
-export const BudaArticlePage = () => <ArticleView brand={BUDA_BRAND} />;
-export const MaktubArticlesIndexPage = () => <ArticlesIndex brand={MAKTUB_BRAND} />;
-export const MaktubArticlePage = () => <ArticleView brand={MAKTUB_BRAND} />;

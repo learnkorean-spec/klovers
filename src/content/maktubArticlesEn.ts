@@ -882,7 +882,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Paying and being polite",
     "paragraphs": [
      "When you are ready, say الحساب لو سمحت (il-hisaab law samaht), the bill please. If you want to take food with you, many people now say تيك أواي, borrowed from English, and you will also hear سفري (safari). In sit down restaurants a service charge is often already on the bill, and leaving a little extra in cash is still common and appreciated.",
-     "Two phrases will make people smile. After a good meal, say تسلم إيدك (tislam iidak), literally may your hand be safe, a way of thanking whoever cooked. Use تسلم إيدك to a man and تسلمي إيدك (tislami iidik) to a woman. And when someone serves you, they may say بالهنا والشفا (bil-hana wish-shifa), enjoy it and be healthy. A good reply is الله يهنيك (allah yihanniik), may God make it pleasant for you too.",
+     "Two phrases will make people smile. After a good meal, say تسلم إيدك (tislam iidak), literally may your hand be safe, a way of thanking whoever cooked. To a woman the spelling is the same, but you say it tislam iidik. And when someone serves you, they may say بالهنا والشفا (bil-hana wish-shifa), enjoy it and be healthy. A good reply is الله يهنيك (allah yihanniik), may God make it pleasant for you too.",
      "The most common mistake we hear is learners switching to Fusha because they feel it is more polite: أريد (uriid) instead of عايز. It is understood, but it sounds stiff and makes people answer you in English."
     ]
    },
@@ -1518,7 +1518,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     "paragraphs": [
      "What: ماذا (maadhaa) before verbs and ما (maa) before nouns in Fusha; إيه (eeh) in Egyptian. Where: أين (ayna) in Fusha; فين (feen) in Egyptian. When: متى (mataa) in Fusha; إمتى (imta) in Egyptian. Who: من (man) in Fusha; مين (miin) in Egyptian. Why: لماذا (limaadhaa) in Fusha; ليه (leeh) in Egyptian. How: كيف (kayfa) in Fusha; إزاي (izzaay) in Egyptian. How much or how many: كم (kam) in Fusha; كام (kaam) in Egyptian, and بكام (bikaam) for prices. Which: أي (ayy) in Fusha; أنهي (anhi) in Egyptian.",
      "Some pairs are easy because they are close, like كم and كام or من and مين. Others, like إزاي and كيف, look unrelated, so learn them as a pair from the start.",
-     "Two Egyptian words deserve special attention because they appear in every conversation. إيه (eeh) is not only what, it also shows surprise: إيه ده؟ (eeh da?), what is this? or what on earth? And فين (feen) combines with other words: لفين؟ (li-feen?), to where?, is the question a taxi driver asks you, and منين؟ (mineen?), from where?, is how people ask where you are from: إنت منين؟ (inta mineen?)."
+     "Two Egyptian words deserve special attention because they appear in every conversation. إيه (eeh) is not only what, it also shows surprise: إيه ده؟ (eeh da?), what is this? or what on earth? And فين (feen) combines with other words: على فين؟ (3ala feen?), where to?, is the question a taxi driver asks you, and منين؟ (mineen?), from where?, is how people ask where you are from: إنت منين؟ (inta mineen?)."
     ]
    },
    {
@@ -1884,7 +1884,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Building the dual on nouns",
     "paragraphs": [
      "Add ـان (aani) to the noun when it is the subject, and ـين (ayni) in most other positions. كتاب (kitaab), a book, becomes كتابان (kitaabaan), two books, and كتابين (kitaabayn) after a preposition or as an object. Notice that you do not need the word for two: the ending already says it.",
-     "For feminine nouns ending in ة (taa marbuuta), the ة turns into a normal ت before the ending: سيارة (sayyaara), a car, becomes سيارتان (sayyaaratan), two cars. A few nouns change a little more, but this covers the great majority."
+     "For feminine nouns ending in ة (taa marbuuta), the ة turns into a normal ت before the ending: سيارة (sayyaara), a car, becomes سيارتان (sayyaarataan), two cars. A few nouns change a little more, but this covers the great majority."
     ]
    },
    {
@@ -2134,7 +2134,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "A reading trick for new learners",
     "paragraphs": [
-     "When you meet a long unfamiliar word, split it into blocks at each of the six letters, then read block by block. In مدرسة, the د ends a block, so you read مد then رسة. In وزارة, the و, ز and ا each end a block. This is much easier than trying to take in the whole word at once. Also remember that the same gaps help you in printed text: if a word seems to have two parts but the gap is small, it is likely a single word. Practise with a page of any simple text, drawing a small line after every one of the six letters, and read it aloud slowly. Do this for five minutes a day for a week and your reading speed will noticeably improve. Keep the page and compare your first attempt with your last."
+     "When you meet a long unfamiliar word, split it into blocks at each of the six letters, then read block by block. In مدرسة, the د ends a block and so does the ر, so you read مد, then ر, then سة. In وزارة, the و, ز, ا and ر each end a block. This is much easier than trying to take in the whole word at once. Also remember that the same gaps help you in printed text: if a word seems to have two parts but the gap is small, it is likely a single word. Practise with a page of any simple text, drawing a small line after every one of the six letters, and read it aloud slowly. Do this for five minutes a day for a week and your reading speed will noticeably improve. Keep the page and compare your first attempt with your last."
     ]
    },
    {
@@ -2225,7 +2225,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "A short practice dialogue",
     "paragraphs": [
-     "Try this exchange between two friends, reading both parts aloud: مرحبا، كيفك؟ / منيح، الحمد لله، وإنت؟ / تمام. شو عم تعمل؟ / عم بدرس عربي. / كتير حلو! Notice عم, which marks something happening now, and the pronoun إنت for you. Then change it: ask where your friend lives, using وين ساكن؟, and answer بساكن بعمان or بساكن ببيروت. A common mistake is mixing Egyptian words into Levantine speech, such as عايز instead of بدي. Pick one dialect for each practice session and stay in it, because mixing slows you down."
+     "Try this exchange between two friends, reading both parts aloud: مرحبا، كيفك؟ / منيح، الحمد لله، وإنت؟ / تمام. شو عم تعمل؟ / عم بدرس عربي. / كتير حلو! Notice عم, which marks something happening now, and the pronoun إنت for you. Then change it: ask where your friend lives, using وين ساكن؟, and answer ساكن بعمان or ساكن ببيروت (a woman says ساكنة). A common mistake is mixing Egyptian words into Levantine speech, such as عايز instead of بدي. Pick one dialect for each practice session and stay in it, because mixing slows you down."
     ]
    },
    {
@@ -2980,7 +2980,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "The present tense and the hamza",
     "paragraphs": [
-     "The hamza of Form IV is a hamza of cutting, written and pronounced in all situations in the past tense. In the present tense it disappears and the prefix takes a damma: يُخْرِجُ (yukhriju), he takes out; يُدْخِلُ (yudkhilu), he puts in; يُرْسِلُ (yursilu), he sends. This damma is the clue that tells you the verb is Form IV or Form II, which also has a damma prefix. You separate them by the shadda: Form II doubles the middle letter, Form IV does not.",
+     "The hamza of Form IV is a hamza of cutting, written and pronounced in all situations in the past tense. In the present tense it disappears and the prefix takes a damma: يُخْرِجُ (yukhriju), he takes out; يُدْخِلُ (yudkhilu), he puts in; يُرْسِلُ (yursilu), he sends. This damma is the clue that tells you the verb is Form II, III or IV, because all three have a damma prefix. Form II doubles the middle letter, Form III has a long aa after the first root letter, and Form IV has neither.",
      "The noun of action is إِفْعال: إِخْراج (ikhraaj), taking out or directing a film; إِدْخال (idkhaal), inserting; إِرْسال (irsaal), sending. These words are very common in news and on forms."
     ]
    },
@@ -3061,7 +3061,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Form VIII: the ta in the middle",
     "paragraphs": [
      "Form VIII puts a ta after the first root letter, and the first letter carries a sukun. جَمَعَ (jama'a), he gathered, gives اِجْتَمَعَ (ijtama'a), they met or gathered. قَرُبَ (qaruba), he was near, gives اِقْتَرَبَ (iqtaraba), he came close. نَظَرَ (nazara), he looked, gives اِنْتَظَرَ (intazara), he waited. These verbs often express doing something for oneself, with effort, or as a reflexive.",
-     "Others have to be learned individually: اِحْتَرَمَ (ihtarama), he respected; اِشْتَرى (ishtaraa), he bought; اِعْتَمَدَ (i'tamada), he depended on. اِسْتَمَعَ looks similar but is Form X, so do not confuse them. When the first root letter is a و or أ, the ta changes: وَصَلَ (wasala) gives اِتَّصَلَ (ittasala), he contacted, and أَخَذَ (akhadha) gives اِتَّخَذَ (ittakhadha), he took or adopted. The present is يَجْتَمِعُ (yajtami'u) and the noun of action is اِفْتِعال, as in اِجْتِماع (ijtimaa'), a meeting, and اِتِّصال (ittisaal), contact."
+     "Others have to be learned individually: اِحْتَرَمَ (ihtarama), he respected; اِشْتَرى (ishtaraa), he bought; اِعْتَمَدَ (i'tamada), he depended on. اِسْتَمَعَ (istama'a), he listened, belongs here too: its root is س م ع, so do not mistake it for a Form X verb. When the first root letter is a و or أ, the ta changes: وَصَلَ (wasala) gives اِتَّصَلَ (ittasala), he contacted, and أَخَذَ (akhadha) gives اِتَّخَذَ (ittakhadha), he took or adopted. The present is يَجْتَمِعُ (yajtami'u) and the noun of action is اِفْتِعال, as in اِجْتِماع (ijtimaa'), a meeting, and اِتِّصال (ittisaal), contact."
     ]
    },
    {
@@ -3100,8 +3100,8 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Form X: asking for, seeking, considering",
     "paragraphs": [
-     "Form X is اِسْتَفْعَلَ (istaf'ala), and the sa and ta in front are never part of the root. Its central meaning is to ask for, seek or consider something to be so. غَفَرَ (ghafara), he forgave, gives اِسْتَغْفَرَ (istaghfara), he asked for forgiveness. فَهِمَ (fahima), he understood, gives اِسْتَفْهَمَ (istafhama), he asked for clarification. قَبِلَ (qabila), he accepted, gives اِسْتَقْبَلَ (istaqbala), he received a guest or welcomed. عَمِلَ ('amila), he worked, gives اِسْتَعْمَلَ (isti'mala), he used.",
-     "Many Form X verbs have a meaning that is only loosely related to the root, so recognise the form and then confirm: اِسْتَخْدَمَ (istakhdama), he used; اِسْتَمَعَ (istama'a), he listened; اِسْتَقَرَّ (istaqarra), he settled; اِسْتَفادَ (istafaada), he benefited; اِسْتَمْتَعَ (istamta'a), he enjoyed; اِسْتَقالَ (istaqaala), he resigned. The present is يَسْتَخْدِمُ (yastakhdimu) and the noun of action is اِسْتِفْعال: اِسْتِخْدام (istikhdaam), use; اِسْتِقْبال (istiqbaal), reception; اِسْتِفادة (istifaada), benefit."
+     "Form X is اِسْتَفْعَلَ (istaf'ala), and the sa and ta in front are never part of the root. Its central meaning is to ask for, seek or consider something to be so. غَفَرَ (ghafara), he forgave, gives اِسْتَغْفَرَ (istaghfara), he asked for forgiveness. فَهِمَ (fahima), he understood, gives اِسْتَفْهَمَ (istafhama), he asked for clarification. قَبِلَ (qabila), he accepted, gives اِسْتَقْبَلَ (istaqbala), he received a guest or welcomed. عَمِلَ ('amila), he worked, gives اِسْتَعْمَلَ (ista'mala), he used.",
+     "Many Form X verbs have a meaning that is only loosely related to the root, so recognise the form and then confirm: اِسْتَخْدَمَ (istakhdama), he used; اِسْتَقَرَّ (istaqarra), he settled; اِسْتَفادَ (istafaada), he benefited; اِسْتَمْتَعَ (istamta'a), he enjoyed; اِسْتَقالَ (istaqaala), he resigned. The present is يَسْتَخْدِمُ (yastakhdimu) and the noun of action is اِسْتِفْعال: اِسْتِخْدام (istikhdaam), use; اِسْتِقْبال (istiqbaal), reception; اِسْتِفادة (istifaada), benefit."
     ]
    },
    {
@@ -3420,7 +3420,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Irregular and tricky comparatives",
     "paragraphs": [
-     "A few very common ones are short: حَسَن (hasan), good, gives أَحْسَن (ahsan), better, and خَيْر (khayr) is also used for better; سَيِّئ gives أَسْوَأ (aswa'), worse; كَثير gives أَكْثَر (akthar), more; قَليل gives أَقَلّ (aqall), less. Roots with a doubled letter write the doubling out: عَزيز gives أَعَزّ, and حارّ gives أَحَرّ. Learn أَكْثَر and أَقَلّ well, because they also mean more and less before nouns: أَكْثَرُ مِنْ عَشَرَةٍ, more than ten.",
+     "A few very common ones are short: حَسَن (hasan), good, gives أَحْسَن (ahsan), better, and خَيْر (khayr) is also used for better; سَيِّئ gives أَسْوَأ (aswa'), worse; كَثير gives أَكْثَر (akthar), more; قَليل gives أَقَلّ (aqall), less. Roots with a doubled letter keep it together under a shadda: عَزيز gives أَعَزّ, and حارّ gives أَحَرّ. Learn أَكْثَر and أَقَلّ well, because they also mean more and less before nouns: أَكْثَرُ مِنْ عَشَرَةٍ, more than ten.",
      "Colours and defects have no أَفْعَل comparative because that pattern is already used for the adjective itself: أَحْمَر is red. To say redder you use أَشَدُّ حُمْرَةً (ashaddu humratan), literally stronger in redness. Another way is أَكْثَرُ حُمْرَةً."
     ]
    },
@@ -3693,7 +3693,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Strategy one and two: roots and patterns",
     "paragraphs": [
-     "First, find the root. Most words in a text are built from three root letters, so look for them and ask what the idea is. The letters ك ت ب suggest writing. Second, spot the pattern. If you see مَكْتَب with the letters م and ب around ك ت, the pattern مَفْعَل often means a place. So مَكْتَب is the place of writing, an office. مَدْرَسة is the place of studying, a school. مَطْبَخ is a kitchen. The pattern gives you the vowels almost for free.",
+     "First, find the root. Most words in a text are built from three root letters, so look for them and ask what the idea is. The letters ك ت ب suggest writing. Second, spot the pattern. If you see مَكْتَب, with م in front of the root letters ك ت ب, the pattern مَفْعَل often means a place. So مَكْتَب is the place of writing, an office. مَدْرَسة is the place of studying, a school. مَطْبَخ is a kitchen. The pattern gives you the vowels almost for free.",
      "Learning the main patterns, as in the verb forms and the pattern for the doer فاعِل, such as كاتِب (writer) and طالِب (student), gives you a map of where the vowels go in a long word."
     ]
    },
@@ -3780,7 +3780,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "In the kitchen",
     "paragraphs": [
-     "The kitchen is مطبخ (maTbakh). Tools you will meet quickly: سكين (sikkiina) knife, ملعقة (mal3aqa) spoon, شوكة (shooka) fork, طبق (Tabaq) plate, كوب (koob) cup and حلة (Hilla) cooking pot. A frying pan is طاسة (Taasa) in Egyptian Arabic and مقلاة (miqlaah) in Fusha.",
+     "The kitchen is مطبخ (maTbakh). Tools you will meet quickly: سكين (sikkiin) or سكينة (sikkiina) in Egyptian, knife, ملعقة (mal3aqa) spoon, شوكة (shooka) fork, طبق (Tabaq) plate, كوب (koob) cup and حلة (Hilla) cooking pot. A frying pan is طاسة (Taasa) in Egyptian Arabic and مقلاة (miqlaah) in Fusha.",
      "Fresh food is طازج (Taazig). If a shopkeeper tells you هذا طازج النهارده, he means it is fresh today. Learn also كيلو (keeloo) and نص كيلو (nuSS keeloo), half a kilo, because you will use them every time you buy anything by weight."
     ]
    },
@@ -3834,7 +3834,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Common health words",
     "paragraphs": [
-     "Useful words include صداع (Sudaa3) headache, برد (bard) a cold, كحة (koHHa) cough, حرارة (Haraara) fever, دوخة (dooxa) dizziness and حساسية (Hassaasiyya) allergy. At the chemist you ask for دواء (dawaa2) or أدوية (adwiya), medicine, and the pharmacy is صيدلية (Saydaliyya).",
+     "Useful words include صداع (Sudaa3) headache, برد (bard) a cold, كحة (koHHa) cough, حرارة (Haraara) fever, دوخة (dookha) dizziness and حساسية (Hassaasiyya) allergy. At the chemist you ask for دواء (dawaa2) or أدوية (adwiya), medicine, and the pharmacy is صيدلية (Saydaliyya).",
      "Remember that صحة (SiHHa) means health and is also the word for cheers and bless you in some expressions. Egyptians say حمد لله على السلامة (Hamdillaah 3ala s-salaama) to someone recovering or returning from a trip, and ألف سلامة (alf salaama) to someone who is ill."
     ]
    },
@@ -3867,7 +3867,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Everyday clothing",
     "paragraphs": [
-     "The general word for clothes is ملابس (malaabis) or, in Egyptian, هدوم (hudoom). A shirt is قميص (qamiiS), trousers are بنطلون (banTaloon), a dress is فستان (fustaan), a skirt is جيبة (gooba) in Egyptian and تنورة (tannuura) in Fusha. A jacket is جاكيت (jaakit), shoes are حذاء (hidhaa2) in Fusha and جزمة (gazma) in Egyptian, and a hat or cap is قبعة (qubba3a) or كاب (kaab).",
+     "The general word for clothes is ملابس (malaabis) or, in Egyptian, هدوم (hudoom). A shirt is قميص (qamiiS), trousers are بنطلون (banTaloon), a dress is فستان (fustaan), a skirt is جيبة (jiiba) in Egyptian and تنورة (tannuura) in Fusha. A jacket is جاكيت (jaakit), shoes are حذاء (hidhaa2) in Fusha and جزمة (gazma) in Egyptian, and a hat or cap is قبعة (qubba3a) or كاب (kaab).",
      "Notice how many words are borrowed from French and English. In Egyptian you will hear بنطلون, جاكيت and تي شيرت (tee-shirt). This helps beginners, because you recognise them quickly, but check the pronunciation, since Arabic stress and vowels differ."
     ]
    },
@@ -4445,7 +4445,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "How names are built and used",
     "paragraphs": [
-     "An Arabic full name often includes the person's name, the father's name and the family name: أحمد محمد علي (aHmad muHammad 3ali), Ahmad, son of Muhammad, from the family of Ali. The word بن (ibn) or ابن means son of and بنت (bint) means daughter of, as in many traditional names. In Egypt, people often use only the given name plus the father's name in daily life.",
+     "An Arabic full name often includes the person's name, the father's name and the family name: أحمد محمد علي (aHmad muHammad 3ali), Ahmad, son of Muhammad, from the family of Ali. The word ابن (ibn), written بن (bin) between two names, means son of and بنت (bint) means daughter of, as in many traditional names. In Egypt, people often use only the given name plus the father's name in daily life.",
      "Women usually keep their own family name after marriage in most Arab countries, a point that can surprise learners. To address someone politely, use the title with the first name: أستاذ أحمد (ustaaz aHmad), دكتورة سلمى (duktoora salma), or حاج (Haagg) for an older man, a respectful title often used for someone who has made the pilgrimage and also for elders in general."
     ]
    },

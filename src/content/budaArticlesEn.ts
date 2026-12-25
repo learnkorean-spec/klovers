@@ -1849,7 +1849,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Special words",
     "paragraphs": [
-     "Some words have special forms that don't follow the table: otthon (at home), haza (home, as a direction), otthonról (from home). We say Otthon vagyok, Haza megyek and Otthonról dolgozom. Likewise itt, ide and innen (here, to here, from here), and ott, oda and onnan (there, to there, from there). We use these daily, so we learn them as they are.",
+     "Some words have special forms that don't follow the table: otthon (at home), haza (home, as a direction), otthonról (from home). We say Otthon vagyok, Hazamegyek and Otthonról dolgozom. Likewise itt, ide and innen (here, to here, from here), and ott, oda and onnan (there, to there, from there). We use these daily, so we learn them as they are.",
      "For people we use other endings: nál or nél (at someone's), hoz, hez or höz (to someone), tól or től (from someone). Example: A tanárnál vagyok (I'm at the teacher's), A tanárhoz megyek (I'm going to the teacher), A tanártól jövök (I'm coming from the teacher). We don't say A tanárba megyek, because a teacher isn't a place you go into."
     ]
    },
@@ -2434,7 +2434,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "On the train",
     "paragraphs": [
-     "Phrases you'll hear: Jegyeket, bérleteket ellenőrzés! (Ticket and pass inspection), a jegyellenőr (the ticket inspector). We say Tessék (Here you are) and hand over the ticket. If we board without a valid ticket we may be asked for a pótjegy (supplementary ticket) or fined, so it's best to buy before boarding and keep the ticket until the end.",
+     "Phrases you'll hear: Jegyeket, bérleteket kérem ellenőrzésre! (Tickets and passes for inspection, please), a jegyellenőr (the ticket inspector). We say Tessék (Here you are) and hand over the ticket. If we board without a valid ticket we may be asked for a pótjegy (supplementary ticket) or fined, so it's best to buy before boarding and keep the ticket until the end.",
      "On the train we ask: Ez a hely szabad? (Is this seat free?), Itt szabad ülni? (May I sit here?), Melyik a következő állomás? (What's the next station?), Megérkeztünk? (Have we arrived?). With delays we hear: A vonat késik (The train is late), tíz perc késéssel (ten minutes late)."
     ]
    },
@@ -2798,7 +2798,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "",
     "paragraphs": [
      "When you walk toward a person, or up to something and stop next to it, Hungarian uses the ending -hoz, -hez or -höz. It answers the question Kihez? (to whom?) or Mihez? (to what?). Orvoshoz megyek means I'm going to the doctor, and it covers the whole idea of going to the doctor's office.",
-     "This is the only ending in the language with three forms, which looks scary but follows a rule you already know: harmony."
+     "Three forms look scary, but they follow a rule you already know: harmony."
     ]
    },
    {
@@ -2943,7 +2943,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "-ul/-ül: in a language and in a manner",
     "paragraphs": [
      "For languages Hungarian uses -ul after back vowels and -ül after front vowels: magyarul (in Hungarian), arabul (in Arabic), angolul (in English), németül (in German), törökül (in Turkish), franciául (in French). Beszélsz magyarul? (Do you speak Hungarian?) Hogy mondják ezt arabul? (How do you say this in Arabic?)",
-     "The same ending appears in a few adverbs, like jól, but you do not need to analyse them yet. A frequent mistake is using the place ending, such as arabban, instead of arabul."
+     "The same ending appears in a few adverbs, like rosszul (badly), but you do not need to analyse them yet. A frequent mistake is using the place ending, such as arabban, instead of arabul."
     ]
    },
    {
@@ -2971,7 +2971,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "After a vowel: just add -k",
     "paragraphs": [
-     "If the noun ends in a vowel, you add -k and nothing else. Kávé becomes kávék, iskola becomes iskolák, autó becomes autók, fiú becomes fiúk. Two very common words change their final vowel: alma (apple) becomes almák and fa (tree) becomes fák, with the final a becoming long á. In writing and speech notice the accent mark, because it matters.",
+     "If the noun ends in a vowel, you add -k and nothing else. Kávé becomes kávék, autó becomes autók, fiú becomes fiúk. Words ending in a or e make that vowel long: alma (apple) becomes almák, iskola (school) becomes iskolák and fa (tree) becomes fák, with the final a becoming long á. In writing and speech notice the accent mark, because it matters.",
      "Remember that after a number the noun stays singular, so it is két alma (two apples). The plural almák is used when you say, for example, Az almák édesek (The apples are sweet)."
     ]
    },
@@ -3068,7 +3068,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Every, all, both",
     "paragraphs": [
      "Minden (every) is followed by a singular noun: minden nap (every day), minden diák (every student). The word mindenki means everyone. Mindkét (both) takes a singular noun too: mindkét kezem (both my hands), mindkét lány (both girls). The word összes (all of the) is similar: az összes diák (all the students).",
-     "A small observation: when you are already talking about a plural subject, the verb agrees, so Három diák tanul means Three students are studying. The verb is plural-ready, but the noun stays singular."
+     "A small observation: the verb stays singular too. Három diák tanul means Three students are studying, with tanul, not tanulnak."
     ]
    },
    {
@@ -3111,7 +3111,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Why a verb ending can change so little",
     "paragraphs": [
      "For some verbs the difference is small, such as eszem, which is the same for I eat (indefinite) and I eat it (definite). For many others, the difference sits only in a few persons. Compare: Olvasok egy könyvet and Olvasom a könyvet; Kérsz egy kávét? and Kéred a kávét?; Látunk egy házat and Látjuk a házat.",
-     "Do not be alarmed if you mix them up. Hungarians will understand you, and many native speakers do not notice the mistake in speech, although it sounds slightly foreign."
+     "Do not be alarmed if you mix them up. Hungarians will understand you, although the sentence sounds slightly foreign to them."
     ]
    },
    {
@@ -3284,7 +3284,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     "heading": "Mistakes and practice",
     "paragraphs": [
      "Common mistakes: megyök or megyek for all persons, jönök instead of jövök, and mixing the two directions. A speaker who is at the destination says jön, someone leaving uses megy: Jössz a partira? (Are you coming to the party?) said by someone who will be there. Another mistake is using the command form menj for come, which is gyere.",
-     "Practice: write a week of travel, one sentence per day. Hétfőn az egyetemre megyek. Kedden a barátomhoz megyek. Szerdán haza jövök. Say each one with he and we as well, and ask a partner Hova mész? Honnan jössz?",
+     "Practice: write a week of travel, one sentence per day. Hétfőn az egyetemre megyek. Kedden a barátomhoz megyek. Szerdán hazajövök. Say each one with he and we as well, and ask a partner Hova mész? Honnan jössz?",
      "A free trial lesson with Buda is a good place to practise these conversations aloud and get correction on the endings.",
      "One more useful pair is the question words that go with these verbs. Hova? asks for a destination and Honnan? asks for an origin, while Hol? asks where someone is. Practise the trio together: Hol vagy? A boltban. Hova mész? A boltba. Honnan jössz? A boltból. Saying these three answers in a row builds the habit of choosing the right ending quickly."
     ]
@@ -4524,7 +4524,7 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "",
     "paragraphs": [
-     "Hungary, and Budapest especially, is famous for its thermal baths, including the well known Széchenyi, Gellért and Rudas baths. Visiting a bath is part of local culture and a chance to practise real words. Each bath's rules, times and prices differ and change, so always check the place's official site before you go.",
+     "Hungary, and Budapest especially, is famous for its thermal baths, including the well known Széchenyi and Rudas baths. The famous Gellért bath closed for renovation in October 2025 and is expected to reopen in 2028 at the earliest. Visiting a bath is part of local culture and a chance to practise real words. Each bath's rules, times and prices differ and change, so always check the place's official site before you go.",
      "It helps to go with a friend the first time, so things look easier and we learn the place's habits from them. Bring a small amount of money or a card, and check which payment methods are accepted at the desk."
     ]
    },

@@ -31,7 +31,7 @@
  * related-posts.mjs).
  */
 import { articleLead } from "./article-lead.mjs";
-import { langArticleFaq, FAQ_HEADING } from "./lang-article-faqs.mjs";
+import { langArticleFaq, langArticleAnswer, FAQ_HEADING, ANSWER_HEADING } from "./lang-article-faqs.mjs";
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
@@ -200,6 +200,8 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
   const faqHtml = faq
     ? `<section><h2>${esc(FAQ_HEADING[lang])}</h2>` + faq.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("") + `</section>`
     : "";
+  const answer = langArticleAnswer(brand.key, article.slug, lang);
+  const answerHtml = answer ? `<section><h2>${esc(ANSWER_HEADING[lang])}</h2><p>${esc(answer)}</p></section>` : "";
   return (
     `<div id="lang-article-prerendered" ${wrapAttrs(lang)}><main><article>` +
     `<p><a href="${escAttr(L(`${brand.path}/articles`))}">${esc(c.allArticles)}</a></p>` +
@@ -207,6 +209,7 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
     `<p>${esc(article.description)}</p>` +
     `<p>${esc(c.minutes(article.minutes))}</p>` +
     (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
+    answerHtml +
     sections +
     faqHtml +
     `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
