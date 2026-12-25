@@ -901,7 +901,7 @@ export default function InteractionCard({
         // own, because this card runs taller (quiz buttons, shop rows) and
         // extra *bottom-only* padding on a centred flex box only shifts the
         // item's own centre up by half of what's added.
-        bottomSlotActive ? "pb-[14.5rem] sm:pb-[9rem]" : ""
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
       }`}
       onClick={onClose}
     >

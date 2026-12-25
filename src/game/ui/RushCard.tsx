@@ -120,12 +120,26 @@ export default function RushCard({ lang, best, onScore, onRight, onClose }: { la
   return (
     <div
       className={`pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-3 transition-[padding] ${
-        bottomSlotActive ? "pb-[14.5rem] sm:pb-[9rem]" : ""
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
       }`}
       dir={lang === "ar" ? "rtl" : "ltr"}
       onPointerDown={(e) => e.stopPropagation()}
     >
-      <div role="dialog" aria-modal="true" aria-labelledby="rush-title" className="my-auto flex w-full max-w-md flex-col gap-3 rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rush-title"
+        className={`my-auto flex w-full max-w-md flex-col gap-3 overflow-y-auto rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3 ${
+          // On a short phone, reserving enough bottom space to clear the
+          // banner can leave less room than this card's own content (the
+          // 6-icon grid especially) naturally needs — confirmed live at
+          // 375x667: the submit button was still 100% covered because the
+          // card simply couldn't shrink the way the centering math assumed.
+          // Capping the card's own height to what's actually left, with its
+          // own scroll, keeps every button inside the cleared zone instead.
+          bottomSlotActive ? "max-h-[calc(100dvh-25rem)] sm:max-h-[calc(100dvh-16rem)]" : "max-h-[calc(100dvh-2rem)]"
+        }`}
+      >
         <h2 id="rush-title" className={`font-display font-bold ${phase === "on" ? "sr-only" : "text-xl"}`}>
           {phase === "after" ? u.over : u.title}
         </h2>

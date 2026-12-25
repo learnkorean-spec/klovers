@@ -29,7 +29,7 @@ export default function GardenReview({ lang, onClose }: { lang: WorldLang; onClo
   return (
     <div
       className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/25 p-4 transition-[padding] sm:justify-end sm:pe-10 lg:pe-20 ${
-        bottomSlotActive ? "pb-[14.5rem] sm:pb-[9rem]" : ""
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
       }`}
       onClick={onClose}
     >
