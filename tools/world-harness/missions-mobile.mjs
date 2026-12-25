@@ -25,6 +25,16 @@ const goRoom = async (r) => {
   await page.waitForTimeout(3000);
 };
 const PAY = "دفع";
+// The touch interact button (WorldHud.tsx) renders aria-label={prompt} — one
+// of these exact verbs, never a sentence — and fires only on onPointerDown
+// (not onClick, "so a tap is never lost to a re-render"), so a Playwright
+// .tap()/.click() that waits on the usual actionability checks can time out
+// against the constantly-repainting 3D canvas behind it. Dispatching the
+// pointerdown event directly sidesteps that, and matching the exact verb
+// (not a loose text search) avoids catching an unrelated waypoint-marker
+// button whose hidden text happens to contain one of these words too.
+const VERBS = ["فحص", "تحدّث", "تعلّم", "دخول", "مساعدة", "قراءة", "تسوّق", "طلب", "مراجعة"];
+const VERB_RE = new RegExp(`^(${VERBS.join("|")})$`);
 const report = {};
 for (const m of data.missions.filter((m) => !only.length || only.includes(m.id))) {
   const t0 = Date.now();
@@ -52,11 +62,26 @@ for (const m of data.missions.filter((m) => !only.length || only.includes(m.id))
     for (const [dx, dz] of [[0, 0], [0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) {
       await page.evaluate(([x, z]) => window.__kloversWorld.place(x, z), [it.x + dx, it.z + dz]);
       await page.waitForTimeout(900);
-      // At phone size, with touch, the interact prompt must be tappable, not
-      // just reachable with the "E" key — try both, so this catches a
-      // touch-only regression the keyboard path would hide.
-      const prompt = page.locator("button, [role=button]").filter({ hasText: /تفاعل|E |تحدّث|تحدث/ }).first();
-      if (await prompt.count()) await prompt.tap({ timeout: 2000, force: true }).catch(() => {});
+      // A one-time, dismissible "landscape is better" tip (WorldHud.tsx's
+      // landscapeTip, gated on isTouch && portrait, cleared for the rest of
+      // the session once closed) can sit over the HUD on first touch+portrait
+      // load — close it before anything else. It's a plain onClick button,
+      // so a dispatched click (not a Playwright .tap(), which can stall
+      // against the constantly-repainting 3D canvas waiting on actionability
+      // checks) reaches it reliably.
+      const tipOk = page.getByRole("button", { name: "حسنًا", exact: true });
+      if (await tipOk.count()) await tipOk.first().dispatchEvent("click").catch(() => {});
+      // At phone size, with touch, the interact prompt must be reachable by
+      // touch, not just the "E" key — try both, so this catches a touch-only
+      // regression the keyboard path would hide. The button fires only on
+      // onPointerDown (WorldHud.tsx: "a tap is never lost to a re-render"),
+      // so dispatch that event directly rather than a Playwright tap, which
+      // can time out against the same repainting-canvas issue as the tip
+      // button above. Match the prompt's exact verb text, not a loose
+      // substring search, which can otherwise catch an unrelated waypoint
+      // marker whose hidden label happens to contain one of these words.
+      const prompt = page.getByRole("button", { name: VERB_RE, exact: true }).first();
+      if (await prompt.count()) await prompt.dispatchEvent("pointerdown", { pointerId: 1, bubbles: true }).catch(() => {});
       else await page.keyboard.press("KeyE");
       await page.waitForTimeout(700);
       if ((await done()) || (await card())) break;
@@ -70,7 +95,24 @@ for (const m of data.missions.filter((m) => !only.length || only.includes(m.id))
       let pick = null, label = "", offscreen = false;
       for (const b of btns) {
         const t = ((await b.innerText().catch(() => "")) || (await b.getAttribute("aria-label")) || "").trim();
-        if (/إغلاق|العودة|Close|🔊|اسمع|استمع|استماع|ميكروفون|سجّل|انطق|قلها/.test(t)) continue;
+        // استماع ("listening") is a harmless no-op helper button on a
+        // chat/say card (the real reply options sit beside it, so skipping
+        // it there just costs one wasted iteration). But a plain vocabulary
+        // "learn" card has no reply options at all: its only two buttons
+        // are استماع (step 1) and ترديد (step 2), and the step never
+        // completes until both are pressed in order — excluding استماع
+        // left mobile learn-card steps stuck retapping ترديد forever
+        // (found on letterRace's learn-o/learn-mieum). So it is tried like
+        // any other button here, not excluded.
+        // تعلّم الأبجدية كاملة / البدء بالهانغول / متابعة التعلّم are real,
+        // intentional marketing CTAs (letter/egg/locked cards' onGo(...) in
+        // InteractionCard.tsx) that navigate clean out of the game to the
+        // marketing site (e.g. /hangul-starter) — not a reply or a progress
+        // action. Picking one here (as this script once did on letterRace's
+        // letter-giyeok step) leaves window.__kloversWorld undefined and
+        // silently fails every mission attempted afterward, so these are
+        // treated the same as the always-present "close" buttons: excluded.
+        if (/إغلاق|العودة|Close|🔊|اسمع|ميكروفون|سجّل|انطق|قلها|تعلّم الأبجدية كاملة|البدء بالهانغول|متابعة التعلّم/.test(t)) continue;
         if (!tried.has(t)) { pick = b; label = t; break; }
         pick ??= b; label ||= t;
       }

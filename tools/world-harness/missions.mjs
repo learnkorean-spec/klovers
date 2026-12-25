@@ -55,10 +55,25 @@ for (const m of data.missions.filter(m => !only.length || only.includes(m.id))) 
       let pick = null, label = "";
       for (const b of btns) {
         const t = ((await b.innerText().catch(()=>"")) || (await b.getAttribute("aria-label")) || "").trim();
-        // استماع (the noun, "listening") is a step label on a "say" card, not
-        // an answer choice, and the old pattern only caught استمع (the verb,
-        // "listen!") — so this got picked as an untried "option" forever.
-        if (/إغلاق|العودة|Close|🔊|اسمع|استمع|استماع|ميكروفون|سجّل|انطق|قلها/.test(t)) continue;
+        // استماع ("listening") is excluded on a chat/say card, where it's a
+        // helper button beside the real reply options — tapping it is a
+        // harmless no-op there, so leaving it untried just costs one wasted
+        // iteration before the real option gets picked next turn. But a
+        // plain vocabulary "learn" card has NO reply options at all: its
+        // only two buttons are استماع (step 1, listen) and ترديد (step 2,
+        // repeat), and the step won't complete until both are pressed in
+        // that order. Excluding استماع there left the loop pressing ترديد
+        // forever without ever satisfying step 1 — so it is NOT excluded;
+        // it's tried like any other button, same as a chat's real reply.
+        // تعلّم الأبجدية كاملة / البدء بالهانغول / متابعة التعلّم are real,
+        // intentional marketing CTAs (letter/egg/locked cards' onGo(...) in
+        // InteractionCard.tsx) that navigate clean out of the game to the
+        // marketing site (e.g. /hangul-starter) — not a reply or a progress
+        // action. Picking one here (as the harness once did on letterRace's
+        // letter-giyeok step) leaves window.__kloversWorld undefined and
+        // silently fails every mission attempted afterward, so these are
+        // treated the same as the always-present "close" buttons: excluded.
+        if (/إغلاق|العودة|Close|🔊|اسمع|ميكروفون|سجّل|انطق|قلها|تعلّم الأبجدية كاملة|البدء بالهانغول|متابعة التعلّم/.test(t)) continue;
         if (!tried.has(t)) { pick = b; label = t; break; }
         pick ??= b; label ||= t;
       }
