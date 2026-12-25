@@ -29,6 +29,15 @@ export default function Joystick({ label, pulse = false }: { label: string; puls
   // zone's bottom edge clear of the banner, same fixed offset GatheringCard
   // uses for the same reason, removes the dead spot; move() re-measures the
   // zone's rect on every touch, so the ring math needs no separate change.
+  //
+  // In landscape on a phone (max-height:500px, same breakpoint RushCard and
+  // Onboarding already use for "a phone held sideways") the 21rem portrait
+  // offset is far too big for the much shorter viewport and pushed the
+  // resting ring off the top of the screen entirely - confirmed live at
+  // 844x390 down to 568x320. The banner itself is shorter there too (less
+  // text wrapping with more width to work with, measured 94-126px across
+  // those widths), so a smaller 9rem offset clears it with margin to spare
+  // without putting anything off-screen.
   const bottomSlotActive = useAnyBottomSlotActive();
 
   useEffect(() => resetTouchStick, []);
@@ -70,7 +79,7 @@ export default function Joystick({ label, pulse = false }: { label: string; puls
       data-stick-zone=""
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       className={`pointer-events-auto absolute left-0 h-[58%] w-1/2 touch-none select-none transition-[bottom] ${
-        bottomSlotActive ? "bottom-[21rem]" : "bottom-0"
+        bottomSlotActive ? "bottom-[21rem] [@media(max-height:500px)]:bottom-[9rem]" : "bottom-0"
       }`}
       onPointerDown={(e) => {
         if (active.current !== null) return;
