@@ -457,7 +457,7 @@ const EN: Record<ChatId, Chat> = {
   gardener: {
     name: "Grandpa Baek",
     role: "Gardener",
-    focus: "The first three: 안녕하세요 (hello), 네 / 아니요 (yes / no), and the two goodbyes: 안녕히 계세요 to someone staying, 안녕히 가세요 to someone leaving.",
+    focus: "The first three: 안녕하세요 (hello), 네 / 아니요 (yes / no), and the two goodbyes: 안녕히 계세요 to someone staying, 안녕히 가세요 to someone leaving. Then 주세요 (please give me), when he offers you a flower.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -509,7 +509,7 @@ const EN: Record<ChatId, Chat> = {
   neighbour: {
     name: "Mrs. Yoon",
     role: "Neighbour",
-    focus: "Saying who you are: 저는 …이에요, and 공부해요 (study). Then a first word read from a sign.",
+    focus: "Saying who you are: 저는 …이에요, and 공부해요 (study). A first word read from a sign, and 에 for where you're headed.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -562,7 +562,7 @@ const EN: Record<ChatId, Chat> = {
   painter: {
     name: "Mr. Seo",
     role: "Sign painter",
-    focus: "Reading: one consonant and one vowel make a syllable. ㄱ ㄴ ㄷ ㅁ with ㅏ ㅗ ㅜ.",
+    focus: "Reading: one consonant and one vowel make a syllable. ㄱ ㄴ ㄷ ㅁ with ㅏ ㅗ ㅜ, building up to a three-syllable word.",
     turns: [
       {
         ko: "안녕하세요! 저는 간판을 그려요.",
@@ -1157,7 +1157,7 @@ const AR: Record<ChatId, Chat> = {
   gardener: {
     name: "الجدّ بيك",
     role: "البستاني",
-    focus: "الثلاث الأولى: 안녕하세요 (مرحبًا)، و네 / 아니요 (نعم / لا)، وعبارتا الوداع: 안녕히 계세요 لمن يبقى، و안녕히 가세요 لمن يغادر.",
+    focus: "الثلاث الأولى: 안녕하세요 (مرحبًا)، و네 / 아니요 (نعم / لا)، وعبارتا الوداع: 안녕히 계세요 لمن يبقى، و안녕히 가세요 لمن يغادر. ثم 주세요 (من فضلك أعطني) حين يعرض عليك زهرة.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -1209,7 +1209,7 @@ const AR: Record<ChatId, Chat> = {
   neighbour: {
     name: "السيدة يون",
     role: "الجارة",
-    focus: "التعريف بالنفس: 저는 …이에요، و공부해요 (أدرس). ثم قراءة أول كلمة من لافتة.",
+    focus: "التعريف بالنفس: 저는 …이에요، و공부해요 (أدرس). قراءة أول كلمة من لافتة، و에 للوجهة.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -1262,7 +1262,7 @@ const AR: Record<ChatId, Chat> = {
   painter: {
     name: "السيد سو",
     role: "رسّام اللافتات",
-    focus: "القراءة: حرف ساكن وحرف علة يكوّنان مقطعًا. ㄱ ㄴ ㄷ ㅁ مع ㅏ ㅗ ㅜ.",
+    focus: "القراءة: حرف ساكن وحرف علة يكوّنان مقطعًا. ㄱ ㄴ ㄷ ㅁ مع ㅏ ㅗ ㅜ، وصولًا إلى كلمة من ثلاثة مقاطع.",
     turns: [
       {
         ko: "안녕하세요! 저는 간판을 그려요.",
