@@ -29,6 +29,7 @@ import { createClient } from "@supabase/supabase-js";
 import { baseOf, buildRelatedMap, RELATED_MIN } from "./lib/related-posts.mjs";
 import { RETIRED_SLUGS } from "./lib/retired-arabic-slugs.mjs";
 import { blogAuthorLd } from "./lib/blog-author.mjs";
+import { PAGE_FAQS, PAGE_FAQ_HEADING, pageFaq, levelFaq } from "./lib/page-faqs.mjs";
 import { buildFaqJsonLd } from "./lib/faq-parser.mjs";
 import { PRELOAD_PATTERN, preloadTagFor } from "./lib/lcp-preload.mjs";
 import { markdownToHtml } from "./lib/markdown-to-html.mjs";
@@ -807,7 +808,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/courses",
-    title: "Korean Courses",
+    title: "Korean Courses Online: Hangul to Level 6",
     description:
       "Klovers Korean courses: Hangul in four classes, then Levels 1 to 6. Live classes with a teacher, once a week.",
     body: COURSES_BODY_HTML,
@@ -1093,7 +1094,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/before-korea",
-    title: "Before Korea",
+    title: "Before Korea: Dangun, Gojoseon and Three Kingdoms",
     description:
       "The legend of Dangun, the first kingdom of Gojoseon, four centuries of Chinese rule in the north, and the Three Kingdoms: where Korea's story begins.",
     // A drawn illustration, not a photo (docs note: dangun-myth.jpg is
@@ -1107,7 +1108,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/ancient-korea",
-    title: "Ancient Korea",
+    title: "Ancient Korea: Silla, the Kingdom of Gold",
     description:
       "Silla, the kingdom of gold crowns, star-watching towers and Buddhist temples that lasted almost a thousand years, from 57 BCE to 935 CE.",
     image: "/assets/blog/buddhist-temple.jpg",
@@ -1118,7 +1119,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/joseon",
-    title: "The Joseon Era",
+    title: "The Joseon Era: Kings, Scholars and Hangul",
     description:
       "The Joseon dynasty, 1392 to 1897: kings, Confucian scholars, the yangban class, and King Sejong's invention of Hangul.",
     image: "/assets/blog/joseon-dynasty.jpg",
@@ -1129,7 +1130,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/traditional-life",
-    title: "Traditional Life",
+    title: "Traditional Korean Life: Inside the Hanok House",
     description:
       "Inside the hanok, the traditional Korean house: mountain-and-river placement, ondol floor heating, the cool maru hall, and clay tile roofs.",
     image: "/assets/blog/korean-hanok.jpg",
@@ -1140,7 +1141,7 @@ const MARKETING_ROUTES = [
   },
   {
     path: "/journey/modern-korea",
-    title: "Modern Korea",
+    title: "Modern Korea: Hallyu, the Korean Wave",
     description:
       "Hallyu, the Korean wave: from the 1990s to Winter Sonata, Gangnam Style, Parasite and Squid Game, and why so many people now learn Korean.",
     image: "/assets/story/world-culture-street.webp",
@@ -1382,7 +1383,8 @@ for (const page of ARABIC_PAGES) {
     alternates: { en: page.path, ar: `/ar${page.path}` },
     ...(page.path === "/faq" ? { faq: ARABIC_FAQ } : page.faq ? { faq: page.faq } : {}),
     ...(en.breadcrumb ? { breadcrumb: [{ name: "الرئيسية", item: `${BASE_URL}/ar` }] } : {}),
-    ...(en.pageLd ? { pageLd: { ...en.pageLd, inLanguage: "ar" } } : {}),
+    // A twin of a page whose only schema is its FAQ (affiliate, welcome-back) still says what it is.
+    ...(en.pageLd ? { pageLd: { ...en.pageLd, inLanguage: "ar" } } : en.faq && !page.faq && page.path !== "/faq" ? { pageLd: { "@type": "WebPage", inLanguage: "ar" } } : {}),
     // The three landing pages are Articles in English; their twins are too
     // (5 Oct 2026: they shipped with no JSON-LD at all).
     ...(en.articleLd ? { articleLd: true, published: en.published, modified: en.modified } : {}),
@@ -1449,7 +1451,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
     const L = labels[lang];
     const at = (p) => (lang === "ar" ? `/ar${p}` : p);
     const base = "/learn-hungarian/levels";
-    const page = (path, title, description, inner, crumbs) =>
+    const page = (path, title, description, inner, faq, crumbs) =>
       MARKETING_ROUTES.push({
         path: at(path),
         lang,
@@ -1459,13 +1461,14 @@ async function loadLangArticles(file, exportName, kind = "list") {
         alternates: { en: path, ar: `/ar${path}` },
         articleLd: false,
         published: "2026-12-14",
-        modified: "2026-12-14",
+        modified: "2026-12-25",
+        ...(faq ? { faq } : {}),
         breadcrumb: [{ name: "Buda", item: `${BASE_URL}${at("/learn-hungarian")}` }, ...crumbs],
       });
     page(base, meta[lang].title, meta[lang].description,
       `<h1>${esc(meta[lang].h1)}</h1><p>${esc(meta[lang].intro)}</p><ul>${levels
         .map((l) => `<li><a href="${at(`${base}/${l.id}`)}">${l.id.toUpperCase()} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])} ${esc(l.hours[lang])}</li>`)
-        .join("")}</ul>`, []);
+        .join("")}</ul>`, null, []);
     for (const l of levels) {
       const code = l.id.toUpperCase();
       page(`${base}/${l.id}`,
@@ -1474,7 +1477,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
         `<p><a href="${at(base)}">${esc(L.all)}</a></p><h1>${code} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p><p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` +
           `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
           `<h2>${esc(L.example)}</h2><p lang="hu" dir="ltr">${esc(l.example.hu)}</p><p>${esc(l.example[lang])}</p><p>${esc(l.ecl ? L.ecl : L.noEcl)}</p>`,
-        [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
+        levelFaq("hungarian", l, lang), [{ name: meta[lang].h1, item: `${BASE_URL}${at(base)}` }]);
     }
   }
 }
@@ -1499,13 +1502,14 @@ async function loadLangArticles(file, exportName, kind = "list") {
   for (const lang of ["en", "ar"]) {
     const L = labels[lang];
     const at = (p) => (lang === "ar" ? `/ar${p}` : p);
-    const page = (c, path, { title, description }, inner, crumbs = []) => {
+    const page = (c, path, { title, description }, inner, crumbs = [], faq = null) => {
       made.push(path);
       MARKETING_ROUTES.push({
         path: at(path), lang, title, description,
         body: `<div id="course-pages-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p><a href="${at(c.levels)}">${esc(L.all)}</a></p><p><a href="${at(c.trial)}">${esc(L.trial)}</a></p></main></div>`,
         alternates: { en: path, ar: `/ar${path}` },
-        articleLd: false, published: "2026-12-24", modified: "2026-12-24",
+        articleLd: false, published: "2026-12-24", modified: "2026-12-25",
+        ...(faq ? { faq } : {}),
         breadcrumb: [{ name: c.brand, item: `${BASE_URL}${at(c.home)}` }, ...crumbs],
       });
     };
@@ -1523,7 +1527,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
             `<h1>${esc(l.code)} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p>${l.hours ? `<p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` : ""}` +
               `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
               `<h2>${esc(L.example)}</h2><p lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${esc(l.example.text)}</p><p>${esc(l.example[lang])}</p>`,
-            [{ name: set[lang].h1, item: `${BASE_URL}${at(set.path)}` }]);
+            [{ name: set[lang].h1, item: `${BASE_URL}${at(set.path)}` }], levelFaq(key, l, lang));
         }
       }
       page(c, `/placement-test/${key}`, tests[key][lang], `<h1>${esc(tests[key][lang].h1)}</h1><p>${esc(tests[key][lang].description)}</p>`);
@@ -1533,6 +1537,31 @@ async function loadLangArticles(file, exportName, kind = "list") {
   }
   const missing = COURSE_PAGE_PATHS.filter((p) => !made.includes(p));
   if (missing.length || new Set(made).size !== COURSE_PAGE_PATHS.length) throw new Error(`course pages and COURSE_PAGE_PATHS differ: ${missing.join(", ")}`);
+}
+
+// The questions under the main pages and the level pages (25 Dec 2026). Same source as
+// src/components/PageFaq.tsx: visible text here, FAQPage JSON-LD from route.faq below.
+{
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const block = (items, lang) =>
+    `<section><h2>${PAGE_FAQ_HEADING[lang]}</h2>${items.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>`;
+  const byPath = new Map(MARKETING_ROUTES.map((r) => [r.path, r]));
+  for (const path of Object.keys(PAGE_FAQS)) {
+    for (const lang of ["en", "ar"]) {
+      const route = byPath.get(lang === "ar" ? `/ar${path}` : path);
+      if (!route) throw new Error(`page-faqs.mjs names ${path} (${lang}), which has no route`);
+      if (route.faq) throw new Error(`${route.path} already has its own FAQ`);
+      route.faq = pageFaq(path, lang);
+    }
+  }
+  const LEVEL = /^(?:\/ar)?\/learn-(?:hungarian|english|arabic)\/levels\/[^/]+$/;
+  for (const route of MARKETING_ROUTES) {
+    const lang = route.path.startsWith("/ar/") ? "ar" : "en";
+    if (!route.faq || !(PAGE_FAQS[route.path.replace(/^\/ar(?=\/)/, "")] || LEVEL.test(route.path))) continue;
+    const at = route.body.lastIndexOf(route.body.includes("</main>") ? "</main>" : "</div>");
+    if (at < 0) throw new Error(`${route.path}: no place for its FAQ`);
+    route.body = route.body.slice(0, at) + block(route.faq, lang) + route.body.slice(at);
+  }
 }
 
 const routes = [...MARKETING_ROUTES, ...blogRoutes];

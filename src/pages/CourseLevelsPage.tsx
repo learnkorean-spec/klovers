@@ -1,5 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
+import { FaqList } from "@/components/PageFaq";
+import { levelFaq } from "../../scripts/lib/page-faqs.mjs";
 import CourseShell, { useCourseLang } from "@/components/course/CourseShell";
 import { COURSE_BRAND } from "@/lib/courseBrand";
 import { levelsFor } from "@/lib/courseLevels";
@@ -82,6 +84,7 @@ export default function CourseLevelsPage({ course }: { course: "english" | "arab
               : tr("Private classes are available at this level now. A group opens when students ask for it.", "الحصص الخاصة متاحة في هذا المستوى الآن، وتُفتح مجموعة عندما يطلبها الطلاب.")}
           </p>
           <Link to={at(enrol!)} className="flex min-h-12 items-center justify-center rounded-full border-2 bg-white px-4 text-center font-bold" style={{ borderColor: ink }}>{L.enrol}</Link>
+          <FaqList items={levelFaq(course, level, lang)} lang={lang} />
         </>
       )}
       <p className="text-xs leading-relaxed">{set[lang].note}</p>

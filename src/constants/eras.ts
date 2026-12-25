@@ -79,6 +79,9 @@ export interface Era {
   lineAr: string;
   introEn: string;
   introAr: string;
+  /** Search title; the page itself shows titleEn / titleAr. Keep in step with prerender-meta.mjs and arabic-journey.mjs. */
+  metaTitleEn: string;
+  metaTitleAr: string;
   metaDescEn: string;
   metaDescAr: string;
   milestones: EraMilestone[];
@@ -191,6 +194,8 @@ export const ERAS: Era[] = [
     altAr: "جبل بايكدو عند الفجر، وأمامه دولمن حجري قديم",
     titleEn: "Before Korea",
     titleAr: "قبل كوريا",
+    metaTitleEn: "Before Korea: Dangun, Gojoseon and Three Kingdoms",
+    metaTitleAr: "قبل كوريا: دانغون وغوجوسون والممالك الثلاث",
     datesEn: "Legend, to the 4th century CE",
     datesAr: "من الأسطورة حتى القرن الرابع الميلادي",
     lineEn: "Legend, China, and the first kingdoms",
@@ -252,6 +257,8 @@ export const ERAS: Era[] = [
     altAr: "معبد بوذي كوري وسط الأشجار",
     titleEn: "Ancient Korea",
     titleAr: "كوريا القديمة",
+    metaTitleEn: "Ancient Korea: Silla, the Kingdom of Gold",
+    metaTitleAr: "كوريا القديمة: سيلا، مملكة الذهب",
     datesEn: "Silla · 57 BCE – 935 CE",
     datesAr: "مملكة سيلا · ٥٧ ق.م – ٩٣٥ م",
     lineEn: "Temples and invention",
@@ -313,6 +320,8 @@ export const ERAS: Era[] = [
     altAr: "فناء قصر من عصر جوسون",
     titleEn: "The Joseon Era",
     titleAr: "عصر جوسون",
+    metaTitleEn: "The Joseon Era: Kings, Scholars and Hangul",
+    metaTitleAr: "عصر جوسون: الملوك والعلماء والهانغول",
     datesEn: "1392 – 1897",
     datesAr: "١٣٩٢ – ١٨٩٧",
     lineEn: "Royal culture, and Hangul",
@@ -374,6 +383,8 @@ export const ERAS: Era[] = [
     altAr: "داخل هانوك تقليدي: عوارض خشبية وأبواب من الورق",
     titleEn: "Traditional Life",
     titleAr: "الحياة التقليدية",
+    metaTitleEn: "Traditional Korean Life: Inside the Hanok House",
+    metaTitleAr: "الحياة الكورية التقليدية: داخل بيت الهانوك",
     datesEn: "Hanok villages",
     datesAr: "قرى الهانوك",
     lineEn: "Wood, paper and a warm floor",
@@ -438,6 +449,8 @@ export const ERAS: Era[] = [
     altAr: "شارع مرسوم في سيول تلتقي فيه بوابة قصر بأفق المدينة الحديث",
     titleEn: "Modern Korea",
     titleAr: "كوريا الحديثة",
+    metaTitleEn: "Modern Korea: Hallyu, the Korean Wave",
+    metaTitleAr: "كوريا الحديثة: هاليو، الموجة الكورية",
     datesEn: "1950s – today",
     datesAr: "الخمسينيات – اليوم",
     lineEn: "A dynamic tomorrow",

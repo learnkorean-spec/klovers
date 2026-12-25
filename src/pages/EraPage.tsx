@@ -55,7 +55,7 @@ const EraPage = () => {
 
   useSEO({
     // useSEO appends " | Klovers" itself.
-    title: era ? (isAr ? era.titleAr : de(era.titleEn)) : "Journey through Korea's time",
+    title: era ? (isAr ? era.metaTitleAr : de(era.metaTitleEn)) : "Journey through Korea's time",
     description: era ? (isAr ? era.metaDescAr : de(era.metaDescEn)) : "A journey through Korea's history and culture, one era at a time.",
     canonical: era ? `https://kloversegy.com${isAr ? "/ar" : ""}/journey/${era.id}` : undefined,
     alternates: era

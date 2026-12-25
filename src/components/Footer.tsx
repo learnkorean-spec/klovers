@@ -6,6 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/siteConfig";
 import { toArabicDigits } from "@/lib/trustFigures";
 import InstallAppButton from "@/components/InstallAppButton";
 import { openMessageBox } from "@/lib/messageBox";
+import PageFaq from "@/components/PageFaq";
 
 const TiktokIcon = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
@@ -53,6 +54,8 @@ const Footer = () => {
   ];
 
   return (
+    <>
+    <PageFaq />
     <footer className="bg-foreground text-background">
       {/* Main footer */}
       <div className="container mx-auto px-4 py-12">
@@ -198,6 +201,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
+    </>
   );
 };
 

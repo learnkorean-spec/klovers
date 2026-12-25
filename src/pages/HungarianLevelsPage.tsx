@@ -3,6 +3,8 @@ import { Globe } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
+import { FaqList } from "@/components/PageFaq";
+import { levelFaq } from "../../scripts/lib/page-faqs.mjs";
 import { CourseTools } from "@/components/CourseLevels";
 import { HU_LEVELS, HU_LEVELS_META, HU_LEVELS_PATH, HU_LEVEL_LABELS, huLevelMeta } from "@/content/hungarianLevels";
 
@@ -80,6 +82,7 @@ export default function HungarianLevelsPage() {
               <p className="mt-1">{level.example[lang]}</p>
             </section>
             <p className="text-sm leading-relaxed">{level.ecl ? L.ecl : L.noEcl}</p>
+            <FaqList items={levelFaq("hungarian", level, lang)} lang={lang} />
           </>
         )}
         <p className="text-xs leading-relaxed">{HU_LEVELS_META[lang].note}</p>

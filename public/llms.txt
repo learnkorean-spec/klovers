@@ -9,7 +9,7 @@ Key facts:
 - Languages of instruction: a learner chooses an English-taught track or an Arabic-taught track. Both are first-class; neither is a translation of the other.
 - Path: Hangul Foundation (4 classes, Pre-A1), then Levels 1 to 6 (24 classes over 6 months each). Also: Reading & Speaking practice, and TOPIK exam preparation for students who want it.
 - Free first step: a free live trial class and a free online placement test.
-- Trial classes run once a month, on the first Friday and Saturday of the month — two in Arabic and two in English. A student booking a trial always has two dates to choose between.
+- Free trial classes run every week, 30 minutes each: two in Arabic and two in English. The booking page (https://kloversegy.com/free-trial) shows the next dates.
 - Prices depend on the learner's country and are shown in local currency on the pricing page. Payment by InstaPay in Egypt (checked by hand after the receipt is uploaded), or by card through Stripe (activated automatically). Every payment is one-time; there are no automatic charges.
 - First class guarantee: if a student is not happy after the first class, Klovers refunds or rebooks.
 - Contact: WhatsApp +201010003084, email learnkorean@kloversegy.com.
@@ -47,16 +47,16 @@ Key facts:
 
 ## Sister sites on the same domain
 
-- [Voca: learn English](https://kloversegy.com/learn-english): live English classes and about 50 articles (IELTS, TOEFL, speaking, grammar), by the same teacher team
-- [Buda: learn Hungarian](https://kloversegy.com/learn-hungarian): Hungarian explained in Arabic or English, levels A1 to C2
-- [maktub: learn Arabic](https://kloversegy.com/learn-arabic): Arabic for non-native learners
+- [Voca: learn English](https://kloversegy.com/learn-english): live English classes and more than 100 articles (IELTS, TOEFL, speaking, grammar), by the same teacher team
+- [Buda: learn Hungarian](https://kloversegy.com/learn-hungarian): Hungarian explained in Arabic or English, levels A1 to C2, and more than 100 articles
+- [maktub: learn Arabic](https://kloversegy.com/learn-arabic): Arabic for non-native learners, Fusha or Egyptian, and more than 100 articles
 - Level tests, free and with no account: [English](https://kloversegy.com/placement-test/english), [Arabic](https://kloversegy.com/placement-test/arabic), [Hungarian](https://kloversegy.com/placement-test/hungarian)
 - Free practice by topic: [English](https://kloversegy.com/practice/english), [Arabic](https://kloversegy.com/practice/arabic), [Hungarian](https://kloversegy.com/practice/hungarian)
 - [Full version of this file](https://kloversegy.com/llms-full.txt): the facts above plus the common questions answered in full
 
 ## Blog
 
-- [The Klovers blog](https://kloversegy.com/blog): over 370 articles in English, Arabic and Bahasa Indonesia, plus 124 articles in German, on Korean grammar, vocabulary, TOPIK and Korean culture
+- [The Klovers blog](https://kloversegy.com/blog): more than 450 articles in English, Arabic, Bahasa Indonesia and German on Korean grammar, vocabulary, TOPIK and Korean culture
 - [Sitemap](https://kloversegy.com/sitemap.xml): every public URL
 
 ## Koreanisch lernen (Artikel auf Deutsch)
