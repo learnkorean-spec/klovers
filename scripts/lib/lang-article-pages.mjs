@@ -31,6 +31,7 @@
  * related-posts.mjs).
  */
 import { articleLead } from "./article-lead.mjs";
+import { langArticleFaq, FAQ_HEADING } from "./lang-article-faqs.mjs";
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
@@ -194,6 +195,11 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
         `</section>`
     )
     .join("");
+  // Same questions the page shows (src/pages/LangArticlesPages.tsx) and the FAQPage JSON-LD carries.
+  const faq = langArticleFaq(brand.key, article.slug, lang);
+  const faqHtml = faq
+    ? `<section><h2>${esc(FAQ_HEADING[lang])}</h2>` + faq.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("") + `</section>`
+    : "";
   return (
     `<div id="lang-article-prerendered" ${wrapAttrs(lang)}><main><article>` +
     `<p><a href="${escAttr(L(`${brand.path}/articles`))}">${esc(c.allArticles)}</a></p>` +
@@ -202,6 +208,7 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
     `<p>${esc(c.minutes(article.minutes))}</p>` +
     (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
     sections +
+    faqHtml +
     `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
     `<a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `<p>${esc(c.next)}: <a href="${escAttr(L(`${brand.path}/articles/${next.slug}`))}">${esc(next.title)}</a></p>` +
@@ -276,6 +283,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         const next = list[(i + 1) % list.length];
         const path = `${brand.path}/articles/${a.slug}`;
         const hero = images[a.slug]?.hero;
+        const faq = langArticleFaq(brand.key, a.slug, lang);
         routes.push({
           path: L(path),
           lang,
@@ -287,6 +295,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
           ...(hero ? imageFields(hero, lang) : {}),
           articleLd: true,
           author: AUTHOR,
+          ...(faq ? { faq } : {}),
           ...articleDates(i),
           breadcrumb: [
             { name: c.crumbHome, item: `${baseUrl}${lang === "ar" ? "/ar" : ""}` },

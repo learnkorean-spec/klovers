@@ -30,6 +30,7 @@ import { BUDA_ARTICLES_EN } from "@/content/budaArticlesEn";
 import { MAKTUB_ARTICLES } from "@/content/maktubArticles";
 import { MAKTUB_ARTICLES_EN } from "@/content/maktubArticlesEn";
 import { articleLead } from "../../scripts/lib/article-lead.mjs";
+import { langArticleFaq, FAQ_HEADING } from "../../scripts/lib/lang-article-faqs.mjs";
 import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
 interface Brand {
@@ -246,6 +247,7 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
   useSisterSiteFunnel(brand.key, "article");
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
+  const faq = a ? langArticleFaq(brand.key, a.slug, isAr ? "ar" : "en") : null;
   useSEO({
     title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
@@ -299,6 +301,17 @@ const ArticleView = ({ brand }: { brand: Brand }) => {
                 {k === 0 && pics?.inline && <Picture pic={pics.inline} isAr={isAr} />}
               </section>
             ))}
+            {faq && (
+              <section className="mb-10">
+                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[isAr ? "ar" : "en"]}</h2>
+                {faq.map(({ q, a: answer }) => (
+                  <div key={q} className="mt-6">
+                    <h3 className="text-lg font-bold" style={{ color: brand.ink }}>{q}</h3>
+                    <p className="mt-2 text-lg leading-loose text-foreground/85">{answer}</p>
+                  </div>
+                ))}
+              </section>
+            )}
             <div className="mt-12 rounded-2xl p-6 text-white" style={{ backgroundColor: brand.ink }}>
               <p className="text-lg font-bold">{tr("Try a lesson with Reham", "جرّب حصة مع ريهام")}</p>
               <p className="mt-2 text-white/80">
