@@ -21,7 +21,7 @@ import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { trackJourney } from "@/lib/journeyAnalytics";
 import { extractRelatedBlock, splitMarkdownAtHeading } from "@/lib/markdownContent";
 import { buildFaqJsonLd } from "../../scripts/lib/faq-parser.mjs";
-import { extractArticleVocab, articleLevel } from "@/lib/articleVocab";
+import { extractArticleVocab, articleLevel, countWords, readingMinutes } from "@/lib/articleVocab";
 import { stageForSlug } from "@/constants/blogJourney";
 import {
   ArticleEndSentinel,
@@ -323,8 +323,8 @@ const BlogPostPage = () => {
       el.content = content;
     };
 
-    const locale = post.lang === "ar" ? "ar_EG" : post.lang === "id" ? "id_ID" : post.lang === "de" ? "de_DE" : "en_US";
-    const wordCount = post.content ? post.content.split(/\s+/).length : 0;
+    const locale = post.lang === "ar" ? "ar_EG" : post.lang === "id" ? "id_ID" : post.lang === "de" ? "de_DE" : post.lang === "zh" ? "zh_CN" : "en_US";
+    const wordCount = countWords(post.content);
 
     const fallbackImage = "https://kloversegy.com/klovers-logo.jpg";
     const ogImage = post.hero_image || fallbackImage;
@@ -474,7 +474,7 @@ const BlogPostPage = () => {
     };
   }, [post, partnerSlug]);
 
-  const readingTime = post?.content ? Math.max(1, Math.ceil(post.content.split(/\s+/).length / 200)) : null;
+  const readingTime = post?.content ? readingMinutes(countWords(post.content)) : null;
   const isRtl = post?.lang === "ar";
   const isPostId = post?.lang === "id";
 
@@ -629,7 +629,7 @@ const BlogPostPage = () => {
         <article
           className="container mx-auto px-4 max-w-[720px]"
           dir={isRtl ? "rtl" : "ltr"}
-          lang={post.lang || "en"}
+          lang={post.lang === "zh" ? "zh-CN" : post.lang || "en"}
         >
           {/* Breadcrumb */}
           <nav aria-label="breadcrumb" className="mb-6">

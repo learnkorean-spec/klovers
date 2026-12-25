@@ -148,6 +148,10 @@ export const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s])) as R
 
 /** First match wins. Order matters: legends before drama (dokkaebi-…-kdrama is folklore). */
 const STAGE_RULES: [StageId, RegExp][] = [
+  // Chinese slugs, all "-zh" (26 Dec 2026).
+  ["test", /(roadmap|mistakes|vs-japanese|how-long).*-zh$/],
+  ["experience", /(entry-visa|airport|etiquette|age-calculator|konglish).*-zh$/],
+  ["speak", /(thank-you|sorry-in|i-love-you|oppa-|texting|emotions|happy-birthday|speech-levels|chinese-names).*-zh$/],
   // German slugs (24 Dec 2026).
   ["test", /(pruefung|wie-lange|fahrplan|studium|lernmethoden|sprachkurs|kostenlos-lernen|online-kurs-oder|vokabeln-merken|hoerverstehen|typische-fehler)/],
   ["drama", /(k-dramen|k-pop-|mit-webtoons)/],
@@ -207,6 +211,7 @@ export const DESTINATIONS: Destination[] = [
 export const FEATURED_PREFERENCE = [
   // German readers: their own Jeong story comes before the English one.
   "jeong-nunchi-koreanische-begriffe",
+  "jeong-nunchi-korean-culture-zh",
   "what-is-jeong-korean-untranslatable-concept",
   "hanok-traditional-korean-house",
   "nunchi-korean-social-superpower-guide",

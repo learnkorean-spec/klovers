@@ -1683,12 +1683,12 @@ function buildArticleBodyHtml(route, relatedSlugs, bySlug) {
     ? `\n      <figure><img src="${attr(route.post.heroImage)}" alt="${attr(route.post.heroAlt || route.title)}" decoding="async" /></figure>`
     : "";
 
-  return `<div id="article-prerendered" lang="${lang}" dir="${directionOf(lang)}">
+  return `<div id="article-prerendered" lang="${lang === "zh" ? "zh-CN" : lang}" dir="${directionOf(lang)}">
       <h1>${text(route.title)}</h1>
       <p>${text(route.description)}</p>${hero}
 ${article}
       <nav aria-labelledby="related-articles">
-        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : "Related articles"}</h2>
+        <h2 id="related-articles">${lang === "ar" ? "مقالات ذات صلة" : lang === "id" ? "Artikel terkait" : lang === "de" ? "Verwandte Artikel" : lang === "zh" ? "相关文章" : "Related articles"}</h2>
         <ul>
 ${items}
         </ul>
@@ -1890,7 +1890,7 @@ function buildHeadTags(route) {
         headline: route.title,
         description,
         image: [image],
-        inLanguage: p.lang === "ar" || p.lang === "id" || p.lang === "de" ? p.lang : "en",
+        inLanguage: p.lang === "ar" || p.lang === "id" || p.lang === "de" ? p.lang : p.lang === "zh" ? "zh-CN" : "en",
         ...(p.articleType ? { articleSection: p.articleType } : {}),
         ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
         ...(p.updatedAt ? { dateModified: p.updatedAt } : {}),

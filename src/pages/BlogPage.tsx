@@ -99,7 +99,7 @@ const BlogPage = () => {
       if (((data?.length ?? 0) === 0 && language === "id") || language === "de" || language === "zh") {
         // German readers get the German articles first, then the English ones,
         // until there are enough German articles to fill the journey. Chinese
-        // readers get the English ones (no Chinese articles yet, 25 Dec 2026).
+        // readers the same (first 51 Chinese articles, 26 Dec 2026).
         const { data: enData, error: enError } = await supabase
           .from("blog_posts")
           .select(COLUMNS)

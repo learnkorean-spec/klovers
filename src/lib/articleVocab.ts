@@ -65,9 +65,17 @@ export function extractArticleVocab(markdown: string | null | undefined): VocabI
   return [...seen.values()];
 }
 
-/** Whitespace word count — the same measure BlogPostPage has always used. */
-export const countWords = (text: string | null | undefined) =>
-  text ? text.trim().split(/\s+/).length : 0;
+/**
+ * Whitespace word count — the same measure BlogPostPage has always used.
+ * Chinese has no spaces between words, so two Chinese characters count as one
+ * word there (26 Dec 2026); without it every Chinese article read "1 minute".
+ */
+export const countWords = (text: string | null | undefined) => {
+  if (!text) return 0;
+  const chinese = (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
+  if (chinese < 100) return text.trim().split(/\s+/).length;
+  return Math.round(chinese / 2) + text.replace(/[\u4e00-\u9fff]/g, " ").trim().split(/\s+/).length;
+};
 
 /** Minutes at 200 wpm, never below 1. Same formula as the article page. */
 export const readingMinutes = (words: number) => Math.max(1, Math.ceil(words / 200));

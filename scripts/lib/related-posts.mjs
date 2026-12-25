@@ -50,6 +50,8 @@ const STOPWORDS = new Set([
   "korean", "korea", "learn", "learning", "guide", "complete", "explained",
   "best", "how", "to", "for", "in", "of", "and", "with", "your", "the", "a",
   "is", "what", "why", "2026", "meaning", "tips",
+  // Every Chinese slug ends in "-zh" (26 Dec 2026).
+  "zh", "chinese", "speakers",
 ]);
 
 const meaningful = (words) => words.filter((w) => w && !STOPWORDS.has(w));
