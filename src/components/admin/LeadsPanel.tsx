@@ -385,8 +385,8 @@ const LeadsPanel: React.FC = () => {
           <CardTitle className="text-base">Leads</CardTitle>
           <p className="text-xs text-muted-foreground">{filtered.length} lead{filtered.length !== 1 ? "s" : ""}</p>
         </div>
-        <div className={`flex gap-2 ${isMobile ? "flex-col" : "flex-row"}`}>
-          <div className="relative flex-1">
+        <div className={`flex gap-2 ${isMobile ? "flex-col" : "flex-row flex-wrap"}`}>
+          <div className="relative flex-1 min-w-[220px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input placeholder="Search by name or email..." aria-label="Search by name or email" value={search} onChange={(e) => { setSearch(e.target.value); setLeadsPage(0); }} className="pl-9" />
           </div>

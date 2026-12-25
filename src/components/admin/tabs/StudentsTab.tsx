@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { LEVEL_SELECT_OPTIONS } from "@/constants/levels";
+import { levelLabel } from "@/components/admin/trial/trialGroups";
 import { interestLabel, type CourseInterest } from "@/hooks/admin/useCourseInterest";
 import type { OverviewRow } from "@/types/admin";
 import { AT_RISK_SESSION_THRESHOLD, exportCSV } from "@/lib/admin-utils";
@@ -266,7 +267,7 @@ export const StudentsTab = memo(function StudentsTab({
                         </div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                           {interestLabel(interest.get(u.user_id)) && <span className="font-semibold text-foreground">{interestLabel(interest.get(u.user_id))}</span>}
-                          {u.level && <span className="px-1.5 py-0.5 rounded-full bg-muted font-medium">{u.level}</span>}
+                          {u.level && <span className="px-1.5 py-0.5 rounded-full bg-muted font-medium">{levelLabel(u.level)}</span>}
                           <span>Sessions: <span className="font-mono font-semibold text-foreground">{u.sessions_remaining}</span></span>
                           {u.amount_due > 0 && (
                             <span className="text-destructive font-semibold">Owes {formatMoney(u.amount_due, u.currency)}</span>
@@ -412,7 +413,7 @@ export const StudentsTab = memo(function StudentsTab({
                             <TableCell className="py-3 px-3 text-muted-foreground">{u.country || "—"}</TableCell>
                           )}
                           {visibleStudentCols.has("level") && (
-                            <TableCell className="py-3 px-3 text-muted-foreground">{u.level || "—"}</TableCell>
+                            <TableCell className="py-3 px-3 text-muted-foreground">{u.level ? levelLabel(u.level) : "—"}</TableCell>
                           )}
                           <TableCell className="py-3 px-3 text-center font-mono">{u.sessions_remaining}</TableCell>
                           {visibleStudentCols.has("attendance") && (
