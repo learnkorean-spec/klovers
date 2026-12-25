@@ -40,6 +40,14 @@ const PENDING_VOICE = new Set([
   // (round 8, 25 Dec 2026): same reason, same fallback. No right-answer
   // reply this time (a reading turn, same as his other three), so no -r0.
   "chat/painter-3.mp3",
+  // Grandpa Baek the gardener's own fourth turn (round 9, 25 Dec 2026): same
+  // reason, same fallback. Added at the END of his turns (turn index 3),
+  // after the existing goodbye turn, not in the middle — chatClip() keys a
+  // recorded file to a turn's array position, so inserting a new turn
+  // between two already-recorded ones would silently misalign every
+  // recording after it with the wrong turn's text.
+  "chat/gardener-3.mp3",
+  "chat/gardener-3-r0.mp3",
 ]);
 
 /** Every line a person says has its recording, and no recording is left over. */
