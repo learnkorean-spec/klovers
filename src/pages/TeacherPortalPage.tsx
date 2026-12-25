@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Camera, Check, Circle, Loader2 } from "lucide-react";
+import { Camera, Check, Circle, Loader2, MessageCircle } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import AvailabilityPicker, { browserTimezone } from "@/components/teach/AvailabilityPicker";
 import { callTeacherApi, languageLabel, useTr, type PortalApplication, type PortalStep, type PortalTeacher, type Tr } from "@/components/teach/teachCopy";
+import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { useToast } from "@/hooks/use-toast";
 import { isOther } from "@/lib/teacherSubjects";
 import { countSlots, languageOfLevel, languagesOfLevels, sortLevels, teachableLabel, type Availability } from "@/lib/teacherCourses";
@@ -334,7 +335,18 @@ const TeacherPortalPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main id="main-content" className="container mx-auto max-w-3xl px-4 pb-20 pt-24">{content}</main>
+      <main id="main-content" className="container mx-auto max-w-3xl px-4 pb-20 pt-24">
+        {content}
+        {(view || problem) && (
+          <p className="mt-8 text-center">
+            <a href={WHATSAPP_BASE} target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground underline underline-offset-4">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {tr("Questions? Message us on WhatsApp", "للاستفسار، يمكن مراسلتنا عبر واتساب", "Ada pertanyaan? Kirim pesan lewat WhatsApp")}
+            </a>
+          </p>
+        )}
+      </main>
       <Footer />
     </div>
   );

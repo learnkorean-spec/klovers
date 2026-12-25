@@ -83,6 +83,15 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 type Kind = "received" | "accepted";
+// Replies to these letters go to the academy mailbox, which stopped receiving
+// mail in December 2026, so every letter also gives WhatsApp (same number as
+// src/lib/siteConfig.ts; a test keeps them equal).
+export const TEACHER_WHATSAPP = "https://wa.me/201010003084";
+const ASK: Record<string, string> = {
+  en: "Questions? Message us on WhatsApp",
+  ar: "للاستفسار، يمكن مراسلتنا عبر واتساب",
+  id: "Ada pertanyaan? Kirim pesan lewat WhatsApp",
+};
 const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: string[]; cta: string }>> = {
   en: {
     received: {
@@ -159,6 +168,7 @@ export function buildTeacherEmail(kind: Kind, lang: string, name: string, link: 
 <tr><td style="padding:22px 28px;background:#FFFF00;border-radius:16px 16px 0 0;font-size:18px;font-weight:bold;color:#2E2E2E;text-align:${rtl ? "right" : "left"};">Klovers</td></tr>
 <tr><td style="padding:28px;text-align:${rtl ? "right" : "left"};">${p(esc(hello))}${c.lines.map((l) => p(esc(l))).join("")}
 <a href="${esc(link)}" style="display:inline-block;margin:8px 0 4px;padding:14px 28px;background:#FFFF00;color:#2E2E2E;text-decoration:none;font-weight:bold;font-size:16px;border-radius:999px;">${esc(c.cta)}</a>
+<p style="margin:20px 0 0;font-size:14px;line-height:1.7;"><a href="${TEACHER_WHATSAPP}" style="color:#2E2E2E;">${esc(ASK[lang] ?? ASK.en)}</a></p>
 </td></tr></table></td></tr></table></body></html>`;
-  return { subject: c.subject, html, text: [hello, "", ...c.lines, "", `${c.cta}: ${link}`, "", "Klovers"].join("\n") };
+  return { subject: c.subject, html, text: [hello, "", ...c.lines, "", `${c.cta}: ${link}`, "", `${ASK[lang] ?? ASK.en}: ${TEACHER_WHATSAPP}`, "", "Klovers"].join("\n") };
 }
