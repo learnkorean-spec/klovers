@@ -143,7 +143,7 @@ export function indexMeta(brand, count, lang = "ar") {
     title: `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | ${TITLE_BRAND}`,
     description: brand.forArabicLearners
       ? `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
-      : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، والتعلّم مع مدرّسة.`,
+      : `${count} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، المفردات اليومية، والتعلّم مع مدرّسة.`,
   };
 }
 

@@ -99,6 +99,16 @@ export const PAGE_FAQS = {
     ["What can I practise with the games?", "Reading Hangul, vocabulary, numbers, particles, verb forms, word order and polite speech.", "على ماذا أتدرب في الألعاب؟", "قراءة الهانغول والمفردات والأرقام والأدوات وتصريف الأفعال وترتيب الكلمات والكلام المهذب."],
     ["Can I learn Korean with games only?", "Games are good for review and daily practice. For speaking and grammar, add a course or a live class.", "هل تكفي الألعاب لتعلم الكورية؟", "الألعاب جيدة للمراجعة والتدريب اليومي. أما المحادثة والقواعد فتحتاج إلى دورة أو حصة مباشرة."],
   ],
+  "/shop": [
+    ["Are the Klovers books printed or digital?", "They are digital PDF files. You can read them on a phone, a tablet or a computer, or print them yourself.", "هل كتب كلوفرز مطبوعة أم رقمية؟", "ملفات PDF رقمية، تقرأها على الهاتف أو الجهاز اللوحي أو الكمبيوتر، أو تطبعها بنفسك."],
+    ["Where do I find a book after I buy it?", "Under My books in your student dashboard. You can download it again at any time.", "أين أجد الكتاب بعد شرائه؟", "في «كتبي» داخل لوحة الطالب، ويمكنك تحميله مرة أخرى في أي وقت."],
+    ["Can I get a refund for a digital book?", "Not after you download it. You get the full price back if the file doesn't work and can't be fixed, or if you paid twice by mistake.", "هل يمكن استرداد ثمن الكتاب الرقمي؟", "لا يُسترد بعد التحميل. ويُسترد الثمن كاملًا إذا لم يعمل الملف وتعذّر إصلاحه، أو إذا دفعت مرتين بالخطأ."],
+  ],
+  "/journey": [
+    ["What are the main periods of Korean history?", "This journey has five: the legends and first kingdoms, Silla, the Joseon era, traditional village life, and modern Korea.", "ما أهم مراحل تاريخ كوريا؟", "في هذه الرحلة خمس مراحل: الأساطير والممالك الأولى، ثم سيلا، ثم عصر جوسون، ثم الحياة التقليدية، ثم كوريا الحديثة."],
+    ["What was the first Korean kingdom?", "Gojoseon. The legend says that Dangun, the son of a bear who became a woman, founded it.", "ما أول مملكة كورية؟", "غوجوسون. وتقول الأسطورة إن مؤسسها دانغون، ابن دبّة تحولت إلى امرأة."],
+    ["When was Hangul created?", "In the Joseon era. King Sejong created it in 1443, and it was published in 1446.", "متى ابتُكر الهانغول؟", "في عصر جوسون. ابتكره الملك سيجونغ عام 1443 ونُشر عام 1446."],
+  ],
   [T("english")]: testRows("English", "الإنجليزية"),
   [T("hungarian")]: testRows("Hungarian", "المجرية"),
   [T("arabic")]: testRows("Arabic", "العربية", [

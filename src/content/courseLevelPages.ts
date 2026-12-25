@@ -146,24 +146,24 @@ export const COURSE_LEVEL_LABELS = {
 export const courseLevelMeta = (course: "english" | "arabic", level: CourseLevelPage, lang: "en" | "ar") => {
   const brand = COURSE_LEVEL_SETS[course].brand;
   return lang === "ar"
-    ? { title: `${course === "english" ? "الإنجليزية " : ""}${level.code} (${level.name.ar}): ماذا تتعلم | ${brand}`, description: `${level.summary.ar} ${level.can.ar.slice(0, 2).join("، و")}.` }
+    ? { title: `${course === "english" ? "الإنجليزية " : ""}${level.code} (${level.name.ar}): ماذا تتعلم | ${brand}`, description: `${level.summary.ar} ${level.can.ar.slice(0, 3).join("، و")}.` }
     : { title: `${course === "english" ? "English " : ""}${level.code} (${level.name.en}): what you learn | ${brand}`, description: `${level.summary.en} ${level.can.en.slice(0, 2).join(". ")}.` };
 };
 
 export const PLACEMENT_META = {
   english: { en: { title: "English level test, free and online | Voca", h1: "Find your English level", description: "A short free English level test from A1 to B2. It stops at your level, and the result appears straight away." },
-    ar: { title: "اختبار مستوى الإنجليزية مجانًا | Voca", h1: "اعرف مستواك في الإنجليزية", description: "اختبار قصير ومجاني لمستوى الإنجليزية من A1 إلى B2. يتوقف عند مستواك وتظهر النتيجة فورًا." } },
+    ar: { title: "اختبار مستوى الإنجليزية مجانًا | Voca", h1: "اعرف مستواك في الإنجليزية", description: "اختبار قصير ومجاني لمستوى الإنجليزية من A1 إلى B2، دون حساب أو بريد إلكتروني. يتوقف عند مستواك وتظهر النتيجة فورًا." } },
   arabic: { en: { title: "Arabic level test: Fusha or Egyptian | maktub", h1: "Find your Arabic level", description: "A short free Arabic level test in Fusha or Egyptian, from A1 to B2. The result appears straight away." },
     ar: { title: "اختبار مستوى العربية: الفصحى أو العامية | maktub", h1: "اختبار مستوى العربية", description: "اختبار قصير ومجاني لمستوى العربية في الفصحى أو العامية المصرية، من A1 إلى B2. تظهر النتيجة فورًا." } },
   hungarian: { en: { title: "Hungarian level test, free and online | Buda", h1: "Find your Hungarian level", description: "A short free Hungarian level test from A1 to B2. It stops at your level, and the result appears straight away." },
-    ar: { title: "اختبار مستوى المجرية مجانًا | Buda", h1: "اعرف مستواك في المجرية", description: "اختبار قصير ومجاني لمستوى المجرية من A1 إلى B2. يتوقف عند مستواك وتظهر النتيجة فورًا." } },
+    ar: { title: "اختبار مستوى المجرية مجانًا | Buda", h1: "اعرف مستواك في المجرية", description: "اختبار قصير ومجاني لمستوى المجرية من A1 إلى B2، دون حساب أو بريد إلكتروني. يتوقف عند مستواك وتظهر النتيجة فورًا." } },
 };
 
 export const PRACTICE_META = {
   english: { en: { title: "Free English practice: listen and build sentences | Voca", h1: "Practise English", description: "Free English practice by topic: listen, choose what you heard and put the words in order. No account needed." },
-    ar: { title: "تدريب مجاني على الإنجليزية | Voca", h1: "تدرّب على الإنجليزية", description: "تدريب مجاني على الإنجليزية حسب الموضوع: استمع، واختر المعنى، ورتّب الكلمات. دون حساب." } },
+    ar: { title: "تدريب مجاني على الإنجليزية | Voca", h1: "تدرّب على الإنجليزية", description: "تدريب مجاني على الإنجليزية بجمل يومية عن التعارف والطعام والتسوق: استمع، واختر المعنى، ورتّب الكلمات. دون حساب." } },
   arabic: { en: { title: "Free Arabic practice: Fusha and Egyptian | maktub", h1: "Practise Arabic", description: "Free Arabic practice by topic in Fusha or Egyptian: read, choose the meaning and put the words in order. No account needed." },
-    ar: { title: "تدريب مجاني على العربية | maktub", h1: "تدرّب على العربية", description: "تدريب مجاني على العربية بالفصحى أو العامية المصرية: اختر المعنى ورتّب الكلمات. دون حساب." } },
+    ar: { title: "تدريب مجاني على العربية | maktub", h1: "تدرّب على العربية", description: "تدريب مجاني على العربية بالفصحى أو العامية المصرية بجمل يومية: اختر المعنى ورتّب الكلمات. دون حساب." } },
   hungarian: { en: { title: "Free Hungarian practice by topic | Buda", h1: "Practise Hungarian", description: "Free Hungarian practice by topic: read, choose the meaning and put the words in order. No account needed." },
-    ar: { title: "تدريب مجاني على المجرية | Buda", h1: "تدرّب على المجرية", description: "تدريب مجاني على المجرية حسب الموضوع: اختر المعنى ورتّب الكلمات. دون حساب." } },
+    ar: { title: "تدريب مجاني على المجرية | Buda", h1: "تدرّب على المجرية", description: "تدريب مجاني على المجرية بجمل يومية عن التعارف والطعام والتسوق: اختر المعنى ورتّب الكلمات. دون حساب." } },
 };

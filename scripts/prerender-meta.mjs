@@ -1473,7 +1473,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
       const code = l.id.toUpperCase();
       page(`${base}/${l.id}`,
         lang === "ar" ? `المجرية ${code} (${l.name.ar}): ماذا تتعلم | Buda` : `Hungarian ${code} (${l.name.en}): what you learn | Buda`,
-        lang === "ar" ? `${l.summary.ar} ساعات الدراسة من الصفر: ${l.hours.ar}.` : `${l.summary.en} Study hours from zero: ${l.hours.en}.`,
+        lang === "ar" ? `${l.summary.ar} ${l.can.ar[0]}. ساعات الدراسة من الصفر: ${l.hours.ar}.` : `${l.summary.en} ${l.can.en[0]}. Study hours from zero: ${l.hours.en}.`,
         `<p><a href="${at(base)}">${esc(L.all)}</a></p><h1>${code} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p><p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` +
           `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
           `<h2>${esc(L.example)}</h2><p lang="hu" dir="ltr">${esc(l.example.hu)}</p><p>${esc(l.example[lang])}</p><p>${esc(l.ecl ? L.ecl : L.noEcl)}</p>`,
@@ -1521,7 +1521,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
         for (const l of set.pages) {
           // Same words as courseLevelMeta() in courseLevelPages.ts.
           const meta = lang === "ar"
-            ? { title: `${key === "english" ? "الإنجليزية " : ""}${l.code} (${l.name.ar}): ماذا تتعلم | ${c.brand}`, description: `${l.summary.ar} ${l.can.ar.slice(0, 2).join("، و")}.` }
+            ? { title: `${key === "english" ? "الإنجليزية " : ""}${l.code} (${l.name.ar}): ماذا تتعلم | ${c.brand}`, description: `${l.summary.ar} ${l.can.ar.slice(0, 3).join("، و")}.` }
             : { title: `${key === "english" ? "English " : ""}${l.code} (${l.name.en}): what you learn | ${c.brand}`, description: `${l.summary.en} ${l.can.en.slice(0, 2).join(". ")}.` };
           page(c, `${set.path}/${l.id}`, meta,
             `<h1>${esc(l.code)} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p>${l.hours ? `<p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` : ""}` +
