@@ -1101,6 +1101,7 @@ const WorldPage = () => {
                 }
                 pointerLocked={locked}
                 sequence={sequence}
+                cardOpen={card !== null || bubble !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen || albumOpen}
                 onSkip={() => api.current?.skip()}
                 landscapeTip={isTouch && portrait && !tipDismissed && !card && !bubble}
                 onDismissTip={() => {
