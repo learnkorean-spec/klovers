@@ -4,6 +4,7 @@ import type { ObjectiveId } from "../config/objectives";
 import type { DiscoveryKey } from "../config/discoveries";
 import { AVATARS, type AvatarId } from "../player/characters";
 import { LICENSE_URL, MODEL_CHANGES, MODEL_CREDITS, OTHER_SOURCES } from "../config/credits";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 
 /** First person ("eyes") or over the shoulder ("behind"). */
 export type WorldView = "eyes" | "behind";
@@ -44,8 +45,21 @@ export function WelcomeCard({
     `min-h-10 flex-1 rounded-full border-2 px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
       on ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/25 text-charcoal hover:border-charcoal/60"
     }`;
+  // The cookie notice (or install prompt) is `fixed bottom-0 inset-x-0 z-[150]`
+  // (CookieBanner.tsx) — far above this card's own z-20, and tall enough on a
+  // narrow phone (two-line text + two buttons) to sit directly over this
+  // card's own "let's go" button, swallowing the tap before the player ever
+  // reaches it. Found live: Playwright's own hit-test reported the button
+  // itself as unreachable, "intercepted" by `.klovers-consent`. Reserving
+  // extra bottom space pushes the centred card up clear of it, the same way
+  // HeroSection's proof strip already does with this same hook.
+  const bottomSlotActive = useAnyBottomSlotActive();
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4">
+    <div
+      className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4 transition-[padding] ${
+        bottomSlotActive ? "pb-44 sm:pb-28" : ""
+      }`}
+    >
       <div
         role="dialog"
         aria-modal="true"
