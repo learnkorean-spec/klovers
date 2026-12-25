@@ -36,6 +36,10 @@ const PENDING_VOICE = new Set([
   // consonants (round 7, 25 Dec 2026): same reason, same fallback.
   "chat/neighbour-3.mp3",
   "chat/neighbour-3-r0.mp3",
+  // The sign painter's own fourth turn, reused by both consonants and vowels
+  // (round 8, 25 Dec 2026): same reason, same fallback. No right-answer
+  // reply this time (a reading turn, same as his other three), so no -r0.
+  "chat/painter-3.mp3",
 ]);
 
 /** Every line a person says has its recording, and no recording is left over. */
