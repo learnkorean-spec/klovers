@@ -616,6 +616,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "이집트에서 가요.", right: false, feedback: "That says \"I am going from Egypt\". For where you are from: 이집트에서 왔어요." },
         ],
       },
+      {
+        ko: "좋아요! 커피 한 잔 더 마실래요?",
+        gloss: "Great! Do you want to drink one more cup of coffee?",
+        ask: "Say yes, and order one more cup of coffee (잔).",
+        options: [
+          { ko: "네, 커피 한 잔 더 주세요.", right: true, feedback: "Yes: 잔 counts cups of a drink; 더 = more. 한 잔 더 주세요 = one more, please.", reply: { ko: "좋아요! 제가 살게요.", gloss: "Great, it's on me!" } },
+          { ko: "네, 커피 한 개 더 주세요.", right: false, feedback: "개 counts things like apples or books, not cups of a drink. A cup: 잔. So: 네, 커피 한 잔 더 주세요." },
+          { ko: "네, 커피 한 잔 주세요.", right: false, feedback: "That orders a first coffee, with no \"more\". For one more: 네, 커피 한 잔 더 주세요." },
+        ],
+      },
     ],
     closing: { ko: "와, 반가워요! 한국어 잘하네요.", gloss: "Wow, nice to meet you! Your Korean is good." },
   },
@@ -1270,6 +1280,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "이집트에 왔어요.", right: false, feedback: "에 왔어요 تقول «جئت إلى مصر». بلد القدوم يأخذ 에서: 이집트에서 왔어요." },
           { ko: "이집트에서 왔어요.", right: true, feedback: "نعم: 이집트에서 왔어요. اسم البلد + 에서 왔어요 = أنا من…" },
           { ko: "이집트에서 가요.", right: false, feedback: "هذه تقول «أذهب من مصر». لبلد القدوم: 이집트에서 왔어요." },
+        ],
+      },
+      {
+        ko: "좋아요! 커피 한 잔 더 마실래요?",
+        gloss: "رائع! هل تريد أن تشرب كوبًا آخر من القهوة؟",
+        ask: "قل نعم، واطلب كوبًا آخر من القهوة (잔).",
+        options: [
+          { ko: "네, 커피 한 잔 더 주세요.", right: true, feedback: "نعم: 잔 عدّاد لأكواب المشروبات، و더 = المزيد. 한 잔 더 주세요 = كوب آخر من فضلك.", reply: { ko: "좋아요! 제가 살게요.", gloss: "رائع، أنا سأدفع!" } },
+          { ko: "네, 커피 한 개 더 주세요.", right: false, feedback: "개 يُستخدم لأشياء مثل التفاح أو الكتب، وليس لأكواب المشروبات. الكوب: 잔. إذن: 네, 커피 한 잔 더 주세요." },
+          { ko: "네, 커피 한 잔 주세요.", right: false, feedback: "هذه تطلب قهوة أولى بلا «المزيد». لطلب كوب آخر: 네, 커피 한 잔 더 주세요." },
         ],
       },
     ],

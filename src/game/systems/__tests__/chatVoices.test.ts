@@ -28,6 +28,10 @@ const PENDING_VOICE = new Set([
   "chat/taeyang-3-r0.mp3",
   "chat/hana-3.mp3",
   "chat/hana-3-r0.mp3",
+  // The cafe mission's own fourth turn with Junho (round 5, 25 Dec 2026):
+  // same reason, same fallback, same thing to remove once recorded.
+  "chat/cafe-3.mp3",
+  "chat/cafe-3-r0.mp3",
 ]);
 
 /** Every line a person says has its recording, and no recording is left over. */
