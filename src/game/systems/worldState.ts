@@ -38,6 +38,8 @@ export interface WorldState {
    */
   words: string[];
   letters: string[];
+  /** Words missed in the album's listening round: asked again until picked right. */
+  misheard: string[];
   /** Missions finished (config/missions.ts), and best race times in seconds. Exploration only. */
   missionsDone: string[];
   /** Cluby's memories that have returned (config/memories.ts), in the order they came. */
@@ -52,7 +54,7 @@ export interface WorldState {
 }
 
 const KEY = "klovers-world-state";
-const EMPTY: WorldState = { hatchSeen: false, greeted: [], breadSign: false, tutorialDone: false, welcomed: false, tourSeen: [], tourDone: false, met: [], objectivesDone: [], discovered: [], lastRoom: null, words: [], letters: [], missionsDone: [], memories: [], gathered: false, rushBest: 0, bestTimes: {}, mission: null };
+const EMPTY: WorldState = { hatchSeen: false, greeted: [], breadSign: false, tutorialDone: false, welcomed: false, tourSeen: [], tourDone: false, met: [], objectivesDone: [], discovered: [], lastRoom: null, words: [], letters: [], misheard: [], missionsDone: [], memories: [], gathered: false, rushBest: 0, bestTimes: {}, mission: null };
 
 function strings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
@@ -83,6 +85,7 @@ export function loadWorldState(): WorldState {
       lastRoom: typeof v.lastRoom === "string" ? (v.lastRoom as RoomId) : null,
       words: strings(v.words),
       letters: strings(v.letters),
+      misheard: strings(v.misheard),
       missionsDone: strings(v.missionsDone),
       memories: strings(v.memories),
       gathered: v.gathered === true,

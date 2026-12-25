@@ -47,6 +47,23 @@ interface HudProps {
   /** A story moment is playing: only Skip is offered. */
   sequence: boolean;
   onSkip: () => void;
+  /**
+   * Any card or dialogue bubble (info/vocab card, chat, learn, say, talk —
+   * or another full-screen sheet: missions, map, the gather minigame, the
+   * rush minigame, the album) is open. The joystick's touch zone is the
+   * whole lower-left 58%×50% of the screen (Joystick.tsx) — with nothing
+   * gating it but `sequence` (set only during an actual cinematic camera
+   * moment, not an ordinary chat/learn bubble), it sat on top of a card or
+   * bubble's own buttons whenever their height pushed a button down into
+   * that corner. Confirmed on two different kinds this way: an info card
+   * (벚나무/learn-tree's close button) and a chat bubble (talk-minsu's,
+   * after its 4th turn made the card tall enough) — both left their close
+   * button unreachable by touch, with the next tap landing on the joystick
+   * instead. A real player on mobile could tap "إغلاق" and see nothing
+   * happen. Found via the mobile harness: consonants could fail to start
+   * right after hello, because hello's last card never actually closed.
+   */
+  cardOpen: boolean;
   /** Touch, portrait: a dismissible nudge toward landscape. */
   landscapeTip: boolean;
   onDismissTip: () => void;
@@ -317,7 +334,7 @@ export default function WorldHud(p: HudProps) {
         </p>
       )}
 
-      {p.isTouch && !p.sequence && <Joystick label={copy.joystick} pulse={p.showMoveHint} />}
+      {p.isTouch && !p.sequence && !p.cardOpen && <Joystick label={copy.joystick} pulse={p.showMoveHint} />}
       {p.isTouch && prompt && !p.sequence && (
         // The contextual action: a dark disc ringed in Klovers yellow with the
         // clover mark, what it does under it, and how to use it above.

@@ -595,7 +595,7 @@ export default function InteractionCard({
             </button>
           )}
           <button type="button" className={`${btn} border-2 border-charcoal text-charcoal outline-charcoal`} onClick={onClose}>
-            {c.close}
+            {cafe ? c.cafe.close : c.close}
           </button>
         </div>
       </>

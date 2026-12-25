@@ -304,6 +304,68 @@ function mirrored(clips: AnimationClip[]): AnimationClip[] {
   return out;
 }
 
+/**
+ * The same "talk" motion, with the arms, forearms and hands turned a little
+ * less or a little more than they were captured: some people talk with
+ * small, close hands, others wave them wider — not everyone gesturing the
+ * one way. `root` gives each bone's own bind pose (nothing has animated it
+ * yet at mount); the keyframes of every other person sharing a body cache
+ * the same way `mirrored` does, this time keyed by how much they turn (scale).
+ */
+const GESTURE_BONES = /(Left|Right)(Arm|ForeArm|Hand)$/;
+const eased = new WeakMap<AnimationClip[], Map<number, AnimationClip[]>>();
+/**
+ * How far a keyframe turns a bone from its own resting pose, as one turn
+ * about one axis (never 0: three.js's own slerp refuses to run past its
+ * target, so making a gesture bigger — not just smaller — needs the angle
+ * itself, scaled, not an interpolation toward it). Reads `rest` and `q`,
+ * writes nothing of theirs; the result comes back in its own quaternion.
+ */
+const _turn = new Quaternion();
+const _delta = new Quaternion();
+const _axis = new Vector3();
+function gestureDelta(rest: Quaternion, q: Quaternion, scale: number): Quaternion {
+  _turn.copy(rest).invert().multiply(q); // the turn from rest to q, in rest's own turned frame
+  const w = Math.min(1, Math.max(-1, _turn.w));
+  const s = Math.sqrt(Math.max(0, 1 - w * w));
+  if (s < 1e-6) return q; // too small a turn to have an axis: leave it as it was
+  const angle = 2 * Math.acos(w);
+  _axis.set(_turn.x / s, _turn.y / s, _turn.z / s);
+  _delta.setFromAxisAngle(_axis, angle * scale);
+  return _turn.copy(rest).multiply(_delta);
+}
+function gestured(clips: AnimationClip[], root: Object3D, scale: number): AnimationClip[] {
+  if (scale === 1) return clips;
+  let bySize = eased.get(clips);
+  if (!bySize) eased.set(clips, (bySize = new Map()));
+  const hit = bySize.get(scale);
+  if (hit) return hit;
+  const rest = new Map<string, Quaternion>();
+  root.traverse((o) => {
+    if (GESTURE_BONES.test(o.name)) rest.set(o.name, (o as Bone).quaternion.clone());
+  });
+  const q = new Quaternion();
+  const out = clips.map((clip) => {
+    if (clip.name !== "talk") return clip;
+    const c = clip.clone();
+    for (const t of c.tracks) {
+      const m = /^(.*)\.quaternion$/.exec(t.name);
+      const bone = m && rest.get(m[1]);
+      if (!bone) continue;
+      const v = t.values;
+      for (let j = 0; j < v.length; j += 4) {
+        q.fromArray(v, j);
+        gestureDelta(bone, q, scale).toArray(v, j);
+      }
+    }
+    return c;
+  });
+  bySize.set(scale, out);
+  return out;
+}
+/** A few sizes of gesture, so the crowd isn't all the one scale: smaller, their own, or a little bigger. */
+const GESTURE_SIZES = [0.85, 0.93, 1, 1, 1.08, 1.15];
+
 type Shape = "blink" | "aa" | "ee" | "oo" | "smile" | "brow" | "face1" | "face2" | "face3" | "face4";
 const _e = new Euler();
 
@@ -357,10 +419,16 @@ export default function Person({ look: who, control, watch, own = false }: { loo
     f.set("smile", who.smile);
     return f;
   }, [root, who]);
-  // No two people talk alike: half of them lead with the other hand, each at a pace of their own.
+  // No two people talk alike: half of them lead with the other hand, each at a pace of their own,
+  // and their hands move by a size of their own (small and close, or wide) when they talk.
   const manner = useMemo(() => {
     const h = hash(`${who.face}|${who.fit}|${who.tone}|${who.shape[0]}`);
-    return { mirror: h % 2 === 1, pace: 0.86 + ((h >>> 3) % 100) / 100 * 0.3, start: ((h >>> 9) % 100) / 100 };
+    return {
+      mirror: h % 2 === 1,
+      pace: 0.86 + ((h >>> 3) % 100) / 100 * 0.3,
+      start: ((h >>> 9) % 100) / 100,
+      gestureSize: GESTURE_SIZES[(h >>> 15) % GESTURE_SIZES.length],
+    };
   }, [who]);
   const live = useMemo(() => ({ blinkAt: 1 + Math.random() * 4, talk: 0, smile: who.smile, near: false, eyeAt: 0, yaw: 0, pitch: 0, toYaw: 0, toPitch: 0 }), [who]);
 
@@ -385,7 +453,8 @@ export default function Person({ look: who, control, watch, own = false }: { loo
     [close, root],
   );
 
-  useBodyMotion(root, manner.mirror ? mirrored(clips) : clips, control, watch, {
+  const sized = useMemo(() => gestured(clips, root, manner.gestureSize), [clips, root, manner.gestureSize]);
+  useBodyMotion(root, manner.mirror ? mirrored(sized) : sized, control, watch, {
     manner,
     rest: (at, camera) => {
       const d = camera.getWorldPosition(_v).distanceTo(at);

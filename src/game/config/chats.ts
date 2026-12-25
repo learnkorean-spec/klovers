@@ -153,6 +153,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "감사합니다!", right: true, feedback: "Yes: 감사합니다! 오른쪽 = right, 왼쪽 = left, 쭉 = straight on.", reply: { ko: "천만에요!", gloss: "You're welcome!" } },
         ],
       },
+      {
+        ko: "참, 화장실은 저쪽 입구 옆에 있어요.",
+        gloss: "Oh, and the restroom is over there, next to the entrance.",
+        ask: "Handy to know. Now ask where the bank (은행) is, the same way as before.",
+        options: [
+          { ko: "은행이 어디에 있어요?", right: true, feedback: "Yes: 어디에 있어요? works for any place — the bank, the restroom, anything.", reply: { ko: "은행이요? 저기 모퉁이에 있어요.", gloss: "The bank? It's just around that corner." } },
+          { ko: "은행에 가요.", right: false, feedback: "That says \"I'm going to the bank\" — a statement, not a question. To ask where it is: 은행이 어디에 있어요?" },
+          { ko: "은행이 뭐예요?", right: false, feedback: "뭐예요 asks \"what is it?\". To ask where: 은행이 어디에 있어요?" },
+        ],
+      },
     ],
     closing: { ko: "또 만나요!", gloss: "See you again!" },
   },
@@ -189,6 +199,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "200원", right: false, feedback: "200 is 이백. She said 이천: 이 (2) + 천 (1,000) = 2,000 won." },
           { ko: "2,000원", right: true, feedback: "Yes: 이천 원 is 2,000 won. Prices use 일, 이, 삼 with 백 (100), 천 (1,000), 만 (10,000)." },
           { ko: "20,000원", right: false, feedback: "20,000 is 이만. She said 이천: 이 (2) + 천 (1,000) = 2,000 won." },
+        ],
+      },
+      {
+        ko: "오, 사과 말고 귤도 있어요! 몇 개 드릴까요?",
+        gloss: "Oh, besides apples we also have tangerines! How many would you like?",
+        ask: "You'd like three tangerines (귤).",
+        options: [
+          { ko: "귤 세 개 주세요.", right: true, feedback: "Yes: 세 개, three things — 셋 becomes 세 before 개, just like 둘 became 두." },
+          { ko: "귤 삼 개 주세요.", right: false, feedback: "삼 counts numbers like a phone number, not things. Things use 한, 두, 세: 귤 세 개 주세요." },
+          { ko: "귤 세 명 주세요.", right: false, feedback: "명 counts people! For things: 개. 귤 세 개 주세요." },
         ],
       },
     ],
@@ -229,6 +249,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "죄송합니다.", right: false, feedback: "죄송합니다 is a formal \"I'm sorry\". To thank him: 감사합니다." },
         ],
       },
+      {
+        ko: "실례합니다. 더 궁금한 것이 있습니까?",
+        gloss: "Excuse me. Is there anything else you'd like to know?",
+        ask: "Yes — ask, formally, where the restroom is (화장실).",
+        options: [
+          { ko: "화장실이 어디에 있습니까?", right: true, feedback: "Yes: 있습니까? is the formal question form of 있어요? — same -ㅂ니다 style as before.", reply: { ko: "저쪽 복도 끝에 있습니다.", gloss: "It's at the end of that hallway." } },
+          { ko: "화장실이 어디에 있어요?", right: false, feedback: "Good Korean, but the everyday style. To match his formal one: 화장실이 어디에 있습니까?" },
+          { ko: "화장실이 뭐입니까?", right: false, feedback: "뭐입니까? asks \"what is it?\". To ask where, formally: 화장실이 어디에 있습니까?" },
+        ],
+      },
     ],
     closing: { ko: "좋은 하루 되십시오.", gloss: "Have a good day." },
   },
@@ -265,6 +295,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "맛있게 드세요!", right: false, feedback: "That is what the person serving says to you. Your answer: 잘 마시겠습니다!" },
           { ko: "잘 먹었습니다.", right: false, feedback: "잘 먹었습니다 is said after finishing. Before a drink: 잘 마시겠습니다!" },
           { ko: "잘 마시겠습니다!", right: true, feedback: "Yes: 잘 마시겠습니다! \"I will drink it well\": thanks said before a drink. For food: 잘 먹겠습니다!" },
+        ],
+      },
+      {
+        ko: "다른 거 더 필요하세요? 빵도 있어요.",
+        gloss: "Need anything else? We have bread too.",
+        ask: "Order one piece of bread (빵) as well.",
+        options: [
+          { ko: "빵 하나 주세요.", right: true, feedback: "Yes: 빵 하나 주세요 — the same 주세요 you already know, now with a new word, 빵.", reply: { ko: "네, 여기 있어요! 맛있게 드세요.", gloss: "Here you are! Enjoy." } },
+          { ko: "빵 하나 세요.", right: false, feedback: "That drops the 주: the polite request is 주세요, not just 세요. 빵 하나 주세요." },
+          { ko: "빵 하나이에요.", right: false, feedback: "That says \"it is one bread\". To ask for it: 빵 하나 주세요." },
         ],
       },
     ],
@@ -305,6 +345,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "미안해요, 내일은 바빠요.", right: true, feedback: "Yes: 미안해요 = sorry, 바빠요 = I am busy. A polite way to say no.", reply: { ko: "괜찮아요. 그럼 다음에 만나요!", gloss: "That's fine. Let's meet next time, then!" } },
         ],
       },
+      {
+        ko: "참, 저는 조금 늦을 거예요. 네 시 반에 만나요, 어때요?",
+        gloss: "Oh, I might be a little late. How about we meet at four thirty?",
+        ask: "Agree to the new time: four thirty (네 시 반).",
+        options: [
+          { ko: "네, 네 시 반에 만나요.", right: true, feedback: "Yes: 네 시 반, \"four thirty\" — 반 (half) is simply added after the hour.", reply: { ko: "좋아요, 그때 봐요!", gloss: "Great, see you then!" } },
+          { ko: "네, 네 분 반에 만나요.", right: false, feedback: "분 is minutes, not the hour. The hour is 시: 네, 네 시 반에 만나요." },
+          { ko: "네, 사 시 반에 만나요.", right: false, feedback: "Hours use 한, 두, 세, 네…, not 일, 이, 삼, 사. Four o'clock is 네 시: 네, 네 시 반에 만나요." },
+        ],
+      },
     ],
     closing: { ko: "그럼 또 봐요!", gloss: "See you again, then!" },
   },
@@ -341,6 +391,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "바다가 예쁘지만 가고 싶어요.", right: false, feedback: "지만 means but: \"the sea is pretty, but I want to go\". A reason takes -아서/어서: 바다가 예뻐서 가고 싶어요." },
           { ko: "바다가 예쁘면 가고 싶어요.", right: false, feedback: "-(으)면 means if: \"if the sea is pretty\". A reason takes -아서/어서: 바다가 예뻐서 가고 싶어요." },
           { ko: "바다가 예뻐서 가고 싶어요.", right: true, feedback: "Yes: 예뻐서, \"because it is pretty\". -아서/어서 gives the reason; 가고 싶어요 = I want to go." },
+        ],
+      },
+      {
+        ko: "부산에서 회도 먹을까요? 정말 유명해요.",
+        gloss: "Shall we eat raw fish (hoe) in Busan too? It's really famous there.",
+        ask: "Raw fish isn't for you — suggest Busan's famous fish cake (어묵) instead.",
+        options: [
+          { ko: "어묵을 먹을까요?", right: true, feedback: "Yes: 먹을까요? \"shall we eat?\" — the same -(으)ㄹ까요? you already used, now with a new word, 어묵 (fish cake).", reply: { ko: "좋아요! 어묵도 먹어요.", gloss: "Great! Let's have fish cake too." } },
+          { ko: "어묵을 먹었어요.", right: false, feedback: "먹었어요 is the past: \"we ate\". To suggest it: 어묵을 먹을까요?" },
+          { ko: "어묵이 먹을까요?", right: false, feedback: "The thing you eat takes 을/를, not 이/가: 어묵을 먹을까요?" },
         ],
       },
     ],
@@ -381,13 +441,23 @@ const EN: Record<ChatId, Chat> = {
           { ko: "천천히 말할 수 있어요.", right: false, feedback: "That says \"I can speak slowly\". To ask her: 천천히 말해 주세요." },
         ],
       },
+      {
+        ko: "한국어 공부 재미있어요? 더 배우고 싶어요?",
+        gloss: "Is studying Korean fun? Do you want to learn more?",
+        ask: "Yes — ask her to teach you one more word.",
+        options: [
+          { ko: "한 단어 더 가르쳐 주세요.", right: true, feedback: "Yes: 가르쳐 주세요, \"please teach me\" — the same -아/어 주세요 you already used, with a new verb, 가르치다.", reply: { ko: "좋아요! '수박' — 여름에 먹는 과일이에요.", gloss: "Sure! '수박' (watermelon) — a fruit you eat in summer." } },
+          { ko: "한 단어 더 가르칠 거예요.", right: false, feedback: "That says \"I will teach one more word\", about yourself. To ask her: 한 단어 더 가르쳐 주세요." },
+          { ko: "한 단어 더 가르쳐요.", right: false, feedback: "That's missing the request, -아/어 주세요. To ask politely: 한 단어 더 가르쳐 주세요." },
+        ],
+      },
     ],
     closing: { ko: "아, 미안해요! 천천히 말할게요. 반가워요!", gloss: "Oh, sorry! I'll speak slowly. Nice to meet you!" },
   },
   gardener: {
     name: "Grandpa Baek",
     role: "Gardener",
-    focus: "The first three: 안녕하세요 (hello), 네 / 아니요 (yes / no), and the two goodbyes: 안녕히 계세요 to someone staying, 안녕히 가세요 to someone leaving.",
+    focus: "The first three: 안녕하세요 (hello), 네 / 아니요 (yes / no), and the two goodbyes: 안녕히 계세요 to someone staying, 안녕히 가세요 to someone leaving. Then 주세요 (please give me), when he offers you a flower.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -422,13 +492,24 @@ const EN: Record<ChatId, Chat> = {
           { ko: "안녕하세요!", roman: "annyeonghaseyo!", right: false, feedback: "안녕하세요 is hello. Leaving someone who stays: 안녕히 계세요!" },
         ],
       },
+      {
+        ko: "잠깐만요! 이 꽃 줄까요?",
+        roman: "jamkkanmanyo! i kkot julkkayo?",
+        gloss: "Wait! Should I give you this flower?",
+        ask: "Ask him to give it to you, politely.",
+        options: [
+          { ko: "네, 주세요.", roman: "ne, juseyo.", right: true, feedback: "Yes: 주세요 = please give (me). 네, 주세요 = Yes, please.", reply: { ko: "여기 있어요!", roman: "yeogi isseoyo!", gloss: "Here you go!" } },
+          { ko: "네, 가세요.", roman: "ne, gaseyo.", right: false, feedback: "가세요 means go, not give. Asking for something: 네, 주세요." },
+          { ko: "네, 좋아해요.", roman: "ne, joahaeyo.", right: false, feedback: "That's \"I like it,\" not a request. To ask for it, say: 네, 주세요." },
+        ],
+      },
     ],
     closing: { ko: "네, 안녕히 가세요!", roman: "ne, annyeonghi gaseyo!", gloss: "Yes, goodbye! (He says 가세요, because you are the one leaving.)" },
   },
   neighbour: {
     name: "Mrs. Yoon",
     role: "Neighbour",
-    focus: "Saying who you are: 저는 …이에요, and 공부해요 (study). Then a first word read from a sign.",
+    focus: "Saying who you are: 저는 …이에요, and 공부해요 (study). A first word read from a sign, and 에 for where you're headed.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -464,13 +545,24 @@ const EN: Record<ChatId, Chat> = {
           { ko: "na-mo", right: false, feedback: "ㅜ is u (the short stroke points down); ㅗ is o. So: na-mu. 나무 = a tree." },
         ],
       },
+      {
+        ko: "어디에 가요?",
+        roman: "eodie gayo?",
+        gloss: "Where are you going?",
+        ask: "Say you're going to school (학교, hakgyo).",
+        options: [
+          { ko: "학교에 가요.", roman: "hakgyoe gayo.", right: true, feedback: "Yes: 에 marks where you're headed. 학교에 가요 = I'm going to school.", reply: { ko: "좋은 하루 보내요!", roman: "joheun haru bonaeyo!", gloss: "Have a good day!" } },
+          { ko: "학교가 가요.", roman: "hakgyoga gayo.", right: false, feedback: "가 would make the school itself the one going! Where you're headed takes 에: 학교에 가요." },
+          { ko: "학교에서 가요.", roman: "hakgyoeseo gayo.", right: false, feedback: "에서 marks where something happens, not where you're headed. Going to somewhere: 학교에 가요." },
+        ],
+      },
     ],
     closing: { ko: "맞아요! 잘했어요!", roman: "majayo! jalhaesseoyo!", gloss: "That's right! Well done!" },
   },
   painter: {
     name: "Mr. Seo",
     role: "Sign painter",
-    focus: "Reading: one consonant and one vowel make a syllable. ㄱ ㄴ ㄷ ㅁ with ㅏ ㅗ ㅜ.",
+    focus: "Reading: one consonant and one vowel make a syllable. ㄱ ㄴ ㄷ ㅁ with ㅏ ㅗ ㅜ, building up to a three-syllable word.",
     turns: [
       {
         ko: "안녕하세요! 저는 간판을 그려요.",
@@ -506,6 +598,18 @@ const EN: Record<ChatId, Chat> = {
           { ko: "mu-do", right: false, feedback: "The vowels are the other way round: ㅗ (o) first, then ㅜ (u). mo-du." },
           { ko: "mo-du", right: true, feedback: "Yes: ㅁ + ㅗ = mo, ㄷ + ㅜ = du. 모두 = everyone, all." },
           { ko: "no-du", right: false, feedback: "The first letter is ㅁ (m), the box: mo-du." },
+        ],
+      },
+      {
+        ko: "하나 더 볼까요?",
+        roman: "hana deo bolkkayo?",
+        gloss: "One more?",
+        show: "고구마",
+        ask: "Three syllables this time. Read it.",
+        options: [
+          { ko: "go-gu-ma", right: true, feedback: "Yes: ㄱ + ㅗ = go, ㄱ + ㅜ = gu, ㅁ + ㅏ = ma. 고구마 = sweet potato." },
+          { ko: "no-gu-ma", right: false, feedback: "The first letter is ㄱ (g), not ㄴ (n): go-gu-ma. 고구마 = sweet potato." },
+          { ko: "go-gu-na", right: false, feedback: "The last letter is ㅁ (m), not ㄴ (n): go-gu-ma. 고구마 = sweet potato." },
         ],
       },
     ],
@@ -544,6 +648,16 @@ const EN: Record<ChatId, Chat> = {
           { ko: "이집트에 왔어요.", right: false, feedback: "에 왔어요 says \"I came to Egypt\". Where you come from takes 에서: 이집트에서 왔어요." },
           { ko: "이집트에서 왔어요.", right: true, feedback: "Yes: 이집트에서 왔어요. Country + 에서 왔어요 = I am from…" },
           { ko: "이집트에서 가요.", right: false, feedback: "That says \"I am going from Egypt\". For where you are from: 이집트에서 왔어요." },
+        ],
+      },
+      {
+        ko: "좋아요! 커피 한 잔 더 마실래요?",
+        gloss: "Great! Do you want to drink one more cup of coffee?",
+        ask: "Say yes, and order one more cup of coffee (잔).",
+        options: [
+          { ko: "네, 커피 한 잔 더 주세요.", right: true, feedback: "Yes: 잔 counts cups of a drink; 더 = more. 한 잔 더 주세요 = one more, please.", reply: { ko: "좋아요! 제가 살게요.", gloss: "Great, it's on me!" } },
+          { ko: "네, 커피 한 개 더 주세요.", right: false, feedback: "개 counts things like apples or books, not cups of a drink. A cup: 잔. So: 네, 커피 한 잔 더 주세요." },
+          { ko: "네, 커피 한 잔 주세요.", right: false, feedback: "That orders a first coffee, with no \"more\". For one more: 네, 커피 한 잔 더 주세요." },
         ],
       },
     ],
@@ -739,6 +853,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "감사합니다!", right: true, feedback: "نعم: 감사합니다! 오른쪽 = اليمين، 왼쪽 = اليسار، 쭉 = مباشرةً.", reply: { ko: "천만에요!", gloss: "على الرحب والسعة!" } },
         ],
       },
+      {
+        ko: "참, 화장실은 저쪽 입구 옆에 있어요.",
+        gloss: "آه، والحمّام هناك، بجانب المدخل.",
+        ask: "معلومة مفيدة. والآن السؤال عن مكان البنك (은행)، بالطريقة نفسها.",
+        options: [
+          { ko: "은행이 어디에 있어요?", right: true, feedback: "نعم: 어디에 있어요? تصلح لأي مكان — البنك، الحمّام، أي شيء.", reply: { ko: "은행이요? 저기 모퉁이에 있어요.", gloss: "البنك؟ عند تلك الزاوية هناك." } },
+          { ko: "은행에 가요.", right: false, feedback: "هذه تقول «أنا ذاهب إلى البنك»: جملة خبرية لا سؤال. للسؤال عن مكانه: 은행이 어디에 있어요?" },
+          { ko: "은행이 뭐예요?", right: false, feedback: "뭐예요 تسأل «ما هذا؟». للسؤال عن المكان: 은행이 어디에 있어요?" },
+        ],
+      },
     ],
     closing: { ko: "또 만나요!", gloss: "إلى اللقاء!" },
   },
@@ -775,6 +899,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "200원", right: false, feedback: "200 هي 이백. قالت 이천: 이 (2) + 천 (1,000) = 2,000 وون." },
           { ko: "2,000원", right: true, feedback: "نعم: 이천 원 = 2,000 وون. الأسعار تستعمل 일، 이، 삼 مع 백 (100) و천 (1,000) و만 (10,000)." },
           { ko: "20,000원", right: false, feedback: "20,000 هي 이만. قالت 이천: 이 (2) + 천 (1,000) = 2,000 وون." },
+        ],
+      },
+      {
+        ko: "오, 사과 말고 귤도 있어요! 몇 개 드릴까요?",
+        gloss: "آه، عندنا يوسفي أيضًا إلى جانب التفاح! كم حبّة تريدون؟",
+        ask: "المطلوب ثلاث حبّات يوسفي (귤).",
+        options: [
+          { ko: "귤 세 개 주세요.", right: true, feedback: "نعم: 세 개، ثلاث حبّات — 셋 تصبح 세 قبل 개، تمامًا كما أصبحت 둘 هي 두." },
+          { ko: "귤 삼 개 주세요.", right: false, feedback: "삼 تُستعمل للأرقام كأرقام الهاتف، لا للأشياء. الأشياء تأخذ 한، 두، 세: 귤 세 개 주세요." },
+          { ko: "귤 세 명 주세요.", right: false, feedback: "명 لعدّ الأشخاص! للأشياء: 개. 귤 세 개 주세요." },
         ],
       },
     ],
@@ -815,6 +949,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "죄송합니다.", right: false, feedback: "죄송합니다 اعتذار رسمي. للشكر: 감사합니다." },
         ],
       },
+      {
+        ko: "실례합니다. 더 궁금한 것이 있습니까?",
+        gloss: "لو سمحتم. هل هناك ما تودّون الاستفسار عنه؟",
+        ask: "نعم — السؤال، بأسلوب رسمي، عن مكان الحمّام (화장실).",
+        options: [
+          { ko: "화장실이 어디에 있습니까?", right: true, feedback: "نعم: 있습니까? صيغة السؤال الرسمية من 있어요؟ — نفس الأسلوب -ㅂ니다 المعروف.", reply: { ko: "저쪽 복도 끝에 있습니다.", gloss: "عند نهاية ذلك الممرّ." } },
+          { ko: "화장실이 어디에 있어요?", right: false, feedback: "كورية صحيحة، لكنها بالأسلوب اليومي. لمجاراة أسلوبه الرسمي: 화장실이 어디에 있습니까?" },
+          { ko: "화장실이 뭐입니까?", right: false, feedback: "뭐입니까? تسأل «ما هذا؟». للسؤال عن المكان، رسميًا: 화장실이 어디에 있습니까?" },
+        ],
+      },
     ],
     closing: { ko: "좋은 하루 되십시오.", gloss: "يومًا سعيدًا." },
   },
@@ -851,6 +995,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "맛있게 드세요!", right: false, feedback: "هذا ما يقوله من يقدّم الطلب. والردّ: 잘 마시겠습니다!" },
           { ko: "잘 먹었습니다.", right: false, feedback: "잘 먹었습니다 تُقال بعد الانتهاء. قبل الشرب: 잘 마시겠습니다!" },
           { ko: "잘 마시겠습니다!", right: true, feedback: "نعم: 잘 마시겠습니다! «سأشربه بامتنان»: شكر يُقال قبل الشرب. وللطعام: 잘 먹겠습니다!" },
+        ],
+      },
+      {
+        ko: "다른 거 더 필요하세요? 빵도 있어요.",
+        gloss: "تريدون شيئًا آخر؟ عندنا خبز أيضًا.",
+        ask: "الطلب أيضًا قطعة خبز واحدة (빵).",
+        options: [
+          { ko: "빵 하나 주세요.", right: true, feedback: "نعم: 빵 하나 주세요 — نفس 주세요 المعروفة، مع كلمة جديدة، 빵.", reply: { ko: "네, 여기 있어요! 맛있게 드세요.", gloss: "تفضّلوا! بالهناء والشفاء." } },
+          { ko: "빵 하나 세요.", right: false, feedback: "هذه تحذف 주: الطلب المهذّب هو 주세요، لا 세요 وحدها. 빵 하나 주세요." },
+          { ko: "빵 하나이에요.", right: false, feedback: "هذه تقول «إنه خبز واحد». لطلبه: 빵 하나 주세요." },
         ],
       },
     ],
@@ -891,6 +1045,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "미안해요, 내일은 바빠요.", right: true, feedback: "نعم: 미안해요 = آسف، و바빠요 = مشغول. طريقة مهذّبة للاعتذار.", reply: { ko: "괜찮아요. 그럼 다음에 만나요!", gloss: "لا بأس. نلتقي في المرة القادمة إذن!" } },
         ],
       },
+      {
+        ko: "참, 저는 조금 늦을 거예요. 네 시 반에 만나요, 어때요?",
+        gloss: "آه، سأتأخر قليلًا. ما رأيك أن نلتقي في الساعة الرابعة والنصف؟",
+        ask: "الموافقة على الموعد الجديد: الرابعة والنصف (네 시 반).",
+        options: [
+          { ko: "네, 네 시 반에 만나요.", right: true, feedback: "نعم: 네 시 반، «الرابعة والنصف» — 반 (نصف) تُضاف ببساطة بعد الساعة.", reply: { ko: "좋아요, 그때 봐요!", gloss: "رائع، أراك حينها!" } },
+          { ko: "네, 네 분 반에 만나요.", right: false, feedback: "분 تعني الدقائق لا الساعة. الساعة هي 시: 네, 네 시 반에 만나요." },
+          { ko: "네, 사 시 반에 만나요.", right: false, feedback: "الساعات تستعمل 한، 두، 세، 네…، وليس 일، 이، 삼، 사. الساعة الرابعة هي 네 시: 네, 네 시 반에 만나요." },
+        ],
+      },
     ],
     closing: { ko: "그럼 또 봐요!", gloss: "إلى اللقاء إذن!" },
   },
@@ -927,6 +1091,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "바다가 예쁘지만 가고 싶어요.", right: false, feedback: "지만 تعني «لكن»: «البحر جميل، لكني أريد الذهاب». السبب يأخذ -아서/어서: 바다가 예뻐서 가고 싶어요." },
           { ko: "바다가 예쁘면 가고 싶어요.", right: false, feedback: "-(으)면 تعني «إذا»: «إذا كان البحر جميلًا». السبب يأخذ -아서/어서: 바다가 예뻐서 가고 싶어요." },
           { ko: "바다가 예뻐서 가고 싶어요.", right: true, feedback: "نعم: 예뻐서 «لأنه جميل». -아서/어서 تذكر السبب، و가고 싶어요 = أريد الذهاب." },
+        ],
+      },
+      {
+        ko: "부산에서 회도 먹을까요? 정말 유명해요.",
+        gloss: "ما رأيك أن نأكل السمك النيء (هوِه) في بوسان أيضًا؟ إنه مشهور جدًا هناك.",
+        ask: "السمك النيء ليس خيارك المفضّل — اقتراح أومُك (어묵)، كعك السمك المشهور في بوسان، بدلًا منه.",
+        options: [
+          { ko: "어묵을 먹을까요?", right: true, feedback: "نعم: 먹을까요؟ «ما رأيك أن نأكل؟» — نفس -(으)ㄹ까요؟ المعروفة، مع كلمة جديدة، 어묵 (كعك السمك).", reply: { ko: "좋아요! 어묵도 먹어요.", gloss: "رائع! لنأكل أومُك أيضًا." } },
+          { ko: "어묵을 먹었어요.", right: false, feedback: "먹었어요 صيغة الماضي: «أكلنا». للاقتراح: 어묵을 먹을까요؟" },
+          { ko: "어묵이 먹을까요?", right: false, feedback: "ما يُؤكل يأخذ 을/를 وليس 이/가: 어묵을 먹을까요؟" },
         ],
       },
     ],
@@ -967,13 +1141,23 @@ const AR: Record<ChatId, Chat> = {
           { ko: "천천히 말할 수 있어요.", right: false, feedback: "هذه تقول «أستطيع التكلم ببطء». للطلب منها: 천천히 말해 주세요." },
         ],
       },
+      {
+        ko: "한국어 공부 재미있어요? 더 배우고 싶어요?",
+        gloss: "هل دراسة الكورية ممتعة؟ هل تريد تعلّم المزيد؟",
+        ask: "نعم — الطلب منها تعليمك كلمة أخرى.",
+        options: [
+          { ko: "한 단어 더 가르쳐 주세요.", right: true, feedback: "نعم: 가르쳐 주세요 «علّميني من فضلك» — نفس -아/어 주세요 المعروفة، بفعل جديد، 가르치다.", reply: { ko: "좋아요! '수박' — 여름에 먹는 과일이에요.", gloss: "بكل سرور! '수박' (البطيخ) — فاكهة تُؤكل في الصيف." } },
+          { ko: "한 단어 더 가르칠 거예요.", right: false, feedback: "هذه تقول «سأعلّم كلمة أخرى»، عن نفسك. للطلب منها: 한 단어 더 가르쳐 주세요." },
+          { ko: "한 단어 더 가르쳐요.", right: false, feedback: "هذه تفتقد صيغة الطلب -아/어 주세요. للطلب المهذّب: 한 단어 더 가르쳐 주세요." },
+        ],
+      },
     ],
     closing: { ko: "아, 미안해요! 천천히 말할게요. 반가워요!", gloss: "آه، آسفة! سأتكلم ببطء. سعدتُ بلقائك!" },
   },
   gardener: {
     name: "الجدّ بيك",
     role: "البستاني",
-    focus: "الثلاث الأولى: 안녕하세요 (مرحبًا)، و네 / 아니요 (نعم / لا)، وعبارتا الوداع: 안녕히 계세요 لمن يبقى، و안녕히 가세요 لمن يغادر.",
+    focus: "الثلاث الأولى: 안녕하세요 (مرحبًا)، و네 / 아니요 (نعم / لا)، وعبارتا الوداع: 안녕히 계세요 لمن يبقى، و안녕히 가세요 لمن يغادر. ثم 주세요 (من فضلك أعطني) حين يعرض عليك زهرة.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -1008,13 +1192,24 @@ const AR: Record<ChatId, Chat> = {
           { ko: "안녕하세요!", roman: "annyeonghaseyo!", right: false, feedback: "안녕하세요 تحية اللقاء. عند وداع من يبقى: 안녕히 계세요!" },
         ],
       },
+      {
+        ko: "잠깐만요! 이 꽃 줄까요?",
+        roman: "jamkkanmanyo! i kkot julkkayo?",
+        gloss: "لحظة! هل أعطيك هذه الزهرة؟",
+        ask: "اطلب منه أن يعطيك إياها، بأدب.",
+        options: [
+          { ko: "네, 주세요.", roman: "ne, juseyo.", right: true, feedback: "نعم: 주세요 = من فضلك أعطني. 네, 주세요 = نعم، من فضلك.", reply: { ko: "여기 있어요!", roman: "yeogi isseoyo!", gloss: "تفضل!" } },
+          { ko: "네, 가세요.", roman: "ne, gaseyo.", right: false, feedback: "가세요 تعني اذهب، لا أعطني. لطلب شيء: 네, 주세요." },
+          { ko: "네, 좋아해요.", roman: "ne, joahaeyo.", right: false, feedback: "هذه تعني «أنا أحبه»، وليست طلبًا. لطلب الشيء قل: 네, 주세요." },
+        ],
+      },
     ],
     closing: { ko: "네, 안녕히 가세요!", roman: "ne, annyeonghi gaseyo!", gloss: "نعم، مع السلامة! (قال 가세요 لأنك أنت من يغادر.)" },
   },
   neighbour: {
     name: "السيدة يون",
     role: "الجارة",
-    focus: "التعريف بالنفس: 저는 …이에요، و공부해요 (أدرس). ثم قراءة أول كلمة من لافتة.",
+    focus: "التعريف بالنفس: 저는 …이에요، و공부해요 (أدرس). قراءة أول كلمة من لافتة، و에 للوجهة.",
     turns: [
       {
         ko: "안녕하세요!",
@@ -1050,13 +1245,24 @@ const AR: Record<ChatId, Chat> = {
           { ko: "na-mo", right: false, feedback: "ㅜ تُنطق u (الخط القصير يتجه إلى الأسفل)، أما ㅗ فهي o. إذن: na-mu. 나무 = شجرة." },
         ],
       },
+      {
+        ko: "어디에 가요?",
+        roman: "eodie gayo?",
+        gloss: "إلى أين تذهب؟",
+        ask: "قل إنك ذاهب إلى المدرسة (학교، hakgyo).",
+        options: [
+          { ko: "학교에 가요.", roman: "hakgyoe gayo.", right: true, feedback: "نعم: 에 تدل على الوجهة. 학교에 가요 = أنا ذاهب إلى المدرسة.", reply: { ko: "좋은 하루 보내요!", roman: "joheun haru bonaeyo!", gloss: "أتمنى لك يومًا جميلًا!" } },
+          { ko: "학교가 가요.", roman: "hakgyoga gayo.", right: false, feedback: "가 تجعل المدرسة نفسها هي الذاهبة! الوجهة تأخذ 에: 학교에 가요." },
+          { ko: "학교에서 가요.", roman: "hakgyoeseo gayo.", right: false, feedback: "에서 تدل على مكان حدوث الفعل لا الوجهة. الذهاب إلى مكان: 학교에 가요." },
+        ],
+      },
     ],
     closing: { ko: "맞아요! 잘했어요!", roman: "majayo! jalhaesseoyo!", gloss: "صحيح! أحسنت!" },
   },
   painter: {
     name: "السيد سو",
     role: "رسّام اللافتات",
-    focus: "القراءة: حرف ساكن وحرف علة يكوّنان مقطعًا. ㄱ ㄴ ㄷ ㅁ مع ㅏ ㅗ ㅜ.",
+    focus: "القراءة: حرف ساكن وحرف علة يكوّنان مقطعًا. ㄱ ㄴ ㄷ ㅁ مع ㅏ ㅗ ㅜ، وصولًا إلى كلمة من ثلاثة مقاطع.",
     turns: [
       {
         ko: "안녕하세요! 저는 간판을 그려요.",
@@ -1092,6 +1298,18 @@ const AR: Record<ChatId, Chat> = {
           { ko: "mu-do", right: false, feedback: "حرفا العلة بالعكس: ㅗ (o) أولًا ثم ㅜ (u). mo-du." },
           { ko: "mo-du", right: true, feedback: "نعم: ㅁ + ㅗ = mo، و ㄷ + ㅜ = du. 모두 = الجميع، كل." },
           { ko: "no-du", right: false, feedback: "الحرف الأول ㅁ (m)، المربع: mo-du." },
+        ],
+      },
+      {
+        ko: "하나 더 볼까요?",
+        roman: "hana deo bolkkayo?",
+        gloss: "واحدة أخرى؟",
+        show: "고구마",
+        ask: "ثلاثة مقاطع هذه المرة. اقرأها.",
+        options: [
+          { ko: "go-gu-ma", right: true, feedback: "نعم: ㄱ + ㅗ = go، ㄱ + ㅜ = gu، ㅁ + ㅏ = ma. 고구마 = البطاطا الحلوة." },
+          { ko: "no-gu-ma", right: false, feedback: "الحرف الأول ㄱ (g) وليس ㄴ (n): go-gu-ma. 고구마 = البطاطا الحلوة." },
+          { ko: "go-gu-na", right: false, feedback: "الحرف الأخير ㅁ (m) وليس ㄴ (n): go-gu-ma. 고구마 = البطاطا الحلوة." },
         ],
       },
     ],
@@ -1130,6 +1348,16 @@ const AR: Record<ChatId, Chat> = {
           { ko: "이집트에 왔어요.", right: false, feedback: "에 왔어요 تقول «جئت إلى مصر». بلد القدوم يأخذ 에서: 이집트에서 왔어요." },
           { ko: "이집트에서 왔어요.", right: true, feedback: "نعم: 이집트에서 왔어요. اسم البلد + 에서 왔어요 = أنا من…" },
           { ko: "이집트에서 가요.", right: false, feedback: "هذه تقول «أذهب من مصر». لبلد القدوم: 이집트에서 왔어요." },
+        ],
+      },
+      {
+        ko: "좋아요! 커피 한 잔 더 마실래요?",
+        gloss: "رائع! هل تريد أن تشرب كوبًا آخر من القهوة؟",
+        ask: "قل نعم، واطلب كوبًا آخر من القهوة (잔).",
+        options: [
+          { ko: "네, 커피 한 잔 더 주세요.", right: true, feedback: "نعم: 잔 عدّاد لأكواب المشروبات، و더 = المزيد. 한 잔 더 주세요 = كوب آخر من فضلك.", reply: { ko: "좋아요! 제가 살게요.", gloss: "رائع، أنا سأدفع!" } },
+          { ko: "네, 커피 한 개 더 주세요.", right: false, feedback: "개 يُستخدم لأشياء مثل التفاح أو الكتب، وليس لأكواب المشروبات. الكوب: 잔. إذن: 네, 커피 한 잔 더 주세요." },
+          { ko: "네, 커피 한 잔 주세요.", right: false, feedback: "هذه تطلب قهوة أولى بلا «المزيد». لطلب كوب آخر: 네, 커피 한 잔 더 주세요." },
         ],
       },
     ],
@@ -1212,7 +1440,7 @@ const AR: Record<ChatId, Chat> = {
     closing: { ko: "안녕히 가세요!", gloss: "مع السلامة!" },
   },
   grandpa: {
-    name: "الجدّ أو",
+    name: "الجدّ أوه",
     role: "الجدّ على المقعد",
     focus: "حديث قصير مع كبير السن: 에서 왔어요، و제일 좋아해요، والردّ المتواضع على المديح.",
     turns: [
