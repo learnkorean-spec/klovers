@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSpeech } from "@/hooks/useSpeech";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { GATHER_UI, gatherTurns, type GatherTurn } from "../config/gathering";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import type { SayId } from "../config/interactions";
@@ -43,6 +44,12 @@ export default function GatheringCard({
   const copy = WORLD_COPY[lang];
   const friend: AvatarId = avatar === "lina" ? "adam" : "lina";
   const turns = useMemo(() => gatherTurns(lang, friend), [lang, friend]);
+  // This card sits only 1rem off the bottom edge in portrait (it moves to the
+  // side in landscape, see the className below) — a bottom-pinned overlay
+  // (cookie banner, install prompt) would sit flush over it, not just dip
+  // into a corner of it the way the joystick did. Same fix as the other
+  // cards this push (InteractionCard.tsx, GardenReview.tsx, Onboarding.tsx).
+  const bottomSlotActive = useAnyBottomSlotActive();
   /** −1 the welcome, 0… the turns, then the end. */
   const [at, setAt] = useState(-1);
   const [picked, setPicked] = useState<number | null>(null);
@@ -88,7 +95,9 @@ export default function GatheringCard({
       aria-labelledby="gathering-title"
       dir={lang === "ar" ? "rtl" : "ltr"}
       onPointerDown={(e) => e.stopPropagation()}
-      className="pointer-events-auto absolute bottom-4 left-1/2 z-20 flex max-h-[calc(100dvh-2rem)] w-[min(23rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-stretch gap-3 overflow-y-auto rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl landscape:bottom-auto landscape:left-auto landscape:right-[max(1rem,4vw)] landscape:top-1/2 landscape:-translate-y-1/2 landscape:translate-x-0 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3"
+      className={`pointer-events-auto absolute left-1/2 z-20 flex max-h-[calc(100dvh-2rem)] w-[min(23rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-stretch gap-3 overflow-y-auto rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl transition-[bottom] landscape:bottom-auto landscape:left-auto landscape:right-[max(1rem,4vw)] landscape:top-1/2 landscape:-translate-y-1/2 landscape:translate-x-0 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3 ${
+        bottomSlotActive ? "bottom-[21rem] landscape:bottom-auto" : "bottom-4"
+      }`}
     >
       <p className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">
         <bdi>{ended ? u.endLabel : u.label}</bdi>
