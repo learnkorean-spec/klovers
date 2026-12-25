@@ -1,3 +1,4 @@
+import { blogAuthorLd, blogByline } from "../../scripts/lib/blog-author.mjs";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
@@ -348,7 +349,7 @@ const BlogPostPage = () => {
     // Article meta
     setMeta("article:published_time", post.published_at || post.created_at, "property");
     if (post.updated_at) setMeta("article:modified_time", post.updated_at, "property");
-    setMeta("article:author", post.author, "property");
+    setMeta("article:author", blogByline(post.author, "en"), "property");
     setMeta("article:section", TYPE_LABEL[post.article_type] || post.article_type, "property");
 
     // article:tag — one per keyword (requires multiple elements)
@@ -413,16 +414,7 @@ const BlogPostPage = () => {
       headline: post.title,
       description: post.description,
       image: [ogImage],
-      author:
-        post.author === "Reham Elshrkawy"
-          ? {
-              "@type": "Person",
-              name: "Reham Elshrkawy",
-              url: "https://kloversegy.com/about",
-              jobTitle: "Korean language teacher, founder of Klovers",
-            }
-          : // GEO-09: one Klovers Organization, one spelling, whatever the byline says.
-            { "@type": "Organization", name: "Klovers", alternateName: "كلوفرز", url: "https://kloversegy.com" },
+      author: blogAuthorLd(post.author),
       publisher: {
         "@type": "Organization",
         name: "Klovers",
@@ -677,7 +669,7 @@ const BlogPostPage = () => {
           <div className="flex items-center gap-4 text-sm text-muted-foreground border-y border-border py-3 mb-8 flex-wrap">
             <span className="flex items-center gap-1.5">
               <User className="h-3.5 w-3.5" />
-              <span>{post.author}</span>
+              <span>{blogByline(post.author, post.lang)}</span>
             </span>
             <span className="flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5" />

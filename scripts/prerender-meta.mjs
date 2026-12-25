@@ -28,6 +28,7 @@ import { transform } from "esbuild";
 import { createClient } from "@supabase/supabase-js";
 import { baseOf, buildRelatedMap, RELATED_MIN } from "./lib/related-posts.mjs";
 import { RETIRED_SLUGS } from "./lib/retired-arabic-slugs.mjs";
+import { blogAuthorLd } from "./lib/blog-author.mjs";
 import { buildFaqJsonLd } from "./lib/faq-parser.mjs";
 import { PRELOAD_PATTERN, preloadTagFor } from "./lib/lcp-preload.mjs";
 import { markdownToHtml } from "./lib/markdown-to-html.mjs";
@@ -104,26 +105,6 @@ const HUNGARIAN_LESSON_OFFERS = PERSONAL_LESSON_OFFERS.map((o) =>
   o.name === "Egypt & nearby" ? { ...o, price: "15.00" } : o,
 );
 
-/**
- * Blog author as JSON-LD (GEO-09, 27 Sep 2026). Posts Reham wrote carry a real
- * Person, so answer engines can tie the article to a named teacher. Every other
- * post is the one Klovers Organization with one spelling, "Klovers" (Arabic
- * "كلوفرز" as alternateName) - not "Klovers Team" / "فريق كلوفرز" / other
- * variants typed as six different organizations.
- */
-const REHAM = "Reham Elshrkawy";
-function blogAuthorLd(name) {
-  if (name === REHAM) {
-    return {
-      "@type": "Person",
-      name: REHAM,
-      url: `${BASE_URL}/about`,
-      jobTitle: "Korean language teacher, founder of Klovers",
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Faculty of Al-Alsun, Ain Shams University" },
-    };
-  }
-  return { "@type": "Organization", name: SITE_NAME, alternateName: "كلوفرز", url: BASE_URL };
-}
 const DEFAULT_IMAGE = `${BASE_URL}/klovers-logo.jpg`;
 
 /**
