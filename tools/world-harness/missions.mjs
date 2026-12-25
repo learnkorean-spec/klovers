@@ -55,7 +55,10 @@ for (const m of data.missions.filter(m => !only.length || only.includes(m.id))) 
       let pick = null, label = "";
       for (const b of btns) {
         const t = ((await b.innerText().catch(()=>"")) || (await b.getAttribute("aria-label")) || "").trim();
-        if (/إغلاق|العودة|Close|🔊|اسمع|استمع|ميكروفون|سجّل|انطق|قلها/.test(t)) continue;
+        // استماع (the noun, "listening") is a step label on a "say" card, not
+        // an answer choice, and the old pattern only caught استمع (the verb,
+        // "listen!") — so this got picked as an untried "option" forever.
+        if (/إغلاق|العودة|Close|🔊|اسمع|استمع|استماع|ميكروفون|سجّل|انطق|قلها/.test(t)) continue;
         if (!tried.has(t)) { pick = b; label = t; break; }
         pick ??= b; label ||= t;
       }

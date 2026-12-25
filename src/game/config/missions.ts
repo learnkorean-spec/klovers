@@ -26,9 +26,11 @@ export interface Mission {
 
 export const MISSIONS: Mission[] = [
   { id: "hello", room: "courtyard", steps: ["talk-friend", "chat-gardener", "talk-minsu", "say-auntie", "say-vendor", "learn-lantern", "learn-tree"] },
-  { id: "consonants", room: "hangul-village", steps: ["letter-giyeok", "learn-nieun", "learn-digeut", "quiz-rieul", "learn-mieum"] },
-  { id: "vowels", room: "hangul-village", steps: ["quiz-a", "quiz-eo", "learn-o", "quiz-u", "chat-painter"] },
-  { id: "letterRace", room: "hangul-village", steps: ["learn-nieun", "learn-digeut", "learn-o", "learn-mieum", "learn-well"], seconds: 120 },
+  // lengthened with the village's own native-speaker and neighbour practice (already in the world).
+  { id: "consonants", room: "hangul-village", steps: ["letter-giyeok", "learn-nieun", "learn-digeut", "quiz-rieul", "learn-mieum", "talk-minsu", "say-auntie", "chat-painter"] },
+  { id: "vowels", room: "hangul-village", steps: ["quiz-a", "quiz-eo", "learn-o", "quiz-u", "chat-painter", "say-vendor", "learn-well", "talk-minsu"] },
+  // two more letters, and a slightly longer clock to match (was 5 steps/120s).
+  { id: "letterRace", room: "hangul-village", steps: ["learn-nieun", "learn-digeut", "learn-o", "learn-mieum", "learn-well", "quiz-rieul", "letter-giyeok"], seconds: 170 },
   { id: "hubWalk", room: "hub", steps: ["learn-map", "learn-board", "quiz-sijang", "say-hub-friend", "say-hub-reader"] },
   // lengthened with the market's own words and people (already in the world, now part of the quest).
   { id: "shopping", room: "vocabulary-market", steps: ["learn-mul", "learn-bap", "learn-chaek", "learn-kkot", "learn-sagwa", "word-bread", "learn-ot", "learn-gwail", "say-shopkeeper", "say-shopper", "quiz-ppang"] },
