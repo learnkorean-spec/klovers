@@ -664,5 +664,19 @@
  "Day": "يوم",
  "Morning": "صباح",
  "Window": "نافذة",
- "Weather": "طقس"
+ "Weather": "طقس",
+ "Country": "بلد",
+ "Person": "شخص",
+ "Name": "اسم",
+ "Tree": "شجرة",
+ "Wind": "ريح",
+ "Photo": "صورة",
+ "Song": "أغنية",
+ "Travel": "سفر",
+ "Music": "موسيقى",
+ "Culture": "ثقافة",
+ "History": "تاريخ",
+ "World": "عالم",
+ "Nature": "طبيعة",
+ "Hidden card": "بطاقة مقلوبة"
 }

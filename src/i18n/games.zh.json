@@ -664,5 +664,19 @@
  "Day": "一天",
  "Morning": "早上",
  "Window": "窗户",
- "Weather": "天气"
+ "Weather": "天气",
+ "Country": "国家",
+ "Person": "人",
+ "Name": "名字",
+ "Tree": "树",
+ "Wind": "风",
+ "Photo": "照片",
+ "Song": "歌",
+ "Travel": "旅行",
+ "Music": "音乐",
+ "Culture": "文化",
+ "History": "历史",
+ "World": "世界",
+ "Nature": "自然",
+ "Hidden card": "未翻开的卡片"
 }

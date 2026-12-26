@@ -1,3 +1,4 @@
+import { gx } from "@/i18n/gameTexts";
 import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -200,7 +201,7 @@ const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
               key={card.id}
               onClick={() => handleCardClick(card.id)}
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-              aria-label={card.isFlipped || card.isMatched ? card.text : "Hidden card"}
+              aria-label={card.isFlipped || card.isMatched ? gx(card.text) : gx("Hidden card")}
             >
               <Card
                 className={`h-20 sm:h-24 flex items-center justify-center cursor-pointer transition-all duration-300 select-none border-2 ${
@@ -217,7 +218,7 @@ const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
                       card.isMatched ? "text-foreground/60" : "text-foreground"
                     } ${card.text.length <= 3 ? "text-lg sm:text-xl" : "text-sm sm:text-base"}`}
                   >
-                    {card.text}
+                    {gx(card.text)}
                   </span>
                 ) : (
                   <span className="text-2xl font-bold text-primary" lang="ko">한</span>

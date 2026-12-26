@@ -28,7 +28,7 @@ interface WorldEntryCardProps {
  */
 export default function WorldEntryCard({ isAr, isId = false, compact = false }: WorldEntryCardProps) {
   const source = WORLD_COPY[isAr ? "ar" : "en"];
-  // Only this card's four lines are read; the 3D game itself stays in English.
+  // Only this card's lines are read here; the 3D game has its own tables (config/worldText).
   const copy = isAr ? source : { ...source, entryEyebrow: de(source.entryEyebrow), entryTitle: de(source.entryTitle), entryLine: de(source.entryLine), entryCta: de(source.entryCta), entryNote: de(source.entryNote) };
   const { pathname } = useLocation();
 

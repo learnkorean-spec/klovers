@@ -1,5 +1,6 @@
 import { STUDENTS_TAUGHT, TEACHING_YEARS_COUNT, toArabicDigits } from "@/lib/trustFigures";
 import type { WorldLang } from "./copy";
+import { inWorldLanguage } from "./worldText";
 import { VILLAGE, type TourStop } from "./rooms";
 import type { WorldIcon } from "../environment/icons";
 
@@ -199,5 +200,5 @@ export function tourSlides(lang: WorldLang): TourSlide[] {
           ],
         },
   };
-  return VILLAGE.tour.map((b) => slides[b.id]);
+  return VILLAGE.tour.map((b) => inWorldLanguage(lang, slides[b.id]));
 }

@@ -664,5 +664,19 @@
  "Day": "Tag",
  "Morning": "Morgen",
  "Window": "Fenster",
- "Weather": "Wetter"
+ "Weather": "Wetter",
+ "Country": "Land",
+ "Person": "Mensch",
+ "Name": "Name",
+ "Tree": "Baum",
+ "Wind": "Wind",
+ "Photo": "Foto",
+ "Song": "Lied",
+ "Travel": "Reise",
+ "Music": "Musik",
+ "Culture": "Kultur",
+ "History": "Geschichte",
+ "World": "Welt",
+ "Nature": "Natur",
+ "Hidden card": "Verdeckte Karte"
 }
