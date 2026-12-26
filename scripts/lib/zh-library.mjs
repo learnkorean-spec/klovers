@@ -24,7 +24,7 @@ export const ZH_LIBRARY = {
     h1: "学阿拉伯语的中文文章",
     description: (n) => `${n} 篇写给中文母语者的阿拉伯语学习文章：零基础入门、字母和发音、标准语与埃及方言、词根、语法和生活对话。`,
     intro: (n) => `${n} 篇写给中文母语者的实用文章：先学标准语还是方言，字母和发音怎么练，以及怎样一步步开口。`,
-    batches: [{ from: 0, date: "2026-12-26" }],
+    batches: [{ from: 0, date: "2026-12-26" }, { from: 20, date: "2026-12-27" }],
   },
   buda: {
     file: "budaArticlesZh.json",

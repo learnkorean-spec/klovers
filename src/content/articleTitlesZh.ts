@@ -23,7 +23,7 @@ export const ZH_TEASER: Record<string, { heading: string; count: number; list: {
   },
   "/learn-arabic": {
     "heading": "学阿拉伯语的中文文章",
-    "count": 20,
+    "count": 67,
     "list": [
       {
         "slug": "starting-arabic-from-zero",
