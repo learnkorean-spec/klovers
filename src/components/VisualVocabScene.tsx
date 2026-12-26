@@ -1,3 +1,4 @@
+import { gx } from "@/i18n/gameTexts";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -101,7 +102,7 @@ const VisualVocabScene = ({
             >
               <span className="text-base font-bold text-foreground">{v.korean}</span>
               <span className="text-[10px] italic text-muted-foreground">{v.romanization}</span>
-              <span className="text-xs text-foreground">{v.meaning}</span>
+              <span className="text-xs text-foreground">{gx(v.meaning)}</span>
             </div>
           ))}
         </div>

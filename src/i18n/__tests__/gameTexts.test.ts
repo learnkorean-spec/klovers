@@ -6,6 +6,10 @@ import zh from "@/i18n/games.zh.json";
 import de from "@/i18n/games.de.json";
 import ar from "@/i18n/games.ar.json";
 
+import wordsZh from "@/i18n/lessonWords.zh.json";
+import wordsDe from "@/i18n/lessonWords.de.json";
+import wordsAr from "@/i18n/lessonWords.ar.json";
+
 const dir = join(process.cwd(), "src/components/games");
 const files = readdirSync(dir).filter((f) => f.endsWith("Game.tsx"));
 const tables: Record<string, Record<string, string>> = { zh, de, ar };
@@ -19,6 +23,19 @@ describe("texts inside the games", () => {
       expect(Object.keys(table).sort()).toEqual(keys);
       expect(Object.values(table).every((v) => v.trim().length > 0)).toBe(true);
     }
+  });
+
+  it("the lesson words are there in the three languages", async () => {
+    const keys = Object.keys(wordsZh).sort();
+    expect(keys.length).toBeGreaterThan(1000);
+    for (const table of [wordsDe, wordsAr] as Record<string, string>[]) {
+      expect(Object.keys(table).sort()).toEqual(keys);
+      expect(Object.values(table).every((v) => v.trim().length > 0)).toBe(true);
+    }
+    await loadGameTexts("ar");
+    setGameLanguage("ar");
+    expect(gx("to eat")).toBe("يأكل");
+    expect(gx("Family")).toBe("عائلة");
   });
 
   it("every English text a game shows has a translation", () => {

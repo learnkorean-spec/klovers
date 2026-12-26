@@ -1,3 +1,5 @@
+import { gx } from "@/i18n/gameTexts";
+import { useGameTexts } from "@/hooks/useGameTexts";
 import { de } from "@/i18n/deRuntime";
 import { leagueName } from "@/lib/dashboardLocale";
 import { useEffect, useState, useCallback } from "react";
@@ -53,6 +55,7 @@ const LessonDetailPage = () => {
   const { userId, progress, league, markSectionDone, awardXp, awardBadge, streakCelebration, clearStreakCelebration } = useGamification();
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
+  useGameTexts();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -486,7 +489,7 @@ const LessonDetailPage = () => {
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => e.key === 'Enter' && toggleFlip(v.id)}
-                        aria-label={`${v.korean}: ${isFlipped ? v.meaning : 'tap to reveal'}`}
+                        aria-label={`${v.korean}: ${isFlipped ? gx(v.meaning) : 'tap to reveal'}`}
                       >
                         <div
                           style={{
@@ -542,7 +545,7 @@ const LessonDetailPage = () => {
                             }}
                             className="absolute inset-0 rounded-xl border-2 border-klovers-yellow bg-ivory dark:bg-card flex flex-col items-center justify-center gap-2 p-4"
                           >
-                            <p className="text-lg font-bold text-foreground text-center">{v.meaning}</p>
+                            <p className="text-lg font-bold text-foreground text-center">{gx(v.meaning)}</p>
                             <p className="text-sm italic text-muted-foreground">{v.romanization}</p>
                             <p className="text-sm text-foreground font-medium mt-1 text-center">{v.korean}</p>
                           </div>
