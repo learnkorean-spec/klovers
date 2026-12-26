@@ -408,7 +408,7 @@ const LessonDetailPage = () => {
           isAdmin={false}
         />
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <Tabs dir={isAr ? "rtl" : "ltr"} value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="w-full grid grid-cols-6 mb-8">
             <TabsTrigger value="vocab" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-klovers-yellow data-[state=active]:text-charcoal data-[state=active]:ring-1 data-[state=active]:ring-charcoal/15">
               <BookOpen className="h-4 w-4 hidden sm:block" /> {t("textbook.vocab")}
@@ -609,7 +609,7 @@ const LessonDetailPage = () => {
                         <div className="space-y-2 bg-muted/30 rounded-lg p-3">
                           {g.examples.map((ex, i) => (
                             <div key={i} className="border-s-2 border-klovers-yellow ps-3">
-                              <p className="text-sm font-medium text-foreground">{ex.korean}</p>
+                              <p className="text-sm font-medium text-foreground"><bdi>{ex.korean}</bdi></p>
                               <p className="text-xs text-muted-foreground">{note(ex.english)}</p>
                             </div>
                           ))}
@@ -660,8 +660,8 @@ const LessonDetailPage = () => {
                               <Volume2 className="h-3 w-3" />
                             </Button>
                           </div>
-                          <p className="text-foreground font-medium text-lg">{d.korean}</p>
-                          {d.romanization && <p className="text-xs italic text-muted-foreground mt-0.5">{d.romanization}</p>}
+                          <p className="text-foreground font-medium text-lg"><bdi>{d.korean}</bdi></p>
+                          {d.romanization && <p className="text-xs italic text-muted-foreground mt-0.5"><bdi>{d.romanization}</bdi></p>}
                           <p className="text-sm text-muted-foreground mt-1.5 border-t border-border/50 pt-1.5">{note(d.english)}</p>
                         </div>
                       </div>
@@ -711,7 +711,7 @@ const LessonDetailPage = () => {
                           : "border-[#FF3131]/60"
                         : "border-border"
                     )}>
-                      <p className="font-medium text-foreground mb-3">{idx + 1}. <bdi>{note(ex.question)}</bdi></p>
+                      <p className="font-medium text-foreground mb-3">{idx + 1}. {note(ex.question)}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {ex.options.map((opt, oi) => {
                           const selected = selectedAnswers[ex.id] === oi;
@@ -798,7 +798,7 @@ const LessonDetailPage = () => {
                 <div className="space-y-6">
                   {reading.map((r) => (
                     <div key={r.id} className="rounded-xl border border-border bg-card p-5">
-                      <p className="text-foreground text-lg leading-relaxed whitespace-pre-wrap mb-3">{r.korean_text}</p>
+                      <p className="text-foreground text-lg leading-relaxed whitespace-pre-wrap mb-3"><bdi>{r.korean_text}</bdi></p>
                       <hr className="border-border mb-3" />
                       <p className="text-sm text-muted-foreground whitespace-pre-wrap">{note(r.english_text)}</p>
                     </div>

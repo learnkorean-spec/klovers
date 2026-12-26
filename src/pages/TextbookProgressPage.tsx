@@ -153,7 +153,7 @@ const TextbookProgressPage = () => {
           <LeagueProgressBar totalXp={progress.totalXp} />
         </div>
 
-        <Tabs defaultValue="worlds" className="w-full">
+        <Tabs dir={isAr ? "rtl" : "ltr"} defaultValue="worlds" className="w-full">
           <TabsList className="w-full grid grid-cols-4 mb-6">
             <TabsTrigger value="worlds" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Map className="h-4 w-4 hidden sm:block" /> {isAr ? "العوالم" : isId ? "Dunia" : de("Worlds")}
