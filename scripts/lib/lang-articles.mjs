@@ -551,10 +551,36 @@ export const MAKTUB_ZH_SLUGS = [
   "teaching-children-arabic-at-home",
   "arabic-for-heritage-learners",
 ];
+/** Chinese Buda articles (27 Dec 2026). Text: src/content/budaArticlesZh.json. */
+export const BUDA_ZH_SLUGS = [
+  "hungarian-from-zero-first-month",
+  "why-hungarian-is-called-hard",
+  "hungarian-alphabet-pronunciation",
+  "first-phrases-greetings-te-on",
+  "hungarian-vowel-harmony",
+  "hungarian-cases-made-simple",
+  "hungarian-accusative-t-ending",
+  "definite-indefinite-conjugation",
+  "hungarian-word-order-focus",
+  "hungarian-numbers-time-appointments",
+  "how-long-to-learn-hungarian",
+  "hungarian-for-stipendium-hungaricum",
+  "daily-life-hungary-how-much-hungarian",
+  "hungarian-restaurant-food-words",
+  "budapest-transport-shopping-words",
+  "hungarian-possessive-endings",
+  "hungarian-past-tense",
+  "hungarian-verb-prefixes",
+  "hungarian-van-and-nincs",
+  "hungarian-doctor-pharmacy",
+  "renting-a-flat-in-hungary",
+  "hungarian-for-chinese-speakers",
+];
 const zhPaths = (site, slugs) => (slugs.length ? [`/zh/${site}/articles`, ...slugs.map((s) => `/zh/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
   ...zhPaths("learn-english", VOCA_ZH_SLUGS),
   ...zhPaths("learn-arabic", MAKTUB_ZH_SLUGS),
+  ...zhPaths("learn-hungarian", BUDA_ZH_SLUGS),
 ];
 
 /** Index page first, then one path per article, for each door. */

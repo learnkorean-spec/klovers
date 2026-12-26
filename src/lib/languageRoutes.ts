@@ -10,7 +10,7 @@ import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type Pag
  * The Chinese article libraries (/zh/learn-english/articles and so on) are written for Chinese speakers, so
  * only the list pairs with the English one: leaving Chinese on any article goes to the English list.
  */
-const ZH_LISTS = ["/learn-english/articles", "/learn-arabic/articles"];
+const ZH_LISTS = ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"];
 
 export const localTwinOf = (path: string, lang: string): string | null =>
   lang === "zh" && ZH_LISTS.includes(path) ? `/zh${path}` : pageTwinOf(path, lang);

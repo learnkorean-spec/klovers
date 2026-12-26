@@ -41,5 +41,26 @@ export const ZH_TEASER: Record<string, { heading: string; count: number; list: {
         "description": "28 个阿拉伯字母不要按顺序硬背。用会写汉字的人熟悉的方法，按形状分组，认清词首、词中、词尾四种写法，附两周日程。"
       }
     ]
+  },
+  "/learn-hungarian": {
+    "heading": "学匈牙利语的中文文章",
+    "count": 22,
+    "list": [
+      {
+        "slug": "hungarian-from-zero-first-month",
+        "title": "零基础学匈牙利语：第一个月怎么安排",
+        "description": "四周计划，每天二十五分钟：先练发音和问候，再学数字、买东西和第一批动词。写给准备去匈牙利留学、工作或生活的中文母语者。"
+      },
+      {
+        "slug": "why-hungarian-is-called-hard",
+        "title": "匈牙利语真的很难吗？中文母语者的客观分析",
+        "description": "“欧洲最难的语言”是谁说的？把词尾、词汇、动词两套变位逐项拆开，也说说没有性别、拼写规则、数词用法这些轻松的地方。"
+      },
+      {
+        "slug": "hungarian-alphabet-pronunciation",
+        "title": "匈牙利语发音：44 个字母，用拼音来对照",
+        "description": "s、sz、cs、zs、gy、ny、ty 怎么读？哪些音中国人已经会，哪些要专门练。附十组对比词和常见误读。"
+      }
+    ]
   }
 };
