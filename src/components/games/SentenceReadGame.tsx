@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, Sparkles, ArrowRight, BookOpen } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useGameData, GameExerciseItem } from "@/hooks/useGameData";
+import { gx } from "@/i18n/gameTexts";
 
 interface Question { question: string; answer: string; options: string[]; explanation: string; }
 
@@ -84,17 +85,17 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
   };
 
   if (gameDataLoading || !questions.length) {
-    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading exercises…</div></section>;
+    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading exercises…")}</div></section>;
   }
 
   if (round >= totalRounds) {
     return (
       <section className="py-12 px-4"><Card className="max-w-lg mx-auto p-8 text-center space-y-4">
         <Trophy className="h-12 w-12 mx-auto text-foreground" />
-        <h2 className="text-2xl font-bold text-foreground">Reading Complete!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct</p>
+        <h2 className="text-2xl font-bold text-foreground">{gx("Reading Complete!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct")}</p>
         <Badge variant="secondary" className="text-lg px-4 py-1">+{score * 5} XP</Badge>
-        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </Card></section>
     );
   }
@@ -104,14 +105,14 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
     <section className="py-12 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">Round {round + 1}/{totalRounds}</Badge>
+          <Badge variant="outline">{gx("Round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de("From your lessons")}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de(gx("From your lessons"))}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 space-y-4">
-          <p className="text-sm text-muted-foreground flex items-center gap-1"><BookOpen className="h-4 w-4" /> Read and choose the correct meaning:</p>
+          <p className="text-sm text-muted-foreground flex items-center gap-1"><BookOpen className="h-4 w-4" /> {gx("Read and choose the correct meaning:")}</p>
           <p className="text-2xl font-bold text-foreground text-center">{q.question}</p>
           <div className="grid gap-3">
             {shuffleArray(q.options).map(opt => (
@@ -120,18 +121,18 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && (
             <div className={`p-3 rounded-lg text-sm ${feedback === "correct" ? "bg-klovers-yellow/20 text-foreground" : "bg-destructive/10 text-destructive"}`}>
               {feedback === "correct" ? <CorrectText /> : <AnswerText answer={`${q.answer}`} />}
-              {q.explanation && <p className="text-muted-foreground text-xs mt-1">{q.explanation}</p>}
+              {q.explanation && <p className="text-muted-foreground text-xs mt-1">{gx(q.explanation)}</p>}
             </div>
           )}
         </Card>
-        {feedback && <Button onClick={nextRound} className="w-full gap-2">Next <ArrowRight className="h-4 w-4" /></Button>}
-        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> Restart</Button>
+        {feedback && <Button onClick={nextRound} className="w-full gap-2">{gx("Next")} <ArrowRight className="h-4 w-4" /></Button>}
+        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {gx("Restart")}</Button>
       </div>
     </section>
   );

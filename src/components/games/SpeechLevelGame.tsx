@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, ChevronUp } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 type Level = "formal" | "polite" | "casual";
 
@@ -116,7 +117,7 @@ const QUESTIONS: Question[] = [
     english: "I'm busy now.",
     options: ["지금 바쁩니다.", "지금 바빠요.", "지금 바쁘세요.", "지금 바빠요?"],
     correct: "지금 바쁩니다.",
-    explanation: "Casual → Formal: 바빠 (반말) → 바쁩니다 (합쇼체). Note the ㅂ irregular: 바쁘다 + -ㅂ니다 → 바쁩니다.",
+    explanation: "Casual → Formal: 바빠 (반말) → 바쁩니다 (합쇼체). The stem 바쁘 ends in a vowel, so add -ㅂ니다 → 바쁩니다.",
   },
 ];
 
@@ -183,11 +184,11 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Speech Level Master!</h2>
-          <p className="text-muted-foreground mt-1">{score}/{totalRounds} correct ({pct}%)</p>
+          <h2 className="text-2xl font-bold">{gx("Speech Level Master!")}</h2>
+          <p className="text-muted-foreground mt-1">{score}/{totalRounds} {gx("correct (")}{pct}%)</p>
         </div>
-        <div className="text-3xl">{pct >= 80 ? "🎖️ Excellent!" : pct >= 60 ? "👍 Good job!" : "📚 Keep practicing!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <div className="text-3xl">{pct >= 80 ? gx("🎖️ Excellent!") : pct >= 60 ? gx("👍 Good job!") : gx("📚 Keep practicing!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </div>
     );
   }
@@ -195,8 +196,8 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{gx("Question")} {round + 1} {gx("of")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -205,21 +206,21 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
       {/* Task */}
       <Card className="p-5 space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
-          <Badge className={LEVEL_COLORS[q.sourceLevel]}>{LEVEL_LABEL[q.sourceLevel]}</Badge>
+          <Badge className={LEVEL_COLORS[q.sourceLevel]}>{gx(LEVEL_LABEL[q.sourceLevel])}</Badge>
           <ChevronUp className="h-3 w-3 text-muted-foreground rotate-90" />
-          <Badge className={LEVEL_COLORS[q.targetLevel]}>{q.targetLabel}</Badge>
+          <Badge className={LEVEL_COLORS[q.targetLevel]}>{gx(q.targetLabel)}</Badge>
         </div>
         <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">Convert this sentence to {q.targetLabel}:</p>
+          <p className="text-xs text-muted-foreground">{gx("Convert this sentence to")} {gx(q.targetLabel)}:</p>
           <p className="text-xl font-bold text-foreground">{q.source}</p>
-          <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+          <p className="text-sm text-muted-foreground italic">"{gx(q.english)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? "✅ Correct!" : `❌ Answer: ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? gx("✅ Correct!") : `❌ ${gx("Answer:")} ${q.correct}`}</p>
+          <p className="text-xs text-muted-foreground">{gx(q.explanation)}</p>
         </Card>
       )}
 
@@ -237,7 +238,7 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
               disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              {gx(opt)}
             </button>
           );
         })}
@@ -245,7 +246,7 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next")}</>}
         </Button>
       )}
     </div>

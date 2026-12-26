@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 const COUNTERS = [
   { item: "3 people", answer: "세 명", options: ["세 명", "세 개", "세 마리", "세 권"] },
@@ -69,7 +70,7 @@ const CounterWordsGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.countersPrompt")}</p>
-          <p className="text-2xl font-bold text-foreground">"{q.item}"</p>
+          <p className="text-2xl font-bold text-foreground">"{gx(q.item)}"</p>
           <div className="grid grid-cols-2 gap-3">
             {shuffleArray(q.options).map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -77,11 +78,11 @@ const CounterWordsGame = ({ onGameComplete }: { onGameComplete?: (score: number,
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", q.answer)}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

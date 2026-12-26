@@ -1,3 +1,4 @@
+import { useGameTexts } from "@/hooks/useGameTexts";
 import { de, deT } from "@/i18n/deRuntime";
 import { useState, useCallback, useEffect, useRef, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
@@ -152,6 +153,7 @@ type CelebrationStep =
 
 const GamesPage = () => {
   const { t, language } = useLanguage();
+  useGameTexts();
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({ title: isAr ? "ألعاب تعلّم الكورية" : isId ? "Game Belajar Bahasa Korea" : de("Korean Learning Games"), description: isAr ? "تدريب على الكورية بألعاب تفاعلية في كلوفرز: الذاكرة، والهانغول، وترتيب الكلمات، وغيرها." : isId ? "Berlatih bahasa Korea dengan game interaktif di Klovers: mencocokkan ingatan, kuis Hangul, menyusun kata, dan banyak lagi." : de("Practice Korean with interactive games on Klovers. Memory match, Hangul quiz, word scramble, and more fun vocabulary games."), canonical: isAr ? "https://kloversegy.com/ar/games" : "https://kloversegy.com/games", alternates: { en: "https://kloversegy.com/games", ar: "https://kloversegy.com/ar/games" } });

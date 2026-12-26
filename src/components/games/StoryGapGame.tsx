@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, BookOpen } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 interface StoryGap {
   index: number; // position of blank in parts
@@ -218,10 +219,10 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">All Stories Complete! 📖</h2>
-        <p className="text-muted-foreground">{totalScore}/{total} gaps correct ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🌟 Story master!" : pct >= 60 ? "👍 Great reading!" : "📚 Keep at it!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{gx("All Stories Complete! 📖")}</h2>
+        <p className="text-muted-foreground">{totalScore}/{total} {gx("gaps correct (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? gx("🌟 Story master!") : pct >= 60 ? gx("👍 Great reading!") : gx("📚 Keep at it!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </div>
     );
   }
@@ -233,17 +234,17 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
           <div className="flex items-center gap-2">
             <span className="text-2xl">{story.emoji}</span>
             <div>
-              <p className="font-bold text-foreground">{story.title}</p>
-              <p className="text-xs text-muted-foreground">{story.english}</p>
+              <p className="font-bold text-foreground">{gx(story.title)}</p>
+              <p className="text-xs text-muted-foreground">{gx(story.english)}</p>
             </div>
           </div>
           <p className="text-sm leading-relaxed text-foreground">{renderStory(false)}</p>
         </Card>
         <div className="text-center">
-          <p className="text-sm text-muted-foreground">{storyScore}/{story.gaps.length} gaps correct</p>
+          <p className="text-sm text-muted-foreground">{storyScore}/{story.gaps.length} {gx("gaps correct")}</p>
         </div>
         <Button onClick={nextStory} className="w-full gap-2">
-          {storyIdx + 1 >= stories.length ? <><Trophy className="h-4 w-4" /> Finish!</> : <><ArrowRight className="h-4 w-4" /> Next Story</>}
+          {storyIdx + 1 >= stories.length ? <><Trophy className="h-4 w-4" /> {gx("Finish!")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next Story")}</>}
         </Button>
       </div>
     );
@@ -252,8 +253,8 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Story {storyIdx + 1}/{stories.length} · Gap {gapIdx + 1}/{story.gaps.length}</span>
-        <span className="font-medium text-foreground">{totalScore} correct</span>
+        <span>{gx("Story")} {storyIdx + 1}/{stories.length} {gx("· Gap")} {gapIdx + 1}/{story.gaps.length}</span>
+        <span className="font-medium text-foreground">{totalScore} {gx("correct")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(gapIdx / story.gaps.length) * 100}%` }} />
@@ -264,8 +265,8 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="flex items-center gap-2">
           <span className="text-2xl">{story.emoji}</span>
           <div>
-            <p className="font-bold text-foreground">{story.title}</p>
-            <Badge variant="secondary" className="text-xs">{story.level}</Badge>
+            <p className="font-bold text-foreground">{gx(story.title)}</p>
+            <Badge variant="secondary" className="text-xs">{gx(story.level)}</Badge>
           </div>
         </div>
         <p className="text-sm leading-7 text-foreground">{renderStory(true)}</p>
@@ -274,12 +275,12 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
       {/* Current gap hint */}
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <BookOpen className="h-3.5 w-3.5" />
-        <span>Fill gap {gapIdx + 1}: <span className="italic">{gap.hint}</span></span>
+        <span>{gx("Fill gap")} {gapIdx + 1}: <span className="italic">{gx(gap.hint)}</span></span>
       </div>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === gap.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold">{selected === gap.correct ? `✅ Correct! "${gap.correct}"` : `❌ Answer: "${gap.correct}"`}</p>
+          <p className="font-semibold">{selected === gap.correct ? `✅ ${gx("Correct!")} "${gap.correct}"` : `❌ ${gx("Answer:")} "${gap.correct}"`}</p>
         </Card>
       )}
 
@@ -293,7 +294,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-center px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {opt}
+              {gx(opt)}
             </button>
           );
         })}
@@ -301,7 +302,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {gapIdx + 1 >= story.gaps.length ? <><BookOpen className="h-4 w-4" /> Review Story</> : <><ArrowRight className="h-4 w-4" /> Next Gap</>}
+          {gapIdx + 1 >= story.gaps.length ? <><BookOpen className="h-4 w-4" /> {gx("Review Story")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next Gap")}</>}
         </Button>
       )}
     </div>

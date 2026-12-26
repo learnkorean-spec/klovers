@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import { useGameData, GameVocabItem } from "@/hooks/useGameData";
+import { gx } from "@/i18n/gameTexts";
 
 interface Question { korean: string; answer: string; options: string[]; }
 
@@ -93,7 +94,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading vocab…</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading vocab…")}</div>
       </section>
     );
   }
@@ -117,7 +118,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">📚 From your lessons</Badge>}
+            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{gx("📚 From your lessons")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
@@ -132,11 +133,11 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? <CorrectText korean="대박!" /> : t("games.wrongPrefix").replace("{answer}", q.answer)}
+            {feedback === "correct" ? <CorrectText korean="대박!" /> : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

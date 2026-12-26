@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 const GREETINGS = [
   { situation: "Meeting someone for the first time", answer: "처음 뵙겠습니다", options: ["안녕하세요", "처음 뵙겠습니다", "잘 가세요", "감사합니다"] },
@@ -70,7 +71,7 @@ const GreetingMasterGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.greetingsPrompt")}</p>
-          <p className="text-xl font-bold text-foreground">"{q.situation}"</p>
+          <p className="text-xl font-bold text-foreground">"{gx(q.situation)}"</p>
           <div className="grid gap-3">
             {shuffleArray(q.options).map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -78,11 +79,11 @@ const GreetingMasterGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? <CorrectText korean="잘했어요!" /> : t("games.wrongPrefix").replace("{answer}", q.answer)}
+            {feedback === "correct" ? <CorrectText korean="잘했어요!" /> : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

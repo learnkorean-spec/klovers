@@ -156,7 +156,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
         {brand.name}
       </Link>
       <nav className="flex items-center gap-1 text-sm sm:gap-4" aria-label={tr("Articles", "المقالات")}>
-        <Link to={p(`${brand.path}/articles`)} className="text-white/80 hover:text-white">
+        <Link to={p(`${brand.path}/articles`)} className={`text-white/80 hover:text-white${brand.local?.lang === "de" ? " max-[399px]:hidden" : ""}`}>
           {tr("Articles", "المقالات")}
         </Link>
         <SiteLanguageMenu className="hover:bg-white/10" />

@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 const NUMBERS = [
   { korean: "하나", sino: "일", value: 1 },
@@ -100,7 +101,7 @@ const NumbersGame = ({ onGameComplete }: { onGameComplete?: (score: number, tota
                   feedback && opt === q.value ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected && opt !== q.value ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>

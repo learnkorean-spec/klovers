@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight, BookOpen } from "lucide-react";
 import { useGameData, GameExerciseItem } from "@/hooks/useGameData";
+import { gx } from "@/i18n/gameTexts";
 
 interface Question { sentence: string; blank: string; hint: string; options: string[]; }
 
@@ -94,7 +95,7 @@ const FillBlankGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading exercises…</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading exercises…")}</div>
       </section>
     );
   }
@@ -118,12 +119,12 @@ const FillBlankGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonExercises && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de("From your lessons")}</Badge>}
+            {usingLessonExercises && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de(gx("From your lessons"))}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 text-center space-y-4">
-          <p className="text-sm text-muted-foreground">{t("games.fillblankPrompt").replace("{hint}", q.hint)}</p>
+          <p className="text-sm text-muted-foreground">{t("games.fillblankPrompt").replace("{hint}", gx(q.hint))}</p>
           <p className="text-2xl font-bold text-foreground">{q.sentence.replace("___", " ____ ")}</p>
           <div className="grid grid-cols-2 gap-3">
             {shuffleArray(q.options).map(opt => (
@@ -132,11 +133,11 @@ const FillBlankGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
                   feedback && opt === q.blank ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", q.blank)}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", gx(q.blank))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

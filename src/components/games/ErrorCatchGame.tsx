@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, Bug } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 interface ErrorQuestion {
   sentence: string;
@@ -196,10 +197,10 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">Grammar Detective Done!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} errors caught ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🔍 Master Detective!" : pct >= 60 ? "🕵️ Good eye!" : "📚 Keep sharpening!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{gx("Grammar Detective Done!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {gx("errors caught (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? gx("🔍 Master Detective!") : pct >= 60 ? gx("🕵️ Good eye!") : gx("📚 Keep sharpening!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </div>
     );
   }
@@ -207,8 +208,8 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{gx("Question")} {round + 1} {gx("of")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -217,14 +218,14 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
       {/* Category */}
       <div className="flex items-center gap-2">
         <Bug className="h-4 w-4 text-muted-foreground" />
-        <Badge className={CATEGORY_COLORS[q.category] || ""}>{q.category}</Badge>
-        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">⚠️ May be correct!</span>}
+        <Badge className={CATEGORY_COLORS[q.category] || ""}>{gx(q.category)}</Badge>
+        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{gx("⚠️ May be correct!")}</span>}
       </div>
 
       {/* Sentence */}
       <Card className="p-5 space-y-2">
         <p className="text-xs text-muted-foreground">
-          {isTrick ? "Is this sentence correct, or is there an error?" : `The underlined word is wrong. What should replace`} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>?
+          {isTrick ? gx("Is this sentence correct, or is there an error?") : gx(`The underlined word is wrong. What should replace`)} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>?
         </p>
         <p className="text-xl font-bold text-foreground leading-relaxed">
           {q.sentence.split(q.error).map((part, i, arr) => (
@@ -236,17 +237,17 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
             </span>
           ))}
         </p>
-        <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+        <p className="text-sm text-muted-foreground italic">"{gx(q.english)}"</p>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">
             {selected === q.correct
-              ? `✅ Correct! ${isTrick && q.correct === q.error ? "The sentence was correct all along!" : ""}`
-              : `❌ Should be: ${q.correct}`}
+              ? `✅ ${gx("Correct!")} ${isTrick && q.correct === q.error ? gx("The sentence was correct all along!") : ""}`
+              : `❌ ${gx("Should be:")} ${q.correct}`}
           </p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="text-xs text-muted-foreground">{gx(q.explanation)}</p>
         </Card>
       )}
 
@@ -264,7 +265,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
               disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-center px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              {gx(opt)}
             </button>
           );
         })}
@@ -272,7 +273,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next")}</>}
         </Button>
       )}
     </div>

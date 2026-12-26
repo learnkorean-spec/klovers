@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, Sparkles, ArrowRight, MessageCircle } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 interface DialogueLine { speaker: "A" | "B"; text: string; english: string; }
 interface Scene {
@@ -193,11 +194,11 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-foreground">Conversation Complete!</h2>
-          <p className="text-muted-foreground mt-1">You got {score} out of {totalRounds} correct ({pct}%)</p>
+          <h2 className="text-2xl font-bold text-foreground">{gx("Conversation Complete!")}</h2>
+          <p className="text-muted-foreground mt-1">{gx("You got")} {score} {gx("out of")} {totalRounds} {gx("correct (")}{pct}%)</p>
         </div>
-        <div className="text-4xl font-bold text-primary">{pct >= 80 ? "🌟 Excellent!" : pct >= 60 ? "👍 Good job!" : "📚 Keep practicing!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <div className="text-4xl font-bold text-primary">{pct >= 80 ? gx("🌟 Excellent!") : pct >= 60 ? gx("👍 Good job!") : gx("📚 Keep practicing!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </div>
     );
   }
@@ -206,8 +207,8 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       {/* Progress */}
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Scene {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{gx("Scene")} {round + 1} {gx("of")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${((round) / totalRounds) * 100}%` }} />
@@ -215,8 +216,8 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
 
       {/* Scene header */}
       <div className="text-center">
-        <Badge variant="secondary" className="gap-1 text-xs mb-1">{scene.title}</Badge>
-        <p className="text-xs text-muted-foreground italic">{scene.context}</p>
+        <Badge variant="secondary" className="gap-1 text-xs mb-1">{gx(scene.title)}</Badge>
+        <p className="text-xs text-muted-foreground italic">{gx(scene.context)}</p>
       </div>
 
       {/* Dialogue */}
@@ -235,13 +236,13 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
                     {selected ? (
                       <p className="text-sm font-medium text-foreground">{selected}</p>
                     ) : (
-                      <p className="text-sm text-muted-foreground">Choose below...</p>
+                      <p className="text-sm text-muted-foreground">{gx("Choose below...")}</p>
                     )}
                   </div>
                 ) : (
                   <div className={`inline-block rounded-xl px-4 py-2 ${isA ? "bg-blue-50 dark:bg-blue-900/20" : "bg-green-50 dark:bg-green-900/20"}`}>
                     <p className="text-sm font-medium text-foreground">{line.text}</p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{line.english}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{gx(line.english)}</p>
                   </div>
                 )}
               </div>
@@ -253,8 +254,8 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
       {/* Feedback */}
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === scene.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === scene.correct ? "✅ Correct!" : `❌ The answer was: ${scene.correct}`}</p>
-          <p className="text-muted-foreground text-xs">{scene.explanation}</p>
+          <p className="font-semibold mb-1">{selected === scene.correct ? gx("✅ Correct!") : `❌ ${gx("The answer was:")} ${scene.correct}`}</p>
+          <p className="text-muted-foreground text-xs">{gx(scene.explanation)}</p>
         </Card>
       )}
 
@@ -274,7 +275,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
               disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm transition-all duration-150 font-medium ${selected ? extra || "border-border text-muted-foreground opacity-60" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              {gx(opt)}
             </button>
           );
         })}
@@ -282,7 +283,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next Scene</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next Scene")}</>}
         </Button>
       )}
     </div>

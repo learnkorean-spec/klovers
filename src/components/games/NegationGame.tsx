@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight } from "lucide-react";
+import { gx } from "@/i18n/gameTexts";
 
 type NegationType = "안" | "못" | "지 않다" | "지 못하다";
 
@@ -167,10 +168,10 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">부정문 Complete! ✋</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🌟 Excellent!" : pct >= 60 ? "👍 Good job!" : "📚 Keep practicing!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{gx("부정문 Complete! ✋")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? gx("🌟 Excellent!") : pct >= 60 ? gx("👍 Good job!") : gx("📚 Keep practicing!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </div>
     );
   }
@@ -178,26 +179,26 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{gx("Question")} {round + 1} {gx("of")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
       </div>
 
       <Card className="p-5 space-y-3">
-        <Badge className={TYPE_COLORS[q.negationType]}>{q.typeLabel}</Badge>
-        <p className="text-xs text-muted-foreground">Negate this sentence using <span className="font-bold">{q.negationType}</span>:</p>
+        <Badge className={TYPE_COLORS[q.negationType]}>{gx(q.typeLabel)}</Badge>
+        <p className="text-xs text-muted-foreground">{gx("Negate this sentence using")} <span className="font-bold">{q.negationType}</span>:</p>
         <div>
           <p className="text-xl font-bold text-foreground">{q.positive}</p>
-          <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+          <p className="text-sm text-muted-foreground italic">"{gx(q.english)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? "✅ Correct!" : `❌ Answer: ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? gx("✅ Correct!") : `❌ ${gx("Answer:")} ${q.correct}`}</p>
+          <p className="text-xs text-muted-foreground">{gx(q.explanation)}</p>
         </Card>
       )}
 
@@ -211,7 +212,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {opt}
+              {gx(opt)}
             </button>
           );
         })}
@@ -219,7 +220,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next")}</>}
         </Button>
       )}
     </div>

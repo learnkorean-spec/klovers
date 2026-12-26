@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import { useGameData, GameVocabItem } from "@/hooks/useGameData";
+import { gx } from "@/i18n/gameTexts";
 
 interface Question { romanization: string; meaning: string; answer: string; options: string[]; }
 
@@ -84,17 +85,17 @@ const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
   };
 
   if (gameDataLoading || !questions.length) {
-    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading vocab…</div></section>;
+    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading vocab…")}</div></section>;
   }
 
   if (round >= totalRounds) {
     return (
       <section className="py-12 px-4"><Card className="max-w-lg mx-auto p-8 text-center space-y-4">
         <Trophy className="h-12 w-12 mx-auto text-foreground" />
-        <h2 className="text-2xl font-bold text-foreground">Phonics Complete!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct</p>
+        <h2 className="text-2xl font-bold text-foreground">{gx("Phonics Complete!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct")}</p>
         <Badge variant="secondary" className="text-lg px-4 py-1">+{score * 5} XP</Badge>
-        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
       </Card></section>
     );
   }
@@ -104,16 +105,16 @@ const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
     <section className="py-12 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">Round {round + 1}/{totalRounds}</Badge>
+          <Badge variant="outline">{gx("Round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">📚 From your lessons</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{gx("📚 From your lessons")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 text-center space-y-4">
-          <p className="text-sm text-muted-foreground">Choose the Korean spelling for:</p>
+          <p className="text-sm text-muted-foreground">{gx("Choose the Korean spelling for:")}</p>
           <p className="text-3xl font-bold text-foreground tracking-wide">{q.romanization}</p>
-          <p className="text-muted-foreground text-sm italic">{q.meaning}</p>
+          <p className="text-muted-foreground text-sm italic">{gx(q.meaning)}</p>
           <div className="grid grid-cols-2 gap-3">
             {q.options.map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -121,15 +122,15 @@ const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}>{gx(opt)}</button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
             {feedback === "correct" ? <CorrectText /> : <AnswerText answer={`${q.answer}`} />}
           </p>}
         </Card>
-        {feedback && <Button onClick={nextRound} className="w-full gap-2">Next <ArrowRight className="h-4 w-4" /></Button>}
-        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> Restart</Button>
+        {feedback && <Button onClick={nextRound} className="w-full gap-2">{gx("Next")} <ArrowRight className="h-4 w-4" /></Button>}
+        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {gx("Restart")}</Button>
       </div>
     </section>
   );
