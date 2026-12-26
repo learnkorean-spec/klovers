@@ -3866,5 +3866,736 @@
     "a": "部分高元音 í、ú、ű 在日常说话里常缩短，书写仍要按规范。初学请按标准读。"
    }
   ]
+ },
+ {
+  "slug": "hungarian-mobile-sim-internet-words",
+  "minutes": 3,
+  "pic": "hungarian-mobile-sim-internet-words",
+  "altHero": "在布达佩斯手机店帮年轻顾客选电话卡的店员",
+  "altInline": "桌上打开卡槽的手机",
+  "title": "匈牙利语办电话卡和网络：套餐、充值、没信号",
+  "description": "预付费还是合约？SIM 卡对话、流量词汇、充值短信和家里装网的句子，附签合约前要问的五件事。",
+  "answer": "电话卡 SIM-kártya，预付费 feltöltőkártyás，合约 előfizetés，流量 mobilnet，充值 feltöltés，信号 térerő。短期停留选预付费。签合约前问期限、月费、解约费和能否用外国护照办理。",
+  "sections": [
+   {
+    "heading": "买卡",
+    "paragraphs": [
+     "Szeretnék egy feltöltőkártyás SIM-kártyát.（我想要一张预付费卡）。Mennyi adat van benne?（含多少流量）。Meddig érvényes?（有效期多久）。Útlevél kell hozzá?（需要护照吗），通常需要登记身份。",
+     "在店里装好并测试再走，请店员帮你把语言设置好。"
+    ]
+   },
+   {
+    "heading": "词汇",
+    "paragraphs": [
+     "hívás（通话）、sms、adat 或 net（流量）、korlátlan（无限）、jelszó（密码）、PIN-kód、töltő（充电器）、merül（快没电）。Lemerült a telefonom.（我手机没电了）。Hol tudom feltölteni?（在哪里可以充电或充值），同一个动词，两种充法。"
+    ]
+   },
+   {
+    "heading": "没信号、没网",
+    "paragraphs": [
+     "Nincs térerő.（没信号）。Nem működik az internet.（网络不能用）。Lassú a net.（网很慢）。Mi a wifi jelszó?（Wi-Fi 密码是什么），在咖啡馆里排名第一的问题。"
+    ]
+   },
+   {
+    "heading": "家里装网",
+    "paragraphs": [
+     "Szeretnék internetet otthonra.（我想装家庭网络）。Mennyi a havidíj?（月费多少）。Mennyi a hűségidő?（合约期多久），hűség 是“忠诚”，合约期就是忠诚期，听着很浪漫，违约金却很现实。",
+     "预约安装：Mikor tud jönni a szerelő?（师傅什么时候能来）。"
+    ]
+   },
+   {
+    "heading": "签之前问五件事",
+    "paragraphs": [
+     "月费多久会涨？提前解约付多少？路由器要不要还？账单发到哪里？搬家可以转吗？把答案请他写下来：Leírná, kérem?",
+     "不要点开陌生短信里的包裹付款链接，匈牙利也有这类诈骗。官方通知通常可以在官网或营业厅核实。",
+     "练习：把手机语言换成匈牙利语半天，记住五个词：Beállítások（设置）、Üzenetek（消息）、Hívás、Mégse（取消）、Kész（完成）。其中 Mégse 最重要，它能带你从任何看不懂的页面里逃出来。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "可以继续用中国号码吗？",
+    "a": "可以保留用来收验证码，但国际漫游较贵。建议办一张当地卡，双卡手机最方便。"
+   },
+   {
+    "q": "匈牙利的卡能在其他欧盟国家用吗？",
+    "a": "欧盟内通常有漫游规则，套餐可能有流量限制，出发前查运营商说明。"
+   },
+   {
+    "q": "打电话怎么开头？",
+    "a": "Halló? 然后 Jó napot, Wang Lin vagyok.（您好，我是王林）。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-paying-cash-card-receipts",
+  "minutes": 3,
+  "pic": "hungarian-paying-cash-card-receipts",
+  "altHero": "在布达佩斯面包店刷卡付款的顾客",
+  "altInline": "咖啡馆桌上的纸币、银行卡和小票",
+  "title": "匈牙利语付款：现金、刷卡、小票和找零",
+  "description": "收银员说得飞快？听懂五个固定问题，会问能不能刷卡，会拿发票，也认识福林取整和小费的说法。",
+  "answer": "刷卡说 Kártyával，付现金说 Készpénzzel。问能不能刷卡：Lehet kártyával fizetni?。小票是 blokk 或 nyugta，发票是 számla。现金付款金额会取整到最近的 5 福林。餐厅结账说 Fizetni szeretnék。",
+  "sections": [
+   {
+    "heading": "收银台的五个问题",
+    "paragraphs": [
+     "Kártya vagy készpénz?（卡还是现金）。Kér szatyrot?（要袋子吗）。Van pontkártyája?（有积分卡吗）。Van aprója?（有零钱吗）。Kéri a blokkot?（要小票吗）。",
+     "顺序几乎固定，所以听不清也能猜。前三个可以准备好答案：Kártya. Nem. Nem."
+    ]
+   },
+   {
+    "heading": "福林",
+    "paragraphs": [
+     "面额大，数字长。常见纸币从 500 到 20 000，硬币从 5 到 200。最小硬币是 5 福林，所以现金总额会舍入，刷卡不会。",
+     "两万的钞票在小面包店不受欢迎，店员会问 Kisebb nincs?（没有小一点的吗）。"
+    ]
+   },
+   {
+    "heading": "找零",
+    "paragraphs": [
+     "Tessék, a visszajáró.（给您找零）。Jó lesz így.（这样就好），表示不用找了，在餐厅和理发店常用。注意：付钱时如果先说 Köszönöm，有的服务员会理解为零钱都给他。想要找零，就等拿到零钱再道谢。"
+    ]
+   },
+   {
+    "heading": "发票",
+    "paragraphs": [
+     "公司报销要 számla，不是小票：Áfás számlát kérek.（请开增值税发票）。Milyen névre?（抬头是什么）。把公司名和税号写在卡片上递过去，比拼读快得多。"
+    ]
+   },
+   {
+    "heading": "有问题时",
+    "paragraphs": [
+     "Ez nem stimmel.（这个不对）。Kétszer vonták le.（扣了两次）。Ez akciós volt.（这个是打折的）。Megnézné még egyszer?（您能再看一下吗）。心平气和，指着小票那一行。",
+     "练习：买东西时，先估算总额，再听收银员报数，看差多少。回家后读一遍小票，把看得懂的词画出来：kenyér, tej, összesen（合计）。一张小票，十个词，一个月下来，你会拥有匈牙利最便宜的一本教材，而且每一页都附赠了食物。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "哪里只收现金？",
+    "a": "部分市场摊位、小吃摊和公共厕所。身上留几千福林比较安心。"
+   },
+   {
+    "q": "可以用欧元付款吗？",
+    "a": "有的旅游区商店收，但汇率通常不划算。取款和换汇时，优先看清手续费。"
+   },
+   {
+    "q": "刷卡时问用哪种货币结算怎么选？",
+    "a": "一般选当地货币福林更划算，因为兑换由你的发卡行处理。请自行比较费率。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-post-office-parcels-addresses",
+  "minutes": 3,
+  "pic": "hungarian-post-office-parcels-addresses",
+  "altHero": "在匈牙利邮局柜台寄包裹的人",
+  "altInline": "柜台上用绳子捆好的棕色包裹和笔",
+  "title": "匈牙利语邮局：寄包裹、取件通知和地址写法",
+  "description": "收到一张黄色或白色通知单怎么办？地址格式、挂号、快递柜和寄回中国的词汇与对话。",
+  "answer": "邮局 posta，信 levél，包裹 csomag，挂号 ajánlott，取件通知 értesítő。取件带通知单和证件。地址顺序：姓名、邮编城市、街道门牌、楼层门号。寄国外要填报关单，内容和价值写清楚。",
+  "sections": [
+   {
+    "heading": "地址怎么读",
+    "paragraphs": [
+     "1088 Budapest, Bródy Sándor utca 12. 3. em. 5.：邮编 1088，城市，街道，12 号，三楼，5 号门。em. 是 emelet（楼层），fszt. 是地面层，u. 是 utca（街），krt. 是环路。",
+     "布达佩斯邮编中间两位是区号，1088 就是第八区。门铃上写的是姓名，所以搬进去后，记得把你的名字贴上信箱，不然包裹会原路返回。"
+    ]
+   },
+   {
+    "heading": "寄东西",
+    "paragraphs": [
+     "Szeretném feladni ezt a csomagot.（我想寄这个包裹）。Hová?（寄到哪里）。Kínába.（中国）。Mennyibe kerül légipostával?（航空多少钱）。Meddig tart?（要多久）。Bélyeget is kérek.（我还要邮票）。",
+     "Mi van benne?（里面是什么）。Ruha és könyv.（衣服和书）。食品、液体、电池有规定，先查清楚。"
+    ]
+   },
+   {
+    "heading": "取件",
+    "paragraphs": [
+     "értesítő 上有三样信息：取件地点、截止日期、编号。Csomagom érkezett.（我有包裹到了）。Kérek egy igazolványt.（请出示证件）。",
+     "很多网店送到快递柜 csomagautomata，收到短信里的代码 kód，自己开柜。对害羞的人，这是伟大的发明。"
+    ]
+   },
+   {
+    "heading": "找不到包裹",
+    "paragraphs": [
+     "Nem kaptam meg a csomagot.（我没收到包裹）。Itt a szám.（这是单号）。Meg tudná nézni?（能查一下吗）。Visszaküldték?（退回去了吗）。"
+    ]
+   },
+   {
+    "heading": "小心短信",
+    "paragraphs": [
+     "“您的包裹需付 199 福林”，附带链接，多半是骗局。去官网输入单号查询，不从短信里点。",
+     "练习：写自己的匈牙利地址三遍，直到不用看。再给家里寄一张明信片，去窗口买邮票：Egy bélyeget kérek Kínába.（请给我一张寄往中国的邮票）。两三周后，家人收到它，会发现背面写着一句他们看不懂的话 Hiányoztok（我想你们），那就是你打电话解释的理由。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "楼层 1. em. 是几楼？",
+    "a": "相当于中国的二楼，因为 földszint（地面层）不算在内。"
+   },
+   {
+    "q": "收件人姓名怎么写？",
+    "a": "按护照拼音，和证件一致，避免取件时对不上。"
+   },
+   {
+    "q": "邮局还能办什么？",
+    "a": "常可以付账单、汇款等，具体服务看网点。先取号，选对业务。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-train-travel-words",
+  "minutes": 3,
+  "pic": "hungarian-train-travel-words",
+  "altHero": "布达佩斯东站明亮早晨站台上的乘客",
+  "altInline": "火车票和窗外的匈牙利乡村",
+  "title": "匈牙利坐火车：买票、座位、换乘和晚点",
+  "description": "Keleti、Nyugati、Déli 怎么区分？购票对话、车票上的词、IC 和普通列车的区别，附去巴拉顿湖的一天。",
+  "answer": "火车 vonat，车票 vonatjegy，站台 vágány，出发 indul，到达 érkezik，晚点 késik。布达佩斯三大车站是 Keleti（东）、Nyugati（西）、Déli（南）。IC 列车通常要另买座位票 helyjegy。时刻和票价以铁路官网为准。",
+  "sections": [
+   {
+    "heading": "三个车站",
+    "paragraphs": [
+     "名字是东、西、南，却不代表火车开往的方向，更像地铁站名。买票时看清出发站，Keleti 和 Nyugati 相距不近，走错会误车。",
+     "Melyik pályaudvarról indul?（从哪个火车站出发）。"
+    ]
+   },
+   {
+    "heading": "买票",
+    "paragraphs": [
+     "Egy jegyet kérek Szegedre, retúrt.（请给我一张去塞格德的往返票）。csak oda 是单程。Diákkedvezmény van?（有学生优惠吗）。Mikor indul a következő?（下一班几点）。Át kell szállni?（要换乘吗）。",
+     "手机应用买票常更方便，记得带能证明优惠资格的证件。"
+    ]
+   },
+   {
+    "heading": "车票和大屏",
+    "paragraphs": [
+     "indulás 出发，érkezés 到达，vágány 站台，kocsi 车厢，ülés 座位，ablak mellett 靠窗，folyosó mellett 靠走道，osztály 等级。késik 20 perc：晚点二十分钟。",
+     "Személyvonat 站站停，gyorsvonat 快一些，InterCity 更快。"
+    ]
+   },
+   {
+    "heading": "车上",
+    "paragraphs": [
+     "Szabad ez a hely?（这个座位有人吗）。Ez az én helyem.（这是我的座位）。Jegyeket kérem!（请出示车票）。Hol járunk?（我们到哪里了）。Szólna, ha Siófok jön?（到希欧福克时能告诉我一声吗）。",
+     "邻座吃饭，说 Jó étvágyat!，对方可能会递来一片香肠。"
+    ]
+   },
+   {
+    "heading": "去巴拉顿湖",
+    "paragraphs": [
+     "夏天的周末，从布达佩斯坐两小时左右到湖边。早点出发，座位紧。带水和帽子。回程末班车问好：Mikor megy vissza az utolsó vonat?（最后一班回去的火车几点）。",
+     "练习：查一趟真实的火车，用匈牙利语写五句：从哪出发、几点、哪个站台、坐几号车厢、几点到。然后真的去坐。窗外是向日葵，车厢里是孩子的歌声，广播说晚点十分钟，而你第一次发现，自己居然听懂了 késik，还有点得意。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "上车后能补票吗？",
+    "a": "规则和加价因车站而异，尽量上车前买好。"
+   },
+   {
+    "q": "可以带自行车吗？",
+    "a": "部分列车可以，需要另买票，时刻表上有自行车标志。"
+   },
+   {
+    "q": "国际列车怎么买？",
+    "a": "在官网、应用或国际售票窗口。旺季提前买，并检查证件和签证要求。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-job-interview-cv-words",
+  "minutes": 3,
+  "pic": "hungarian-job-interview-cv-words",
+  "altHero": "在布达佩斯明亮办公室和面试官握手的求职者",
+  "altInline": "桌上的简历、笔和咖啡",
+  "title": "匈牙利语简历和面试：önéletrajz 到自我介绍",
+  "description": "简历栏目、求职信开头、面试十问和回答骨架，附中国求职者需要调整的习惯与薪资谈法。",
+  "answer": "简历 önéletrajz，求职信 motivációs levél，面试 állásinterjú。自我介绍按“现在、经验、为什么这里”三句。对面试官用 ön。常问：Meséljen magáról!（谈谈您自己）。谈工资分清 bruttó（税前）和 nettó（税后）。",
+  "sections": [
+   {
+    "heading": "简历",
+    "paragraphs": [
+     "személyes adatok 个人信息，tanulmányok 学历，munkatapasztalat 工作经验，nyelvtudás 语言能力，készségek 技能。一到两页，成果写数字。",
+     "语言能力如实写：magyar alapfok（匈牙利语初级）、angol felsőfok（英语高级）、kínai anyanyelv（中文母语）。最后一项在很多公司就是你的王牌。"
+    ]
+   },
+   {
+    "heading": "求职信开头",
+    "paragraphs": [
+     "Tisztelt Hölgyem/Uram!（尊敬的女士、先生）。Az Önök által meghirdetett ... állásra szeretnék jelentkezni.（我想申请贵公司发布的……职位）。",
+     "写两段：我能为你们做什么，为什么是你们。不用从小学写起。"
+    ]
+   },
+   {
+    "heading": "自我介绍",
+    "paragraphs": [
+     "Wang Lin vagyok, logisztikát tanultam Pekingben.（我是王林，在北京学物流）。Három évig dolgoztam egy nemzetközi cégnél.（我在一家国际公司工作了三年）。Azért jelentkeztem, mert...（我申请是因为……）。",
+     "三句话，四十秒。练到不看稿也不紧张。"
+    ]
+   },
+   {
+    "heading": "常见问题",
+    "paragraphs": [
+     "Mik az erősségei?（您的优点是什么）。Miért szeretne nálunk dolgozni?（为什么想来我们这里）。Mikor tudna kezdeni?（什么时候可以上班）。Milyen fizetést szeretne?（期望薪资）。",
+     "Bruttó ... forint.（税前……福林）。提前了解行情和税收，匈牙利人谈工资常说税前数字，别拿它直接和到手的钱比较。"
+    ]
+   },
+   {
+    "heading": "需要调整的习惯",
+    "paragraphs": [
+     "中国人容易过分谦虚：Nem vagyok jó benne 不如 Tanulom, és gyorsan fejlődöm（我在学，而且进步很快）。看着对方的眼睛，回答完停下来。最后问一个问题：Milyen egy átlagos nap itt?（这里平常的一天是怎样的）。",
+     "练习：请朋友扮演面试官，随机抽五题。录下来，听有没有太多 öö。面试那天早到十分钟，在门口深呼吸，进门说 Jó napot kívánok!，微笑。无论后面的匈牙利语有多少小错，这一句，你已经说得和本地人一样好了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "简历要放照片吗？",
+    "a": "匈牙利的简历常见照片，但不是必须。以招聘方要求和个人意愿为准。"
+   },
+   {
+    "q": "面试后需要写感谢信吗？",
+    "a": "简短的感谢邮件会留下好印象，当天或次日发送即可。"
+   },
+   {
+    "q": "工作许可怎么问？",
+    "a": "礼貌说明身份并询问公司能否协助：Tudnak segíteni a munkavállalási engedéllyel? 具体规则查官方。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-speaking-practice-alone",
+  "minutes": 3,
+  "pic": "hungarian-speaking-practice-alone",
+  "altHero": "黄昏时沿布达佩斯河岸边走边自言自语的女孩",
+  "altInline": "多瑙河边长椅上的耳机和笔记本",
+  "title": "没人陪练，怎样自己练匈牙利语口语？",
+  "description": "自言自语、影子跟读、一分钟录音和角色扮演，四种方法加一周表。每天十分钟，把学过的词尾说出口。",
+  "answer": "每天十分钟：三分钟描述眼前的事，三分钟跟读，三分钟回答一个问题并录音，一分钟听回放记一个错误。每周换话题。独自练能提高流利度，但仍要每周找一次真人，因为自己听不出所有错误。",
+  "sections": [
+   {
+    "heading": "自言自语不奇怪",
+    "paragraphs": [
+     "洗碗时说：Mosogatok. Ez egy piros tányér. Meleg a víz.（我在洗碗。这是红盘子。水很热）。词都在手边，不用想象，也没有人催。",
+     "匈牙利人自己在厨房里也会自言自语，你只是换了一种语言加入他们。"
+    ]
+   },
+   {
+    "heading": "影子跟读",
+    "paragraphs": [
+     "选三十秒的录音，听两遍，看文字，再和录音同时说，比它慢半秒。注意首音节的重音和长元音。做五遍，第六遍不看文字。",
+     "同一段练三天再换，别贪多。"
+    ]
+   },
+   {
+    "heading": "一分钟录音",
+    "paragraphs": [
+     "每天抽一个问题：Mit ettél ma?（今天吃了什么）、Hol szeretnél élni?（你想住在哪里）、Milyen a legjobb barátod?（你最好的朋友是什么样的）。录一分钟，不停，不重来。",
+     "听回放只找一件事：今天是 t，明天是长音，后天是动词的“我”。"
+    ]
+   },
+   {
+    "heading": "角色扮演",
+    "paragraphs": [
+     "一人演两边：店员和顾客、房东和租客、医生和病人。先写关键词，不写全文。换声音，换位置，越投入越好。第二遍故意出现意外：没有热水了，车票丢了，店员说 Nincs。"
+    ]
+   },
+   {
+    "heading": "一周表",
+    "paragraphs": [
+     "周一，厨房。周二，跟读。周三，录音。周四，买东西。周五，看图说话。周六，讲本周发生的事。周日，和真人聊十五分钟，或参加一次课。",
+     "练习的规则：出声，站着，不翻词典。卡住了就换个说法：不知道“瓶盖”，说 az a kis dolog az üvegen（瓶子上那个小东西）。能绕过去，才是真的会说。",
+     "今晚睡前就试一分钟：Ma jó nap volt, mert...（今天是美好的一天，因为……）。如果想不出理由，就说 mert magyarul beszéltem（因为我说了匈牙利语）。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "自己练会不会把错误练牢？",
+    "a": "有可能，所以每周请老师或伙伴听一段录音，集中改一两个反复出现的错误。"
+   },
+   {
+    "q": "用人工智能对话练习可以吗？",
+    "a": "可以练造句和反应，语音识别和纠错未必准确，重要的地方向真人核实。"
+   },
+   {
+    "q": "害怕室友听见怎么办？",
+    "a": "边走路边戴着耳机说，看起来像在打电话。河边是最好的教室。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-sports-gym-hobbies",
+  "minutes": 3,
+  "pic": "hungarian-sports-gym-hobbies",
+  "altHero": "清晨沿多瑙河堤岸慢跑的朋友们",
+  "altInline": "河边长椅上的跑鞋和水瓶",
+  "title": "匈牙利语运动和爱好：健身房、游泳、周末约人",
+  "description": "sportol、edz、fut、úszik 怎么用？爱好的三种说法、办健身卡的对话、约人运动和受伤的表达。",
+  "answer": "说爱好用 Szeretek 加原形：Szeretek úszni（我喜欢游泳）。球类用名词变动词：focizik（踢足球）、teniszezik、kosárlabdázik。每周几次：hetente kétszer。约人：Van kedved futni?（想去跑步吗）。",
+  "sections": [
+   {
+    "heading": "动词自己长出来",
+    "paragraphs": [
+     "foci（足球）加 -zik 成 focizik，tenisz、teniszezik，bicikli、biciklizik，sakk、sakkozik（下棋），kirándul（远足）。中文要选“打、踢、下、骑”，匈牙利语直接把球变成动词，省事。",
+     "这些多是 ik 动词：Focizom, teniszezem。"
+    ]
+   },
+   {
+    "heading": "说爱好",
+    "paragraphs": [
+     "Szeretek főzni.（我喜欢做饭）。Szabadidőmben olvasok.（空闲时看书）。A hobbim a fényképezés.（我的爱好是摄影）。Régen zongoráztam.（我以前弹钢琴）。Hetente kétszer edzek.（我每周锻炼两次）。",
+     "问别人：Mit csinálsz szívesen?（你喜欢做什么）。szívesen 是“乐意地”，也是“不客气”的意思。"
+    ]
+   },
+   {
+    "heading": "健身房",
+    "paragraphs": [
+     "Havi bérletet szeretnék.（我想办月卡）。Van diákkedvezmény?（有学生优惠吗）。Hol az öltöző?（更衣室在哪里）。Szabad ez a gép?（这个器械有人用吗）。Hány kör van még?（还有几组）。",
+     "törölköző（毛巾）常常必须带，saját lakat（自己的锁）也问一声。"
+    ]
+   },
+   {
+    "heading": "约人",
+    "paragraphs": [
+     "Van kedved szombaton kirándulni?（周六想去远足吗）。Persze, hova?（当然，去哪）。A Normafához.（去诺尔玛法山）。Tízkor a buszmegállóban.（十点在公交站）。Esőben is?（下雨也去吗）。",
+     "匈牙利人很爱远足，全国有标好颜色的步道，盖章集点的路线能让人上瘾。"
+    ]
+   },
+   {
+    "heading": "看球和受伤",
+    "paragraphs": [
+     "Mennyi az állás?（比分多少）。Hajrá, magyarok!（加油，匈牙利），看比赛时必喊。Megsérültem.（我受伤了）。Fáj a térdem.（膝盖疼）。Pihennem kell.（我得休息）。持续疼痛请看医生。",
+     "练习：写下三个爱好和一个想尝试的，各用一句。再约一位匈牙利同学做其中一件。运动时人说话简单，动作会帮你解释，而且两个人都喘得说不出长句，水平看起来差不多。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "“下棋”很流行吗？",
+    "a": "很流行。布达佩斯的温泉浴场里能看到老人泡在水里下棋，这几乎成了一道风景。"
+   },
+   {
+    "q": "“我不会游泳”怎么说？",
+    "a": "Nem tudok úszni。想学就问 Van úszásoktatás?（有游泳课吗）。"
+   },
+   {
+    "q": "edz 和 sportol 有什么区别？",
+    "a": "sportol 泛指做运动，edz 指训练、健身，口语里去健身房多说 edzeni megyek。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-supermarket-grocery-words",
+  "minutes": 3,
+  "pic": "hungarian-supermarket-grocery-words",
+  "altHero": "布达佩斯超市里摆着罐头和意面的货架",
+  "altInline": "收银传送带上的面包、牛奶、番茄和奶酪",
+  "title": "匈牙利超市词汇：乳制品、面粉、肉和标签怎么看",
+  "description": "tejföl 不是酸奶，liszt 分好几种。按货架整理六十个词，教你读标签、过敏原和促销规则，做中餐也找得到料。",
+  "answer": "先认容易买错的：tej 牛奶、tejföl 酸奶油、joghurt 酸奶、túró 凝乳奶酪、tejszín 奶油。面粉 liszt，酱油 szójaszósz，米 rizs。保质期看 minőségét megőrzi 或 fogyasztható。过敏原在配料表中常加粗。",
+  "sections": [
+   {
+    "heading": "乳制品",
+    "paragraphs": [
+     "tej（牛奶）、tejföl（酸奶油，做菜用）、joghurt、kefir、túró（凝乳奶酪）、sajt（奶酪）、vaj（黄油）、tojás（鸡蛋）。把 tejföl 当酸奶喝，是中国留学生的入学仪式。",
+     "Túró Rudi 是巧克力包裹的凝乳小条，冰箱区，红白圆点包装，吃过就懂匈牙利人为什么离不开它。"
+    ]
+   },
+   {
+    "heading": "面粉和主食",
+    "paragraphs": [
+     "finomliszt 是普通白面粉，rétesliszt 较粗，适合拉面皮，kenyérliszt 高筋，做面条和面包。包饺子一般用 finomliszt，想要筋道可掺一点 kenyérliszt。",
+     "rizs（米）、tészta（面条、也指面团）、kenyér（面包）、kifli（月牙面包）、zsemle（小圆面包）。"
+    ]
+   },
+   {
+    "heading": "肉和蔬菜",
+    "paragraphs": [
+     "csirkemell（鸡胸）、csirkecomb（鸡腿）、darált hús（肉末）、sertés（猪）、marha（牛）、kolbász（香肠）、szalonna（肥培根）。",
+     "kínai kel（大白菜，字面“中国卷心菜”）、hagyma（洋葱）、fokhagyma（大蒜）、gyömbér（姜）、uborka（黄瓜）、paradicsom（番茄，也是“天堂”）、répa（胡萝卜）、gomba（蘑菇）。",
+     "看到 kínai kel 时，可以在心里和它打个招呼。"
+    ]
+   },
+   {
+    "heading": "标签",
+    "paragraphs": [
+     "összetevők（配料）、tartalmaz（含有）、nyomokban tartalmazhat（可能含微量）、földimogyoró（花生）、szója（大豆）、tej（奶）、glutén。严重过敏要逐个读，不确定就不买。",
+     "minőségét megőrzi（最佳食用期）、fogyasztható（可食用至，肉类要严格遵守）。"
+    ]
+   },
+   {
+    "heading": "促销和收银",
+    "paragraphs": [
+     "akció（促销）、1+1 ingyen（买一送一）、kedvezmény（折扣）、csak kártyával（仅限会员卡）。没看见最后一行小字，收银时价格会和你想的不一样。",
+     "Hol találom a szójaszószt?（酱油在哪里）。Elfogyott.（卖完了）。",
+     "练习：去一次超市，只逛一个区，拍十张价签，回家查清楚。第二周换一个区。六周后你就走完了整个超市，也走完了日常词汇里最香的那一部分。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "哪里买中国调料？",
+    "a": "布达佩斯有多家亚洲超市，大型超市也有小专区。其他城市可问学长或网购。"
+   },
+   {
+    "q": "押金瓶是怎么回事？",
+    "a": "匈牙利实行饮料瓶押金退还制度，瓶身有标志，可在回收机退。具体金额和规则看官方说明。"
+   },
+   {
+    "q": "csirkemell 前面写 filé 是什么？",
+    "a": "去骨去皮的鸡胸肉，做中餐最方便。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-market-bakery-butcher-greengrocer-words",
+  "minutes": 3,
+  "pic": "hungarian-market-bakery-butcher-greengrocer-words",
+  "altHero": "铁屋顶下的布达佩斯中央市场内景",
+  "altInline": "面包店橱窗里的月牙面包和小咸饼",
+  "title": "匈牙利市场、面包店和肉铺：说重量、挑东西、闲聊",
+  "description": "十 deka 是多少？在摊位前怎样说半公斤、熟一点的、切片，附和老板混熟的三步法。",
+  "answer": "重量用 kiló、fél kiló（半公斤）、deka（十克）：húsz deka sonka 是二百克火腿。请求说 Kérek 加数量加东西。挑选说 érettebbet（熟一点的）。面包店买几个用 darab：három darab kifli。",
+  "sections": [
+   {
+    "heading": "重量",
+    "paragraphs": [
+     "一公斤 egy kiló，半公斤 fél kiló，四分之一公斤 negyed kiló 或 huszonöt deka。deka 是十克，匈牙利人买火腿和奶酪都说它。中国的一斤是五十 deka，一两是五 deka，这样换算就不会买多。",
+     "数量后面的名词不加复数，加不加 t 看位置：Kérek fél kiló almát."
+    ]
+   },
+   {
+    "heading": "蔬果摊",
+    "paragraphs": [
+     "Szép napot! Ez honnan van?（这是哪里产的）。Magyar?（匈牙利本地的吗）。Édes?（甜吗）。Érettebbet kérek.（我要熟一点的）。Holnapra kell.（明天要吃的）。",
+     "这句“什么时候吃”很管用，老板会按日子替你挑桃子，手法像在挑礼物。"
+    ]
+   },
+   {
+    "heading": "面包店",
+    "paragraphs": [
+     "kenyér（面包）、fél kenyér（半个面包，可以切开卖）、szeletelve（切片）、kifli、pogácsa（小咸饼，奶酪或猪油渣味）、rétes（卷馅饼）、kakaós csiga（可可蜗牛卷）、túrós batyu（凝乳馅面包）。",
+     "Friss?（新鲜的吗）。Ma sütöttük.（今天烤的）。"
+    ]
+   },
+   {
+    "heading": "肉铺",
+    "paragraphs": [
+     "hentes 是肉铺。Darálva, kérem.（请绞碎）。Csont nélkül.（去骨）。Vékonyra szeletelve.（切薄片），涮火锅时你会感谢自己学了这一句，虽然老板可能要确认三遍：Ilyen vékonyra?（这么薄？）",
+     "许多肉铺中午卖热食，香肠、烤肉配芥末和面包，站着吃，很有本地味道。"
+    ]
+   },
+   {
+    "heading": "混熟三步",
+    "paragraphs": [
+     "第一周，问候加购买。第二周，加一句天气。第三周，说你要做什么菜：Kínai ételt főzök.（我做中国菜）。老板一定会问怎么做，还会给你讲他奶奶的做法。",
+     "练习：列一张真正的购物单，五样东西，写好数量和要求，不带手机去市场。买齐算赢。如果老板多送你一个辣椒，说 Köszönöm szépen!，那就算大获全胜。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "市场可以讲价吗？",
+    "a": "食品摊一般不讲。快收摊时可以问 Van valami akció?（有没有优惠）。"
+   },
+   {
+    "q": "市场什么时候开？",
+    "a": "多为早上到下午，周六上午最热闹，周日很多不开。以市场公告为准。"
+   },
+   {
+    "q": "猪油渣味的面包怎么避开？",
+    "a": "问 Van benne tepertő?（里面有猪油渣吗）或 Van benne disznózsír?（有猪油吗）。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-cafes-pubs-ordering-drinks",
+  "minutes": 3,
+  "pic": "hungarian-cafes-pubs-ordering-drinks",
+  "altHero": "布达佩斯老咖啡馆大理石桌上的浓缩咖啡和水",
+  "altInline": "黄昏时废墟酒吧庭院里的混搭家具",
+  "title": "匈牙利咖啡馆和酒吧：presszó、fröccs 怎么点",
+  "description": "一杯咖啡有八种说法，葡萄酒兑苏打水有比例。点单、付账、干杯和不喝酒时怎么说。",
+  "answer": "浓缩 presszó 或 kávé，加长 hosszú kávé，加奶 tejeskávé，卡布奇诺 kapucsínó，低因 koffeinmentes。葡萄酒兑苏打水叫 fröccs。不喝酒说 Nem iszom alkoholt。干杯 Egészségedre!（对一人）、Egészségetekre!（对多人）。",
+  "sections": [
+   {
+    "heading": "咖啡",
+    "paragraphs": [
+     "只说 Egy kávét kérek，得到的多半是一小杯浓缩。想要大杯：hosszú kávé 或 americano。加奶：tejjel。加糖：cukorral，不加糖 cukor nélkül。带走：elvitelre，在这里喝：itt fogyasztom。",
+     "Zabtejjel?（用燕麦奶吗）在年轻人的店里很常见。",
+     "布达佩斯有许多百年老咖啡馆，作家曾在里面写作，一杯咖啡坐一下午，如今价格也很有历史感。"
+    ]
+   },
+   {
+    "heading": "其他饮料",
+    "paragraphs": [
+     "tea（茶）、citromos tea（柠檬茶）、forró csoki（热巧克力）、limonádé（柠檬水，花样很多）、szörp（糖浆饮料）、ásványvíz（矿泉水），buborékos（有气）、mentes（无气）。",
+     "中国人想要一杯热水：Egy pohár forró vizet kérek.。店员会问 Teát?，回答 Nem, csak vizet（不，只要水），然后迎接他困惑又尊重的眼神。"
+    ]
+   },
+   {
+    "heading": "酒",
+    "paragraphs": [
+     "sör（啤酒），korsó 是大杯约半升，pohár 是小杯约三分之一升。bor（葡萄酒）：vörös, fehér, rozé。pálinka 是水果烈酒，度数高，小口喝，或者干脆只闻一闻。",
+     "fröccs 有自己的数学：kisfröccs 是酒和苏打水各一份，nagyfröccs 是两份酒一份水，hosszúlépés 一份酒两份水。"
+    ]
+   },
+   {
+    "heading": "不喝酒",
+    "paragraphs": [
+     "Köszönöm, nem iszom.（谢谢，我不喝）。Vezetek.（我要开车）。Alkoholmentes sört kérek.（请给我无酒精啤酒）。说一次就够，没有必要解释原因。喝了酒不要开车，匈牙利对酒后驾驶要求非常严格。"
+    ]
+   },
+   {
+    "heading": "付账",
+    "paragraphs": [
+     "Fizetnék!（买单）。Külön vagy egyben?（分开还是一起）。Külön, köszönöm.（分开，谢谢）。Én fizetek ma!（今天我请），说完要准备好和对方争两回合。",
+     "练习：每次去咖啡馆点一种新的，用全句，连续十次。第十次，店员会在你开口前问 A szokásosat?（老样子吗）。那时请点头，因为你已经是常客了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "废墟酒吧是什么？",
+    "a": "romkocsma，开在老楼和庭院里的酒吧，家具混搭，气氛随意。人多时看好随身物品。"
+   },
+   {
+    "q": "碰杯有什么规矩？",
+    "a": "看着对方的眼睛说 Egészségedre!。啤酒不碰杯的老传统，今天很多人已不在意。"
+   },
+   {
+    "q": "店里要不要给小费？",
+    "a": "有服务员送到桌边时，常留约一成；柜台自取可以放零钱在罐子里。先看账单是否已含服务费。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-banking-money-words",
+  "minutes": 3,
+  "pic": "hungarian-banking-money-words",
+  "altHero": "在布达佩斯咖啡馆读卡器旁拿着银行卡的手",
+  "altInline": "早晨广场上新文艺复兴风格的银行外墙",
+  "title": "匈牙利语银行：开户、转账、卡丢了怎么办",
+  "description": "számla 又是账户又是发票？开户材料、手续费问题、转账信息和挂失电话要说的话，附防骗句子。",
+  "answer": "银行账户 bankszámla，卡 bankkártya，转账 átutalás，手续费 díj，余额 egyenleg，密码 PIN-kód。开户说 Szeretnék számlát nyitni。先问月费、转账费和取现规则。卡丢了马上挂失：Szeretném letiltani a kártyámat。",
+  "sections": [
+   {
+    "heading": "开户",
+    "paragraphs": [
+     "Milyen iratok kellenek?（需要什么文件）。通常是护照、居留或入学证明、地址。Van diákszámla?（有学生账户吗）。Mennyi a havi díj?（月费多少）。Van angol nyelvű alkalmazás?（有英文应用吗）。",
+     "各银行对外国人的要求不同，带齐原件和复印件，必要时先预约 időpont。"
+    ]
+   },
+   {
+    "heading": "词汇",
+    "paragraphs": [
+     "számla 单独说可能是“账户”，也可能是“发票、账单”，看场合。számlaszám（账号）、IBAN、közlemény（附言，交房租和学费时一定写清姓名）、jóváírás（入账）、terhelés（扣款）、kamat（利息）、hitel（贷款）。",
+     "bank 前面的 ATM 叫 bankautomata。"
+    ]
+   },
+   {
+    "heading": "转账",
+    "paragraphs": [
+     "Szeretnék pénzt utalni.（我想转账）。Belföldre vagy külföldre?（国内还是国外）。Mennyi a díja?（手续费多少）。Mikor érkezik meg?（什么时候到）。",
+     "输入账号后，再逐位核对一次。转错的钱很难追回，这一分钟非常值得。"
+    ]
+   },
+   {
+    "heading": "卡的问题",
+    "paragraphs": [
+     "Elvesztettem a kártyámat.（我的卡丢了）。Elnyelte az automata.（取款机吞了我的卡）。Nem ismerem ezt a terhelést.（这笔扣款我不认识）。",
+     "把银行的挂失电话存在手机里，也抄在纸上，因为手机可能和卡一起丢。"
+    ]
+   },
+   {
+    "heading": "防骗",
+    "paragraphs": [
+     "Az adataimat nem adom meg telefonon.（我不在电话里提供资料）。Visszahívom a bankot.（我会打回给银行）。然后挂断，用官网上的号码打过去。",
+     "没有银行会让你为了“安全”把钱转到另一个账户，也不会让你安装远程控制软件。",
+     "练习：看一张自己的银行月结单，用匈牙利语圈出五个词。再练习报账号，三位一停。最后录一段挂失的话，二十秒内说完姓名、卡种和请求。但愿它永远只是一段练习录音。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "学生一定要开当地账户吗？",
+    "a": "领取奖学金、工资和付房租时通常方便许多。短期交换可以先用国际卡，按实际情况决定。"
+   },
+   {
+    "q": "汇款到匈牙利怎么最省？",
+    "a": "比较银行和有牌照的汇款机构的汇率与手续费，看最终到账金额，不只看手续费。"
+   },
+   {
+    "q": "“刷卡被拒”怎么说？",
+    "a": "Elutasították a kártyámat。再问 Lehet készpénzzel?（可以付现金吗）。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-thermal-baths-spa-pool-words",
+  "minutes": 3,
+  "pic": "hungarian-thermal-baths-spa-pool-words",
+  "altHero": "冬天塞切尼温泉冒着热气的黄色浴场户外池",
+  "altInline": "布达佩斯温泉的新巴洛克柱廊和碧绿池水",
+  "title": "匈牙利温泉用语：买票、更衣、池温和规矩",
+  "description": "gyógyfürdő、szekrény、kabin 怎么选？塞切尼和其他浴场的常用词，附第一次去的步骤与健康提醒。",
+  "answer": "温泉浴场 gyógyfürdő，泳池 medence，门票 belépőjegy，储物柜 szekrény，更衣间 kabin，毛巾 törölköző，拖鞋 papucs。买票说 Egy jegyet kérek szekrénnyel。有心脏病、血压问题或怀孕，先问医生再泡热水。",
+  "sections": [
+   {
+    "heading": "买票",
+    "paragraphs": [
+     "Egy felnőtt jegyet kérek, szekrénnyel.（一张成人票，含储物柜）。kabin 是独立更衣间，贵一点，但能两个人共用。Lehet törölközőt bérelni?（可以租毛巾吗）。Meddig vannak nyitva?（开到几点）。",
+     "很多地方给一个手环 karszalag，用来开柜子，别弄丢。"
+    ]
+   },
+   {
+    "heading": "进去以后",
+    "paragraphs": [
+     "öltöző（更衣室）、zuhany（淋浴）、kötelező（必须）：A zuhanyzás kötelező（必须淋浴）。úszósapka（泳帽）在游泳池常要求，在温泉池一般不用。",
+     "中国澡堂的习惯在这里要收起来：男女多在同一池，穿泳衣。拖鞋很重要，地面滑，冬天从室内跑到户外池的那十米，更重要。"
+    ]
+   },
+   {
+    "heading": "池子",
+    "paragraphs": [
+     "medence（池），fok（度）：harmincnyolc fokos（三十八度的）。szauna（桑拿），gőz（蒸汽），merülőmedence（冷水池），masszázs（按摩）。",
+     "牌子上常写建议停留二十分钟，请当真。喝水，慢慢起身，头晕就出来：Szédülök, segítség!（我头晕，帮帮忙）。"
+    ]
+   },
+   {
+    "heading": "规矩",
+    "paragraphs": [
+     "Futni tilos.（禁止跑动）。Csendet kérünk.（请安静）。Szabad ez a szék?（这把椅子有人用吗）。拍照要避开别人。",
+     "冬天，池面冒着白气，老人们泡在水里下棋，雪落在他们的帽子上。你可以靠近看，但别支招。"
+    ]
+   },
+   {
+    "heading": "泡完之后",
+    "paragraphs": [
+     "Éhes vagyok!（我饿了），这是每个人的结论。出口附近常有 lángos。头发吹干再走，尤其在一月。",
+     "练习：把第一次去温泉写成八句话的清单：买票、换衣服、锁柜子、淋浴、下水、喝水、出来、吃饼。每句用“我”。带上它去，做完一项划掉一项。最后一项请慢慢划，热乎的 lángos 要趁热吃。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "要自带什么？",
+    "a": "泳衣、拖鞋、毛巾、水和防水袋。规定因浴场而异，去之前看官网。"
+   },
+   {
+    "q": "孩子能去吗？",
+    "a": "部分浴场对年龄有限制，热水也不适合幼儿。选择有儿童池的浴场并看官网说明。"
+   },
+   {
+    "q": "哪个时间人少？",
+    "a": "工作日早晨通常最安静，周末和节假日下午最挤。"
+   }
+  ]
  }
 ]

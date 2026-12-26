@@ -664,6 +664,18 @@ export const BUDA_ZH_SLUGS = [
   "hungarian-sentence-connectors-mert-de",
   "hungarian-gy-ty-ny-ly-sounds",
   "hungarian-long-short-vowels",
+  "hungarian-mobile-sim-internet-words",
+  "hungarian-paying-cash-card-receipts",
+  "hungarian-post-office-parcels-addresses",
+  "hungarian-train-travel-words",
+  "hungarian-job-interview-cv-words",
+  "hungarian-speaking-practice-alone",
+  "hungarian-sports-gym-hobbies",
+  "hungarian-supermarket-grocery-words",
+  "hungarian-market-bakery-butcher-greengrocer-words",
+  "hungarian-cafes-pubs-ordering-drinks",
+  "hungarian-banking-money-words",
+  "hungarian-thermal-baths-spa-pool-words",
 ];
 const zhPaths = (site, slugs) => (slugs.length ? [`/zh/${site}/articles`, ...slugs.map((s) => `/zh/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
