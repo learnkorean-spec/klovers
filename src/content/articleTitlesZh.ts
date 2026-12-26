@@ -16,4 +16,4 @@ export const VOCA_ZH_TEASER = [
     "description": "从 I very like 到 although 加 but，逐个说明中式英语的来源、正确说法和记忆方法，看完马上能检查自己的句子。"
   }
 ];
-export const VOCA_ZH_COUNT = 44;
+export const VOCA_ZH_COUNT = 70;
