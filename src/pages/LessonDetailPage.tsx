@@ -58,11 +58,11 @@ const LessonDetailPage = () => {
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
   const lessonText = useLessonTitle();
-  const note = useLessonNotes();
   const isAr = language === "ar";
   const isId = language === "id";
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  const note = useLessonNotes(lesson?.id);
   const lessonTitle = lesson ? lessonText(lesson.title_en, lesson.title_ar) : `Lesson ${lessonNum}`;
   useSEO({
     title: `${lessonTitle} | Korean Textbook`,
