@@ -74,7 +74,7 @@ const ProgressReportPage = () => {
 
   const handlePrint = () => window.print();
 
-  const dateLocale = isAr ? "ar-EG" : isId ? "id-ID" : "en-US";
+  const dateLocale = { ar: "ar-EG", id: "id-ID", de: "de-DE", zh: "zh-CN" }[language as string] ?? "en-US";
   const month = new Date().toLocaleDateString(dateLocale, { month: "long", year: "numeric" });
   const joinedDate = data ? new Date(data.joinedAt).toLocaleDateString(dateLocale, { month: "long", year: "numeric" }) : "";
 

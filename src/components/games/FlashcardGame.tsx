@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const FlashcardGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { vocab, loading: gameDataLoading } = useGameData();
   const vocabRef = useRef(vocab);
@@ -96,7 +98,7 @@ const FlashcardGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
             ) : (
               <>
                 <p className="text-xs text-muted-foreground uppercase tracking-wide">{tr("Meaning", "المعنى")}</p>
-                <p className="text-3xl font-bold text-foreground">{card.meaning}</p>
+                <p className="text-3xl font-bold text-foreground">{tg(card.meaning)}</p>
                 <p className="text-muted-foreground text-sm">{card.romanization}</p>
                 <p className="text-xs text-muted-foreground mt-2">{tr("Did you know this?", "هل كنت تعرف هذه الكلمة؟")}</p>
               </>

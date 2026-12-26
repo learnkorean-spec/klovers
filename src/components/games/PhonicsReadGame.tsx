@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
@@ -40,6 +41,7 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -115,7 +117,7 @@ const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{tr("Choose the Korean spelling for:", "اختيار الكتابة الكورية الصحيحة لـ:")}</p>
           <p className="text-3xl font-bold text-foreground tracking-wide">{q.romanization}</p>
-          <p className="text-muted-foreground text-sm italic">{q.meaning}</p>
+          <p className="text-muted-foreground text-sm italic">{tg(q.meaning)}</p>
           <div className="grid grid-cols-2 gap-3">
             {q.options.map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -123,11 +125,11 @@ const PhonicsReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? <CorrectText /> : <AnswerText answer={`${q.answer}`} />}
+            {feedback === "correct" ? <CorrectText /> : <AnswerText answer={tg(q.answer)} />}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{tr("Next", "التالي")} <ArrowRight className="h-4 w-4" /></Button>}

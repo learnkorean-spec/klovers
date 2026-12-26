@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ const LEVELS: GrammarLevel[] = [
         english: "I go to school and study.",
         pattern: "-고",
         patternMeaning: "and / and then",
-        options: ["학교에 가고 공부해요.", "학교에 가서 공부해요.", "학교에 가면 공부해요.", "학교에 가도 공부해요."],
+        options: ["학교에 가고 공부해요.", "학교에 가지만 공부해요.", "학교에 가면 공부해요.", "학교에 가도 공부해요."],
         correct: "학교에 가고 공부해요.",
         explanation: "-고 simply connects two actions sequentially. 가다 + -고 = 가고.",
       },
@@ -195,6 +196,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const [currentLevel, setCurrentLevel] = useState(0);
   const [qIndex, setQIndex] = useState(0);
@@ -274,9 +276,9 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       <div className="flex flex-col items-center gap-6 py-10 text-center px-4 max-w-md mx-auto">
         <div className="text-6xl">{level.emoji}</div>
         <h2 className="text-2xl font-bold">{tr("Level", "المستوى")} {level.level} {tr("Complete!", "اكتمل!")}</h2>
-        <p className="text-muted-foreground text-sm">{level.title}: {level.description}</p>
+        <p className="text-muted-foreground text-sm">{tg(level.title)}: {tg(level.description)}</p>
         {currentLevel + 1 < LEVELS.length && (
-          <Card className="p-4 w-full text-left bg-primary/5 border-primary/20">
+          <Card className="p-4 w-full text-start bg-primary/5 border-primary/20">
             <p className="text-xs text-muted-foreground mb-1">{tr("Next up:", "التالي:")}</p>
             <p className="font-bold text-foreground">{LEVELS[currentLevel + 1].emoji} {tr("Level", "المستوى")} {LEVELS[currentLevel + 1].level}: {LEVELS[currentLevel + 1].title}</p>
             <p className="text-sm text-muted-foreground">{LEVELS[currentLevel + 1].description}</p>
@@ -301,7 +303,7 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       </div>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{level.emoji} {level.title}</span>
+        <span>{level.emoji} {tg(level.title)}</span>
         <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
@@ -312,21 +314,21 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       <Card className="p-3 bg-primary/5 border-primary/20">
         <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="outline" className="font-semibold">{q.pattern}</Badge>
-          <span className="text-sm text-muted-foreground">{q.patternMeaning}</span>
+          <span className="text-sm text-muted-foreground">{tg(q.patternMeaning)}</span>
         </div>
-        <p className="text-xs text-muted-foreground mt-1">{level.description}</p>
+        <p className="text-xs text-muted-foreground mt-1">{tg(level.description)}</p>
       </Card>
 
       {/* Question */}
       <Card className="p-5">
         <p className="text-xs text-muted-foreground mb-2">{tr("Translate using the pattern above:", "ترجم باستخدام القاعدة أعلاه:")}</p>
-        <p className="text-xl font-bold text-foreground">{q.english}</p>
+        <p className="text-xl font-bold text-foreground">{tg(q.english)}</p>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -342,9 +344,9 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
               key={opt}
               onClick={() => handleSelect(opt)}
               disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}

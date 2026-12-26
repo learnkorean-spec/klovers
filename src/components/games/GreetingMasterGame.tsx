@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useState, useEffect, useRef } from "react";
 import { CorrectText } from "@/components/games/GameFeedbackText";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const GreetingMasterGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const { t } = useLanguage();
   const totalRounds = 10;
   const [questions] = useState(() => shuffleArray(GREETINGS).slice(0, totalRounds));
@@ -70,7 +72,7 @@ const GreetingMasterGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.greetingsPrompt")}</p>
-          <p className="text-xl font-bold text-foreground">"{q.situation}"</p>
+          <p className="text-xl font-bold text-foreground">"{tg(q.situation)}"</p>
           <div className="grid gap-3">
             {shuffleArray(q.options).map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -78,11 +80,11 @@ const GreetingMasterGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? <CorrectText korean="잘했어요!" /> : t("games.wrongPrefix").replace("{answer}", q.answer)}
+            {feedback === "correct" ? <CorrectText korean="잘했어요!" /> : t("games.wrongPrefix").replace("{answer}", tg(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

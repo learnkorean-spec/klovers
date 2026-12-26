@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -40,6 +41,7 @@ function buildQuestions(exercises: GameExerciseItem[]): Question[] {
 }
 
 const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { language } = useLanguage();
   const { exercises, loading: gameDataLoading } = useGameData();
@@ -114,21 +116,21 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         </div>
         <Card className="p-6 space-y-4">
           <p className="text-sm text-muted-foreground flex items-center gap-1"><BookOpen className="h-4 w-4" /> {tr("Read and choose the correct meaning:", "اقرأ واختر المعنى الصحيح:")}</p>
-          <p className="text-2xl font-bold text-foreground text-center">{q.question}</p>
+          <p className="text-2xl font-bold text-foreground text-center"><bdi>{q.question}</bdi></p>
           <div className="grid gap-3">
             {shuffleArray(q.options).map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
-                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-3 rounded-lg font-medium border-2 transition-all text-left text-sm ${
+                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-3 rounded-lg font-medium border-2 transition-all text-start text-sm ${
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{opt}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && (
             <div className={`p-3 rounded-lg text-sm ${feedback === "correct" ? "bg-klovers-yellow/20 text-foreground" : "bg-destructive/10 text-destructive"}`}>
-              {feedback === "correct" ? <CorrectText /> : <AnswerText answer={`${q.answer}`} />}
-              {q.explanation && <p className="text-muted-foreground text-xs mt-1">{q.explanation}</p>}
+              {feedback === "correct" ? <CorrectText /> : <AnswerText answer={tg(q.answer)} />}
+              {q.explanation && <p className="text-muted-foreground text-xs mt-1">{tg(q.explanation)}</p>}
             </div>
           )}
         </Card>

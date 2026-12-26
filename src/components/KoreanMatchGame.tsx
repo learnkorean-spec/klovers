@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ function buildPairs(vocab: GameVocabItem[]): Pair[] {
 }
 
 const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const { t, language } = useLanguage();
   const { vocab, loading: gameDataLoading } = useGameData();
 
@@ -217,7 +219,7 @@ const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
                       card.isMatched ? "text-foreground/60" : "text-foreground"
                     } ${card.text.length <= 3 ? "text-lg sm:text-xl" : "text-sm sm:text-base"}`}
                   >
-                    {card.text}
+                    {tg(card.text)}
                   </span>
                 ) : (
                   <span className="text-2xl font-bold text-primary" lang="ko">한</span>

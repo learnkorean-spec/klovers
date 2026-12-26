@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -104,6 +105,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 6;
   const [scenes] = useState(() => shuffleArray(SCENES).slice(0, totalRounds));
@@ -188,8 +190,8 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
       </div>
 
       <div className="text-center">
-        <Badge variant="secondary" className="mb-1">{scene.title}</Badge>
-        <p className="text-xs text-muted-foreground italic">{scene.context}</p>
+        <Badge variant="secondary" className="mb-1">{tg(scene.title)}</Badge>
+        <p className="text-xs text-muted-foreground italic">{tg(scene.context)}</p>
       </div>
 
       <p className="text-sm text-center text-muted-foreground">{tr("Arrange the dialogue lines in the correct order:", "رتّب جمل الحوار بالترتيب الصحيح:")}</p>
@@ -211,8 +213,8 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
                   {line.speaker}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{line.korean}</p>
-                  {submitted && <p className="text-xs text-muted-foreground">{line.english}</p>}
+                  <p className="text-sm font-medium text-foreground"><bdi>{line.korean}</bdi></p>
+                  {submitted && <p className="text-xs text-muted-foreground">{tg(line.english)}</p>}
                 </div>
                 {!submitted && (
                   <div className="flex flex-col gap-0.5 flex-shrink-0">
@@ -235,7 +237,7 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
         <Card className="p-3 border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-sm">
           <p className="font-semibold mb-1">{tr("Correct order:", "الترتيب الصحيح:")}</p>
           {scene.lines.map((l, i) => (
-            <p key={i} className="text-xs text-muted-foreground">{i + 1}. ({l.speaker}) {l.korean}</p>
+            <p key={i} className="text-xs text-muted-foreground">{i + 1}. ({l.speaker}) <bdi>{l.korean}</bdi></p>
           ))}
         </Card>
       )}

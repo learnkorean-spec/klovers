@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -68,7 +69,7 @@ const SITUATIONS: Situation[] = [
     goal: "Thank your teacher sincerely in an appropriate way.",
     options: ["고마워요 선생님!", "선생님 덕분에 많이 늘었어요, 감사합니다.", "감사해요!", "도움 됐어요."],
     correct: "선생님 덕분에 많이 늘었어요, 감사합니다.",
-    explanation: "덕분에 = 'thanks to'. 덕분에 much늘었어요 = 'I improved a lot thanks to you.' Adding this personal acknowledgment makes the thank-you more sincere.",
+    explanation: "덕분에 = 'thanks to'. 덕분에 많이 늘었어요 = 'I improved a lot thanks to you.' Adding this personal acknowledgment makes the thank-you more sincere.",
   },
   {
     emoji: "🏠",
@@ -86,7 +87,7 @@ const SITUATIONS: Situation[] = [
     goal: "Say the appropriate response in Korean.",
     options: ["왜 재채기해요?", "건강하세요!", "감기 걸렸어요?", "에취!"],
     correct: "건강하세요!",
-    explanation: "건강하세요! = 'Be healthy!': the Korean equivalent of 'Bless you!' after a sneeze. Literally wishing them good health.",
+    explanation: "건강하세요! = 'Be healthy!': a kind wish. Korean has no fixed 'Bless you!', and people often say nothing after a sneeze.",
   },
   {
     emoji: "🍺",
@@ -118,6 +119,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 8;
   const [situations] = useState(() => shuffleArray(SITUATIONS).slice(0, totalRounds));
@@ -181,18 +183,18 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
           <span className="text-3xl">{s.emoji}</span>
-          <Badge variant="secondary" className="gap-1"><MapPin className="h-3 w-3" />{s.setting}</Badge>
+          <Badge variant="secondary" className="gap-1"><MapPin className="h-3 w-3" />{tg(s.setting)}</Badge>
         </div>
-        <p className="text-sm font-medium text-foreground leading-relaxed">{s.context}</p>
+        <p className="text-sm font-medium text-foreground leading-relaxed">{tg(s.context)}</p>
         <div className="bg-primary/5 rounded-xl px-3 py-2">
-          <p className="text-xs text-primary font-medium">{tr("Your goal:", "هدفك:")} {s.goal}</p>
+          <p className="text-xs text-primary font-medium">{tr("Your goal:", "هدفك:")} {tg(s.goal)}</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === s.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === s.correct ? tr("✅ Perfect!", "✅ ممتاز!") : `❌ ${tr("Best answer:", "أفضل إجابة:")} ${s.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{s.explanation}</p>
+          <p className="text-xs text-muted-foreground">{tg(s.explanation)}</p>
         </Card>
       )}
 
@@ -205,8 +207,8 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
           }
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {opt}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}

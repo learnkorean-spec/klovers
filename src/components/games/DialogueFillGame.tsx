@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -149,6 +150,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 8;
   const [scenes] = useState(() => shuffleArray(SCENES).slice(0, totalRounds));
@@ -217,8 +219,8 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
 
       {/* Scene header */}
       <div className="text-center">
-        <Badge variant="secondary" className="gap-1 text-xs mb-1">{scene.title}</Badge>
-        <p className="text-xs text-muted-foreground italic">{scene.context}</p>
+        <Badge variant="secondary" className="gap-1 text-xs mb-1">{tg(scene.title)}</Badge>
+        <p className="text-xs text-muted-foreground italic">{tg(scene.context)}</p>
       </div>
 
       {/* Dialogue */}
@@ -242,8 +244,8 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
                   </div>
                 ) : (
                   <div className={`inline-block rounded-xl px-4 py-2 ${isA ? "bg-blue-50 dark:bg-blue-900/20" : "bg-green-50 dark:bg-green-900/20"}`}>
-                    <p className="text-sm font-medium text-foreground">{line.text}</p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{line.english}</p>
+                    <p className="text-sm font-medium text-foreground"><bdi>{line.text}</bdi></p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{tg(line.english)}</p>
                   </div>
                 )}
               </div>
@@ -256,7 +258,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === scene.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === scene.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("The answer was:", "الإجابة:")} ${scene.correct}`}</p>
-          <p className="text-muted-foreground text-xs">{scene.explanation}</p>
+          <p className="text-muted-foreground text-xs">{tg(scene.explanation)}</p>
         </Card>
       )}
 
@@ -274,9 +276,9 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
               key={opt}
               onClick={() => handleSelect(opt)}
               disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm transition-all duration-150 font-medium ${selected ? extra || "border-border text-muted-foreground opacity-60" : "border-border hover:border-primary hover:bg-primary/5"}`}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm transition-all duration-150 font-medium ${selected ? extra || "border-border text-muted-foreground opacity-60" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}

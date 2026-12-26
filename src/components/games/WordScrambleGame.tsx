@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { t } = useLanguage();
   const { vocab, loading: gameDataLoading } = useGameData();
@@ -115,7 +117,7 @@ const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.scramblePrompt")}</p>
           <p className="text-5xl font-bold text-foreground tracking-widest">{q.scrambled}</p>
-          <p className="text-muted-foreground">{t("games.scrambleHint").replace("{hint}", q.english)}</p>
+          <p className="text-muted-foreground">{t("games.scrambleHint").replace("{hint}", tg(q.english))}</p>
           <div className="flex gap-2 justify-center">
             <input
               type="text"
@@ -129,7 +131,7 @@ const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number,
             {!feedback && <Button onClick={handleSubmit}>{t("games.scrambleCheck")}</Button>}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", q.answer)}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", tg(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

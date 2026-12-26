@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ const QUESTIONS: Question[] = [
     targetLevel: "casual",
     targetLabel: "Casual (반말)",
     english: "Where are you going now?",
-    options: ["지금 어디 가?", "지금 어디 가니?", "지금 어디 가요?", "지금 어디 갈래?"],
+    options: ["지금 어디 가?", "지금 어디 갑니까?", "지금 어디 가요?", "지금 어디 갈래?"],
     correct: "지금 어디 가?",
     explanation: "해요체 (-세요 / -요) → 반말: remove -요 and change -세요 to the base stem. 가세요 → 가.",
   },
@@ -55,7 +56,7 @@ const QUESTIONS: Question[] = [
     targetLevel: "polite",
     targetLabel: "Polite (해요체)",
     english: "Thank you.",
-    options: ["감사해요.", "고마워.", "감사하세요.", "고마워요."],
+    options: ["감사해요.", "고마워.", "감사하세요.", "감사합니까?"],
     correct: "감사해요.",
     explanation: "감사합니다 (합쇼체) → 감사해요 (해요체). Both use the same stem 감사하다.",
   },
@@ -75,7 +76,7 @@ const QUESTIONS: Question[] = [
     targetLevel: "casual",
     targetLabel: "Casual (반말)",
     english: "Did you eat?",
-    options: ["밥 먹었어?", "밥 먹었니?", "밥 먹었습니까?", "밥 드셨어?"],
+    options: ["밥 먹었어?", "밥 먹겠어요?", "밥 먹었습니까?", "밥 드셨어?"],
     correct: "밥 먹었어?",
     explanation: "Remove -요 from past polite ending: 먹었어요 → 먹었어. This is the simplest 반말 conversion.",
   },
@@ -85,7 +86,7 @@ const QUESTIONS: Question[] = [
     targetLevel: "polite",
     targetLabel: "Polite (해요체)",
     english: "Where are you from?",
-    options: ["어디서 오셨어요?", "어디서 왔어요?", "어디 왔어?", "어디서 오셨습니까?"],
+    options: ["어디서 오셨어요?", "어디서 왔습니까?", "어디 왔어?", "어디서 오셨습니까?"],
     correct: "어디서 오셨어요?",
     explanation: "합쇼체 (-셨습니까) → 해요체 (-셨어요). The honorific stem 오시다 is kept in polite speech.",
   },
@@ -117,7 +118,7 @@ const QUESTIONS: Question[] = [
     english: "I'm busy now.",
     options: ["지금 바쁩니다.", "지금 바빠요.", "지금 바쁘세요.", "지금 바빠요?"],
     correct: "지금 바쁩니다.",
-    explanation: "Casual → Formal: 바빠 (반말) → 바쁩니다 (합쇼체). Note the ㅂ irregular: 바쁘다 + -ㅂ니다 → 바쁩니다.",
+    explanation: "Casual → Formal: 바빠 (반말) → 바쁩니다 (합쇼체). The stem 바쁘 ends in a vowel, so add -ㅂ니다: 바쁘 + ㅂ니다 = 바쁩니다.",
   },
 ];
 
@@ -142,6 +143,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
@@ -207,21 +209,21 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
       {/* Task */}
       <Card className="p-5 space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
-          <Badge className={LEVEL_COLORS[q.sourceLevel]}>{LEVEL_LABEL[q.sourceLevel]}</Badge>
+          <Badge className={LEVEL_COLORS[q.sourceLevel]}>{tg(LEVEL_LABEL[q.sourceLevel])}</Badge>
           <ChevronUp className="h-3 w-3 text-muted-foreground rotate-90" />
-          <Badge className={LEVEL_COLORS[q.targetLevel]}>{q.targetLabel}</Badge>
+          <Badge className={LEVEL_COLORS[q.targetLevel]}>{tg(q.targetLabel)}</Badge>
         </div>
         <div className="space-y-1">
-          <p className="text-xs text-muted-foreground">{tr("Convert this sentence to", "حوّل هذه الجملة إلى")} {q.targetLabel}:</p>
-          <p className="text-xl font-bold text-foreground">{q.source}</p>
-          <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+          <p className="text-xs text-muted-foreground">{tr("Convert this sentence to", "حوّل هذه الجملة إلى")} {tg(q.targetLabel)}:</p>
+          <p className="text-xl font-bold text-foreground"><bdi>{q.source}</bdi></p>
+          <p className="text-sm text-muted-foreground italic">"{tg(q.english)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -237,9 +239,9 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
               key={opt}
               onClick={() => handleSelect(opt)}
               disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {opt}
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}

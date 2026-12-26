@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
@@ -36,6 +37,7 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -110,7 +112,7 @@ const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{tr("Type the romanization (pronunciation) of:", "كتابة النطق بالحروف اللاتينية لـ:")}</p>
           <Korean className="text-5xl font-bold text-foreground block">{q.korean}</Korean>
-          <p className="text-muted-foreground text-sm">{q.meaning}</p>
+          <p className="text-muted-foreground text-sm">{tg(q.meaning)}</p>
           <div className="flex gap-2 justify-center">
             <input
               type="text"

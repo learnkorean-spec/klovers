@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,7 @@ const QUESTIONS: NegationQuestion[] = [
     english: "I swim.",
     negationType: "못",
     typeLabel: "Inability: 못",
-    options: ["저는 수영을 못 해요.", "저는 수영을 안 해요.", "저는 수영을 하지 못해요.", "저는 수영을 못 합니다."],
+    options: ["저는 수영을 못 해요.", "저는 수영을 안 해요.", "저는 수영을 하지 못해요.", "저는 수영이 못 해요."],
     correct: "저는 수영을 못 해요.",
     explanation: "못 negates due to inability or external circumstances. 못 + 해요 = can't swim (don't have the ability).",
   },
@@ -41,7 +42,7 @@ const QUESTIONS: NegationQuestion[] = [
     english: "The weather is nice.",
     negationType: "지 않다",
     typeLabel: "Formal negation: -지 않다",
-    options: ["날씨가 좋지 않아요.", "날씨가 안 좋아요.", "날씨가 못 좋아요.", "날씨가 좋지 않습니다."],
+    options: ["날씨가 좋지 않아요.", "날씨가 안 좋아요.", "날씨가 못 좋아요.", "날씨가 좋지 못해요."],
     correct: "날씨가 좋지 않아요.",
     explanation: "-지 않다 attaches to the verb/adjective stem: 좋다 → 좋지 않다. More formal and common in writing.",
   },
@@ -77,7 +78,7 @@ const QUESTIONS: NegationQuestion[] = [
     english: "I exercise.",
     negationType: "지 않다",
     typeLabel: "Formal negation: -지 않다",
-    options: ["저는 운동을 하지 않아요.", "저는 운동을 안 해요.", "저는 운동을 못 해요.", "저는 운동하지 않습니다."],
+    options: ["저는 운동을 하지 않아요.", "저는 운동을 안 해요.", "저는 운동을 못 해요.", "저는 운동을 하지 못해요."],
     correct: "저는 운동을 하지 않아요.",
     explanation: "하다 → 하지 않다. In formal/written Korean, -지 않다 is preferred over 안 + verb.",
   },
@@ -93,11 +94,11 @@ const QUESTIONS: NegationQuestion[] = [
   {
     positive: "이 문제를 알아요.",
     english: "I know this problem.",
-    negationType: "지 않다",
-    typeLabel: "Formal negation: -지 않다",
+    negationType: "지 못하다",
+    typeLabel: "Formal inability: -지 못하다",
     options: ["이 문제를 알지 않아요.", "이 문제를 모르지 않아요.", "이 문제를 안 알아요.", "이 문제를 알지 못해요."],
-    correct: "이 문제를 알지 않아요.",
-    explanation: "알다 → 알지 않다. Note: 모르다 (not know) is the natural antonym, but 알지 않다 is grammatically also correct.",
+    correct: "이 문제를 알지 못해요.",
+    explanation: "알다 pairs with -지 못하다: 알지 못하다. 알지 않아요 and 안 알아요 are not used. In everyday speech people simply say 몰라요 (I don't know).",
   },
   {
     positive: "집에 있어요.",
@@ -127,6 +128,7 @@ const TYPE_COLORS: Record<NegationType, string> = {
 };
 
 const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
@@ -188,18 +190,18 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
       </div>
 
       <Card className="p-5 space-y-3">
-        <Badge className={TYPE_COLORS[q.negationType]}>{q.typeLabel}</Badge>
+        <Badge className={TYPE_COLORS[q.negationType]}>{tg(q.typeLabel)}</Badge>
         <p className="text-xs text-muted-foreground">{tr("Negate this sentence using", "انفِ هذه الجملة باستخدام")} <span className="font-bold">{q.negationType}</span>:</p>
         <div>
-          <p className="text-xl font-bold text-foreground">{q.positive}</p>
-          <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+          <p className="text-xl font-bold text-foreground"><bdi>{q.positive}</bdi></p>
+          <p className="text-sm text-muted-foreground italic">"{tg(q.english)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -212,8 +214,8 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
           }
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {opt}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}

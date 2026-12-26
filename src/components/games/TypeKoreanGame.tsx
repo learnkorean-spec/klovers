@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
@@ -34,6 +35,7 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const TypeKoreanGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const { t } = useLanguage();
   const { vocab, loading: gameDataLoading } = useGameData();
@@ -108,7 +110,7 @@ const TypeKoreanGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><PenLine className="h-4 w-4" /> {tr("Type the Korean word:", "كتابة الكلمة الكورية:")}</p>
-          <p className="text-4xl font-bold text-foreground">{q.meaning}</p>
+          <p className="text-4xl font-bold text-foreground">{tg(q.meaning)}</p>
           <button onClick={() => setShowHint(h => !h)} className="text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             {showHint ? `💡 ${q.romanization}` : tr("Show romanization hint", "اعرض تلميح النطق")}
           </button>

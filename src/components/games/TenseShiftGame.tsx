@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,7 @@ const QUESTIONS: TenseQuestion[] = [
     sourceTense: "present",
     targetTense: "past",
     english: "I eat rice.",
-    options: ["저는 밥을 먹었어요.", "저는 밥을 먹을 거예요.", "저는 밥을 먹었습니다.", "저는 밥을 먹겠어요."],
+    options: ["저는 밥을 먹었어요.", "저는 밥을 먹을 거예요.", "저는 밥을 먹고 있어요.", "저는 밥을 먹겠어요."],
     correct: "저는 밥을 먹었어요.",
     explanation: "먹어요 (present) → 먹었어요 (past). Past tense: verb stem + -았/었어요. 먹다 → 먹 + 었어요 = 먹었어요.",
   },
@@ -50,7 +51,7 @@ const QUESTIONS: TenseQuestion[] = [
     sourceTense: "present",
     targetTense: "past",
     english: "It is raining.",
-    options: ["비가 왔어요.", "비가 올 거예요.", "비가 왔습니다.", "비가 올게요."],
+    options: ["비가 왔어요.", "비가 올 거예요.", "비가 오고 있어요.", "비가 올게요."],
     correct: "비가 왔어요.",
     explanation: "오다 (come/rain) → 왔어요 (past). 오 + 았어요 → 왔어요 (vowel contraction: 오 + 아 = 와).",
   },
@@ -131,6 +132,7 @@ const TENSE_LABELS: Record<Tense, string> = {
 };
 
 const TenseShiftGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
@@ -193,21 +195,21 @@ const TenseShiftGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <Badge className={TENSE_COLORS[q.sourceTense]}>{TENSE_LABELS[q.sourceTense]}</Badge>
+          <Badge className={TENSE_COLORS[q.sourceTense]}>{tg(TENSE_LABELS[q.sourceTense])}</Badge>
           <span className="text-muted-foreground text-sm">→</span>
-          <Badge className={TENSE_COLORS[q.targetTense]}>{TENSE_LABELS[q.targetTense]}</Badge>
+          <Badge className={TENSE_COLORS[q.targetTense]}>{tg(TENSE_LABELS[q.targetTense])}</Badge>
         </div>
-        <p className="text-xs text-muted-foreground">{tr("Convert to", "حوّل إلى")} {TENSE_LABELS[q.targetTense]}:</p>
+        <p className="text-xs text-muted-foreground">{tr("Convert to", "حوّل إلى")} {tg(TENSE_LABELS[q.targetTense])}:</p>
         <div>
-          <p className="text-xl font-bold text-foreground">{q.source}</p>
-          <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
+          <p className="text-xl font-bold text-foreground"><bdi>{q.source}</bdi></p>
+          <p className="text-sm text-muted-foreground italic">"{tg(q.english)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{q.explanation}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -220,8 +222,8 @@ const TenseShiftGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
           }
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {opt}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}
