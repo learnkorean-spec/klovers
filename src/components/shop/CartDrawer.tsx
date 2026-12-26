@@ -1,3 +1,4 @@
+import CardClosedNotice from "@/components/CardClosedNotice";
 import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -26,6 +27,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [cardClosed, setCardClosed] = useState(false);
   // Free bag: the download links that came back instead of a payment page.
   const [downloads, setDownloads] = useState<{ bookId: string; url: string; name: string; signedIn: boolean }[] | null>(null);
 
@@ -87,7 +89,9 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
     }
     setBusy(false);
     const { reason } = res as Extract<typeof res, { ok: false }>;
-    if (reason === "sign_in") {
+    if (reason === "card_closed") {
+      setCardClosed(true);
+    } else if (reason === "sign_in") {
       navigate(`/login?redirect=${encodeURIComponent("/shop")}`);
     } else if (reason === "owned") {
       setNotice(tr(
@@ -244,6 +248,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
                   </span>
                 </div>
               )}
+              {cardClosed && <CardClosedNotice />}
               {notice && <p role="alert" className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground">{notice}</p>}
               {!isFreeBag && isEgp && (
                 <EgyptPay

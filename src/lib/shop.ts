@@ -108,7 +108,7 @@ export function useShopProducts() {
 export type CheckoutResult =
   | { ok: true; url: string }
   | { ok: true; free: true; downloads: { bookId: string; url: string }[]; signedIn: boolean }
-  | { ok: false; reason: "sign_in" | "owned" | "unavailable" };
+  | { ok: false; reason: "sign_in" | "owned" | "card_closed" | "unavailable" };
 
 /** `currency` is the one the bag showed, so Stripe charges exactly that. */
 export async function startCheckout(lines: CartLine[], currency: ShopCurrency = shopCurrency()): Promise<CheckoutResult> {
@@ -129,7 +129,7 @@ export async function startCheckout(lines: CartLine[], currency: ShopCurrency = 
   if (!reason && error && "context" in error) {
     try { reason = (await (error.context as Response).json())?.error; } catch { /* keep undefined */ }
   }
-  if (reason === "sign_in" || reason === "owned") return { ok: false, reason };
+  if (reason === "sign_in" || reason === "owned" || reason === "card_closed") return { ok: false, reason };
   return { ok: false, reason: "unavailable" };
 }
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { tierPrices } from "@/lib/stripePrices";
 
@@ -25,9 +25,20 @@ describe("dollar card checkout", () => {
     const known = [...hook.matchAll(/"price_[^"]+": \{ tier: "\w+", classType: "\w+", duration: \d, amount: (\d+)/g)].map((m) => Number(m[1]));
     expect(known).toEqual(shown);
   });
-  it("opens no payment page while payments cannot be recorded", () => {
-    const guard = edge.indexOf('if (!Deno.env.get("STRIPE_WEBHOOK_SECRET"))');
-    expect(guard).toBeGreaterThan(0);
-    expect(guard).toBeLessThan(edge.indexOf("checkout.sessions.create"));
+  it.each(["create-checkout", "shop-checkout", "hu-group-checkout", "create-interview-checkout"])(
+    "%s opens no payment page while payments cannot be recorded",
+    (fn) => {
+      const src = read(`supabase/functions/${fn}/index.ts`);
+      const guard = src.indexOf("if (!cardPaymentsOpen())");
+      expect(guard).toBeGreaterThan(0);
+      expect(guard).toBeLessThan(src.indexOf("checkout.sessions.create"));
+    },
+  );
+  it("no other function opens a Stripe payment page", () => {
+    const fns = readdirSync(resolve(process.cwd(), "supabase/functions"), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(resolve(process.cwd(), "supabase/functions", d.name, "index.ts")))
+      .filter((d) => read(`supabase/functions/${d.name}/index.ts`).includes("checkout.sessions.create"))
+      .map((d) => d.name).sort();
+    expect(fns).toEqual(["create-checkout", "create-interview-checkout", "hu-group-checkout", "shop-checkout"]);
   });
 });

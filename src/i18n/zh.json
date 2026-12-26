@@ -5417,5 +5417,9 @@
  "Government & Public Sector": "政府与公共部门",
  "Energy & Utilities": "能源与公用事业",
  "Hindi": "印地语",
- "Malay": "马来语"
+ "Malay": "马来语",
+ "Card payment is paused for a short time": "银行卡支付暂时停用",
+ "Nothing was charged. Message us on WhatsApp and we will arrange the payment with you.": "没有产生任何扣款。请通过 WhatsApp 联系我们，我们会帮你安排付款。",
+ "Message us on WhatsApp": "通过 WhatsApp 联系我们",
+ "Hi, I want to pay but card payment is paused on the website.": "你好，我想付款，但网站上的银行卡支付暂时停用。"
 }

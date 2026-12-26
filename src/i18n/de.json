@@ -5417,5 +5417,9 @@
  "Government & Public Sector": "Behörden und öffentlicher Dienst",
  "Energy & Utilities": "Energie und Versorgung",
  "Hindi": "Hindi",
- "Malay": "Malaiisch"
+ "Malay": "Malaiisch",
+ "Card payment is paused for a short time": "Kartenzahlung ist kurz pausiert",
+ "Nothing was charged. Message us on WhatsApp and we will arrange the payment with you.": "Es wurde nichts abgebucht. Schreib uns auf WhatsApp, und wir klären die Zahlung mit dir.",
+ "Message us on WhatsApp": "Schreib uns auf WhatsApp",
+ "Hi, I want to pay but card payment is paused on the website.": "Hallo, ich möchte bezahlen, aber die Kartenzahlung ist auf der Website gerade pausiert."
 }

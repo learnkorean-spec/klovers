@@ -1,5 +1,6 @@
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { CARD_CLOSED, cardPaymentsOpen } from "../_shared/cardPayments.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -39,6 +40,13 @@ Deno.serve(async (req) => {
 
     if (sessErr || !session) throw new Error("Session not found");
     if (session.payment_status === "paid") throw new Error("Already paid");
+
+    if (!cardPaymentsOpen()) {
+      return new Response(JSON.stringify({ error: CARD_CLOSED }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",

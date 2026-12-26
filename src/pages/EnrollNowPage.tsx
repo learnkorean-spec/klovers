@@ -27,6 +27,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { fetchPrivateAvailability } from "@/lib/privateAvailability";
 import { LEVEL_SELECT_OPTIONS, normalizeLevel, getLevelByKey } from "@/constants/levels";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
+import { isCardClosed } from "@/lib/cardClosed";
+import CardClosedNotice from "@/components/CardClosedNotice";
 import { trackAndOpenWhatsApp, logLeadEvent } from "@/lib/leadTracking";
 import { getAttribution } from "@/lib/leadSession";
 import { type TierKey, type ClassType, type Duration, tierCountries, DURATION_CLASSES, normalizeCountry, resolveCurrency, getPriceFor, formatMoney, tierPrices } from "@/lib/stripePrices";
@@ -179,6 +181,7 @@ const EnrollNowPage = () => {
   // (see "no phone anywhere in the enroll flow" — Nov 2026).
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [cardClosed, setCardClosed] = useState(false);
   const [egyptPaymentMethod, setEgyptPaymentMethod] = useState<string>("");
   const nav = useNavigate();
 
@@ -956,6 +959,10 @@ const EnrollNowPage = () => {
         },
       });
 
+      if (await isCardClosed(data, error)) {
+        setCardClosed(true);
+        return;
+      }
       if (error) {
         const desc = error.message?.includes("FunctionNotFound") || error.message?.includes("404")
           ? "Backend function 'create-checkout' is not deployed. Please contact support."
@@ -1657,6 +1664,8 @@ const EnrollNowPage = () => {
                   )}
                 </div>
               )}
+
+              {cardClosed && payByCard && <CardClosedNotice />}
 
               <Button
                 type="button"
