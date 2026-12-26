@@ -591,6 +591,13 @@ export const MAKTUB_ZH_SLUGS = [
   "building-a-weekly-arabic-study-routine",
   "arabic-for-travel-in-jordan",
   "arabic-for-travel-in-morocco",
+  "arabic-form-one-verbs-vowel-patterns",
+  "arabic-verb-forms-ii-and-iii",
+  "arabic-form-iv-verbs-af3ala",
+  "arabic-verb-forms-v-and-vi",
+  "arabic-verb-forms-vii-and-viii",
+  "arabic-verb-forms-ix-and-x",
+  "from-reciting-the-quran-to-understanding-arabic",
 ];
 /** Chinese Buda articles (27 Dec 2026). Text: src/content/budaArticlesZh.json. */
 export const BUDA_ZH_SLUGS = [
