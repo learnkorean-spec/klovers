@@ -412,8 +412,8 @@ const ReturningStudentsLandingPage = () => {
                   <p className="text-sm text-muted-foreground mb-3 font-medium">
                     {t("welcomeBack.offer.promoLabel")}
                   </p>
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-mono text-xl sm:text-2xl font-bold text-foreground tracking-wider select-all">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <span className="min-w-0 break-all font-mono text-lg sm:text-2xl font-bold text-foreground tracking-wider select-all">
                       {RETURNING_STUDENT_CODE}
                     </span>
                     <Button

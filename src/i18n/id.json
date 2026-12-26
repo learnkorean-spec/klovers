@@ -3511,5 +3511,8 @@
  "lessons": "pelajaran",
  "⚠️ At risk today!": "⚠️ Terancam putus hari ini!",
  "✓ Unlocked": "✓ Terbuka",
- "Current": "Saat ini"
+ "Current": "Saat ini",
+ "Couldn't load this lesson": "Pelajaran ini tidak bisa dimuat",
+ "Reset all cards": "Atur ulang semua kartu",
+ "Hear pronunciation": "Dengar pelafalan"
 }

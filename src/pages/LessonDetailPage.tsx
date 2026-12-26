@@ -218,9 +218,9 @@ const LessonDetailPage = () => {
         <main id="main-content" className="pt-24 pb-16 flex items-center justify-center px-4">
           <div className="text-center space-y-4 max-w-sm">
             <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-            <h1 className="font-semibold text-foreground">Couldn't load this lesson</h1>
-            <p className="text-sm text-muted-foreground">{fetchError}</p>
-            <Button onClick={() => window.location.reload()} variant="outline">Refresh</Button>
+            <h1 className="font-semibold text-foreground">{isAr ? "تعذّر تحميل الدرس" : de("Couldn't load this lesson")}</h1>
+            <p className="text-sm text-muted-foreground">{isAr ? "تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى." : de("Check your connection and try again.")}</p>
+            <Button onClick={() => window.location.reload()} variant="outline">{isAr ? "تحديث" : de("Refresh")}</Button>
           </div>
         </main>
         <Footer />
@@ -359,9 +359,9 @@ const LessonDetailPage = () => {
               />
             );
           })()}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{t("textbook.missionLabel")} {lesson.sort_order}</p>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground">{lessonText(lesson.title_en, lesson.title_ar)}</h1>
+            <h1 className="break-words text-2xl font-bold text-foreground [hyphens:auto] sm:text-3xl md:text-4xl">{lessonText(lesson.title_en, lesson.title_ar)}</h1>
             <p className="text-muted-foreground text-lg">{lesson.title_ko}</p>
           </div>
         </div>
@@ -409,7 +409,7 @@ const LessonDetailPage = () => {
         />
 
         <Tabs dir={isAr ? "rtl" : "ltr"} value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="w-full grid grid-cols-6 mb-8">
+          <TabsList className="mb-8 grid h-auto w-full grid-cols-3 gap-1 sm:grid-cols-6">
             <TabsTrigger value="vocab" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-klovers-yellow data-[state=active]:text-charcoal data-[state=active]:ring-1 data-[state=active]:ring-charcoal/15">
               <BookOpen className="h-4 w-4 hidden sm:block" /> {t("textbook.vocab")}
               {lp?.vocab_done && <CheckCircle2 className="h-3 w-3" />}
@@ -439,17 +439,18 @@ const LessonDetailPage = () => {
           {/* VOCAB — 3D flip cards */}
           <TabsContent value="vocab">
             {/* Header row */}
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 mb-2">
               <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-foreground" /> {t("textbook.vocabulary")}
-                <span className="text-xs text-muted-foreground">+{XP_VALUES.vocab} XP</span>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">+{XP_VALUES.vocab} XP</span>
               </h2>
               <div className="flex items-center gap-2">
                 <Button
                   variant="ghost" size="sm"
                   onClick={() => { setFlippedCards(new Set()); setStudiedCards(new Set()); }}
                   className="gap-1.5 text-xs"
-                  title="Reset all cards"
+                  title={isAr ? "إعادة كل البطاقات" : de("Reset all cards")}
+                  aria-label={isAr ? "إعادة كل البطاقات" : de("Reset all cards")}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </Button>
@@ -532,7 +533,7 @@ const LessonDetailPage = () => {
                               }}
                               disabled={isSpeaking}
                               className="gap-1 text-xs mt-1"
-                              title="Hear pronunciation"
+                              title={isAr ? "استمع إلى النطق" : de("Hear pronunciation")}
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                               {isAr ? "استماع" : isId ? "Dengar" : de("Hear")}
@@ -655,7 +656,7 @@ const LessonDetailPage = () => {
                               onClick={() => speakKorean(d.korean)}
                               disabled={isSpeaking}
                               className="gap-1 text-xs h-6 w-6 p-0 flex-shrink-0"
-                              title="Hear pronunciation"
+                              title={isAr ? "استمع إلى النطق" : de("Hear pronunciation")}
                             >
                               <Volume2 className="h-3 w-3" />
                             </Button>
@@ -675,10 +676,10 @@ const LessonDetailPage = () => {
 
           {/* EXERCISES - Enhanced with score */}
           <TabsContent value="exercises">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
                 <Lightbulb className="h-5 w-5 text-foreground" /> {t("textbook.exercises")}
-                <span className="text-xs text-muted-foreground">+{XP_VALUES.exercise} XP</span>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">+{XP_VALUES.exercise} XP</span>
               </h2>
               {allAnswered && (
                 <div className={cn(

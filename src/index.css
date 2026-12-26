@@ -339,6 +339,11 @@ Type, loaded in index.html:
      be Poppins overrides with font-sans on the element itself. */
   h1, h2, h3, h4 {
     @apply font-display;
+    /* A long German or Bahasa word breaks instead of running off a phone. */
+    overflow-wrap: break-word;
+  }
+  :lang(de) :is(h1, h2, h3, h4) {
+    hyphens: auto;
   }
 }
 

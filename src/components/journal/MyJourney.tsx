@@ -157,11 +157,11 @@ export default function MyJourney({
                           onGoToStage(c.stage);
                         }}
                         className={cn(
-                          "flex min-h-[52px] items-center gap-2 rounded-2xl border px-3 py-2 text-start text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "flex min-h-[52px] flex-col items-center gap-1 rounded-2xl border px-2 py-2 text-center text-sm sm:flex-row sm:gap-2 sm:px-3 sm:text-start font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           active ? "border-charcoal bg-primary text-charcoal" : "border-border bg-background hover:border-foreground/40",
                         )}
                       >
-                        <KloverIcon name={c.icon} className="h-8 w-8" />
+                        <KloverIcon name={c.icon} className="h-8 w-8 shrink-0" />
                         {isAr ? c.ar : isId ? c.id : de(c.en)}
                       </button>
                     );

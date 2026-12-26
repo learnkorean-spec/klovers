@@ -150,11 +150,11 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
   const { tr, p } = useArticleLang(brand);
   return (
   <header className="sticky top-0 z-40 border-b border-white/10 text-white" style={{ backgroundColor: brand.ink }}>
-    <div className="container mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+    <div className="container mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
       <Link to={p(brand.path)} className="text-xl font-extrabold tracking-tight">
         {brand.name}
       </Link>
-      <nav className="flex items-center gap-1 text-sm sm:gap-4" aria-label={tr("Articles", "المقالات")}>
+      <nav className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:gap-4" aria-label={tr("Articles", "المقالات")}>
         <Link to={p(`${brand.path}/articles`)} className="text-white/80 hover:text-white">
           {tr("Articles", "المقالات")}
         </Link>

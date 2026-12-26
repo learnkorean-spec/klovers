@@ -5601,5 +5601,8 @@
  "lessons": "课",
  "⚠️ At risk today!": "⚠️ 今天可能中断！",
  "✓ Unlocked": "✓ 已解锁",
- "Current": "当前"
+ "Current": "当前",
+ "Couldn't load this lesson": "这节课加载失败",
+ "Reset all cards": "重置所有卡片",
+ "Hear pronunciation": "听发音"
 }

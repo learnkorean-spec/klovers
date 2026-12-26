@@ -1069,23 +1069,23 @@ const EnrollNowPage = () => {
                   <button
                     type="button"
                     onClick={() => setClassType("group")}
-                    className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-4 rounded-lg border-2 transition-all flex flex-col items-center gap-2 ${
+                    className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background min-w-0 px-2 py-4 text-center rounded-lg border-2 transition-all flex flex-col items-center gap-2 sm:px-4 ${
                       classType === "group" ? "border-primary bg-accent" : "border-border hover:border-primary/50"
                     }`}
                   >
                     <KloverIcon name="books-stack" className="h-6 w-6" />
-                    <span className="font-semibold text-foreground">{t("enrollNow.groupClasses")}</span>
+                    <span className="max-w-full break-words text-sm font-semibold sm:text-base text-foreground">{t("enrollNow.groupClasses")}</span>
                     <span className="text-xs text-muted-foreground">{t("enrollNow.learnWithOthers")}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setClassType("private")}
-                    className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-4 rounded-lg border-2 transition-all flex flex-col items-center gap-2 ${
+                    className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background min-w-0 px-2 py-4 text-center rounded-lg border-2 transition-all flex flex-col items-center gap-2 sm:px-4 ${
                       classType === "private" ? "border-primary bg-accent" : "border-border hover:border-primary/50"
                     }`}
                   >
                     <KloverIcon name="lightbulb-sprout" className="h-6 w-6" />
-                    <span className="font-semibold text-foreground">{t("enrollNow.privateClasses")}</span>
+                    <span className="max-w-full break-words text-sm font-semibold sm:text-base text-foreground">{t("enrollNow.privateClasses")}</span>
                     <span className="text-xs text-muted-foreground">{t("enrollNow.oneOnOne")}</span>
                   </button>
                 </div>
