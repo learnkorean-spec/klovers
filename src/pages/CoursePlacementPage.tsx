@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { deT, de, deDeep } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
@@ -16,6 +17,7 @@ import { PASS_PER_LEVEL, PLACEMENT_TESTS, levelsPassed, placedIndex, type Placem
  * goes to the teacher with the trial booking.
  */
 export default function CoursePlacementPage() {
+  useLanguage(); // render again once the reader's language table has loaded
   const { course: raw } = useParams();
   const course = SISTER_COURSES.find((c) => c === raw);
   if (!course) return <Navigate to="/placement-test" replace />;

@@ -20,6 +20,7 @@
  * The tradeoff is a visible hop to a *.supabase.co page. Acceptable: this is a
  * terminal action, not a place anyone browses from.
  */
+import { useLanguage } from "@/contexts/LanguageContext";
 import { de } from "@/i18n/deRuntime";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -29,6 +30,7 @@ const FUNCTION_URL =
   `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsubscribe-email`;
 
 const UnsubscribePage = () => {
+  useLanguage(); // render again once the reader's language table has loaded
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
   let saved = "";
