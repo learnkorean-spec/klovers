@@ -39,7 +39,7 @@ const FreeTrialPage = () => {
   // Bahasa text is optional per call site (2 Dec 2026): when not given, a
   // Bahasa visitor just sees the English copy, same graceful fallback as the
   // rest of the "id" locale.
-  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? de(en)) : isAr ? ar : de(en));
 
   // World mode (25 Sep 2026): /free-trial is the Conversation Café, the
   // first stop in the Klovers world (src/config/klovers-world.ts). The copy

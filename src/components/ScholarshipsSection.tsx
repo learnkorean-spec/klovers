@@ -1,4 +1,4 @@
-import { deDeep } from "@/i18n/deRuntime";
+import { de, deDeep } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { TapCluby } from "@/components/TapCluby";
 import { ArrowRight, Lock } from "lucide-react";
@@ -99,7 +99,7 @@ const ScholarshipsSection = () => {
                     key={k.id}
                     className="rounded-full border border-ivory/25 px-4 py-1.5 text-sm font-semibold text-ivory"
                   >
-                    {k.label[isAr ? "ar" : "en"]}
+                    {isAr ? k.label.ar : de(k.label.en)}
                   </span>
                 ))}
               </div>
@@ -164,7 +164,7 @@ const ScholarshipsSection = () => {
           <div className="text-center sm:text-start">
             <p className="cluby-note text-lg text-ivory sm:text-xl">{copy.clubyNote}</p>
             <p className="mt-2 text-xs text-ivory/60">
-              {t("scholarships", "verified")}: {VERIFIED_AT[isAr ? "ar" : "en"]} · {t("scholarships", "disclaimer")}
+              {t("scholarships", "verified")}: {isAr ? VERIFIED_AT.ar : de(VERIFIED_AT.en)} · {t("scholarships", "disclaimer")}
             </p>
           </div>
         </div>

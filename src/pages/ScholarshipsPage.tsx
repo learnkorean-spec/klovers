@@ -36,7 +36,7 @@ const ScholarshipsPage = () => {
   const { t, tArray, language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? de(en)) : de(en));
   const lang = isAr ? "ar" : "en";
 
   useSEO({

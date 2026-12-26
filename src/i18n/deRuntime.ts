@@ -5,20 +5,29 @@
 //
 // The helpers keep their first name, de(): they translate into whichever of
 // these languages is active. New UI text needs a line in BOTH tables.
+//
+// Bahasa ("id", 26 Dec 2026) has its own block in translations.ts and its own
+// strings in the pages. id.json only fills what those two leave in English, so
+// it is not a "flat language": isFlatLanguage stays false for it.
 
 export type FlatLanguage = "de" | "zh";
 
-const dicts: Record<FlatLanguage, Record<string, string>> = { de: {}, zh: {} };
-let active: FlatLanguage | null = null;
+type TableLanguage = FlatLanguage | "id";
+
+const dicts: Record<TableLanguage, Record<string, string>> = { de: {}, zh: {}, id: {} };
+let active: TableLanguage | null = null;
 
 export const isFlatLanguage = (lang: string): lang is FlatLanguage => lang === "de" || lang === "zh";
 
+/** Languages with an English -> translated table to load. */
+export const hasTable = (lang: string): lang is TableLanguage => isFlatLanguage(lang) || lang === "id";
+
 export const setFlatLanguage = (lang: string) => {
-  active = isFlatLanguage(lang) ? lang : null;
+  active = hasTable(lang) ? lang : null;
 };
 
-export const loadFlatLanguage = async (lang: FlatLanguage) => {
-  const table = lang === "de" ? await import("./de.json") : await import("./zh.json");
+export const loadFlatLanguage = async (lang: TableLanguage) => {
+  const table = lang === "de" ? await import("./de.json") : lang === "zh" ? await import("./zh.json") : await import("./id.json");
   dicts[lang] = table.default as Record<string, string>;
 };
 

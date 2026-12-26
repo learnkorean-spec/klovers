@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { track } from "@/lib/tracking";
-import { chineseTwinOf, isChineseUrl, leaveChineseUrl } from "@/lib/zhRoutes";
 import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/lib/arabicRoutes";
+import { englishOfLocal, languageOfUrl, localTwinOf, withoutLang } from "@/lib/languageRoutes";
 
 // "id" is Bahasa (Indonesian-leaning, Malaysia/Indonesia audience, added 2 Dec
 // 2026). It has no dedicated URL twin yet (see translations.ts's "id" block
@@ -11,6 +11,8 @@ import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/
 // "de" is German, a display language like "id" (23 Dec 2026). Its strings are
 // a flat English -> German table, see src/i18n/deRuntime.ts.
 // "zh" is Simplified Chinese, built the same way (25 Dec 2026).
+// Ten pages have their own URL in these three languages, /id, /de and /zh
+// (26 Dec 2026, src/lib/languageRoutes.ts); the rest still have none.
 type Language = "en" | "ar" | "id" | "de" | "zh";
 
 /**
@@ -37,7 +39,7 @@ const onArabicHome = (): boolean =>
  * popstate event is what BrowserRouter listens to, so the router follows.
  */
 const goTo = (path: string) => {
-  window.history.pushState({}, "", path + window.location.search + window.location.hash);
+  window.history.pushState({}, "", path + withoutLang(window.location.search) + window.location.hash);
   window.dispatchEvent(new PopStateEvent("popstate"));
 };
 
@@ -107,7 +109,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-import { deDeep, isFlatLanguage, loadFlatLanguage, setFlatLanguage } from "@/i18n/deRuntime";
+import { deDeep, hasTable, isFlatLanguage, loadFlatLanguage, setFlatLanguage } from "@/i18n/deRuntime";
 import { translations as baseTranslations } from "@/i18n/translations";
 import { dashboardPageExtra } from "@/i18n/dashboardPageExtra";
 
@@ -142,15 +144,17 @@ const prefersArabicOnFirstVisit = (): boolean => {
 };
 
 /**
- * The same, for a browser whose first language is German or Simplified Chinese.
+ * The same, for a browser whose first language is German, Simplified Chinese,
+ * Indonesian or Malay (both read the Bahasa site).
  * Traditional Chinese browsers (Taiwan, Hong Kong, Macau) are left on English:
  * their readers can still pick Chinese from the menu.
  */
-const flatLanguageOnFirstVisit = (): "de" | "zh" | null => {
+const flatLanguageOnFirstVisit = (): "de" | "zh" | "id" | null => {
   try {
     if (/bot|crawl|spider|slurp|lighthouse|headlesschrome|prerender/i.test(navigator.userAgent || "")) return null;
     const first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-    if (first.startsWith("de")) return "de";
+    if (/^de\b/.test(first)) return "de";
+    if (/^(id|ms)\b/.test(first)) return "id";
     if (/^zh\b/.test(first) && !/hant|-(tw|hk|mo)\b/.test(first)) return "zh";
     return null;
   } catch {
@@ -184,7 +188,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     // /ar is Arabic whatever was saved: the URL is the promise made to the
     // search result the visitor clicked.
     if (onArabicHome()) return "ar";
-    if (isChineseUrl(window.location.pathname)) return "zh";
+    const fixed = languageOfUrl(window.location.pathname);
+    if (fixed) return fixed;
     // ?lang=en (e.g. from the /en redirect in vercel.json) is an explicit
     // choice and beats whatever this browser saved last time.
     const asked = languageFromSearch(window.location.search);
@@ -214,7 +219,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   setFlatLanguage(language);
   const [, setFlatReady] = useState<string | null>(null);
   useEffect(() => {
-    if (!isFlatLanguage(language)) return;
+    if (!hasTable(language)) return;
     let cancelled = false;
     void loadFlatLanguage(language).then(() => !cancelled && setFlatReady(language));
     return () => {
@@ -238,9 +243,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const onPop = () => {
       const path = window.location.pathname;
       if (onArabicHome()) setLanguage("ar");
-      else if (isChineseUrl(path)) setLanguage("zh");
-      // Only an Arabic reader changes here: German, Chinese and Bahasa have no URL of their own.
-      else if (arabicTwinOf(path)) setLanguage((prev) => (prev === "ar" ? "en" : prev));
+      else if (languageOfUrl(path)) setLanguage(languageOfUrl(path)!);
+      // Only a language that has its own URL for this page is left behind. A
+      // reader who just picked Chinese on /ar/pricing stays in Chinese.
+      else setLanguage((now) => ((now === "ar" ? arabicTwinOf(path) : localTwinOf(path, now)) ? "en" : now));
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -318,7 +324,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     setLanguage(to);
     // 27 Sep 2026: every paired page, not only the homepage ("/" and "/ar"
     // are the first entry of arabicTwinOf / englishTwinOf).
-    const twin = to === "ar" ? arabicTwinOf(path) : englishTwinOf(path);
+    const enPath = englishTwinOf(path) ?? englishOfLocal(path);
+    const twin = to === "ar" ? arabicTwinOf(enPath ?? path) : enPath;
     if (twin) goTo(twin);
   };
 
@@ -332,18 +339,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const path = window.location.pathname;
     track.ga("language_switched", { from, to, page: path });
     setLanguage(to);
-    const zhMove = to === "zh" ? chineseTwinOf(path) : leaveChineseUrl(path, to);
-    if (zhMove) {
-      goTo(zhMove);
-      return;
-    }
-    if (to === "ar") {
-      const twin = arabicTwinOf(path);
-      if (twin) goTo(twin);
-    } else if (from === "ar") {
-      const twin = englishTwinOf(path);
-      if (twin) goTo(twin);
-    }
+    // The English URL of this page, then the new language's own URL when it has one.
+    const enPath = englishTwinOf(path) ?? englishOfLocal(path) ?? path;
+    const target = (to === "ar" ? arabicTwinOf(enPath) : localTwinOf(enPath, to)) ?? enPath;
+    if (target !== path) goTo(target);
   };
 
   const resolve = (sectionOrPath: string, key?: string): any => {
@@ -368,6 +367,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       for (const k of allKeys) {
         result = result?.[k];
       }
+      return deDeep(result);
     }
     return isFlatLanguage(language) ? deDeep(result) : result;
   };

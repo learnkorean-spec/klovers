@@ -49,7 +49,7 @@ const HomeShopShelf = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? en) : isAr ? ar : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isId ? (id ?? de(en)) : isAr ? ar : de(en));
 
   const sectionRef = useRef<HTMLElement>(null);
   const [listings, setListings] = useState<Listing[] | null>(null);

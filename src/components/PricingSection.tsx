@@ -146,7 +146,7 @@ const PricingSection = () => {
   // main script is Arabic. They live here rather than in translations.ts for
   // the same reason WhyLearnKorean's copy does: that file is too large to edit
   // in place with the tooling available. Move them when there is git access.
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
   const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : isId ? COUNTRY_ID[c] ?? c : de(c));
   // Once she has picked a country herself, a late-arriving profile must not
   // yank the page out from under her.

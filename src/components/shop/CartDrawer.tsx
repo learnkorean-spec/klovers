@@ -21,7 +21,7 @@ import { useAuth } from "@/hooks/useAuth";
 export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
   open: boolean; onOpenChange: (o: boolean) => void; products: ShopProduct[]; isAr: boolean; isId?: boolean;
 }) {
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? de(en)) : de(en));
   const cart = useCart();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -311,7 +311,7 @@ function EgyptPay({ isAr, isId, total, lines, onDone, onSignIn, whatsappHref }: 
   const [sender, setSender] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [problem, setProblem] = useState<string | null>(null);
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? en) : de(en));
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? (id ?? de(en)) : de(en));
   const amount = total / 100;
   const books = lines.map((x) => x.product.bookId).filter((b): b is string => !!b);
 

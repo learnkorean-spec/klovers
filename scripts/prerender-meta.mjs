@@ -64,6 +64,8 @@ import {
   arabicTwinOf,
 } from "./lib/arabic-pages.mjs";
 import { COURSE_PAGE_PATHS } from "./lib/arabic-page-meta.mjs";
+import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, hreflangOf, localAlternatesOf, localTwinOf } from "./lib/language-page-meta.mjs";
+import { ARTICLES_MARKER, LANGUAGE_PAGES } from "./lib/language-pages.mjs";
 import {
   HTML_TAG_PATTERN,
   languageOf,
@@ -1392,6 +1394,38 @@ for (const page of ARABIC_PAGES) {
   });
 }
 
+// ── German, Bahasa and Chinese pages (26 Dec 2026) ──────────────────────────
+// "/de", "/id" and "/zh" + the English path, for the pages listed in
+// lib/language-page-meta.mjs.
+for (const lang of PAGE_LANGUAGES) {
+  const { bodies, faq, home, articles, skyline } = LANGUAGE_PAGES[lang];
+  for (const { path, title, description } of LANGUAGE_PAGE_META[lang]) {
+    const en = MARKETING_ROUTES.find((r) => r.path === path);
+    if (!en) throw new Error(`language-page-meta.mjs names ${path}, which has no English route here`);
+    let body = bodies[path];
+    if (!body) throw new Error(`language-pages.mjs has no ${lang} body for ${path}`);
+    if (path === "/blog") {
+      if (!body.includes(ARTICLES_MARKER)) throw new Error(`language-pages.mjs ${lang} /blog body lost its article-list marker`);
+      const rows = blogRoutes.filter((r) => r.post.lang === lang);
+      body = replaceLiteral(body, ARTICLES_MARKER, `<h2>${articles(rows.length)}</h2>\n      <ul>\n${blogIndexItemsHtml(rows)}\n      </ul>`);
+    }
+    MARKETING_ROUTES.push({
+      path: localTwinOf(path, lang),
+      lang,
+      title,
+      description,
+      body,
+      alternates: en.alternates,
+      ...(path === "/"
+        ? { homeTwin: true, faq, image: en.image, imageWidth: en.imageWidth, imageHeight: en.imageHeight, imageAlt: skyline }
+        : {}),
+      ...(en.breadcrumb ? { breadcrumb: [{ name: home, item: `${BASE_URL}/${lang}` }] } : {}),
+      ...(en.pageLd ? { pageLd: { ...en.pageLd, inLanguage: hreflangOf(lang) } } : {}),
+      ...(en.articleLd ? { articleLd: true, published: en.published, modified: en.modified } : {}),
+    });
+  }
+}
+
 // ── Voca / Buda article libraries (25 Nov 2026) ──────────────────────────────
 // The 36 articles under /learn-english/articles and /learn-hungarian/articles
 // used to ship the generic SPA shell: title "Klovers", description "Klovers."
@@ -1776,6 +1810,11 @@ function isArabicPost(r) {
   return r.post.lang === "ar";
 }
 
+/** Listed on its own /de, /id or /zh blog index, so /blog leaves it out (26 Dec 2026). */
+function hasOwnIndex(r) {
+  return PAGE_LANGUAGES.includes(r.post.lang);
+}
+
 function blogIndexItemsHtml(rows) {
   return rows
     .map(
@@ -1788,7 +1827,7 @@ function blogIndexItemsHtml(rows) {
 }
 
 function buildBlogIndexHtml(routes) {
-  const rows = routes.filter((r) => !isArabicPost(r));
+  const rows = routes.filter((r) => !isArabicPost(r) && !hasOwnIndex(r));
   return `<div id="blog-index-prerendered" lang="en" dir="ltr">
       <h1>Klovers Journal</h1>
       <p>Articles, words, stories and experiences about Korea and the Korean language.</p>
@@ -1857,6 +1896,8 @@ function buildHeadTags(route) {
     const ar = `${BASE_URL}${route.alternates.ar}`;
     tags.push(`  <link rel="alternate" hreflang="en" href="${attr(en)}" />`);
     tags.push(`  <link rel="alternate" hreflang="ar" href="${attr(ar)}" />`);
+    for (const [hreflang, path] of localAlternatesOf(route.alternates.en))
+      tags.push(`  <link rel="alternate" hreflang="${hreflang}" href="${attr(`${BASE_URL}${path}`)}" />`);
     tags.push(`  <link rel="alternate" hreflang="x-default" href="${attr(en)}" />`);
     tags.push(
       `  <meta property="og:locale:alternate" content="${ogLocaleOf(otherLanguage(lang))}" />`
@@ -2231,7 +2272,7 @@ for (const route of routes) {
     // renames or reformats it would leave /blog silently empty again, which is
     // the exact regression this branch exists to fix.
     html = writeIntoRoot(html, buildBlogIndexHtml(blogRoutes), route.path, "index links");
-    blogIndexLinks = blogRoutes.filter((r) => !isArabicPost(r)).length;
+    blogIndexLinks = blogRoutes.filter((r) => !isArabicPost(r) && !hasOwnIndex(r)).length;
   }
 
   // Article pages carry their related-articles block in the raw HTML, for the
