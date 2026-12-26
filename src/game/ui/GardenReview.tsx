@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { VocabularyReview } from "@/components/VocabularyReview";
 import { useSRS } from "@/hooks/useSRS";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 
 /**
@@ -13,6 +14,11 @@ import { WORLD_COPY, type WorldLang } from "../config/copy";
 export default function GardenReview({ lang, onClose }: { lang: WorldLang; onClose: () => void }) {
   const { dueCards, loading, recordReview } = useSRS();
   const t = WORLD_COPY[lang].garden;
+  // Same bottom-pinned-overlay risk as InteractionCard.tsx: this card is
+  // centred the same way and ends in its own Close button, which a cookie
+  // banner or install prompt can cover on a short phone screen before it's
+  // answered. Same fix, same measured reserve amount.
+  const bottomSlotActive = useAnyBottomSlotActive();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -21,7 +27,12 @@ export default function GardenReview({ lang, onClose }: { lang: WorldLang; onClo
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/25 p-4 sm:justify-end sm:pe-10 lg:pe-20" onClick={onClose}>
+    <div
+      className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/25 p-4 transition-[padding] sm:justify-end sm:pe-10 lg:pe-20 ${
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
+      }`}
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"

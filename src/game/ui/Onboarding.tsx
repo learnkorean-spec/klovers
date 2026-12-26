@@ -53,18 +53,25 @@ export function WelcomeCard({
   // itself as unreachable, "intercepted" by `.klovers-consent`. Reserving
   // extra bottom space pushes the centred card up clear of it, the same way
   // HeroSection's proof strip already does with this same hook.
+  //
+  // The reserve amount below was later found, on a shorter phone (375x667,
+  // iPhone SE-class — this card had only ever been tested at 390x844), to
+  // still leave "لنبدأ" 100% covered: the original pb-44/pb-28 only cleared
+  // the one viewport height it was tuned against. Raised to the larger
+  // reserve InteractionCard/GardenReview/RushCard ended up needing for their
+  // own taller content, and confirmed live on both viewport heights.
   const bottomSlotActive = useAnyBottomSlotActive();
   return (
     <div
       className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4 transition-[padding] ${
-        bottomSlotActive ? "pb-44 sm:pb-28" : ""
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
       }`}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="world-welcome-title"
-        className="flex w-full max-w-sm flex-col items-center gap-3 rounded-3xl bg-ivory p-7 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-4"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-7 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-4"
       >
         <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-klovers-yellow" />
         <h2 id="world-welcome-title" className="font-display text-2xl font-bold leading-tight [@media(max-height:500px)]:text-lg">

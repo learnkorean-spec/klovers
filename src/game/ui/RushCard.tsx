@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSpeech } from "@/hooks/useSpeech";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { missed, nextOrder, points, RUSH_BY_EAR, RUSH_ITEMS, RUSH_SECONDS, RUSH_UI, same, type Order, type RushQueue } from "../config/rush";
 import { playClip, shopClip, stopVoice } from "../systems/voice";
@@ -104,14 +105,41 @@ export default function RushCard({ lang, best, onScore, onRight, onClose }: { la
   }, [onClose]);
   useEffect(() => main.current?.focus(), [phase, verdict]);
 
+  // Same bottom-pinned-overlay risk as the other full-screen cards (see
+  // bottomLayer.ts): during active play ("on") the tray's "hand it over"
+  // button sits low in the card, and a cookie banner left unanswered can
+  // swallow it completely. Confirmed live: 100% covered, a real minigame
+  // blocker, not just a cosmetic overlap.
+  const bottomSlotActive = useAnyBottomSlotActive();
+
   const row = (o: Order) => (
     <span lang="ko" dir="ltr" className="font-ko font-bold">
       {text(o)}
     </span>
   );
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-3" dir={lang === "ar" ? "rtl" : "ltr"} onPointerDown={(e) => e.stopPropagation()}>
-      <div role="dialog" aria-modal="true" aria-labelledby="rush-title" className="my-auto flex w-full max-w-md flex-col gap-3 rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3">
+    <div
+      className={`pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-3 transition-[padding] ${
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
+      }`}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rush-title"
+        className={`my-auto flex w-full max-w-md flex-col gap-3 overflow-y-auto rounded-3xl bg-ivory p-5 text-center text-charcoal shadow-2xl [@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-3 ${
+          // On a short phone, reserving enough bottom space to clear the
+          // banner can leave less room than this card's own content (the
+          // 6-icon grid especially) naturally needs — confirmed live at
+          // 375x667: the submit button was still 100% covered because the
+          // card simply couldn't shrink the way the centering math assumed.
+          // Capping the card's own height to what's actually left, with its
+          // own scroll, keeps every button inside the cleared zone instead.
+          bottomSlotActive ? "max-h-[calc(100dvh-25rem)] sm:max-h-[calc(100dvh-16rem)]" : "max-h-[calc(100dvh-2rem)]"
+        }`}
+      >
         <h2 id="rush-title" className={`font-display font-bold ${phase === "on" ? "sr-only" : "text-xl"}`}>
           {phase === "after" ? u.over : u.title}
         </h2>

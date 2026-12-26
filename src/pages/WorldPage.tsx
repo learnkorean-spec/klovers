@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { useSEO } from "@/hooks/useSEO";
 import { eggStageSeen, isClubyAwake } from "@/lib/clubyAwake";
 import { WORLD_COPY, type WorldLang } from "@/game/config/copy";
@@ -154,8 +155,18 @@ function LoadingVeil({ lang, visible, onExit }: { lang: WorldLang; visible: bool
 }
 
 function Notice({ title, line, children }: { title: string; line: string; children: ReactNode }) {
+  // Same centred-overlay/cookie-banner issue as every other full-screen card
+  // this push has fixed (InteractionCard, GardenReview, RushCard, the
+  // welcome card): confirmed live that the no-WebGL and error screens' own
+  // "back to games" button sat fully under an unanswered banner on a short
+  // phone, with no way out of the page. Same fix, same tuned reserve.
+  const bottomSlotActive = useAnyBottomSlotActive();
   return (
-    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory">
+    <div
+      className={`absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory transition-[padding] ${
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
+      }`}
+    >
       <h1 className="font-display text-2xl font-bold">{title}</h1>
       <p className="max-w-md text-sm text-ivory/80">{line}</p>
       <div className="flex flex-wrap justify-center gap-3">{children}</div>
@@ -174,6 +185,12 @@ const WorldPage = () => {
 
   const webgl = useMemo(() => hasWebGL(), []);
   const isTouch = useMemo(() => isTouchFirst(), []);
+  // The map toggle below sits bottom-right in English (bottom-left in
+  // Arabic, since `end-4` flips) at the same height the cookie banner
+  // reaches to on a phone — confirmed live: in English the banner's centered
+  // card spans wide enough to fully cover it, a dead button, same bug class
+  // as the joystick/cards already fixed elsewhere (Joystick.tsx, GatheringCard.tsx).
+  const bottomSlotActive = useAnyBottomSlotActive();
   const [ready, setReady] = useState(false);
   const [looked, setLooked] = useState(false);
   const [moved, setMoved] = useState(false);
@@ -1121,7 +1138,15 @@ const WorldPage = () => {
               <div
                 // Phone: bottom right, above the round button (the joystick owns
                 // the bottom left, the HUD the top). Computer: bottom left.
-                className={`pointer-events-none absolute z-[11] ${isTouch ? (portrait ? "bottom-[11.5rem] end-4" : "end-4 top-[7.4rem] [@media(max-height:500px)]:top-[4.4rem]") : "bottom-5 left-5"}`}
+                className={`pointer-events-none absolute z-[11] transition-[bottom] ${
+                  isTouch
+                    ? portrait
+                      ? bottomSlotActive
+                        ? "bottom-[21rem] end-4"
+                        : "bottom-[11.5rem] end-4"
+                      : "end-4 top-[7.4rem] [@media(max-height:500px)]:top-[4.4rem]"
+                    : "bottom-5 left-5"
+                }`}
                 
               >
                 <MiniMap lang={lang} showKey={!isTouch} size={isTouch ? (portrait ? 96 : 110) : 184} pose={pose} isOpen={isOpenRoom} steps={stepsLeft} target={() => targetRef.current} onOpen={() => setMapOpen(true)} />

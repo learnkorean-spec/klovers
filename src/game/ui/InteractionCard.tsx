@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { SHOP_ITEMS, SHOP_PRICES, wonInKorean, type QuizId, type ShopId } from "../config/interactions";
 import { playClip, playClips, shopClip, stopVoice } from "../systems/voice";
@@ -215,6 +216,14 @@ export default function InteractionCard({
     // Once, on opening.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // A bottom-pinned overlay (cookie notice, install prompt, etc. — see
+  // bottomLayer.ts) can sit right over this card's own close/answer buttons
+  // on a short phone screen, the same way it did the welcome card's "let's
+  // go" button (see Onboarding.tsx). Confirmed live on a fresh first-time
+  // session: with the cookie banner unanswered, the Close button sat 100%
+  // under it and a scripted click on it timed out. Reserving extra bottom
+  // space keeps every card clear of it.
+  const bottomSlotActive = useAnyBottomSlotActive();
   // Chat: saying the fitting reply aloud (where the browser can listen).
   const listenable = useRef(canListen()).current;
   const [saying, setSaying] = useState(false);
@@ -881,7 +890,21 @@ export default function InteractionCard({
   return (
     // The world stays in view: a light veil, and on wider screens the card
     // sits to one side like a note held up beside the scene.
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/20 p-4 sm:justify-end sm:pe-10 lg:pe-20" onClick={onClose}>
+    <div
+      className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/20 p-4 transition-[padding] sm:justify-end sm:pe-10 lg:pe-20 ${
+        // A bottom-pinned overlay (cookie notice, install prompt — see
+        // bottomLayer.ts) can sit right over this card's own close/answer
+        // buttons on a short phone screen, the way it did the welcome card's
+        // "let's go" button. Confirmed live with the cookie banner
+        // unanswered: the Close button sat fully under it and a scripted
+        // click on it timed out. A bigger reserve than the welcome card's
+        // own, because this card runs taller (quiz buttons, shop rows) and
+        // extra *bottom-only* padding on a centred flex box only shifts the
+        // item's own centre up by half of what's added.
+        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
+      }`}
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
