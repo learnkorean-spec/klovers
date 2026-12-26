@@ -70,7 +70,9 @@ export function LeagueProgressBar({ totalXp }: { totalXp: number }) {
 // --- League Card ---
 export function LeagueCard({ leagueKey, totalXp }: { leagueKey: string; totalXp: number }) {
   const currentLeague = getLeague(totalXp);
-  
+  const { language } = useLanguage();
+  const tr = useTr();
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
       {LEAGUES.map((l, i) => {
@@ -87,17 +89,17 @@ export function LeagueCard({ leagueKey, totalXp }: { leagueKey: string; totalXp:
             )}
           >
             <span className="text-3xl block mb-2">{l.emoji}</span>
-            <p className="font-bold text-sm text-foreground">{l.name}</p>
+            <p className="font-bold text-sm text-foreground">{leagueName(l, language)}</p>
             <p className="text-xs text-muted-foreground">
               {l.maxXp === Infinity ? `${l.minXp}+ XP` : `${l.minXp} – ${l.maxXp} XP`}
             </p>
             {isCurrent && (
               <span className="mt-2 inline-block text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full border border-black/25">
-                Current
+                {tr("Current", "الحالي")}
               </span>
             )}
             {unlocked && !isCurrent && (
-              <span className="mt-2 inline-block text-xs text-primary">✓ Unlocked</span>
+              <span className="mt-2 inline-block text-xs text-primary">{tr("✓ Unlocked", "✓ مفتوح")}</span>
             )}
           </div>
         );
@@ -116,6 +118,7 @@ export function StreakDisplay({
   longestStreak: number;
   isAtRisk?: boolean;
 }) {
+  const tr = useTr();
   return (
     <div className="flex items-center gap-6">
       <div className="flex items-center gap-2">
@@ -126,7 +129,7 @@ export function StreakDisplay({
         <div>
           <p className={cn("text-lg font-bold text-foreground", isAtRisk && "animate-shake")}>{currentStreak}</p>
           <p className="text-xs text-muted-foreground">
-            {isAtRisk ? "⚠️ At risk today!" : "Day Streak"}
+            {isAtRisk ? tr("⚠️ At risk today!", "⚠️ قد تنقطع اليوم!") : tr("Day Streak", "أيام متتالية")}
           </p>
         </div>
       </div>
@@ -134,7 +137,7 @@ export function StreakDisplay({
         <KloverIcon name="game-crown" className="h-7 w-7" />
         <div>
           <p className="text-lg font-bold text-foreground">{longestStreak}</p>
-          <p className="text-xs text-muted-foreground">Best Streak</p>
+          <p className="text-xs text-muted-foreground">{tr("Best Streak", "أطول سلسلة")}</p>
         </div>
       </div>
     </div>

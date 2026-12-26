@@ -195,10 +195,10 @@ const TextbookProgressPage = () => {
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted"><Map className="h-5 w-5 text-foreground" aria-hidden="true" /></span>
                       <div className="flex-1">
                         <h3 className="font-bold text-foreground">
-                          {isAr ? world.nameAr : world.name}
+                          {lessonText(world.name, world.nameAr)}
                         </h3>
                         <p className="text-xs text-muted-foreground">
-                          {isAr ? world.descriptionAr : world.description}
+                          {lessonText(world.description, world.descriptionAr)}
                         </p>
                       </div>
                       <div className="text-right">

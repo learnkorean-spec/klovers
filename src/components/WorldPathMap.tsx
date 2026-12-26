@@ -38,6 +38,7 @@ interface WorldPathMapProps {
 }
 
 function WorldHeader({ world, progress, isAr }: { world: World; progress: { completed: number; total: number; percent: number }; isAr: boolean }) {
+  const lessonText = useLessonTitle();
   const isComplete = progress.percent === 100;
 
   return (
@@ -53,10 +54,10 @@ function WorldHeader({ world, progress, isAr }: { world: World; progress: { comp
           <span className="text-4xl">{world.emoji}</span>
           <div className="flex-1">
             <h3 className="text-lg font-bold text-foreground">
-              {isAr ? world.nameAr : world.name}
+              {lessonText(world.name, world.nameAr)}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {isAr ? world.descriptionAr : world.description}
+              {lessonText(world.description, world.descriptionAr)}
             </p>
           </div>
           <div className="text-right">

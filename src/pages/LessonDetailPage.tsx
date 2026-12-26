@@ -27,6 +27,7 @@ import { MissionCompleteOverlay, XpFloatAnimation, StreakCelebration } from "@/c
 import { Progress } from "@/components/ui/progress";
 import { NextStepCard } from "@/components/NextStepCard";
 import { useLessonTitle } from "@/i18n/useLessonTitle";
+import { useLessonNotes } from "@/i18n/useLessonNotes";
 
 interface Lesson {
   id: number;
@@ -57,6 +58,7 @@ const LessonDetailPage = () => {
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
   const lessonText = useLessonTitle();
+  const note = useLessonNotes();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -327,7 +329,7 @@ const LessonDetailPage = () => {
             <ChevronLeft className="h-4 w-4" /> {t("textbook.allMissions")}
           </Link>
           <span className="text-muted-foreground">·</span>
-          <span className="text-sm text-muted-foreground">{isAr ? world.nameAr : world.name}</span>
+          <span className="text-sm text-muted-foreground">{lessonText(world.name, world.nameAr)}</span>
         </div>
 
         {/* Mission Start Banner */}
@@ -586,7 +588,7 @@ const LessonDetailPage = () => {
           <TabsContent value="grammar">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <Languages className="h-5 w-5 text-foreground" /> {t("textbook.grammar")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.grammar} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.grammar} XP</span>
             </h2>
             {grammar.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noGrammar")}</p>
@@ -597,18 +599,18 @@ const LessonDetailPage = () => {
                     <div key={g.id} className="rounded-xl border border-border bg-card p-5">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-klovers-yellow text-charcoal font-bold shadow-sm border border-charcoal/15">{gi + 1}</span>
-                        <h3 className="text-lg font-bold text-foreground">{g.title}</h3>
+                        <h3 className="text-lg font-bold text-foreground"><bdi>{note(g.title)}</bdi></h3>
                       </div>
                       {g.structure && (
-                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow">{g.structure}</p>
+                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow"><bdi>{g.structure}</bdi></p>
                       )}
-                      <p className="text-sm text-muted-foreground mb-4">{g.explanation}</p>
+                      <p className="text-sm text-muted-foreground mb-4">{note(g.explanation)}</p>
                       {g.examples?.length > 0 && (
                         <div className="space-y-2 bg-muted/30 rounded-lg p-3">
                           {g.examples.map((ex, i) => (
-                            <div key={i} className="border-l-2 border-klovers-yellow pl-3">
+                            <div key={i} className="border-s-2 border-klovers-yellow ps-3">
                               <p className="text-sm font-medium text-foreground">{ex.korean}</p>
-                              <p className="text-xs text-muted-foreground">{ex.english}</p>
+                              <p className="text-xs text-muted-foreground">{note(ex.english)}</p>
                             </div>
                           ))}
                         </div>
@@ -625,7 +627,7 @@ const LessonDetailPage = () => {
           <TabsContent value="dialogue">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-foreground" /> {t("textbook.dialogue")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.dialogue} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.dialogue} XP</span>
             </h2>
             {dialogue.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noDialogue")}</p>
@@ -660,7 +662,7 @@ const LessonDetailPage = () => {
                           </div>
                           <p className="text-foreground font-medium text-lg">{d.korean}</p>
                           {d.romanization && <p className="text-xs italic text-muted-foreground mt-0.5">{d.romanization}</p>}
-                          <p className="text-sm text-muted-foreground mt-1.5 border-t border-border/50 pt-1.5">{d.english}</p>
+                          <p className="text-sm text-muted-foreground mt-1.5 border-t border-border/50 pt-1.5">{note(d.english)}</p>
                         </div>
                       </div>
                     );
@@ -709,7 +711,7 @@ const LessonDetailPage = () => {
                           : "border-[#FF3131]/60"
                         : "border-border"
                     )}>
-                      <p className="font-medium text-foreground mb-3">{idx + 1}. {ex.question}</p>
+                      <p className="font-medium text-foreground mb-3">{idx + 1}. <bdi>{note(ex.question)}</bdi></p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {ex.options.map((opt, oi) => {
                           const selected = selectedAnswers[ex.id] === oi;
@@ -721,7 +723,7 @@ const LessonDetailPage = () => {
                               onClick={() => handleAnswer(ex.id, oi, ex.correct_index)}
                               disabled={revealed}
                               className={cn("focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", 
-                                "text-left px-4 py-3 rounded-lg border text-sm transition-all",
+                                "text-start px-4 py-3 rounded-lg border text-sm transition-all",
                                 revealed && isCorrect && "border-klovers-green bg-klovers-green/15 text-foreground font-medium",
                                 revealed && selected && !isCorrect && "border-[#FF3131] bg-[#FF3131]/10 text-foreground",
                                 !revealed && "border-border hover:border-klovers-yellow hover:bg-klovers-yellow/10 text-foreground",
@@ -732,7 +734,7 @@ const LessonDetailPage = () => {
                                 <span className="w-6 h-6 rounded-full border inline-flex items-center justify-center text-xs font-bold flex-shrink-0">
                                   {String.fromCharCode(65 + oi)}
                                 </span>
-                                {opt}
+                                <bdi>{note(String(opt))}</bdi>
                               </span>
                             </button>
                           );
@@ -748,7 +750,7 @@ const LessonDetailPage = () => {
                           {selectedAnswers[ex.id] === ex.correct_index
                             ? <Check className="me-1.5 inline h-4 w-4 rounded-full bg-klovers-green p-0.5 align-[-3px] text-charcoal" strokeWidth={3} aria-hidden="true" />
                             : <X className="me-1.5 inline h-4 w-4 rounded-full bg-[#FF3131] p-0.5 align-[-3px] text-charcoal" strokeWidth={3} aria-hidden="true" />}
-                          {ex.explanation}
+                          {note(ex.explanation)}
                         </div>
                       )}
                     </div>
@@ -787,7 +789,7 @@ const LessonDetailPage = () => {
           <TabsContent value="reading">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <FileText className="h-5 w-5 text-foreground" /> {t("textbook.reading")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.reading} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.reading} XP</span>
             </h2>
             {reading.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noReading")}</p>
@@ -798,7 +800,7 @@ const LessonDetailPage = () => {
                     <div key={r.id} className="rounded-xl border border-border bg-card p-5">
                       <p className="text-foreground text-lg leading-relaxed whitespace-pre-wrap mb-3">{r.korean_text}</p>
                       <hr className="border-border mb-3" />
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">{r.english_text}</p>
+                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">{note(r.english_text)}</p>
                     </div>
                   ))}
                 </div>
@@ -811,7 +813,7 @@ const LessonDetailPage = () => {
           <TabsContent value="writing">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <PenLine className="h-5 w-5 text-foreground" /> {isAr ? "تمرين الكتابة" : isId ? "Latihan Menulis" : de("Writing Practice")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.writing} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.writing} XP</span>
             </h2>
             <p className="text-sm text-muted-foreground mb-6">
               {isAr

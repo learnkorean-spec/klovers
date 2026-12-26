@@ -139,13 +139,13 @@ const TextbookPage = () => {
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
             {isDailyRoutine
-              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : isKDrama
-              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : isGrammarMastery
-              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : isId ? "pelajaran · Semua 6 Level" : de("lessons · All 6 Levels")}`
+              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : isId ? "pelajaran · Semua 6 Level" : de("lessons · All 6 Levels")}`
               : isPictureVocab
-              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : `${WORLDS.filter(w => w.topikLevel === 1).length} ${isAr ? "عوالم توبيك ١" : isId ? "dunia TOPIK 1" : de("TOPIK 1 worlds")} · ${WORLDS.filter(w => w.topikLevel === 2).length} ${isAr ? "عوالم توبيك ٢" : isId ? "dunia TOPIK 2" : de("TOPIK 2 worlds")} · ${lessons.length} ${t("textbook.heroSubtitle")}`
             }
           </p>

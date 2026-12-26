@@ -9,6 +9,7 @@ import { LessonProgressDots } from "@/components/GamificationUI";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, Lock, Gamepad2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Lesson {
@@ -45,6 +46,7 @@ function WorldHeader({
   progress: { completed: number; total: number; percent: number };
   isAr: boolean;
 }) {
+  const lessonText = useLessonTitle();
   const isComplete = progress.percent === 100;
   return (
     <div className="relative mb-2">
@@ -60,14 +62,14 @@ function WorldHeader({
           <div className="flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold text-foreground">
-                {isAr ? world.nameAr : world.name}
+                {lessonText(world.name, world.nameAr)}
               </h3>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
                 {world.nameKo}
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
-              {isAr ? world.descriptionAr : world.description}
+              {lessonText(world.description, world.descriptionAr)}
             </p>
           </div>
           <div className="text-right">
