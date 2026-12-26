@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
@@ -110,12 +111,12 @@ const TextbookHubPage = () => {
       ? "مكتبة كتب الكورية"
       : isId
       ? "Perpustakaan Buku Pelajaran Korea"
-      : "Korean Textbooks",
+      : de("Korean Textbooks"),
     description: isAr
       ? "كتب رقمية تفاعلية لتعلُّم الكورية: بطاقات مفردات، وقواعد، وحوارات، وتمارين، ونصوص للقراءة."
       : isId
       ? "Belajar bahasa Korea dengan buku pelajaran digital interaktif Klovers. Kartu kosakata, tata bahasa, dialog, latihan, dan bacaan."
-      : "Learn Korean with Klovers interactive digital textbooks. Vocabulary flashcards, grammar, dialogues, exercises and reading passages.",
+      : de("Learn Korean with Klovers interactive digital textbooks. Vocabulary flashcards, grammar, dialogues, exercises and reading passages."),
     canonical: "https://kloversegy.com/textbook",
   });
 
@@ -128,17 +129,17 @@ const TextbookHubPage = () => {
             <div className="text-center md:text-start">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-klovers-yellow text-charcoal text-sm font-bold mb-6 border border-foreground/15">
                 <KloverIcon name="books-stack" className="h-5 w-5" />
-                {isAr ? "مكتبة الكتب" : isId ? "Perpustakaan Buku" : "Book Library"}
+                {isAr ? "مكتبة الكتب" : isId ? "Perpustakaan Buku" : de("Book Library")}
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-                {isAr ? "اختيار الكتاب" : isId ? "Pilih Bukumu" : "Choose Your Book"}
+                {isAr ? "اختيار الكتاب" : isId ? "Pilih Bukumu" : de("Choose Your Book")}
               </h1>
               <p className="text-muted-foreground max-w-xl mx-auto md:mx-0 text-lg">
                 {isAr
                   ? "كل كتاب يفتح بابًا على عالم من قصة كلوفرز، ومن هناك تبدأ الرحلة."
                   : isId
                   ? "Setiap buku membuka pintu ke salah satu dunia dari kisah Klovers. Pilih satu, dan perjalanan dimulai dari sana."
-                  : "Each book opens a door into one world of the Klovers story. Pick one, and the journey starts there."}
+                  : de("Each book opens a door into one world of the Klovers story. Pick one, and the journey starts there.")}
               </p>
             </div>
             <div className="overflow-hidden rounded-3xl border border-border shadow-lg bg-muted">
@@ -151,7 +152,7 @@ const TextbookHubPage = () => {
                     ? "صديقان يدرسان الكورية مع كلوبي في مقهى"
                     : isId
                     ? "Dua teman belajar bahasa Korea bersama Cluby di kafe"
-                    : "Two friends studying Korean with Cluby at a café"
+                    : de("Two friends studying Korean with Cluby at a café")
                 }
                 className="h-full w-full object-cover aspect-[3/2]"
                 loading="eager"
@@ -176,14 +177,14 @@ const TextbookHubPage = () => {
                       src={book.image || FALLBACK_IMAGE}
                       width={1600}
                       height={900}
-                      alt={isAr ? book.altAr : isId ? book.altId : book.altEn}
+                      alt={isAr ? book.altAr : isId ? book.altId : de(book.altEn)}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
                     />
                     {hasBadge && (
                       <span className="absolute top-3 end-3 text-xs font-bold px-2.5 py-0.5 rounded-full bg-charcoal text-klovers-yellow">
-                        {isAr ? "جديد" : isId ? "BARU" : "NEW"}
+                        {isAr ? "جديد" : isId ? "BARU" : de("NEW")}
                       </span>
                     )}
                     <span className="absolute bottom-3 start-3 flex h-10 w-10 items-center justify-center rounded-full bg-klovers-yellow border-2 border-charcoal shadow-md">
@@ -192,13 +193,13 @@ const TextbookHubPage = () => {
                   </div>
                   <div className="p-6">
                     <h2 className="text-xl font-bold text-foreground mb-1">
-                      {isAr ? book.titleAr : isId ? book.titleId : book.titleEn}
+                      {isAr ? book.titleAr : isId ? book.titleId : de(book.titleEn)}
                     </h2>
                     <p className="inline-block text-xs font-semibold mb-3 px-2.5 py-1 rounded-full bg-muted text-foreground border border-border">
-                      {isAr ? book.subtitleAr : isId ? book.subtitleId : book.subtitleEn}
+                      {isAr ? book.subtitleAr : isId ? book.subtitleId : de(book.subtitleEn)}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {isAr ? book.descAr : isId ? book.descId : book.descEn}
+                      {isAr ? book.descAr : isId ? book.descId : de(book.descEn)}
                     </p>
                   </div>
                 </Link>

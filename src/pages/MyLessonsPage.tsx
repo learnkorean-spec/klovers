@@ -185,7 +185,7 @@ const isEnglishSubject = (subject: string | null | undefined) => /english/i.test
  */
 const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: CourseSeat[] }) => {
   const navigate = useNavigate();
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
   const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
@@ -373,7 +373,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const courseInfo = COURSE_LANGUAGES.find((l) => l.key === course);
   const name = roster?.full_name ?? "";
   const heading = `${c.title}${courseInfo ? ` (${ct(courseInfo.en, courseInfo.ar)})` : ""}${name ? `: ${name}` : ""}`;
-  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
+  const locale = isAr ? "ar-EG-u-nu-latn" : isId ? "id-ID" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-GB";
   const tz = getUserTimezone();
   const show = (at: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: tz }).format(at);
   // A package that ended today has no time left to show.
@@ -389,7 +389,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
 
   return (
     <div className="min-h-screen" dir={isAr ? "rtl" : "ltr"} style={voca ? { backgroundColor: VOCA_PAPER } : undefined}>
-      {voca ? <VocaStudentHeader tr={tr} toggleLanguage={toggleLanguage} /> : <Header />}
+      {voca ? <VocaStudentHeader tr={tr} /> : <Header />}
       <main id="main-content" className={voca ? "pt-10 pb-16 px-4" : "pt-24 pb-16 px-4"}>
         <div className="max-w-2xl mx-auto space-y-5">
 

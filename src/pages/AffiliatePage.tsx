@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -125,16 +126,16 @@ export default function AffiliatePage() {
   const isId = language === "id";
   const t = (key: string): string => {
     const short = key.startsWith("affiliate.") ? key.slice("affiliate.".length) : key;
-    const local = isAr ? AR_COPY[short] : isId ? ID_COPY[short] : EN_COPY[short];
+    const local = isAr ? AR_COPY[short] : isId ? ID_COPY[short] : de(EN_COPY[short]);
     return local ?? baseT(key);
   };
   useSEO({
-    title: isAr ? "برنامج الشركاء: عمولة ٢٠٪" : isId ? "Program Afiliasi: Dapatkan Komisi 20%" : "Affiliate Program: Earn 20% Commission",
+    title: isAr ? "برنامج الشركاء: عمولة ٢٠٪" : isId ? "Program Afiliasi: Dapatkan Komisi 20%" : de("Affiliate Program: Earn 20% Commission"),
     description: isAr
       ? "الانضمام إلى برنامج شركاء كلوفرز: رابط إحالة خاص وعمولة ٢٠٪ من أول دفعة لكل طالب جديد في دورات اللغة الكورية."
       : isId
       ? "Bergabung dengan program afiliasi Klovers. Dapatkan komisi 20% dari pembayaran pertama setiap siswa yang kamu referensikan untuk kursus bahasa Korea kami."
-      : "Join the Klovers affiliate program. Earn 20% of each referred student's first payment for our Korean language courses.",
+      : de("Join the Klovers affiliate program. Earn 20% of each referred student's first payment for our Korean language courses."),
     canonical: isAr ? "https://kloversegy.com/ar/affiliate" : "https://kloversegy.com/affiliate",
     alternates: { en: "https://kloversegy.com/affiliate", ar: "https://kloversegy.com/ar/affiliate" },
   });
@@ -218,7 +219,7 @@ export default function AffiliatePage() {
             {[
               { icon: "game-lucky-bag" as KloverIconName, label: t("affiliate.statCommission"), value: isAr ? "٢٠٪" : `${COMMISSION_RATE}%` },
               { icon: "student-boy-thumbsup" as KloverIconName, label: trustCopy(language).studentsTaughtLabel, value: STUDENTS_TAUGHT },
-              { icon: "calendar-blossom" as KloverIconName, label: t("affiliate.statCookieDuration"), value: isAr ? "٣٠ يومًا" : `${COOKIE_DAYS} days` },
+              { icon: "calendar-blossom" as KloverIconName, label: t("affiliate.statCookieDuration"), value: isAr ? "٣٠ يومًا" : deT`${COOKIE_DAYS} days` },
             ].map(({ icon, label, value }) => (
               <div key={label} className="bg-card border rounded-2xl p-6 flex flex-col items-center gap-2 shadow-sm">
                 <KloverIcon name={icon} className="h-12 w-12" />
@@ -237,7 +238,7 @@ export default function AffiliatePage() {
                 programme is built on, in the Klovers story style. */}
             <img
               src="/assets/cluby/picnic.webp"
-              alt={isAr ? "أصدقاء يتشاركون نزهة على ضفة نهر الهان مع كلوبي" : isId ? "Teman-teman piknik bersama Cluby di tepi Sungai Han" : "Friends sharing a picnic by the Han river with Cluby"}
+              alt={isAr ? "أصدقاء يتشاركون نزهة على ضفة نهر الهان مع كلوبي" : isId ? "Teman-teman piknik bersama Cluby di tepi Sungai Han" : de("Friends sharing a picnic by the Han river with Cluby")}
               width={1600}
               height={900}
               loading="lazy"
@@ -302,7 +303,7 @@ export default function AffiliatePage() {
                       dir="ltr"
                       value={form.email}
                       onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                      placeholder={isAr ? "" : "you@example.com"}
+                      placeholder={isAr ? "" : de("you@example.com")}
                       required
                     />
                   </div>

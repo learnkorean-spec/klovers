@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -13,7 +14,7 @@ import type { AttendanceDate } from "./types";
 export const AttendanceHistoryCard = ({ dates }: { dates: AttendanceDate[] }) => {
   const { t, tInterpolate, language } = useLanguage();
   const [open, setOpen] = useState(false);
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-GB";
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <Card>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { Landmark, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -272,27 +273,27 @@ const CultureHeritageSection = () => {
         <div className="text-center mb-12 md:mb-16 space-y-4 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-ivory/10 border border-ivory/15 px-4 py-2 rounded-full text-sm font-medium text-ivory">
             <Landmark className="h-4 w-4 text-klovers-yellow" />
-            {isAr ? "ثقافة وتاريخ" : isId ? "Budaya & Sejarah" : "Culture & History"}
+            {isAr ? "ثقافة وتاريخ" : isId ? "Budaya & Sejarah" : de("Culture & History")}
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-ivory tracking-tight leading-tight">
-            {isAr ? "لغة تفتح لك ثقافة كاملة" : isId ? "Satu Bahasa Membuka Seluruh Budaya" : "A Language Opens a Culture"}
+            {isAr ? "لغة تفتح لك ثقافة كاملة" : isId ? "Satu Bahasa Membuka Seluruh Budaya" : de("A Language Opens a Culture")}
           </h2>
           <p className="text-ivory/70 text-base md:text-lg leading-relaxed">
             {isAr
               ? "الكورية ليست مجرد قواعد ومفردات، بل تاريخ ممتد وتقاليد حية وثقافة يحبها الملايين حول العالم. كل درس هنا يصل المتعلّم بشيء حقيقي."
               : isId
                 ? "Bahasa Korea bukan sekadar tata bahasa dan kosakata, melainkan sejarah berabad-abad, tradisi yang masih hidup, dan budaya yang dicintai jutaan orang di seluruh dunia. Setiap pelajaran di sini menyentuh sesuatu yang nyata."
-                : "Korean isn't just grammar and vocabulary; it's centuries of history, living traditions, and a culture millions of people are falling for. Every lesson here touches something real."}
+                : de("Korean isn't just grammar and vocabulary; it's centuries of history, living traditions, and a culture millions of people are falling for. Every lesson here touches something real.")}
           </p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 max-w-6xl mx-auto">
           {TILES.map((tile) => {
             const slug = isAr ? tile.slugAr : isId ? tile.slugId : tile.slugEn;
-            const title = isAr ? tile.titleAr : isId ? tile.titleId : tile.titleEn;
-            const kicker = isAr ? tile.kickerAr : isId ? tile.kickerId : tile.kickerEn;
-            const blurb = isAr ? tile.blurbAr : isId ? tile.blurbId : tile.blurbEn;
-            const alt = isAr ? tile.altAr : isId ? tile.altId : tile.altEn;
+            const title = isAr ? tile.titleAr : isId ? tile.titleId : de(tile.titleEn);
+            const kicker = isAr ? tile.kickerAr : isId ? tile.kickerId : de(tile.kickerEn);
+            const blurb = isAr ? tile.blurbAr : isId ? tile.blurbId : de(tile.blurbEn);
+            const alt = isAr ? tile.altAr : isId ? tile.altId : de(tile.altEn);
 
             return (
               <Link
@@ -342,7 +343,7 @@ const CultureHeritageSection = () => {
             to="/blog"
             className="inline-flex items-center gap-2 text-ivory/80 hover:text-ivory text-sm font-semibold underline underline-offset-4 decoration-ivory/30 hover:decoration-ivory/60 transition-colors"
           >
-            {isAr ? "اكتشف المزيد عن ثقافة كوريا" : isId ? "Jelajahi lebih banyak budaya Korea" : "Discover more of Korean culture"}
+            {isAr ? "اكتشف المزيد عن ثقافة كوريا" : isId ? "Jelajahi lebih banyak budaya Korea" : de("Discover more of Korean culture")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
         </div>

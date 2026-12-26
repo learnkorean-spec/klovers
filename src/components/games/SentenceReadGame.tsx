@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
 import { Button } from "@/components/ui/button";
@@ -105,7 +106,7 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         <div className="flex items-center justify-between">
           <Badge variant="outline">Round {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : "From your lessons"}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de("From your lessons")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>

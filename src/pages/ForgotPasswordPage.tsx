@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -65,12 +66,12 @@ const ForgotPasswordPage = () => {
           (error as { status?: number }).status === 429 ||
           /seconds|rate limit/i.test(error.message ?? "");
         const description = rateLimited
-          ? (isAr ? "طُلب رابط قبل لحظات. يمكن المحاولة مرة أخرى بعد دقيقة." : isId ? "Tautan sudah diminta beberapa saat lalu. Silakan coba lagi dalam satu menit." : "A link was requested a moment ago. Please try again in a minute.")
+          ? (isAr ? "طُلب رابط قبل لحظات. يمكن المحاولة مرة أخرى بعد دقيقة." : isId ? "Tautan sudah diminta beberapa saat lalu. Silakan coba lagi dalam satu menit." : de("A link was requested a moment ago. Please try again in a minute."))
           : isServiceOutage(error)
-          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : "The server isn't responding. Check your connection and try again.")
-          : (isAr ? "يُرجى التأكد من البريد الإلكتروني والمحاولة مرة أخرى." : isId ? "Silakan periksa alamat email dan coba lagi." : "Please check the email address and try again.");
+          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : de("The server isn't responding. Check your connection and try again."))
+          : (isAr ? "يُرجى التأكد من البريد الإلكتروني والمحاولة مرة أخرى." : isId ? "Silakan periksa alamat email dan coba lagi." : de("Please check the email address and try again."));
         toast({
-          title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : "The link could not be sent",
+          title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : de("The link could not be sent"),
           description,
           variant: "destructive",
         });
@@ -80,10 +81,10 @@ const ForgotPasswordPage = () => {
       setSent(true);
     } catch (err) {
       toast({
-        title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : "The link could not be sent",
+        title: isAr ? "تعذّر إرسال الرابط" : isId ? "Tautan tidak dapat dikirim" : de("The link could not be sent"),
         description: isServiceOutage(err)
-          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : "The server isn't responding. Check your connection and try again.")
-          : (isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Silakan coba lagi." : "Please try again."),
+          ? (isAr ? "الخادم لا يستجيب. يُرجى التأكد من الاتصال والمحاولة مرة أخرى." : isId ? "Server tidak merespons. Periksa koneksi Anda dan coba lagi." : de("The server isn't responding. Check your connection and try again."))
+          : (isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Silakan coba lagi." : de("Please try again.")),
         variant: "destructive",
       });
     } finally {

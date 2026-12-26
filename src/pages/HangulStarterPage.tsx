@@ -256,9 +256,9 @@ const HangulStarterPage = () => {
               </p>
               <div dir="ltr" className="flex flex-wrap gap-6 items-center">
                 {[
-                  { syl: "가", breakdown: "ㄱ + ㅏ", meaning: isAr ? "" : '"ga"' },
-                  { syl: "한", breakdown: "ㅎ + ㅏ + ㄴ", meaning: isAr ? "" : '"han"' },
-                  { syl: "국", breakdown: "ㄱ + ㅜ + ㄱ", meaning: isAr ? "" : '"guk"' },
+                  { syl: "가", breakdown: "ㄱ + ㅏ", meaning: isAr ? "" : de('"ga"') },
+                  { syl: "한", breakdown: "ㅎ + ㅏ + ㄴ", meaning: isAr ? "" : de('"han"') },
+                  { syl: "국", breakdown: "ㄱ + ㅜ + ㄱ", meaning: isAr ? "" : de('"guk"') },
                 ].map(({ syl, breakdown, meaning }) => (
                   <div key={syl} className="flex items-center gap-3 bg-ivory dark:bg-muted border border-border rounded-xl px-4 py-3">
                     <span lang="ko" className="text-4xl font-black text-foreground">{syl}</span>

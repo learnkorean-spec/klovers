@@ -1,10 +1,12 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
+import { de } from "@/i18n/deRuntime";
 import CourseLanguageBar from "@/components/CourseLanguageBar";
 import OtherCourses from "@/components/OtherCourses";
 import CourseTrustLine from "@/components/CourseTrustLine";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
 import CoursePricing from "@/components/CoursePricing";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
+import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import Footer from "@/components/Footer";
@@ -110,7 +112,7 @@ const BudaLogoMark = ({ className = "" }: { className?: string }) => (
  * only to real sections on this one page (no Courses/Articles link to a
  * Klovers/Korean page — Voca's history notes exactly why not).
  */
-const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; toggleLanguage: () => void }) => {
+const BudaHeader = ({ isAr, tr }: { isAr: boolean; tr: TrFn; }) => {
   const { user } = useAuth();
   const navLinks = [
     { href: "#journey", label: tr("Journey", "الرحلة") },
@@ -152,10 +154,7 @@ const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
               </Link>
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={toggleLanguage} className="gap-1.5 text-xs">
-            <Globe className="h-3.5 w-3.5" />
-            {tr("العربية", "English")}
-          </Button>
+          <SiteLanguageMenu />
           <Button
             size="sm"
             asChild
@@ -175,17 +174,17 @@ const BudaHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; tog
 
 const LearnHungarianPage = () => {
   useSisterSiteFunnel("buda", "landing");
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
 
   useSEO({
     title: isAr
       ? "تعلّم المجرية بالعربية أو الإنجليزية مع ريهام الشرقاوي"
-      : "Learn Hungarian in Arabic or English, with Reham Elshrkawy",
+      : de("Learn Hungarian in Arabic or English, with Reham Elshrkawy"),
     description: isAr
       ? "دروس مجرية خاصة وجماعية عبر الإنترنت، بشرح بالعربية أو الإنجليزية، مع معلمة عاشت في بودابست وتعرف ما يحتاجه المبتدئ: للسفر، أو منحة مجرية، أو أسرة مجرية."
-      : "Private and group online Hungarian lessons, explained in Arabic or English, with a teacher who lived in Budapest and knows exactly what a beginner needs: for a move, a Hungarian scholarship, or a Hungarian family.",
+      : de("Private and group online Hungarian lessons, explained in Arabic or English, with a teacher who lived in Budapest and knows exactly what a beginner needs: for a move, a Hungarian scholarship, or a Hungarian family."),
     canonical: isAr ? "https://kloversegy.com/ar/learn-hungarian" : "https://kloversegy.com/learn-hungarian",
     alternates: {
       en: "https://kloversegy.com/learn-hungarian",
@@ -265,7 +264,7 @@ const LearnHungarianPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <BudaHeader isAr={isAr} tr={tr} toggleLanguage={toggleLanguage} />
+      <BudaHeader isAr={isAr} tr={tr} />
       <CourseLanguageBar current="hungarian" />
       <main id="main-content">
         {/* Hero — Danube-night navy, the bridge rule framing the one photo. */}
@@ -335,7 +334,7 @@ const LearnHungarianPage = () => {
                       alt={
                         isAr
                           ? "مبنى البرلمان الهنغاري على ضفاف نهر الدانوب في بودابست"
-                          : "The Hungarian Parliament Building on the Danube in Budapest"
+                          : de("The Hungarian Parliament Building on the Danube in Budapest")
                       }
                       className="h-full w-full object-cover aspect-[4/3]"
                       loading="eager"
@@ -410,11 +409,11 @@ const LearnHungarianPage = () => {
                       )}
                       <div className="flex items-center gap-2">
                         <span className="inline-block rounded-lg px-3 py-1 font-bold" style={{ backgroundColor: DANUBE, color: GOLD }}>{l.id.toUpperCase()}</span>
-                        <span className="font-bold text-foreground">{l.name[isAr ? "ar" : "en"]}</span>
+                        <span className="font-bold text-foreground">{isAr ? l.name.ar : de(l.name.en)}</span>
                       </div>
-                      <span className="mt-3 block text-sm leading-relaxed text-foreground/75">{l.summary[isAr ? "ar" : "en"]}</span>
+                      <span className="mt-3 block text-sm leading-relaxed text-foreground/75">{isAr ? l.summary.ar : de(l.summary.en)}</span>
                       <span className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs">
-                        <span className="text-foreground/60">{l.hours[isAr ? "ar" : "en"]}</span>
+                        <span className="text-foreground/60">{isAr ? l.hours.ar : de(l.hours.en)}</span>
                         <span className="inline-flex items-center gap-1 font-semibold text-foreground">
                           {tr("What you learn", "ماذا تتعلم")}
                           <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
@@ -544,7 +543,7 @@ const LearnHungarianPage = () => {
                 src={fishermansBastionPhoto}
                 width={1600}
                 height={1067}
-                alt={isAr ? "قلعة الصيادين في بودابست، المجر" : "Fisherman's Bastion in Budapest, Hungary"}
+                alt={isAr ? "قلعة الصيادين في بودابست، المجر" : de("Fisherman's Bastion in Budapest, Hungary")}
                 className="h-full w-full object-cover aspect-[4/3]"
                 loading="lazy"
                 decoding="async"

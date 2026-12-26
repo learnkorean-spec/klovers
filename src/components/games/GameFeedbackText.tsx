@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { toArabicDigits } from "@/lib/trustFigures";
 
@@ -16,5 +17,5 @@ export const CorrectText = ({ korean, xp = 5 }: { korean?: string; xp?: number }
 
 export const AnswerText = ({ answer }: { answer: string }) => {
   const { language } = useLanguage();
-  return <>{language === "ar" ? `الإجابة: ${answer}` : `Answer: ${answer}`}</>;
+  return <>{language === "ar" ? `الإجابة: ${answer}` : deT`Answer: ${answer}`}</>;
 };

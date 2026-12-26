@@ -600,7 +600,7 @@ const StudentDashboard = () => {
     return plan;
   };
 
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
+  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-GB";
   const todayStr = new Date().toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long" });
 
   const handleExportProgress = () => {

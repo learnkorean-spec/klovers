@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import type { BudaProgress } from "@/lib/budaProgress";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -18,14 +19,14 @@ export default function BudaProgressCard({ progress, total, saved, onToggle }: {
 }) {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, arabic: string) => (isAr ? arabic : en);
+  const tr = (en: string, arabic: string) => (isAr ? arabic : de(en));
   const ar = (n: number) => (isAr ? arDigits(n) : String(n));
   const classes = isAr ? CLASSES : CLASSES_EN;
   const done = progress.done.length;
   return (
     <section aria-label={tr("My progress", "تقدمي")} className="rounded-2xl border-2 border-[#0C1D2E] bg-white p-4">
       <h1 className="text-lg font-extrabold">{tr("My Hungarian progress", "تقدمي في المجرية")}</h1>
-      <p className="mt-1 text-sm">{tr(`${done} of ${CLASSES.length} classes done`, `أنهيت ${ar(done)} من ${ar(CLASSES.length)} حصص`)}</p>
+      <p className="mt-1 text-sm">{tr(deT`${done} of ${CLASSES.length} classes done`, `أنهيت ${ar(done)} من ${ar(CLASSES.length)} حصص`)}</p>
       <div role="progressbar" aria-valuemin={0} aria-valuemax={CLASSES.length} aria-valuenow={done}
         className="mt-2 h-3 overflow-hidden rounded-full border border-[#0C1D2E] bg-[#FFF9EC]">
         <div className="h-full bg-[#FFFF00]" style={{ width: `${(done / CLASSES.length) * 100}%` }} />

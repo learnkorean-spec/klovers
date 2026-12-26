@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -95,12 +96,12 @@ const UnitPlacementPage = () => {
       setStartedAt(d.startedAt || Date.now());
       setPhase("test");
       toast({
-        title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : "Test resumed",
+        title: isAr ? "تم استئناف الاختبار" : isId ? "Tes dilanjutkan" : de("Test resumed"),
         description: isAr
           ? "استُعيدت الإجابات السابقة. لا تُحفظ التسجيلات الصوتية في المسودة، فيُعاد تسجيلها."
           : isId
           ? "Jawaban sebelumnya telah dipulihkan. Rekaman suara tidak disimpan di draf, jadi perlu direkam ulang."
-          : "Your previous answers were restored. Audio recordings are not kept in the draft.",
+          : de("Your previous answers were restored. Audio recordings are not kept in the draft."),
       });
     } catch {
       // A corrupt draft is not worth surfacing — start clean.
@@ -141,7 +142,7 @@ const UnitPlacementPage = () => {
           ? "هذا المتصفح لا يدعم التسجيل الصوتي. يُترك هذا القسم فارغًا، ويقيّمه فريق التدريس في الحصة."
           : isId
           ? "Browser ini tidak mendukung perekaman suara. Biarkan bagian ini kosong, guru akan menilainya secara langsung."
-          : "This browser cannot record audio. Leave this section empty, your teacher will assess it live.",
+          : de("This browser cannot record audio. Leave this section empty, your teacher will assess it live."),
       );
       return;
     }
@@ -163,7 +164,7 @@ const UnitPlacementPage = () => {
           ? "تعذّر الوصول إلى الميكروفون. يلزم السماح للمتصفح باستخدامه، أو ترك هذا القسم ليقيّمه فريق التدريس في الحصة."
           : isId
           ? "Akses mikrofon ditolak. Izinkan di browser-mu, atau lewati bagian ini dan guru akan menilainya secara langsung."
-          : "Microphone access was denied. Allow it in your browser, or skip this section and your teacher will assess it live.",
+          : de("Microphone access was denied. Allow it in your browser, or skip this section and your teacher will assess it live."),
       );
       setRecordingId(null);
     }
@@ -229,12 +230,12 @@ const UnitPlacementPage = () => {
     if (error) {
       toast({
         variant: "destructive",
-        title: isAr ? "لم يتم الحفظ" : isId ? "Gagal disimpan" : "Could not save",
+        title: isAr ? "لم يتم الحفظ" : isId ? "Gagal disimpan" : de("Could not save"),
         description: isAr
           ? "النتيجة ظاهرة أدناه، لكن لم يتم حفظها. يمكن إعادة المحاولة أو التقاط صورة للشاشة."
           : isId
           ? "Hasilmu ditampilkan di bawah, tapi tidak tersimpan. Coba lagi, atau ambil tangkapan layar."
-          : "Your result is shown below but was not saved. Try again, or screenshot it.",
+          : de("Your result is shown below but was not saved. Try again, or screenshot it."),
       });
     } else {
       try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
@@ -253,7 +254,7 @@ const UnitPlacementPage = () => {
     );
   }
 
-  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : en);
+  const t = (ar: string, en: string, id?: string) => (isAr ? ar : isId && id ? id : de(en));
 
   // ---- render helpers -----------------------------------------------------
   const renderQuestion = (q: SejongQuestion, index: number) => (
@@ -374,7 +375,7 @@ const UnitPlacementPage = () => {
                   {t("نقطة البداية المناسبة", "Your starting point", "Titik mulaimu")}
                 </p>
                 <p className="text-2xl font-bold" dir="ltr">{result.start.labelKo}</p>
-                <p className="text-sm">{isAr ? result.start.labelAr : result.start.labelEn}</p>
+                <p className="text-sm">{isAr ? result.start.labelAr : de(result.start.labelEn)}</p>
               </div>
 
               <div>
@@ -398,7 +399,7 @@ const UnitPlacementPage = () => {
                           {passed
                             ? <CheckCircle2 className="h-4 w-4 text-charcoal dark:text-foreground shrink-0" />
                             : <AlertCircle className="h-4 w-4 text-wrong shrink-0" />}
-                          <span>{isAr ? s.titleAr : s.titleEn}</span>
+                          <span>{isAr ? s.titleAr : de(s.titleEn)}</span>
                         </span>
                         <Badge variant={passed ? "secondary" : "outline"} dir="ltr">
                           {score} / {s.max}
@@ -410,7 +411,7 @@ const UnitPlacementPage = () => {
                 <p className="text-xs text-muted-foreground mt-2">
                   {t(
                     `المجموع التلقائي ${result.mcqScore} من ${SEJONG1_MCQ_MAX} ، لكن نقطة البداية يحددها أول قسم لم يُجتز، لا المجموع.`,
-                    `Auto-graded total ${result.mcqScore} of ${SEJONG1_MCQ_MAX}, but your starting point comes from the first section you did not pass, not from the total.`,
+                    deT`Auto-graded total ${result.mcqScore} of ${SEJONG1_MCQ_MAX}, but your starting point comes from the first section you did not pass, not from the total.`,
                     `Total yang dinilai otomatis ${result.mcqScore} dari ${SEJONG1_MCQ_MAX}, tapi titik mulaimu ditentukan oleh bagian pertama yang tidak kamu lulus, bukan dari totalnya.`,
                   )}
                 </p>
@@ -470,7 +471,7 @@ const UnitPlacementPage = () => {
             {sectionStep && (
               <>
                 <CardTitle className="text-lg">
-                  {isAr ? sectionStep.titleAr : sectionStep.titleEn}
+                  {isAr ? sectionStep.titleAr : de(sectionStep.titleEn)}
                 </CardTitle>
                 <p className="text-xs text-muted-foreground" dir="ltr">{sectionStep.titleKo}</p>
               </>
@@ -488,7 +489,7 @@ const UnitPlacementPage = () => {
             {sectionStep && (
               <>
                 <p className="text-sm text-muted-foreground">
-                  {isAr ? sectionStep.instrAr : sectionStep.instrEn}
+                  {isAr ? sectionStep.instrAr : de(sectionStep.instrEn)}
                 </p>
                 {sectionStep.groupKo && (
                   <p className="text-sm font-semibold" dir="ltr">{sectionStep.groupKo}</p>
@@ -506,7 +507,7 @@ const UnitPlacementPage = () => {
                 <p className="text-xs text-muted-foreground">
                   {t(
                     `تمت الإجابة عن ${answeredInStep} من ${questionsBySection[sectionStep.id].length}. الأسئلة الفارغة جزء طبيعي من تحديد المستوى.`,
-                    `${answeredInStep} of ${questionsBySection[sectionStep.id].length} answered. Leaving questions blank is a normal part of placement.`,
+                    deT`${answeredInStep} of ${questionsBySection[sectionStep.id].length} answered. Leaving questions blank is a normal part of placement.`,
                     `${answeredInStep} dari ${questionsBySection[sectionStep.id].length} terjawab. Membiarkan soal kosong adalah hal yang wajar dalam tes penempatan.`,
                   )}
                 </p>

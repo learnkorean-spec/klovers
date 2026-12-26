@@ -1,3 +1,4 @@
+import { deT, de } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -109,7 +110,7 @@ export function TapCluby({
     ? `${alt}، اضغط ليقول جملة كورية`
     : isId
     ? `${alt}. Ketuk untuk mendengar kalimat bahasa Korea`
-    : `${alt}. Tap to hear a Korean phrase`;
+    : deT`${alt}. Tap to hear a Korean phrase`;
 
   return (
     <button
@@ -151,7 +152,7 @@ export function TapCluby({
             </span>
             <span className="block text-[11px] italic leading-tight text-muted-foreground">{line.rom}</span>
             <span lang={isAr ? "ar" : "en"} className="mt-0.5 block text-xs font-semibold leading-tight text-foreground/80">
-              {isAr ? line.ar : isId ? line.id : line.en}
+              {isAr ? line.ar : isId ? line.id : de(line.en)}
             </span>
           </span>
         </span>

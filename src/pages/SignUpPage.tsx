@@ -397,7 +397,7 @@ const SignUpPage = () => {
                 </SelectTrigger>
                 <SelectContent>
                   {LEARNING_LANGUAGES.map((l) => (
-                    <SelectItem key={l.value} value={l.value}>{l[language as "en" | "ar" | "id"] ?? l.en}</SelectItem>
+                    <SelectItem key={l.value} value={l.value}>{l[language as "en" | "ar" | "id"] ?? de(l.en)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

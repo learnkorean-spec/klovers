@@ -1,4 +1,4 @@
-import { de } from "@/i18n/deRuntime";
+import { de, deT } from "@/i18n/deRuntime";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -68,7 +68,7 @@ const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingS
   const money = (p: PackagePrice) =>
     p.currency === "EGP"
       // toLocaleString first: Arabic digits with the Arabic thousands mark.
-      ? (isAr ? `${toArabicDigits(p.amount.toLocaleString("en-US")).replace(/,/g, "٬")} جنيه` : `${p.amount.toLocaleString("en-US")} EGP`)
+      ? (isAr ? `${toArabicDigits(p.amount.toLocaleString("en-US")).replace(/,/g, "٬")} جنيه` : deT`${p.amount.toLocaleString("en-US")} EGP`)
       : (isAr ? `${toArabicDigits(p.amount)} دولار` : `$${p.amount}`);
   // EGP belongs to Egypt's own card only; every other card stays in USD, so a
   // card is priced for the visitor's country or for the first one listed on it.
@@ -78,8 +78,8 @@ const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingS
     return p ? money(p) : "";
   };
   const monthsText = (m: Duration) =>
-    m === 1 ? tr("1 Month", "شهر واحد") : tr(`${m} Months`, `${toArabicDigits(m)} أشهر`);
-  const classesText = (n: number) => tr(`${n} classes`, `${toArabicDigits(n)} ${n <= 10 ? "حصص" : "حصة"}`);
+    m === 1 ? tr("1 Month", "شهر واحد") : tr(deT`${m} Months`, `${toArabicDigits(m)} أشهر`);
+  const classesText = (n: number) => tr(deT`${n} classes`, `${toArabicDigits(n)} ${n <= 10 ? "حصص" : "حصة"}`);
 
   const explained = course === "arabic"
     ? tr("Explained in English", "الشرح بالإنجليزية")

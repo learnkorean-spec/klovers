@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -176,7 +177,7 @@ const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
           {usingLessonVocab && (
             <Badge variant="outline" className="text-xs gap-1">
               <BookOpen className="h-3 w-3" aria-hidden="true" />
-              {language === "ar" ? "من دروسك" : "From your lessons"}
+              {language === "ar" ? "من دروسك" : de("From your lessons")}
             </Badge>
           )}
         </div>

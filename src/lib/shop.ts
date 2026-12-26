@@ -11,6 +11,7 @@
  *
  * Only /shop routes import this module, so no other page pays for it.
  */
+import { de } from "@/i18n/deRuntime";
 import { useCallback, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,7 +65,7 @@ export function productDescription(p: ShopProduct, isAr: boolean) {
 
 export function formatPrice(amount: number, currency: string, isAr: boolean) {
   // A price of 0 is a free item (no card, no account): say so in words.
-  if (amount === 0) return isAr ? "مجاني" : "Free";
+  if (amount === 0) return isAr ? "مجاني" : de("Free");
   try {
     return new Intl.NumberFormat(isAr ? "ar-EG" : "en-US", {
       style: "currency",

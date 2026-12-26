@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useRef } from "react";
 import { X, Gift, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -104,7 +105,7 @@ const ExitIntentModal = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@") || email.length < 5) {
-      setError(isAr ? "أدخل بريدًا إلكترونيًا صحيحًا" : "Enter a valid email address");
+      setError(isAr ? "أدخل بريدًا إلكترونيًا صحيحًا" : de("Enter a valid email address"));
       return;
     }
     try {
@@ -138,7 +139,7 @@ const ExitIntentModal = () => {
       dir={isAr ? "rtl" : "ltr"}
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? "عرض خاص" : "Special offer"}
+      aria-label={isAr ? "عرض خاص" : de("Special offer")}
     >
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -150,7 +151,7 @@ const ExitIntentModal = () => {
         <button
           onClick={() => setShow(false)}
           className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          aria-label={isAr ? "إغلاق" : "Close"}
+          aria-label={isAr ? "إغلاق" : de("Close")}
         >
           <X className="h-5 w-5" />
         </button>
@@ -159,21 +160,21 @@ const ExitIntentModal = () => {
           <div className="text-center py-4">
             <div className="text-5xl mb-4">🎉</div>
             <h3 className="text-xl font-black text-foreground mb-2">
-              {isAr ? "ورقة الهانغول جاهزة" : "Your Hangul sheet is ready"}
+              {isAr ? "ورقة الهانغول جاهزة" : de("Your Hangul sheet is ready")}
             </h3>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {isAr
                 ? "يمكن فتحها الآن من الزر أدناه."
-                : "Open it now with the button below."}
+                : de("Open it now with the button below.")}
             </p>
             <Button asChild className="w-full gap-2 mb-3" onClick={() => setShow(false)}>
               <Link to="/hangul-starter">
-                {isAr ? "اعرض ورقة هانغول الآن" : "View Hangul Sheet Now"}
+                {isAr ? "اعرض ورقة هانغول الآن" : de("View Hangul Sheet Now")}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button variant="ghost" onClick={() => setShow(false)} className="w-full text-muted-foreground">
-              {isAr ? "رجوع للصفحة" : "Back to site"}
+              {isAr ? "رجوع للصفحة" : de("Back to site")}
             </Button>
           </div>
         ) : (
@@ -184,10 +185,10 @@ const ExitIntentModal = () => {
               </div>
               <div>
                 <p className="text-xs font-bold text-primary uppercase tracking-widest mb-0.5">
-                  {isAr ? "قبل المغادرة" : "Before you go"}
+                  {isAr ? "قبل المغادرة" : de("Before you go")}
                 </p>
                 <h3 className="text-lg font-black text-foreground leading-tight">
-                  {isAr ? "ورقة هانغول مجانية" : "Free Hangul Starter Sheet"}
+                  {isAr ? "ورقة هانغول مجانية" : de("Free Hangul Starter Sheet")}
                 </h3>
               </div>
             </div>
@@ -195,13 +196,13 @@ const ExitIntentModal = () => {
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               {isAr
                 ? "الحروف الكورية كاملة في ورقة واحدة، مع طريقة النطق الصحيحة. بلا بطاقة وبلا التزام."
-                : "The full Korean alphabet on one sheet, with pronunciation for each letter. No card, no commitment."}
+                : de("The full Korean alphabet on one sheet, with pronunciation for each letter. No card, no commitment.")}
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
               <Input
                 type="email"
-                placeholder={isAr ? "بريدك الإلكتروني" : "Your email address"}
+                placeholder={isAr ? "بريدك الإلكتروني" : de("Your email address")}
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setError(""); }}
                 className="h-12 text-base"
@@ -210,12 +211,12 @@ const ExitIntentModal = () => {
               {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
               <Button type="submit" size="lg" className="w-full gap-2 font-bold">
                 <Gift className="h-4 w-4" />
-                {isAr ? "الحصول على الورقة" : "Get the sheet"}
+                {isAr ? "الحصول على الورقة" : de("Get the sheet")}
               </Button>
             </form>
 
             <p className="text-xs text-muted-foreground text-center mt-3">
-              {isAr ? "البريد الإلكتروني محفوظ لدينا، بلا رسائل مزعجة." : "Your email is safe. No spam, ever."}
+              {isAr ? "البريد الإلكتروني محفوظ لدينا، بلا رسائل مزعجة." : de("Your email is safe. No spam, ever.")}
             </p>
           </>
         )}

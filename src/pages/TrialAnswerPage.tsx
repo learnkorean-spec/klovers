@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -51,8 +52,8 @@ export default function TrialAnswerPage() {
         {state === "full" && <><p>{tr("Your place was taken in the meantime.", "حُجز المقعد في هذه الأثناء.")}</p>{another}</>}
         {state === "ready" && row && site && (
           <>
-            <h1 className="text-2xl font-extrabold">{tr(`Hi ${row.first_name}`, `مرحبًا ${row.first_name}`)}</h1>
-            <p>{tr(`Your free ${site.en} trial class`, `حصة ${site.ar} التجريبية المجانية`)}<br /><b>{when}</b><br /><span className="text-sm">{tr("your local time", "بتوقيتك المحلي")}</span></p>
+            <h1 className="text-2xl font-extrabold">{tr(deT`Hi ${row.first_name}`, `مرحبًا ${row.first_name}`)}</h1>
+            <p>{tr(deT`Your free ${site.en} trial class`, `حصة ${site.ar} التجريبية المجانية`)}<br /><b>{when}</b><br /><span className="text-sm">{tr("your local time", "بتوقيتك المحلي")}</span></p>
             {row.started ? <><p>{tr("This class has already started.", "بدأت هذه الحصة بالفعل.")}</p>{another}</>
               : row.booking_status === "cancelled" && row.answer !== "no" ? <><p>{tr("This booking was cancelled.", "أُلغي هذا الحجز.")}</p>{another}</>
               : row.answer === "yes" ? (

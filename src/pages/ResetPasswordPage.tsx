@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -17,12 +18,12 @@ const ResetPasswordPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "كلمة مرور جديدة | كلوفرز" : isId ? "Atur Ulang Kata Sandi | Klovers" : "Reset Password | Klovers",
+    title: isAr ? "كلمة مرور جديدة | كلوفرز" : isId ? "Atur Ulang Kata Sandi | Klovers" : de("Reset Password | Klovers"),
     description: isAr
       ? "تعيين كلمة مرور جديدة لحساب كلوفرز."
       : isId
       ? "Atur kata sandi baru untuk akun Klovers Anda."
-      : "Set a new password for your Klovers account.",
+      : de("Set a new password for your Klovers account."),
     noindex: true,
   });
   const [password, setPassword] = useState("");
@@ -81,10 +82,10 @@ const ResetPasswordPage = () => {
       result = await withTimeout(supabase.auth.updateUser({ password }), 15000, "update password");
     } catch (err) {
       toast({
-        title: isAr ? "تعذّر حفظ كلمة المرور" : isId ? "Kata sandi tidak dapat disimpan" : "The password could not be saved",
+        title: isAr ? "تعذّر حفظ كلمة المرور" : isId ? "Kata sandi tidak dapat disimpan" : de("The password could not be saved"),
         description: isServiceOutage(err)
-          ? (isAr ? "الخادم لا يستجيب. يُرجى المحاولة مرة أخرى بعد لحظات." : isId ? "Server tidak merespons. Silakan coba lagi sebentar lagi." : "The server isn't responding. Please try again in a moment.")
-          : (isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Silakan coba lagi." : "Please try again."),
+          ? (isAr ? "الخادم لا يستجيب. يُرجى المحاولة مرة أخرى بعد لحظات." : isId ? "Server tidak merespons. Silakan coba lagi sebentar lagi." : de("The server isn't responding. Please try again in a moment."))
+          : (isAr ? "يُرجى المحاولة مرة أخرى." : isId ? "Silakan coba lagi." : de("Please try again.")),
         variant: "destructive",
       });
       setLoading(false);
@@ -104,12 +105,12 @@ const ResetPasswordPage = () => {
         toast({ title: t("auth.samePassword"), variant: "destructive" });
       } else if (msg.includes("weak") || msg.includes("at least") || msg.includes("should contain") || msg.includes("password should")) {
         toast({
-          title: isAr ? "كلمة المرور ضعيفة" : isId ? "Kata sandi ini terlalu lemah" : "This password is too weak",
+          title: isAr ? "كلمة المرور ضعيفة" : isId ? "Kata sandi ini terlalu lemah" : de("This password is too weak"),
           description: isAr
             ? "يُرجى اختيار كلمة مرور أطول تجمع بين حروف وأرقام."
             : isId
             ? "Silakan pilih kata sandi yang lebih panjang dengan campuran huruf dan angka."
-            : "Please choose a longer password that mixes letters and numbers.",
+            : de("Please choose a longer password that mixes letters and numbers."),
           variant: "destructive",
         });
       } else if (status === 401 || status === 403 || msg.includes("session") || msg.includes("jwt") || msg.includes("expired")) {
@@ -117,8 +118,8 @@ const ResetPasswordPage = () => {
         setSessionReady(false);
       } else {
         toast({
-          title: isAr ? "تعذّر حفظ كلمة المرور" : isId ? "Kata sandi tidak dapat disimpan" : "The password could not be saved",
-          description: isAr ? "يُرجى المحاولة مرة أخرى بعد لحظات." : isId ? "Silakan coba lagi sebentar lagi." : "Please try again in a moment.",
+          title: isAr ? "تعذّر حفظ كلمة المرور" : isId ? "Kata sandi tidak dapat disimpan" : de("The password could not be saved"),
+          description: isAr ? "يُرجى المحاولة مرة أخرى بعد لحظات." : isId ? "Silakan coba lagi sebentar lagi." : de("Please try again in a moment."),
           variant: "destructive",
         });
       }
@@ -129,7 +130,7 @@ const ResetPasswordPage = () => {
     await supabase.auth.signOut();
 
     toast({
-      title: isAr ? "حُفظت كلمة المرور الجديدة" : isId ? "Kata sandi baru tersimpan" : "New password saved",
+      title: isAr ? "حُفظت كلمة المرور الجديدة" : isId ? "Kata sandi baru tersimpan" : de("New password saved"),
       description: t("auth.passwordUpdated"),
     });
     navigate("/login");

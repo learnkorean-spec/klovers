@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useMemo } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import { useNavigate } from "react-router-dom";
@@ -23,10 +24,10 @@ const EnrollPage = () => {
   // Page-language title and description; noindex because the page needs a
   // signed-in student (28 Sep 2026), like the other sign-in pages.
   useSEO({
-    title: language === "ar" ? "التسجيل في دورة" : "Enroll Now",
+    title: language === "ar" ? "التسجيل في دورة" : de("Enroll Now"),
     description: language === "ar"
       ? "التسجيل في دورة كورية من كلوفرز: اختيار الخطة والمدة وطريقة الدفع."
-      : "Enroll in a Klovers Korean course: choose a plan, a duration and a payment method.",
+      : de("Enroll in a Klovers Korean course: choose a plan, a duration and a payment method."),
     canonical: "https://kloversegy.com/enroll",
     noindex: true,
   });
@@ -165,13 +166,13 @@ const EnrollPage = () => {
           <div className="flex items-center gap-4 bg-card border border-border rounded-2xl px-5 py-4 shadow-sm">
             <img
               src={rehamPhoto}
-              alt={language === "ar" ? "المعلّمة ريهام" : "Teacher Reham"}
+              alt={language === "ar" ? "المعلّمة ريهام" : de("Teacher Reham")}
               className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0"
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <p className="font-bold text-foreground">
-                  {language === "ar" ? "المعلّمة ريهام" : "Teacher Reham"} <span lang="ko">선생님</span>
+                  {language === "ar" ? "المعلّمة ريهام" : de("Teacher Reham")} <span lang="ko">선생님</span>
                 </p>
                 <span className="text-xs bg-primary/10 text-primary font-semibold px-2 py-0.5 rounded-full">{t("enrollForm.certifiedTeacher")}</span>
               </div>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import { X, Download } from "lucide-react";
@@ -77,7 +78,7 @@ export default function InstallPrompt() {
   return (
     <div
       role="dialog"
-      aria-label={isAr ? "تثبيت تطبيق كلوفرز" : isId ? "Pasang aplikasi Klovers" : "Install Klovers app"}
+      aria-label={isAr ? "تثبيت تطبيق كلوفرز" : isId ? "Pasang aplikasi Klovers" : de("Install Klovers app")}
       aria-modal="false"
       className="fixed bottom-20 left-4 right-4 md:left-auto md:right-6 md:w-80 z-[200] bg-card border border-border rounded-xl shadow-xl p-4 flex items-start gap-3 animate-in slide-in-from-bottom-4 duration-300"
     >
@@ -86,20 +87,20 @@ export default function InstallPrompt() {
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className="font-semibold text-sm text-foreground leading-tight">{isAr ? "تثبيت تطبيق كلوفرز" : isId ? "Pasang Aplikasi Klovers" : "Install Klovers App"}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? "افتح دروسك وألعابك من الشاشة الرئيسية بلمسة واحدة." : isId ? "Buka pelajaran dan permainan langsung dari layar utama." : "Open your lessons and games from your home screen in one tap."}</p>
+        <p className="font-semibold text-sm text-foreground leading-tight">{isAr ? "تثبيت تطبيق كلوفرز" : isId ? "Pasang Aplikasi Klovers" : de("Install Klovers App")}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? "افتح دروسك وألعابك من الشاشة الرئيسية بلمسة واحدة." : isId ? "Buka pelajaran dan permainan langsung dari layar utama." : de("Open your lessons and games from your home screen in one tap.")}</p>
         <button
           onClick={handleInstall}
           className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Download className="w-3 h-3" aria-hidden="true" />
-          {isAr ? "الإضافة إلى الشاشة الرئيسية" : isId ? "Tambahkan ke Layar Utama" : "Add to Home Screen"}
+          {isAr ? "الإضافة إلى الشاشة الرئيسية" : isId ? "Tambahkan ke Layar Utama" : de("Add to Home Screen")}
         </button>
       </div>
 
       <button
         onClick={handleDismiss}
-        aria-label={isAr ? "إغلاق نافذة التثبيت" : isId ? "Tutup jendela pemasangan" : "Dismiss install prompt"}
+        aria-label={isAr ? "إغلاق نافذة التثبيت" : isId ? "Tutup jendela pemasangan" : de("Dismiss install prompt")}
         className="flex-shrink-0 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <X className="w-4 h-4" />

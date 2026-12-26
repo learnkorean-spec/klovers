@@ -40,7 +40,7 @@ function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) 
   const days = daysUntil(d);
   if (days === 0) return t("dashboardPage.todayPlain");
   if (days === 1) return t("dashboardPage.tomorrowPlain");
-  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US";
+  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-US";
   return date.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" });
 }
 

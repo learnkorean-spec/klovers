@@ -99,7 +99,7 @@ const FreeTrialPage = () => {
     Math.max(0, (slot.capacity ?? 0) - (slot.bookedCount ?? 0));
 
   const SLOT_HIGHLIGHTS = useMemo(() => {
-    const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US";
+    const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-US";
     const tz = viewerTimezone();
     // Page-language slots first (stable: the hook already sorts by start time).
     // Then the most booked session first (Re, 22 Dec 2026), so new students join it.

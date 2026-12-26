@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Home, Gamepad2, BookOpen, HelpCircle, FileText, Phone } from "lucide-react";
 
 const NotFound = () => {
-  useSEO({ title: "Page Not Found", description: "This page doesn't exist.", noindex: true });
+  useSEO({ title: de("Page Not Found"), description: "This page doesn't exist.", noindex: true });
   const location = useLocation();
   const { language } = useLanguage();
   const isAr = language === "ar";

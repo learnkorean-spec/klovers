@@ -1,3 +1,4 @@
+import { deDeep } from "@/i18n/deRuntime";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -26,7 +27,10 @@ export interface LegalContent {
   sections: LegalSection[];
 }
 
-const LegalDocument = ({ content, isAr }: { content: LegalContent; isAr: boolean }) => (
+const LegalDocument = ({ content: source, isAr }: { content: LegalContent; isAr: boolean }) => {
+  // German and Chinese are mapped from the English text; their "last updated" line says English prevails.
+  const content = (isAr ? source : deDeep(source)) as LegalContent;
+  return (
   <div className="min-h-screen">
     <Header />
     <main id="main-content" className="pt-16">
@@ -69,6 +73,7 @@ const LegalDocument = ({ content, isAr }: { content: LegalContent; isAr: boolean
     </main>
     <Footer />
   </div>
-);
+  );
+};
 
 export default LegalDocument;

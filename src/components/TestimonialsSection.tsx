@@ -188,7 +188,7 @@ const ReviewCard = ({
         <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-klovers-yellow text-3xl font-extrabold leading-none text-charcoal">
           <span className="translate-y-1.5">{review.lang === "ar" ? "\u201D" : "\u201C"}</span>
         </span>
-        <span className="text-xs font-semibold text-muted-foreground">{isAr ? "فيسبوك" : "Facebook"}</span>
+        <span className="text-xs font-semibold text-muted-foreground">{isAr ? "فيسبوك" : de("Facebook")}</span>
       </div>
       <blockquote className="flex-1 text-[15px] leading-relaxed text-foreground">{noEmoji(review.text)}</blockquote>
       <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
@@ -203,7 +203,7 @@ const ReviewCard = ({
           <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
             <KloverIcon name="badge-blossom" className="h-4 w-4" />
             <span className="font-semibold text-foreground/80">
-              {isAr ? "توصية" : isId ? "Merekomendasikan" : "Recommends"}
+              {isAr ? "توصية" : isId ? "Merekomendasikan" : de("Recommends")}
             </span>
             <span>· {isAr ? arDate(review.date) : review.date}</span>
           </div>
@@ -333,7 +333,7 @@ const TestimonialsSection = () => {
               ? `${toArabicDigits(FACEBOOK_RECOMMENDATIONS.percent)}٪ يوصون بها`
               : isId
               ? `${FACEBOOK_RECOMMENDATIONS.percent}% merekomendasikan`
-              : `${FACEBOOK_RECOMMENDATIONS.percent}% recommend`}
+              : deT`${FACEBOOK_RECOMMENDATIONS.percent}% recommend`}
           </span>
           <span className="text-muted-foreground text-sm">
             {isAr

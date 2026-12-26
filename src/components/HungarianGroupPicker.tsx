@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -200,12 +201,12 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
             <div key={s.id} className="rounded-xl border bg-background p-4" style={{ borderColor: i === 0 && almost(s) ? accentColor : undefined, borderWidth: i === 0 && almost(s) ? 2 : 1 }}>
               {i === 0 && almost(s) && (
                 <p className="mb-1 text-xs font-semibold" style={{ color: accentColor }}>
-                  {tr(`Only ${s.min_to_run - s.taken} more needed to start`, `ينقصها ${s.min_to_run - s.taken} فقط لتبدأ`)}
+                  {tr(deT`Only ${s.min_to_run - s.taken} more needed to start`, `ينقصها ${s.min_to_run - s.taken} فقط لتبدأ`)}
                 </p>
               )}
               {s.kind === "suggested" && s.status === "forming" && (
                 <p className="mb-1 text-xs text-foreground/70">
-                  {tr(`New time suggested by a student. Open for ${daysLeft} more days.`, `موعد جديد اقترحه طالب. متاح ${daysLeft} أيام أخرى.`)}
+                  {tr(deT`New time suggested by a student. Open for ${daysLeft} more days.`, `موعد جديد اقترحه طالب. متاح ${daysLeft} أيام أخرى.`)}
                 </p>
               )}
               {!level && levelLabel(course, s, tr) && (
@@ -226,7 +227,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                       ? tr("Enough students to start", "اكتمل العدد للبدء")
                       : s.taken === 0
                       ? tr("Starts when 3 students join. Be the first.".replace("3", String(s.min_to_run)), `تبدأ عند انضمام ${s.min_to_run} طلاب. كن أول المنضمين.`)
-                      : tr(`${s.taken} of ${s.min_to_run} students needed to start`, `${s.taken} من ${s.min_to_run} طلاب مطلوبين للبدء`)}
+                      : tr(deT`${s.taken} of ${s.min_to_run} students needed to start`, `${s.taken} من ${s.min_to_run} طلاب مطلوبين للبدء`)}
                 </p>
               </div>
               <Button className="mt-3 w-full" disabled={full} onClick={() => setChosen(s)} style={{ backgroundColor: accentColor, color: "#fff" }}>
@@ -312,8 +313,8 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                 {priceLabel() && (
                   <p className="text-sm text-foreground/70">
                     {packageLabel
-                      ? tr(`Your package: ${priceLabel()}.`, `باقتك: ${priceLabel()}.`)
-                      : tr(`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
+                      ? tr(deT`Your package: ${priceLabel()}.`, `باقتك: ${priceLabel()}.`)
+                      : tr(deT`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
                   </p>
                 )}
                 {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

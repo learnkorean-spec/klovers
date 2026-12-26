@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import MessageBox from "@/components/MessageBox";
@@ -32,13 +33,13 @@ const MessageBoxHost = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-md" dir={isAr ? "rtl" : "ltr"}>
         <DialogHeader>
-          <DialogTitle>{isAr ? "راسلنا" : isId ? "Kirim pesan" : "Send us a message"}</DialogTitle>
+          <DialogTitle>{isAr ? "راسلنا" : isId ? "Kirim pesan" : de("Send us a message")}</DialogTitle>
           <DialogDescription>
             {isAr
               ? "اكتب سؤالك وسنرد عليك في أقرب وقت."
               : isId
               ? "Tulis pertanyaan Anda dan kami akan segera membalas."
-              : "Write your question and we will reply as soon as we can."}
+              : de("Write your question and we will reply as soon as we can.")}
           </DialogDescription>
         </DialogHeader>
         <MessageBox key={nonce} cta={detail.cta} prefill={detail.prefill} onSent={() => setTimeout(() => setOpen(false), 2500)} />

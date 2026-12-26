@@ -1,3 +1,4 @@
+import { deT, de, deDeep } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -24,7 +25,7 @@ export default function CoursePlacementPage() {
 function Test({ course }: { course: SisterCourse }) {
   const { lang, tr, at } = useCourseLang();
   const { ink, accent, levels: levelsPath } = COURSE_BRAND[course];
-  const meta = PLACEMENT_META[course][lang];
+  const meta = deDeep(PLACEMENT_META[course][lang]) as (typeof PLACEMENT_META)[typeof course]["en"];
   const path = `/placement-test/${course}`;
   useSEO({
     title: meta.title, description: meta.description, canonical: `https://kloversegy.com${at(path)}`,
@@ -42,8 +43,8 @@ function Test({ course }: { course: SisterCourse }) {
   const track = test === "fusha" || test === "egyptian" ? test : undefined;
   const pages = course === "english" ? ENGLISH_LEVEL_PAGES : ARABIC_LEVEL_PAGES.filter((l) => l.track === (track ?? "fusha"));
   const nameOf = (i: number) => course === "hungarian"
-    ? { id: HU_LEVELS[i].id, code: HU_LEVELS[i].id.toUpperCase(), name: HU_LEVELS[i].name[lang], summary: HU_LEVELS[i].summary[lang], enrol: "/enroll/hungarian" }
-    : { id: pages[i].id, code: pages[i].code, name: pages[i].name[lang], summary: pages[i].summary[lang],
+    ? { id: HU_LEVELS[i].id, code: HU_LEVELS[i].id.toUpperCase(), name: de(HU_LEVELS[i].name[lang]), summary: de(HU_LEVELS[i].summary[lang]), enrol: "/enroll/hungarian" }
+    : { id: pages[i].id, code: pages[i].code, name: de(pages[i].name[lang]), summary: de(pages[i].summary[lang]),
       enrol: `/enroll/${course}?level=${pages[i].key}${track ? `&track=${track}` : ""}` };
 
   const start = (key: PlacementTestKey) => { setTest(key); setAnswers([]); setPlaced(null); };
@@ -108,7 +109,7 @@ function Test({ course }: { course: SisterCourse }) {
           <p className="text-3xl font-extrabold"><bdi>{result.code}</bdi> · {result.name}</p>
           <p className="leading-relaxed">{result.summary}</p>
           <p className="text-sm leading-relaxed">{tr(
-            `This is a quick estimate: ${PASS_PER_LEVEL} right answers out of 4 open the next level. The teacher confirms it with you in the free trial.`,
+            deT`This is a quick estimate: ${PASS_PER_LEVEL} right answers out of 4 open the next level. The teacher confirms it with you in the free trial.`,
             `هذا تقدير سريع: ${PASS_PER_LEVEL} إجابات صحيحة من 4 تفتح المستوى التالي. وتؤكده المعلمة معك في الحصة التجريبية المجانية.`)}</p>
           <Link to={at(result.enrol)} className={button} style={dark}>{tr("Choose my classes", "اختر حصصك")}</Link>
           <Link to={at(`${levelsPath}/${result.id}`)} className={button} style={{ borderColor: ink }}>{tr("What I learn at this level", "ماذا أتعلم في هذا المستوى")}</Link>

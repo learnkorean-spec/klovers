@@ -4,6 +4,7 @@
  * generated from the article files) so the landing pages do not ship every
  * article body; the full library is lazy-loaded on /…/articles.
  */
+import { deT, de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ARTICLE_TITLES } from "@/content/articleTitles";
 
@@ -24,10 +25,10 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: ink }}>
-            {isAr ? `مقالات لتعلّم ${langAr}` : `Articles on learning ${langEn}`}
+            {isAr ? `مقالات لتعلّم ${langAr}` : deT`Articles on learning ${de(langEn)}`}
           </h2>
           <Link to={`${isAr ? "/ar" : ""}${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
-            {isAr ? `كل المقالات (${list.length})` : `All ${list.length} articles`}
+            {isAr ? `كل المقالات (${list.length})` : deT`All ${list.length} articles`}
           </Link>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : "en"}>
@@ -38,8 +39,8 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
               className="rounded-2xl border-2 bg-white p-5 transition hover:-translate-y-0.5"
               style={{ borderColor: ink }}
             >
-              <h3 className="text-lg font-bold leading-snug" style={{ color: ink }}>{isAr ? a.title : a.titleEn}</h3>
-              <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{isAr ? a.description : a.descriptionEn}</p>
+              <h3 className="text-lg font-bold leading-snug" style={{ color: ink }}>{isAr ? a.title : de(a.titleEn)}</h3>
+              <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{isAr ? a.description : de(a.descriptionEn)}</p>
             </Link>
           ))}
         </div>

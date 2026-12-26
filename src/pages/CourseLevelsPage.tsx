@@ -1,3 +1,4 @@
+import { deDeep } from "@/i18n/deRuntime";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import { FaqList } from "@/components/PageFaq";
@@ -11,12 +12,15 @@ import { COURSE_LEVEL_LABELS, COURSE_LEVEL_SETS, courseLevelMeta, type CourseLev
 export default function CourseLevelsPage({ course }: { course: "english" | "arabic" }) {
   const { level: param } = useParams();
   const { lang, isAr, tr, at } = useCourseLang();
-  const set = COURSE_LEVEL_SETS[course];
+  const rawSet = COURSE_LEVEL_SETS[course];
+  // Arabic is written in the data; German and Chinese are mapped from the English text.
+  const set = (isAr ? rawSet : deDeep(rawSet)) as typeof rawSet;
   const { ink, accent } = COURSE_BRAND[course];
   const level = set.pages.find((l) => l.id === param?.toLowerCase());
   const path = level ? `${set.path}/${level.id}` : set.path;
-  const meta = level ? courseLevelMeta(course, level, lang) : set[lang];
-  const L = COURSE_LEVEL_LABELS[lang];
+  const rawLevel = level && rawSet.pages.find((l) => l.id === level.id)!;
+  const meta = rawLevel ? deDeep(courseLevelMeta(course, rawLevel, lang)) : set[lang];
+  const L = deDeep(COURSE_LEVEL_LABELS[lang]) as (typeof COURSE_LEVEL_LABELS)["en"];
   useSEO({
     title: meta.title, description: meta.description, canonical: `https://kloversegy.com${at(path)}`,
     alternates: { en: `https://kloversegy.com${path}`, ar: `https://kloversegy.com/ar${path}` },
@@ -84,7 +88,7 @@ export default function CourseLevelsPage({ course }: { course: "english" | "arab
               : tr("Private classes are available at this level now. A group opens when students ask for it.", "الحصص الخاصة متاحة في هذا المستوى الآن، وتُفتح مجموعة عندما يطلبها الطلاب.")}
           </p>
           <Link to={at(enrol!)} className="flex min-h-12 items-center justify-center rounded-full border-2 bg-white px-4 text-center font-bold" style={{ borderColor: ink }}>{L.enrol}</Link>
-          <FaqList items={levelFaq(course, level, lang)} lang={lang} />
+          <FaqList items={deDeep(levelFaq(course, rawLevel!, lang))} lang={lang} />
         </>
       )}
       <p className="text-xs leading-relaxed">{set[lang].note}</p>

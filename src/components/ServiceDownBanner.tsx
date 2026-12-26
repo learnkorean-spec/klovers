@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "@/lib/siteConfig";
 
@@ -33,18 +34,18 @@ const ServiceDownBanner = () => {
 
   // Only the visitor's language, never both (Re's rule, 10 Dec 2026).
   const isAr = document.documentElement.lang === "ar";
-  const message = encodeURIComponent(isAr ? "مرحبًا، أريد الحجز أو الاستفسار عن حصتي." : "Hi, I want to book or ask about my class.");
+  const message = encodeURIComponent(isAr ? "مرحبًا، أريد الحجز أو الاستفسار عن حصتي." : de("Hi, I want to book or ask about my class."));
 
   return (
     <div role="alert" className="fixed inset-x-3 top-20 z-[60] mx-auto max-w-md rounded-2xl border-2 border-charcoal bg-klovers-yellow p-4 text-center text-sm font-semibold text-[#2E2E2E] shadow-lg">
       <p dir={isAr ? "rtl" : "ltr"}>
         {isAr
           ? "التسجيل وتسجيل الدخول متوقفان مؤقتًا. للحجز أو لمعرفة رابط الحصة، يمكن التواصل معنا على واتساب."
-          : "Sign up and login are paused for now. Message us on WhatsApp to book or get your class link."}
+          : de("Sign up and login are paused for now. Message us on WhatsApp to book or get your class link.")}
       </p>
       <div className="mt-3 flex justify-center gap-2">
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#2E2E2E] px-4 py-2 text-white">{isAr ? "واتساب" : "WhatsApp"}</a>
-        <button type="button" onClick={() => setDown(false)} className="rounded-full border-2 border-[#2E2E2E] px-4 py-2">{isAr ? "إغلاق" : "Close"}</button>
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#2E2E2E] px-4 py-2 text-white">{isAr ? "واتساب" : de("WhatsApp")}</a>
+        <button type="button" onClick={() => setDown(false)} className="rounded-full border-2 border-[#2E2E2E] px-4 py-2">{isAr ? "إغلاق" : de("Close")}</button>
       </div>
     </div>
   );

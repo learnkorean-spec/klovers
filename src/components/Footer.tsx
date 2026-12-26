@@ -165,7 +165,7 @@ const Footer = () => {
             >
               <img
                 src="https://www.teacheron.com/resources/assets/img/badges/writeToReview.png"
-                alt="Write a review for Reham on TeacherOn"
+                alt={de("Write a review for Reham on TeacherOn")}
                 width={160}
                 height={68}
                 loading="lazy"

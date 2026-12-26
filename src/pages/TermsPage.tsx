@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/lib/siteConfig";
@@ -167,12 +168,12 @@ const TermsPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "شروط الخدمة" : isId ? "Syarat Layanan" : "Terms of Service",
+    title: isAr ? "شروط الخدمة" : isId ? "Syarat Layanan" : de("Terms of Service"),
     description: isAr
       ? "شروط حصص كلوفرز المباشرة للغة الكورية عبر الإنترنت: الحسابات والمدفوعات وضمان الحصة الأولى والاسترداد والحصص الفائتة وقواعد السلوك."
       : isId
       ? "Syarat untuk kelas bahasa Korea langsung Klovers: akun, pembayaran, garansi kelas pertama, pengembalian dana, kelas yang terlewat, dan tata tertib."
-      : "The terms for Klovers' live online Korean classes: accounts, payments, the first class guarantee, refunds, missed classes and conduct.",
+      : de("The terms for Klovers' live online Korean classes: accounts, payments, the first class guarantee, refunds, missed classes and conduct."),
     canonical: isAr ? "https://kloversegy.com/ar/terms" : "https://kloversegy.com/terms",
     alternates: { en: "https://kloversegy.com/terms", ar: "https://kloversegy.com/ar/terms" },
   });

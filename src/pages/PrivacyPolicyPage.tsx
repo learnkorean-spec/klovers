@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/lib/siteConfig";
@@ -208,12 +209,12 @@ const PrivacyPolicyPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : "Privacy Policy",
+    title: isAr ? "سياسة الخصوصية" : isId ? "Kebijakan Privasi" : de("Privacy Policy"),
     description: isAr
       ? "كيف تجمع كلوفرز بياناتك الشخصية وتستخدمها وتحميها، والخدمات التي تُشارَك معها، وطريقة الاطلاع عليها أو حذفها."
       : isId
       ? "Bagaimana Klovers mengumpulkan, menggunakan dan melindungi informasi pribadimu, layanan apa saja yang kami bagikan datanya, dan cara mengakses atau menghapusnya."
-      : "How Klovers collects, uses and protects your personal information, which services we share it with, and how to access or delete it.",
+      : de("How Klovers collects, uses and protects your personal information, which services we share it with, and how to access or delete it."),
     canonical: isAr ? "https://kloversegy.com/ar/privacy-policy" : "https://kloversegy.com/privacy-policy",
     alternates: { en: "https://kloversegy.com/privacy-policy", ar: "https://kloversegy.com/ar/privacy-policy" },
   });

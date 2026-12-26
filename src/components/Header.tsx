@@ -216,7 +216,7 @@ const Header = () => {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="min-h-11 gap-1.5 text-xs px-2 xl:px-3">
                   <Globe className="h-3.5 w-3.5" />
-                  {language === "ar" ? "العربية" : language === "id" ? "Bahasa" : language === "de" ? "Deutsch" : language === "zh" ? "中文" : "English"}
+                  {language === "ar" ? "العربية" : language === "id" ? "Bahasa" : language === "de" ? de("Deutsch") : language === "zh" ? "中文" : de("English")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

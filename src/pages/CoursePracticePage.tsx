@@ -1,3 +1,4 @@
+import { de, deDeep } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Volume2 } from "lucide-react";
@@ -63,7 +64,7 @@ function useHasVoice(lang: string) {
 function Practice({ course }: { course: SisterCourse }) {
   const { isAr, lang, tr, at } = useCourseLang();
   const { ink, accent } = COURSE_BRAND[course];
-  const meta = PRACTICE_META[course][lang];
+  const meta = deDeep(PRACTICE_META[course][lang]) as (typeof PRACTICE_META)[typeof course]["en"];
   const path = `/practice/${course}`;
   useSEO({
     title: meta.title, description: meta.description, canonical: `https://kloversegy.com${at(path)}`,
@@ -115,7 +116,7 @@ function Practice({ course }: { course: SisterCourse }) {
 
   return (
     <CourseShell course={course} active="practice">
-      <h1 className="text-3xl font-extrabold">{theme ? theme[lang] : meta.h1}</h1>
+      <h1 className="text-3xl font-extrabold">{theme ? de(theme[lang]) : meta.h1}</h1>
 
       {!theme && (
         <>
@@ -130,7 +131,7 @@ function Practice({ course }: { course: SisterCourse }) {
           <div className="grid gap-3 sm:grid-cols-2">
             {PRACTICE_THEMES.map((t) => (
               <button key={t.id} type="button" onClick={() => { setTheme(t); setTasks(null); window.scrollTo(0, 0); }} className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border bg-white p-4 text-start">
-                <b>{t[lang]}</b>{scores[t.id] && <bdi className="text-sm">{scores[t.id]}</bdi>}
+                <b>{de(t[lang])}</b>{scores[t.id] && <bdi className="text-sm">{scores[t.id]}</bdi>}
               </button>
             ))}
           </div>

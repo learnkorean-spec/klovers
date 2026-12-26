@@ -162,7 +162,7 @@ export function levelFaq(course, level, lang) {
   return [
     { q: `What can you do at ${n}?`, a: `You can ${can.map(lower).join("; ")}.` },
     { q: `What do you study at ${n}?`, a: `${learn.join("; ")}.` },
-    ...(hours ? [{ q: `How many hours does it take to reach ${n}?`, a: `About ${hours} from zero. This is an unofficial estimate and depends on how much you study each week.` }] : []),
+    ...(hours ? [{ q: `How many hours does it take to reach ${n}?`, a: `${/^more/.test(hours) ? hours.replace(/^m/, "M") : `About ${hours.replace(/^about /, "")}`} from zero. This is an unofficial estimate and depends on how much you study each week.` }] : []),
     { q: `How do I know if ${code} is my level?`, a: tested ? `Take the short free test at ${test}. The teacher, Reham Elshrkawy, confirms your level in a free trial class.` : "The teacher, Reham Elshrkawy, finds your level with you in a free trial class. The short test on this site goes up to B2." },
   ];
 }
