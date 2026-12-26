@@ -151,7 +151,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
   const { tr, p } = useArticleLang(brand);
   return (
   <header className="sticky top-0 z-40 border-b border-white/10 text-white" style={{ backgroundColor: brand.ink }}>
-    <div className="container mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+    <div className="container mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:gap-3">
       <Link to={p(brand.path)} className="text-xl font-extrabold tracking-tight">
         {brand.name}
       </Link>
@@ -160,7 +160,7 @@ const BrandBar = ({ brand }: { brand: Brand }) => {
           {tr("Articles", "المقالات")}
         </Link>
         <SiteLanguageMenu className="hover:bg-white/10" />
-        <Button size="sm" asChild className="rounded-full font-semibold" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
+        <Button size="sm" asChild className="rounded-full px-2.5 text-xs font-semibold sm:px-3 sm:text-sm" style={{ backgroundColor: brand.signal, color: brand.signalText }}>
           <Link to={p(`${brand.path}${brand.trial ?? "#trial"}`)}>{tr("Book a trial", "احجز حصة تجريبية")}</Link>
         </Button>
       </nav>

@@ -34,8 +34,8 @@ for b in ('\n'+open(F).read()).split('\n=== ')[1:]:
     if 'DUP' in e or any(x.startswith('NOPIC') for x in e): continue
     A.append(a);have.add(slug);T.add(a['title'])
 # Arabic next to Chinese punctuation: a left-to-right mark keeps the browser from swapping two Arabic words around it
-if L_=='zh' and B=='maktub':
-    mark=lambda o:{k:(v if k in('slug','pic') else mark(v)) for k,v in o.items()} if isinstance(o,dict) else [mark(x) for x in o] if isinstance(o,list) else re.sub(r'(?<=[\u0600-\u06ff])(\s?)([：、，。；（）！？“”])','\\1\u200e\\2',o) if isinstance(o,str) else o
+if B=='maktub':
+    mark=lambda o:{k:(v if k in('slug','pic') else mark(v)) for k,v in o.items()} if isinstance(o,dict) else [mark(x) for x in o] if isinstance(o,list) else re.sub(r'(?<=[\u0600-\u06ff])(\s?)([：、，。；（）！？“”,.;:()!?])','\\1\u200e\\2',o) if isinstance(o,str) else o
     A=mark(A)
 json.dump(A,open(lib(B),'w'),ensure_ascii=False,indent=1);open(lib(B),'a').write('\n')
 f=K+'scripts/lib/lang-articles.mjs';s=open(f).read();N=B.upper()+f'_{L_.upper()}_SLUGS'

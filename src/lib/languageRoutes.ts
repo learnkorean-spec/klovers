@@ -12,7 +12,7 @@ import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type Pag
  */
 const LOCAL_LISTS: Record<string, string[]> = {
   zh: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
-  de: ["/learn-english/articles"],
+  de: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
 };
 
 export const localTwinOf = (path: string, lang: string): string | null =>

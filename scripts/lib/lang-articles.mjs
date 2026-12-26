@@ -740,13 +740,36 @@ export const VOCA_DE_SLUGS = [
   "twenty-minutes-a-day-routine",
   "phone-calls-in-english",
 ];
+export const MAKTUB_DE_SLUGS = [
+  "starting-arabic-from-zero",
+  "arabic-pronunciation-german-speakers",
+  "fusha-vs-egyptian-arabic",
+  "best-way-to-learn-arabic-alphabet",
+  "how-long-to-learn-arabic",
+  "arabic-greetings-and-etiquette",
+  "arabic-root-system-explained",
+  "why-egyptian-arabic",
+  "arabic-pronouns-and-gender",
+  "arabic-numbers-and-counting",
+  "sun-and-moon-letters",
+  "egyptian-arabic-phrases-for-beginners",
+  "common-beginner-mistakes-learning-arabic",
+  "arabic-diacritics-harakat",
+  "egyptian-arabic-restaurant-phrases",
+  "inshallah-mashallah-everyday-expressions",
+  "egyptian-vs-levantine-vs-gulf-arabic",
+  "arabic-idafa-possession",
+  "arabic-to-be-and-to-have",
+  "directions-and-taxis-in-cairo",
+];
+export const BUDA_DE_SLUGS = [];
 const localPaths = (lang, site, slugs) => (slugs.length ? [`/${lang}/${site}/articles`, ...slugs.map((s) => `/${lang}/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
   ...localPaths("zh", "learn-english", VOCA_ZH_SLUGS),
   ...localPaths("zh", "learn-arabic", MAKTUB_ZH_SLUGS),
   ...localPaths("zh", "learn-hungarian", BUDA_ZH_SLUGS),
 ];
-export const DE_ARTICLE_PATHS = [...localPaths("de", "learn-english", VOCA_DE_SLUGS)];
+export const DE_ARTICLE_PATHS = [...localPaths("de", "learn-english", VOCA_DE_SLUGS), ...localPaths("de", "learn-hungarian", BUDA_DE_SLUGS), ...localPaths("de", "learn-arabic", MAKTUB_DE_SLUGS)];
 
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [
