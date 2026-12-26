@@ -488,7 +488,7 @@ const LessonDetailPage = () => {
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => e.key === 'Enter' && toggleFlip(v.id)}
-                        aria-label={`${v.korean}: ${isFlipped ? tg(v.meaning) : 'tap to reveal'}`}
+                        aria-label={`${v.korean}: ${isFlipped ? tg(v.meaning) : isAr ? "اضغط لعرض المعنى" : de("Tap to reveal")}`}
                       >
                         <div
                           style={{
