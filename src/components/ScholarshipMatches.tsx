@@ -295,14 +295,14 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                                   deT`About ${row.monthsToLanguage} months of study to reach the level asked for. `,
                                   `Sekitar ${row.monthsToLanguage} bulan belajar untuk mencapai level yang disyaratkan. `,
                                 )}
-                          {row.languageReason[isAr ? "ar" : "en"]}
+                          {de(row.languageReason[isAr ? "ar" : "en"])}
                         </span>
                       </p>
                       {row.blockers[isAr ? "ar" : "en"].length > 0 && (
                         <ul className="space-y-1 ps-5">
                           {row.blockers[isAr ? "ar" : "en"].map((line) => (
                             <li key={line} className="list-disc text-xs text-muted-foreground">
-                              {line}
+                              {de(line)}
                             </li>
                           ))}
                         </ul>

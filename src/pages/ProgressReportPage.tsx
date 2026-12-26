@@ -156,10 +156,10 @@ const ProgressReportPage = () => {
                 ? <>عمل رائع يا <strong>{data.name.split(" ")[0]}</strong>! الاستمرارية مفتاح إتقان الكورية، وحتى 10 دقائق من التمرين اليومي تتراكم مع الوقت.</>
                 : isId
                 ? <>Kerja bagus, <strong>{data.name.split(" ")[0]}</strong>! Konsistensi adalah kunci untuk menguasai bahasa Korea. Bahkan 10 menit latihan setiap hari akan membuahkan hasil seiring waktu.</>
-                : <>Keep up the great work, <strong>{data.name.split(" ")[0]}</strong>! Consistency is the key to mastering Korean. Even 10 minutes of daily practice adds up over time.</>
+                : <>{de("Keep up the great work,")} <strong>{data.name.split(" ")[0]}</strong>! {de("Consistency is the key to mastering Korean. Even 10 minutes of daily practice adds up over time.")}</>
               }
             </p>
-            <p style={{ margin: 0, color: "rgba(46,46,46,0.7)", fontSize: 13 }}><span lang="ko" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>화이팅!</span> Reham &amp; the Klovers team</p>
+            <p style={{ margin: 0, color: "rgba(46,46,46,0.7)", fontSize: 13 }}><span lang="ko" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>화이팅!</span> {isAr ? "رهام وفريق كلوفرز" : isId ? "Reham dan tim Klovers" : de("Reham & the Klovers team")}</p>
           </div>
 
           {/* Footer */}

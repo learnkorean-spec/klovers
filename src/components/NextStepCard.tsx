@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookOpen, RotateCcw, Gamepad2, ChevronRight } from "lucide-react";
@@ -18,6 +19,7 @@ interface NextStep {
 
 export function NextStepCard({ completedType, lessonSection }: NextStepCardProps) {
   const navigate = useNavigate();
+  const tr = useTr();
 
   const getNextSteps = (): NextStep[] => {
     const steps: NextStep[] = [];
@@ -25,8 +27,8 @@ export function NextStepCard({ completedType, lessonSection }: NextStepCardProps
     if (completedType === "lesson") {
       steps.push({
         icon: <RotateCcw className="h-4 w-4" />,
-        label: "Review Vocabulary",
-        description: "Reinforce what you learned with spaced repetition",
+        label: tr("Review Vocabulary", "مراجعة المفردات"),
+        description: tr("Reinforce what you learned with spaced repetition", "تثبيت ما تعلمته بالمراجعة المتباعدة"),
         action: () => navigate("/review"),
         variant: "default",
       });
@@ -34,8 +36,8 @@ export function NextStepCard({ completedType, lessonSection }: NextStepCardProps
       if (lessonSection !== "exercises") {
         steps.push({
           icon: <BookOpen className="h-4 w-4" />,
-          label: "Practice Exercises",
-          description: "Test your understanding with exercises",
+          label: tr("Practice Exercises", "حل التمارين"),
+          description: tr("Test your understanding with exercises", "اختبار الفهم بالتمارين"),
           action: () => navigate("/textbook"),
           variant: "outline",
         });
@@ -43,38 +45,38 @@ export function NextStepCard({ completedType, lessonSection }: NextStepCardProps
 
       steps.push({
         icon: <Gamepad2 className="h-4 w-4" />,
-        label: "Play a Game",
-        description: "Make learning fun with vocabulary games",
+        label: tr("Play a Game", "لعب لعبة"),
+        description: tr("Make learning fun with vocabulary games", "تعلم ممتع بألعاب المفردات"),
         action: () => navigate("/games"),
         variant: "outline",
       });
     } else if (completedType === "quiz") {
       steps.push({
         icon: <BookOpen className="h-4 w-4" />,
-        label: "Continue Learning",
-        description: "Move on to the next lesson",
+        label: tr("Continue Learning", "متابعة التعلم"),
+        description: tr("Move on to the next lesson", "الانتقال إلى الدرس التالي"),
         action: () => navigate("/textbook"),
         variant: "default",
       });
       steps.push({
         icon: <RotateCcw className="h-4 w-4" />,
-        label: "Review Vocabulary",
-        description: "Reinforce words with spaced repetition",
+        label: tr("Review Vocabulary", "مراجعة المفردات"),
+        description: tr("Reinforce words with spaced repetition", "تثبيت الكلمات بالمراجعة المتباعدة"),
         action: () => navigate("/review"),
         variant: "outline",
       });
     } else {
       steps.push({
         icon: <BookOpen className="h-4 w-4" />,
-        label: "Back to Lessons",
-        description: "Continue your learning journey",
+        label: tr("Back to Lessons", "العودة إلى الدروس"),
+        description: tr("Continue your learning journey", "متابعة رحلة التعلم"),
         action: () => navigate("/textbook"),
         variant: "default",
       });
       steps.push({
         icon: <RotateCcw className="h-4 w-4" />,
-        label: "Review Vocabulary",
-        description: "Practice with spaced repetition",
+        label: tr("Review Vocabulary", "مراجعة المفردات"),
+        description: tr("Practice with spaced repetition", "التدرب بالمراجعة المتباعدة"),
         action: () => navigate("/review"),
         variant: "outline",
       });
@@ -90,7 +92,7 @@ export function NextStepCard({ completedType, lessonSection }: NextStepCardProps
       <CardContent className="pt-4 pb-4">
         <div className="flex items-center gap-2 mb-3">
           <ChevronRight className="h-4 w-4 text-primary" />
-          <p className="text-sm font-semibold text-foreground">What's next?</p>
+          <p className="text-sm font-semibold text-foreground">{tr("What's next?", "ما الخطوة التالية؟")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {steps.map((step) => (

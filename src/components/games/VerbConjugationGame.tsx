@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -43,6 +44,7 @@ function buildQuestions(exercises: GameExerciseItem[]): Question[] {
 }
 
 const VerbConjugationGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const { t } = useLanguage();
   const { exercises, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -93,7 +95,7 @@ const VerbConjugationGame = ({ onGameComplete }: { onGameComplete?: (score: numb
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading exercises…</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading exercises…", "جارٍ تحميل التمارين…")}</div>
       </section>
     );
   }
@@ -117,7 +119,7 @@ const VerbConjugationGame = ({ onGameComplete }: { onGameComplete?: (score: numb
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonExercises && <Badge variant="outline" className="text-xs gap-1">📚 From your lessons</Badge>}
+            {usingLessonExercises && <Badge variant="outline" className="text-xs gap-1">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>

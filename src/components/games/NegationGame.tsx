@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -126,6 +127,7 @@ const TYPE_COLORS: Record<NegationType, string> = {
 };
 
 const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -167,10 +169,10 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">부정문 Complete! ✋</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🌟 Excellent!" : pct >= 60 ? "👍 Good job!" : "📚 Keep practicing!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{tr("부정문 Complete! ✋", "اكتمل 부정문! ✋")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 Excellent!", "🌟 ممتاز!") : pct >= 60 ? tr("👍 Good job!", "👍 أحسنت!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -178,8 +180,8 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{tr("Question", "السؤال")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -187,7 +189,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       <Card className="p-5 space-y-3">
         <Badge className={TYPE_COLORS[q.negationType]}>{q.typeLabel}</Badge>
-        <p className="text-xs text-muted-foreground">Negate this sentence using <span className="font-bold">{q.negationType}</span>:</p>
+        <p className="text-xs text-muted-foreground">{tr("Negate this sentence using", "انفِ هذه الجملة باستخدام")} <span className="font-bold">{q.negationType}</span>:</p>
         <div>
           <p className="text-xl font-bold text-foreground">{q.positive}</p>
           <p className="text-sm text-muted-foreground italic">"{q.english}"</p>
@@ -196,7 +198,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? "✅ Correct!" : `❌ Answer: ${q.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
           <p className="text-xs text-muted-foreground">{q.explanation}</p>
         </Card>
       )}
@@ -219,7 +221,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next", "التالي")}</>}
         </Button>
       )}
     </div>

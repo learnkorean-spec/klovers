@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -194,6 +195,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const [currentLevel, setCurrentLevel] = useState(0);
   const [qIndex, setQIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -256,12 +258,12 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">All 5 Levels Complete! 🎉</h2>
-        <p className="text-muted-foreground">{score}/{totalAnswered} correct ({pct}%)</p>
+        <h2 className="text-2xl font-bold">{tr("All 5 Levels Complete! 🎉", "اكتملت المستويات الخمسة! 🎉")}</h2>
+        <p className="text-muted-foreground">{score}/{totalAnswered} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         <div className="flex gap-2 flex-wrap justify-center">
           {LEVELS.map(l => <span key={l.level} className="text-2xl">{l.emoji}</span>)}
         </div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -271,17 +273,17 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
     return (
       <div className="flex flex-col items-center gap-6 py-10 text-center px-4 max-w-md mx-auto">
         <div className="text-6xl">{level.emoji}</div>
-        <h2 className="text-2xl font-bold">Level {level.level} Complete!</h2>
+        <h2 className="text-2xl font-bold">{tr("Level", "المستوى")} {level.level} {tr("Complete!", "اكتمل!")}</h2>
         <p className="text-muted-foreground text-sm">{level.title}: {level.description}</p>
         {currentLevel + 1 < LEVELS.length && (
           <Card className="p-4 w-full text-left bg-primary/5 border-primary/20">
-            <p className="text-xs text-muted-foreground mb-1">Next up:</p>
-            <p className="font-bold text-foreground">{LEVELS[currentLevel + 1].emoji} Level {LEVELS[currentLevel + 1].level}: {LEVELS[currentLevel + 1].title}</p>
+            <p className="text-xs text-muted-foreground mb-1">{tr("Next up:", "التالي:")}</p>
+            <p className="font-bold text-foreground">{LEVELS[currentLevel + 1].emoji} {tr("Level", "المستوى")} {LEVELS[currentLevel + 1].level}: {LEVELS[currentLevel + 1].title}</p>
             <p className="text-sm text-muted-foreground">{LEVELS[currentLevel + 1].description}</p>
           </Card>
         )}
         <Button onClick={nextLevel} className="gap-2 w-full">
-          {currentLevel + 1 >= LEVELS.length ? <><Trophy className="h-4 w-4" /> Finish!</> : <><ArrowRight className="h-4 w-4" /> Next Level</>}
+          {currentLevel + 1 >= LEVELS.length ? <><Trophy className="h-4 w-4" /> {tr("Finish!", "إنهاء!")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next Level", "المستوى التالي")}</>}
         </Button>
       </div>
     );
@@ -293,14 +295,14 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {LEVELS.map((l, i) => (
           <div key={l.level} className={`flex items-center gap-1 flex-shrink-0 px-2 py-1 rounded-lg text-xs font-medium transition-colors ${i === currentLevel ? "bg-primary text-primary-foreground" : i < currentLevel ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300" : "bg-muted text-muted-foreground"}`}>
-            {i < currentLevel ? "✓" : l.emoji} Lv{l.level}
+            {i < currentLevel ? "✓" : l.emoji} {tr("Lv", "م")}{l.level}
           </div>
         ))}
       </div>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>{level.emoji} {level.title}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(qIndex / level.questions.length) * 100}%` }} />
@@ -317,13 +319,13 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
 
       {/* Question */}
       <Card className="p-5">
-        <p className="text-xs text-muted-foreground mb-2">Translate using the pattern above:</p>
+        <p className="text-xs text-muted-foreground mb-2">{tr("Translate using the pattern above:", "ترجم باستخدام القاعدة أعلاه:")}</p>
         <p className="text-xl font-bold text-foreground">{q.english}</p>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? "✅ Correct!" : `❌ Answer: ${q.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
           <p className="text-xs text-muted-foreground">{q.explanation}</p>
         </Card>
       )}
@@ -351,8 +353,8 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       {selected && (
         <Button onClick={next} className="w-full gap-2">
           {qIndex + 1 >= level.questions.length
-            ? <><Star className="h-4 w-4" /> Level Complete!</>
-            : <><ArrowRight className="h-4 w-4" /> Next Question</>}
+            ? <><Star className="h-4 w-4" /> {tr("Level Complete!", "اكتمل المستوى!")}</>
+            : <><ArrowRight className="h-4 w-4" /> {tr("Next Question", "السؤال التالي")}</>}
         </Button>
       )}
     </div>

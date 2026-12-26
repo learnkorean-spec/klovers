@@ -1,4 +1,4 @@
-import { de } from "@/i18n/deRuntime";
+import { de, deDeep } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -189,7 +189,7 @@ const MyLessonsPage = ({ course, seats = [] }: { course?: OtherCourse; seats?: C
   const isAr = language === "ar";
   const isId = language === "id";
   const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
-  const c = isAr ? COPY.ar : isId ? COPY.id : de(COPY.en);
+  const c = isAr ? COPY.ar : isId ? COPY.id : (deDeep(COPY.en) as typeof COPY.en);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

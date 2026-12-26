@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ function buildQuestions(exercises: GameExerciseItem[]): Question[] {
 }
 
 const FillBlankGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const { t, language } = useLanguage();
   const { exercises, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -94,7 +96,7 @@ const FillBlankGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading exercises…</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading exercises…", "جارٍ تحميل التمارين…")}</div>
       </section>
     );
   }

@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -154,6 +155,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -196,10 +198,10 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">Grammar Detective Done!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} errors caught ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🔍 Master Detective!" : pct >= 60 ? "🕵️ Good eye!" : "📚 Keep sharpening!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{tr("Grammar Detective Done!", "انتهت مهمة محقق القواعد!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("errors caught (", "أخطاء تم اكتشافها (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🔍 Master Detective!", "🔍 محقق بارع!") : pct >= 60 ? tr("🕵️ Good eye!", "🕵️ ملاحظة دقيقة!") : tr("📚 Keep sharpening!", "📚 واصل التدريب!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -207,8 +209,8 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{tr("Question", "السؤال")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -218,13 +220,13 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
       <div className="flex items-center gap-2">
         <Bug className="h-4 w-4 text-muted-foreground" />
         <Badge className={CATEGORY_COLORS[q.category] || ""}>{q.category}</Badge>
-        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">⚠️ May be correct!</span>}
+        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{tr("⚠️ May be correct!", "⚠️ قد تكون الجملة صحيحة!")}</span>}
       </div>
 
       {/* Sentence */}
       <Card className="p-5 space-y-2">
         <p className="text-xs text-muted-foreground">
-          {isTrick ? "Is this sentence correct, or is there an error?" : `The underlined word is wrong. What should replace`} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>?
+          {isTrick ? tr("Is this sentence correct, or is there an error?", "هل هذه الجملة صحيحة أم فيها خطأ؟") : tr("The underlined word is wrong. What should replace", "الكلمة التي تحتها خط خطأ. ما البديل الصحيح؟")} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>
         </p>
         <p className="text-xl font-bold text-foreground leading-relaxed">
           {q.sentence.split(q.error).map((part, i, arr) => (
@@ -243,8 +245,8 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">
             {selected === q.correct
-              ? `✅ Correct! ${isTrick && q.correct === q.error ? "The sentence was correct all along!" : ""}`
-              : `❌ Should be: ${q.correct}`}
+              ? `✅ ${tr("Correct!", "صحيح!")} ${isTrick && q.correct === q.error ? tr("The sentence was correct all along!", "كانت الجملة صحيحة من البداية!") : ""}`
+              : `❌ ${tr("Should be:", "الصحيح:")} ${q.correct}`}
           </p>
           <p className="text-xs text-muted-foreground">{q.explanation}</p>
         </Card>
@@ -272,7 +274,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next", "التالي")}</>}
         </Button>
       )}
     </div>

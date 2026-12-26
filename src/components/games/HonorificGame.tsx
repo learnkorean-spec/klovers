@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -122,6 +123,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -163,10 +165,10 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">존댓말 Complete! 🙇</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🌟 Very respectful!" : pct >= 60 ? "👍 Getting there!" : "📚 Keep practicing!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{tr("존댓말 Complete! 🙇", "اكتمل 존댓말! 🙇")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 Very respectful!", "🌟 في غاية الأدب!") : pct >= 60 ? tr("👍 Getting there!", "👍 تقدّم جيد!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -174,8 +176,8 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Question {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{tr("Question", "السؤال")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -186,7 +188,7 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
           <Badge variant="secondary" className="text-xs">{q.category}</Badge>
           <Badge className="bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs">존댓말</Badge>
         </div>
-        <p className="text-xs text-muted-foreground">What is the honorific (존댓말) form of:</p>
+        <p className="text-xs text-muted-foreground">{tr("What is the honorific (존댓말) form of:", "ما صيغة الاحترام (존댓말) من:")}</p>
         <div className="space-y-0.5">
           <p className="text-2xl font-bold text-foreground">{q.casual}</p>
           <p className="text-sm text-muted-foreground italic">"{q.casualMeaning}"</p>
@@ -195,7 +197,7 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.honorific ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.honorific ? "✅ Correct!" : `❌ Answer: ${q.honorific}`}</p>
+          <p className="font-semibold mb-1">{selected === q.honorific ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.honorific}`}</p>
           <p className="text-xs text-muted-foreground">{q.explanation}</p>
         </Card>
       )}
@@ -218,7 +220,7 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next", "التالي")}</>}
         </Button>
       )}
     </div>

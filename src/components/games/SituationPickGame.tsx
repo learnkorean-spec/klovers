@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -117,6 +118,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const totalRounds = 8;
   const [situations] = useState(() => shuffleArray(SITUATIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -158,10 +160,10 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">Cultural Expert!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct ({pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? "🌟 You'd fit right in Korea!" : pct >= 60 ? "👍 Getting culturally fluent!" : "📚 Study the culture more!"}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <h2 className="text-2xl font-bold">{tr("Cultural Expert!", "خبير في الثقافة الكورية!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 You'd fit right in Korea!", "🌟 كأنك تعيش في كوريا!") : pct >= 60 ? tr("👍 Getting culturally fluent!", "👍 تقترب من إتقان الثقافة!") : tr("📚 Study the culture more!", "📚 تعرّف على الثقافة أكثر!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -169,8 +171,8 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>Situation {round + 1} of {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} correct</span>
+        <span>{tr("Situation", "الموقف")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -183,13 +185,13 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
         </div>
         <p className="text-sm font-medium text-foreground leading-relaxed">{s.context}</p>
         <div className="bg-primary/5 rounded-xl px-3 py-2">
-          <p className="text-xs text-primary font-medium">Your goal: {s.goal}</p>
+          <p className="text-xs text-primary font-medium">{tr("Your goal:", "هدفك:")} {s.goal}</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === s.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === s.correct ? "✅ Perfect!" : `❌ Best answer: ${s.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === s.correct ? tr("✅ Perfect!", "✅ ممتاز!") : `❌ ${tr("Best answer:", "أفضل إجابة:")} ${s.correct}`}</p>
           <p className="text-xs text-muted-foreground">{s.explanation}</p>
         </Card>
       )}
@@ -212,7 +214,7 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> See Results</> : <><ArrowRight className="h-4 w-4" /> Next Situation</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next Situation", "الموقف التالي")}</>}
         </Button>
       )}
     </div>

@@ -12,6 +12,7 @@ import { fetchPrivateAvailability, type PrivateSlotOption } from "@/lib/privateA
 import { toast } from "@/hooks/use-toast";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DAY_NAMES_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 
 interface SchedulePackage {
   id: string;
@@ -56,6 +57,7 @@ const SchedulePicker = ({
 }: SchedulePickerProps) => {
   const { language } = useLanguage();
   const tx = (en: string, ar: string) => (language === "ar" ? ar : de(en));
+  const dayName = (i: number) => tx(DAY_NAMES[i], DAY_NAMES_AR[i]);
   const [packages, setPackages] = useState<SchedulePackage[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmed, setConfirmed] = useState<SchedulePackage | null>(null);
@@ -206,7 +208,7 @@ const SchedulePicker = ({
     const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
     if (sessionError) {
       toast({
-        title: "Could not save your choice",
+        title: tx("Could not save your choice", "تعذّر حفظ الاختيار"),
         description: sessionError.message,
         variant: "destructive",
       });
@@ -235,7 +237,7 @@ const SchedulePicker = ({
     });
     if (assignError) {
       toast({
-        title: "Could not save this class time",
+        title: tx("Could not save this class time", "تعذّر حفظ هذا الموعد"),
         description: assignError.message,
         variant: "destructive",
       });
@@ -252,7 +254,7 @@ const SchedulePicker = ({
       }, { onConflict: "user_id" });
     if (preferenceError) {
       toast({
-        title: "Could not save this class time",
+        title: tx("Could not save this class time", "تعذّر حفظ هذا الموعد"),
         description: preferenceError.message,
         variant: "destructive",
       });
@@ -314,10 +316,13 @@ const SchedulePicker = ({
           <span className="text-2xl">📅</span>
           <div>
             <p className="font-semibold text-amber-900 dark:text-amber-200">
-              No live schedule{selectedLevel ? ` for ${selectedLevel}` : ""} yet
+              {tx("No class times for this level yet", "لا توجد مواعيد لهذا المستوى بعد")}
             </p>
             <p className="text-sm text-amber-800 dark:text-amber-300 mt-1">
-              We're building the schedule based on student demand. Continue to the next step to tell us your preferred day &amp; time, you're helping shape the timetable!
+              {tx(
+                "We build the schedule from what students ask for. Continue to the next step and tell us the day and time you prefer.",
+                "نضع الجدول حسب طلبات الطلاب. في الخطوة التالية يمكن اختيار اليوم والوقت المفضّلين.",
+              )}
             </p>
           </div>
         </div>
@@ -332,7 +337,7 @@ const SchedulePicker = ({
         <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
         <div className="space-y-1">
           <p className="font-semibold text-foreground">
-            {localConfirmed.weekday} · {localConfirmed.timeFormatted}
+            {dayName(localConfirmed.dayIndex)} · {localConfirmed.timeFormatted}
           </p>
           <p className="text-sm text-muted-foreground">
             {confirmed.duration_min} min · {userTimezone.replace(/_/g, " ")} <span className="opacity-70">({formatTime(confirmed.start_time)} {confirmed.timezone.replace(/_/g, " ")})</span>
@@ -345,7 +350,7 @@ const SchedulePicker = ({
               Holding is the next step: the "Hold my place" button on the
               schedule page, or payment in the enrol flow. */}
           <p className="text-xs text-muted-foreground">
-            Chosen: your place is not held until you finish the next step.
+            {tx("Chosen: your place is not held until you finish the next step.", "تم الاختيار: لا يُحجز المقعد إلا بعد إكمال الخطوة التالية.")}
           </p>
           <Button
             variant="ghost"
@@ -353,7 +358,7 @@ const SchedulePicker = ({
             className="mt-1 h-7 text-xs"
             onClick={() => { setConfirmed(null); onSelect("", ""); }}
           >
-            Change slot
+            {tx("Change time", "تغيير الموعد")}
           </Button>
         </div>
       </div>
@@ -365,8 +370,8 @@ const SchedulePicker = ({
     if (privateOptions.length === 0) {
       return (
         <div className="text-center py-8 text-muted-foreground">
-          <p>No private class days available right now.</p>
-          <p className="text-sm mt-1">All weekdays currently have group classes scheduled.</p>
+          <p>{tx("No private class days available right now.", "لا توجد أيام متاحة للحصص الخاصة حاليًا.")}</p>
+          <p className="text-sm mt-1">{tx("All weekdays currently have group classes scheduled.", "كل أيام الأسبوع عليها حصص مجموعات حاليًا.")}</p>
         </div>
       );
     }
@@ -378,19 +383,19 @@ const SchedulePicker = ({
           <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
           <div className="space-y-1">
             <p className="font-semibold text-foreground">
-              {pLocal.weekday} · {pLocal.timeFormatted}
+              {dayName(pLocal.dayIndex)} · {pLocal.timeFormatted}
             </p>
             <p className="text-sm text-muted-foreground">
               {userTimezone.replace(/_/g, " ")} <span className="opacity-70">({selectedPrivateOption.weekday} {selectedPrivateOption.timeFormatted} {selectedPrivateOption.timezone.replace(/_/g, " ")})</span>
             </p>
-            <p className="text-xs text-muted-foreground">Private class: pending confirmation</p>
+            <p className="text-xs text-muted-foreground">{tx("Private class: pending confirmation", "حصة خاصة: في انتظار التأكيد")}</p>
             <Button
               variant="ghost"
               size="sm"
               className="mt-1 h-7 text-xs"
               onClick={() => { setSelectedPrivateOption(null); onSelect("", ""); }}
             >
-              Change slot
+              {tx("Change time", "تغيير الموعد")}
             </Button>
           </div>
         </div>
@@ -402,11 +407,11 @@ const SchedulePicker = ({
         <div className="flex items-start gap-2 p-3 rounded-lg bg-accent/50 border border-border">
           <Info className="h-4 w-4 text-primary mt-0.5 shrink-0" />
           <p className="text-sm text-muted-foreground">
-            Private classes are only available on days without group classes.
+            {tx("Private classes are only available on days without group classes.", "الحصص الخاصة متاحة فقط في الأيام التي لا توجد فيها حصص مجموعات.")}
           </p>
         </div>
 
-        <p className="text-sm text-muted-foreground">Pick your preferred private class slot:</p>
+        <p className="text-sm text-muted-foreground">{tx("Pick your preferred private class slot:", "اختيار موعد الحصة الخاصة:")}</p>
 
         <div className="grid gap-3">
           {privateOptions.map((opt) => {
@@ -417,14 +422,14 @@ const SchedulePicker = ({
               type="button"
               onClick={() => {
                 setSelectedPrivateOption(opt);
-                const label = `${oLocal.weekday} · ${oLocal.timeFormatted} · ${userTimezone}`;
+                const label = `${dayName(oLocal.dayIndex)} · ${oLocal.timeFormatted} · ${userTimezone}`;
                 onSelect(`private-${opt.dayIndex}-${opt.time}`, label);
               }}
-              className="w-full text-left p-4 rounded-lg border-2 border-border hover:border-primary hover:bg-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="w-full text-start p-4 rounded-lg border-2 border-border hover:border-primary hover:bg-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <p className="font-semibold text-foreground">{oLocal.weekday}</p>
+                  <p className="font-semibold text-foreground">{dayName(oLocal.dayIndex)}</p>
                   <div className="flex items-center gap-3 text-sm text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" />
@@ -436,7 +441,7 @@ const SchedulePicker = ({
                     ({opt.weekday} {opt.timeFormatted} {opt.timezone.replace(/_/g, " ")})
                   </p>
                 </div>
-                <Badge variant="secondary">Private</Badge>
+                <Badge variant="secondary">{tx("Private", "خاصة")}</Badge>
               </div>
             </button>
             );
@@ -448,7 +453,7 @@ const SchedulePicker = ({
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">Pick your preferred class slot, times shown in your timezone ({userTimezone.replace(/_/g, " ")}):</p>
+      <p className="text-sm text-muted-foreground">{tx("Pick your class time. Times are shown in your time zone:", "اختيار موعد الحصة. المواعيد بتوقيتك المحلي:")} <bdi>{userTimezone.replace(/_/g, " ")}</bdi></p>
 
       <div className="grid gap-3">
         {packages.map((pkg) => {
@@ -458,7 +463,7 @@ const SchedulePicker = ({
             key={pkg.id}
             type="button"
             onClick={() => handleClick(pkg)}
-            className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left p-4 rounded-lg border-2 transition-all ${
+            className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start p-4 rounded-lg border-2 transition-all ${
               pkg.seats_left === 0
                 ? "border-border opacity-60 hover:border-destructive/50"
                 : "border-border hover:border-primary hover:bg-accent"
@@ -467,7 +472,7 @@ const SchedulePicker = ({
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <p className="font-semibold text-foreground">
-                  {local.weekday}
+                  {dayName(local.dayIndex)}
                 </p>
                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1">
@@ -510,19 +515,19 @@ const SchedulePicker = ({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-destructive" />
-              Slot Full
+              {tx("This time is full", "هذا الموعد مكتمل")}
             </DialogTitle>
             <DialogDescription>
               {clickedFull && (() => {
                 const l = convertSlotToTimezone(clickedFull.day_of_week, clickedFull.start_time, clickedFull.timezone, userTimezone);
-                return <>"{l.weekday} {l.timeFormatted}" is full. Choose an alternative:</>;
+                return <><bdi>{dayName(l.dayIndex)} · {l.timeFormatted}</bdi>: {tx("this time is full. Choose another one:", "هذا الموعد مكتمل. يمكن اختيار موعد آخر:")}</>;
               })()}
             </DialogDescription>
           </DialogHeader>
 
           {alternatives.length === 0 ? (
             <p className="text-center text-muted-foreground py-4">
-              No alternative slots available at the same level. Please contact support.
+              {tx("There is no other time at this level right now. Message us on WhatsApp and we will find one.", "لا يوجد موعد آخر لهذا المستوى حاليًا. يمكن التواصل معنا عبر واتساب لإيجاد موعد مناسب.")}
             </p>
           ) : (
             <div className="space-y-2 max-h-80 overflow-y-auto">
@@ -533,12 +538,12 @@ const SchedulePicker = ({
                   key={alt.id}
                   type="button"
                   onClick={() => selectPackage(alt, true)}
-                  className="w-full text-left p-3 rounded-lg border-2 border-border hover:border-primary hover:bg-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="w-full text-start p-3 rounded-lg border-2 border-border hover:border-primary hover:bg-accent transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium text-foreground text-sm">
-                        {altLocal.weekday} · {altLocal.timeFormatted}
+                        {dayName(altLocal.dayIndex)} · {altLocal.timeFormatted}
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {alt.duration_min}min · {userTimezone.replace(/_/g, " ")}

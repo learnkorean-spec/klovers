@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { de } from "@/i18n/deRuntime";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
@@ -39,6 +40,7 @@ function buildQuestions(exercises: GameExerciseItem[]): Question[] {
 }
 
 const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const { language } = useLanguage();
   const { exercises, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -84,17 +86,17 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
   };
 
   if (gameDataLoading || !questions.length) {
-    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading exercises…</div></section>;
+    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading exercises…", "جارٍ تحميل التمارين…")}</div></section>;
   }
 
   if (round >= totalRounds) {
     return (
       <section className="py-12 px-4"><Card className="max-w-lg mx-auto p-8 text-center space-y-4">
         <Trophy className="h-12 w-12 mx-auto text-foreground" />
-        <h2 className="text-2xl font-bold text-foreground">Reading Complete!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct</p>
+        <h2 className="text-2xl font-bold text-foreground">{tr("Reading Complete!", "اكتملت القراءة!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct", "صحيحة")}</p>
         <Badge variant="secondary" className="text-lg px-4 py-1">+{score * 5} XP</Badge>
-        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </Card></section>
     );
   }
@@ -104,14 +106,14 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
     <section className="py-12 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">Round {round + 1}/{totalRounds}</Badge>
+          <Badge variant="outline">{tr("Round", "الجولة")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
             {usingLesson && <Badge variant="outline" className="text-xs gap-1"><BookOpen className="h-3 w-3" aria-hidden="true" />{language === "ar" ? "من دروسك" : de("From your lessons")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 space-y-4">
-          <p className="text-sm text-muted-foreground flex items-center gap-1"><BookOpen className="h-4 w-4" /> Read and choose the correct meaning:</p>
+          <p className="text-sm text-muted-foreground flex items-center gap-1"><BookOpen className="h-4 w-4" /> {tr("Read and choose the correct meaning:", "اقرأ واختر المعنى الصحيح:")}</p>
           <p className="text-2xl font-bold text-foreground text-center">{q.question}</p>
           <div className="grid gap-3">
             {shuffleArray(q.options).map(opt => (
@@ -130,8 +132,8 @@ const SentenceReadGame = ({ onGameComplete }: { onGameComplete?: (score: number,
             </div>
           )}
         </Card>
-        {feedback && <Button onClick={nextRound} className="w-full gap-2">Next <ArrowRight className="h-4 w-4" /></Button>}
-        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> Restart</Button>
+        {feedback && <Button onClick={nextRound} className="w-full gap-2">{tr("Next", "التالي")} <ArrowRight className="h-4 w-4" /></Button>}
+        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {tr("Restart", "ابدأ من جديد")}</Button>
       </div>
     </section>
   );

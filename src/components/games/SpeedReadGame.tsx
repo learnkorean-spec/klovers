@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 type Phase = "flash" | "choose";
 
 const SpeedReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tr = useTr();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
   const vocabRef = useRef(vocab);
@@ -99,17 +101,17 @@ const SpeedReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
   };
 
   if (gameDataLoading || !questions.length) {
-    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">Loading vocab…</div></section>;
+    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading vocab…", "جارٍ تحميل المفردات…")}</div></section>;
   }
 
   if (round >= totalRounds) {
     return (
       <section className="py-12 px-4"><Card className="max-w-lg mx-auto p-8 text-center space-y-4">
         <Trophy className="h-12 w-12 mx-auto text-foreground" />
-        <h2 className="text-2xl font-bold text-foreground">Speed Read Complete!</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} correct</p>
+        <h2 className="text-2xl font-bold text-foreground">{tr("Speed Read Complete!", "اكتملت القراءة السريعة!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct", "صحيحة")}</p>
         <Badge variant="secondary" className="text-lg px-4 py-1">+{score * 5} XP</Badge>
-        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> Play Again</Button>
+        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </Card></section>
     );
   }
@@ -119,9 +121,9 @@ const SpeedReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
     <section className="py-12 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">Round {round + 1}/{totalRounds}</Badge>
+          <Badge variant="outline">{tr("Round", "الجولة")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">📚 From your lessons</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
@@ -129,16 +131,16 @@ const SpeedReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
         <Card className="p-6 text-center space-y-4 min-h-[180px] flex flex-col items-center justify-center">
           {phase === "flash" ? (
             <>
-              <p className="text-sm text-muted-foreground flex items-center gap-1"><Zap className="h-4 w-4" /> Memorize this word!</p>
+              <p className="text-sm text-muted-foreground flex items-center gap-1"><Zap className="h-4 w-4" /> {tr("Memorize this word!", "احفظ هذه الكلمة!")}</p>
               <Korean className="text-6xl font-bold text-foreground animate-pulse block">{q.korean}</Korean>
               <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
                 <div className="bg-primary h-full transition-all" style={{ width: `${(countdown / (FLASH_MS / 1000)) * 100}%` }} />
               </div>
-              <p className="text-xs text-muted-foreground">{countdown.toFixed(1)}s remaining</p>
+              <p className="text-xs text-muted-foreground">{countdown.toFixed(1)}{tr("s remaining", "ث متبقية")}</p>
             </>
           ) : (
             <>
-              <p className="text-sm text-muted-foreground">What did that word mean?</p>
+              <p className="text-sm text-muted-foreground">{tr("What did that word mean?", "ماذا كان معنى الكلمة؟")}</p>
               <div className="grid grid-cols-2 gap-3 w-full">
                 {q.options.map(opt => (
                   <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -155,8 +157,8 @@ const SpeedReadGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
             </>
           )}
         </Card>
-        {feedback && <Button onClick={nextRound} className="w-full gap-2">Next <ArrowRight className="h-4 w-4" /></Button>}
-        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> Restart</Button>
+        {feedback && <Button onClick={nextRound} className="w-full gap-2">{tr("Next", "التالي")} <ArrowRight className="h-4 w-4" /></Button>}
+        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {tr("Restart", "ابدأ من جديد")}</Button>
       </div>
     </section>
   );
