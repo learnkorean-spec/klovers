@@ -268,6 +268,13 @@ serve(async (req) => {
     if (!VALID_CLASS_TYPES.includes(classType)) throw new Error("Invalid classType");
     if (!VALID_DURATIONS.includes(Number(duration) as Duration)) throw new Error("Invalid duration");
 
+    // Without this secret stripe-webhook refuses every event: the student would
+    // pay and get no enrollment. No payment page until it is set.
+    if (!Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+      console.error("STRIPE_WEBHOOK_SECRET is not configured: card checkout is closed");
+      throw new Error("Card payment is not available right now");
+    }
+
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",
     });
@@ -390,13 +397,14 @@ serve(async (req) => {
 
     const localRow = pricingCountry ? LOCAL_CARD_PRICES[pricingCountry] : undefined;
     const localAmount = localRow?.[classType as ClassType]?.[DURATION_INDEX[Number(duration)]];
+    const productName = `Klovers Korean - ${priceEntry.classesIncluded} ${classType} classes (${Number(duration)} month${Number(duration) === 1 ? "" : "s"})`;
     const localLineItem = localRow && typeof localAmount === "number"
       ? {
           price_data: {
             currency: localRow.currency,
             unit_amount: toMinorUnits(localAmount, localRow.currency),
             product_data: {
-              name: `Klovers Korean - ${priceEntry.classesIncluded} ${classType} classes (${Number(duration)} month${Number(duration) === 1 ? "" : "s"})`,
+              name: productName,
             },
           },
           quantity: 1,
@@ -434,7 +442,17 @@ serve(async (req) => {
       },
     });
 
-    const usdItem = { price: priceEntry.priceId, quantity: 1 };
+    // An inline price too: the price ids above were made in another Stripe
+    // account, so Stripe answered "No such price" to every dollar payment
+    // (found 24 Dec 2026). stripe-webhook reads the plan from the metadata.
+    const usdItem = {
+      price_data: {
+        currency: "usd",
+        unit_amount: toMinorUnits(priceEntry.amount, "usd"),
+        product_data: { name: productName },
+      },
+      quantity: 1,
+    };
     let session: Stripe.Checkout.Session;
     if (localLineItem) {
       try {
