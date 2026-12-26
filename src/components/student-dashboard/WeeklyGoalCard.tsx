@@ -11,7 +11,7 @@ export const WeeklyGoalCard = ({ weeklyXp, t }: { weeklyXp: number; t: (key: str
         <span className="font-semibold text-foreground">{t("dashboardPage.weeklyXp")}</span>
         <div className="flex items-center gap-1.5">
           <span className="text-muted-foreground text-xs">{weeklyXp}/{WEEKLY_GOAL}</span>
-          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pct >= 100 ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" : "bg-primary/10 text-primary"}`}>{pct}%</span>
+          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pct >= 100 ? "bg-klovers-green text-charcoal" : "bg-primary text-foreground"}`}>{pct}%</span>
         </div>
       </div>
       <div className="h-2 bg-muted rounded-full overflow-hidden">
