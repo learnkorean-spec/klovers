@@ -619,6 +619,22 @@ export const BUDA_ZH_SLUGS = [
   "hungarian-etiquette-customs-dos-donts",
   "hungarian-family-words",
   "hungarian-feelings-emotions",
+  "hungarian-future-tense-fog",
+  "hungarian-imperative-mood",
+  "hungarian-question-words",
+  "hungarian-postpositions",
+  "hungarian-weather-seasons",
+  "hungarian-school-kindergarten",
+  "hungarian-texting-slang",
+  "hungarian-reading-practice",
+  "hungarian-location-cases-ban-ba-bol",
+  "hungarian-modal-verbs-akar-tud-kell",
+  "hungarian-negation-nem-sem-semmi",
+  "hungarian-ik-verbs",
+  "hungarian-this-that-ez-az",
+  "hungarian-sentence-connectors-mert-de",
+  "hungarian-gy-ty-ny-ly-sounds",
+  "hungarian-long-short-vowels",
 ];
 const zhPaths = (site, slugs) => (slugs.length ? [`/zh/${site}/articles`, ...slugs.map((s) => `/zh/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [

@@ -44,7 +44,7 @@ export const ZH_TEASER: Record<string, { heading: string; count: number; list: {
   },
   "/learn-hungarian": {
     "heading": "学匈牙利语的中文文章",
-    "count": 47,
+    "count": 63,
     "list": [
       {
         "slug": "hungarian-from-zero-first-month",

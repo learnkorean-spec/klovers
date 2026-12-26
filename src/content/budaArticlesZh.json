@@ -2888,5 +2888,983 @@
     "a": "两种都可能，指心里不安、烦躁。考试前的紧张也可以说 izgulok。"
    }
   ]
+ },
+ {
+  "slug": "hungarian-future-tense-fog",
+  "minutes": 3,
+  "pic": "hungarian-future-tense-fog",
+  "altHero": "在布达佩斯电车时刻牌前计划行程的旅客",
+  "altInline": "咖啡馆桌上的纸质日历和笔",
+  "title": "匈牙利语将来时：fog、majd 和用现在时说明天",
+  "description": "明天去，不一定要将来时。讲清三种说法的差别、fog 的变位和语序，以及约朋友时最自然的句子。",
+  "answer": "有明确时间词时，用现在时就行：Holnap megyek（我明天去）。强调打算或预测时用 fog 加动词原形：Tanulni fogok（我会学习）。majd 是“到时候”，lesz 是 van 的将来：Holnap jó idő lesz。",
+  "sections": [
+   {
+    "heading": "和中文想到一起了",
+    "paragraphs": [
+     "中文说“我明天去”，不改动词。匈牙利语也一样：Holnap megyek. 时间词负责说明将来，动词安心休息。初学阶段，用现在时加 holnap、jövő héten、este，已经够用。",
+     "特别是带前缀的动词，现在时常常就表示将来：Megcsinálom.（我会做好的）。"
+    ]
+   },
+   {
+    "heading": "fog 怎么用",
+    "paragraphs": [
+     "fogok, fogsz, fog, fogunk, fogtok, fognak，加动词原形 -ni：Budapesten fogok élni.（我将住在布达佩斯）。Esni fog.（要下雨了）。",
+     "宾语特定时用有定变位：Meg fogom venni a jegyet.（我会买那张票），fog 站在前缀和动词中间。"
+    ]
+   },
+   {
+    "heading": "majd",
+    "paragraphs": [
+     "majd 表示“以后、到时候”，常带一点不确定或安慰：Majd meglátjuk.（到时再看吧）。Majd hívlak.（我回头打给你）。Majd én!（我来）。",
+     "听到 Majd meglátjuk，请不要当成答应，它和中文的“再说吧”是亲兄弟。"
+    ]
+   },
+   {
+    "heading": "lesz",
+    "paragraphs": [
+     "van 的将来是 leszek, leszel, lesz, leszünk, lesztek, lesznek：Otthon leszek.（我会在家）。Mérnök leszek.（我要当工程师）。Lesz idő?（会有时间吗）。",
+     "否定：Nem leszek otthon.（我不会在家）。“不会有”是 Nem lesz。"
+    ]
+   },
+   {
+    "heading": "约朋友",
+    "paragraphs": [
+     "Ráérsz holnap este?（你明天晚上有空吗）。Igen, ráérek. / Sajnos nem érek rá.（有空，很遗憾没空）。Hétkor a Nyugatinál?（七点在西站）。Rendben, ott leszek!（好，我会到）。",
+     "练习：打开日历，把下周五件事用现在时说一遍。再说三个预测：谁会赢球，天气怎样，你会不会真的去健身。用 fog 说最后一条：El fogok menni edzeni.（我会去训练的）。写在纸上贴起来，到了周日，用过去时诚实地改写它。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "fog 是不是必须？",
+    "a": "不是。日常大多用现在时加时间词，fog 用来强调、预测或避免误会。"
+   },
+   {
+    "q": "fog 还有别的意思吗？",
+    "a": "有，名词 fog 是“牙齿”，动词 fog 也是“抓住”。Fáj a fogam 是牙疼，看句子就清楚。"
+   },
+   {
+    "q": "“打算”怎么说？",
+    "a": "Azt tervezem, hogy...（我计划……）或 Szeretnék 加动词原形。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-imperative-mood",
+  "minutes": 3,
+  "pic": "hungarian-imperative-mood",
+  "altHero": "在布达佩斯教室里打手势讲解的老师",
+  "altInline": "指着软木板上清单的手",
+  "title": "匈牙利语命令式：gyere、menj、légy szíves",
+  "description": "标志是 j，但经常变形。先学最常用的十二个，再看 s、sz、t 结尾的变化，学会礼貌请求和“别……”。",
+  "answer": "命令式标志是 -j：várj（等，对你）、várjon（请等，对您）。s、sz、z 结尾会合成双音：olvass、keress。不规则：gyere（来）、menj（去）、légy（是）、egyél（吃）、igyál（喝）。礼貌加 légy szíves 或 kérem。",
+  "sections": [
+   {
+    "heading": "先背十二个",
+    "paragraphs": [
+     "Gyere!（来）、Menj!（去）、Várj!（等等）、Nézd!（看这个）、Figyelj!（听着、注意）、Hallgass!（安静）、Ülj le!（坐下）、Állj!（停）、Egyél!（吃）、Igyál!（喝）、Add ide!（给我）、Ne aggódj!（别担心）。",
+     "在匈牙利朋友家里，你一晚上能听到一半，多半是 Egyél még!（再吃点）。"
+    ]
+   },
+   {
+    "heading": "您的版本",
+    "paragraphs": [
+     "对您，加 -jon/-jen/-jön：Várjon, kérem!（请稍等）、Üljön le!（请坐）、Jöjjön be!（请进）、Írja alá!（请签字）、Töltse ki!（请填写）。",
+     "窗口和诊所里听到的都是这一类，先练到能听懂。"
+    ]
+   },
+   {
+    "heading": "j 去哪儿了",
+    "paragraphs": [
+     "s、sz、z 结尾：olvas 变 olvass（读），keres 变 keress（找），néz 变 nézz（看），játszik 变 játssz（玩）。t 结尾比较多变：mutat 变 mutass（指给看），segít 变 segíts（帮忙），fizet 变 fizess（付款），tanít 变 taníts。",
+     "别急着背规则，记住 Segíts!（帮帮我）和 Mutasd!（给我看看），其他会慢慢加入。"
+    ]
+   },
+   {
+    "heading": "别……和我们……吧",
+    "paragraphs": [
+     "否定用 ne：Ne menj!（别去）、Ne félj!（别怕）、Ne tegye le!（请别挂电话）。前缀在后面：Ne add fel!（别放弃）。",
+     "“我们……吧”：Menjünk!（走吧）、Együnk!（吃吧）、Kezdjük!（开始吧）。“要不要我……”：Segítsek?（要我帮忙吗）。"
+    ]
+   },
+   {
+    "heading": "在从句里",
+    "paragraphs": [
+     "“想让你……”后面用它：Azt akarom, hogy gyere el.（我想让你来）。Mondd meg neki, hogy hívjon fel.（告诉他给我打电话）。中文“让、叫、请”，匈牙利语用 hogy 加命令式。",
+     "练习：和朋友玩机器人游戏，一人当遥控器：Állj fel! Menj az ajtóhoz! Nyisd ki! Gyere vissza! Ülj le!（站起来，去门边，打开，回来，坐下）。再用 legyen szíves 把同样的命令说给“一位老教授”，你就把两种礼貌程度都练到了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "légy szíves 和 legyen szíves 有什么区别？",
+    "a": "前者对你，后者对您。快说时常听到 légyszi 或 lécci，是朋友间的“拜托啦”。"
+   },
+   {
+    "q": "命令式会不会不礼貌？",
+    "a": "对朋友很自然，配合语气即可。对陌生人用您的形式加 kérem，或用 Megtenné, hogy...?"
+   },
+   {
+    "q": "Szia, gyere 里的 gyere 从哪来？",
+    "a": "是 jön（来）的不规则命令式，单独记。对多人说 gyertek，对您说 jöjjön。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-question-words",
+  "minutes": 3,
+  "pic": "hungarian-question-words",
+  "altHero": "在链子桥附近向当地人问路的游客",
+  "altInline": "木桌上摊开的手写提问卡",
+  "title": "匈牙利语疑问词：ki、mi、hol、hova、honnan",
+  "description": "“哪里”要分三种，“谁”和“什么”会加词尾。整理十四个疑问词、是非问句的语调和回答方法。",
+  "answer": "谁 ki，什么 mi，哪里 hol（在）、hova（去）、honnan（从），什么时候 mikor，为什么 miért，怎样 hogy(an)，多少 mennyi、hány，哪个 melyik，什么样 milyen。疑问词紧挨在动词前面。是非问句不加词，只变语调。",
+  "sections": [
+   {
+    "heading": "三个“哪里”",
+    "paragraphs": [
+     "Hol vagy?（你在哪）、Hova mész?（你去哪）、Honnan jöttél?（你从哪来）。中文靠“在、去、从”，匈牙利语把它们装进疑问词里。",
+     "回答也要对应：Pekingben vagyok, Pekingbe megyek, Pekingből jöttem。问和答像三把钥匙配三把锁。"
+    ]
+   },
+   {
+    "heading": "会变形的谁和什么",
+    "paragraphs": [
+     "Ki ez?（这是谁）、Kit vársz?（你在等谁）、Kinek adod?（给谁）、Kivel mész?（和谁去）、Kié ez?（这是谁的）。",
+     "Mi ez?（这是什么）、Mit kérsz?（你要什么）、Mivel jössz?（坐什么来）、Miről beszélsz?（你在谈什么）。规则和名词一样，词尾照贴。"
+    ]
+   },
+   {
+    "heading": "多少",
+    "paragraphs": [
+     "hány 问能数的个数，后面单数：Hány diák?（几个学生）、Hány óra van?（几点）。mennyi 问数量或钱：Mennyi az idő?（几点）、Mennyi víz?（多少水）。Mennyibe kerül?（多少钱）整句背。",
+     "几岁：Hány éves vagy?"
+    ]
+   },
+   {
+    "heading": "是非问句",
+    "paragraphs": [
+     "不加“吗”，也不倒装：Beszélsz angolul?（你会说英语吗）和 Beszélsz angolul.（你会说英语）只差语调：倒数第二个音节升上去，再落下来。",
+     "中文母语者容易把最后一个音节高高抬起，听起来像很吃惊。练三句就会了：Kérsz kávét? Jössz? Van időd?",
+     "回答可以重复动词：Kérsz kávét? Kérek.（要。）和中文回答“要”完全相同，不必说 Igen。"
+    ]
+   },
+   {
+    "heading": "哪个、什么样",
+    "paragraphs": [
+     "melyik 在几个中选：Melyik busz megy oda?（哪路车去那里）。milyen 问性质：Milyen a szobád?（你的房间怎么样）、Milyen nap van ma?（今天星期几）。",
+     "练习：准备采访一位匈牙利朋友，写十个问题，每个用不同的疑问词，最后一个用 miért。采访时只记关键词，回家写成短文 Az én barátom（我的朋友）。你会发现，问 miért 得到的答案最长，也最值得听。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "miért 和 minek 有什么区别？",
+    "a": "miért 问原因。minek 口语里带“干嘛要”的语气，有时显得不耐烦，初学先用 miért。"
+   },
+   {
+    "q": "hogy 有几个意思？",
+    "a": "作疑问词是“怎样”，作连词是“that”：Tudom, hogy jön（我知道他会来）。前面有逗号的通常是连词。"
+   },
+   {
+    "q": "“是吗”“对吧”怎么说？",
+    "a": "句尾加 ugye：Jössz, ugye?（你来，对吧）。也可以说 Igaz?"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-postpositions",
+  "minutes": 3,
+  "pic": "hungarian-postpositions",
+  "altHero": "走过布达佩斯玛格丽特桥的人和驶过的电车",
+  "altInline": "桌上的小房子模型和玩具猫",
+  "title": "匈牙利语后置词：az asztal alatt 在桌子下面",
+  "description": "下、前、后、旁、中间，和中文一样放在名词后面。讲清在、去、从三种形式，和代词连用的方法。",
+  "answer": "后置词放在名词后：a ház előtt（房子前面）、mögött（后面）、mellett（旁边）、alatt（下面）、felett（上方）、között（之间）。去某处换成 elé、mögé、mellé、alá，从某处是 elől、mögül、mellől、alól。",
+  "sections": [
+   {
+    "heading": "语序和中文一样",
+    "paragraphs": [
+     "“桌子下面”，az asztal alatt。“房子前面”，a ház előtt。英语要说 under the table，方向相反，而我们可以逐词照搬。学匈牙利语时，这种时刻要好好珍惜。",
+     "前面的名词什么词尾都不加。"
+    ]
+   },
+   {
+    "heading": "在、去、从",
+    "paragraphs": [
+     "A macska az ágy alatt van.（猫在床下）。A macska az ágy alá megy.（猫钻到床下去）。A macska az ágy alól jön ki.（猫从床下出来）。",
+     "三套形式：alatt、alá、alól；előtt、elé、elől；mögött、mögé、mögül；mellett、mellé、mellől；között、közé、közül。规律是 -tt 表示在，长元音表示去，-l 表示从。"
+    ]
+   },
+   {
+    "heading": "时间也用",
+    "paragraphs": [
+     "előtt 之前，után 之后：ebéd előtt（午饭前）、óra után（课后）。között：két és három között（两点到三点之间）。óta（自从）、múlva（……以后）：két nap múlva（两天以后）、tegnap óta（从昨天起）。",
+     "napok alatt（在几天之内）也很常见。"
+    ]
+   },
+   {
+    "heading": "其他常用",
+    "paragraphs": [
+     "nélkül（没有）：cukor nélkül（不加糖），点咖啡和茶时用得上。szerint（按照、依……看）：Anna szerint（安娜认为）、szerintem（我觉得）。helyett（代替）：hús helyett sajt（用奶酪代替肉）。miatt（因为）：az eső miatt（因为下雨）。",
+     "szerintem 值得天天说，它是进入讨论的入场券。"
+    ]
+   },
+   {
+    "heading": "和“我”连用",
+    "paragraphs": [
+     "前面不放“我”，直接加词尾：előttem（在我前面）、mögötted（在你后面）、mellettem（在我旁边）、szerintem（依我看）、nélküled（没有你）。",
+     "练习：用一个小玩偶或一只真猫，摆十个位置，每次说在、去、从三句。没有猫，就用手机。最后描述你现在的座位：Mellettem egy ablak van, előttem egy bögre tea, mögöttem egy polc.（旁边有窗，前面有杯茶，后面有个架子）。说得出这一句，你已经把自己安放在匈牙利语里了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "有没有要求前面加词尾的后置词？",
+    "a": "有一些，例如 együtt（一起）：Annával együtt。át 和 túl 前面用“在上面”的格：a hídon át（过桥）。"
+   },
+   {
+    "q": "felett 和 fölött 一样吗？",
+    "a": "一样，都是“上方”，两种写法都正确。"
+   },
+   {
+    "q": "旁边用 mellett 还是 -nál？",
+    "a": "mellett 是紧挨着，-nál/-nél 是在附近或在某人那里：az ablaknál（窗边）、Annánál（在安娜家）。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-weather-seasons",
+  "minutes": 3,
+  "pic": "hungarian-weather-seasons",
+  "altHero": "秋天在玛格丽特岛公园散步的人",
+  "altInline": "雨中电车车窗外模糊的街灯",
+  "title": "匈牙利语说天气和四季：冷、下雪、三十五度",
+  "description": "Süt a nap、Esik az eső 怎么来的？天气句型、温度、季节的特殊词尾和衣服建议，附匈牙利一年气候概况。",
+  "answer": "问天气 Milyen idő van?。说 Hideg van（冷）、Meleg van（热）、Süt a nap（出太阳）、Esik az eső（下雨）、Esik a hó（下雪）、Fúj a szél（刮风）。温度说 húsz fok van（二十度），零下加 mínusz。",
+  "sections": [
+   {
+    "heading": "三种句型",
+    "paragraphs": [
+     "第一种，形容词加 van：Hideg van. Meleg van. Hűvös van.（凉爽）。第二种，自己会动的天气：太阳晒 süt a nap，süt 也是“烤”的意思；雨落 esik az eső；风吹 fúj a szél。",
+     "第三种，加 idő：Szép idő van.（天气好）、Rossz idő van.（天气坏）。idő 又是“时间”又是“天气”，看句子就清楚。"
+    ]
+   },
+   {
+    "heading": "四季",
+    "paragraphs": [
+     "tavasz（春）、nyár（夏）、ősz（秋）、tél（冬）。在春天 tavasszal，在夏天 nyáron，在秋天 ősszel，在冬天 télen。四个形状都不一样，背成一句顺口溜：tavasszal, nyáron, ősszel, télen。",
+     "夏天常到三十五度，不少老房子没有空调。冬天零度上下，有雾、有风，雪不一定多。"
+    ]
+   },
+   {
+    "heading": "听天气预报",
+    "paragraphs": [
+     "napos（晴）、felhős（多云）、borult（阴）、ködös（有雾）、zápor（阵雨）、zivatar（雷雨）、jég（冰、冰雹）、hőség（高温）。Holnap harminc fok lesz.（明天三十度）。",
+     "riasztás 是警报，看到橙色和红色，请认真读下去。"
+    ]
+   },
+   {
+    "heading": "穿什么",
+    "paragraphs": [
+     "Vigyél esernyőt!（带把伞）。Vegyél fel sapkát!（戴上帽子）。Csúszik az út.（路滑）。老一辈匈牙利人见你冬天不戴帽子，会像你奶奶一样操心。",
+     "室内暖气足，所以一层一层穿，进门就脱外套。"
+    ]
+   },
+   {
+    "heading": "用天气搭话",
+    "paragraphs": [
+     "电梯里：Jó meleg van ma!（今天真热）。对方：Az!（是啊）。再加一句：Holnapra esőt mondanak.（说明天要下雨）。三句话，电梯到了，一次完美的社交。",
+     "练习：每天早上看窗外，说三句：天气，温度，今天穿什么。四季各选一个日子写一段：Ősszel szeretek sétálni a Margitszigeten.（秋天我喜欢在玛格丽特岛散步）。等你写完四段，正好在这里过完一年。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "“我冷”怎么说？",
+    "a": "Fázom，不是 Hideg vagyok，后者像说你是冷的东西。热得难受说 Melegem van。"
+   },
+   {
+    "q": "摄氏还是华氏？",
+    "a": "匈牙利用摄氏，和中国一样，fok 就是“度”。"
+   },
+   {
+    "q": "匈牙利冬天需要羽绒服吗？",
+    "a": "需要一件暖和的外套，加帽子、围巾和防滑的鞋。具体看你住的城市和当年天气。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-school-kindergarten",
+  "minutes": 3,
+  "pic": "hungarian-school-kindergarten",
+  "altHero": "清晨在匈牙利校门口送孩子的家长",
+  "altInline": "学校走廊挂钩上的儿童书包",
+  "title": "孩子在匈牙利上学：幼儿园、小学和家长常用语",
+  "description": "óvoda、iskola、napközi、ebédbefizetés 是什么？给带孩子生活的家长一套词汇、和老师沟通的句子和通知单关键词。",
+  "answer": "óvoda 是幼儿园，általános iskola 是小学到初中的八年制学校，gimnázium 是高中类学校。请假说 A gyerekem beteg, ma nem megy iskolába。看通知先找日期、钱、要带的东西三项。入学规定以当地教育机关为准。",
+  "sections": [
+   {
+    "heading": "学校的结构",
+    "paragraphs": [
+     "bölcsőde（托儿所，三岁以下）、óvoda（幼儿园）、általános iskola（基础学校，通常八年）、középiskola（中学），其中 gimnázium 偏学术，technikum 和 szakképző 偏职业。",
+     "入园和入学的年龄、所需材料由规定决定，搬家后尽早到学区学校或政府窗口询问。"
+    ]
+   },
+   {
+    "heading": "人和地方",
+    "paragraphs": [
+     "óvó néni（幼儿园老师，孩子的叫法）、tanító néni、tanár úr、osztályfőnök（班主任）、igazgató（校长）、portás（门卫）。tornaterem（体育馆）、ebédlő（食堂）、udvar（院子）、napközi（课后托管）。",
+     "孩子会把老师叫 néni，不管她多年轻，家长也可以跟着叫名字加 néni。"
+    ]
+   },
+   {
+    "heading": "通知单",
+    "paragraphs": [
+     "ebédbefizetés（交午餐费）、szülői értekezlet（家长会）、kirándulás（郊游）、farsang（化装狂欢节）、szünet（假期）、hiányzás igazolása（缺勤证明）、váltóruha（换洗衣服）、tornazsák（运动袋）。",
+     "先圈日期和金额，再圈 hozzon、kérjük（请带、请）。看不懂就拍照问其他家长。"
+    ]
+   },
+   {
+    "heading": "和老师说话",
+    "paragraphs": [
+     "A gyerekem beteg, ma nem jön.（孩子病了，今天不来）。Hogy érzi magát?（他适应得怎么样）。Evett rendesen?（好好吃饭了吗）。Allergiás a földimogyoróra.（他对花生过敏）。Ki jön érte ma?（今天谁来接）。",
+     "过敏和用药一定书面交给学校，并当面确认老师已收到。"
+    ]
+   },
+   {
+    "heading": "帮孩子适应",
+    "paragraphs": [
+     "孩子学得快，通常先沉默几周到几个月，再突然开口。别逼他翻译给你听。家里继续说中文，这不会耽误匈牙利语，反而让他更有安全感。",
+     "可以邀请同学来家里包饺子，孩子们用不到多少语言，就能把厨房变成战场。",
+     "练习：每天接孩子时，和老师说一句，和另一位家长说一句。周末让孩子教你三个新词。用不了一个学期，就轮到他纠正你的发音了，请优雅地接受，那是最好的成绩单。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "孩子不会匈牙利语能入学吗？",
+    "a": "很多孩子从零开始，有的学校提供语言支持。先和学校沟通，并询问当地是否有双语或国际学校。"
+   },
+   {
+    "q": "上学要交学费吗？",
+    "a": "公立学校的费用规定可能因居留身份而不同，午餐和活动通常另付。以当地主管部门说明为准。"
+   },
+   {
+    "q": "假期有哪些？",
+    "a": "一般有秋假、寒假、春假和较长的暑假，具体日期每学年公布，学校网站会列出。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-texting-slang",
+  "minutes": 3,
+  "pic": "hungarian-texting-slang",
+  "altHero": "在布达佩斯废墟酒吧看手机大笑的两位年轻人",
+  "altInline": "咖啡馆桌上显示聊天界面的手机",
+  "title": "匈牙利语聊天缩写：sztem、vmi、h、lécci",
+  "description": "朋友发来 h vagy? vmi baj van? 看不懂？整理二十个缩写、年轻人的口头禅和语气，告诉你什么时候别用。",
+  "answer": "常见缩写：h（hogy）、vmi（valami，某事）、vki（valaki，某人）、sztem（szerintem，我觉得）、köszi、lécci（拜托）、pill（pillanat，稍等）、nem tom（nem tudom，不知道）。只在朋友之间用，邮件和工作消息写完整。",
+  "sections": [
+   {
+    "heading": "解码",
+    "paragraphs": [
+     "h vagy?（Hogy vagy? 你好吗）。mit csinsz?（Mit csinálsz? 干嘛呢）。vmi baj van?（出什么事了吗）。sztem jó（我觉得行）。mind1（mindegy，egy 就是 1，“都行、无所谓”），和中文用数字谐音一样顽皮。",
+     "jó éjt 或 jóéjt 是“晚安”。nemtom 是“不知道”。"
+    ]
+   },
+   {
+    "heading": "音标去哪了",
+    "paragraphs": [
+     "很多人打字不加长短音符号：szia hogy vagy, köszi 还好猜；orulok 其实是 örülök。读不懂时，把 o 想成 ö、ő 或 ó 再念。",
+     "你自己写请尽量加上，因为你还在学，也因为 meg 和 még（“还”）意思不同。"
+    ]
+   },
+   {
+    "heading": "口头禅",
+    "paragraphs": [
+     "Király!（太棒了，字面“国王”）、Szuper!、Tuti!（肯定、稳了）、Durva!（太夸张了）、Ciki（尴尬）、Gáz（糟糕、丢脸）、Na mindegy（算了）、Ne már!（不会吧）。",
+     "Tök 加形容词是“超级”：tök jó（超好）。tök 本来是南瓜，所以字面是“南瓜一样好”。"
+    ]
+   },
+   {
+    "heading": "语气",
+    "paragraphs": [
+     "单独一个 Ok. 加句号，显得有点冷。多加一点更温和：Okés!、Jó, köszi!。笑声写 haha 或 hehe。puszi 和 pusz 是好朋友间的“亲亲”，用在聊天结尾。",
+     "发给老师和房东的消息，开头 Jó napot!，不用缩写，也不用一排表情。"
+    ]
+   },
+   {
+    "heading": "练习",
+    "paragraphs": [
+     "把这段翻回完整形式：szia! ráérsz ma este? vmi filmet nézhetnénk. sztem 7 jó. lécci írj!",
+     "答案：Szia! Ráérsz ma este? Valami filmet nézhetnénk. Szerintem 7 jó. Légy szíves, írj!（你好！今晚有空吗？我们可以看个电影。我觉得七点行。请回我！）",
+     "然后真的回一条，用一个缩写和一句完整的话。加入班级群聊以后，先看三天，再开口。第四天你会发现，自己正在用南瓜形容天气。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "能用这些缩写写作业吗？",
+    "a": "不能。它们只适合私人聊天，作业、邮件和表格都写完整形式。"
+   },
+   {
+    "q": "不加音符会被误会吗？",
+    "a": "有时会，例如 kor 和 kór。学习者最好装匈牙利语键盘，长按字母就能选音符。"
+   },
+   {
+    "q": "缩写更新快吗？",
+    "a": "快。基础的 h、vmi、sztem 用了多年，网络流行词则每年都换，看不懂就直接问朋友。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-reading-practice",
+  "minutes": 3,
+  "pic": "hungarian-reading-practice",
+  "altHero": "在布达佩斯咖啡馆窗边看书的人",
+  "altInline": "木桌上的匈牙利平装书和老花镜",
+  "title": "匈牙利语阅读：长词怎么拆，从什么开始读",
+  "description": "菜单、传单、儿童书到新闻，按水平选材。教你从右往左拆词尾、三遍读法和每天十分钟计划。",
+  "answer": "从短而真实的材料开始：菜单、价签、告示、儿童故事。遇到长词，从右往左拆：先去格，再去“我的”，再去复数，剩下的查词典。第一遍抓大意，第二遍查五个词，第三遍出声读。",
+  "sections": [
+   {
+    "heading": "从右往左拆",
+    "paragraphs": [
+     "házaimban，看起来吓人。去掉 -ban（在……里），剩 házaim；去掉 -im（我的，多个），剩 ház，房子。在我的那些房子里。",
+     "barátnőmmel：-mel 是“和”，-m 是“我的”，barátnő 是女友，和我的女友。拆十个词以后，你就会先看词尾，而不是被长度吓住。"
+    ]
+   },
+   {
+    "heading": "按水平选材",
+    "paragraphs": [
+     "A1：菜单、站名、超市传单、广告牌。传单尤其好，有图、有价格、每周更新。A2：儿童图画书、名人简介、天气预报、食谱。B1：简短新闻、博客、短篇故事。B2：报纸评论、小说。",
+     "每页生词超过八个，就换容易一点的。"
+    ]
+   },
+   {
+    "heading": "三遍读法",
+    "paragraphs": [
+     "第一遍，不停，读完说一句大意，中文也行。第二遍，查五个最重要的词，抄下它们原来的样子和词典形式：vizet 写 víz。第三遍，大声读，首音节重一点，注意长音。",
+     "不要逐词写中文，眼睛会从此只看中文。"
+    ]
+   },
+   {
+    "heading": "复合词和前缀",
+    "paragraphs": [
+     "读到长词先找接缝：vasútállomás 是 vasút（铁路）加 állomás（站），vasút 又是 vas（铁）加 út（路），和中文“铁路站”一模一样。",
+     "看到动词后面孤零零的 meg、ki、el，把它送回动词前再查。"
+    ]
+   },
+   {
+    "heading": "十分钟计划",
+    "paragraphs": [
+     "周一，超市传单，说出五样东西的价格。周二，一则告示。周三，一页图画书。周四，食谱。周五，一条短新闻。周末，重读最喜欢的一篇，录音。",
+     "去图书馆办张卡，儿童区的椅子有点矮，但书很好。旁边的小朋友可能会好奇地看着你，如果他愿意读给你听，请务必答应，因为没有比六岁的老师更耐心又更严格的了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "要不要读双语对照？",
+    "a": "可以，先读匈牙利语，再用中文或英语核对。先看译文会让大脑偷懒。"
+   },
+   {
+    "q": "经典儿童书可以从哪本开始？",
+    "a": "请书店或图书馆员推荐适合六岁以下的图画书，句子短、图多最合适。你读过中文版的童话也很好。"
+   },
+   {
+    "q": "每天读十分钟真的有用吗？",
+    "a": "有用，前提是连续。一个月五小时，足够遇见最常用的词几十遍。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-location-cases-ban-ba-bol",
+  "minutes": 3,
+  "pic": "hungarian-location-cases-ban-ba-bol",
+  "altHero": "金色阳光下穿过广场的电车和上下车的人",
+  "altInline": "人行道旁看到的黄色电车",
+  "title": "匈牙利语 -ban、-ba、-ból：在里面、进去、出来",
+  "description": "一只猫进箱子、在箱子里、出箱子。用动作记三个词尾，讲清元音变长、国家城市名和口语里的混淆。",
+  "answer": "-ban/-ben 在里面，-ba/-be 进去，-ból/-ből 出来：a boltban, a boltba, a boltból。以 a、e 结尾的词先变长：iskola、iskolában。大多数外国和外国城市用这一组：Kínában, Pekingbe, Londonból。",
+  "sections": [
+   {
+    "heading": "三个动作",
+    "paragraphs": [
+     "拿一个盒子和一支笔。放进去：A toll a dobozba megy. 在里面：A toll a dobozban van. 拿出来：Kiveszem a tollat a dobozból.",
+     "边做边说十遍，词尾就从表格里跑到手上了。"
+    ]
+   },
+   {
+    "heading": "元音要拉长",
+    "paragraphs": [
+     "iskola（学校）、iskolában；konyha（厨房）、konyhában；táska（包）、táskából；kefe、kefében。只有词尾短 a、e 会变，其他不动：autóban, taxiban。",
+     "听到 iskolaban，匈牙利人也懂，但会知道你刚来不久。"
+    ]
+   },
+   {
+    "heading": "用在哪里",
+    "paragraphs": [
+     "房间和建筑：a szobában, a boltban, a moziban。交通工具：a buszban 是“在公交里面”的位置，说乘坐时常用 a buszon（在公交上），和中文“在车上”刚好一致。",
+     "国家：Kínában, Németországban, Angliában。匈牙利例外：Magyarországon，用“上面”。城市：外国多用里面，Pekingben, Párizsban；匈牙利多数用上面，Budapesten, Szegeden，也有用里面的，Debrecenben, Győrben。",
+     "城市要一个个记，就像中文“在北京”从不说“在北京上”，没有理由。"
+    ]
+   },
+   {
+    "heading": "抽象的“在里面”",
+    "paragraphs": [
+     "januárban（在一月）、csendben（安静地）、jó állapotban（状态良好）、segít valamiben（在某事上帮忙）。Miben segíthetek?（我能帮您什么），店员常说，字面“在什么里面”。"
+    ]
+   },
+   {
+    "heading": "口语里的 -ba",
+    "paragraphs": [
+     "很多匈牙利人口语把 -ban 说成 -ba：Iskolába vagyok，听到不用怀疑自己。写作时要分清楚。",
+     "练习：讲述你的早晨路线：Kimegyek a lakásból, bemegyek a boltba, a boltban veszek egy kiflit, kijövök a boltból, felszállok a buszra.（出家门，进商店，在商店买个月牙面包，出来，上公交）。每天换一家店，五天后，进、在、出就不用再想了，只剩下早餐要不要多买一个。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "“在医院”用哪个？",
+    "a": "kórházban（在医院里）。“去医院”是 kórházba。“在医生那里”用 orvosnál。"
+   },
+   {
+    "q": "大学为什么是 egyetemen？",
+    "a": "习惯用“上面”的词有 egyetem、posta、piac、pályaudvar 等：a postán（在邮局）、a piacon（在市场）。"
+   },
+   {
+    "q": "-ból/-ből 还有别的意思吗？",
+    "a": "有，表示材料或来源：fából（木头做的）、könyvből tanulok（我从书里学）。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-modal-verbs-akar-tud-kell",
+  "minutes": 3,
+  "pic": "hungarian-modal-verbs-akar-tud-kell",
+  "altHero": "在布达佩斯公寓桌前看待办清单的年轻人",
+  "altInline": "笔记本里的待办清单和电脑",
+  "title": "匈牙利语“想、会、必须、可以”：akar、tud、kell、lehet",
+  "description": "后面都接 -ni，但 kell 的“我”藏在别处。用十五个生活句子讲清四个词、语序和礼貌程度。",
+  "answer": "akar（想要）、tud（会、能）加动词原形：Tudok úszni（我会游泳）。kell（必须）不随人变，人称贴在原形上：Mennem kell（我得走了）。lehet 表示可以或可能：Itt lehet fizetni?（可以在这里付款吗）。",
+  "sections": [
+   {
+    "heading": "原形 -ni",
+    "paragraphs": [
+     "词典里动词写作“他”的形式，原形加 -ni：tanul、tanulni，megy、menni，eszik、enni，iszik、inni，alszik、aludni，jön、jönni。后几个不规则，天天用，先背。",
+     "中文“想去、会去、必须去”，“去”不变。这里也一样，只是换上 -ni。"
+    ]
+   },
+   {
+    "heading": "akar 和 szeretne",
+    "paragraphs": [
+     "Akarok menni.（我要去），语气坚决。Szeretnék menni.（我想去），礼貌得多。对店员和老师用 szeretnék，akarok 留给对自己说：Meg akarom tanulni!（我一定要学会）。",
+     "有特定宾语时，akar 用有定变位：Meg akarom venni ezt.（我想买这个）。"
+    ]
+   },
+   {
+    "heading": "tud",
+    "paragraphs": [
+     "tud 既是“知道”，又是“会、能”：Tudom.（我知道）、Tudok főzni.（我会做饭）、Nem tudok ma jönni.（我今天来不了）、Tudna segíteni?（您能帮忙吗）。"
+    ]
+   },
+   {
+    "heading": "kell：我得",
+    "paragraphs": [
+     "主语是“给我”，动词原形带上人称：mennem kell（我得走）、menned kell（你得走）、mennie kell（他得走）、mennünk kell（我们）。口语里不说清楚谁也可以：Menni kell.（得走了）。",
+     "不必：Nem kell sietni.（不用急）。中文“不必”和“不许”不一样，匈牙利语也不同：不许是 nem szabad 或 tilos。",
+     "kell 加名词是“需要”：Kell egy toll.（需要一支笔）。"
+    ]
+   },
+   {
+    "heading": "lehet、szabad",
+    "paragraphs": [
+     "Itt lehet dohányozni?（这里可以抽烟吗）。Be lehet menni?（可以进去吗）。Szabad?（可以吗、有人坐吗），指着空椅子说一个词就行。Lehet, hogy esik.（可能会下雨）。",
+     "练习：写今天的三张清单。Kell：必须做的三件。Akarok：想做的三件。Nem tudok：做不到的三件。再给朋友看，他会说 Ezt meg tudod csinálni!（这个你做得到）。语法书上叫情态动词，朋友们叫它鼓励。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "前缀放在哪里？",
+    "a": "没有强调时放在最前：Meg kell írnom（我必须写完）、El akarok menni（我想离开）。否定时回到动词上：Nem akarok elmenni。"
+   },
+   {
+    "q": "“可以”在动词里也能说吗？",
+    "a": "能，加 -hat/-het：Bejöhetek?（我可以进来吗）、Fizethetek kártyával?（可以刷卡吗）。"
+   },
+   {
+    "q": "“我不会说匈牙利语”怎么说？",
+    "a": "Nem beszélek magyarul 或 Nem tudok magyarul，两种都自然。但学到这里，请改说 Egy kicsit beszélek。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-negation-nem-sem-semmi",
+  "minutes": 3,
+  "pic": "hungarian-negation-nem-sem-semmi",
+  "altHero": "在布达佩斯市场礼貌谢绝试吃的人",
+  "altInline": "咖啡馆桌上的空盘和合上的菜单",
+  "title": "匈牙利语否定：nem、ne、sem、semmi 和双重否定",
+  "description": "“我什么都不知道”要说两次“不”。讲清五个否定词的位置、前缀的移动和礼貌拒绝的十句话。",
+  "answer": "nem 放在被否定的词前面：Nem kérek。命令用 ne。“没有”是 nincs。“什么都不”要双重否定：Nem tudok semmit。sem 是“也不”：Én sem tudom。带前缀的动词，否定后前缀移到后面：Nem veszem meg。",
+  "sections": [
+   {
+    "heading": "位置决定意思",
+    "paragraphs": [
+     "Nem Anna jön.（来的不是安娜）。Anna nem jön.（安娜不来）。nem 站在谁前面，就否定谁。中文的“不是安娜来”和“安娜不来”也是这个道理。",
+     "回答问题单说 Nem，后面加一句会更客气：Nem, köszönöm."
+    ]
+   },
+   {
+    "heading": "双重否定是对的",
+    "paragraphs": [
+     "数学里负负得正，匈牙利语里负负还是负：Nem látok senkit.（我谁也没看见）、Nem kérek semmit.（我什么都不要）、Soha nem voltam ott.（我从没去过那里）、Sehol nincs.（哪里都没有）。",
+     "中文“我什么都不要”，其实也有两层，照着这种感觉说就好。",
+     "semmi（什么都没）、senki（没有人）、soha（从不）、sehol（无处）、semmilyen（没有任何一种）。"
+    ]
+   },
+   {
+    "heading": "也不",
+    "paragraphs": [
+     "Én sem.（我也不）。Nem szeretem a kávét. Én sem.（我不喜欢咖啡。我也是）。中文说“我也是”，匈牙利语要说“也不”，这里常出错。",
+     "既不……也不：Se kávét, se teát nem kérek.（咖啡和茶都不要）。"
+    ]
+   },
+   {
+    "heading": "前缀往后跑",
+    "paragraphs": [
+     "Megértem.（我明白）、Nem értem meg.（我不能理解）。Elmegyek.、Nem megyek el.。Bejön.、Nem jön be.。写下五对，念几遍，节奏自然就出来。"
+    ]
+   },
+   {
+    "heading": "礼貌地拒绝",
+    "paragraphs": [
+     "Köszönöm, nem.（谢谢，不用）。Sajnos nem tudok menni.（很遗憾去不了）。Most nem jó, talán máskor.（现在不方便，也许下次）。Inkább ne.（还是别了）。Elég, köszönöm!（够了，谢谢），这句在奶奶的饭桌上请大声说，并用手盖住盘子。",
+     "练习：写五个谎话：Nem szeretem a csokit. Soha nem alszom.（我不喜欢巧克力。我从来不睡觉）。请朋友说 De igen!（才不是，明明就是）来反驳。de igen 专门用来反驳否定句，学会它，你就能和匈牙利小朋友吵一架，而且可能会赢。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nem 和 Nincs 怎么选？",
+    "a": "问有没有、在不在，用 nincs；其他用 nem。Nincs itthon（不在家），Nem fáradt（他不累）。"
+   },
+   {
+    "q": "回答否定问句用 Igen 还是 Nem？",
+    "a": "Nem jössz? 不来就说 Nem，来就说 De（jövök）。用整句回答最不会误会。"
+   },
+   {
+    "q": "ne 只用于命令吗？",
+    "a": "主要用于命令和愿望，例如 Ne menj!（别去）、Bárcsak ne esne!（要是不下雨就好了）。初学先记命令句。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-ik-verbs",
+  "minutes": 3,
+  "pic": "hungarian-ik-verbs",
+  "altHero": "在匈牙利厨房一起吃早餐的家人",
+  "altInline": "木质早餐桌上的面包、黄油和果酱",
+  "title": "匈牙利语 ik 动词：eszik、iszik、lakik 为什么特别",
+  "description": "词典里以 ik 结尾的动词，“我”的词尾不一样。列出最常用的二十个，讲清 -om 和 -ok 的摇摆，并用一天生活练习。",
+  "answer": "ik 动词的“他”以 -ik 结尾：lakik（住）、dolgozik（工作）、eszik（吃）、iszik（喝）、alszik（睡）、utazik（旅行）。“我”传统上用 -om/-em/-öm：lakom, dolgozom, eszem。其他人称和普通动词基本相同。",
+  "sections": [
+   {
+    "heading": "认识它们",
+    "paragraphs": [
+     "Budapesten lakom.（我住布达佩斯）。Egy irodában dolgozom.（我在办公室工作）。Reggel kávét iszom.（早上喝咖啡）。Nyolc órát alszom.（睡八小时）。",
+     "自我介绍里的动词，一半是它们。所以你其实早就会了，只是还不知道它们是一家人。"
+    ]
+   },
+   {
+    "heading": "“我”的词尾",
+    "paragraphs": [
+     "普通动词：tanulok。ik 动词：lakom。看上去和有定变位一样，但这里没有宾语。口语里不少人说 dolgozok，听得到，也算常见；考试和写作用 dolgozom 更稳妥。",
+     "eszem、iszom、alszom 则几乎没有人改，照背。"
+    ]
+   },
+   {
+    "heading": "一张表",
+    "paragraphs": [
+     "dolgozik：dolgozom, dolgozol, dolgozik, dolgozunk, dolgoztok, dolgoznak。注意“你”是 -ol，因为词干以 z 结尾。lakik：lakom, laksz, lakik, lakunk, laktok, laknak。eszik：eszem, eszel, eszik, eszünk, esztek, esznek。",
+     "去掉 ik 就是词干，其他词尾照普通规则贴上。"
+    ]
+   },
+   {
+    "heading": "常用二十个",
+    "paragraphs": [
+     "lakik 住，dolgozik 工作，eszik 吃，iszik 喝，alszik 睡，utazik 旅行，játszik 玩，mosakszik 洗漱，öltözik 穿衣，fürdik 洗澡，hazudik 说谎。",
+     "hiányzik 缺、被想念，tetszik 让人喜欢，látszik 看起来，hallatszik 听得见，emlékszik 记得，gondolkodik 思考，vitatkozik 争论，találkozik 见面，érdeklődik 打听、感兴趣，bízik 信任。"
+    ]
+   },
+   {
+    "heading": "tetszik 和 hiányzik",
+    "paragraphs": [
+     "Tetszik a szoba.（我喜欢这房间，字面“房间讨人喜欢”）。Hiányzol.（我想你，字面“你缺着”）。主语是那个东西或人，中文思路要倒过来。",
+     "练习：用 ik 动词写一天：Fürdöm, öltözöm, eszem, utazom, dolgozom, találkozom a barátaimmal, játszom, alszom.（洗澡、穿衣、吃、坐车、工作、见朋友、玩、睡）。除了起床 felkelek，一整天几乎都是它们。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "过去时也特别吗？",
+    "a": "大多按普通规则：laktam, dolgoztam。吃喝睡不规则：ettem, ittam, aludtam。"
+   },
+   {
+    "q": "查词典时找什么形式？",
+    "a": "找“他”的现在时，所以要查 lakik，不是 lakni。"
+   },
+   {
+    "q": "所有以 ik 结尾的都是这类吗？",
+    "a": "现在时第三人称单数以 -ik 结尾的动词是。名词里的 ik 与此无关。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-this-that-ez-az",
+  "minutes": 3,
+  "pic": "hungarian-this-that-ez-az",
+  "altHero": "游客指着多瑙河对岸建筑、当地人讲解",
+  "altInline": "多瑙河边长椅上的望远镜",
+  "title": "匈牙利语“这个、那个”：ez a、az a 为什么要说两遍",
+  "description": "ez 单用，ez a ház 连用，词尾还要贴两次。用市场指东西的场景讲清 ezt、ebben、erre 和 itt、ott。",
+  "answer": "“这是书”说 Ez egy könyv。“这本书”说 ez a könyv，中间要加冠词。加词尾时两边都要加：ebben a házban（在这座房子里）、ezt a könyvet。那：az, az a, abban, azt。这里 itt，那里 ott。",
+  "sections": [
+   {
+    "heading": "单用：指着就行",
+    "paragraphs": [
+     "Ez mi?（这是什么）、Ezt kérem.（我要这个）、Azt nem.（不要那个）、Ez mennyi?（这个多少钱）。市场上四句话够用一早上。",
+     "复数：ezek（这些）、azok（那些）：Ezek szép almák.（这些苹果真好）。"
+    ]
+   },
+   {
+    "heading": "和名词连用：说两遍",
+    "paragraphs": [
+     "ez a könyv，字面是“这”加冠词加“书”。看似多余，但冠词不能省。元音前用 az：ez az autó（这辆车）。那座房子 az a ház。",
+     "中文“这本书”中间要有量词“本”，不能说“这书们”，可以把 a 想成一个万能量词，永远在那里等着。"
+    ]
+   },
+   {
+    "heading": "词尾两边贴",
+    "paragraphs": [
+     "ezt a könyvet（宾语）、ebben a házban（在……里）、erre a buszra（上这辆公交）、ettől a naptól（从这天起）、evvel 或 ezzel a tollal（用这支笔）。",
+     "ez 会改变样子：z 常被后面的辅音同化，ez 加 ben 是 ebben，ez 加 ről 是 erről。az 同理：abban, arról, arra。"
+    ]
+   },
+   {
+    "heading": "这里和那里",
+    "paragraphs": [
+     "itt（在这里）、ide（到这里）、innen（从这里）；ott（在那里）、oda（到那里）、onnan（从那里）。Gyere ide!（过来）。Tedd oda!（放那儿）。Innen messze van?（离这里远吗）。",
+     "又是在、去、从，匈牙利语对方向的热爱，始终如一。"
+    ]
+   },
+   {
+    "heading": "这样、那样",
+    "paragraphs": [
+     "ilyen（这样的）、olyan（那样的）：Ilyen kabátot keresek.（我在找这样的大衣）。így（这样做）、úgy（那样做）：Így kell írni.（要这样写）。Nem így, hanem úgy.（不是这样，是那样）。",
+     "练习：在厨房里拿起十样东西，每样两句：Ez egy kés. Ezzel a késsel vágom a kenyeret.（这是一把刀。我用这把刀切面包）。第一句介绍，第二句两边贴词尾。做完十样，晚饭也差不多准备好了，这是少数能吃的语法练习。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "“这个人”怎么说？",
+    "a": "ez az ember。口语指人时直接说 ő（他或她）更礼貌，不要指着人说 ez。"
+   },
+   {
+    "q": "az 什么时候是“那”，什么时候是冠词？",
+    "a": "单独使用或带重音时是“那”，紧贴元音开头的名词又不重读时，是冠词。"
+   },
+   {
+    "q": "可以省掉中间的 a 吗？",
+    "a": "标准语不行。书面有 e ház 这样的雅致说法，日常不用。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-sentence-connectors-mert-de",
+  "minutes": 3,
+  "pic": "hungarian-sentence-connectors-mert-de",
+  "altHero": "在布达佩斯庭院酒吧里温和辩论的两位朋友",
+  "altInline": "秋天公园里分开的两条小路",
+  "title": "匈牙利语连接词：mert、de、ezért、hogy、ha",
+  "description": "从三个字的短句升级到完整的话。十二个常用连接词的意思、逗号规则和中文母语者的易错点，附接龙练习。",
+  "answer": "因为 mert，但是 de，所以 ezért 或 így，和 és，或者 vagy，而且 is、ráadásul，虽然 bár，如果 ha，that 是 hogy，当 amikor，然后 aztán。多数连接词前面要写逗号。中文“因为……所以”只需要一个。",
+  "sections": [
+   {
+    "heading": "先学五个",
+    "paragraphs": [
+     "Fáradt vagyok, mert sokat dolgoztam.（我累了，因为工作很多）。Szép, de drága.（好看，但是贵）。Esett az eső, ezért otthon maradtam.（下雨了，所以我待在家里）。Kávét vagy teát?（咖啡还是茶）。Ha van időm, megyek.（有空就去）。",
+     "有了它们，你的句子会从电报变成谈话。"
+    ]
+   },
+   {
+    "heading": "中文习惯要放下",
+    "paragraphs": [
+     "“因为我病了，所以没来”，中文成对。匈牙利语选一个：Nem jöttem, mert beteg voltam. 或 Beteg voltam, ezért nem jöttem. 两个都放，听起来重复。",
+     "“虽然……但是”：Bár drága, megveszem.（虽然贵，我还是买）。用了 bár，后面不必加 de，可以加 mégis（仍然）。"
+    ]
+   },
+   {
+    "heading": "hogy 桥梁",
+    "paragraphs": [
+     "Tudom, hogy itt van.（我知道他在这里）。Azt mondta, hogy jön.（他说他会来）。Azt hiszem, hogy...（我认为……）。中文没有对应的词，所以经常漏掉，记得逗号后面加上。",
+     "口语里 hogy 有时会省略，但逗号还在。"
+    ]
+   },
+   {
+    "heading": "时间",
+    "paragraphs": [
+     "amikor（当……时）：Amikor hazaértem, aludt.（我到家时他在睡觉）。mielőtt（之前）、miután（之后）、amíg（直到、只要）、közben（与此同时）。讲故事：először（首先）、aztán（然后）、végül（最后）。"
+    ]
+   },
+   {
+    "heading": "是选择还是补充",
+    "paragraphs": [
+     "nem ..., hanem ... 是“不是……而是”：Nem kávét, hanem teát kérek.（我要的不是咖啡，是茶）。用 de 就错了。is 放在词后面：Én is.（我也）。sőt 是“甚至”。",
+     "练习：接龙。第一个人说 Elkéstem, mert...（我迟到了，因为……），下一位接 ...de szerencsére...（但是幸好……），再接 ezért（所以）。一人玩也行，写十句，让主角从睡过头一路走到国会大厦。要求只有一个：每一句都要让老师相信，虽然我们都知道，那天只是没有听到闹钟。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "mert 和 mivel 有什么区别？",
+    "a": "都是“因为”。mivel 常放句首：Mivel esett, nem mentünk（因为下雨，我们没去），更书面。"
+   },
+   {
+    "q": "逗号真的那么重要吗？",
+    "a": "正式写作里重要，匈牙利语规定从句前要有逗号，和 és 连接简单词语时不用。"
+   },
+   {
+    "q": "“所以”用 így 还是 ezért？",
+    "a": "ezért 强调原因，így 强调结果，很多时候可以互换。口语里也常说 úgyhogy。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-gy-ty-ny-ly-sounds",
+  "minutes": 3,
+  "pic": "hungarian-gy-ty-ny-ly-sounds",
+  "altHero": "明亮教室里面对面练发音的师生",
+  "altInline": "桌上的小手镜和笔记本",
+  "title": "匈牙利语 gy、ty、ny、ly 怎么发？中文母语者的练法",
+  "description": "magyar 的 gy 不是 j 也不是 d。用舌面位置和拼音“地、提、你”来找音，附对比词、短句和两周计划。",
+  "answer": "gy、ty、ny 都把舌面中部整个贴在上腭：gy 浊，ty 清，ny 鼻音。从拼音“你”的声母感觉 ny，再用同样位置发 d 和 t，就得到 gy 和 ty。ly 和 j 一样，读作 y。每天练三分钟。",
+  "sections": [
+   {
+    "heading": "找到位置",
+    "paragraphs": [
+     "说拼音“你”，停在开头，感觉舌面贴着上腭。这就是 ny 的位置：anya（母亲）、nyár（夏天）、könyv（书）。",
+     "保持舌头不动，用鼻子以外的地方放气并振动声带，得到 gy：gyerek（孩子）。不振动声带，得到 ty：tyúk（母鸡）。三个音，一个位置。"
+    ]
+   },
+   {
+    "heading": "容易弄混的",
+    "paragraphs": [
+     "gy 不是拼音 j：“鸡”的 j 有摩擦声，gy 干脆利落，像一扇小门轻轻一关一开。也不是英语 j。ty 不是 q，没有“七”那种长长的摩擦。",
+     "试着对比：agy（大脑）和 ágy（床），元音不同；hogy（怎样）和 hol（哪里），词尾不同。"
+    ]
+   },
+   {
+    "heading": "ly 是假面具",
+    "paragraphs": [
+     "写作 ly，读作 y：lyuk（洞）、folyó（河）、milyen（什么样）、hely（地方）。和 j 完全一样，所以连匈牙利孩子也会拼错 bagoly（猫头鹰）和 muszáj（必须）。",
+     "听写时不确定，查词典，不必羞愧。"
+    ]
+   },
+   {
+    "heading": "双写和相邻",
+    "paragraphs": [
+     "ggy、tty、nny 是长音：meggy（酸樱桃）、annyi（那么多）、könnyű（容易）。d、t、n 遇到 j 会合成这些音：adja（他给它）读作 aggya，látja（他看见它）读作 láttya，mondja 读作 mongya。",
+     "所以你在动词里每天都会用到它们，不只是单词。"
+    ]
+   },
+   {
+    "heading": "两周计划",
+    "paragraphs": [
+     "第一周，每天一个音，十个词，对着镜子，嘴唇放松，不要圆。第二周，放进短句：Hogy vagy?（你好吗）、Egy nagy magyar könyv.（一本大的匈牙利书）、Anya nyáron megy.（妈妈夏天去）、Milyen szép hely!（多美的地方）。",
+     "录下来，和母语者比。最后挑战：gyönyörű（极美的），一个词里有 gy、ny、三个圆唇元音和一个弹舌音。看到晚霞或者链子桥时，就可以说出来。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "发成 di 或 j 别人能听懂吗？",
+    "a": "多半能懂。但 magyar 这样的高频词，值得花几天练准，因为你总会说到它。"
+   },
+   {
+    "q": "Nagy 这个姓怎么读？",
+    "a": "a 圆唇，结尾是 gy，不是“纳吉”。中文译名和原音差别较大。"
+   },
+   {
+    "q": "ty 出现得多吗？",
+    "a": "单词不多，常见有 kutya（狗）、tyúk（母鸡）、bátyám（我哥哥），但 látja 这类动词里经常听到。"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-long-short-vowels",
+  "minutes": 3,
+  "pic": "hungarian-long-short-vowels",
+  "altHero": "调音台上的双手和旁边的耳机",
+  "altInline": "琴键特写，一长一短被按下",
+  "title": "匈牙利语长短元音：kor 和 kór 不是一个词",
+  "description": "七对元音，长一倍，有的音色也不同。用拍手和对比词练习，讲清书写符号，避免把“年龄”说成“疾病”。",
+  "answer": "带斜撇或双撇的是长元音：á é í ó ő ú ű，长度约为短音的两倍。其中 a 和 á、e 和 é 音色也不同。长短与重音无关，重音永远在第一个音节。练习时短音拍一下，长音拍两下。",
+  "sections": [
+   {
+    "heading": "为什么重要",
+    "paragraphs": [
+     "kor 年龄，kór 疾病。örül 他高兴，őrül 他发疯。kerek 圆的，kerék 轮子，kérek 我要。点咖啡时把 kérek 说成 kerek，你就告诉店员“咖啡，圆的”。",
+     "好在他听得懂，但会笑一下。"
+    ]
+   },
+   {
+    "heading": "七对",
+    "paragraphs": [
+     "a、á：a 圆唇靠后，á 张大嘴“啊”。e、é：e 开口，é 像“诶”拉平。i、í：只差长度。o、ó：只差长度，注意不要滑成“欧”。u、ú：“乌”，只差长度。ö、ő：圆唇的“鹅”，只差长度。ü、ű：“鱼”，只差长度。",
+     "中文的“欧”会滑动，匈牙利语长 ó 从头到尾不动嘴，这是最大的提醒。"
+    ]
+   },
+   {
+    "heading": "长音和重音是两回事",
+    "paragraphs": [
+     "kávé（咖啡），重音在 ká，两个都长。tanár（老师），重音在 ta，短；第二个音节长，却不重。中国学习者容易把长的当成重的，说成 taNÁR。",
+     "练法：右手拍重音，左手画长线。两只手各做各的，像弹钢琴。"
+    ]
+   },
+   {
+    "heading": "听辨练习",
+    "paragraphs": [
+     "请朋友随机念：kor、kór；szel（切）、szél（风）；fel（向上）、fél（害怕、一半）；hal（鱼）、hál（过夜）；tör（弄碎）、tőr（匕首）。你写下来，十个对八个就算过关。",
+     "辅音也有长短：hal（鱼）和 hall（听见），megy 和 meggy（酸樱桃）。双写的要多停一下。"
+    ]
+   },
+   {
+    "heading": "日常里练",
+    "paragraphs": [
+     "每天点单时把 kérek 的 é 拉足。读站名：Móricz Zsigmond körtér、Széll Kálmán tér、Örs vezér tere。写字时认真加上符号，不要图快省掉，因为手会教会嘴。",
+     "一周只练两对，四周走完一圈。到最后，你会听出店员说的是 szél（风）而不是 szel（切），从此天气预报不再像一堂切面包课。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "说短了别人会误会吗？",
+    "a": "多数靠语境能懂。但长短不分会让整句话含糊，纠正它对清晰度帮助最大。"
+   },
+   {
+    "q": "打字怎么输入 ő 和 ű？",
+    "a": "安装匈牙利语键盘，手机上长按 o 或 u 选择。不要用 õ、û 代替。"
+   },
+   {
+    "q": "口语里长音会变短吗？",
+    "a": "部分高元音 í、ú、ű 在日常说话里常缩短，书写仍要按规范。初学请按标准读。"
+   }
+  ]
  }
 ]
