@@ -4,15 +4,20 @@ import { useLanguage } from "@/contexts/LanguageContext";
 /**
  * The lesson text inside the games (meanings, situations, explanations) in the
  * visitor's language. It lives in its own tables, src/i18n/games/<lang>.json,
- * so only someone who opens a game downloads it. A text with no translation,
- * such as a word from the lesson bank, stays as it is.
+ * so only someone who opens a game or a lesson downloads it. A text with no
+ * translation stays as it is.
  *
  * A new line in a game needs an entry in all four tables
  * (src/i18n/__tests__/gameText.test.ts checks it).
  */
 type Table = Record<string, string>;
+type File = Promise<{ default: Table }>;
+
+/** The games' own lines, then the meanings of the lesson words (lesson_vocabulary.meaning). */
+const both = async (games: File, words: File) => ({ default: { ...(await words).default, ...(await games).default } });
+
 const loaders: Record<string, () => Promise<{ default: Table }>> = {
-  ar: () => import("./games/ar.json"),
+  ar: () => both(import("./games/ar.json"), import("./lessonWords/ar.json")),
   de: () => import("./games/de.json"),
   zh: () => import("./games/zh.json"),
   id: () => import("./games/id.json"),

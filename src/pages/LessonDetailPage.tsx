@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { de } from "@/i18n/deRuntime";
 import { leagueName } from "@/lib/dashboardLocale";
 import { useEffect, useState, useCallback } from "react";
@@ -45,6 +46,7 @@ interface ExerciseItem { id: string; question: string; options: string[]; correc
 interface ReadingItem { id: string; korean_text: string; english_text: string; }
 
 const LessonDetailPage = () => {
+  const tg = useGameText();
   const { lessonId, bookId } = useParams();
   const bookSlug = bookId || "korean-1";
   const lessonNum = parseInt(lessonId || "1", 10);
@@ -486,7 +488,7 @@ const LessonDetailPage = () => {
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => e.key === 'Enter' && toggleFlip(v.id)}
-                        aria-label={`${v.korean}: ${isFlipped ? v.meaning : 'tap to reveal'}`}
+                        aria-label={`${v.korean}: ${isFlipped ? tg(v.meaning) : 'tap to reveal'}`}
                       >
                         <div
                           style={{
@@ -542,7 +544,7 @@ const LessonDetailPage = () => {
                             }}
                             className="absolute inset-0 rounded-xl border-2 border-klovers-yellow bg-ivory dark:bg-card flex flex-col items-center justify-center gap-2 p-4"
                           >
-                            <p className="text-lg font-bold text-foreground text-center">{v.meaning}</p>
+                            <p className="text-lg font-bold text-foreground text-center">{tg(v.meaning)}</p>
                             <p className="text-sm italic text-muted-foreground">{v.romanization}</p>
                             <p className="text-sm text-foreground font-medium mt-1 text-center">{v.korean}</p>
                           </div>

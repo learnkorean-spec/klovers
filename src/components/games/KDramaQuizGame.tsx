@@ -88,7 +88,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   const handleAnswer = (ans: string) => {
     if (feedback || questions.length === 0) return;
     setSelected(ans);
-    if (ans === questions[round].answer) { setScore(s => s + 1); setFeedback("correct"); }
+    if (tg(ans) === tg(questions[round].answer)) { setScore(s => s + 1); setFeedback("correct"); }
     else setFeedback("wrong");
   };
 
@@ -133,7 +133,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
             {q.options.map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
                 className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-3 rounded-lg font-medium border-2 transition-all text-start ${
-                  feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
+                  feedback && tg(opt) === tg(q.answer) ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
                 }`}><bdi>{tg(opt)}</bdi></button>

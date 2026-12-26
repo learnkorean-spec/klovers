@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -30,6 +31,7 @@ const VisualVocabScene = ({
   isAdmin,
   onImageGenerated,
 }: VisualVocabSceneProps) => {
+  const tg = useGameText();
   const [generating, setGenerating] = useState(false);
   const [imageUrl, setImageUrl] = useState(sceneImageUrl || "");
   const { toast } = useToast();
@@ -101,7 +103,7 @@ const VisualVocabScene = ({
             >
               <span className="text-base font-bold text-foreground">{v.korean}</span>
               <span className="text-[10px] italic text-muted-foreground">{v.romanization}</span>
-              <span className="text-xs text-foreground">{v.meaning}</span>
+              <span className="text-xs text-foreground">{tg(v.meaning)}</span>
             </div>
           ))}
         </div>

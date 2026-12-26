@@ -1,3 +1,4 @@
+import { useGameText } from "@/i18n/useGameText";
 import { deT, de } from "@/i18n/deRuntime";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ interface KoreanWritingTestProps {
 }
 
 const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanWritingTestProps) => {
+  const tg = useGameText();
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
@@ -39,10 +41,10 @@ const KoreanWritingTest = ({ vocab, dialogue, lessonTitle, onComplete }: KoreanW
         id: `word_${v.id}`,
         type: "type_word",
         prompt: isAr
-          ? `اكتب الكلمة الكورية لـ: "${v.meaning}"`
+          ? `اكتب الكلمة الكورية لـ: "${tg(v.meaning)}"`
           : isId
-          ? `Tulis kata bahasa Korea untuk: "${v.meaning}"`
-          : deT`Type the Korean word for: "${v.meaning}"`,
+          ? `Tulis kata bahasa Korea untuk: "${tg(v.meaning)}"`
+          : deT`Type the Korean word for: "${tg(v.meaning)}"`,
         answer: v.korean,
         hint: v.romanization,
       });
