@@ -1,4 +1,5 @@
 import { de } from "@/i18n/deRuntime";
+import { fetchSignupCountry } from "@/lib/signupCountry";
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
@@ -94,6 +95,10 @@ const SignUpPage = () => {
     // Treat "not_sure" as no level — we'll prompt again on the trial booking page.
     const persistedLevel = learning === "korean" && level && level !== "not_sure" ? level : "";
 
+    // Country from the visitor's IP, capped at 2 s and never blocking: null on
+    // any failure. A database trigger copies it onto the new profile.
+    const signupCountry = await fetchSignupCountry();
+
     let signUpResult: Awaited<ReturnType<typeof supabase.auth.signUp>>;
     try {
       signUpResult = await withTimeout(supabase.auth.signUp({
@@ -106,6 +111,7 @@ const SignUpPage = () => {
           // where there's no immediate session to update profiles directly.
           ...(persistedLevel ? { level: persistedLevel } : {}),
           ...(phone.trim() ? { phone: phone.trim().slice(0, 30) } : {}),
+          ...(signupCountry ? { signup_country: signupCountry } : {}),
           // Which language they are reading Klovers in, right now, on this page.
           // Until this line existed nothing ever wrote profiles.language and all
           // 107 rows sat on the 'ar' default, so every language-aware letter went
