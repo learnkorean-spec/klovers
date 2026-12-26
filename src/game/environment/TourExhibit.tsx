@@ -32,18 +32,24 @@ const BOARD_H = 1.5;
 const PANEL_TOP = 2.3;
 const CANVAS_W = 1280;
 
-const FONT: Record<WorldLang, string> = {
+/** Chinese has no spaces: a long line may break after any character. */
+const HAN = /[\u4e00-\u9fff]/;
+
+const FONT: Record<WorldLang | "zh" | "de", string> = {
   ar: '"Cairo", "Noto Sans Arabic", "Segoe UI", sans-serif',
   en: '"Inter", "Segoe UI", system-ui, sans-serif',
+  de: '"Inter", "Segoe UI", system-ui, sans-serif',
+  zh: '"Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif',
 };
 
 /** Wraps text to a width; returns the lines (at most `max`, the last one cut with "…"). */
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, max: number): string[] {
-  const words = text.split(/\s+/);
+  const han = HAN.test(text);
+  const words = han ? [...text] : text.split(/\s+/);
   const lines: string[] = [];
   let line = "";
   for (const w of words) {
-    const next = line ? `${line} ${w}` : w;
+    const next = line ? `${line}${han ? "" : " "}${w}` : w;
     if (ctx.measureText(next).width > width && line) {
       lines.push(line);
       line = w;

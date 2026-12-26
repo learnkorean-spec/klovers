@@ -116,6 +116,16 @@ const VocaArticlesIndexPage = lazy(() => import("./pages/lang-articles/VocaArtic
 const VocaArticlesIndexPageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlesIndexPageAr })));
 const VocaArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/VocaArticlesZh").then(m => ({ default: m.VocaArticlesIndexPageZh })));
 const VocaArticlePageZh = lazy(() => import("./pages/lang-articles/VocaArticlesZh").then(m => ({ default: m.VocaArticlePageZh })));
+const VocaArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/VocaArticlesDe").then(m => ({ default: m.VocaArticlesIndexPageDe })));
+const VocaArticlePageDe = lazy(() => import("./pages/lang-articles/VocaArticlesDe").then(m => ({ default: m.VocaArticlePageDe })));
+const MaktubArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/MaktubArticlesDe").then(m => ({ default: m.MaktubArticlesIndexPageDe })));
+const MaktubArticlePageDe = lazy(() => import("./pages/lang-articles/MaktubArticlesDe").then(m => ({ default: m.MaktubArticlePageDe })));
+const MaktubArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/MaktubArticlesZh").then(m => ({ default: m.MaktubArticlesIndexPageZh })));
+const MaktubArticlePageZh = lazy(() => import("./pages/lang-articles/MaktubArticlesZh").then(m => ({ default: m.MaktubArticlePageZh })));
+const BudaArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/BudaArticlesDe").then(m => ({ default: m.BudaArticlesIndexPageDe })));
+const BudaArticlePageDe = lazy(() => import("./pages/lang-articles/BudaArticlesDe").then(m => ({ default: m.BudaArticlePageDe })));
+const BudaArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/BudaArticlesZh").then(m => ({ default: m.BudaArticlesIndexPageZh })));
+const BudaArticlePageZh = lazy(() => import("./pages/lang-articles/BudaArticlesZh").then(m => ({ default: m.BudaArticlePageZh })));
 const VocaArticlePage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlePage })));
 const VocaArticlePageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlePageAr })));
 const BudaArticlesIndexPage = lazy(() => import("./pages/lang-articles/BudaArticles").then(m => ({ default: m.BudaArticlesIndexPage })));
@@ -416,8 +426,18 @@ const App = () => (
                 <Route path="/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/learn-english" element={<LearnEnglishPage />} />
+                <Route path="/de/learn-english/articles" element={<VocaArticlesIndexPageDe />} />
+                <Route path="/de/learn-english/articles/:slug" element={<VocaArticlePageDe />} />
                 <Route path="/zh/learn-english/articles" element={<VocaArticlesIndexPageZh />} />
                 <Route path="/zh/learn-english/articles/:slug" element={<VocaArticlePageZh />} />
+                <Route path="/de/learn-arabic/articles" element={<MaktubArticlesIndexPageDe />} />
+                <Route path="/de/learn-arabic/articles/:slug" element={<MaktubArticlePageDe />} />
+                <Route path="/zh/learn-arabic/articles" element={<MaktubArticlesIndexPageZh />} />
+                <Route path="/zh/learn-arabic/articles/:slug" element={<MaktubArticlePageZh />} />
+                <Route path="/de/learn-hungarian/articles" element={<BudaArticlesIndexPageDe />} />
+                <Route path="/de/learn-hungarian/articles/:slug" element={<BudaArticlePageDe />} />
+                <Route path="/zh/learn-hungarian/articles" element={<BudaArticlesIndexPageZh />} />
+                <Route path="/zh/learn-hungarian/articles/:slug" element={<BudaArticlePageZh />} />
                 <Route path="/learn-english/articles" element={<VocaArticlesIndexPage />} />
                 <Route path="/learn-english/articles/:slug" element={<VocaArticlePage />} />
                 <Route path="/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />

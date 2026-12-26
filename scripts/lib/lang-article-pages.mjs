@@ -31,6 +31,7 @@
  * related-posts.mjs).
  */
 import { zhPictures } from "./zh-pictures.mjs";
+import { LOCAL_LIBRARIES } from "./zh-library.mjs";
 import { articleLead } from "./article-lead.mjs";
 import { langArticleFaq, langArticleAnswer, FAQ_HEADING, ANSWER_HEADING } from "./lang-article-faqs.mjs";
 
@@ -125,6 +126,17 @@ const COPY = {
     crumbHome: "Home",
     crumbArticles: (b) => `${b.name} articles`,
   },
+  // Same strings as the German site texts (src/i18n/de.json) that LangArticlesPages.tsx shows.
+  de: {
+    allArticles: "Alle Artikel",
+    book: "Probestunde buchen",
+    minutes: (n) => `${n} Min. Lesezeit · Reham Elshrkawy`,
+    tryTitle: "Probier eine Stunde mit Reham aus",
+    tryText: "Eine kurze Probestunde, um dein Niveau und deinen Bedarf zu finden. Der Unterricht ist auf Englisch.",
+    next: "Nächster Artikel",
+    related: "Ähnliche Artikel",
+    crumbHome: "Startseite",
+  },
   zh: {
     allArticles: "全部文章",
     book: "预约试听课",
@@ -134,12 +146,6 @@ const COPY = {
     next: "下一篇",
     related: "相关文章",
     crumbHome: "首页",
-    crumbArticles: "Voca 文章",
-    // Same three strings as VOCA_ZH in src/pages/lang-articles/VocaArticlesZh.tsx.
-    indexTitle: "学英语的中文文章：发音、语法、雅思和职场英语 | Klovers",
-    indexH1: "学英语的中文文章",
-    indexDescription: (n) => `${n} 篇写给中文母语者的英语学习文章：零基础入门、发音、时态和冠词、中式英语、雅思托福、面试与职场英语。`,
-    indexIntro: (n) => `${n} 篇写给中文母语者的实用文章：从哪里开始，真正难在哪里，以及怎样一步步进步。`,
   },
 };
 
@@ -329,16 +335,14 @@ export function buildLangArticleRoutes(baseUrl, brands) {
   return routes;
 }
 
-/** The day each batch of Chinese articles went live. New batches: add a row. */
-const ZH_BATCHES = [{ from: 0, date: "2026-12-26" }];
-
 /**
- * /zh/learn-english/articles and its articles (26 Dec 2026). They are written for Chinese speakers,
+ * /zh/<site>/articles (26 Dec 2026) and /de/<site>/articles (27 Dec 2026). They are written for those readers,
  * so they are not translations of the other editions and carry no hreflang pair.
  */
-export function buildZhArticleRoutes(baseUrl, brand, articles) {
-  const c = COPY.zh;
-  const indexPath = `/zh${brand.path}/articles`;
+export function buildLocalArticleRoutes(baseUrl, brand, articles, lang) {
+  const c = COPY[lang];
+  const lib = LOCAL_LIBRARIES[lang][brand.key];
+  const indexPath = `/${lang}${brand.path}/articles`;
   const at = (a) => `${indexPath}/${a.slug}`;
   const p = (t) => `<p>${esc(t)}</p>`;
   const publisher = { "@id": `${baseUrl}/#organization` };
@@ -347,51 +351,51 @@ export function buildZhArticleRoutes(baseUrl, brand, articles) {
     { name: c.crumbHome, item: baseUrl },
     { name: brand.name, item: `${baseUrl}${brand.path}` },
   ];
-  const wrap = (html) => `<div id="lang-article-prerendered" lang="zh-CN" dir="ltr"><main>${html}</main></div>`;
+  const wrap = (html) => `<div id="lang-article-prerendered" lang="${lang === "zh" ? "zh-CN" : lang}" dir="ltr"><main>${html}</main></div>`;
   return [
     {
       path: indexPath,
-      lang: "zh",
-      title: c.indexTitle,
-      description: c.indexDescription(articles.length),
+      lang,
+      title: lib.title,
+      description: lib.description(articles.length),
       body: wrap(
-        `<h1>${esc(c.indexH1)}</h1>${p(c.indexIntro(articles.length))}<ul>` +
+        `<h1>${esc(lib.h1)}</h1>${p(lib.intro(articles.length))}<ul>` +
           articles.map((a) => `<li><a href="${escAttr(at(a))}"><h2>${esc(a.title)}</h2></a>${p(a.description)}</li>`).join("") +
           `</ul>${book}`
       ),
-      ...imageFields(zhPictures(articles[0], brand.images).hero, "zh"),
-      pageLd: { "@type": "CollectionPage", inLanguage: "zh-CN", publisher },
+      ...imageFields(zhPictures(articles[0], brand.images).hero, lang),
+      pageLd: { "@type": "CollectionPage", inLanguage: lang === "zh" ? "zh-CN" : lang, publisher },
       breadcrumb: crumbs,
     },
     ...articles.map((a, i) => {
       const pics = zhPictures(a, brand.images);
       const next = articles[(i + 1) % articles.length];
-      const date = ZH_BATCHES.filter((b) => i >= b.from).at(-1).date;
+      const date = lib.batches.filter((b) => i >= b.from).at(-1).date;
       return {
         path: at(a),
-        lang: "zh",
+        lang,
         title: articleTitle(a.title),
         headline: a.title,
         description: a.description,
         body: wrap(
           `<article><p><a href="${escAttr(indexPath)}">${esc(c.allArticles)}</a></p><h1>${esc(a.title)}</h1>${p(a.description)}${p(c.minutes(a.minutes))}` +
-            `<figure>${imgTag(pics.hero, "zh").replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` +
-            `<section><h2>${esc(ANSWER_HEADING.zh)}</h2>${p(a.answer)}</section>` +
+            `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` +
+            `<section><h2>${esc(ANSWER_HEADING[lang])}</h2>${p(a.answer)}</section>` +
             a.sections
-              .map((s, k) => `<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p).join("")}${k === 0 && pics.inline ? `<figure>${imgTag(pics.inline, "zh")}</figure>` : ""}</section>`)
+              .map((s, k) => `<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p).join("")}${k === 0 && pics.inline ? `<figure>${imgTag(pics.inline, lang)}</figure>` : ""}</section>`)
               .join("") +
-            `<section><h2>${esc(FAQ_HEADING.zh)}</h2>${a.faq.map(({ q, a: t }) => `<h3>${esc(q)}</h3>${p(t)}`).join("")}</section>` +
+            `<section><h2>${esc(FAQ_HEADING[lang])}</h2>${a.faq.map(({ q, a: t }) => `<h3>${esc(q)}</h3>${p(t)}`).join("")}</section>` +
             `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)}</p>${book}` +
             `<p>${esc(c.next)}: <a href="${escAttr(at(next))}">${esc(next.title)}</a></p>` +
             `<nav><h2>${esc(c.related)}</h2><ul>${moreArticles(articles, i).map((m) => `<li><a href="${escAttr(at(m))}">${esc(m.title)}</a></li>`).join("")}</ul></nav></article>`
         ),
-        ...imageFields(pics.hero, "zh"),
+        ...imageFields(pics.hero, lang),
         articleLd: true,
         author: AUTHOR,
         faq: a.faq,
         published: date,
         modified: date,
-        breadcrumb: [...crumbs, { name: c.crumbArticles, item: `${baseUrl}${indexPath}` }],
+        breadcrumb: [...crumbs, { name: lib.crumb, item: `${baseUrl}${indexPath}` }],
       };
     }),
   ];

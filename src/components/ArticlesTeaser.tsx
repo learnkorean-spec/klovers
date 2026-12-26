@@ -5,7 +5,8 @@
  * article body; the full library is lazy-loaded on /…/articles.
  */
 import { deT, de } from "@/i18n/deRuntime";
-import { VOCA_ZH_COUNT, VOCA_ZH_TEASER } from "@/content/articleTitlesZh";
+import { ZH_TEASER } from "@/content/articleTitlesZh";
+import { DE_TEASER } from "@/content/articleTitlesDe";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { ARTICLE_TITLES } from "@/content/articleTitles";
@@ -21,25 +22,25 @@ interface Props {
 
 const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
   const { language } = useLanguage();
-  // Voca has its own Chinese articles; the other sites still show the English ones to Chinese readers.
-  const zh = language === "zh" && path === "/learn-english";
+  // Chinese and German readers get the site's own articles in their language, or the English ones where there are none yet.
+  const own = language === "zh" ? ZH_TEASER[path] : language === "de" ? DE_TEASER[path] : undefined;
   const all = ARTICLE_TITLES[path] ?? [];
-  const list = zh ? VOCA_ZH_TEASER.map((a) => ({ ...a, titleEn: a.title, descriptionEn: a.description })) : all;
-  const count = zh ? VOCA_ZH_COUNT : all.length;
-  const prefix = isAr ? "/ar" : zh ? "/zh" : "";
+  const list = own ? own.list.map((a) => ({ ...a, titleEn: a.title, descriptionEn: a.description })) : all;
+  const count = own ? own.count : all.length;
+  const prefix = isAr ? "/ar" : own ? `/${language}` : "";
   if (!list.length) return null;
   return (
     <section id="articles" className="py-20 border-b scroll-mt-24" style={{ backgroundColor: paper }}>
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: ink }}>
-            {isAr ? `مقالات لتعلّم ${langAr}` : zh ? "学英语的中文文章" : deT`Articles on learning ${de(langEn)}`}
+            {isAr ? `مقالات لتعلّم ${langAr}` : own ? own.heading : deT`Articles on learning ${de(langEn)}`}
           </h2>
           <Link to={`${prefix}${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
             {isAr ? `كل المقالات (${count})` : deT`All ${count} articles`}
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : zh ? "zh-CN" : "en"}>
+        <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : own ? (language === "zh" ? "zh-CN" : "de") : "en"}>
           {list.slice(0, 3).map((a) => (
             <Link
               key={a.slug}

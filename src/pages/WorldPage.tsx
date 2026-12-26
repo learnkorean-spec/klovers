@@ -5,6 +5,7 @@ import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { useSEO } from "@/hooks/useSEO";
 import { eggStageSeen, isClubyAwake } from "@/lib/clubyAwake";
 import { WORLD_COPY, type WorldLang } from "@/game/config/copy";
+import { useWorldLanguage } from "@/game/systems/useWorldLanguage";
 import { INTERACTABLES, shopOf, VILLAGE_LETTERS, type Interactable, type QuizId, type ShopId } from "@/game/config/interactions";
 import { CHAPTERS, chapterDone, chapterOf, nextMission } from "@/game/config/chapters";
 import { memory, memoryDue, type MemoryId } from "@/game/config/memories";
@@ -176,7 +177,7 @@ function Notice({ title, line, children }: { title: string; line: string; childr
 
 const WorldPage = () => {
   const { language } = useLanguage();
-  const lang: WorldLang = language === "ar" ? "ar" : "en";
+  const lang = useWorldLanguage(language);
   const copy = WORLD_COPY[lang];
   const navigate = useNavigate();
   const location = useLocation();

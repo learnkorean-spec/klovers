@@ -1222,4 +1222,9 @@ export const WORLD_COPY = {
   },
 } as const;
 
+/**
+ * "zh" and "de" also arrive here at run time: config/localize.ts adds them to
+ * every table as copies of "en", so any code that asks only "is it Arabic?"
+ * stays right.
+ */
 export type WorldLang = keyof typeof WORLD_COPY;

@@ -1,5 +1,6 @@
 import type { ChapterId } from "./chapters";
 import type { WorldLang } from "./copy";
+import { inWorldLanguage } from "./worldText";
 
 /**
  * Cluby's returning memories — "The Forgotten Clovers" (canon
@@ -80,5 +81,5 @@ const AR: Record<MemoryId, Omit<Memory, "ko">> = {
 };
 
 export function memory(lang: WorldLang, id: MemoryId): Memory {
-  return { ...(lang === "ar" ? AR : EN)[id], ko: KO[id] };
+  return { ...inWorldLanguage(lang, (lang === "ar" ? AR : EN)[id]), ko: KO[id] };
 }

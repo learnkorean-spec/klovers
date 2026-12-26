@@ -1,3 +1,4 @@
+import { inWorldLanguage } from "./worldText";
 import type { AvatarId } from "../player/characters";
 import type { VoiceLine } from "../systems/voice";
 import { CHAPTERS, chapterDone } from "./chapters";
@@ -187,7 +188,7 @@ const AR: Words[] = [
 ];
 
 export function gatherTurns(lang: WorldLang, friend: AvatarId): GatherTurn[] {
-  const words = lang === "ar" ? AR : EN;
+  const words = lang === "ar" ? AR : inWorldLanguage(lang, EN);
   return LINES.map((l, i) => ({ ...l, ...words[i], man: l.who === "friend" ? friend === "adam" : l.man }));
 }
 
