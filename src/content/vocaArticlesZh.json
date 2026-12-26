@@ -1182,5 +1182,1466 @@
     "a": "效果差一些。隔得太久会忘记前面的内容。周末可以多学一点，但平时至少保持几分钟的复习。"
    }
   ]
+ },
+ {
+  "slug": "gerund-or-infinitive",
+  "minutes": 3,
+  "pic": "gerund-or-infinitive",
+  "altHero": "在阳台上戴耳机学英语的年轻人",
+  "altInline": "贴着彩色标签的语法书和荧光笔",
+  "title": "动名词还是不定式？enjoy doing 和 want to do 怎么分",
+  "description": "为什么是 enjoy swimming，却是 want to swim？用“已经在做”和“还没做”来理解，附常用动词表和 stop、remember 的意思变化。",
+  "answer": "指向将来、还没发生的动词多接 to do：want、plan、decide、hope。指向经验、正在或已经做的多接 doing：enjoy、finish、avoid、mind。介词后面一律用 doing。",
+  "sections": [
+   {
+    "heading": "中文没有这个问题，所以要另外养成习惯",
+    "paragraphs": [
+     "中文可以直接把两个动词放在一起：“我想去”“我喜欢游泳”“我决定买”。英语不行，I want go 和 I enjoy swim 都是错的。第二个动词必须换一种样子，要么加 to，要么加 ing。",
+     "选哪一个由第一个动词决定。好消息是，大多数常用动词有一个方向可以参考。"
+    ]
+   },
+   {
+    "heading": "方向一：还没发生，用 to do",
+    "paragraphs": [
+     "want、hope、plan、decide、promise、agree、offer、refuse 说的都是接下来的事：I decided to leave early. She promised to call me. We plan to move next year. 动作在后面，to 本身就有“朝向”的意思，这样记很顺。",
+     "否定时把 not 放在 to 前面：I decided not to go，不是 I decided to not go，后者虽然也有人说，考试里还是用前一种。"
+    ]
+   },
+   {
+    "heading": "方向二：已经有经验，用 doing",
+    "paragraphs": [
+     "enjoy、finish、avoid、mind、keep、practise、suggest、give up 说的多是正在做或做过的事：I enjoy cooking. Have you finished eating? Would you mind closing the window?",
+     "suggest 特别容易错。中文说“建议你去”，很多人写 I suggest you to go。正确的是 I suggest going there 或 I suggest that you go there。",
+     "介词后面永远是 doing：I'm interested in learning Korean. Thank you for helping me. 这里有个陷阱：look forward to 里的 to 是介词，所以要说 I look forward to seeing you。"
+    ]
+   },
+   {
+    "heading": "意思会变的几个",
+    "paragraphs": [
+     "stop smoking 是不再抽烟，stop to smoke 是停下来去抽一支烟。remember to lock the door 是记得要去锁，remember locking the door 是记得自己锁过了。forget 和它一样。try to open it 是努力去开，try opening it 是试试看这个办法行不行。",
+     "like、love、start、begin 两种都可以，意思差不多，不必纠结。",
+     "练习时写关于自己的句子：三件你 enjoy 的事，三件你 want 做的事，三件你想 avoid 的事。写真实的内容，这些搭配会比背表格记得久。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "为什么不能说 I enjoy to swim？",
+    "a": "enjoy 后面只接 doing，所以是 I enjoy swimming。如果想用 to，可以换成 I like to swim 或 I love to swim。"
+   },
+   {
+    "q": "look forward to 后面用什么？",
+    "a": "用名词或 doing，因为这里的 to 是介词：I look forward to hearing from you。"
+   },
+   {
+    "q": "这么多动词怎么记？",
+    "a": "不用一次背完。先记十个最常用的，每个写一句关于自己的话，看到新的再加进去。"
+   }
+  ]
+ },
+ {
+  "slug": "if-conditionals-english",
+  "minutes": 3,
+  "pic": "if-conditionals-english",
+  "altHero": "雨天坐在窗边沉思的女士",
+  "altInline": "画着箭头和图示的笔记本页面",
+  "title": "英语条件句怎么用？四种 if 句型一次分清",
+  "description": "If it rains、If I had、If I had known 有什么区别？从“有没有可能”出发理解四种条件句，附中文母语者常犯的错误。",
+  "answer": "总是成立的事用零条件句，可能发生的用第一条件句，想象现在的用第二条件句，后悔过去的用第三条件句。越不真实，动词就往过去退一步。",
+  "sections": [
+   {
+    "heading": "中文的“如果”不管真假",
+    "paragraphs": [
+     "“如果我有钱，我就买”这句话，可能是真的在考虑，也可能完全是空想，中文靠语境判断。英语必须在动词上说明：If I have enough money, I'll buy it 是有可能，If I had enough money, I would buy it 是现在没有钱，只是想象。",
+     "记住一个原则就够了：离现实越远，动词就越往过去退。这里的过去式不表示时间，表示不真实。"
+    ]
+   },
+   {
+    "heading": "零条件和第一条件：真实的",
+    "paragraphs": [
+     "零条件句讲规律，两边都用现在时：If you heat ice, it melts. 第一条件句讲可能发生的将来，if 后面用现在时，另一边用 will：If it rains tomorrow, we'll stay home.",
+     "最常见的错误是 If it will rain。if 从句里不用 will，哪怕说的是明天。when 和 before 后面也是一样：I'll call you when I arrive，不是 when I will arrive。"
+    ]
+   },
+   {
+    "heading": "第二条件：想象现在",
+    "paragraphs": [
+     "if 后面用过去式，另一边用 would：If I spoke better English, I would apply for that job. 意思是现在还说得不够好。be 动词在正式英语里用 were：If I were you, I would talk to her. 这句整体记下来，给建议时天天用得到。"
+    ]
+   },
+   {
+    "heading": "第三条件：改不了的过去",
+    "paragraphs": [
+     "if 后面用 had 加过去分词，另一边用 would have 加过去分词：If I had left earlier, I would have caught the train. 事实是走晚了，也没赶上。它说的是后悔、责备或庆幸。",
+     "过去的原因影响到现在时，可以混合使用：If I had studied medicine, I would be a doctor now."
+    ]
+   },
+   {
+    "heading": "几个细节",
+    "paragraphs": [
+     "if 在前面时中间加逗号，在后面时不加：I'll stay if you want. 中文“如果……就……”里的“就”，英语不需要翻译，别加 then 或 so。unless 等于 if not：I won't go unless you come.",
+     "练习：选你生活里的一件事，用三种方式说。如果明天有空会做什么，如果现在有一百万会做什么，如果五年前换了专业会怎样。同一个主题对比着说，差别最清楚。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "If I were you 为什么不用 was？",
+    "a": "这是表示不真实的特殊形式，所有人称都用 were。口语里也能听到 was，但写作和考试用 were。"
+   },
+   {
+    "q": "if 后面真的不能用 will 吗？",
+    "a": "表示条件时不能。只有表示愿意时偶尔可以，例如礼貌请求 If you will wait here。初学阶段一律不用最安全。"
+   },
+   {
+    "q": "口语里需要用第三条件句吗？",
+    "a": "需要，讲后悔的事时很自然。If I had known, I would have told you 是很常用的一句，可以整句背下来。"
+   }
+  ]
+ },
+ {
+  "slug": "passive-voice-english",
+  "minutes": 3,
+  "pic": "passive-voice-english",
+  "altHero": "导游带游客参观历史石头建筑",
+  "altInline": "用铅笔在英文文章上画线",
+  "title": "英语被动语态什么时候用？不只是“被”字句",
+  "description": "“书卖完了”“房子建好了”没有“被”，英语却要用被动。讲清被动语态的结构、使用场合，以及中文母语者容易漏掉的地方。",
+  "answer": "结构是 be 加过去分词：The house was built in 1990。当做事的人不知道、不重要或不想说出来时使用。中文没有“被”字的句子，英语也常常需要被动。",
+  "sections": [
+   {
+    "heading": "看清主语做没做动作",
+    "paragraphs": [
+     "判断方法很简单：主语自己做动作，用主动；动作落在主语身上，用被动。The chef cooked the fish，厨师做动作。The fish was cooked，鱼不会自己做饭。",
+     "中文常常省掉“被”字：“鱼做好了”“票卖完了”“会议取消了”。意思大家都懂。英语不能说 The tickets sold out yesterday by the shop 或 The meeting cancelled，要说 The meeting was cancelled."
+    ]
+   },
+   {
+    "heading": "结构：只有 be 在变",
+    "paragraphs": [
+     "过去分词不变，时间由 be 来表示：It is made in China. It was made in China. It has been made. It will be made. It can be made. 会变 be，就会所有时态的被动。",
+     "过去分词要认真记，尤其是不规则的：written、broken、taken、sold、built。The letter was wrote 是很常见的错误，要改成 was written。"
+    ]
+   },
+   {
+    "heading": "什么时候真的需要它",
+    "paragraphs": [
+     "第一，不知道是谁做的：My bike was stolen. 第二，谁做的不重要：The road is being repaired. 第三，说明步骤和流程：The beans are washed, dried and roasted. 雅思图表写作的流程图几乎全靠它。第四，想委婉一点：A mistake was made，没有指名道姓。",
+     "需要说出是谁时加 by：The song was written by two students."
+    ]
+   },
+   {
+    "heading": "不要用过头",
+    "paragraphs": [
+     "一篇文章里全是被动，会显得沉重而含糊。A decision was made by the team 不如 The team decided 直接。写邮件时先试主动，只在上面几种情况换成被动。",
+     "还有一些动词没有被动：happen、appear、arrive、disappear。The accident was happened 是错的，说 The accident happened 就好。中文说“发生了”，不需要“被”，这次反而和英语一致。"
+    ]
+   },
+   {
+    "heading": "练习方法",
+    "paragraphs": [
+     "看看身边的东西，各说一句：My phone was made in..., This building was built in..., Coffee is grown in.... 再找一条新闻，把里面的被动句圈出来，想一想为什么作者没有写是谁做的。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "中文没有“被”，怎么知道英语要用被动？",
+    "a": "问自己主语能不能自己做这个动作。票不能自己卖，房子不能自己建，所以要用 was sold、was built。"
+   },
+   {
+    "q": "get 也能构成被动吗？",
+    "a": "可以，口语里常用，多指突然或不愉快的事：He got fired. My bag got wet. 正式写作用 be。"
+   },
+   {
+    "q": "写作文用被动会显得更高级吗？",
+    "a": "不会自动加分。用在合适的地方才好，用得太多反而难读。"
+   }
+  ]
+ },
+ {
+  "slug": "modal-verbs-can-could-should-must",
+  "minutes": 3,
+  "pic": "modal-verbs-can-could-should-must",
+  "altHero": "咖啡馆里两位朋友礼貌地交谈",
+  "altInline": "整理小木块的手和打开的语法笔记",
+  "title": "can、could、should、must 怎么用？情态动词的语气差别",
+  "description": "中文一个“可以”，英语有 can、could、may。讲清情态动词的规则、礼貌程度，以及 must 和 have to、mustn't 和 don't have to 的区别。",
+  "answer": "can 表示能力和随意的许可，could 更礼貌，should 是建议，must 是强烈的必须。它们后面都直接接动词原形，不加 to，he 和 she 后面也不加 s。",
+  "sections": [
+   {
+    "heading": "三条不会变的规则",
+    "paragraphs": [
+     "第一，后面接动词原形：She can swim，不是 can swims，也不是 can to swim。第二，提问时直接提前：Can you help me? 不需要 do。第三，否定直接加 not：You shouldn't worry。",
+     "就这三条，已经能避免大部分错误。"
+    ]
+   },
+   {
+    "heading": "请求：从随意到客气",
+    "paragraphs": [
+     "Can you open the window? 对朋友很自然。Could you open the window? 对同事、店员和陌生人更合适。Would you mind opening the window? 更客气，注意后面是 opening。",
+     "中文的客气常常在“请”“麻烦”“您”这些词里，英语的客气大多在动词里。所以 Please open the window 虽然有 please，听起来还是像命令；换成 Could you 语气就软了。"
+    ]
+   },
+   {
+    "heading": "建议和必须",
+    "paragraphs": [
+     "should 是友好的建议：You should see a doctor. had better 带一点警告：You'd better hurry. 对长辈或上司用它要小心，听起来像在教训人。",
+     "must 多表示说话人自己觉得必须：I must call my mother. have to 多表示外面的要求：I have to wear a uniform. 日常口语里 have to 更常见。过去和将来都用 have to 变化：I had to wait. I'll have to go."
+    ]
+   },
+   {
+    "heading": "最重要的一对：mustn't 和 don't have to",
+    "paragraphs": [
+     "You mustn't park here 是不准停。You don't have to park here 是不必停在这里，停也可以。中文“不必”和“不许”分得很清楚，英语学习者却常把两个混在一起，结果意思完全相反。"
+    ]
+   },
+   {
+    "heading": "推测：有多大把握",
+    "paragraphs": [
+     "情态动词还能表示判断。She must be tired 是几乎肯定，She might be tired 是可能，She can't be tired 是不可能。注意，表示“不可能”用 can't，不用 mustn't。",
+     "过去的推测用 have 加过去分词：He must have missed the train. 看到地上湿了，你可以说 It must have rained last night.",
+     "练习：想一条你公司或学校的规定，用四句话说清楚，什么必须做、什么不准做、什么不必做、什么建议做。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "可以说 He cans 吗？",
+    "a": "不可以。情态动词不随人称变化，He can、She must、It should 都不加 s。"
+   },
+   {
+    "q": "can 和 may 哪个用来请求许可？",
+    "a": "两个都行。Can I come in? 比较日常，May I come in? 更正式，在服务场合和考试里常见。"
+   },
+   {
+    "q": "must 的过去式是什么？",
+    "a": "表示必须时用 had to：I had to work yesterday。表示推测时用 must have 加过去分词。"
+   }
+  ]
+ },
+ {
+  "slug": "english-question-forms",
+  "minutes": 3,
+  "pic": "english-question-forms",
+  "altHero": "旅客在火车站向工作人员询问",
+  "altInline": "手里拿着写有问题的卡片",
+  "title": "英语怎么提问？语序、助动词和礼貌的问法",
+  "description": "中文加个“吗”就能提问，英语却要换语序、加 do。讲清一般疑问句、特殊疑问句和间接疑问句，以及最常见的提问错误。",
+  "answer": "有 be 或情态动词，就把它提到主语前面：Are you ready? 没有，就加 do、does 或 did：Do you work here? 特殊疑问句在最前面再加疑问词。",
+  "sections": [
+   {
+    "heading": "中文提问不用动语序，英语要",
+    "paragraphs": [
+     "“你喜欢咖啡”加上“吗”就成了问题，“你住在哪里”连语序都没变。所以我们常直接说 You like coffee? 或 You live where? 对方能猜到，但正式一点的场合就显得不完整。",
+     "英语的核心动作只有一个：把助动词放到主语前面。"
+    ]
+   },
+   {
+    "heading": "两类句子",
+    "paragraphs": [
+     "第一类已经有 be、can、will、have：She is ready 变成 Is she ready? You can swim 变成 Can you swim? 第二类只有普通动词，就请 do 来帮忙：You like tea 变成 Do you like tea? She works here 变成 Does she work here? He went 变成 Did he go?",
+     "请注意，does 和 did 已经带走了变化，后面的动词要变回原形。Does she works 和 Did he went 是最常见的两个错误。"
+    ]
+   },
+   {
+    "heading": "疑问词放最前",
+    "paragraphs": [
+     "顺序是：疑问词，助动词，主语，动词。Where do you live? What did you buy? How long have you been here? 把这四个位置写在卡片上，练到不用想。",
+     "如果疑问词本身就是主语，不需要 do：Who called you? What happened? 对比一下 Who did you call? 意思不同，一个问谁打来的，一个问你打给了谁。"
+    ]
+   },
+   {
+    "heading": "礼貌的问法语序又变回去",
+    "paragraphs": [
+     "Could you tell me 开头时，后面用陈述句的顺序：Could you tell me where the station is? 不是 where is the station。Do you know what time it opens? 不是 what time does it open。",
+     "这种句子问路、问价、写邮件都非常有用，而且一下子显得客气许多。"
+    ]
+   },
+   {
+    "heading": "回答和反问",
+    "paragraphs": [
+     "否定疑问句是个坑。Don't you like fish? 如果不喜欢，中文答“对，不喜欢”，英语要答 No, I don't。看事实，不看对方怎么问。",
+     "聊天时学会把问题抛回去：What about you? How about yours? 问得好，对方就会多说，你也有时间想下一句。",
+     "练习：写下十件想知道的关于同事或同学的事，变成十个问题，念出来，再把其中五个改成 Could you tell me 开头。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "口语里直接说 You like it? 可以吗？",
+    "a": "朋友之间用升调可以，常表示确认或惊讶。初次见面、工作和考试时用完整的 Do you like it?"
+   },
+   {
+    "q": "为什么 Did you went 是错的？",
+    "a": "did 已经表示过去，后面的动词要用原形，所以是 Did you go?"
+   },
+   {
+    "q": "别人问 Don't you like it? 该怎么回答？",
+    "a": "不喜欢就说 No, I don't，喜欢就说 Yes, I do。和中文“对，不喜欢”的习惯相反。"
+   }
+  ]
+ },
+ {
+  "slug": "relative-clauses-who-which-that",
+  "minutes": 3,
+  "pic": "relative-clauses-who-which-that",
+  "altHero": "老师在白板前给成人小班讲解",
+  "altInline": "用箭头连接句子成分的笔记",
+  "title": "英语定语从句怎么用？who、which、that 与中文语序的差别",
+  "description": "中文把修饰语放前面，英语放后面。用两步法把“昨天买的那本书”说成地道的英语，并弄清 who、which、that、where 和逗号的用法。",
+  "answer": "先说名词，再用 who（人）、which（物）或 that（都可以）接上说明：the book that I bought yesterday。从句里不要再重复 it 或 him。",
+  "sections": [
+   {
+    "heading": "方向正好相反",
+    "paragraphs": [
+     "中文：我昨天买的那本书。英语：the book that I bought yesterday。中文把所有说明堆在名词前面，英语先说出名词，再慢慢补充。很多人造长句时卡住，就是因为按中文的顺序在找词。",
+     "所以第一步永远是：先把名词说出来。说出 the book，再想它是哪一本。"
+    ]
+   },
+   {
+    "heading": "怎么选连接词",
+    "paragraphs": [
+     "人用 who：the woman who lives next door。物用 which 或 that：the phone that I lost。地点用 where：the café where we met。时间用 when：the day when I arrived。所属用 whose：the man whose car was stolen。",
+     "口语里，that 对人和物都可以用，是最方便的选择。"
+    ]
+   },
+   {
+    "heading": "两个典型错误",
+    "paragraphs": [
+     "第一，多一个代词。This is the film that I watched it last night，it 是多余的，因为 that 已经代表了电影。第二，漏掉连接词当主语用。I have a friend lives in Canada 要改成 I have a friend who lives in Canada。",
+     "什么时候可以省略连接词？当它后面紧跟着另一个主语时：the book (that) I bought。后面直接是动词就不能省：the man who called。"
+    ]
+   },
+   {
+    "heading": "逗号会改变意思",
+    "paragraphs": [
+     "My brother who lives in Chengdu is a doctor，没有逗号，意思是我不止一个兄弟，这里说的是住在成都的那位。My brother, who lives in Chengdu, is a doctor，有逗号，只是顺便补充。",
+     "有逗号的时候不能用 that，只能用 who 或 which。"
+    ]
+   },
+   {
+    "heading": "什么时候别用",
+    "paragraphs": [
+     "从句不是越长越好。一句话里套两三个，读者就迷路了。可以用更短的说法：the girl with long hair 比 the girl who has long hair 轻松，the man in the blue shirt 比 the man who is wearing a blue shirt 自然。",
+     "练习：选五样你喜欢的东西，给每样写两句短句，再合成一句。I have a bag. My sister gave it to me. 合成 I have a bag that my sister gave me. 注意 it 消失了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "who 和 whom 要怎么区分？",
+    "a": "whom 用作宾语，现在主要出现在正式写作和介词后面，如 to whom。日常说话用 who 就可以。"
+   },
+   {
+    "q": "that 和 which 可以随便换吗？",
+    "a": "没有逗号时，指物的 that 和 which 一般都可以。有逗号时只能用 which。"
+   },
+   {
+    "q": "怎样把中文长句翻成英语？",
+    "a": "先找出最核心的名词和动词，说成一个短句，再把修饰内容放到名词后面，太长就分成两句。"
+   }
+  ]
+ },
+ {
+  "slug": "present-simple-or-present-continuous",
+  "minutes": 3,
+  "pic": "present-simple-or-present-continuous",
+  "altHero": "早晨街头通勤的人群和咖啡亭",
+  "altInline": "厨房台面上的时钟和茶",
+  "title": "一般现在时和现在进行时怎么选？I work 还是 I'm working",
+  "description": "习惯用一般现在时，正在进行或暂时的用进行时。讲清 know、want 这类不用进行时的动词，以及“在”字带来的误会。",
+  "answer": "每天、通常、一直如此的事用 I work。此刻正在做，或者只是这段时间的事，用 I'm working。know、want、like 这类状态动词一般不用进行时。",
+  "sections": [
+   {
+    "heading": "两个问题就能决定",
+    "paragraphs": [
+     "第一问：这是习惯，还是现在正在发生？I drink tea every day 是习惯，I'm drinking tea now 是此刻。第二问：这是长久的，还是暂时的？I live in Shenzhen 是我家在那里，I'm living in Shenzhen 听起来像是暂住一段时间。",
+     "中文“我在银行工作”有个“在”，但这个“在”说的是地点，不是正在进行。所以是 I work in a bank，不是 I'm working in a bank，除非你想强调是临时的。"
+    ]
+   },
+   {
+    "heading": "常和它们一起出现的词",
+    "paragraphs": [
+     "一般现在时常见 always、usually、often、sometimes、never、every week。现在进行时常见 now、right now、at the moment、this week、these days。",
+     "频率副词的位置也要注意，放在普通动词前、be 动词后：I usually walk to work. She is always late."
+    ]
+   },
+   {
+    "heading": "不喜欢 ing 的动词",
+    "paragraphs": [
+     "表示想法、感受和拥有的动词描述状态，一般不用进行时：know、understand、believe、want、need、like、love、have（拥有）、belong。I am knowing him、I am wanting a coffee 都不自然，要说 I know him、I want a coffee。",
+     "有些词两种都行，但意思不同。I think it's good 是我的看法，I'm thinking about it 是我正在考虑。I have a car 是拥有，I'm having lunch 是正在吃。"
+    ]
+   },
+   {
+    "heading": "进行时还能说将来",
+    "paragraphs": [
+     "已经约好的安排常用进行时：I'm meeting Anna at six. We're flying to Penang on Friday. 这是日常对话里非常自然的说法，比处处用 will 更地道。",
+     "固定的时刻表则用一般现在时：The train leaves at nine."
+    ]
+   },
+   {
+    "heading": "别忘了 be 和 s",
+    "paragraphs": [
+     "说得快时，两个小地方最容易掉。进行时漏掉 be：I working 要改成 I'm working。一般现在时漏掉 s：He work 要改成 He works。",
+     "练习：拍一张街上的照片，先说三句照片里正在发生的事，再猜三句这些人平时的习惯：She is waiting for the bus. She probably takes this bus every day."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What do you do 和 What are you doing 有什么区别？",
+    "a": "What do you do? 问职业，What are you doing? 问此刻在做什么。听错了，回答就会很奇怪。"
+   },
+   {
+    "q": "可以说 I'm loving it 吗？",
+    "a": "这是口语和广告里的说法，强调此刻正享受着。一般情况下还是说 I love it。"
+   },
+   {
+    "q": "I live 和 I'm living 差别大吗？",
+    "a": "差别不大，前者像长期的家，后者暗示暂时。拿不准时用 I live。"
+   }
+  ]
+ },
+ {
+  "slug": "english-word-order-sentence-structure",
+  "minutes": 3,
+  "pic": "english-word-order-sentence-structure",
+  "altHero": "整齐排列的彩色积木",
+  "altInline": "在红色沙漠中排成一行的骆驼",
+  "title": "英语句子的语序：中文母语者怎样把句子排对",
+  "description": "“我昨天在公司和同事开会”怎么说成自然的英语？讲清主谓宾、地点和时间的位置、频率副词，以及话题句的陷阱。",
+  "answer": "基本顺序是：谁，做什么，对象，怎么做，在哪里，什么时候。I had a meeting with my colleagues at the office yesterday. 中文把时间地点放前面，英语大多放后面。",
+  "sections": [
+   {
+    "heading": "相同的部分和不同的部分",
+    "paragraphs": [
+     "主语、动词、宾语的顺序，中英文是一样的：我喝咖啡，I drink coffee。这是很大的优势。不同的是时间和地点。中文说“我昨天在图书馆学习”，英语把它们搬到后面：I studied at the library yesterday.",
+     "两个都有时，先地点后时间。时间有大有小时，先小后大：at eight o'clock on Monday morning，和中文“星期一早上八点”正好相反。地址也是从小到大。"
+    ]
+   },
+   {
+    "heading": "句子一定要有主语",
+    "paragraphs": [
+     "中文可以省略：“下雨了。”“很好吃。”“去过了。”英语不行：It's raining. It's delicious. I've been there. 这个 it 没有实际意思，却必须站在那里。",
+     "写完一段英文，检查每个句子开头有没有“谁”。没有的，大多要补上。"
+    ]
+   },
+   {
+    "heading": "小心“话题”",
+    "paragraphs": [
+     "中文喜欢先摆出话题：“这部电影我看过了。”“英语我学了十年。”直接翻成 This movie I have seen it 就错了。英语从人开始：I've seen this movie. I've studied English for ten years.",
+     "还有“我的头很疼”，英语更自然的是 I have a headache。不确定时，先问：是谁在做，是谁有这种感觉？"
+    ]
+   },
+   {
+    "heading": "副词放哪里",
+    "paragraphs": [
+     "always、often、never 放在普通动词前：I never eat breakfast. 放在 be 后：He is often late. 表示程度的 very much 放在最后：I like it very much，不是 I very much like it 这样夹在中间，更不是 I like very much it。",
+     "动词和宾语之间不要插东西。I speak well English 要改成 I speak English well。"
+    ]
+   },
+   {
+    "heading": "怎样练到自然",
+    "paragraphs": [
+     "用“加长法”。从最短的句子开始，一次加一点：I met Lily. I met Lily at the station. I met Lily at the station after work. I met Lily at the station after work on Friday. 每加一次就读一遍。",
+     "这样练，长句是一块块长出来的，不是从中文翻译过来的。每天做一组，两周就会明显顺手。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "时间可以放在句子开头吗？",
+    "a": "可以，用来强调或对比：Yesterday I worked from home, but today I'm at the office. 平常放在最后最安全。"
+   },
+   {
+    "q": "地点和时间哪个在前？",
+    "a": "先地点，后时间：We had dinner at a restaurant last night."
+   },
+   {
+    "q": "为什么要说 It is raining？it 是什么？",
+    "a": "英语句子必须有主语，这里的 it 没有具体意思，只是占住主语的位置。天气、时间、距离都这样说。"
+   }
+  ]
+ },
+ {
+  "slug": "subject-verb-agreement-english",
+  "minutes": 3,
+  "pic": "subject-verb-agreement-english",
+  "altHero": "一排相同的椅子和一把单独的椅子",
+  "altInline": "清晨广场上的一群鸽子和一只落单的鸽子",
+  "title": "主谓一致：he 后面的 s 为什么总是忘",
+  "description": "She work、people is、everyone are 错在哪里？中文动词不变形，这里用几条简单规则和每日练习帮你把第三人称 s 变成习惯。",
+  "answer": "一般现在时里，he、she、it 或单数名词后面的动词加 s：She works。复数和 I、you 后面不加。everyone、nobody 算单数，people 算复数。",
+  "sections": [
+   {
+    "heading": "知道规则却总是忘",
+    "paragraphs": [
+     "几乎每个学习者都能说出这条规则，说话时却还是 She like it。原因是中文的动词从来不看主语，“我去”“她去”“他们去”完全一样，大脑没有检查这一步的习惯。",
+     "所以要练的不是理解，而是反应。下面的规则很少，重点在最后的练习。"
+    ]
+   },
+   {
+    "heading": "基本规则",
+    "paragraphs": [
+     "加 s 的只有一般现在时的第三人称单数：he works、she watches、the train leaves、my mother cooks。have 变 has，do 变 does，go 变 goes。过去式和情态动词后面都不加：she worked、she can work。",
+     "疑问和否定里，does 已经带走了 s：Does she work? She doesn't work. 后面再加 s 就错了。"
+    ]
+   },
+   {
+    "heading": "容易看走眼的主语",
+    "paragraphs": [
+     "主语不一定是离动词最近的那个词。The box of apples is heavy，重的是箱子，不是苹果。One of my friends lives in Tokyo，主语是 one。",
+     "everyone、everybody、someone、nobody、each 都按单数：Everyone is here. 中文“大家”感觉是很多人，所以容易写成 Everyone are。people、police 是复数：People are friendly. news、maths 看着像复数，其实是单数：The news is good."
+    ]
+   },
+   {
+    "heading": "there is 和 there are",
+    "paragraphs": [
+     "看后面的名词：There is a problem. There are two problems. 口语里常听到 There's two problems，朋友之间没关系，写作时还是分清楚。",
+     "主语是动名词或一件事时，用单数：Learning languages takes time. Ten minutes is enough. 时间、金额和距离作为一个整体，也用单数。"
+    ]
+   },
+   {
+    "heading": "让 s 变成反应",
+    "paragraphs": [
+     "第一，介绍一个人。每天选一位家人或同事，说六句他或她的日常：She gets up at six. She takes the bus. 每个 s 都读清楚，宁可夸张一点。第二，转换。先说 I like coffee，马上换成 She likes coffee。第三，写完文章只查这一项，把每个现在时动词圈出来，找它的主语。",
+     "每天三分钟，连续三周，你会开始听见自己漏掉的 s，这就是快要改好的信号。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "口语里漏掉 s 有关系吗？",
+    "a": "别人多半听得懂。但它非常常见，也很容易被注意到，在面试、考试和工作邮件里值得改掉。"
+   },
+   {
+    "q": "everyone 后面为什么用 is？",
+    "a": "everyone 强调的是每一个人，语法上是单数，所以说 Everyone is ready。"
+   },
+   {
+    "q": "the police 用 is 还是 are？",
+    "a": "用 are。The police are looking for him. police 在英语里总是当复数用。"
+   }
+  ]
+ },
+ {
+  "slug": "linking-words-and-connectors",
+  "minutes": 3,
+  "pic": "linking-words-and-connectors",
+  "altHero": "夕阳下连接两岸的步行桥",
+  "altInline": "连接两根木桩的绳桥细节",
+  "title": "英语连接词怎么用？让句子连起来，又不生硬",
+  "description": "because、although、however、therefore 该怎么用、怎么加标点？为什么一篇作文里每句都有 Firstly 和 Moreover 反而不好。",
+  "answer": "because、although、so、but 连接一个句子里的两部分；however、therefore 连接两个独立的句子，后面加逗号。少而准，比每句都用要好。",
+  "sections": [
+   {
+    "heading": "中文成对，英语单个",
+    "paragraphs": [
+     "“因为……所以……”“虽然……但是……”“不但……而且……”，中文喜欢成双成对。英语只要一个：Because it was late, we took a taxi 或 It was late, so we took a taxi，两种任选，不能同时用 because 和 so。",
+     "although 和 but 也一样，只留一个。这一条改掉，作文马上清爽许多。"
+    ]
+   },
+   {
+    "heading": "两类连接词，标点不同",
+    "paragraphs": [
+     "第一类能把两句话连成一句：and、but、so、because、although、while、when。第二类只表示关系，不能连接句子：however、therefore、moreover、for example。",
+     "所以 It was expensive, however we bought it 在标点上是错的。要写成 It was expensive. However, we bought it. 或者用分号。记法：however 前面用句号，后面用逗号。"
+    ]
+   },
+   {
+    "heading": "按意思选",
+    "paragraphs": [
+     "补充：and、also、in addition。对比：but、however、while。原因：because、since、as。结果：so、as a result、therefore。举例：for example、such as。时间顺序：first、then、after that、finally。",
+     "有几个常见误用。On the contrary 是反驳前面的说法，不是普通的“相反”，表示对比用 in contrast 或 on the other hand。Besides 有“再说”的口气，适合聊天说服人，正式写作用 in addition。"
+    ]
+   },
+   {
+    "heading": "太多反而不好",
+    "paragraphs": [
+     "学校教的模板 Firstly, Secondly, Moreover, In conclusion 排成一列，考官和老板都很熟悉。如果句子本身没有联系，加再多连接词也没用。",
+     "真正让文章连贯的，往往是代词和重复的关键词：Many people work from home. This saves time. 用 this 指回上一句，读起来就是连着的。一段里有一两个连接词就够了。"
+    ]
+   },
+   {
+    "heading": "口语里的连接词",
+    "paragraphs": [
+     "说话时用简单的：so、but、then、because、anyway、actually。I went there, but it was closed, so I came back. therefore 和 moreover 在聊天里听起来像在念报告。",
+     "练习：写一段六句话的经历，先完全不用连接词，再只加三个，读两遍比较。然后试着删掉一个，看意思还通不通。通的话，它本来就不需要。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "because 可以放在句首吗？",
+    "a": "可以，只要后面还有主句：Because I was tired, I went home. 单独一句 Because I was tired. 在写作里不完整。"
+   },
+   {
+    "q": "however 和 but 有什么区别？",
+    "a": "意思相近。but 连接一个句子内部，however 开始一个新句子，语气更正式，后面加逗号。"
+   },
+   {
+    "q": "句子可以用 And 或 But 开头吗？",
+    "a": "日常写作和新闻里很常见。学术写作里尽量少用，换成 In addition 或 However。"
+   }
+  ]
+ },
+ {
+  "slug": "phrasal-verbs-everyday",
+  "minutes": 3,
+  "pic": "phrasal-verbs-everyday",
+  "altHero": "出门前拿起外套关灯的年轻人",
+  "altInline": "在健身房一起锻炼的两个朋友",
+  "title": "英语短语动词怎么学？从每天用到的 20 个开始",
+  "description": "get up、turn off、look after 为什么这么难？用一天的生活把常用短语动词串起来，讲清能不能拆开、代词放哪里。",
+  "answer": "别按字母表背，按场景学。先掌握一天里用得到的二十个，如 wake up、put on、turn off、look for，每个造一句自己的话。代词要放在中间：turn it off。",
+  "sections": [
+   {
+    "heading": "为什么看得懂单词，却看不懂短语",
+    "paragraphs": [
+     "give 和 up 都认识，give up 却是放弃。短语动词的意思常常不等于两个词相加，所以阅读能力不错的人，看剧时还是会愣住。",
+     "中文里其实也有类似的东西：“看上”“看开”“看不起”都不是真的在看。把短语动词当成一个完整的词来记，就不奇怪了。"
+    ]
+   },
+   {
+    "heading": "跟着一天来学",
+    "paragraphs": [
+     "早上：wake up（醒来）、get up（起床）、put on（穿上）、turn on 和 turn off（开关电器）、set off（出发）。工作：log in（登录）、fill in（填写）、look for（找）、find out（弄清楚）、put off（推迟）、hand in（上交）。",
+     "下班：pick up（接人或取东西）、drop off（送到）、run out of（用完）、throw away（扔掉）、eat out（在外面吃）。人际：get on with（合得来）、look after（照顾）、look forward to（期待）。一共二十个，一周学五个就好。"
+    ]
+   },
+   {
+    "heading": "能不能拆开",
+    "paragraphs": [
+     "有些可以拆：turn off the light 或 turn the light off 都对。但宾语是 it、them 这样的代词时，必须放中间：turn it off，不能说 turn off it。",
+     "有些不能拆：look after the baby，look for my keys，不能说 look the baby after。记的时候连例句一起记，就不用另外背规则。"
+    ]
+   },
+   {
+    "heading": "小词有时能给提示",
+    "paragraphs": [
+     "up 常带有“完全、结束”的感觉：eat up、finish up、use up。off 常有“离开、断开”：take off、turn off、set off。这只是提示，不是公式，遇到不对的就查。",
+     "同一个短语动词也可能有几个意思。take off 可以是脱衣服、飞机起飞，也可以是突然走红。先记你会用到的那一个。"
+    ]
+   },
+   {
+    "heading": "口语用它，正式写作换一个词",
+    "paragraphs": [
+     "聊天时说 put off a meeting 很自然，正式邮件里写 postpone the meeting。find out 对应 discover，look into 对应 investigate。中国学习者往往反过来，聊天时用 postpone，听起来像在念公告。",
+     "练习：晚上用五个短语动词讲你的一天。I got up late, so I put on my shoes and set off without breakfast. 录下来，第二天换五个再讲。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "一共有多少短语动词？要学多少？",
+    "a": "有几千个，不需要全学。先掌握常见的五十到一百个，其余的在看剧和阅读中慢慢积累。"
+   },
+   {
+    "q": "turn off it 为什么错？",
+    "a": "宾语是代词时要放在动词和小词之间，所以是 turn it off。名词可以放两边。"
+   },
+   {
+    "q": "雅思写作能用短语动词吗？",
+    "a": "可以用中性的，例如 carry out、point out。太口语的换成一个正式的动词更稳妥。"
+   }
+  ]
+ },
+ {
+  "slug": "collocations-natural-english",
+  "minutes": 3,
+  "pic": "collocations-natural-english",
+  "altHero": "早餐桌上的茶和吐司",
+  "altInline": "厨房墙上写着词语搭配的便签",
+  "title": "什么是英语搭配？为什么是 heavy rain 而不是 big rain",
+  "description": "语法没错，听起来却怪，多半是搭配问题。整理 make、do、have、take 的用法和中文直译最容易出错的搭配，教你怎样记。",
+  "answer": "搭配是习惯上一起出现的词，如 make a decision、heavy rain、strong coffee。它没有道理可讲，只能整组记。记新词时至少记下一个常和它一起用的词。",
+  "sections": [
+   {
+    "heading": "语法对，听着却不对",
+    "paragraphs": [
+     "I made a big mistake 自然，I did a big mistake 不自然，两句语法都没有错。母语者从小这样听，所以会觉得第二句奇怪。",
+     "中文也一样。我们说“喝汤”，不说“饮用汤”，说“打电话”，不说“做电话”。外国人问为什么，我们也只能说：就是这么说的。"
+    ]
+   },
+   {
+    "heading": "中文直译最容易错的",
+    "paragraphs": [
+     "大雨是 heavy rain，不是 big rain。浓茶是 strong tea，不是 thick tea。吃药是 take medicine，不是 eat medicine。交朋友是 make friends，不是 do friends。学知识说 learn 或 gain knowledge，不说 study knowledge。",
+     "看病是 see a doctor，看书是 read a book，看电视是 watch TV，看东西是 look at。中文一个“看”，英语要分四个动词。同样，“开”也要分：open the door、turn on the light、drive a car、have a meeting、start a company。"
+    ]
+   },
+   {
+    "heading": "make 和 do",
+    "paragraphs": [
+     "do 多用于任务和活动：do homework、do the dishes、do exercise、do business、do your best。make 多用于产生出一个结果：make a cake、make a plan、make a mistake、make money、make noise。",
+     "这个规律能解释大约一半的情况，另一半靠记。不确定的时候，查词典例句比猜好得多。"
+    ]
+   },
+   {
+    "heading": "have 和 take",
+    "paragraphs": [
+     "have 用于吃喝和经历：have breakfast、have a rest、have a good time、have a problem。take 用于拿取和花费的动作：take a photo、take a taxi、take a shower、take notes、take an exam。",
+     "参加考试是 take an exam，通过考试是 pass an exam。很多人说 I passed the exam 想表达“我考了试”，对方会以为你已经通过了。"
+    ]
+   },
+   {
+    "heading": "怎么收集和使用",
+    "paragraphs": [
+     "读文章时，不要只划生词，划“生词加旁边的词”。看到 meet，就记下 meet a deadline；看到 raise，就记下 raise a question。学习词典的例句里，常用搭配会加粗，这是最好的来源。",
+     "每周选五组写成一个小故事，再说给别人听。写作时如果拿不准，把短语放进引号里搜索，看看可靠的英文网站是不是这样写。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "搭配错了别人听得懂吗？",
+    "a": "大多听得懂，但会觉得不自然。工作文件和考试写作里，自然的搭配能明显提高印象。"
+   },
+   {
+    "q": "有没有搭配的规则？",
+    "a": "只有一些倾向，没有完整规则。最有效的是整组记忆，并在自己的句子里用几次。"
+   },
+   {
+    "q": "用什么词典查搭配？",
+    "a": "英文学习词典的例句就很好用，也有专门的搭配词典。看例句比只看中文意思有用得多。"
+   }
+  ]
+ },
+ {
+  "slug": "confusing-english-words",
+  "minutes": 3,
+  "pic": "confusing-english-words",
+  "altHero": "对着词典和便签思考的学习者",
+  "altInline": "在图书馆对比笔记的两位学习者",
+  "title": "最容易混淆的英语单词：borrow 和 lend、see 和 look 怎么分",
+  "description": "中文同一个词，英语要分两三个：borrow 与 lend、say 与 tell、hear 与 listen、bring 与 take。逐对讲清，并给出记忆句。",
+  "answer": "混淆多半来自中文只有一个词。“借”分 borrow（借入）和 lend（借出），“说”分 say、tell、speak、talk，“看”分 see、look、watch、read。按方向和对象来区分，再用一句话固定下来。",
+  "sections": [
+   {
+    "heading": "看方向：borrow 和 lend，bring 和 take",
+    "paragraphs": [
+     "“借”在中文里两个方向都行。英语里，borrow 是拿进来：Can I borrow your pen? lend 是给出去：Can you lend me your pen? 说 Can you borrow me a pen 会让人听不明白。",
+     "bring 是带到这里来，take 是带到那里去：Bring your notebook to class. Take an umbrella with you. 说话人在哪里，是判断的关键。come 和 go 也是同样的道理。"
+    ]
+   },
+   {
+    "heading": "“说”有四个",
+    "paragraphs": [
+     "say 后面接说的内容：She said she was tired. tell 后面要有人：She told me she was tired. She said me 是很常见的错误。speak 常用于语言和正式场合：speak English、speak to the manager。talk 是聊天、交谈：We talked for hours.",
+     "固定说法直接记：tell the truth、tell a story、say hello、say sorry。"
+    ]
+   },
+   {
+    "heading": "“看”和“听”",
+    "paragraphs": [
+     "see 是看到，不一定有意：I saw a bird. look at 是把目光转过去：Look at this photo. watch 是看一段时间里会动的东西：watch TV、watch a match。read 用于文字。",
+     "hear 是听到，listen to 是认真听：I heard a noise. I'm listening to music. 别忘了 to。"
+    ]
+   },
+   {
+    "heading": "长得像的词",
+    "paragraphs": [
+     "interested 和 interesting：我感兴趣是 I'm interested，事情有趣是 It's interesting。说 I'm boring 是在说自己很无聊、没意思，想说觉得无聊是 I'm bored。",
+     "economic 是经济的，economical 是省钱的。advice 是名词，advise 是动词。lose 是丢失，loose 是松的。quite 是相当，quiet 是安静。写完文章，把自己常混的几个专门检查一遍。"
+    ]
+   },
+   {
+    "heading": "fun 和 funny，hope 和 wish",
+    "paragraphs": [
+     "fun 是好玩，funny 是好笑。The trip was fun，不是 funny，除非一路上都在笑。hope 用于可能的事：I hope you get the job. wish 用于不太可能或与事实相反的：I wish I were taller. 祝福时例外：I wish you good luck.",
+     "给每一对写一句和自己有关的话，放在一起对比着记。单独记其中一个，下次还是会混。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "say 和 tell 最简单的区别是什么？",
+    "a": "tell 后面直接接人：tell me。say 后面接内容，要提到人时用 to：say it to me。"
+   },
+   {
+    "q": "I'm boring 错在哪里？",
+    "a": "语法没错，意思却是“我是个无趣的人”。觉得无聊要说 I'm bored。"
+   },
+   {
+    "q": "怎么避免一直混淆？",
+    "a": "成对记忆，每对写一句真实的例句，并在一周内用上几次。只看解释很快会忘。"
+   }
+  ]
+ },
+ {
+  "slug": "word-stress-and-intonation",
+  "minutes": 3,
+  "pic": "word-stress-and-intonation",
+  "altHero": "老师和成人学员面对面练习说话",
+  "altInline": "耳机、笔记本和显示声波的电脑",
+  "title": "英语重音和语调：为什么每个音都对，别人还是听不懂",
+  "description": "中文是声调语言，英语靠重音和语调。讲清单词重音、句子重音和升降调，附给中文母语者的拍打练习和对比词。",
+  "answer": "英语每个多音节词都有一个重读音节，要更长、更响、更清楚。句子里重读实词，弱读 to、the、of。重音放错，比单个音不准更影响理解。",
+  "sections": [
+   {
+    "heading": "我们的习惯：每个字都清楚",
+    "paragraphs": [
+     "中文每个字都有自己的声调，读得一样完整才算清楚。带着这个习惯说英语，每个音节就会一样长、一样重，像在念一串汉字：in-for-ma-tion。对方要花力气才能找到词在哪里。",
+     "英语的清楚来自对比：重的地方很重，轻的地方很轻。inforMAtion 里，只有 ma 需要用力，其他一带而过。"
+    ]
+   },
+   {
+    "heading": "单词重音",
+    "paragraphs": [
+     "重读音节有三个特点：更长，音调更高，元音更完整。其他音节的元音常常变成很轻的 /ə/：banana 读起来像 bəNAnə，三个 a 里只有中间一个读完整。",
+     "有些词换了重音，意思就变了：REcord 是名词，reCORD 是动词；PREsent 是礼物，preSENT 是展示。以 tion 结尾的词，重音在它前一个音节：eduCAtion、situAtion。查词典时，重音符号和意思一样重要。"
+    ]
+   },
+   {
+    "heading": "句子重音",
+    "paragraphs": [
+     "带有信息的词重读：名词、动词、形容词、疑问词。语法小词弱读：a、the、to、of、and、can。I can GO 里的 can 很轻，听起来像 kən；I CAN'T go 里的 can't 很重。很多人听不出 can 和 can't，就是因为在等 t，其实该听轻重。",
+     "想强调什么，重音就移到哪里：I didn't say HE took it，言下之意是别人拿的。"
+    ]
+   },
+   {
+    "heading": "语调不是声调",
+    "paragraphs": [
+     "中文的声调属于每个字，英语的语调属于整句话。陈述句和特殊疑问句一般降调：Where do you live? ↘ 一般疑问句常用升调：Are you ready? ↗ 列举时前面升，最后降：tea, coffee and juice。",
+     "一直平着说，会显得没兴趣甚至不耐烦；每句都升，会像没有把握。"
+    ]
+   },
+   {
+    "heading": "可以马上做的练习",
+    "paragraphs": [
+     "第一，拍桌子。念一个词，重音处拍下去，其他地方手停在半空。第二，哼唱。先只用“嗯”哼出一句话的旋律，再把词放进去。第三，橡皮筋。读到重音时拉长橡皮筋，身体会记住“长”的感觉。",
+     "每天选两句短句，听、哼、说、录、比，五分钟就好。先练节奏，再练单个的音，别人听懂你的程度会提高得更快。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "重音有规律吗？",
+    "a": "有一些。两个音节的名词多重读第一个，动词多重读第二个，tion 结尾的重读倒数第二个。拿不准就查词典。"
+   },
+   {
+    "q": "为什么我听不出 can 和 can't？",
+    "a": "因为 can 通常弱读，can't 重读。注意听它是轻快带过还是清楚有力，不要只等词尾的 t。"
+   },
+   {
+    "q": "先练发音还是先练重音？",
+    "a": "可以同时进行，但时间有限时先练重音和节奏，它对听懂的影响更大。"
+   }
+  ]
+ },
+ {
+  "slug": "r-and-l-sounds-english",
+  "minutes": 3,
+  "pic": "r-and-l-sounds-english",
+  "altHero": "黄昏乡间道路旁的一盏路灯",
+  "altInline": "庭院上方挂着的一圈灯笼",
+  "title": "英语 r 和 l 怎么发？right 和 light 不再混淆",
+  "description": "拼音 r 不等于英语 r，词尾的 l 也常被念成“欧”。用嘴形说明 r、l 和 n 的区别，附对比词、绕口句和五分钟练习。",
+  "answer": "发 r 时舌尖不碰任何地方，嘴唇稍微收圆。发 l 时舌尖顶住上牙后面。词尾的 l，如 school、people，舌尖也要顶上去，不要变成“欧”。",
+  "sections": [
+   {
+    "heading": "三种不同的困难",
+    "paragraphs": [
+     "中文母语者的问题不完全一样。有人把英语 r 念成拼音的 r，带摩擦声，road 听起来像“肉的”。有人受方言影响，l 和 n 不分，night 说成 light。还有很多人词头没问题，词尾的 l 却消失了。",
+     "先录音找出自己是哪一种，再练对应的部分，别三样一起上。"
+    ]
+   },
+   {
+    "heading": "r：舌头悬空",
+    "paragraphs": [
+     "拼音 r 的舌头离上颚很近，会有嗡嗡的摩擦。英语 r 没有摩擦：舌头往后缩，舌尖不碰任何地方，嘴唇像要说“乌”一样收圆。先慢慢说“乌”，再滑到 red：wu-red，做几次以后去掉前面的部分。",
+     "练习词：red、right、room、around、sorry。辅音后面的 r 也要留住：train、bring、three，别把 three 说成 thee。"
+    ]
+   },
+   {
+    "heading": "l：舌尖要顶住",
+    "paragraphs": [
+     "发 l 时，舌尖顶在上牙后面，声音从舌头两边出来。练习词：light、late、yellow、believe。l 和 n 不分的人可以捏住鼻子试试：说 light 时声音不受影响，说 night 时会堵住，因为 n 从鼻子出来。",
+     "词尾的 l 叫暗 l，中文里没有。school 不是“斯顾欧”，最后舌尖要抬上去停住。慢慢练：feel、call、people、little、world。"
+    ]
+   },
+   {
+    "heading": "对比着练",
+    "paragraphs": [
+     "成对念：right 和 light，road 和 load，correct 和 collect，pray 和 play，fly 和 fry。请朋友随机念一个，你指出是哪个，先训练耳朵。也可以用手机的语音输入，说 I like the red light，看它写出来的是什么。",
+     "再来一句有两种音的：Really large lemons rolled down the road. 慢慢说准，比快快说错有用。"
+    ]
+   },
+   {
+    "heading": "五分钟安排",
+    "paragraphs": [
+     "第一分钟照镜子做口形，不出声。第二、三分钟念成对的词。第四分钟念两句话。第五分钟录音，和原声比较。每天做，两三周后在放慢的语速里就能控制，再过一段时间才会进入日常对话。",
+     "说话时忘了很正常。先在几个常用词里做到位，例如 really、right、learn、English，它们每天都会出现。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "英语的 r 就是拼音的 r 吗？",
+    "a": "不是。拼音 r 有摩擦声，英语 r 没有，舌尖悬空，嘴唇稍圆。"
+   },
+   {
+    "q": "词尾的 l 可以不发吗？",
+    "a": "有些英国口音会读成类似“欧”的音，但学习者先把舌尖抬到位更清楚，尤其是 world、people 这类常用词。"
+   },
+   {
+    "q": "我分不清 l 和 n 怎么办？",
+    "a": "捏住鼻子练习：l 不受影响，n 会堵住。先慢速念 light 和 night，确认舌尖位置和气流，再加快。"
+   }
+  ]
+ },
+ {
+  "slug": "english-in-restaurants-and-shopping",
+  "minutes": 4,
+  "pic": "english-in-restaurants-and-shopping",
+  "altHero": "餐厅里正在为客人点餐的服务员",
+  "altInline": "摆着菜单和蜡烛的双人餐桌",
+  "title": "餐厅和购物英语：点餐、付款、退换货够用的句子",
+  "description": "出国吃饭买东西不慌张。从订位、点餐、忌口到试穿、退货，整理最实用的英语句子，并提醒小费和“打包”等说法。",
+  "answer": "点餐用 Can I have 或 I'd like，不要用 I want。结账说 Could we have the bill, please? 试衣服说 Can I try this on? 退货说 I'd like to return this。",
+  "sections": [
+   {
+    "heading": "进门和点餐",
+    "paragraphs": [
+     "进门先报人数：A table for two, please. 有预订就说：I have a reservation under Chen. 看菜单时服务员问 Are you ready to order? 没想好可以说 Could we have a few more minutes?",
+     "点餐用 I'd like the grilled fish, please 或 Can I have the soup? 直接说 I want this 听起来像小孩要东西。看不懂菜单就问：What do you recommend? 或 What's in this dish?"
+    ]
+   },
+   {
+    "heading": "忌口和口味",
+    "paragraphs": [
+     "过敏一定要说清楚：I'm allergic to peanuts. Does this have any nuts in it? 不吃某样东西：I don't eat pork. 口味：Could you make it less spicy? No ice, please. 牛排会问 How would you like it cooked? 常见回答是 medium 或 well done。",
+     "想要热水，在很多国家要特别说明：Could I have some hot water, please? 直接说 water，端来的多半是冰水。"
+    ]
+   },
+   {
+    "heading": "出了问题和结账",
+    "paragraphs": [
+     "上错菜：Sorry, I think I ordered the chicken. 菜凉了：Excuse me, this is a bit cold. Could you warm it up? 语气平静就好，不需要道歉很多次。",
+     "结账：Could we have the bill, please? 美国多说 check。分开付：Can we pay separately? 打包剩菜：Could I have a box for this? 外带则是 to go（美式）或 takeaway（英式）。小费各国不同，美国一般要给，出发前查一下当地习惯。"
+    ]
+   },
+   {
+    "heading": "买衣服和退换",
+    "paragraphs": [
+     "店员会问 Can I help you? 只想看看就说 I'm just looking, thanks. 试穿：Can I try this on? Where's the fitting room? 换尺码：Do you have this in a larger size? 觉得合适：It fits well. fit 说的是大小，suit 说的是适合不适合你：This colour suits you.",
+     "退换时带好小票：I'd like to return this. It's too small. Could I exchange it for a medium? 问政策：How long do I have to return it?"
+    ]
+   },
+   {
+    "heading": "问价和付款",
+    "paragraphs": [
+     "How much is this? 单数，How much are these? 复数，例如鞋子。店员问 Cash or card? 简单回答 Card, please. 国内的手机支付不一定能用，先问一句：Do you take Alipay?",
+     "练习时把它演出来：一个人当店员，一个人当顾客，交换一次。没有搭档，就对着手机把两边都说一遍。进店之前在心里过一遍第一句，开口就容易多了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "I want 和 I'd like 差别大吗？",
+    "a": "意思一样，语气不同。I'd like 礼貌自然，I want 对服务员说显得生硬。"
+   },
+   {
+    "q": "英语里“买单”怎么说？",
+    "a": "Could we have the bill, please? 在美国多说 check。看着服务员，手里做个写字的动作也通用。"
+   },
+   {
+    "q": "剩菜打包怎么说？",
+    "a": "Could I have a box for this? 或 Can I take this home? 都很常用。"
+   }
+  ]
+ },
+ {
+  "slug": "english-at-the-airport",
+  "minutes": 4,
+  "pic": "english-at-the-airport",
+  "altHero": "在值机柜台递交护照的旅客",
+  "altInline": "航站楼里行李箱上的护照和登机牌",
+  "title": "机场英语：从值机到入境，按流程准备就够了",
+  "description": "值机、安检、登机、入境、行李丢失，按顺序整理你会听到的问题和可以直接说的回答。第一次独自出国也能用。",
+  "answer": "机场英语很固定。准备好五个回答：去哪里、待多久、来做什么、住在哪里、行李里有什么。听不懂就说 Sorry, could you say that more slowly?",
+  "sections": [
+   {
+    "heading": "值机",
+    "paragraphs": [
+     "工作人员常问：Where are you flying to? Can I see your passport? Are you checking any bags? Did you pack your bags yourself? 你可以说：Two bags to check, please. Could I have an aisle seat? 过道是 aisle，靠窗是 window。",
+     "转机时一定问一句：Do I need to collect my bag, or does it go straight through? 这一句能省去很多麻烦。"
+    ]
+   },
+   {
+    "heading": "安检和登机",
+    "paragraphs": [
+     "安检的话很短，多半是指令：Take out your laptop. Liquids in this tray, please. Step forward. Any metal in your pockets? 跟着前面的人做就行。",
+     "听广播抓三样：航班号、登机口、状态。delayed 是延误，cancelled 是取消，final call 是最后催促登机，gate change 是换登机口。没听清就问：Excuse me, is this the right gate for Kuala Lumpur?"
+    ]
+   },
+   {
+    "heading": "飞机上",
+    "paragraphs": [
+     "Could I have some water, please? Could I have a blanket? Excuse me, could I get past? 想换座位先问：Would you mind changing seats? 注意，对方答 Not at all 是不介意、愿意，不是不肯。",
+     "空姐问 Chicken or fish? 直接答 Chicken, please。"
+    ]
+   },
+   {
+    "heading": "入境",
+    "paragraphs": [
+     "入境官会问：What's the purpose of your visit? 回答 I'm here on holiday 或 I'm here for a conference. How long are you staying? 说 Ten days. Where are you staying? 说 At a hotel in the city centre，把预订单拿在手上。",
+     "回答要短、要真实。不需要讲很长的理由，也不要开玩笑。听不懂就请对方慢一点：Could you speak a little more slowly, please? 有些机场能找到翻译，可以问 Is there anyone who speaks Chinese?"
+    ]
+   },
+   {
+    "heading": "行李没到、错过转机",
+    "paragraphs": [
+     "行李没出来：My suitcase hasn't arrived. 对方会要 baggage tag，也就是行李牌，所以下飞机前别扔。描述行李：It's a medium-sized black suitcase with a red ribbon.",
+     "错过转机：I missed my connection because my first flight was delayed. What are my options? 这句问得很清楚，对方会告诉你下一班和住宿安排。",
+     "出发前一晚，把上面五个回答写成自己的版本，对着镜子说三遍。真正到了柜台，你只是在重复已经说过的话。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "入境时英语说不好会被拒绝吗？",
+    "a": "一般不会因为英语不好而被拒绝。把返程机票、酒店预订和联系方式准备好，回答简短真实，听不懂就请对方慢点说。"
+   },
+   {
+    "q": "aisle 怎么读？",
+    "a": "读作 /aɪl/，和 I'll 同音，s 不发音。想要过道座位就说 An aisle seat, please。"
+   },
+   {
+    "q": "Would you mind 该怎么回答？",
+    "a": "愿意帮忙时说 Not at all 或 No, that's fine。说 Yes 会变成“我介意”。"
+   }
+  ]
+ },
+ {
+  "slug": "phone-calls-in-english",
+  "minutes": 3,
+  "pic": "phone-calls-in-english",
+  "altHero": "戴着耳机打工作电话并记笔记的人",
+  "altInline": "傍晚在阳台上视频通话的女士",
+  "title": "英语电话怎么打？开场、确认、留言和挂断的说法",
+  "description": "看不到对方表情，所以电话英语更难。准备好固定句型、拼读姓名和核对数字的方法，就能从容应付工作和生活电话。",
+  "answer": "打电话前写下目的和三个关键词。开头报姓名和原因，听到重要信息就重复确认，结束前总结一遍。最有用的一句是 Let me read that back to you。",
+  "sections": [
+   {
+    "heading": "为什么电话特别紧张",
+    "paragraphs": [
+     "面对面时，表情和手势帮了我们一半的忙。电话里只剩声音，还常有杂音。所以觉得难很正常，不代表你的英语退步了。",
+     "好处是，你可以看笔记，对方看不见。把要说的写下来，不是作弊，是准备。"
+    ]
+   },
+   {
+    "heading": "开头和接听",
+    "paragraphs": [
+     "打给公司：Hello, this is Chen Yu from Star Logistics. I'm calling about an invoice. 找人：Could I speak to Anna, please? 注意介绍自己用 this is，不说 I am。",
+     "接电话：Hello, Star Logistics, Chen Yu speaking. How can I help you? 对方要找的人不在：I'm afraid she's not available. Can I take a message? 请对方稍等：Could you hold on a moment, please?"
+    ]
+   },
+   {
+    "heading": "听不清的时候",
+    "paragraphs": [
+     "不要猜。Sorry, the line isn't very clear. Could you repeat that? 太快：Could you speak a little more slowly, please? 只漏了一部分，就问那一部分：Sorry, on what day? 比整句重来更有效率。",
+     "千万不要一直说 yes。没听懂却答应，后面的麻烦更大。"
+    ]
+   },
+   {
+    "heading": "名字和数字",
+    "paragraphs": [
+     "拼名字时用单词辅助：C for China, H for hotel, E for England, N for November. 拼音里的 x、q、zh 对方很难听懂，直接一个字母一个字母说。",
+     "数字逐个念：电话里的 0 可以念 oh 或 zero，两个一样的数字常说 double：double five。十几和几十容易混，15 重音在后，50 重音在前；拿不准就说 One five, or five zero? 记完以后一定读一遍：Let me read that back to you."
+    ]
+   },
+   {
+    "heading": "结束和留言",
+    "paragraphs": [
+     "结束前总结：So, I'll send the file today, and you'll call me on Thursday. Is that right? 然后 Thank you for your help. Goodbye. 不要突然挂断，中文里“好好好”就挂了，英语里会显得有点急。",
+     "留言说四样，慢慢说：你是谁，什么时候打的，什么事，号码，号码重复两遍。Hi, this is Chen Yu. I'm calling about our meeting on Friday. Please call me back on 555 0123. That's 555 0123. Thanks.",
+     "练习时和朋友背对背坐着说，看不见对方，效果很接近真的电话。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "电话里介绍自己为什么说 This is？",
+    "a": "这是电话里的固定说法：This is Chen Yu. 说 I am Chen Yu 对方听得懂，只是不太自然。"
+   },
+   {
+    "q": "听不懂对方口音怎么办？",
+    "a": "请对方放慢，或提出改用书面确认：Could you send me the details by email, please? 这很常见，也不失礼。"
+   },
+   {
+    "q": "可以照着稿子念吗？",
+    "a": "准备关键词比整篇稿子好。照念时对方一问别的，你容易乱。只把开头第一句完整写下来。"
+   }
+  ]
+ },
+ {
+  "slug": "english-presentation-skills",
+  "minutes": 3,
+  "pic": "english-presentation-skills",
+  "altHero": "在明亮会议室里自信演讲的人",
+  "altInline": "讲台上的电脑、翻页器和水杯",
+  "title": "英语演讲和汇报怎么准备？结构、过渡句和问答",
+  "description": "用英语做汇报不必背稿。给出三段式结构、可直接使用的过渡句、幻灯片原则，以及听不懂提问时怎么办。",
+  "answer": "先告诉听众你要讲什么，再讲三个重点，最后重复结论。只背开头两句和结尾一句，中间用关键词讲。问答环节先重复问题，再回答。",
+  "sections": [
+   {
+    "heading": "不要背全文",
+    "paragraphs": [
+     "背稿有两个风险：忘一个词就全断了，而且听起来像在朗读。更稳的方法是背三句话：开头两句和最后一句。中间每一页准备三四个关键词，看着词用自己的话讲。",
+     "这样每次讲的词都略有不同，内容却一样。练三遍以后，你会发现句子自己长出来了。"
+    ]
+   },
+   {
+    "heading": "结构：三次",
+    "paragraphs": [
+     "英语听众习惯先知道结论。开头：Good morning, everyone. Today I'd like to show you why we should change our supplier. I'll cover three points: cost, quality and time. 中间依次讲。结尾：So, to sum up, changing supplier will save money and time.",
+     "中文汇报常先讲背景和过程，结论放最后。英语里如果五分钟还没说到重点，有人会打断你。"
+    ]
+   },
+   {
+    "heading": "过渡句像路标",
+    "paragraphs": [
+     "开始一点：Let's start with cost. 换到下一点：That brings me to quality. 看图：As you can see here, sales went up in March. 举例：Let me give you an example. 回到主题：Let's get back to the main point.",
+     "有了这些路标，即使某一句没听清，大家也知道你讲到了哪里。准备五六句就够，反复用没有关系。"
+    ]
+   },
+   {
+    "heading": "幻灯片和声音",
+    "paragraphs": [
+     "每页一个重点，字少一点。把整段文字放上去，大家就会去读，而不再听你说。图表要说出意思，不要只念数字：This means one in four customers came back.",
+     "语速放慢，重点前后停一秒。停顿对你来说很长，对听众来说刚刚好。眼睛看人，不要一直看屏幕。紧张时说得快，所以第一句故意慢一点。"
+    ]
+   },
+   {
+    "heading": "问答环节",
+    "paragraphs": [
+     "先重复或改述问题：So you're asking about the budget, right? 这样既确认了意思，也争取了时间。不知道答案就直说：I don't have that number with me. I'll check and email you today. 比编一个答案可信得多。",
+     "没听懂：Sorry, could you say that another way? 问题太远：That's a good point, but it's a bit outside today's topic. Can we talk after this?",
+     "正式讲之前，对着手机录一遍，只检查三件事：开头清不清楚，有没有说“所以这意味着什么”，结尾有没有停住。改好再录一遍，就可以上场了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "可以看小抄吗？",
+    "a": "可以带关键词卡片。不要带整篇稿子，一看就会开始朗读，也容易找不到位置。"
+   },
+   {
+    "q": "忘词了怎么办？",
+    "a": "停一下，喝口水，看关键词，说 Let me go back to the main point。听众通常不会发现你忘了什么。"
+   },
+   {
+    "q": "口音重会影响汇报吗？",
+    "a": "清楚的结构和适当的停顿比口音重要得多。把关键的专业词练到读音准确就好。"
+   }
+  ]
+ },
+ {
+  "slug": "english-cv-and-cover-letter",
+  "minutes": 3,
+  "pic": "english-cv-and-cover-letter",
+  "altHero": "在共享办公空间修改简历的女士",
+  "altInline": "在前台递交申请材料的求职者",
+  "title": "英文简历和求职信怎么写？和中文简历的不同",
+  "description": "英文简历一般不写年龄、婚姻和照片，重点是成果。讲清结构、动词用法、求职信三段式，以及从中文简历翻译时的常见问题。",
+  "answer": "控制在一到两页，按时间倒序，用动词开头写成果，例如 Reduced costs by 10%。多数英语国家不需要照片、年龄和婚姻状况。求职信三段：为什么写，为什么适合，下一步。",
+  "sections": [
+   {
+    "heading": "不是翻译，是重写",
+    "paragraphs": [
+     "中文简历常有照片、出生年月、籍贯、政治面貌和婚姻状况。英国、美国、加拿大和澳大利亚的雇主一般不要这些，有的公司还会因为避免歧视而不想看到。各国习惯不同，申请前查一下当地的样例。",
+     "留下的是：姓名、联系方式、一小段概述、工作经历、教育、技能。最近的放最上面。"
+    ]
+   },
+   {
+    "heading": "用动词写成果",
+    "paragraphs": [
+     "“负责客户服务工作”翻成 Responsible for customer service，看不出你做得怎么样。换成动词开头：Answered 40 customer emails a day and cut reply time from two days to one.",
+     "常用动词：managed、organised、improved、trained、designed、reduced、launched。以前的工作用过去式，现在的工作用现在时。不写 I，直接从动词开始。数字必须是真实的，面试时一定会被问到。"
+    ]
+   },
+   {
+    "heading": "按职位调整",
+    "paragraphs": [
+     "把招聘广告里的关键词圈出来，看你的简历里有没有对应的内容，用类似的词说明。很多公司先用系统筛选，格式越简单越好：普通字体，清楚的小标题，不要用图片放文字。",
+     "一份简历投五十家，不如五份分别修改过的。"
+    ]
+   },
+   {
+    "heading": "求职信三段就好",
+    "paragraphs": [
+     "第一段：申请什么职位，在哪里看到的，一句话说明为什么感兴趣。第二段：选一两个和职位最相关的成果，讲细一点，不要把简历再抄一遍。第三段：表示愿意面谈，道谢。",
+     "I'm applying for the marketing assistant role on your website. 这样开头就够了。不需要写“贵公司久负盛名”之类的客套，说出你真正注意到的一件事更有说服力。知道姓名就写 Dear Ms. Lee，不知道就写 Dear Hiring Manager。"
+    ]
+   },
+   {
+    "heading": "从中文来的常见问题",
+    "paragraphs": [
+     "职位名称直译会让人误会，例如“经理”不一定都是 manager，按实际职责写。学校的英文名用官网上的写法。“精通英语”不要随便写 fluent，写出考试成绩或实际用途更可信：Use English daily with clients in Singapore.",
+     "最后请别人读一遍，只问他一个问题：三十秒内，你能看出我最擅长什么吗？拼写错误在简历里格外显眼，用检查工具过一遍，再自己大声读一遍。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "英文简历要放照片吗？",
+    "a": "英国、美国、加拿大、澳大利亚一般不放。一些欧洲和亚洲国家比较常见，看当地习惯和招聘要求。"
+   },
+   {
+    "q": "没有工作经验写什么？",
+    "a": "写实习、课程项目、志愿活动和兼职，同样用动词和结果来描述，把教育经历放到前面。"
+   },
+   {
+    "q": "CV 和 resume 是一样的吗？",
+    "a": "在英国 CV 就是求职简历。在美国求职用 resume，CV 多指较长的学术履历。"
+   }
+  ]
+ },
+ {
+  "slug": "help-your-child-learn-english",
+  "minutes": 3,
+  "pic": "help-your-child-learn-english",
+  "altHero": "和女儿一起读图画书的妈妈",
+  "altInline": "在厨房一起说水果名称的父子",
+  "title": "在家怎么陪孩子学英语？父母英语不好也能做的事",
+  "description": "不必买昂贵课程，也不必发音完美。用绘本、儿歌和生活里的小句子，让孩子每天自然接触英语，并避开几个常见误区。",
+  "answer": "每天十到十五分钟，固定在一件事上，例如睡前读一本绘本。重点是有趣和重复，不是测验。父母英语一般也没关系，可以用原声音频，和孩子一起学。",
+  "sections": [
+   {
+    "heading": "先放下两个担心",
+    "paragraphs": [
+     "第一个担心是“我发音不标准，会把孩子带坏”。孩子会从音频、动画和老师那里听到很多声音，你的作用是让英语成为开心的事。第二个担心是“开始晚了”。早一点接触对听音有帮助，但六岁、十岁开始同样能学得很好，关键在于持续。",
+     "比起每周一次两小时，每天十分钟更适合孩子的注意力。"
+    ]
+   },
+   {
+    "heading": "从生活里的句子开始",
+    "paragraphs": [
+     "选五句每天都会用到的，固定用英语说：Good morning! Wash your hands. Time to eat. Where are your shoes? Good night. 一两周后孩子就会自己接话。等这五句熟了，再换五句。",
+     "也可以边做边说：切水果时数 one apple, two apples，穿衣服时说颜色。东西就在眼前，不需要翻译。"
+    ]
+   },
+   {
+    "heading": "绘本和儿歌",
+    "paragraphs": [
+     "选画面清楚、句子重复的绘本。同一本读十遍不是浪费，孩子正是靠重复学会的。读的时候指着图，让他猜下一句，偶尔故意读错，等他来纠正你，他会非常得意。",
+     "儿歌带节奏，最适合练重音。配上动作一起唱。看动画也可以，每次十几分钟，看完聊一句：What colour was the car? 比连看一小时好。"
+    ]
+   },
+   {
+    "heading": "几个常见误区",
+    "paragraphs": [
+     "第一，当众考孩子：“苹果用英语怎么说？”尤其在亲戚面前，几次之后他就不肯开口了。第二，每错必纠。孩子说 I goed，你自然地重复正确的：Oh, you went there! 他会听到的。第三，太早学语法和背单词表。小学低年级以前，听和说先行。",
+     "第四，拿他和别人家的孩子比。有些孩子会先沉默几个月，只听不说，这是正常的阶段，之后常常一下子说很多。"
+    ]
+   },
+   {
+    "heading": "家长可以怎么安排",
+    "paragraphs": [
+     "周一到周五睡前一本绘本，周末一起唱歌或做一道简单的菜，边做边说英语。墙上贴一张小表，做到就画一颗星，奖励可以是由他选下一本书。",
+     "如果孩子问的词你不会，就说 Let's find out! 一起查。让他看到大人也在学，比任何说教都有力量。需要系统学习或准备考试时，再找一位有耐心、会带孩子开口的老师。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "孩子几岁开始学英语最好？",
+    "a": "没有唯一的答案。早期适合听和玩，年龄大一些理解更快。能长期坚持、保持兴趣，比早几年开始更重要。"
+   },
+   {
+    "q": "父母发音不好可以读绘本吗？",
+    "a": "可以。一起听音频，再一起读。孩子会从多种来源学习发音，亲子共读的兴趣和习惯更重要。"
+   },
+   {
+    "q": "孩子只听不说怎么办？",
+    "a": "先别着急，也不要逼问。继续用固定的句子和歌曲，给他用动作或选择来回答的机会，多数孩子会慢慢开口。"
+   }
+  ]
+ },
+ {
+  "slug": "shadowing-technique-speaking",
+  "minutes": 3,
+  "pic": "shadowing-technique-speaking",
+  "altHero": "戴着耳机边走边小声跟读的女士",
+  "altInline": "笔记本旁的耳机和手机",
+  "title": "影子跟读怎么做？改善口语节奏的五步练习",
+  "description": "影子跟读不是随便跟着念。选材、分步、录音对比，一次十分钟，帮中文母语者练出英语的重音、连读和语调。",
+  "answer": "选三十秒左右、看得懂的音频，先听懂，再看着文字同步跟读，最后不看文字慢半拍跟上。每天十分钟，同一段练三到五天，比每天换新内容有效。",
+  "sections": [
+   {
+    "heading": "它练的是什么",
+    "paragraphs": [
+     "影子跟读，就是像影子一样紧跟着说话的人，几乎同时说出来。它练的不是词汇，也不是造句，而是节奏、重音、连读和语调，也就是中文母语者最难从书上学到的部分。",
+     "它能让你说得更顺，但不能代替真正的对话。把它当作体能训练，比赛还是要上场。"
+    ]
+   },
+   {
+    "heading": "选材比方法更重要",
+    "paragraphs": [
+     "太难的音频只会让你含糊地哼过去。选你看着文字能懂九成以上的，三十到六十秒，一个人说话，声音清楚。教材录音、慢速新闻和访谈片段都可以。语速快的电视剧和歌曲先不要用。",
+     "一定要有文字稿，否则你会跟着自己的错误一起练。"
+    ]
+   },
+   {
+    "heading": "五个步骤",
+    "paragraphs": [
+     "第一步，听两遍，不看文字，了解大意。第二步，看文字稿，查生词，用铅笔标出重音和连在一起的词，例如 pick it up 像一个词。第三步，一句一停，模仿，注意音调的高低。第四步，看着文字，和录音同时读。第五步，放下文字，慢半拍跟着说。",
+     "跟不上时，把速度调到 0.8 倍，或者先只跟重音，小词含糊带过。英语本来就是这样说的。"
+    ]
+   },
+   {
+    "heading": "常见问题",
+    "paragraphs": [
+     "一是只动嘴不动脑。跟读时想着画面和意思，否则像在念经。二是只练不录。第一天和第五天各录一次，对比着听，才知道变了没有。三是求快。漏掉几个词没关系，节奏对了再补细节。",
+     "还有人在地铁上默念，那有用的只是听的部分。每天至少有几分钟要真的出声。"
+    ]
+   },
+   {
+    "heading": "十天计划",
+    "paragraphs": [
+     "第一到五天用同一段：前两天做步骤一到三，第三天开始同步，第五天录音。第六到十天换第二段，重复一次。每段练完，挑两句里面的句型，换成自己的内容说出来：把 I've been working on a new project 换成你真正在做的事。",
+     "这最后一步常被忽略，却是把“别人的声音”变成“自己的话”的关键。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "影子跟读适合初学者吗？",
+    "a": "可以，但要选很短、很慢的内容，例如教材里的对话。完全零基础时，先一句一停地模仿更合适。"
+   },
+   {
+    "q": "每天练多久？",
+    "a": "十分钟就够，注意力要集中。超过二十分钟往往会变成机械地念。"
+   },
+   {
+    "q": "多久能听出变化？",
+    "a": "因人而异。坚持两三周、每段都录音的人，通常能从录音里听到节奏更自然。"
+   }
+  ]
+ },
+ {
+  "slug": "intermediate-plateau-english",
+  "minutes": 3,
+  "pic": "intermediate-plateau-english",
+  "altHero": "在平坦长路上停下、远处是山的徒步者",
+  "altInline": "通向远山的笔直小路",
+  "title": "英语卡在中级上不去？突破瓶颈期的办法",
+  "description": "能聊天、能看懂大概，却感觉半年没进步。解释为什么 B1 到 B2 特别慢，以及怎样用“用起来”的词汇和有目标的练习走出来。",
+  "answer": "中级停滞多半因为一直用会的那些词。每周选一个小主题深入学，把“认识的词”变成“会用的词”，请人指出重复的错误，并用录音而不是感觉来衡量进步。",
+  "sections": [
+   {
+    "heading": "为什么这一段特别慢",
+    "paragraphs": [
+     "初级时，每学一个词都立刻有用，进步看得见。到了 B1，日常已经够用，学过的新词却好几个星期才遇见一次。从 B1 到 B2 需要的时间，本来就和从零到 A2 差不多，只是没人提前告诉你。",
+     "所以停滞感常常是错觉。你在往前走，只是路变宽了，看不清脚步。"
+    ]
+   },
+   {
+    "heading": "舒适区里的英语",
+    "paragraphs": [
+     "另一个原因更实际：你已经学会绕路了。不会说“推迟”，就说 change the time；不确定时态，就全用现在时。对方听得懂，你也就没有动力改变。",
+     "找一段自己的录音听一听，数一数 very、good、thing、I think 出现了几次。这些词就是你的舒适区。"
+    ]
+   },
+   {
+    "heading": "把认识的词变成会用的词",
+    "paragraphs": [
+     "中级学习者看得懂的词，往往是说得出来的好几倍。不要急着背新词，先唤醒旧的。每周挑十个你认识但从没说过的词，强迫自己在写作和对话里各用一次。",
+     "把 very 加形容词换掉是个好开始：very tired 换成 exhausted，very important 换成 essential，very big 换成 huge。一次换一个，用到自然为止。"
+    ]
+   },
+   {
+    "heading": "一周一个小主题",
+    "paragraphs": [
+     "泛泛地“学英语”很难看到结果。选一个窄的主题，例如租房、电影、气候或你的专业，一周内听一段、读一篇、写一段、说两分钟，全围绕它。同样的词会反复出现，周末你就能真的谈论这个话题。",
+     "四周以后，你有了四个能深入聊的主题，这比多认识两百个零散的词感觉踏实得多。"
+    ]
+   },
+   {
+    "heading": "需要别人的耳朵",
+    "paragraphs": [
+     "到了中级，剩下的错误大多已经固定，自己听不见。找一位老师或语言伙伴，请他只记你重复出现的错误，不必每句都纠正。拿到清单后，两周只改前三个。",
+     "最后，把目标从“更流利”改成能检验的事：用英语讲完一个工作项目，不看字幕看完一集剧，写一封不需要修改的邮件。每完成一件，就知道自己确实离开了原地。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "从 B1 到 B2 要多久？",
+    "a": "参考学时大约是两百小时。每周学五小时，差不多要九个月到一年，具体取决于有没有大量使用。"
+   },
+   {
+    "q": "中级还要学语法吗？",
+    "a": "要，但不用从头再学。根据自己的错误来选，例如条件句、冠词或完成时，一次解决一个。"
+   },
+   {
+    "q": "换教材或换应用能突破瓶颈吗？",
+    "a": "单靠更换很难。真正有用的是增加说和写，并得到反馈，用哪本教材是其次。"
+   }
+  ]
+ },
+ {
+  "slug": "how-to-think-in-english",
+  "minutes": 3,
+  "pic": "how-to-think-in-english",
+  "altHero": "在秋天公园里边走边思考的年轻人",
+  "altInline": "一边做饭一边自言自语的女士",
+  "title": "怎样用英语思考？停止在脑子里翻译的练习",
+  "description": "说英语总要先想中文，再翻译，所以又慢又生硬。五个每天能做的小练习，从给物品命名到描述计划，慢慢跳过翻译。",
+  "answer": "从小处开始：看到东西直接想英文名，再用短句描述正在做的事，接着用英语计划一天。用整句学新表达，不会的词就换个说法。每天几分钟，坚持几周会更快开口。",
+  "sections": [
+   {
+    "heading": "翻译为什么会拖慢你",
+    "paragraphs": [
+     "先想好一句漂亮的中文，再逐字换成英语，这是最累的一种说法。中文的语序、成语和省略都搬不过去，你会卡在“这个词英语怎么说”，而对话已经往前走了。",
+     "翻译本身不是坏事，初学时谁都要靠它。问题是一直停在这里。目标是让常用的内容不再经过中文。"
+    ]
+   },
+   {
+    "heading": "从单词到短句",
+    "paragraphs": [
+     "第一步，命名。走在路上，看到什么就在心里说英文：tree、traffic light、a man with a dog。不知道的先跳过，回家查三个。第二步，描述。做事时配上旁白：I'm making tea. The water is hot. I need a spoon. 句子越短越好。",
+     "这些内容简单到不需要翻译，大脑就有机会直接连接画面和英语。"
+    ]
+   },
+   {
+    "heading": "用英语安排一天",
+    "paragraphs": [
+     "第三步，早上刷牙时，用英语想今天的计划：First I have a meeting, then I need to call the bank. 晚上回想一天：It was a busy day, but lunch was good. 第四步，写三行英语日记，不查词典，用会的词写完再说。",
+     "第五步，和自己辩论。选一个小问题，例如坐地铁还是开车，说出两边的理由。这已经接近真正的对话了。"
+    ]
+   },
+   {
+    "heading": "不会的词，绕过去",
+    "paragraphs": [
+     "用英语思考的人不是什么词都会，而是不会被一个词挡住。忘了 fridge，就说 the thing where you keep food cold。忘了 vet，就说 a doctor for animals。",
+     "练习时可以玩游戏：选一个东西，不说名字，用三句话让朋友猜出来。这种能力在实际对话里比多背一百个词管用。"
+    ]
+   },
+   {
+    "heading": "换一种方式学新词",
+    "paragraphs": [
+     "如果每个词都用中文记，说的时候当然要先找中文。试着用图片、英文例句和场景来记。学 crowded，就想象早高峰的地铁，写一句 The train was so crowded this morning. 查词典时先看英文解释，看不懂再看中文。",
+     "也不要给自己压力，要求整天只用英语想事情。每天固定几个时刻：走路、做饭、洗澡。时间一到就切换，几周以后，你会突然发现有一句话是直接冒出来的。那就是它开始起作用了。"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "初学者也能用英语思考吗？",
+    "a": "能，从单词和两三个词的短句开始。内容简单，但方向是对的，词汇量会跟着慢慢长。"
+   },
+   {
+    "q": "完全不翻译可能吗？",
+    "a": "复杂的内容偶尔翻译很正常，很多熟练的使用者也会。先让日常内容不再经过中文就很好了。"
+   },
+   {
+    "q": "要多久才能不再翻译？",
+    "a": "每个人不同。每天练习的人，通常几周后就能在熟悉的话题上直接说出短句，复杂话题需要更久。"
+   }
+  ]
  }
 ]
