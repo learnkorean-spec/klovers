@@ -202,7 +202,7 @@ const KoreanMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
               key={card.id}
               onClick={() => handleCardClick(card.id)}
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-              aria-label={card.isFlipped || card.isMatched ? card.text : "Hidden card"}
+              aria-label={card.isFlipped || card.isMatched ? tg(card.text) : isAr ? "بطاقة مقلوبة" : de("Hidden card")}
             >
               <Card
                 className={`h-20 sm:h-24 flex items-center justify-center cursor-pointer transition-all duration-300 select-none border-2 ${
