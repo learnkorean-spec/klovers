@@ -18,9 +18,9 @@ const both = async (games: File, words: File) => ({ default: { ...(await words).
 
 const loaders: Record<string, () => Promise<{ default: Table }>> = {
   ar: () => both(import("./games/ar.json"), import("./lessonWords/ar.json")),
-  de: () => import("./games/de.json"),
-  zh: () => import("./games/zh.json"),
-  id: () => import("./games/id.json"),
+  de: () => both(import("./games/de.json"), import("./lessonWords/de.json")),
+  zh: () => both(import("./games/zh.json"), import("./lessonWords/zh.json")),
+  id: () => both(import("./games/id.json"), import("./lessonWords/id.json")),
 };
 const tables: Record<string, Table> = {};
 

@@ -4,6 +4,10 @@ import ar from "../games/ar.json";
 import de from "../games/de.json";
 import id from "../games/id.json";
 import zh from "../games/zh.json";
+import arWords from "../lessonWords/ar.json";
+import deWords from "../lessonWords/de.json";
+import idWords from "../lessonWords/id.json";
+import zhWords from "../lessonWords/zh.json";
 
 const dir = "src/components/games";
 const FIELDS = /\b(?:english|explanation|casualMeaning|category|typeLabel|targetLabel|patternMeaning|situation|context|goal|setting|hint|description|item): "((?:[^"\\]|\\.)*)"/g;
@@ -30,6 +34,16 @@ describe("game lesson text", () => {
         expect(options, file).toContain(JSON.parse(m[2]));
         expect(new Set(options).size, `${file} ${m[1]}`).toBe(options.length);
       }
+    }
+  });
+
+  it("gives every lesson word a meaning in every language", () => {
+    const keys = (...t: object[]) => new Set(t.flatMap((x) => Object.keys(x)));
+    const all = keys(arWords, deWords, zhWords, idWords);
+    for (const [name, games, words] of [["ar", ar, arWords], ["de", de, deWords], ["zh", zh, zhWords], ["id", id, idWords]] as const) {
+      const has = keys(games, words);
+      expect([...all].filter((k) => !has.has(k)), name).toEqual([]);
+      expect(Object.values(words as Record<string, string>).filter((v) => !v.trim()), name).toEqual([]);
     }
   });
 });
