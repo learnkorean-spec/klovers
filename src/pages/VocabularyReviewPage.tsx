@@ -17,6 +17,7 @@ import { LeaguePromotionModal, BadgeUnlockToast } from "@/components/XpAnimation
 import { useToast } from "@/hooks/use-toast";
 import { BADGES } from "@/constants/gamification";
 import { supabase } from "@/integrations/supabase/client";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 export function VocabularyReviewPage() {
   useSEO({
@@ -27,6 +28,7 @@ export function VocabularyReviewPage() {
 
   const navigate = useNavigate();
   const { language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
   const { dueCards, loading: srsLoading, recordReview } = useSRS();
@@ -38,7 +40,7 @@ export function VocabularyReviewPage() {
   const [masteredCount, setMasteredCount] = useState(0);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [selectedLessonId, setSelectedLessonId] = useState<number | null>(null);
-  const [lessonOptions, setLessonOptions] = useState<{ id: number; title: string }[]>([]);
+  const [lessonOptions, setLessonOptions] = useState<{ id: number; sort_order: number; title_en: string; title_ar?: string | null }[]>([]);
   const [sessionCardCount, setSessionCardCount] = useState(0);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export function VocabularyReviewPage() {
     if (lessonIds.length === 0) return;
     supabase
       .from("textbook_lessons")
-      .select("id, title_en, sort_order")
+      .select("id, title_en, title_ar, sort_order")
       .in("id", lessonIds)
       .order("sort_order")
       .then(({ data, error }) => {
@@ -70,12 +72,14 @@ export function VocabularyReviewPage() {
           console.error("[VocabularyReviewPage] lesson filter", error);
           return;
         }
-        setLessonOptions((data || []).map((l: any) => ({
-          id: l.id,
-          title: isAr ? `الدرس ${toArabicDigits(l.sort_order)}: ${l.title_en}` : isId ? `Pelajaran ${l.sort_order}: ${l.title_en}` : deT`Lesson ${l.sort_order}: ${l.title_en}`,
-        })));
+        setLessonOptions(data || []);
       });
-  }, [dueCards, isAr, isId]);
+  }, [dueCards]);
+
+  const optionTitle = (l: (typeof lessonOptions)[number]) => {
+    const title = lessonText(l.title_en, l.title_ar);
+    return isAr ? `الدرس ${toArabicDigits(l.sort_order)}: ${title}` : isId ? `Pelajaran ${l.sort_order}: ${title}` : deT`Lesson ${l.sort_order}: ${title}`;
+  };
 
   const filteredCards = selectedLessonId ? dueCards.filter(c => c.lesson_id === selectedLessonId) : dueCards;
 
@@ -203,7 +207,7 @@ export function VocabularyReviewPage() {
                       <option value="">{isAr ? `جميع الدروس (${toArabicDigits(dueCards.length)} بطاقة)` : isId ? `Semua pelajaran (${dueCards.length} kartu)` : deT`All lessons (${dueCards.length} cards)`}</option>
                       {lessonOptions.map(l => (
                         <option key={l.id} value={l.id}>
-                          {l.title} ({isAr ? `${toArabicDigits(dueCards.filter(c => c.lesson_id === l.id).length)} بطاقة` : isId ? `${dueCards.filter(c => c.lesson_id === l.id).length} kartu` : deT`${dueCards.filter(c => c.lesson_id === l.id).length} cards`})
+                          {optionTitle(l)} ({isAr ? `${toArabicDigits(dueCards.filter(c => c.lesson_id === l.id).length)} بطاقة` : isId ? `${dueCards.filter(c => c.lesson_id === l.id).length} kartu` : deT`${dueCards.filter(c => c.lesson_id === l.id).length} cards`})
                         </option>
                       ))}
                     </select>

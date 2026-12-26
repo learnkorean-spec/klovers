@@ -17,6 +17,7 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 // Shaped by toEntries() in @/lib/leaderboardApi. The old xp_leaderboard view is
 // being dropped: it was security_invoker=true against own-row RLS, so it
@@ -29,6 +30,7 @@ interface Lesson {
   id: number;
   emoji: string;
   title_en: string;
+  title_ar?: string;
   title_ko: string;
   sort_order: number;
   book: string;
@@ -39,6 +41,7 @@ const TextbookProgressPage = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const { language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -46,7 +49,7 @@ const TextbookProgressPage = () => {
     const fetchData = async () => {
       const [lbRes, lessonsRes] = await Promise.all([
         fetchXpLeaderboard(20),
-        supabase.from("textbook_lessons").select("id, emoji, title_en, title_ko, sort_order, book").eq("is_published", true).order("sort_order"),
+        supabase.from("textbook_lessons").select("id, emoji, title_en, title_ar, title_ko, sort_order, book").eq("is_published", true).order("sort_order"),
       ]);
       setLeaderboard(toEntries(lbRes));
       setLessons((lessonsRes.data as unknown as Lesson[]) || []);
@@ -216,7 +219,7 @@ const TextbookProgressPage = () => {
                               "w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all hover:scale-110",
                               done ? "bg-klovers-green text-charcoal font-bold" : "bg-muted text-muted-foreground"
                             )}
-                            title={l.title_en}
+                            title={lessonText(l.title_en, l.title_ar)}
                           >
                             {/* needs Klovers icon: per-lesson icon; the mission number stands in for l.emoji */}
                             {l.sort_order}

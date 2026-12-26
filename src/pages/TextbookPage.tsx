@@ -25,6 +25,7 @@ import { GRAMMAR_MASTERY_WORLDS } from "@/constants/grammarMasteryWorlds";
 import { PICTURE_VOCAB_WORLDS } from "@/constants/pictureVocabWorlds";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 interface Lesson {
   id: number;
@@ -58,6 +59,7 @@ const TextbookPage = () => {
   const [viewMode, setViewMode] = useState<"path" | "grid">("path");
   const { userId, progress, league, loading: gamLoading } = useGamification();
   const { t, language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -292,11 +294,11 @@ const TextbookPage = () => {
                       {boss ? t("textbook.boss") : checkpoint ? t("textbook.checkpoint") : `${t("textbook.mission")} ${lesson.sort_order}`}
                     </p>
                     <h3 className="font-bold text-foreground text-lg leading-tight mb-0.5">
-                      {isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+                      {lessonText(lesson.title_en, lesson.title_ar)}
                     </h3>
                     <p className="text-sm text-muted-foreground mb-2">{lesson.title_ko}</p>
                     <p className="text-xs text-muted-foreground leading-relaxed mb-2">
-                      {isAr && lesson.description_ar ? lesson.description_ar : lesson.description}
+                      {lessonText(lesson.description, lesson.description_ar)}
                     </p>
                     {lp && <LessonProgressDots progress={lp} />}
                   </Link>

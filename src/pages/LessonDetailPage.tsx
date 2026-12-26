@@ -26,6 +26,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { MissionCompleteOverlay, XpFloatAnimation, StreakCelebration } from "@/components/XpAnimation";
 import { Progress } from "@/components/ui/progress";
 import { NextStepCard } from "@/components/NextStepCard";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 interface Lesson {
   id: number;
@@ -55,14 +56,15 @@ const LessonDetailPage = () => {
   const { userId, progress, league, markSectionDone, awardXp, awardBadge, streakCelebration, clearStreakCelebration } = useGamification();
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
-  const lessonTitle = lesson ? (isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en) : `Lesson ${lessonNum}`;
+  const lessonTitle = lesson ? lessonText(lesson.title_en, lesson.title_ar) : `Lesson ${lessonNum}`;
   useSEO({
     title: `${lessonTitle} | Korean Textbook`,
-    description: lesson?.description || `Learn Korean in lesson ${lessonNum} on Klovers. Vocabulary, grammar, dialogues and exercises.`,
+    description: (lesson && lessonText(lesson.description, lesson.description_ar)) || `Learn Korean in lesson ${lessonNum} on Klovers. Vocabulary, grammar, dialogues and exercises.`,
     canonical: `https://kloversegy.com/textbook/${bookSlug}/${lessonNum}`,
   });
   const [totalLessons, setTotalLessons] = useState(0);
@@ -309,7 +311,7 @@ const LessonDetailPage = () => {
       {/* Mission Complete Overlay */}
       {showMissionComplete && (
         <MissionCompleteOverlay
-          lessonTitle={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+          lessonTitle={lessonText(lesson.title_en, lesson.title_ar)}
           xpEarned={XP_VALUES.chapter}
           onContinue={() => {
             setShowMissionComplete(false);
@@ -331,8 +333,8 @@ const LessonDetailPage = () => {
         {/* Mission Start Banner */}
         <MissionStartBanner
           lessonNum={lesson.sort_order}
-          title={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
-          description={isAr && lesson.description_ar ? lesson.description_ar : lesson.description}
+          title={lessonText(lesson.title_en, lesson.title_ar)}
+          description={lessonText(lesson.description, lesson.description_ar)}
           isBoss={boss}
           isCheckpoint={checkpoint}
         />
@@ -357,7 +359,7 @@ const LessonDetailPage = () => {
           })()}
           <div className="flex-1">
             <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{t("textbook.missionLabel")} {lesson.sort_order}</p>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground">{isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground">{lessonText(lesson.title_en, lesson.title_ar)}</h1>
             <p className="text-muted-foreground text-lg">{lesson.title_ko}</p>
           </div>
         </div>
@@ -397,7 +399,7 @@ const LessonDetailPage = () => {
         {/* Visual Vocabulary Scene */}
         <VisualVocabScene
           lessonId={lesson.id}
-          title={lesson.title_en}
+          title={lessonText(lesson.title_en, lesson.title_ar)}
           titleKo={lesson.title_ko}
           sceneImageUrl={lesson.scene_image_url}
           vocab={vocab}
@@ -821,7 +823,7 @@ const LessonDetailPage = () => {
             <KoreanWritingTest
               vocab={vocab}
               dialogue={dialogue}
-              lessonTitle={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+              lessonTitle={lessonText(lesson.title_en, lesson.title_ar)}
               onComplete={(score, total) => {
                 if (score > 0) {
                   handleMarkDone("writing_done");

@@ -8,6 +8,7 @@ import KloverIcon from "@/components/KloverIcon";
 import { BrandIcon } from "@/components/student-dashboard/premium/primitives";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTr } from "@/i18n/useTr";
 import { leagueName, badgeText } from "@/lib/dashboardLocale";
 
 // --- XP Badge (small inline) ---
@@ -283,6 +284,7 @@ export function MissionStartBanner({ lessonNum, title, description, isBoss, isCh
   isBoss: boolean;
   isCheckpoint: boolean;
 }) {
+  const tr = useTr();
   return (
     <div className={cn(
       "rounded-xl border p-5 mb-6",
@@ -292,19 +294,19 @@ export function MissionStartBanner({ lessonNum, title, description, isBoss, isCh
         {isBoss && <span className="text-lg">🐉</span>}
         {isCheckpoint && !isBoss && <span className="text-lg">🏁</span>}
         <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
-          {isBoss ? "Boss Challenge" : isCheckpoint ? "Checkpoint Mission" : `Mission ${lessonNum}`}
+          {isBoss ? tr("Boss Challenge", "تحدي الزعيم") : isCheckpoint ? tr("Checkpoint Mission", "مهمة المراجعة") : `${tr("Mission", "المهمة")} ${lessonNum}`}
         </span>
       </div>
       <h3 className="text-lg font-bold text-foreground">{title}</h3>
       <p className="text-sm text-muted-foreground">{description}</p>
       {isBoss && (
         <p className="text-xs text-destructive mt-2 font-medium">
-          ⚠️ This boss challenge tests reading, grammar, and vocabulary!
+          {tr("⚠️ This boss challenge tests reading, grammar, and vocabulary!", "⚠️ تحدي الزعيم يختبر القراءة والقواعد والمفردات!")}
         </p>
       )}
       {isCheckpoint && !isBoss && (
         <p className="text-xs text-amber-700 mt-2 font-medium">
-          🏁 Complete this checkpoint to earn bonus XP!
+          {tr("🏁 Complete this checkpoint to earn bonus XP!", "🏁 أكمل مهمة المراجعة لتكسب نقاط XP إضافية!")}
         </p>
       )}
     </div>
