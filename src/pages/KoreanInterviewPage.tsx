@@ -1,3 +1,5 @@
+import CardClosedNotice from "@/components/CardClosedNotice";
+import { isCardClosed } from "@/lib/cardClosed";
 import { de, deDeep } from "@/i18n/deRuntime";
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -85,6 +87,7 @@ const PAGE_COPY = {
 } as const;
 
 export default function KoreanInterviewPage() {
+  const [cardClosed, setCardClosed] = useState(false);
   const { t, language } = useLanguage();
   const copy = language === "ar" ? PAGE_COPY.ar : language === "id" ? PAGE_COPY.id : (deDeep(PAGE_COPY.en) as typeof PAGE_COPY.en);
   const trust = trustCopy(language);
@@ -260,6 +263,10 @@ export default function KoreanInterviewPage() {
       const res = await supabase.functions.invoke("create-interview-checkout", {
         body: { session_id: sessionId },
       });
+      if (await isCardClosed(res.data, res.error)) {
+        setCardClosed(true);
+        return;
+      }
       if (res.error) throw new Error(res.error.message);
       if (res.data?.url) {
         window.location.href = res.data.url;
@@ -518,6 +525,7 @@ export default function KoreanInterviewPage() {
                     <span className="text-3xl font-bold text-foreground">{t("koreanInterviewPage.upgradePrice")}</span>
                     <span className="text-sm text-muted-foreground">{t("koreanInterviewPage.upgradeOneTime")}</span>
                   </div>
+                  {cardClosed && <div className="mb-4 text-start"><CardClosedNotice /></div>}
                   <Button
                     onClick={handlePurchase}
                     disabled={purchasing}

@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { CARD_CLOSED, cardPaymentsOpen } from "../_shared/cardPayments.ts";
 
 const ALLOWED_ORIGINS = [
   "https://kloversegy.com",
@@ -270,9 +271,12 @@ serve(async (req) => {
 
     // Without this secret stripe-webhook refuses every event: the student would
     // pay and get no enrollment. No payment page until it is set.
-    if (!Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+    if (!cardPaymentsOpen()) {
       console.error("STRIPE_WEBHOOK_SECRET is not configured: card checkout is closed");
-      throw new Error("Card payment is not available right now");
+      return new Response(JSON.stringify({ error: CARD_CLOSED }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 503,
+      });
     }
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {

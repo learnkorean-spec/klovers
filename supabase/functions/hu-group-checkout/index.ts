@@ -6,6 +6,7 @@
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { courseOf, huUsdPrice, isEgypt } from "../_shared/huGroup.ts";
+import { cardPaymentsOpen } from "../_shared/cardPayments.ts";
 
 const SITE = "https://kloversegy.com";
 
@@ -33,6 +34,7 @@ Deno.serve(async (req) => {
   const course = courseOf(slot);
   const usd = huUsdPrice(seat, course);
   if (!usd) return page("We could not work out your price. Please message us on Telegram.", 409);
+  if (!cardPaymentsOpen()) return page("Card payment is paused for a short time. Nothing was charged. Please message us on Telegram and we will arrange it with you.", 503);
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2025-08-27.basil" });
   const session = await stripe.checkout.sessions.create({
     mode: "payment",

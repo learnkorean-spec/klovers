@@ -5605,5 +5605,9 @@
  "Couldn't load this lesson": "Diese Lektion konnte nicht geladen werden",
  "Reset all cards": "Alle Karten zurücksetzen",
  "Hear pronunciation": "Aussprache anhören",
- "Hidden card": "Verdeckte Karte"
+ "Hidden card": "Verdeckte Karte",
+ "Card payment is paused for a short time": "Kartenzahlung ist kurz pausiert",
+ "Nothing was charged. Message us on WhatsApp and we will arrange the payment with you.": "Es wurde nichts abgebucht. Schreib uns auf WhatsApp, und wir klären die Zahlung mit dir.",
+ "Message us on WhatsApp": "Schreib uns auf WhatsApp",
+ "Hi, I want to pay but card payment is paused on the website.": "Hallo, ich möchte bezahlen, aber die Kartenzahlung ist auf der Website gerade pausiert."
 }

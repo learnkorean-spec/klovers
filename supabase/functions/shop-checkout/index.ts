@@ -22,6 +22,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { CARD_CLOSED, cardPaymentsOpen } from "../_shared/cardPayments.ts";
 
 const ALLOWED_ORIGINS = ["https://kloversegy.com", "https://www.kloversegy.com"];
 const MAX_LINES = 20;
@@ -131,6 +132,9 @@ serve(async (req) => {
         .in("book_id", bookIds);
       if (owned && owned.length > 0) return reply({ error: "owned", bookIds: owned.map((r) => r.book_id) }, 409);
     }
+
+    // No payment page while a payment could not be recorded (free books above still work).
+    if (!cardPaymentsOpen()) return reply({ error: CARD_CLOSED }, 503);
 
     const origin = ALLOWED_ORIGINS.includes(req.headers.get("origin") || "")
       ? (req.headers.get("origin") as string)
