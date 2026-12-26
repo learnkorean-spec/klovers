@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -215,14 +216,14 @@ const PageLoader = () => {
   if (heroShell) {
     return (
       <div role="status" className="sr-only">
-        {isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : "Loading…"}
+        {isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : de("Loading…")}
       </div>
     );
   }
   return (
-    <div role="status" aria-label={isAr ? "جارٍ تحميل الصفحة" : isId ? "Memuat halaman" : "Loading page"} className="min-h-screen flex items-center justify-center">
+    <div role="status" aria-label={isAr ? "جارٍ تحميل الصفحة" : isId ? "Memuat halaman" : de("Loading page")} className="min-h-screen flex items-center justify-center">
       <div className="w-8 h-8 border-4 border-klovers-yellow border-t-transparent rounded-full animate-spin" aria-hidden="true" />
-      <span className="sr-only">{isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : "Loading…"}</span>
+      <span className="sr-only">{isAr ? "جارٍ التحميل…" : isId ? "Memuat…" : de("Loading…")}</span>
     </div>
   );
 };

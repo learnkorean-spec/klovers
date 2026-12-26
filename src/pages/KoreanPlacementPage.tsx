@@ -1306,13 +1306,13 @@ const KoreanPlacementPage = () => {
           <div className="flex items-center justify-between text-sm">
             <span className="font-semibold">{t("اختبار تحديد المستوى", "Korean Placement Test", "Tes Penempatan Bahasa Korea")}</span>
             <span className="text-muted-foreground">
-              {t(`القسم ${toArabicDigits(step + 1)} من ${toArabicDigits(totalSteps)}`, `Section ${step + 1} of ${totalSteps}`, `Bagian ${step + 1} dari ${totalSteps}`)}
+              {t(`القسم ${toArabicDigits(step + 1)} من ${toArabicDigits(totalSteps)}`, deT`Section ${step + 1} of ${totalSteps}`, `Bagian ${step + 1} dari ${totalSteps}`)}
             </span>
           </div>
           <Progress value={sectionQuestions.length ? (answeredHere / sectionQuestions.length) * 100 : 0} />
           <p className="text-xs text-muted-foreground">
             {t(`أُجيب عن ${toArabicDigits(answeredHere)} من ${toArabicDigits(sectionQuestions.length)} في هذا القسم`,
-               `${answeredHere} of ${sectionQuestions.length} answered in this section`,
+               deT`${answeredHere} of ${sectionQuestions.length} answered in this section`,
                `${answeredHere} dari ${sectionQuestions.length} terjawab di bagian ini`)}
           </p>
         </div>

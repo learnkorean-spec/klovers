@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { logEngagementEvent } from "@/lib/leadTracking";
@@ -123,7 +124,7 @@ const Index = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({
-    title: isAr ? HOME_TITLE_AR : HOME_TITLE,
+    title: isAr ? HOME_TITLE_AR : de(HOME_TITLE),
     description: isAr ? HOME_DESCRIPTION_AR : HOME_DESCRIPTION,
     // Each language is its own canonical; neither points at the other.
     canonical: onArabicUrl ? HOME_URL_AR : HOME_URL_EN,

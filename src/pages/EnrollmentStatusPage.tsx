@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -132,28 +133,28 @@ export default function EnrollmentStatusPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-lg space-y-6">
           <div className="text-center space-y-1">
-            <h1 className="text-2xl font-bold">{isAr ? "حالة تسجيلك" : isId ? "Status Pendaftaranmu" : "Your Enrollment Status"}</h1>
+            <h1 className="text-2xl font-bold">{isAr ? "حالة تسجيلك" : isId ? "Status Pendaftaranmu" : de("Your Enrollment Status")}</h1>
             <p className="text-muted-foreground text-sm">
-              {isAr ? "متابعة الرحلة مع كلوفرز" : isId ? "Pantau perjalananmu bersama Klovers" : "Track your Klovers journey"}
+              {isAr ? "متابعة الرحلة مع كلوفرز" : isId ? "Pantau perjalananmu bersama Klovers" : de("Track your Klovers journey")}
             </p>
           </div>
 
           {loading && (
             <Card><CardContent className="py-8 text-center text-muted-foreground">
-              {isAr ? "جاري التحميل…" : isId ? "Memuat…" : "Loading…"}
+              {isAr ? "جاري التحميل…" : isId ? "Memuat…" : de("Loading…")}
             </CardContent></Card>
           )}
 
           {!loading && !enrollment && (
             <Card><CardContent className="py-8 text-center space-y-4">
-              <p className="text-muted-foreground">{isAr ? "لا يوجد تسجيل نشط." : isId ? "Tidak ada pendaftaran aktif." : "No active enrollment found."}</p>
-              <Button onClick={() => navigate("/enroll")}>{isAr ? "التسجيل الآن" : isId ? "Daftar Sekarang" : "Enroll Now"}</Button>
+              <p className="text-muted-foreground">{isAr ? "لا يوجد تسجيل نشط." : isId ? "Tidak ada pendaftaran aktif." : de("No active enrollment found.")}</p>
+              <Button onClick={() => navigate("/enroll")}>{isAr ? "التسجيل الآن" : isId ? "Daftar Sekarang" : de("Enroll Now")}</Button>
             </CardContent></Card>
           )}
 
           {!loading && enrollment && (
             <Card>
-              <CardHeader><CardTitle className="text-base">{isAr ? "مراحل التسجيل" : isId ? "Tahapan Pendaftaran" : "Enrollment Steps"}</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">{isAr ? "مراحل التسجيل" : isId ? "Tahapan Pendaftaran" : de("Enrollment Steps")}</CardTitle></CardHeader>
               <CardContent>
                 <ol className="space-y-4">
                   {steps.map((step, i) => (
@@ -165,7 +166,7 @@ export default function EnrollmentStatusPage() {
                       <div>
                         <p className={`font-semibold text-sm ${step.done ? "text-foreground" : step.active ? "text-foreground" : "text-muted-foreground"}`}>
                           {isAr ? step.labelAr : isId ? step.labelId : step.label}
-                          {step.active && <span className="ms-2 text-xs font-normal text-muted-foreground">{isAr ? "المرحلة الحالية" : isId ? "Tahap saat ini" : "Current step"}</span>}
+                          {step.active && <span className="ms-2 text-xs font-normal text-muted-foreground">{isAr ? "المرحلة الحالية" : isId ? "Tahap saat ini" : de("Current step")}</span>}
                         </p>
                         <p className="text-xs text-muted-foreground mt-0.5">{isAr ? step.detailAr : isId ? step.detailId : step.detail}</p>
                       </div>
@@ -176,17 +177,17 @@ export default function EnrollmentStatusPage() {
                 {activeIdx !== -1 && (
                   <div className="mt-6 p-3 bg-muted border border-border rounded-lg text-sm text-center">
                     <p className="text-foreground">
-                      {isAr ? "هل من سؤال؟ يمكن التواصل مباشرة." : isId ? "Ada pertanyaan? Kami siap membantu." : "Have a question? We're here."}
+                      {isAr ? "هل من سؤال؟ يمكن التواصل مباشرة." : isId ? "Ada pertanyaan? Kami siap membantu." : de("Have a question? We're here.")}
                     </p>
                     <a href={waUrl} className="inline-block mt-2 bg-primary text-primary-foreground px-4 py-1.5 rounded-lg text-xs font-semibold no-underline">
-                      {isAr ? "واتساب" : "WhatsApp"}
+                      {isAr ? "واتساب" : de("WhatsApp")}
                     </a>
                   </div>
                 )}
 
                 <div className="mt-4 text-center">
                   <Button variant="outline" size="sm" onClick={() => navigate("/dashboard")}>
-                    {isAr ? "لوحة الطالب" : isId ? "Dasbor Siswa" : "Student Dashboard"}
+                    {isAr ? "لوحة الطالب" : isId ? "Dasbor Siswa" : de("Student Dashboard")}
                   </Button>
                 </div>
               </CardContent>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import Header from "@/components/Header";
@@ -89,19 +90,19 @@ const LearnKoreanArabicSpeakersPage = () => {
   const { language } = useLanguage();
   const isAr = language === "ar";
   const isId = language === "id";
-  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : en);
+  const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? en : de(en));
 
   useSEO({
     title: isAr
       ? "تعلُّم الكورية للناطقين بالعربية"
       : isId
       ? "Belajar Bahasa Korea sebagai Penutur Arab"
-      : "Learn Korean as an Arabic Speaker",
+      : de("Learn Korean as an Arabic Speaker"),
     description: isAr
       ? "تعلُّم الكورية انطلاقًا من العربية: ما تقدّمه العربية مسبقًا، وما الجديد، ومسار كلوفرز من الهانغول إلى المستوى السادس مع معلّمة تشرح بالعربية."
       : isId
       ? "Belajar bahasa Korea dari bahasa Arab: apa yang sudah bahasa Arab berikan, apa yang baru, dan jalur Klovers dari Hangul sampai Level 6 bersama pengajar yang menjelaskan dalam bahasa Arab."
-      : "Learning Korean from Arabic: what Arabic already gives you, what is new, and the Klovers path from Hangul to Level 6 with a teacher who explains in Arabic.",
+      : de("Learning Korean from Arabic: what Arabic already gives you, what is new, and the Klovers path from Hangul to Level 6 with a teacher who explains in Arabic."),
     canonical: "https://kloversegy.com/learn-korean-arabic-speakers",
   });
 
@@ -162,8 +163,8 @@ const LearnKoreanArabicSpeakersPage = () => {
             <div className="grid gap-5 md:grid-cols-2">
               {COMPARISONS.map((c) => (
                 <div key={c.titleEn} className={card}>
-                  <h3 className="text-lg font-bold text-foreground">{isAr ? c.titleAr : isId ? c.titleId : c.titleEn}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{isAr ? c.bodyAr : isId ? c.bodyId : c.bodyEn}</p>
+                  <h3 className="text-lg font-bold text-foreground">{isAr ? c.titleAr : isId ? c.titleId : de(c.titleEn)}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{isAr ? c.bodyAr : isId ? c.bodyId : de(c.bodyEn)}</p>
                   <div className="mt-4 grid grid-cols-2 gap-2 text-center">
                     <div className="rounded-xl bg-muted px-3 py-3">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{tr("Arabic", "العربية", "Arab")}</p>
@@ -174,7 +175,7 @@ const LearnKoreanArabicSpeakersPage = () => {
                       <p className="mt-1 font-bold text-charcoal" lang="ko">{c.korean}</p>
                     </div>
                   </div>
-                  <p className="mt-2 text-xs text-muted-foreground" dir="ltr">{isAr ? c.noteAr : isId ? c.noteId : c.noteEn}</p>
+                  <p className="mt-2 text-xs text-muted-foreground" dir="ltr">{isAr ? c.noteAr : isId ? c.noteId : de(c.noteEn)}</p>
                 </div>
               ))}
             </div>
@@ -191,7 +192,7 @@ const LearnKoreanArabicSpeakersPage = () => {
               {DIFFERENCES.map((d) => (
                 <li key={d.en} className="flex items-start gap-3 text-foreground">
                   <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-klovers-green ring-1 ring-foreground/25" aria-hidden="true" />
-                  <span className="leading-relaxed">{isAr ? d.ar : isId ? d.id : d.en}</span>
+                  <span className="leading-relaxed">{isAr ? d.ar : isId ? d.id : de(d.en)}</span>
                 </li>
               ))}
             </ul>

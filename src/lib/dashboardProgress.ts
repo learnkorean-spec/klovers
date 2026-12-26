@@ -472,5 +472,5 @@ const BOOK_NAMES: Record<string, { en: string; ar: string }> = {
 export function bookName(book: string, language: "en" | "ar"): string {
   const n = BOOK_NAMES[book];
   if (!n) return book;
-  return language === "ar" ? n.ar : n.en;
+  return language === "ar" ? n.ar : de(n.en);
 }

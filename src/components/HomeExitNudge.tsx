@@ -9,6 +9,7 @@
 // used to simply paint over the enrol bar at a higher z-index, which left
 // half a bar sticking out from under this card.
 
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, ArrowRight } from "lucide-react";
@@ -113,7 +114,7 @@ const HomeExitNudge = () => {
           <button
             type="button"
             onClick={() => setVisible(false)}
-            aria-label={isAr ? "إغلاق" : isId ? "Tutup" : "Dismiss"}
+            aria-label={isAr ? "إغلاق" : isId ? "Tutup" : de("Dismiss")}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -127,14 +128,14 @@ const HomeExitNudge = () => {
           <KloverIcon name="growth-chart" className="h-10 w-10 flex-shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="font-bold text-foreground text-sm leading-tight">
-              {isAr ? "قبل المغادرة: معرفة المستوى في الكورية" : isId ? "Sebelum pergi: temukan levelmu dalam bahasa Korea" : "Before you go: find your Korean level"}
+              {isAr ? "قبل المغادرة: معرفة المستوى في الكورية" : isId ? "Sebelum pergi: temukan levelmu dalam bahasa Korea" : de("Before you go: find your Korean level")}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
-              {isAr ? "مجاني · دون تسجيل · نتيجة فورية" : isId ? "Gratis · tanpa daftar · hasil instan" : "Free · no sign-up · instant result"}
+              {isAr ? "مجاني · دون تسجيل · نتيجة فورية" : isId ? "Gratis · tanpa daftar · hasil instan" : de("Free · no sign-up · instant result")}
             </p>
           </div>
           <div className="flex-shrink-0 inline-flex items-center gap-1 bg-primary text-primary-foreground font-bold text-sm px-5 py-3 rounded-xl shadow-lg group-hover:shadow-xl group-hover:scale-[1.03] transition-all">
-            {isAr ? "البدء" : isId ? "Mulai" : "Start"} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+            {isAr ? "البدء" : isId ? "Mulai" : de("Start")} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </div>
         </Link>
       </div>

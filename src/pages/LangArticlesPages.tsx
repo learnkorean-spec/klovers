@@ -14,6 +14,7 @@
  * from mkatub.kloversegy.com and live at /learn-arabic/articles; the old site
  * redirects here.
  */
+import { de, deT } from "@/i18n/deRuntime";
 import { Link, useParams } from "react-router-dom";
 import OtherCourses from "@/components/OtherCourses";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
@@ -112,7 +113,7 @@ const Picture = ({ pic, isAr, eager }: { pic: ArticlePicture; isAr: boolean; eag
   <figure className="my-8 overflow-hidden rounded-2xl">
     <img
       src={pic.src}
-      alt={isAr ? pic.altAr : pic.altEn}
+      alt={isAr ? pic.altAr : de(pic.altEn)}
       width={pic.width}
       height={pic.height}
       loading={eager ? "eager" : "lazy"}
@@ -130,7 +131,7 @@ const COURSE_OF = { voca: "english", buda: "hungarian", maktub: "arabic" } as co
 const useArticleLang = (brand: Brand) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const text = (a: LangArticle): LangArticleText => (isAr ? a : brand.articlesEn[a.slug] ?? a);
   // Arabic pages live under /ar (10 Dec 2026), so links and canonicals follow the language.
   const p = (path: string) => (isAr ? `/ar${path}` : path);
@@ -164,14 +165,14 @@ export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   useSEO({
     title: isAr
       ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | Klovers`
-      : `Articles on learning ${brand.langEn} | Klovers`,
+      : deT`Articles on learning ${de(brand.langEn)} | Klovers`,
     description: isAr
       ? brand.forArabicLearners
         ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
         : `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، المفردات اليومية، والتعلّم مع مدرّسة.`
       : brand.forArabicLearners
-        ? `${brand.articles.length} practical articles on learning ${brand.langEn}: Fusha or Egyptian dialect, starting from zero, pronunciation, and learning with a tutor.`
-        : `${brand.articles.length} practical articles on learning ${brand.langEn}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
+        ? deT`${brand.articles.length} practical articles on learning ${de(brand.langEn)}: Fusha or Egyptian dialect, starting from zero, pronunciation, and learning with a tutor.`
+        : deT`${brand.articles.length} practical articles on learning ${de(brand.langEn)}: starting from zero, pronunciation, grammar, and learning with a teacher.`,
     canonical: `${BASE}${p(`${brand.path}/articles`)}`,
   });
   return (
@@ -182,11 +183,11 @@ export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
           <div className="container mx-auto px-4 max-w-5xl">
             <p className="text-sm font-semibold" style={{ color: brand.signal }}>{brand.name}</p>
             <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold">
-              {tr(`Articles on learning ${brand.langEn}`, `مقالات لتعلّم ${brand.langAr}`)}
+              {tr(deT`Articles on learning ${de(brand.langEn)}`, `مقالات لتعلّم ${brand.langAr}`)}
             </h1>
             <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">
               {tr(
-                `${brand.articles.length} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
+                deT`${brand.articles.length} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
                 brand.forArabicLearners
                   ? `${brand.articles.length} مقالًا عمليًا لمن يتعلّم العربية: الفصحى أم العامية، من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`
                   : `${brand.articles.length} مقالًا عمليًا ومكتوبًا للمتعلّم العربي: من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`,
@@ -224,7 +225,7 @@ export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
                 )}
                 {!(isAr && brand.hubNoteAr) && <span className="flex-1" />}
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground/60">
-                  <Clock className="h-3.5 w-3.5" /> {tr(`${a.minutes} min read`, readAr(a.minutes))}
+                  <Clock className="h-3.5 w-3.5" /> {tr(deT`${a.minutes} min read`, readAr(a.minutes))}
                 </span>
               </Link>
             ))}
@@ -249,7 +250,7 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
   const faq = a ? faqFrom(brand.qa, a.slug, lang) : null;
   const answer = a ? answerFrom(brand.qa, a.slug, lang) : null;
   useSEO({
-    title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(`${brand.name} articles`, `مقالات ${brand.name}`),
+    title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(deT`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
     canonical: `${BASE}${p(`${brand.path}/articles${a ? `/${a.slug}` : ""}`)}`,
     type: "article",
@@ -286,7 +287,7 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
               <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">{t.title}</h1>
               <p className="mt-4 text-white/80 leading-relaxed">{t.description}</p>
               <p className="mt-4 inline-flex items-center gap-1 text-sm" style={{ color: brand.signal }}>
-                <Clock className="h-4 w-4" /> {tr(`${a.minutes} min read · Reham Elshrkawy`, `${readAr(a.minutes)} · ريهام الشرقاوي`)}
+                <Clock className="h-4 w-4" /> {tr(deT`${a.minutes} min read · Reham Elshrkawy`, `${readAr(a.minutes)} · ريهام الشرقاوي`)}
               </p>
             </div>
           </header>

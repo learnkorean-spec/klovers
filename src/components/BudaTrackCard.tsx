@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { budaTrackTitle, type BudaTrack } from "@/constants/budaGuideAudio";
@@ -18,7 +19,7 @@ type Props = {
 export default function BudaTrackCard({ track, saved, onSave, onRemove, showText = true, canSave = true, onPlayed }: Props) {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const [note, setNote] = useState(saved?.note ?? "");
   const [status, setStatus] = useState("");
   useEffect(() => setNote(saved?.note ?? ""), [saved?.note]);

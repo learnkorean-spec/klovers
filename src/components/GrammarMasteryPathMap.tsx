@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import {
   GRAMMAR_MASTERY_WORLDS,
@@ -92,16 +93,16 @@ export default function GrammarMasteryPathMap({ lessons, lessonProgress, userId,
       <div className="flex flex-col items-center gap-4 py-16 rounded-2xl border border-dashed border-border bg-muted/30">
         <Gamepad2 className="h-12 w-12 text-muted-foreground/40" />
         <p className="text-lg font-semibold text-muted-foreground">
-          {isAr ? "العب الألعاب لمزيد من XP!" : isId ? "Main game untuk dapat lebih banyak XP!" : "Play Games for More XP!"}
+          {isAr ? "العب الألعاب لمزيد من XP!" : isId ? "Main game untuk dapat lebih banyak XP!" : de("Play Games for More XP!")}
         </p>
         <p className="text-sm text-muted-foreground">
-          {isAr ? "تدرب على المفردات والهانغول بألعاب ممتعة" : isId ? "Latih kosakata & Hangul lewat mini-game yang seru" : "Practice vocab & Hangul with fun mini-games"}
+          {isAr ? "تدرب على المفردات والهانغول بألعاب ممتعة" : isId ? "Latih kosakata & Hangul lewat mini-game yang seru" : de("Practice vocab & Hangul with fun mini-games")}
         </p>
         <Link
           to="/games"
           className="mt-2 px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
         >
-          {isAr ? "العب الآن" : isId ? "Main Sekarang" : "Play Now"}
+          {isAr ? "العب الآن" : isId ? "Main Sekarang" : de("Play Now")}
         </Link>
       </div>
     );
@@ -159,7 +160,7 @@ export default function GrammarMasteryPathMap({ lessons, lessonProgress, userId,
                         <p className="text-xs font-semibold text-primary uppercase tracking-wide truncate">
                           {isAr
                             ? `نمط ${lesson.sort_order}`
-                            : `Pattern ${lesson.sort_order}`}
+                            : deT`Pattern ${lesson.sort_order}`}
                         </p>
                         <p className="text-sm font-bold text-foreground truncate">
                           {lesson.title_en}

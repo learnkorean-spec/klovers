@@ -1,3 +1,4 @@
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Play, Pause, Volume2 } from "lucide-react";
@@ -27,7 +28,7 @@ export default function ConversationPage() {
   // book's own text, so they stay as printed.
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const dir = isAr ? "rtl" : "ltr";
 
   const [playing, setPlaying] = useState<number | null>(null);
@@ -53,9 +54,9 @@ export default function ConversationPage() {
   }, [convo]);
 
   useEffect(() => {
-    if (convo) document.title = isAr ? `محادثة: ${convo.title} | كلوفرز` : `Conversation: ${convo.title} | Klovers`;
+    if (convo) document.title = isAr ? `محادثة: ${convo.title} | كلوفرز` : deT`Conversation: ${convo.title} | Klovers`;
     return () => {
-      document.title = isAr ? "كلوفرز" : "Klovers";
+      document.title = isAr ? "كلوفرز" : de("Klovers");
     };
   }, [convo, isAr]);
 
@@ -112,7 +113,7 @@ export default function ConversationPage() {
         <div className="mt-2 h-1.5 w-16 rounded-full bg-[#FFFF00]" />
         <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
           <Volume2 className="h-4 w-4" />
-          {tr(`Tap any line to hear it. Lesson ${convo.lesson}.`, `اضغط أي سطر لتسمعه. الحصة ${convo.lesson}.`)}
+          {tr(deT`Tap any line to hear it. Lesson ${convo.lesson}.`, `اضغط أي سطر لتسمعه. الحصة ${convo.lesson}.`)}
         </p>
 
         <ol className="mt-7 space-y-3">
@@ -121,7 +122,7 @@ export default function ConversationPage() {
               <button
                 type="button"
                 onClick={() => playLine(i)}
-                aria-label={tr(`Listen to line ${i + 1}`, `استمع إلى سطر ${i + 1}`)}
+                aria-label={tr(deT`Listen to line ${i + 1}`, `استمع إلى سطر ${i + 1}`)}
                 className="flex w-full items-start gap-3 rounded-2xl border border-border bg-card p-4 text-start transition hover:border-[#FFFF00] focus-visible:outline focus-visible:outline-2"
               >
                 <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00] text-foreground">

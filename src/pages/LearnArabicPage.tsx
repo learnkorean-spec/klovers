@@ -1,10 +1,12 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
+import { de } from "@/i18n/deRuntime";
 import CourseLanguageBar from "@/components/CourseLanguageBar";
 import OtherCourses from "@/components/OtherCourses";
 import CourseTrustLine from "@/components/CourseTrustLine";
 import StickyEnrollBar from "@/components/StickyEnrollBar";
 import CoursePricing from "@/components/CoursePricing";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, LayoutDashboard } from "lucide-react";
+import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useSisterSiteFunnel } from "@/hooks/useSisterSiteFunnel";
 import { Button } from "@/components/ui/button";
@@ -103,7 +105,7 @@ const MaktubLogoMark = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; toggleLanguage: () => void }) => {
+const MaktubHeader = ({ isAr, tr }: { isAr: boolean; tr: TrFn; }) => {
   // Re, 21 Oct 2026: fixing the trade-off this page's own header/footer
   // introduced — a logged-in Klovers student lost one-tap access to their
   // dashboard here. Keep the maktub look for everyone, but surface a
@@ -149,10 +151,7 @@ const MaktubHeader = ({ isAr, tr, toggleLanguage }: { isAr: boolean; tr: TrFn; t
               </Link>
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={toggleLanguage} className="gap-1.5 text-xs">
-            <Globe className="h-3.5 w-3.5" />
-            {tr("العربية", "English")}
-          </Button>
+          <SiteLanguageMenu />
           <Button
             size="sm"
             asChild
@@ -229,17 +228,17 @@ const MaktubFooter = ({ isAr, tr }: { isAr: boolean; tr: TrFn }) => (
 
 const LearnArabicPage = () => {
   useSisterSiteFunnel("maktub", "landing");
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
 
   useSEO({
     title: isAr
       ? "تعلّم العربية الفصحى أو العامية المصرية مع ريهام الشرقاوي"
-      : "Learn Arabic: Standard (Fusha) or Egyptian Dialect, with Reham Elshrkawy",
+      : de("Learn Arabic: Standard (Fusha) or Egyptian Dialect, with Reham Elshrkawy"),
     description: isAr
       ? "دروس عربية خاصة وجماعية عبر الإنترنت لغير الناطقين بها من أي مكان في العالم، بشرح بالإنجليزية، الفصحى أو العامية المصرية المنطوقة، مع معلمة أصلية."
-      : "Private and group online Arabic lessons for non-native speakers anywhere in the world, explained in English: Modern Standard Arabic (Fusha) for reading, writing and formal use, or spoken Egyptian dialect for real conversation, with a native teacher who has taught students in more than fifteen countries.",
+      : de("Private and group online Arabic lessons for non-native speakers anywhere in the world, explained in English: Modern Standard Arabic (Fusha) for reading, writing and formal use, or spoken Egyptian dialect for real conversation, with a native teacher who has taught students in more than fifteen countries."),
     canonical: isAr ? "https://kloversegy.com/ar/learn-arabic" : "https://kloversegy.com/learn-arabic",
     alternates: {
       en: "https://kloversegy.com/learn-arabic",
@@ -358,7 +357,7 @@ const LearnArabicPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <MaktubHeader isAr={isAr} tr={tr} toggleLanguage={toggleLanguage} />
+      <MaktubHeader isAr={isAr} tr={tr} />
       <CourseLanguageBar current="arabic" />
       <main id="main-content">
         {/* Hero — maktub's shape: dark forest panel, real Cairo rooftop

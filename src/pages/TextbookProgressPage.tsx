@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -60,13 +61,13 @@ const TextbookProgressPage = () => {
         <main id="main-content" className="pt-24 pb-16 container mx-auto px-4 max-w-3xl text-center">
           <Trophy className="h-16 w-16 text-primary mx-auto mb-4" />
           <h1 className="text-3xl font-bold text-foreground mb-2">
-            {isAr ? "التقدّم في التعلّم" : isId ? "Progres Belajarmu" : "Your Learning Progress"}
+            {isAr ? "التقدّم في التعلّم" : isId ? "Progres Belajarmu" : de("Your Learning Progress")}
           </h1>
           <p className="text-muted-foreground mb-6">
-            {isAr ? "تسجيل الدخول يتيح تتبّع نقاط الخبرة وكسب الشارات والمنافسة في الترتيب." : isId ? "Masuk untuk melacak XP, mendapatkan lencana, dan bersaing di papan peringkat!" : "Sign in to track your XP, earn badges, and compete on the leaderboard!"}
+            {isAr ? "تسجيل الدخول يتيح تتبّع نقاط الخبرة وكسب الشارات والمنافسة في الترتيب." : isId ? "Masuk untuk melacak XP, mendapatkan lencana, dan bersaing di papan peringkat!" : de("Sign in to track your XP, earn badges, and compete on the leaderboard!")}
           </p>
           <Link to="/login?redirect=/textbook/progress" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90">
-            {isAr ? "تسجيل الدخول للبدء" : isId ? "Masuk untuk Mulai" : "Sign In to Start"}
+            {isAr ? "تسجيل الدخول للبدء" : isId ? "Masuk untuk Mulai" : de("Sign In to Start")}
           </Link>
         </main>
         <Footer />
@@ -94,7 +95,7 @@ const TextbookProgressPage = () => {
       <Header />
       <main id="main-content" className="pt-24 pb-16 container mx-auto px-4 max-w-4xl">
         <Link to="/textbook" className="text-sm text-muted-foreground hover:text-foreground mb-4 inline-block">
-          {isAr ? "→" : "←"} {isAr ? "العودة للكتاب" : isId ? "Kembali ke Buku Teks" : "Back to Textbook"}
+          {isAr ? "→" : "←"} {isAr ? "العودة للكتاب" : isId ? "Kembali ke Buku Teks" : de("Back to Textbook")}
         </Link>
 
         {/* Hero Stats */}
@@ -106,7 +107,7 @@ const TextbookProgressPage = () => {
               <div className="relative -mx-2 -mt-2 mb-4 aspect-[16/7] max-h-80 overflow-hidden rounded-lg bg-ivory dark:bg-muted">
                 <img
                   src={world.image}
-                  alt={isAr ? world.altAr : world.altEn}
+                  alt={isAr ? world.altAr : de(world.altEn)}
                   width={1600}
                   height={900}
                   loading="lazy"
@@ -115,9 +116,9 @@ const TextbookProgressPage = () => {
                 />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
                 <p className="absolute inset-x-0 bottom-0 p-3 text-sm text-white">
-                  <span className="font-extrabold text-klovers-yellow">{isAr ? world.worldAr : world.worldEn}</span>
+                  <span className="font-extrabold text-klovers-yellow">{isAr ? world.worldAr : de(world.worldEn)}</span>
                   {" · "}
-                  {isAr ? world.sceneAr : world.sceneEn}
+                  {isAr ? world.sceneAr : de(world.sceneEn)}
                 </p>
               </div>
             );
@@ -125,17 +126,17 @@ const TextbookProgressPage = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
             <div>
               <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                <Trophy className="h-6 w-6 text-primary" /> {isAr ? "تقدمي" : isId ? "Progresku" : "My Progress"}
+                <Trophy className="h-6 w-6 text-primary" /> {isAr ? "تقدمي" : isId ? "Progresku" : de("My Progress")}
               </h1>
               <p className="text-sm text-muted-foreground">
-                {completedLessons} / {lessons.length} {isAr ? "مهمة مكتملة" : isId ? "misi selesai" : "missions completed"}
+                {completedLessons} / {lessons.length} {isAr ? "مهمة مكتملة" : isId ? "misi selesai" : de("missions completed")}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
                 {isAr
                   ? "رحلتك على لوحة الطالب تتبع مستواك، وهذه المهام تتبع ما تُنجزه في الكتاب."
                   : isId
                   ? "Perjalananmu di dasbor mengikuti levelmu; misi-misi ini mengikuti apa yang kamu selesaikan di buku."
-                  : "Your journey on the dashboard follows your level; these missions follow what you finish in the book."}
+                  : de("Your journey on the dashboard follows your level; these missions follow what you finish in the book.")}
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -152,23 +153,23 @@ const TextbookProgressPage = () => {
         <Tabs defaultValue="worlds" className="w-full">
           <TabsList className="w-full grid grid-cols-4 mb-6">
             <TabsTrigger value="worlds" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              <Map className="h-4 w-4 hidden sm:block" /> {isAr ? "العوالم" : isId ? "Dunia" : "Worlds"}
+              <Map className="h-4 w-4 hidden sm:block" /> {isAr ? "العوالم" : isId ? "Dunia" : de("Worlds")}
             </TabsTrigger>
             <TabsTrigger value="leagues" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              <Trophy className="h-4 w-4 hidden sm:block" /> {isAr ? "الدوريات" : isId ? "Liga" : "Leagues"}
+              <Trophy className="h-4 w-4 hidden sm:block" /> {isAr ? "الدوريات" : isId ? "Liga" : de("Leagues")}
             </TabsTrigger>
             <TabsTrigger value="badges" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              <Award className="h-4 w-4 hidden sm:block" /> {isAr ? "الشارات" : isId ? "Lencana" : "Badges"}
+              <Award className="h-4 w-4 hidden sm:block" /> {isAr ? "الشارات" : isId ? "Lencana" : de("Badges")}
             </TabsTrigger>
             <TabsTrigger value="leaderboard" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              <Users className="h-4 w-4 hidden sm:block" /> {isAr ? "الترتيب" : isId ? "Papan Peringkat" : "Leaderboard"}
+              <Users className="h-4 w-4 hidden sm:block" /> {isAr ? "الترتيب" : isId ? "Papan Peringkat" : de("Leaderboard")}
             </TabsTrigger>
           </TabsList>
 
           {/* WORLDS OVERVIEW */}
           <TabsContent value="worlds">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <Map className="h-5 w-5 text-primary" /> {isAr ? "خريطة العوالم" : isId ? "Peta Dunia" : "World Map"}
+              <Map className="h-5 w-5 text-primary" /> {isAr ? "خريطة العوالم" : isId ? "Peta Dunia" : de("World Map")}
             </h2>
             <div className="space-y-4">
               {WORLDS.map((world) => {
@@ -199,7 +200,7 @@ const TextbookProgressPage = () => {
                       </div>
                       <div className="text-right">
                         <p className="font-bold text-foreground">{wp.completed}/{wp.total}</p>
-                        {isComplete && <span className="ms-auto mt-1 grid h-5 w-5 place-items-center rounded-full bg-klovers-green text-charcoal"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-label={isAr ? "مكتمل" : isId ? "Selesai" : "Completed"} /></span>}
+                        {isComplete && <span className="ms-auto mt-1 grid h-5 w-5 place-items-center rounded-full bg-klovers-green text-charcoal"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-label={isAr ? "مكتمل" : isId ? "Selesai" : de("Completed")} /></span>}
                       </div>
                     </div>
                     <Progress value={wp.percent} className="h-2 mb-3" />
@@ -232,7 +233,7 @@ const TextbookProgressPage = () => {
           {/* LEAGUES */}
           <TabsContent value="leagues">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <Trophy className="h-5 w-5 text-primary" /> {isAr ? "نظام الدوريات" : isId ? "Sistem Liga" : "League System"}
+              <Trophy className="h-5 w-5 text-primary" /> {isAr ? "نظام الدوريات" : isId ? "Sistem Liga" : de("League System")}
             </h2>
             <LeagueCard leagueKey={league.key} totalXp={progress.totalXp} />
           </TabsContent>
@@ -240,10 +241,10 @@ const TextbookProgressPage = () => {
           {/* BADGES */}
           <TabsContent value="badges">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <Award className="h-5 w-5 text-primary" /> {isAr ? "الإنجازات" : isId ? "Pencapaian" : "Achievements"}
+              <Award className="h-5 w-5 text-primary" /> {isAr ? "الإنجازات" : isId ? "Pencapaian" : de("Achievements")}
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
-              {progress.badges.length} / {14} {isAr ? "شارة مكتسبة" : isId ? "lencana diperoleh" : "badges earned"}
+              {progress.badges.length} / {14} {isAr ? "شارة مكتسبة" : isId ? "lencana diperoleh" : de("badges earned")}
             </p>
             <BadgeGrid earnedBadges={progress.badges} detailed />
           </TabsContent>
@@ -251,11 +252,11 @@ const TextbookProgressPage = () => {
           {/* LEADERBOARD */}
           <TabsContent value="leaderboard">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-              <Users className="h-5 w-5 text-primary" /> {isAr ? "لوحة الترتيب" : isId ? "Papan Peringkat" : "Leaderboard"}
+              <Users className="h-5 w-5 text-primary" /> {isAr ? "لوحة الترتيب" : isId ? "Papan Peringkat" : de("Leaderboard")}
             </h2>
             {leaderboard.length === 0 ? (
               <p className="text-muted-foreground text-center py-8">
-                {isAr ? "لا يوجد متعلّمون في الترتيب بعد، والمركز الأول متاح." : isId ? "Belum ada pelajar di papan peringkat. Jadilah yang pertama!" : "No learners on the leaderboard yet. Be the first!"}
+                {isAr ? "لا يوجد متعلّمون في الترتيب بعد، والمركز الأول متاح." : isId ? "Belum ada pelajar di papan peringkat. Jadilah yang pertama!" : de("No learners on the leaderboard yet. Be the first!")}
               </p>
             ) : (
               <div className="space-y-2">
@@ -284,7 +285,7 @@ const TextbookProgressPage = () => {
                       </span>
                       <div className="flex-1">
                         <p className="font-medium text-foreground text-sm">
-                          {entry.name || (isAr ? "متعلم مجهول" : isId ? "Pelajar Anonim" : "Anonymous Learner")} {isMe && <span className="text-xs text-primary">({isAr ? "أنت" : isId ? "kamu" : "you"})</span>}
+                          {entry.name || (isAr ? "متعلم مجهول" : isId ? "Pelajar Anonim" : de("Anonymous Learner"))} {isMe && <span className="text-xs text-primary">({isAr ? "أنت" : isId ? "kamu" : "you"})</span>}
                         </p>
                         <p className="text-xs text-muted-foreground">{entryLeague.name}</p>
                       </div>

@@ -1,4 +1,4 @@
-import { de } from "@/i18n/deRuntime";
+import { de, deT } from "@/i18n/deRuntime";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Lock, GraduationCap, CheckCircle2, Clock } from "lucide-react";
@@ -110,7 +110,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
   const hasLevel = monthsBetween(levelKey, "l1") !== null;
   const timeline = studyTimeline(levelKey);
   const guides = usePublishedScholarshipArticle();
-  const guideSlug = isAr ? guides.ar : language === "de" ? "studium-in-suedkorea-fuer-deutsche" : guides.en;
+  const guideSlug = isAr ? guides.ar : language === "de" ? "studium-in-suedkorea-fuer-deutsche" : de(guides.en);
   if (!hasLevel) {
     return (
       <section className="rounded-xl border border-border bg-card p-4 space-y-3 text-start">
@@ -158,7 +158,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
             {levelLabel
               ? t(
                   `محسوبة على مستواك: ${levelLabel}. ثانية واحدة لمعرفة مرحلتك، ثم نعرض المنح التي تناسبك.`,
-                  `Worked out from your level: ${levelLabel}. One tap for your stage, then we show which ones fit.`,
+                  deT`Worked out from your level: ${levelLabel}. One tap for your stage, then we show which ones fit.`,
                   `Dihitung dari levelmu: ${levelLabel}. Satu ketukan untuk tahapanmu, lalu kami tunjukkan mana yang cocok.`,
                 )
               : t(
@@ -185,7 +185,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
           {timeline.nextKey &&
             t(
               `من ${getLevelShortLabel(timeline.currentKey, "ar")} إلى ${getLevelShortLabel(timeline.nextKey, "ar")} في نحو ${timeline.monthsToNext} شهور، المستوى ٢٤ حصة، وحصة واحدة في الأسبوع.`,
-              `from ${de(getLevelShortLabel(timeline.currentKey, "en"))} to ${de(getLevelShortLabel(timeline.nextKey, "en"))} in about ${timeline.monthsToNext} months: a level is 24 classes, one class a week.`,
+              deT`from ${de(getLevelShortLabel(timeline.currentKey, "en"))} to ${de(getLevelShortLabel(timeline.nextKey, "en"))} in about ${timeline.monthsToNext} months: a level is 24 classes, one class a week.`,
               `dari ${getLevelShortLabel(timeline.currentKey, "en")} ke ${getLevelShortLabel(timeline.nextKey, "en")} dalam sekitar ${timeline.monthsToNext} bulan: satu level adalah 24 kelas, satu kelas per minggu.`,
             )}
           {!timeline.nextKey &&
@@ -228,7 +228,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
             <p className="text-sm font-semibold">
               {t(
                 `${reachable} من ${KOREA_SCHOLARSHIPS.length} منح مفتوحة لمستواك ومرحلتك.`,
-                `${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes are open to your level and stage.`,
+                deT`${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes are open to your level and stage.`,
                 `${reachable} dari ${KOREA_SCHOLARSHIPS.length} program terbuka untuk level dan tahapanmu.`,
               )}
             </p>
@@ -238,7 +238,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                 <Lock className="h-4 w-4" aria-hidden="true" />
                 {t(
                   `${reachable} من ${KOREA_SCHOLARSHIPS.length} منح تناسب مستواك`,
-                  `${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes fit your level`,
+                  deT`${reachable} of ${KOREA_SCHOLARSHIPS.length} programmes fit your level`,
                   `${reachable} dari ${KOREA_SCHOLARSHIPS.length} program cocok dengan levelmu`,
                 )}
               </p>
@@ -292,7 +292,7 @@ const ScholarshipMatches = ({ levelKey, signedIn, levelLabel }: Props) => {
                               ? t("اللغة ليست العقبة: ", "The language is not the obstacle: ", "Bahasa bukan kendalanya: ")
                               : t(
                                   `يحتاج نحو ${row.monthsToLanguage} شهرًا من الدراسة للوصول إلى المستوى المطلوب. `,
-                                  `About ${row.monthsToLanguage} months of study to reach the level asked for. `,
+                                  deT`About ${row.monthsToLanguage} months of study to reach the level asked for. `,
                                   `Sekitar ${row.monthsToLanguage} bulan belajar untuk mencapai level yang disyaratkan. `,
                                 )}
                           {row.languageReason[isAr ? "ar" : "en"]}

@@ -1,5 +1,6 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
 import { Link, useNavigate } from "react-router-dom";
-import { Globe, LogOut, CalendarDays } from "lucide-react";
+import { LogOut, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -43,7 +44,7 @@ export const VocaLogoMark = ({ className = "", inverted = false }: { className?:
 type TrFn = (en: string, ar: string) => string;
 
 /** Header for a signed-in Voca (English) student: their lessons, language, log out. */
-export const VocaStudentHeader = ({ tr, toggleLanguage }: { tr: TrFn; toggleLanguage: () => void }) => {
+export const VocaStudentHeader = ({ tr }: { tr: TrFn }) => {
   const navigate = useNavigate();
   const logout = async () => {
     await supabase.auth.signOut();
@@ -70,10 +71,7 @@ export const VocaStudentHeader = ({ tr, toggleLanguage }: { tr: TrFn; toggleLang
               <span className="hidden sm:inline">{tr("My lessons", "حصصي")}</span>
             </Link>
           </Button>
-          <Button variant="ghost" size="sm" onClick={toggleLanguage} className="gap-1.5 text-xs text-white hover:bg-white/10 hover:text-white">
-            <Globe className="h-3.5 w-3.5" />
-            {tr("العربية", "English")}
-          </Button>
+          <SiteLanguageMenu className="text-white hover:bg-white/10" />
           <Button
             size="sm"
             onClick={logout}

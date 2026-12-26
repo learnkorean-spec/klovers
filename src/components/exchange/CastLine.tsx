@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 /**
  * The KLOVERS cast as PolyglotMatch's storytellers (Re, 18 Nov 2026: "keep
  * all colors, just the characters are using the app as they are the
@@ -53,7 +54,7 @@ export function CastLine({
       />
       <div className="relative min-w-0 flex-1 rounded-2xl rounded-ss-sm border border-white/10 bg-white/[0.05] px-3.5 py-2.5 backdrop-blur-sm">
         <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFE600]">
-          {isAr ? c.ar : c.en}
+          {isAr ? c.ar : de(c.en)}
         </p>
         <div className={`${compact ? "text-xs" : "text-sm"} mt-0.5 leading-relaxed text-white/85`}>{children}</div>
       </div>

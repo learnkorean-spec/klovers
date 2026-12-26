@@ -307,7 +307,7 @@ const JourneyMap = (p: JourneyMapProps) => {
               {done && (
                 <p className="mt-5 rounded-2xl bg-neutral-100 p-4 text-sm leading-relaxed">
                   {tr(
-                    `Every stamp collected: you have seen all ${total} stops with Adam, Lina and Cluby. The real trip starts with your first class.`,
+                    deT`Every stamp collected: you have seen all ${total} stops with Adam, Lina and Cluby. The real trip starts with your first class.`,
                     `جمعت كل الأختام: شاهدت المحطات الـ${total} كلها مع آدم ولينا وكلوبي. الرحلة الحقيقية تبدأ بأول حصة.`,
                   )}
                 </p>

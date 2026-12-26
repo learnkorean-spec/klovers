@@ -20,6 +20,7 @@
  * The tradeoff is a visible hop to a *.supabase.co page. Acceptable: this is a
  * terminal action, not a place anyone browses from.
  */
+import { de } from "@/i18n/deRuntime";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
@@ -55,12 +56,12 @@ const UnsubscribePage = () => {
       >
         <div className="max-w-md rounded-2xl border bg-card p-8 text-center shadow-sm">
           <h1 className="text-lg font-bold text-foreground">
-            {isAr ? "الرابط غير مكتمل" : "Incomplete link"}
+            {isAr ? "الرابط غير مكتمل" : de("Incomplete link")}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {isAr
               ? "لإلغاء الاشتراك، يُفتح الرابط الموجود في أسفل الرسالة الواردة مباشرة، دون نسخه يدويًا."
-              : "To unsubscribe, open the link at the bottom of the email you received directly rather than retyping it."}
+              : de("To unsubscribe, open the link at the bottom of the email you received directly rather than retyping it.")}
           </p>
           {/*
             WHATSAPP_BASE, not a literal. This page carried 201288319463 while
@@ -74,7 +75,7 @@ const UnsubscribePage = () => {
             href={WHATSAPP_BASE}
             className="mt-5 inline-block rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted"
           >
-            {isAr ? "التواصل عبر واتساب" : "Contact us on WhatsApp"}
+            {isAr ? "التواصل عبر واتساب" : de("Contact us on WhatsApp")}
           </a>
         </div>
       </div>
@@ -92,7 +93,7 @@ const UnsubscribePage = () => {
           className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent"
           aria-hidden="true"
         />
-        <span>{isAr ? "جارٍ إلغاء الاشتراك…" : "Unsubscribing…"}</span>
+        <span>{isAr ? "جارٍ إلغاء الاشتراك…" : de("Unsubscribing…")}</span>
       </div>
     </div>
   );

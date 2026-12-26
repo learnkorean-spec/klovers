@@ -1,3 +1,5 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
+import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BudaTrackCard from "@/components/BudaTrackCard";
@@ -14,9 +16,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
  * free account and lands back on the recording she scanned.
  */
 export default function BudaListenPage() {
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string) => (isAr ? ar : en);
+  const tr = (en: string, ar: string) => (isAr ? ar : de(en));
   const { id } = useParams();
   const current = BUDA_TRACKS.find((t) => t.id === id);
   const { saved, save, remove, error, ready } = useSavedAudio();
@@ -39,7 +41,7 @@ export default function BudaListenPage() {
           <b className="flex-1">Buda · {tr("My dashboard", "لوحتي")}</b>
           {current && <Link to="/hu/listen" className="text-sm underline">{tr("All recordings", "كل التسجيلات")}</Link>}
           <Link to={isAr ? "/ar/learn-hungarian" : "/learn-hungarian"} className="text-sm underline">{tr("Buda site", "موقع Buda")}</Link>
-          <button type="button" onClick={toggleLanguage} className="min-h-11 text-sm underline">{tr("العربية", "English")}</button>
+          <SiteLanguageMenu className="hover:bg-white/10" />
         </div>
       </header>
       <main className="mx-auto max-w-xl space-y-3 px-4 py-4">
@@ -50,7 +52,7 @@ export default function BudaListenPage() {
             <div className="mt-2 flex flex-wrap gap-2">
               {LEARNING_LANGUAGES.map((l) => (
                 <button key={l.value} type="button" onClick={() => void buda.chooseLanguage(l.value)}
-                  className="rounded-full border-2 border-[#0C1D2E] px-4 py-1.5 text-sm font-bold">{isAr ? l.ar : l.en}</button>
+                  className="rounded-full border-2 border-[#0C1D2E] px-4 py-1.5 text-sm font-bold">{isAr ? l.ar : de(l.en)}</button>
               ))}
             </div>
           </section>
@@ -70,7 +72,7 @@ export default function BudaListenPage() {
             {[false, true].map((v) => (
               <button key={String(v)} type="button" onClick={() => setOnlySaved(v)} aria-pressed={onlySaved === v}
                 className={`rounded-full border-2 border-[#0C1D2E] px-4 py-1.5 text-sm font-bold ${onlySaved === v ? "bg-[#0C1D2E] text-[#FFFF00]" : "bg-white"}`}>
-                {v ? tr(`Saved (${saved.length})`, `المحفوظة (${saved.length})`) : tr("All", "الكل")}
+                {v ? tr(deT`Saved (${saved.length})`, `المحفوظة (${saved.length})`) : tr("All", "الكل")}
               </button>
             ))}
           </div>

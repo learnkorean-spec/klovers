@@ -1,3 +1,4 @@
+import { deT } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback } from "react";
 import KloverIcon from "@/components/KloverIcon";
 import { useParams, useNavigate } from "react-router-dom";
@@ -81,7 +82,7 @@ const OrderSummary = ({ enrollment }: { enrollment: EnrollmentData }) => {
               <span className="text-muted-foreground">
                 {language === "ar"
                   ? `الباقة (يوم في الأسبوع): ${enrollment.quote.base_classes} حصص`
-                  : `Package (one day a week): ${enrollment.quote.base_classes} classes`}
+                  : deT`Package (one day a week): ${enrollment.quote.base_classes} classes`}
               </span>
               <span className="whitespace-nowrap">{enrollment.quote.base_amount.toLocaleString()} EGP</span>
             </div>
@@ -89,7 +90,7 @@ const OrderSummary = ({ enrollment }: { enrollment: EnrollmentData }) => {
               <span className="text-muted-foreground">
                 {language === "ar"
                   ? `أيام إضافية: ${enrollment.quote.extra_days}، أي ${enrollment.quote.extra_classes} حصة × ${+enrollment.quote.per_class.toFixed(2)}`
-                  : `Extra days: ${enrollment.quote.extra_days}, so ${enrollment.quote.extra_classes} classes × ${+enrollment.quote.per_class.toFixed(2)}`}
+                  : deT`Extra days: ${enrollment.quote.extra_days}, so ${enrollment.quote.extra_classes} classes × ${+enrollment.quote.per_class.toFixed(2)}`}
               </span>
               <span className="whitespace-nowrap">{enrollment.quote.extra_amount.toLocaleString()} EGP</span>
             </div>

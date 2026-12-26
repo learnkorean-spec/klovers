@@ -237,7 +237,7 @@ const PricingSection = () => {
     const tierName = t("pricing", `tiers.${tierKey}.name`);
     const msg = isAr
       ? `مرحبًا، أودّ الاستفسار عن باقة ${ct === "group" ? "المجموعة" : "الحصص الخاصة"} (${tierName}). هل يمكن الدفع بالتقسيط أو بطريقة مرنة؟`
-      : `Hi! I'm interested in the ${ct === "group" ? "Group" : "Private"} plan (${tierName}). Can we arrange flexible/installment payment?`;
+      : deT`Hi! I'm interested in the ${ct === "group" ? "Group" : "Private"} plan (${tierName}). Can we arrange flexible/installment payment?`;
     logLeadEvent({ source_type: "pricing", cta_label: "flex_payment_whatsapp", metadata: { tier: tierKey, classType: ct } });
     trackAndOpenWhatsApp(`${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`, { cta_label: "pricing_flex_payment" });
   };

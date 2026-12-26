@@ -1,3 +1,4 @@
+import { deT, de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Zap, Star, Trophy, Flame, Check } from "lucide-react";
@@ -13,7 +14,7 @@ import { toArabicDigits } from "@/lib/trustFigures";
 const useIsAr = () => useLanguage().language === "ar";
 const useIsId = () => useLanguage().language === "id";
 const xpLabel = (xp: number, isAr: boolean, isId?: boolean) =>
-  isAr ? `+${toArabicDigits(xp)} نقطة خبرة` : isId ? `+${xp} XP` : `+${xp} XP`;
+  isAr ? `+${toArabicDigits(xp)} نقطة خبرة` : isId ? `+${xp} XP` : deT`+${xp} XP`;
 // The approved 3D Cluby (the old flat mascot art is retired).
 // Canon: Cluby only appears once his egg has hatched (the student dashboard
 // records that in lib/clubyAwake.ts); until then a neutral star icon shows.
@@ -91,7 +92,7 @@ export function StreakCelebration({
               ? "استمرار رائع! عادة التعلّم تكبر يومًا بعد يوم."
               : isId
               ? "Terus semangat! Kebiasaan belajarmu makin kuat setiap hari."
-              : "Keep it up! You're building an amazing habit!"}
+              : de("Keep it up! You're building an amazing habit!")}
           </p>
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-card border-b border-r border-border rotate-45" />
         </div>
@@ -125,7 +126,7 @@ export function StreakCelebration({
             {isAr ? toArabicDigits(currentStreak) : currentStreak}
           </p>
           <p className="text-2xl font-bold text-primary text-outlined-lg mt-1">
-            {isAr ? "أيام متتالية" : isId ? "hari beruntun" : "day streak"}
+            {isAr ? "أيام متتالية" : isId ? "hari beruntun" : de("day streak")}
           </p>
         </div>
 
@@ -161,7 +162,7 @@ export function StreakCelebration({
           onClick={onContinue}
           className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {isAr ? "متابعة" : isId ? "LANJUTKAN" : "CONTINUE"}
+          {isAr ? "متابعة" : isId ? "LANJUTKAN" : de("CONTINUE")}
         </button>
       </div>
     </div>
@@ -226,7 +227,7 @@ export function LeaguePromotionModal({
         </div>
 
         <h2 className="text-3xl font-black text-foreground mb-2">
-          {isAr ? "ترقية إلى دوري جديد!" : isId ? "Naik Liga!" : "League Promoted!"}
+          {isAr ? "ترقية إلى دوري جديد!" : isId ? "Naik Liga!" : de("League Promoted!")}
         </h2>
         <p className="text-muted-foreground mb-2">
           {from && (
@@ -241,7 +242,7 @@ export function LeaguePromotionModal({
             ? "الاستمرار في التعلّم يفتح الدوري التالي. "
             : isId
             ? "Terus belajar untuk membuka liga berikutnya! "
-            : "Keep studying to reach the next league! "}
+            : de("Keep studying to reach the next league! ")}
           <span lang="ko">화이팅!</span>
         </p>
 
@@ -249,7 +250,7 @@ export function LeaguePromotionModal({
           onClick={onClose}
           className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {isAr ? "متابعة" : isId ? "LANJUTKAN" : "CONTINUE"}
+          {isAr ? "متابعة" : isId ? "LANJUTKAN" : de("CONTINUE")}
         </button>
       </div>
     </div>
@@ -265,7 +266,7 @@ export function BadgeUnlockToast({ badgeName }: { badgeName: string; badgeEmoji?
       <BrandIcon name="achievement-star" className="h-10 w-10 object-contain" />
       <div>
         <p className="font-bold text-foreground">
-          {isAr ? "شارة جديدة!" : isId ? "Lencana Baru!" : "Badge Unlocked!"}
+          {isAr ? "شارة جديدة!" : isId ? "Lencana Baru!" : de("Badge Unlocked!")}
         </p>
         <p className="text-sm text-muted-foreground">{badgeName}</p>
       </div>
@@ -303,7 +304,7 @@ export function MissionCompleteOverlay({ lessonTitle, xpEarned, onContinue }: {
         </div>
 
         <h2 className="text-3xl font-black text-foreground mb-2">
-          {isAr ? "اكتملت المهمة!" : isId ? "Misi Selesai!" : "Mission Complete!"}
+          {isAr ? "اكتملت المهمة!" : isId ? "Misi Selesai!" : de("Mission Complete!")}
         </h2>
         <p className="text-muted-foreground mb-4">{lessonTitle}</p>
         <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary font-bold text-lg mb-6">
@@ -313,7 +314,7 @@ export function MissionCompleteOverlay({ lessonTitle, xpEarned, onContinue }: {
           onClick={onContinue}
           className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {isAr ? "متابعة ←" : isId ? "Lanjut →" : "Continue →"}
+          {isAr ? "متابعة ←" : isId ? "Lanjut →" : de("Continue →")}
         </button>
       </div>
     </div>
@@ -358,27 +359,27 @@ export function PerfectScoreOverlay({ score, total, onContinue }: {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-3xl font-black text-foreground mb-2">
-          {isAr ? "نتيجة كاملة!" : isId ? "Nilai Sempurna!" : "Perfect Score!"}
+          {isAr ? "نتيجة كاملة!" : isId ? "Nilai Sempurna!" : de("Perfect Score!")}
         </h2>
         <p className="text-muted-foreground mb-2">
           {isAr
             ? `${toArabicDigits(score)}/${toArabicDigits(total)}: دون أي خطأ! `
             : isId
             ? `${score}/${total}: Sempurna tanpa kesalahan! `
-            : `${score}/${total}: Flawless! `}
+            : deT`${score}/${total}: Flawless! `}
           <span lang="ko">화이팅!</span>
         </p>
         <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-klovers-yellow text-charcoal font-bold text-lg mb-6 border border-charcoal">
-          {isAr ? "كل الإجابات صحيحة!" : isId ? "Semua jawaban benar!" : "You got them all!"}
+          {isAr ? "كل الإجابات صحيحة!" : isId ? "Semua jawaban benar!" : de("You got them all!")}
         </div>
         <button
           onClick={onContinue}
           className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {isAr ? "متابعة" : isId ? "LANJUTKAN" : "CONTINUE"}
+          {isAr ? "متابعة" : isId ? "LANJUTKAN" : de("CONTINUE")}
         </button>
         <p className="text-xs text-muted-foreground mt-3">
-          {isAr ? "أو الضغط في أي مكان" : isId ? "atau ketuk di mana saja" : "or tap anywhere"}
+          {isAr ? "أو الضغط في أي مكان" : isId ? "atau ketuk di mana saja" : de("or tap anywhere")}
         </p>
       </div>
     </div>

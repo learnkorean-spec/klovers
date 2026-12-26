@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,7 +30,7 @@ function formatDate(d: string, language: "en" | "ar", t: (k: string) => string) 
   const days = daysUntil(d);
   if (days === 0) return t("dashboardPage.todayPlain");
   if (days === 1) return t("dashboardPage.tomorrowPlain");
-  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-US";
+  const locale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-US";
   return date.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric" });
 }
 

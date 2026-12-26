@@ -1,6 +1,7 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
+import { de } from "@/i18n/deRuntime";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Globe } from "lucide-react";
 import Footer from "@/components/Footer";
 import OtherCourses from "@/components/OtherCourses";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -9,12 +10,12 @@ import { COURSE_BRAND, type SisterCourse } from "@/lib/courseBrand";
 
 /** Site language for these pages: Arabic, or English for everyone else. */
 export function useCourseLang() {
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const isAr = language === "ar";
   return {
-    isAr, toggleLanguage,
+    isAr,
     lang: (isAr ? "ar" : "en") as "ar" | "en",
-    tr: (en: string, ar: string) => (isAr ? ar : en),
+    tr: (en: string, ar: string) => (isAr ? ar : de(en)),
     at: (path: string) => courseHref(path, language),
   };
 }
@@ -26,7 +27,7 @@ export function useCourseLang() {
 export default function CourseShell({ course, active, children }: {
   course: SisterCourse; active: "levels" | "test" | "practice"; children: ReactNode;
 }) {
-  const { isAr, tr, at, toggleLanguage } = useCourseLang();
+  const { isAr, tr, at } = useCourseLang();
   const brand = COURSE_BRAND[course];
   const site = COURSE_LANGUAGES.find((l) => l.key === course)!;
   const links = [
@@ -39,9 +40,7 @@ export default function CourseShell({ course, active, children }: {
       <header className="border-b-4 text-white" style={{ backgroundColor: brand.ink, borderColor: brand.accent }}>
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
           <Link to={at(site.page)} className="inline-flex min-h-11 items-center text-xl font-extrabold">{brand.name}</Link>
-          <button type="button" onClick={toggleLanguage} className="flex min-h-11 items-center gap-1.5 text-sm">
-            <Globe className="h-4 w-4" aria-hidden="true" />{isAr ? "English" : "العربية"}
-          </button>
+          <SiteLanguageMenu className="hover:bg-white/10" />
           <nav className="flex w-full gap-4 text-sm" aria-label={brand.name}>
             {links.map(([key, to, label]) => (
               <Link key={key} to={at(to)} aria-current={key === active ? "page" : undefined}

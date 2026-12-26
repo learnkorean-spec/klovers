@@ -134,7 +134,7 @@ export default function MyJourney({
                     >
                       <Ko className={cn("text-xs", d.found ? "text-charcoal/70" : "text-ivory/45")}>{d.ko}</Ko>
                       {de(d.label[isAr ? "ar" : "en"])}
-                      {d.found && <span className="sr-only">{isAr ? " (مكتشفة)" : isId ? " (ditemukan)" : " (discovered)"}</span>}
+                      {d.found && <span className="sr-only">{isAr ? " (مكتشفة)" : isId ? " (ditemukan)" : de(" (discovered)")}</span>}
                     </li>
                   ))}
                 </ul>

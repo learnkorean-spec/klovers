@@ -236,7 +236,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const onPop = () => {
       const path = window.location.pathname;
       if (onArabicHome()) setLanguage("ar");
-      else if (arabicTwinOf(path)) setLanguage("en");
+      // Only an Arabic reader changes here: German, Chinese and Bahasa have no URL of their own.
+      else if (arabicTwinOf(path)) setLanguage((prev) => (prev === "ar" ? "en" : prev));
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);

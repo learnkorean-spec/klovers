@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -185,7 +186,7 @@ const ReturningStudentOffer = () => {
             <div className="relative min-h-[15rem] overflow-hidden bg-klovers-yellow sm:min-h-[19rem]">
               <img
                 src="/assets/cluby/cafe.webp"
-                alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : isId ? "Dua teman belajar bahasa Korea bersama Cluby di kafe" : "Two friends and Cluby studying Korean together at a café"}
+                alt={isAr ? "صديقان يدرسان الكورية مع كلوبي في مقهى" : isId ? "Dua teman belajar bahasa Korea bersama Cluby di kafe" : de("Two friends and Cluby studying Korean together at a café")}
                 width={1200}
                 height={800}
                 loading="lazy"

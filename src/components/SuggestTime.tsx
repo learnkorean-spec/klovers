@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ interface Props {
 const SuggestTime = ({ source, className, description, plan }: Props) => {
   const { language } = useLanguage();
   const isAr = language === "ar";
-  const tr = (en: string, ar: string, id: string) => (isAr ? ar : language === "id" ? id : en);
+  const tr = (en: string, ar: string, id: string) => (isAr ? ar : language === "id" ? id : de(en));
   const locale = isAr ? "ar" : language === "id" ? "id" : "en";
 
   const [open, setOpen] = useState(false);

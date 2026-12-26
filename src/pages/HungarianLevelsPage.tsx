@@ -1,5 +1,6 @@
+import SiteLanguageMenu from "@/components/SiteLanguageMenu";
+import { de, deDeep } from "@/i18n/deRuntime";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { Globe } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
@@ -11,12 +12,15 @@ import { HU_LEVELS, HU_LEVELS_META, HU_LEVELS_PATH, HU_LEVEL_LABELS, huLevelMeta
 /** /learn-hungarian/levels and /learn-hungarian/levels/:level, with /ar twins. */
 export default function HungarianLevelsPage() {
   const { level: param } = useParams();
-  const { language, toggleLanguage } = useLanguage();
+  const { language } = useLanguage();
   const lang = language === "ar" ? "ar" : "en";
-  const level = HU_LEVELS.find((l) => l.id === param?.toLowerCase());
+  const levels = (lang === "ar" ? HU_LEVELS : deDeep(HU_LEVELS)) as typeof HU_LEVELS;
+  const index = deDeep(HU_LEVELS_META[lang]) as (typeof HU_LEVELS_META)["en"];
+  const level = levels.find((l) => l.id === param?.toLowerCase());
   const path = level ? `${HU_LEVELS_PATH}/${level.id}` : HU_LEVELS_PATH;
-  const meta = level ? huLevelMeta(level, lang) : HU_LEVELS_META[lang];
-  const L = HU_LEVEL_LABELS[lang];
+  const rawLevel = level && HU_LEVELS.find((l) => l.id === level.id)!;
+  const meta = rawLevel ? deDeep(huLevelMeta(rawLevel, lang)) : index;
+  const L = deDeep(HU_LEVEL_LABELS[lang]) as (typeof HU_LEVEL_LABELS)["en"];
   const at = (p: string) => (lang === "ar" ? `/ar${p}` : p);
 
   useSEO({
@@ -40,15 +44,13 @@ export default function HungarianLevelsPage() {
       <header className="border-b-4 border-[#FFFF00] bg-[#0C1D2E] text-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <Link to={at("/learn-hungarian")} className="text-xl font-extrabold">Buda</Link>
-          <button type="button" onClick={toggleLanguage} className="flex items-center gap-1.5 text-sm">
-            <Globe className="h-4 w-4" />{lang === "ar" ? "English" : "العربية"}
-          </button>
+          <SiteLanguageMenu className="hover:bg-white/10" />
         </div>
       </header>
       <main id="main-content" className="mx-auto max-w-3xl space-y-4 px-4 py-6">
         <nav className="flex flex-wrap gap-2" aria-label={L.all}>
           <Link to={at(HU_LEVELS_PATH)} className={`rounded-full border-2 border-[#0C1D2E] px-3 py-1 text-sm font-bold ${level ? "" : "bg-[#0C1D2E] text-[#FFFF00]"}`}>{L.all}</Link>
-          {HU_LEVELS.map((l) => (
+          {levels.map((l) => (
             <Link key={l.id} to={at(`${HU_LEVELS_PATH}/${l.id}`)} aria-current={l === level ? "page" : undefined}
               className={`rounded-full border-2 border-[#0C1D2E] px-3 py-1 text-sm font-bold ${l === level ? "bg-[#0C1D2E] text-[#FFFF00]" : ""}`}>{l.id.toUpperCase()}</Link>
           ))}
@@ -56,9 +58,9 @@ export default function HungarianLevelsPage() {
 
         {!level ? (
           <>
-            <h1 className="text-3xl font-extrabold">{HU_LEVELS_META[lang].h1}</h1>
-            <p className="leading-relaxed">{HU_LEVELS_META[lang].intro}</p>
-            {HU_LEVELS.map((l) => (
+            <h1 className="text-3xl font-extrabold">{index.h1}</h1>
+            <p className="leading-relaxed">{index.intro}</p>
+            {levels.map((l) => (
               <Link key={l.id} to={at(`${HU_LEVELS_PATH}/${l.id}`)} className="flex gap-4 rounded-2xl border bg-white p-4 hover:border-[#0C1D2E]">
                 <b className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0C1D2E] text-[#FFFF00]">{l.id.toUpperCase()}</b>
                 <span>
@@ -82,11 +84,11 @@ export default function HungarianLevelsPage() {
               <p className="mt-1">{level.example[lang]}</p>
             </section>
             <p className="text-sm leading-relaxed">{level.ecl ? L.ecl : L.noEcl}</p>
-            <FaqList items={levelFaq("hungarian", level, lang)} lang={lang} />
+            <FaqList items={deDeep(levelFaq("hungarian", rawLevel!, lang))} lang={lang} />
           </>
         )}
-        <p className="text-xs leading-relaxed">{HU_LEVELS_META[lang].note}</p>
-        <CourseTools course="hungarian" tr={(en, ar) => (lang === "ar" ? ar : en)} color="#0C1D2E" />
+        <p className="text-xs leading-relaxed">{index.note}</p>
+        <CourseTools course="hungarian" tr={(en, ar) => (lang === "ar" ? ar : de(en))} color="#0C1D2E" />
         <Link to={`${at("/learn-hungarian")}#trial`} className="block rounded-full bg-[#0C1D2E] px-4 py-3 text-center font-bold text-[#FFFF00]">{L.trial}</Link>
       </main>
       <Footer />
