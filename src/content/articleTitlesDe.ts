@@ -41,5 +41,26 @@ export const DE_TEASER: Record<string, { heading: string; count: number; list: {
         "description": "Der Vergleich mit Hochdeutsch und Schweizerdeutsch hilft, trifft es aber nicht ganz. Unterschiede, Beispiele und eine Empfehlung nach Ziel."
       }
     ]
+  },
+  "/learn-hungarian": {
+    "heading": "Ungarisch lernen: Artikel auf Deutsch",
+    "count": 20,
+    "list": [
+      {
+        "slug": "hungarian-from-zero-first-month",
+        "title": "Ungarisch von null: Was im ersten Monat wirklich möglich ist",
+        "description": "Vier Wochen mit 25 Minuten am Tag: Aussprache, Zahlen, Einkaufen und die ersten Endungen. Für Umzug, Studium, Familie oder den Balaton."
+      },
+      {
+        "slug": "why-hungarian-is-called-hard",
+        "title": "Ist Ungarisch wirklich so schwer? Eine faire Rechnung",
+        "description": "18 Fälle, keine Verwandten, zwei Konjugationen: Was davon stimmt, was übertrieben ist und wo Deutschsprachige sogar im Vorteil sind."
+      },
+      {
+        "slug": "hungarian-alphabet-pronunciation",
+        "title": "Ungarische Aussprache: s ist sch, sz ist s, und der Rest ist logisch",
+        "description": "44 Buchstaben mit festen Lauten: welche dir Deutsch schenkt, welche du üben musst und warum die Stadt eigentlich Budapescht heißt."
+      }
+    ]
   }
 };

@@ -762,7 +762,28 @@ export const MAKTUB_DE_SLUGS = [
   "arabic-to-be-and-to-have",
   "directions-and-taxis-in-cairo",
 ];
-export const BUDA_DE_SLUGS = [];
+export const BUDA_DE_SLUGS = [
+  "hungarian-from-zero-first-month",
+  "why-hungarian-is-called-hard",
+  "hungarian-alphabet-pronunciation",
+  "first-phrases-greetings-te-on",
+  "hungarian-vowel-harmony",
+  "hungarian-cases-made-simple",
+  "hungarian-accusative-t-ending",
+  "definite-indefinite-conjugation",
+  "hungarian-numbers-time-appointments",
+  "how-long-to-learn-hungarian",
+  "hungarian-restaurant-food-words",
+  "daily-life-hungary-how-much-hungarian",
+  "hungarian-word-order-focus",
+  "hungarian-verb-prefixes",
+  "hungarian-possessive-endings",
+  "hungarian-past-tense",
+  "hungarian-van-and-nincs",
+  "common-mistakes-german-speakers-hungarian",
+  "small-talk-with-hungarians",
+  "renting-a-flat-in-hungary",
+];
 const localPaths = (lang, site, slugs) => (slugs.length ? [`/${lang}/${site}/articles`, ...slugs.map((s) => `/${lang}/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
   ...localPaths("zh", "learn-english", VOCA_ZH_SLUGS),
