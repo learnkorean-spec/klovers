@@ -7,19 +7,20 @@
 import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type PageLanguage } from "../../scripts/lib/language-page-meta.mjs";
 
 /**
- * The Chinese Voca articles (/zh/learn-english/articles) are written for Chinese speakers, so only the
- * list pairs with the English one: leaving Chinese on any of its articles goes to the English list.
+ * The Chinese article libraries (/zh/learn-english/articles and so on) are written for Chinese speakers, so
+ * only the list pairs with the English one: leaving Chinese on any article goes to the English list.
  */
-const VOCA_ARTICLES = "/learn-english/articles";
+const ZH_LISTS = ["/learn-english/articles", "/learn-arabic/articles"];
 
 export const localTwinOf = (path: string, lang: string): string | null =>
-  lang === "zh" && path === VOCA_ARTICLES ? `/zh${VOCA_ARTICLES}` : pageTwinOf(path, lang);
+  lang === "zh" && ZH_LISTS.includes(path) ? `/zh${path}` : pageTwinOf(path, lang);
 
 const split = (path: string): { lang: PageLanguage; en: string } | null => {
   const lang = PAGE_LANGUAGES.find((l) => path === `/${l}` || path.startsWith(`/${l}/`));
   if (!lang) return null;
   const en = path.slice(lang.length + 1) || "/";
-  if (lang === "zh" && (en === VOCA_ARTICLES || en.startsWith(`${VOCA_ARTICLES}/`))) return { lang, en: VOCA_ARTICLES };
+  const list = lang === "zh" && ZH_LISTS.find((l) => en === l || en.startsWith(`${l}/`));
+  if (list) return { lang, en: list };
   return localTwinOf(en, lang) ? { lang, en } : null;
 };
 

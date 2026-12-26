@@ -481,7 +481,34 @@ export const VOCA_ZH_SLUGS = [
   "verb-preposition-combinations",
   "wish-and-if-only-english",
 ];
-export const ZH_ARTICLE_PATHS = ["/zh/learn-english/articles", ...VOCA_ZH_SLUGS.map((s) => `/zh/learn-english/articles/${s}`)];
+/** Chinese maktub articles (27 Dec 2026). Text: src/content/maktubArticlesZh.json. */
+export const MAKTUB_ZH_SLUGS = [
+  "starting-arabic-from-zero",
+  "arabic-pronunciation-chinese-speakers",
+  "best-way-to-learn-arabic-alphabet",
+  "fusha-vs-egyptian-arabic",
+  "why-egyptian-arabic",
+  "how-long-to-learn-arabic",
+  "arabic-greetings-and-etiquette",
+  "arabic-root-system-explained",
+  "arabic-pronouns-and-gender",
+  "arabic-numbers-and-counting",
+  "sun-and-moon-letters",
+  "egyptian-arabic-phrases-for-beginners",
+  "arabic-for-chinese-speakers",
+  "common-beginner-mistakes-learning-arabic",
+  "arabic-at-the-restaurant-egypt",
+  "directions-and-taxis-in-cairo",
+  "inshallah-mashallah-everyday-expressions",
+  "arabic-letters-that-do-not-connect",
+  "arabic-diacritics-harakat",
+  "arabic-question-words",
+];
+const zhPaths = (site, slugs) => (slugs.length ? [`/zh/${site}/articles`, ...slugs.map((s) => `/zh/${site}/articles/${s}`)] : []);
+export const ZH_ARTICLE_PATHS = [
+  ...zhPaths("learn-english", VOCA_ZH_SLUGS),
+  ...zhPaths("learn-arabic", MAKTUB_ZH_SLUGS),
+];
 
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [

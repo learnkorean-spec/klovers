@@ -5,7 +5,7 @@
  * article body; the full library is lazy-loaded on /…/articles.
  */
 import { deT, de } from "@/i18n/deRuntime";
-import { VOCA_ZH_COUNT, VOCA_ZH_TEASER } from "@/content/articleTitlesZh";
+import { ZH_TEASER } from "@/content/articleTitlesZh";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { ARTICLE_TITLES } from "@/content/articleTitles";
@@ -21,11 +21,11 @@ interface Props {
 
 const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
   const { language } = useLanguage();
-  // Voca has its own Chinese articles; the other sites still show the English ones to Chinese readers.
-  const zh = language === "zh" && path === "/learn-english";
+  // Chinese readers get the site's own Chinese articles, or the English ones where there are none yet.
+  const zh = language === "zh" ? ZH_TEASER[path] : undefined;
   const all = ARTICLE_TITLES[path] ?? [];
-  const list = zh ? VOCA_ZH_TEASER.map((a) => ({ ...a, titleEn: a.title, descriptionEn: a.description })) : all;
-  const count = zh ? VOCA_ZH_COUNT : all.length;
+  const list = zh ? zh.list.map((a) => ({ ...a, titleEn: a.title, descriptionEn: a.description })) : all;
+  const count = zh ? zh.count : all.length;
   const prefix = isAr ? "/ar" : zh ? "/zh" : "";
   if (!list.length) return null;
   return (
@@ -33,7 +33,7 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: ink }}>
-            {isAr ? `مقالات لتعلّم ${langAr}` : zh ? "学英语的中文文章" : deT`Articles on learning ${de(langEn)}`}
+            {isAr ? `مقالات لتعلّم ${langAr}` : zh ? zh.heading : deT`Articles on learning ${de(langEn)}`}
           </h2>
           <Link to={`${prefix}${path}/articles`} className="font-semibold underline" style={{ color: ink }}>
             {isAr ? `كل المقالات (${count})` : deT`All ${count} articles`}

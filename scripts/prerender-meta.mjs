@@ -37,6 +37,7 @@ import { markdownToHtml } from "./lib/markdown-to-html.mjs";
 import { MARKER_START, MARKER_END } from "./lib/related-links.mjs";
 import { replaceLiteral } from "./lib/replace-literal.mjs";
 import { LANG_BRANDS, buildLangArticleRoutes, buildZhArticleRoutes } from "./lib/lang-article-pages.mjs";
+import { ZH_LIBRARY } from "./lib/zh-library.mjs";
 import { LANG_ARTICLE_IMAGES } from "./lib/lang-article-images.mjs";
 import {
   ABOUT_BODY_HTML,
@@ -1464,10 +1465,12 @@ async function loadLangArticles(file, exportName, kind = "list") {
       images: LANG_ARTICLE_IMAGES[brand.key] || {},
     });
   }
-  const zhArticles = JSON.parse(readFileSync(join(process.cwd(), "src", "content", "vocaArticlesZh.json"), "utf-8"));
   const langRoutes = [
     ...buildLangArticleRoutes(BASE_URL, brands),
-    ...buildZhArticleRoutes(BASE_URL, brands.find((b) => b.key === "voca"), zhArticles),
+    ...brands.flatMap((b) => {
+      const zh = JSON.parse(readFileSync(join(process.cwd(), "src", "content", ZH_LIBRARY[b.key].file), "utf-8"));
+      return zh.length ? buildZhArticleRoutes(BASE_URL, b, zh) : [];
+    }),
   ];
   for (const r of langRoutes) {
     if (MARKETING_ROUTES.some((m) => m.path === r.path)) {
