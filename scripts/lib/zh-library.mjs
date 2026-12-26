@@ -1,4 +1,6 @@
 /**
+ * German libraries (27 Dec 2026) are at the bottom and work the same way, under /de/<site>/articles.
+ *
  * The three Chinese article libraries (26 Dec 2026): Voca, maktub and Buda under /zh/<site>/articles.
  * They are written for Chinese speakers, so they are not translations of the other editions.
  * One place for the texts of the list pages, read by the page (src/pages/lang-articles/zhBrand.ts),
@@ -14,7 +16,7 @@ export const ZH_LIBRARY = {
     h1: "学英语的中文文章",
     description: (n) => `${n} 篇写给中文母语者的英语学习文章：零基础入门、发音、时态和冠词、中式英语、雅思托福、面试与职场英语。`,
     intro: (n) => `${n} 篇写给中文母语者的实用文章：从哪里开始，真正难在哪里，以及怎样一步步进步。`,
-    batches: [{ from: 0, date: "2026-12-26" }],
+    batches: [{ from: 0, date: "2026-12-26" }, { from: 115, date: "2026-12-27" }],
   },
   maktub: {
     file: "maktubArticlesZh.json",
@@ -37,3 +39,39 @@ export const ZH_LIBRARY = {
     batches: [{ from: 0, date: "2026-12-27" }],
   },
 };
+
+export const DE_LIBRARY = {
+  voca: {
+    file: "vocaArticlesDe.json",
+    path: "/learn-english",
+    crumb: "Voca-Artikel",
+    title: "Englisch lernen: Artikel auf Deutsch | Klovers",
+    h1: "Englisch lernen: Artikel auf Deutsch",
+    description: (n) => `${n} Artikel für Deutschsprachige: falsche Freunde, Zeiten, Aussprache, Englisch im Beruf und Prüfungen, mit Beispielen und Übungen.`,
+    intro: (n) => `${n} praktische Artikel für alle, die Deutsch sprechen und Englisch sicher benutzen wollen. Mit den Fehlern, die Deutschsprachigen besonders oft passieren.`,
+    batches: [{ from: 0, date: "2026-12-27" }],
+  },
+  maktub: {
+    file: "maktubArticlesDe.json",
+    path: "/learn-arabic",
+    crumb: "maktub-Artikel",
+    title: "Arabisch lernen: Artikel auf Deutsch | Klovers",
+    h1: "Arabisch lernen: Artikel auf Deutsch",
+    description: (n) => `${n} Artikel für Deutschsprachige: Alphabet, Aussprache, Hocharabisch oder Ägyptisch, Wortwurzeln, Grammatik und Gespräche im Alltag.`,
+    intro: (n) => `${n} praktische Artikel: womit man anfängt, was wirklich schwer ist und wie man früh ins Sprechen kommt.`,
+    batches: [{ from: 0, date: "2026-12-27" }],
+  },
+  buda: {
+    file: "budaArticlesDe.json",
+    path: "/learn-hungarian",
+    crumb: "Buda-Artikel",
+    title: "Ungarisch lernen: Artikel auf Deutsch | Klovers",
+    h1: "Ungarisch lernen: Artikel auf Deutsch",
+    description: (n) => `${n} Artikel für Deutschsprachige: Aussprache, Vokalharmonie, Endungen, Verben und Ungarisch für Studium, Arbeit und Alltag in Ungarn.`,
+    intro: (n) => `${n} praktische Artikel: warum Ungarisch anders ist, was leichter ist als gedacht und welche Sätze man wirklich braucht.`,
+    batches: [{ from: 0, date: "2026-12-27" }],
+  },
+};
+
+/** Libraries by the language of the URL (/zh/..., /de/...). */
+export const LOCAL_LIBRARIES = { zh: ZH_LIBRARY, de: DE_LIBRARY };

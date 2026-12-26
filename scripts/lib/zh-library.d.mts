@@ -9,3 +9,5 @@ export interface ZhLibrary {
   batches: { from: number; date: string }[];
 }
 export const ZH_LIBRARY: Record<"voca" | "maktub" | "buda", ZhLibrary>;
+export const DE_LIBRARY: typeof ZH_LIBRARY;
+export const LOCAL_LIBRARIES: Record<"zh" | "de", typeof ZH_LIBRARY>;

@@ -50,8 +50,9 @@ export interface Brand {
   articlesEn: Record<string, LangArticleText>;
   /** Quick answers and questions, scripts/lib/lang-article-qa/<key>.mjs. */
   qa: ArticleQARows;
-  /** Set only on the Chinese edition: its pages live under /zh and bring their own texts and pictures. */
-  zh?: {
+  /** Set only on the Chinese and German editions: their pages live under /zh or /de and bring their own texts and pictures. */
+  local?: {
+    lang: "zh" | "de";
     title: string; h1: string; description: string; intro: string;
     pictures: Record<string, { hero?: ArticlePicture; inline?: ArticlePicture; thumb?: string }>;
     answers: Record<string, string>;
@@ -115,7 +116,7 @@ const BASE = "https://kloversegy.com";
 
 /** The article's pictures (10 Dec 2026), same files the prerender uses. */
 const picturesOf = (brand: Brand, slug: string) =>
-  brand.zh ? brand.zh.pictures[slug] : LANG_ARTICLE_IMAGES[brand.key]?.[slug];
+  brand.local ? brand.local.pictures[slug] : LANG_ARTICLE_IMAGES[brand.key]?.[slug];
 
 const Picture = ({ pic, isAr, eager }: { pic: ArticlePicture; isAr: boolean; eager?: boolean }) => (
   <figure className="my-8 overflow-hidden rounded-2xl">
@@ -138,12 +139,12 @@ const COURSE_OF = { voca: "english", buda: "hungarian", maktub: "arabic" } as co
 /** The visitor's language: Arabic text for "ar", English for everything else. */
 const useArticleLang = (brand: Brand) => {
   const { language } = useLanguage();
-  const isAr = language === "ar" && !brand.zh;
+  const isAr = language === "ar" && !brand.local;
   const tr = (en: string, ar: string) => (isAr ? ar : de(en));
-  const text = (a: LangArticle): LangArticleText => (isAr || brand.zh ? a : brand.articlesEn[a.slug] ?? a);
+  const text = (a: LangArticle): LangArticleText => (isAr || brand.local ? a : brand.articlesEn[a.slug] ?? a);
   // Arabic pages live under /ar (10 Dec 2026), so links and canonicals follow the language.
-  const p = (path: string) => (isAr ? `/ar${path}` : brand.zh && path.includes("/articles") ? `/zh${path}` : path);
-  return { isAr, tr, text, p, dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : brand.zh ? "zh-CN" : "en" } as const;
+  const p = (path: string) => (isAr ? `/ar${path}` : brand.local && path.includes("/articles") ? `/${brand.local.lang}${path}` : path);
+  return { isAr, tr, text, p, dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : brand.local ? (brand.local.lang === "zh" ? "zh-CN" : "de") : "en" } as const;
 };
 
 const BrandBar = ({ brand }: { brand: Brand }) => {
@@ -172,10 +173,10 @@ export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
   const { isAr, tr, text, p, dir, lang } = useArticleLang(brand);
   useSisterSiteFunnel(brand.key, "articles_index");
   useSEO({
-    title: brand.zh ? brand.zh.title : isAr
+    title: brand.local ? brand.local.title : isAr
       ? `مقالات لتعلّم ${brand.langAr}${brand.forArabicLearners ? "" : " بشرح بالعربية"} | Klovers`
       : deT`Articles on learning ${de(brand.langEn)} | Klovers`,
-    description: brand.zh ? brand.zh.description : isAr
+    description: brand.local ? brand.local.description : isAr
       ? brand.forArabicLearners
         ? `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: الفصحى والعامية المصرية، البداية من الصفر، النطق، والتعلّم مع مدرّسة.`
         : `${brand.articles.length} مقالًا عمليًا لتعلّم ${brand.langAr}: البداية من الصفر، النطق، القواعد، المفردات اليومية، والتعلّم مع مدرّسة.`
@@ -192,10 +193,10 @@ export const ArticlesIndex = ({ brand }: { brand: Brand }) => {
           <div className="container mx-auto px-4 max-w-5xl">
             <p className="text-sm font-semibold" style={{ color: brand.signal }}>{brand.name}</p>
             <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold">
-              {brand.zh ? brand.zh.h1 : tr(deT`Articles on learning ${de(brand.langEn)}`, `مقالات لتعلّم ${brand.langAr}`)}
+              {brand.local ? brand.local.h1 : tr(deT`Articles on learning ${de(brand.langEn)}`, `مقالات لتعلّم ${brand.langAr}`)}
             </h1>
             <p className="mt-4 max-w-2xl text-white/80 leading-relaxed">
-              {brand.zh ? brand.zh.intro : tr(
+              {brand.local ? brand.local.intro : tr(
                 deT`${brand.articles.length} practical articles: where to start, what is really hard, and how to move forward in realistic steps.`,
                 brand.forArabicLearners
                   ? `${brand.articles.length} مقالًا عمليًا لمن يتعلّم العربية: الفصحى أم العامية، من أين تبدأ، ما الذي يصعب فعلًا، وكيف تتقدّم بخطوات واقعية.`
@@ -257,8 +258,8 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
   const t = a ? text(a) : undefined;
   const pics = a ? picturesOf(brand, a.slug) : undefined;
   const qaLang = isAr ? "ar" : "en";
-  const faq = !a ? null : brand.zh ? brand.zh.faqs[a.slug] : faqFrom(brand.qa, a.slug, qaLang);
-  const answer = !a ? null : brand.zh ? brand.zh.answers[a.slug] : answerFrom(brand.qa, a.slug, qaLang);
+  const faq = !a ? null : brand.local ? brand.local.faqs[a.slug] : faqFrom(brand.qa, a.slug, qaLang);
+  const answer = !a ? null : brand.local ? brand.local.answers[a.slug] : answerFrom(brand.qa, a.slug, qaLang);
   useSEO({
     title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(deT`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
@@ -305,7 +306,7 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
             {pics?.hero && <Picture pic={pics.hero} isAr={isAr} eager />}
             {answer && (
               <section className="mb-10 rounded-2xl border-2 p-5" style={{ borderColor: brand.ink, backgroundColor: brand.paper }}>
-                <h2 className="text-lg font-bold" style={{ color: brand.ink }}>{ANSWER_HEADING[brand.zh ? "zh" : qaLang]}</h2>
+                <h2 className="text-lg font-bold" style={{ color: brand.ink }}>{ANSWER_HEADING[brand.local?.lang ?? qaLang]}</h2>
                 <p className="mt-2 text-lg leading-loose text-[#111]">{answer}</p>
               </section>
             )}
@@ -320,7 +321,7 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
             ))}
             {faq && (
               <section className="mb-10">
-                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[brand.zh ? "zh" : qaLang]}</h2>
+                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[brand.local?.lang ?? qaLang]}</h2>
                 {faq.map(({ q, a: answer }) => (
                   <div key={q} className="mt-6">
                     <h3 className="text-lg font-bold" style={{ color: brand.ink }}>{q}</h3>

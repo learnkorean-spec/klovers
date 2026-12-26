@@ -717,12 +717,36 @@ export const BUDA_ZH_SLUGS = [
   "learn-hungarian-from-tv-series-and-youtube",
   "stipendium-hungaricum-first-semester-routine-and-words",
 ];
-const zhPaths = (site, slugs) => (slugs.length ? [`/zh/${site}/articles`, ...slugs.map((s) => `/zh/${site}/articles/${s}`)] : []);
-export const ZH_ARTICLE_PATHS = [
-  ...zhPaths("learn-english", VOCA_ZH_SLUGS),
-  ...zhPaths("learn-arabic", MAKTUB_ZH_SLUGS),
-  ...zhPaths("learn-hungarian", BUDA_ZH_SLUGS),
+/** German Voca articles (27 Dec 2026). Text: src/content/vocaArticlesDe.json. */
+export const VOCA_DE_SLUGS = [
+  "english-from-zero-first-month",
+  "false-friends-german-english",
+  "common-english-mistakes-german-speakers",
+  "english-pronunciation-german-speakers",
+  "present-perfect-or-past-simple",
+  "articles-a-an-the",
+  "english-word-order-sentence-structure",
+  "prepositions-in-on-at",
+  "how-long-to-learn-english",
+  "english-for-work-emails-meetings",
+  "job-interview-in-english",
+  "ielts-or-toefl",
+  "small-talk-in-english",
+  "if-conditionals-english",
+  "gerund-or-infinitive",
+  "overcome-fear-of-speaking-english",
+  "remember-new-english-words",
+  "learning-from-films-and-series",
+  "twenty-minutes-a-day-routine",
+  "phone-calls-in-english",
 ];
+const localPaths = (lang, site, slugs) => (slugs.length ? [`/${lang}/${site}/articles`, ...slugs.map((s) => `/${lang}/${site}/articles/${s}`)] : []);
+export const ZH_ARTICLE_PATHS = [
+  ...localPaths("zh", "learn-english", VOCA_ZH_SLUGS),
+  ...localPaths("zh", "learn-arabic", MAKTUB_ZH_SLUGS),
+  ...localPaths("zh", "learn-hungarian", BUDA_ZH_SLUGS),
+];
+export const DE_ARTICLE_PATHS = [...localPaths("de", "learn-english", VOCA_DE_SLUGS)];
 
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [

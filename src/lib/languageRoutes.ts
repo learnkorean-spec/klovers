@@ -7,19 +7,22 @@
 import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type PageLanguage } from "../../scripts/lib/language-page-meta.mjs";
 
 /**
- * The Chinese article libraries (/zh/learn-english/articles and so on) are written for Chinese speakers, so
- * only the list pairs with the English one: leaving Chinese on any article goes to the English list.
+ * The Chinese and German article libraries (/zh/learn-english/articles and so on) are written for those readers, so
+ * only the list pairs with the English one: leaving the language on any article goes to the English list.
  */
-const ZH_LISTS = ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"];
+const LOCAL_LISTS: Record<string, string[]> = {
+  zh: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
+  de: ["/learn-english/articles"],
+};
 
 export const localTwinOf = (path: string, lang: string): string | null =>
-  lang === "zh" && ZH_LISTS.includes(path) ? `/zh${path}` : pageTwinOf(path, lang);
+  LOCAL_LISTS[lang]?.includes(path) ? `/${lang}${path}` : pageTwinOf(path, lang);
 
 const split = (path: string): { lang: PageLanguage; en: string } | null => {
   const lang = PAGE_LANGUAGES.find((l) => path === `/${l}` || path.startsWith(`/${l}/`));
   if (!lang) return null;
   const en = path.slice(lang.length + 1) || "/";
-  const list = lang === "zh" && ZH_LISTS.find((l) => en === l || en.startsWith(`${l}/`));
+  const list = LOCAL_LISTS[lang]?.find((l) => en === l || en.startsWith(`${l}/`));
   if (list) return { lang, en: list };
   return localTwinOf(en, lang) ? { lang, en } : null;
 };

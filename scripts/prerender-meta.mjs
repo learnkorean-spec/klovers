@@ -36,8 +36,8 @@ import { PRELOAD_PATTERN, preloadTagFor } from "./lib/lcp-preload.mjs";
 import { markdownToHtml } from "./lib/markdown-to-html.mjs";
 import { MARKER_START, MARKER_END } from "./lib/related-links.mjs";
 import { replaceLiteral } from "./lib/replace-literal.mjs";
-import { LANG_BRANDS, buildLangArticleRoutes, buildZhArticleRoutes } from "./lib/lang-article-pages.mjs";
-import { ZH_LIBRARY } from "./lib/zh-library.mjs";
+import { LANG_BRANDS, buildLangArticleRoutes, buildLocalArticleRoutes } from "./lib/lang-article-pages.mjs";
+import { LOCAL_LIBRARIES } from "./lib/zh-library.mjs";
 import { LANG_ARTICLE_IMAGES } from "./lib/lang-article-images.mjs";
 import {
   ABOUT_BODY_HTML,
@@ -1467,10 +1467,12 @@ async function loadLangArticles(file, exportName, kind = "list") {
   }
   const langRoutes = [
     ...buildLangArticleRoutes(BASE_URL, brands),
-    ...brands.flatMap((b) => {
-      const zh = JSON.parse(readFileSync(join(process.cwd(), "src", "content", ZH_LIBRARY[b.key].file), "utf-8"));
-      return zh.length ? buildZhArticleRoutes(BASE_URL, b, zh) : [];
-    }),
+    ...Object.entries(LOCAL_LIBRARIES).flatMap(([lang, libs]) =>
+      brands.flatMap((b) => {
+        const list = JSON.parse(readFileSync(join(process.cwd(), "src", "content", libs[b.key].file), "utf-8"));
+        return list.length ? buildLocalArticleRoutes(BASE_URL, b, list, lang) : [];
+      })
+    ),
   ];
   for (const r of langRoutes) {
     if (MARKETING_ROUTES.some((m) => m.path === r.path)) {
@@ -1983,7 +1985,7 @@ function buildHeadTags(route) {
         headline: route.headline || route.title,
         description,
         image: [image],
-        inLanguage: route.lang === "ar" ? "ar" : route.lang === "zh" ? "zh-CN" : "en",
+        inLanguage: ["ar", "de", "id"].includes(route.lang) ? route.lang : route.lang === "zh" ? "zh-CN" : "en",
         ...(route.published ? { datePublished: route.published } : {}),
         ...(route.modified || route.published
           ? { dateModified: route.modified || route.published }

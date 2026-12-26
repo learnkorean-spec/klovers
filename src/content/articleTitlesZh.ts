@@ -1,4 +1,4 @@
-/** Light list for the Chinese article block on the landing pages; the texts are in src/content/*ArticlesZh.json. */
+/** Light list for the article block on the landing pages; the texts are in src/content/*ArticlesZh.json. */
 export const ZH_TEASER: Record<string, { heading: string; count: number; list: { slug: string; title: string; description: string }[] }> = {
   "/learn-english": {
     "heading": "学英语的中文文章",
@@ -33,7 +33,7 @@ export const ZH_TEASER: Record<string, { heading: string; count: number; list: {
       {
         "slug": "arabic-pronunciation-chinese-speakers",
         "title": "中国人学阿拉伯语发音：最难的八个音怎么练",
-        "description": "ع‎、ح‎、خ‎、ق‎、ر 和四个强势辅音怎么发？用汉语拼音对比来讲，指出哪些音其实我们已经会了，附最小对比词练习。"
+        "description": "ع‎、ح‎、خ‎、ق‎、ر 和四个强势辅音怎么发？用汉语拼音对比来讲，指出哪些音其实你已经会了，附最小对比词练习。"
       },
       {
         "slug": "best-way-to-learn-arabic-alphabet",
