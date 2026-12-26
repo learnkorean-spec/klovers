@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useLoader } from "@react-three/fiber";
 import { Box3, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3, type BufferGeometry, type Material, type Mesh } from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -130,7 +130,34 @@ function Model({ name, at }: { name: string; at: PropPlacement[] }) {
   );
 }
 
+/**
+ * Starts the model's own network fetch only once the browser has an idle
+ * moment (or 800ms have passed, whichever is first) — these are real,
+ * dressed-up background pieces (a gate, a tray of cabbages), never the
+ * thing a player is looking at in their first seconds in the world, so
+ * their bytes shouldn't race the avatar picker and the floor for bandwidth
+ * on a cold load. Delays the pop-in a beat; never makes it worse, since
+ * nothing drew here before either (Suspense already hides it until loaded).
+ */
+function useIdle(): boolean {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (!w.requestIdleCallback) {
+      const t = window.setTimeout(() => setReady(true), 400);
+      return () => window.clearTimeout(t);
+    }
+    const id = w.requestIdleCallback(() => setReady(true), { timeout: 800 });
+    return () => w.cancelIdleCallback?.(id);
+  }, []);
+  return ready;
+}
+
 export default function ModelProp({ name, at }: { name: string; at: PropPlacement[] }) {
+  const ready = useIdle();
+  // Nothing to place (a gate not built into any room yet, say): don't even
+  // fetch the model — it would cost real bytes for zero visible instances.
+  if (at.length === 0 || !ready) return null;
   return (
     <AvatarBoundary fallback={null}>
       <Suspense fallback={null}>
