@@ -62,17 +62,17 @@ export const DashboardProfileCard = ({
                   autoFocus
                   onKeyDown={(e) => e.key === "Enter" && handleSaveName()}
                 />
-                <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={handleSaveName} disabled={saving} aria-label={t("dashboardPage.saveNameAria")}>
+                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={handleSaveName} disabled={saving} aria-label={t("dashboardPage.saveNameAria")}>
                   <Check className="h-4 w-4" />
                 </Button>
-                <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={() => { setEditingName(false); setNameValue(displayName); }} aria-label={t("dashboardPage.cancelEditAria")}>
+                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={() => { setEditingName(false); setNameValue(displayName); }} aria-label={t("dashboardPage.cancelEditAria")}>
                   <X className="h-4 w-4" />
                 </Button>
               </div>
             ) : (
               <div className="flex items-center gap-2 min-w-0">
                 <p className="font-semibold text-foreground text-lg truncate" title={displayName} dir="auto">{displayName}</p>
-                <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={() => { setNameValue(displayName); setEditingName(true); }} aria-label={t("dashboardPage.editNameAria")}>
+                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={() => { setNameValue(displayName); setEditingName(true); }} aria-label={t("dashboardPage.editNameAria")}>
                   <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
                 </Button>
               </div>

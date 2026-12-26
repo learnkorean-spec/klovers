@@ -12,14 +12,12 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import JourneyStepper from "@/components/JourneyStepper";
 import UpcomingSessionsCard from "@/components/UpcomingSessionsCard";
 import MyTrialClassCard from "@/components/MyTrialClassCard";
 import StudentPrimaryAction from "@/components/StudentPrimaryAction";
 import type { PrimarySession } from "@/components/StudentPrimaryAction";
 import StudentAttendanceRequest from "@/components/StudentAttendanceRequest";
 import StudentSelfService from "@/components/StudentSelfService";
-import AvatarUpload from "@/components/AvatarUpload";
 import RegistrationChecklist from "@/components/RegistrationChecklist";
 import { useGamification } from "@/hooks/useGamification";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -46,16 +44,14 @@ const DailyBonusCard = lazy(() =>
 const DiscoverKoreaGallery = lazy(() =>
   import("@/components/student-dashboard/DiscoverKoreaGallery").then(m => ({ default: m.DiscoverKoreaGallery }))
 );
-import { RefreshCw, AlertCircle, AlertTriangle, Package, CalendarCheck, Users, GraduationCap, RotateCcw, ChevronDown, Pencil, Check, X, Download, Copy } from "lucide-react";
+import { RefreshCw, AlertCircle, AlertTriangle, Package, CalendarCheck, Users, ChevronDown, Download } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import WorldEntryCard from "@/components/games/WorldEntryCard";
 import ExchangeEntryCard from "@/components/exchange/ExchangeEntryCard";
 import ExchangeAnnouncement from "@/components/exchange/ExchangeAnnouncement";
 import SavedAudioCard from "@/components/SavedAudioCard";
 import A0AudioEntryCard from "@/components/A0AudioEntryCard";
-import { Input } from "@/components/ui/input";
 import { toast, useToast } from "@/hooks/use-toast";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { getLevelShortLabel } from "@/constants/levels";
 import WelcomeModal, { isOnboardingDone } from "@/components/WelcomeModal";
 import { leagueName, badgeText } from "@/lib/dashboardLocale";
@@ -84,6 +80,12 @@ import { DashboardTabBar, isDashTab, type DashTab } from "@/components/student-d
 import { ExploreDoors } from "@/components/student-dashboard/ExploreDoors";
 import { NewStudentStart } from "@/components/student-dashboard/NewStudentStart";
 import { ClarityPulse } from "@/components/student-dashboard/ClarityPulse";
+import { AttendanceHistoryCard } from "@/components/student-dashboard/AttendanceHistoryCard";
+import { DashboardProfileCard } from "@/components/student-dashboard/DashboardProfileCard";
+import { KoreanLevelCard } from "@/components/student-dashboard/KoreanLevelCard";
+import { ReferFriendStrip } from "@/components/student-dashboard/ReferFriendStrip";
+import { WeeklyGoalCard } from "@/components/student-dashboard/WeeklyGoalCard";
+import type { AttendanceDate, PlacementTestResult } from "@/components/student-dashboard/types";
 
 interface EnrollmentRecord {
   id: string;
@@ -124,129 +126,6 @@ const formatMoney = (amount: string | number | null, currency: string | null) =>
   const n = Number(amount);
   if (!amount || Number.isNaN(n)) return "";
   return `${n.toLocaleString("en-US")} ${currency || "EGP"}`;
-};
-
-interface AttendanceDate {
-  date: string;
-  source: string;
-}
-
-interface PlacementTestResult {
-  score: number;
-  level: string;
-  created_at: string;
-}
-
-const AttendanceHistoryCard = ({ dates }: { dates: AttendanceDate[] }) => {
-  const { t, tInterpolate, language } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const dateLocale = language === "ar" ? "ar-EG-u-nu-latn" : language === "de" ? "de-DE" : language === "zh" ? "zh-CN" : "en-GB";
-  return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <Card>
-        <CardHeader className="p-0">
-          <CollapsibleTrigger asChild>
-            <button type="button" className="flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-6 py-4 text-start hover:bg-muted/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-                {tInterpolate(t("dashboardPage.attendanceHistory"), { count: dates.length })}
-              </CardTitle>
-              <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-          </CollapsibleTrigger>
-        </CardHeader>
-        <CollapsibleContent>
-          <CardContent>
-            <div className="space-y-1">
-              {dates.map((d, i) => (
-                <div key={`${d.date}-${i}`} className="flex items-center justify-between p-2 rounded-lg border border-border">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-5 text-end">{i + 1}.</span>
-                    <CalendarCheck className="h-4 w-4 text-charcoal dark:text-foreground" />
-                    <span className="text-sm font-medium text-foreground">
-                      {new Date(d.date + "T00:00:00").toLocaleDateString(dateLocale, { day: "2-digit", month: "2-digit", year: "numeric" })}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </CollapsibleContent>
-      </Card>
-    </Collapsible>
-  );
-};
-
-const ProfileCard = ({
-  userId, avatarUrl, displayName, enrollmentCount, journeyStage,
-  onAvatarUploaded, onNameUpdated,
-}: {
-  userId: string; avatarUrl: string; displayName: string; enrollmentCount: number;
-  journeyStage: number; onAvatarUploaded: (url: string) => void; onNameUpdated: (name: string) => void;
-}) => {
-  const { t, tPlural } = useLanguage();
-  const [editingName, setEditingName] = useState(false);
-  const [nameValue, setNameValue] = useState(displayName);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (!editingName) setNameValue(displayName);
-  }, [displayName, editingName]);
-
-  const handleSaveName = async () => {
-    if (!nameValue.trim() || nameValue.trim() === displayName) {
-      setEditingName(false);
-      return;
-    }
-    setSaving(true);
-    const { error } = await supabase.from("profiles").update({ name: nameValue.trim() }).eq("user_id", userId);
-    setSaving(false);
-    if (error) {
-      toast({ title: t("dashboardPage.errorTitle"), description: t("dashboardPage.couldNotUpdateName"), variant: "destructive" });
-      return;
-    }
-    toast({ title: t("dashboardPage.nameUpdated") });
-    onNameUpdated(nameValue.trim());
-    setEditingName(false);
-  };
-
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="flex items-center gap-4 mb-4">
-          <AvatarUpload userId={userId} currentUrl={avatarUrl} name={displayName} onUploaded={onAvatarUploaded} />
-          <div className="flex-1 min-w-0">
-            {editingName ? (
-              <div className="flex items-center gap-2">
-                <Input
-                  className="h-8 w-[180px] max-w-full text-sm"
-                  value={nameValue}
-                  onChange={(e) => setNameValue(e.target.value)}
-                  autoFocus
-                  onKeyDown={(e) => e.key === "Enter" && handleSaveName()}
-                />
-                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={handleSaveName} disabled={saving} aria-label={t("dashboardPage.saveNameAria")}>
-                  <Check className="h-4 w-4" />
-                </Button>
-                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={() => { setEditingName(false); setNameValue(displayName); }} aria-label={t("dashboardPage.cancelEditAria")}>
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 min-w-0">
-                <p className="font-semibold text-foreground text-lg truncate" title={displayName} dir="auto">{displayName}</p>
-                <Button size="icon" variant="ghost" className="h-11 w-11 shrink-0" onClick={() => { setNameValue(displayName); setEditingName(true); }} aria-label={t("dashboardPage.editNameAria")}>
-                  <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
-                </Button>
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground">{tPlural("dashboardPage.activePackage", enrollmentCount)}</p>
-          </div>
-        </div>
-        <JourneyStepper currentStage={journeyStage} />
-      </CardContent>
-    </Card>
-  );
 };
 
 const StudentDashboard = () => {
@@ -1123,7 +1002,7 @@ const StudentDashboard = () => {
                 <>
                   <RegistrationChecklist userId={userId} enrollmentId={latestEnrollmentId} items={checklistItems} onItemCompleted={handleItemCompleted} autoFocusField={autoFocusField} />
                   <div id="profile-card">
-                    <ProfileCard
+                    <DashboardProfileCard
                       userId={userId}
                       avatarUrl={avatarUrl}
                       displayName={displayName}
@@ -1134,38 +1013,16 @@ const StudentDashboard = () => {
                     />
                   </div>
                   <div className="grid md:grid-cols-2 gap-4">
-                    <Card>
-                      <CardHeader className="pb-3">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <KloverIcon name="growth-chart" className="h-7 w-7" /> {t("dashboardPage.koreanLevel")}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        {profileLevel ? (
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <Badge className="text-sm px-3 py-1">{de(getLevelShortLabel(profileLevel, language)) || profileLevel}</Badge>
-                              {/* No score out of anything: the old test scored out of 30 and the
-                                  merged one out of up to 62, so a fixed "/40" was wrong either
-                                  way. The date is what a student can act on — how stale it is. */}
-                              {placementTest && (
-                                <p className="text-xs text-muted-foreground mt-1">{tInterpolate(t("dashboardPage.tested"), { date: new Date(placementTest.created_at).toLocaleDateString(dateLocale) })}</p>
-                              )}
-                            </div>
-                            <Button variant="outline" size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
-                              <RotateCcw className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.retake")}
-                            </Button>
-                          </div>
-                        ) : (
-                          <div className="flex items-center justify-between">
-                            <p className="text-sm text-muted-foreground">{t("dashboardPage.takeTestPrompt")}</p>
-                            <Button size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
-                              <GraduationCap className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.takeTest")}
-                            </Button>
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
+                    <KoreanLevelCard
+                      profileLevel={profileLevel}
+                      placementTest={placementTest}
+                      language={language}
+                      dateLocale={dateLocale}
+                      emptyPromptKey="dashboardPage.takeTestPrompt"
+                      navigate={navigate}
+                      t={t}
+                      tInterpolate={tInterpolate}
+                    />
                     {/* Package summary card (most recent) */}
                     {enrollments[0] && !isPrivate && (() => {
                       const enrollment = enrollments[0];
@@ -1293,38 +1150,16 @@ const StudentDashboard = () => {
                   </div>
                 </>
               ) : (
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <KloverIcon name="growth-chart" className="h-7 w-7" /> {t("dashboardPage.koreanLevel")}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {profileLevel ? (
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <Badge className="text-sm px-3 py-1">{de(getLevelShortLabel(profileLevel, language)) || profileLevel}</Badge>
-                          {/* No score out of anything: the old test scored out of 30 and the
-                              merged one out of up to 62, so a fixed "/40" was wrong either
-                              way. The date is what a student can act on — how stale it is. */}
-                          {placementTest && (
-                            <p className="text-xs text-muted-foreground mt-1">{tInterpolate(t("dashboardPage.tested"), { date: new Date(placementTest.created_at).toLocaleDateString(dateLocale) })}</p>
-                          )}
-                        </div>
-                        <Button variant="outline" size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
-                          <RotateCcw className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.retake")}
-                        </Button>
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm text-muted-foreground">{t("dashboardPage.findLevel")}</p>
-                        <Button size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
-                          <GraduationCap className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.takeTest")}
-                        </Button>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
+                <KoreanLevelCard
+                  profileLevel={profileLevel}
+                  placementTest={placementTest}
+                  language={language}
+                  dateLocale={dateLocale}
+                  emptyPromptKey="dashboardPage.findLevel"
+                  navigate={navigate}
+                  t={t}
+                  tInterpolate={tInterpolate}
+                />
               )}
             </section>
           </TabsContent>
@@ -1361,26 +1196,7 @@ const StudentDashboard = () => {
               </summary>
               {insightsOpen && (
                 <div className="space-y-4 px-5 pb-5">
-                  {(() => {
-                    const WEEKLY_GOAL = 300;
-                    const pct = Math.min(100, Math.round((weeklyXp / WEEKLY_GOAL) * 100));
-                    const msg = pct >= 100 ? t("dashboardPage.goalCrushed") : pct >= 60 ? t("dashboardPage.almostThere") : pct >= 30 ? t("dashboardPage.goodStart") : t("dashboardPage.startEarning");
-                    return (
-                      <div className="flex-1 bg-card border border-border/60 rounded-2xl px-4 py-4 flex flex-col justify-between gap-2">
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="font-semibold text-foreground">{t("dashboardPage.weeklyXp")}</span>
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-muted-foreground text-xs">{weeklyXp}/{WEEKLY_GOAL}</span>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pct >= 100 ? "bg-klovers-green text-charcoal" : "bg-primary text-foreground"}`}>{pct}%</span>
-                          </div>
-                        </div>
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-700" style={{ width: `${pct}%` }} />
-                        </div>
-                        <p className="text-xs text-muted-foreground">{msg}</p>
-                      </div>
-                    );
-                  })()}
+                  <WeeklyGoalCard weeklyXp={weeklyXp} t={t} />
                   <Suspense fallback={<Skeleton className="h-24 rounded-xl" />}>
                     <div className="grid md:grid-cols-2 gap-4">
                       <AchievementMilestoneCard />
@@ -1427,22 +1243,7 @@ const StudentDashboard = () => {
               <DiscoverKoreaGallery />
             </Suspense>
               {/* ── Refer a Friend — slim strip ── */}
-              {userId && (() => {
-                const refLink = `https://kloversegy.com/free-trial?ref=${userId}`;
-                return (
-                  <div className="flex flex-wrap items-center gap-3 bg-ivory dark:bg-card border border-charcoal/20 rounded-xl px-4 py-2.5">
-                    <KloverIcon name="reward-gift" className="h-8 w-8 sm:h-9 sm:w-9" />
-                    <span className="flex-1 text-sm text-muted-foreground min-w-0 break-words">
-                      <strong className="text-foreground">{t("dashboardPage.referTitle")}</strong> · {t("dashboardPage.referEarn")}
-                      {referralCount > 0 && <> · <span className="text-charcoal dark:text-foreground font-medium">{tInterpolate(t("dashboardPage.referJoined"), { count: referralCount })}</span></>}
-                    </span>
-                    <Button size="sm" variant="outline" onClick={() => { navigator.clipboard.writeText(refLink); toast({ title: t("dashboardPage.linkCopied") }); }}
-                      className="shrink-0 gap-1 border-charcoal/30 text-charcoal dark:text-foreground hover:bg-klovers-yellow/40 min-h-11 text-xs px-3">
-                      <Copy className="h-3 w-3" /> {t("dashboardPage.copyLink")}
-                    </Button>
-                  </div>
-                );
-              })()}
+              {userId && <ReferFriendStrip userId={userId} referralCount={referralCount} t={t} tInterpolate={tInterpolate} />}
             </section>
           </TabsContent>
         </Tabs>

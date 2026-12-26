@@ -41,14 +41,14 @@ export const KoreanLevelCard = ({
               <p className="text-xs text-muted-foreground mt-1">{tInterpolate(t("dashboardPage.tested"), { date: new Date(placementTest.created_at).toLocaleDateString(dateLocale) })}</p>
             )}
           </div>
-          <Button variant="outline" size="sm" onClick={() => navigate("/placement-test")}>
+          <Button variant="outline" size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
             <RotateCcw className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.retake")}
           </Button>
         </div>
       ) : (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">{t(emptyPromptKey)}</p>
-          <Button size="sm" onClick={() => navigate("/placement-test")}>
+          <Button size="sm" className="min-h-11" onClick={() => navigate("/placement-test")}>
             <GraduationCap className="h-3.5 w-3.5 me-1.5" /> {t("dashboardPage.takeTest")}
           </Button>
         </div>
