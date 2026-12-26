@@ -12,5 +12,5 @@ export function answerFrom(rows, slug, lang) {
   return rows?.[slug]?.answer?.[lang === "ar" ? 1 : 0] ?? null;
 }
 
-export const FAQ_HEADING = { en: "Frequently asked questions", ar: "أسئلة شائعة" };
-export const ANSWER_HEADING = { en: "Quick answer", ar: "الإجابة السريعة" };
+export const FAQ_HEADING = { en: "Frequently asked questions", ar: "أسئلة شائعة", zh: "常见问题" };
+export const ANSWER_HEADING = { en: "Quick answer", ar: "الإجابة السريعة", zh: "简单回答" };

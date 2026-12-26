@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { track } from "@/lib/tracking";
+import { chineseTwinOf, isChineseUrl, leaveChineseUrl } from "@/lib/zhRoutes";
 import { arabicTwinOf, englishTwinOf, isArabicUrl, languageFromSearch } from "@/lib/arabicRoutes";
 
 // "id" is Bahasa (Indonesian-leaning, Malaysia/Indonesia audience, added 2 Dec
@@ -183,6 +184,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     // /ar is Arabic whatever was saved: the URL is the promise made to the
     // search result the visitor clicked.
     if (onArabicHome()) return "ar";
+    if (isChineseUrl(window.location.pathname)) return "zh";
     // ?lang=en (e.g. from the /en redirect in vercel.json) is an explicit
     // choice and beats whatever this browser saved last time.
     const asked = languageFromSearch(window.location.search);
@@ -236,6 +238,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const onPop = () => {
       const path = window.location.pathname;
       if (onArabicHome()) setLanguage("ar");
+      else if (isChineseUrl(path)) setLanguage("zh");
       // Only an Arabic reader changes here: German, Chinese and Bahasa have no URL of their own.
       else if (arabicTwinOf(path)) setLanguage((prev) => (prev === "ar" ? "en" : prev));
     };
@@ -329,6 +332,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const path = window.location.pathname;
     track.ga("language_switched", { from, to, page: path });
     setLanguage(to);
+    const zhMove = to === "zh" ? chineseTwinOf(path) : leaveChineseUrl(path, to);
+    if (zhMove) {
+      goTo(zhMove);
+      return;
+    }
     if (to === "ar") {
       const twin = arabicTwinOf(path);
       if (twin) goTo(twin);

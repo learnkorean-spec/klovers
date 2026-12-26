@@ -360,6 +360,34 @@ export const ARABIC_ARTICLE_SLUGS = [
   "building-a-weekly-arabic-study-routine",
 ];
 
+/**
+ * Chinese Voca articles (26 Dec 2026): /zh/learn-english/articles. Written for Chinese speakers, not
+ * translated from the English/Arabic ones, so they have no hreflang partner. Text: src/content/vocaArticlesZh.json.
+ */
+export const VOCA_ZH_SLUGS = [
+  "english-from-zero-first-month",
+  "english-pronunciation-chinese-speakers",
+  "common-english-mistakes-chinese-speakers",
+  "english-tenses-for-chinese-speakers",
+  "present-perfect-or-past-simple",
+  "articles-a-an-the",
+  "countable-and-uncountable-nouns",
+  "prepositions-in-on-at",
+  "british-or-american-english",
+  "how-long-to-learn-english",
+  "ielts-or-toefl",
+  "ielts-speaking-tips",
+  "ielts-writing-task-2",
+  "job-interview-in-english",
+  "english-for-work-emails-meetings",
+  "small-talk-in-english",
+  "overcome-fear-of-speaking-english",
+  "remember-new-english-words",
+  "learning-from-films-and-series",
+  "twenty-minutes-a-day-routine",
+];
+export const ZH_ARTICLE_PATHS = ["/zh/learn-english/articles", ...VOCA_ZH_SLUGS.map((s) => `/zh/learn-english/articles/${s}`)];
+
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [
   "/learn-english/articles",

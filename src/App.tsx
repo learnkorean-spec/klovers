@@ -114,6 +114,8 @@ const LearnEnglishPage = lazy(() => import("./pages/LearnEnglishPage"));
 // Article libraries for Voca (English) and Buda (Hungarian), 18 Nov 2026.
 const VocaArticlesIndexPage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlesIndexPage })));
 const VocaArticlesIndexPageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlesIndexPageAr })));
+const VocaArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/VocaArticlesZh").then(m => ({ default: m.VocaArticlesIndexPageZh })));
+const VocaArticlePageZh = lazy(() => import("./pages/lang-articles/VocaArticlesZh").then(m => ({ default: m.VocaArticlePageZh })));
 const VocaArticlePage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlePage })));
 const VocaArticlePageAr = lazy(() => import("./pages/lang-articles/VocaArticlesAr").then(m => ({ default: m.VocaArticlePageAr })));
 const BudaArticlesIndexPage = lazy(() => import("./pages/lang-articles/BudaArticles").then(m => ({ default: m.BudaArticlesIndexPage })));
@@ -383,6 +385,8 @@ const App = () => (
                 <Route path="/learn-hungarian/levels/:level" element={<HungarianLevelsPage />} />
                 <Route path="/learn-arabic" element={<LearnArabicPage />} />
                 <Route path="/learn-english" element={<LearnEnglishPage />} />
+                <Route path="/zh/learn-english/articles" element={<VocaArticlesIndexPageZh />} />
+                <Route path="/zh/learn-english/articles/:slug" element={<VocaArticlePageZh />} />
                 <Route path="/learn-english/articles" element={<VocaArticlesIndexPage />} />
                 <Route path="/learn-english/articles/:slug" element={<VocaArticlePage />} />
                 <Route path="/learn-hungarian/articles" element={<BudaArticlesIndexPage />} />

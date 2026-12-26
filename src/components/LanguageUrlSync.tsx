@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { chineseTwinOf, isChineseUrl } from "@/lib/zhRoutes";
 import { arabicTwinOf, isArabicUrl } from "@/lib/arabicRoutes";
 
 /**
@@ -23,6 +24,15 @@ const LanguageUrlSync = () => {
   useEffect(() => {
     if (isArabicUrl(pathname)) {
       if (language !== "ar") setLanguage("ar");
+      return;
+    }
+    if (isChineseUrl(pathname)) {
+      if (language !== "zh") setLanguage("zh");
+      return;
+    }
+    if (language === "zh") {
+      const twin = chineseTwinOf(pathname);
+      if (twin) navigate(`${twin}${search}${hash}`, { replace: true });
       return;
     }
     if (language === "ar") {

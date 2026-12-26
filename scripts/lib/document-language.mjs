@@ -60,6 +60,8 @@ export const HTML_TAG_PATTERN = /<html\b[^>]*>/i;
  */
 export function languageOf(route) {
   if (route?.lang === "ar") return "ar";
+  // 26 Dec 2026: the Chinese article pages under /zh.
+  if (route?.lang === "zh") return "zh";
   // 10 Dec 2026: Bahasa Indonesia posts (lang "id") declare themselves "id".
   if (route?.post?.lang === "id") return "id";
   // 23 Dec 2026: the same for German posts.
