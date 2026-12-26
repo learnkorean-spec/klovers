@@ -1,6 +1,9 @@
 -- Real content for advanced lessons 183-242 and 354-361 (they all held the same placeholder text).
 -- Run after lesson-korean-fix.sql and lesson-content.sql. Not applied until Reham approves.
+-- Safety: deleting a word also deletes students' review records of it (on delete cascade).
+-- If any record would be lost, everything here is cancelled.
 begin;
+create temp table _history_before on commit drop as select count(*) n from public.vocabulary_review_history;
 insert into public.lesson_vocabulary (id, lesson_id, sort_order, korean, romanization, meaning) values ('6c62fe66-c9b3-510e-9e8d-4c0a64b2ab52', 183, 1, '저출산', 'jeochulsan', 'low birth rate');
 insert into public.lesson_vocabulary (id, lesson_id, sort_order, korean, romanization, meaning) values ('be5ad775-7523-5066-9d73-3fa959d85163', 183, 2, '고령화', 'goryeonghwa', 'aging (of population)');
 insert into public.lesson_vocabulary (id, lesson_id, sort_order, korean, romanization, meaning) values ('9a604f6e-068e-5e6a-9f5c-7937820c1bc5', 183, 3, '물가', 'mulga', 'cost of living, prices');
@@ -1717,4 +1720,9 @@ insert into public.lesson_exercises (id, lesson_id, question, options, correct_i
 insert into public.lesson_exercises (id, lesson_id, question, options, correct_index, explanation, sort_order) values ('efa21ba7-4ee3-5825-9334-67754f9ad4c5', 361, '엄마가 아이에게 옷을 ___. (dressed the child)', '["입혔다", "입었다", "입혀졌다", "입는다"]'::jsonb, 0, '입히다 is the causative of 입다.', 2);
 insert into public.lesson_exercises (id, lesson_id, question, options, correct_index, explanation, sort_order) values ('6dfe0e97-83b9-5f59-abe3-d5d9dbe3ea8e', 361, '너___ 나를 안 믿어? (even you, the last person)', '["만", "까지만", "부터", "마저"]'::jsonb, 3, '마저 = even the last one.', 3);
 insert into public.lesson_exercises (id, lesson_id, question, options, correct_index, explanation, sort_order) values ('dfbfd374-680e-5f37-abf7-430bb4b4a139', 361, 'Which sentence is passive?', '["나는 산을 본다", "산이 보인다", "사진을 보여 줬다", "산을 봐라"]'::jsonb, 1, '산이 보인다 = the mountain can be seen.', 4);
+do $$ begin
+  if (select count(*) from public.vocabulary_review_history) <> (select n from _history_before) then
+    raise exception 'student review records would be lost, nothing was changed';
+  end if;
+end $$;
 commit;

@@ -1,6 +1,9 @@
 -- Real content for beginner lessons 63-112 (they all held the same placeholder text), and removal of
 -- placeholder rows mixed into lessons 127-182 and 305-353. Not applied until Reham approves.
+-- Safety: deleting a word also deletes students' review records of it (on delete cascade).
+-- If any record would be lost, everything here is cancelled.
 begin;
+create temp table _history_before on commit drop as select count(*) n from public.vocabulary_review_history;
 update public.lesson_vocabulary set sort_order = 1, romanization = 'a', meaning = 'a (as in father)' where id = 'c22b0fd3-3643-4691-9307-3e33865235c5';
 insert into public.lesson_vocabulary (id, lesson_id, sort_order, korean, romanization, meaning) values ('0d84ccdc-b254-5f7d-97fc-b8877d2a54e7', 63, 2, 'ㅑ', 'ya', 'ya');
 insert into public.lesson_vocabulary (id, lesson_id, sort_order, korean, romanization, meaning) values ('4bdb856f-aa3a-5682-a669-9fa42e41a60c', 63, 3, 'ㅓ', 'eo', 'eo (as in "uh")');
@@ -1417,4 +1420,9 @@ delete from public.lesson_exercises where id in ('097add48-0a22-4a80-8db6-72cab8
 delete from public.lesson_vocabulary where id in ('2ebf85f4-600d-4bf1-8ffe-a514bdfbd207', '1011e643-b6e1-4b6d-8191-8df6d11ae8b5', 'c72f2eb8-091c-4549-b549-cc116b3a271a', 'ba69fe6f-42af-4b0d-b893-2b951812c585', '888f6bf1-f357-41ed-a48a-a153a5fc84f5', '9db00a9e-571f-44a0-b317-7f47405a5842');
 delete from public.lesson_dialogues where id in ('fa89d656-4a74-459c-ab39-402cca0b716e', 'c50ac75a-e321-4cb1-bd57-dfdb61f48eb8', '10eb11c5-a35c-4b86-af81-2498896cb3dd', '813f0de4-7af5-4610-a3b7-d46bb7144276');
 delete from public.lesson_exercises where id in ('b4e02198-fe4e-46c8-99af-8af4916a4f16', '206f5550-8fc4-48db-a797-d25959aea7e5', '5480ddfc-30dc-4dc7-95a2-d3864b76aca3');
+do $$ begin
+  if (select count(*) from public.vocabulary_review_history) <> (select n from _history_before) then
+    raise exception 'student review records would be lost, nothing was changed';
+  end if;
+end $$;
 commit;
