@@ -63,5 +63,10 @@ update public.lesson_dialogues set korean = '서둘러야겠네요.' where id = 
 update public.lesson_dialogues set romanization = 'Seodulleoyagenneyo.' where id = '7f6a0e82-dadb-4627-88d6-f147090afb0a';
 update public.lesson_dialogues set korean = '조용히 쓰면 돼요. 통화는 하면 안 돼요.' where id = 'c8633871-72ac-42fc-a6a2-78e82a63c05e';
 update public.lesson_dialogues set romanization = 'Joyonghi sseumyeon dwaeyo. Tonghwaneun hamyeon an dwaeyo.' where id = 'c8633871-72ac-42fc-a6a2-78e82a63c05e';
+update public.lesson_dialogues set korean = '부모님이랑 형이랑 저, 넷이에요.', romanization = 'Bumonimirang hyeongirang jeo, nesieyo.', english = 'My parents, my older brother, and me. There are four of us.' where id = 'dd6ae0c3-9889-48dd-89ed-ca74eac334b3';
 update public.lesson_exercises set question = '"I cannot eat" with -(으)ㄹ 수 없다?', options = '["먹ㄹ 수 없어요", "먹고 없어요", "먹을 수 없어요", "먹지 않아요"]'::jsonb, correct_index = 2, explanation = 'The stem 먹 ends in a consonant, so add 을 수 없어요.' where id = '277ceecc-b9f7-4227-bd2c-4337fdb6edab';
+update public.lesson_grammar set explanation = 'Connects two clauses where the first is the cause and the second is the result. The two clauses can have different subjects. No command or suggestion can follow.' where id = '58c04c02-92ae-431a-9b0a-d7d5050cdace';
+update public.lesson_grammar set explanation = '안 is placed directly before the verb or adjective. With noun + 하다 verbs put it between the noun and 하다: 공부 안 해요.' where id = '80d637a9-31d1-450b-bcd7-21591c17616e';
+update public.lesson_grammar set title = '(으)ㄴ데 with adjectives, 는데 with the past' where id = 'b0904b46-1772-47ec-8878-3a9fdf62bce6';
+update public.lesson_grammar set explanation = 'Adjectives use (으)ㄴ데: 좋은데. The past (았/었) takes 는데: 먹었는데.' where id = 'b0904b46-1772-47ec-8878-3a9fdf62bce6';
 commit;

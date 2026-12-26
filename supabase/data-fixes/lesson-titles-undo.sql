@@ -1,5 +1,10 @@
 begin;
+update public.lesson_grammar set explanation = 'Adjectives and past-tense verbs use (으)ㄴ데: 좋은데, 먹었는데.' where id = 'b0904b46-1772-47ec-8878-3a9fdf62bce6';
+update public.lesson_grammar set title = '(으)ㄴ데 with adjectives and past' where id = 'b0904b46-1772-47ec-8878-3a9fdf62bce6';
+update public.lesson_grammar set explanation = '안 is placed directly before the verb or adjective. Cannot be used with 하다 compound verbs (say 못/안 + 하다 separately).' where id = '80d637a9-31d1-450b-bcd7-21591c17616e';
+update public.lesson_grammar set explanation = 'Connects two clauses where the first is the cause and the second is the result. The subject of both clauses must be the same.' where id = '58c04c02-92ae-431a-9b0a-d7d5050cdace';
 update public.lesson_exercises set question = '"먹다" cannot: 먹을 수 없다 or?', options = '["먹ㄹ 수 없다", "못 먹다", "먹을 수 없다", "먹지 않다"]'::jsonb, correct_index = 2, explanation = '먹 + 을 수 없다 = 먹을 수 없다.' where id = '277ceecc-b9f7-4227-bd2c-4337fdb6edab';
+update public.lesson_dialogues set korean = '부모님이랑 형이랑 저, 셋이에요.', romanization = 'Bumonimilang hyeongilang jeo, sesieyo.', english = 'My parents, my older brother, and me. There are three of us.' where id = 'dd6ae0c3-9889-48dd-89ed-ca74eac334b3';
 update public.lesson_dialogues set romanization = 'Jo-yong-hi-myeon dwae-yo. Tong-hwa-neun ha-myeon an dwae-yo.' where id = 'c8633871-72ac-42fc-a6a2-78e82a63c05e';
 update public.lesson_dialogues set korean = '조용히면 돼요. 통화는 하면 안 돼요.' where id = 'c8633871-72ac-42fc-a6a2-78e82a63c05e';
 update public.lesson_dialogues set romanization = 'Seo-dul-leo-ya ha-get-ne-yo.' where id = '7f6a0e82-dadb-4627-88d6-f147090afb0a';
