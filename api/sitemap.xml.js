@@ -17,7 +17,7 @@ import { createClient } from "@supabase/supabase-js";
 import { RETIRED_SLUGS } from "../scripts/lib/retired-arabic-slugs.mjs";
 import { ARABIC_TWIN_PATHS, COURSE_PAGE_PATHS } from "../scripts/lib/arabic-page-meta.mjs";
 import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localAlternatesOf, localTwinOf } from "../scripts/lib/language-page-meta.mjs";
-import { LANG_ARTICLE_PATHS } from "../scripts/lib/lang-articles.mjs";
+import { LANG_ARTICLE_PATHS, ZH_ARTICLE_PATHS } from "../scripts/lib/lang-articles.mjs";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY =
@@ -123,6 +123,8 @@ const STATIC_PAGES = [
       { ...page, loc: `/ar${path}` },
     ];
   }),
+  // Chinese Voca articles (26 Dec 2026): written for Chinese speakers, no en/ar pair.
+  ...ZH_ARTICLE_PATHS.map((loc) => ({ loc, priority: loc.endsWith("/articles") ? "0.6" : "0.5", changefreq: "monthly" })),
 ];
 
 // Arabic twins (GEO-03, 27 Sep 2026): each English page in

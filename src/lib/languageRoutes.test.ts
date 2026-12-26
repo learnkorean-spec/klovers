@@ -52,3 +52,13 @@ describe("German, Bahasa and Chinese URLs", () => {
     }
   });
 });
+
+describe("Chinese Voca articles", () => {
+  it("pairs the lists only, and every /zh article URL is Chinese", () => {
+    expect(localTwinOf("/learn-english/articles", "zh")).toBe("/zh/learn-english/articles");
+    expect(localTwinOf("/learn-english/articles", "de")).toBeNull();
+    expect(localTwinOf("/learn-english/articles/english-for-travel", "zh")).toBeNull();
+    expect(languageOfUrl("/zh/learn-english/articles/ielts-or-toefl")).toBe("zh");
+    expect(englishOfLocal("/zh/learn-english/articles/ielts-or-toefl")).toBe("/learn-english/articles");
+  });
+});

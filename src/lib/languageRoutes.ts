@@ -4,14 +4,22 @@
  * a reader of that language on a page that has such a URL is taken to it.
  * Other pages keep showing the language on the English URL.
  */
-import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf, type PageLanguage } from "../../scripts/lib/language-page-meta.mjs";
+import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type PageLanguage } from "../../scripts/lib/language-page-meta.mjs";
 
-export { localTwinOf };
+/**
+ * The Chinese Voca articles (/zh/learn-english/articles) are written for Chinese speakers, so only the
+ * list pairs with the English one: leaving Chinese on any of its articles goes to the English list.
+ */
+const VOCA_ARTICLES = "/learn-english/articles";
+
+export const localTwinOf = (path: string, lang: string): string | null =>
+  lang === "zh" && path === VOCA_ARTICLES ? `/zh${VOCA_ARTICLES}` : pageTwinOf(path, lang);
 
 const split = (path: string): { lang: PageLanguage; en: string } | null => {
   const lang = PAGE_LANGUAGES.find((l) => path === `/${l}` || path.startsWith(`/${l}/`));
   if (!lang) return null;
   const en = path.slice(lang.length + 1) || "/";
+  if (lang === "zh" && (en === VOCA_ARTICLES || en.startsWith(`${VOCA_ARTICLES}/`))) return { lang, en: VOCA_ARTICLES };
   return localTwinOf(en, lang) ? { lang, en } : null;
 };
 
