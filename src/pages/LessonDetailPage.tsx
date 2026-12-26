@@ -602,7 +602,7 @@ const LessonDetailPage = () => {
                         <h3 className="text-lg font-bold text-foreground"><bdi>{note(g.title)}</bdi></h3>
                       </div>
                       {g.structure && (
-                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow"><bdi>{g.structure}</bdi></p>
+                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow"><bdi>{note(g.structure)}</bdi></p>
                       )}
                       <p className="text-sm text-muted-foreground mb-4">{note(g.explanation)}</p>
                       {g.examples?.length > 0 && (

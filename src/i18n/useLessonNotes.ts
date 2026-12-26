@@ -12,6 +12,9 @@ type Table = Record<string, string>;
 
 const loaders: Record<string, () => Promise<{ default: Table }>> = {
   ar: () => import("./lessonNotes/ar.json"),
+  de: () => import("./lessonNotes/de.json"),
+  zh: () => import("./lessonNotes/zh.json"),
+  id: () => import("./lessonNotes/id.json"),
 };
 const tables: Record<string, Table> = {};
 
