@@ -37,7 +37,7 @@ export const PAGE_FAQS = {
     ["Are the classes in English or Arabic?", "Both. You choose the English track or the Arabic track.", "هل الشرح بالعربية أم بالإنجليزية؟", "بالاثنتين. تختار المسار العربي أو المسار الإنجليزي."],
   ],
   "/pricing": [
-    ["How much do Korean classes cost?", "Group classes are $60 a month for 4 live classes. Some countries have a local price, and this page shows the price for your country.", "كم تكلفة حصص الكورية؟", "الحصص الجماعية 60 دولارًا في الشهر مقابل 4 حصص مباشرة. ولبعض الدول سعر محلي، وتعرض هذه الصفحة سعر بلدك."],
+    ["How much do Korean classes cost?", "The price depends on your country. Group classes are from $25 to $60 a month for 4 live classes, and this page shows the price in your own currency.", "كم تكلفة حصص الكورية؟", "السعر حسب البلد. الحصص الجماعية من 25 إلى 60 دولارًا في الشهر مقابل 4 حصص مباشرة، وفي مصر بالجنيه. وتعرض هذه الصفحة السعر بعملة بلدك."],
     ["Does the plan renew automatically?", "No. Every payment is one-time, and nothing is charged automatically.", "هل يتجدد الاشتراك تلقائيًا؟", "لا. كل دفعة تُسدَّد مرة واحدة، ولا يُخصم شيء تلقائيًا."],
     ["What if I don't like the first class?", "If your first paid class isn't right for you, Klovers refunds you or books you another class.", "ماذا لو لم تناسبني الحصة الأولى؟", "إذا لم تناسبك أول حصة مدفوعة، تعيد لك كلوفرز المبلغ أو تحجز لك حصة أخرى."],
     ["How can I pay?", "In Egypt by InstaPay or by card. Outside Egypt by card through Stripe.", "كيف أدفع؟", "في مصر عبر InstaPay أو بالبطاقة. وخارج مصر بالبطاقة عبر Stripe."],

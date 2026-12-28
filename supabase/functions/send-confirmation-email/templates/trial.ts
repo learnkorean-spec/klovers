@@ -783,7 +783,7 @@ export function buildTrialFollowupDay1Email(p: EmailPayload) {
     html: brandWrapper(`
       <h1 style="color: ${BRAND_DARK}; font-size: 22px;">Hi ${p.name}! </h1>
       <p>How was your trial class yesterday? We hope you loved it.</p>
-      <p>If you're ready to keep going, here are our plans — <strong>group classes from just $25</strong> and private 1-on-1 if you want dedicated attention.</p>
+      <p>If you're ready to keep going, here are our plans: group classes, or private 1-on-1 if you want dedicated attention. <strong>The page shows the price for your country.</strong></p>
       <div style="background-color: ${BRAND_GRAY}; border-left: 4px solid ${BRAND_YELLOW}; padding: 14px 18px; border-radius: 4px; margin: 16px 0;">
         <p style="margin: 0 0 8px; font-weight: bold;">Why students stay with us:</p>
         <ul style="margin: 6px 0 0; padding-left: 20px; color: ${BRAND_TEXT}; line-height: 1.7;">

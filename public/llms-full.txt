@@ -67,7 +67,7 @@ How many students are in a group class? Groups are kept small so each learner ge
 
 Which platform do the classes use? All live classes run on Google Meet. The link is sent before each session and no download is needed.
 
-How much does it cost? Live group classes are $60 a month for 4 live classes. Some countries have local pricing (Egypt is priced in Egyptian pounds). The pricing page shows the price for the learner's country.
+How much does it cost? It depends on the learner's country. Live group classes are from $25 to $60 a month for 4 live classes, and Egypt is priced in Egyptian pounds. The pricing page shows the price in the learner's currency.
 
 Can I cancel or get a refund? If a student is not satisfied after the first paid class, Klovers refunds or rebooks. After that, refunds are prorated for unused sessions.
 
