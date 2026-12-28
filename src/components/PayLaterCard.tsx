@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/LanguageContext";
+import AskOnWhatsApp from "@/components/AskOnWhatsApp";
 
 type Result =
   | { status: "sent" | "already_sent"; invite_link: string | null }
@@ -12,9 +13,15 @@ type Result =
   | { status: "no_group" }
   | { status: "waiting"; needed: number };
 
-/** "Pay later": keeps the booking and sends the details on Telegram. A group opens at 3 students. */
+/**
+ * "Pay later": keeps the booking and sends the details on Telegram. A group opens at 3 students.
+ * `bank`: outside Egypt this is the only way to book. The student pays later by
+ * bank transfer and writes to Re for the account details.
+ */
 export default function PayLaterCard(
-  { enrollmentId, booking, isGroup = false }: { enrollmentId?: string; booking?: () => Record<string, unknown>; isGroup?: boolean },
+  { enrollmentId, booking, isGroup = false, bank = false, onBook }: {
+    enrollmentId?: string; booking?: () => Record<string, unknown>; isGroup?: boolean; bank?: boolean; onBook?: () => void;
+  },
 ) {
   const { language } = useLanguage();
   const navigate = useNavigate();
@@ -22,9 +29,17 @@ export default function PayLaterCard(
   const [result, setResult] = useState<Result | null>(null);
   const [failed, setFailed] = useState(false);
   const say = (en: string, ar: string) => (language === "ar" ? ar : de(en));
+  const askBank = (
+    <AskOnWhatsApp
+      label={say("Ask for the bank details on WhatsApp", "طلب بيانات الحساب البنكي على واتساب")}
+      message={say("Hi, I booked a class on Klovers and I would like to pay by bank transfer. Please send me the account details.", "مرحبًا، حجزت حصصًا على Klovers وأريد الدفع بتحويل بنكي. أرجو إرسال بيانات الحساب.")}
+      cta="bank_transfer_details"
+    />
+  );
 
   const payLater = async () => {
     setBusy(true);
+    onBook?.();
     setFailed(false);
     const { data, error } = await supabase.functions.invoke("pay-later", {
       body: booking ? { action: "card", ...booking() } : { enrollment_id: enrollmentId },
@@ -40,7 +55,10 @@ export default function PayLaterCard(
         {!result && (
           <>
             <p className="text-sm text-muted-foreground">
-              {isGroup
+              {bank ? say(
+                "Book now and pay later by bank transfer. After booking, message us on WhatsApp and we send you the account details.",
+                "احجز الآن وادفع لاحقًا بتحويل بنكي. بعد الحجز، تواصل معنا على واتساب لنرسل لك بيانات الحساب.",
+              ) : isGroup
                 ? say(
                   "Not paying now? Keep your seat: when your group has 3 students we send the group link and payment details on Telegram.",
                   "لن تدفع الآن؟ احتفظ بمقعدك، وعندما يصبح في مجموعتك 3 طلاب يصلك رابط المجموعة وتفاصيل الدفع على تيليجرام.",
@@ -50,8 +68,8 @@ export default function PayLaterCard(
                   "لن تدفع الآن؟ احتفظ بحجزك، وستصلك الباقة والمواعيد في مجموعة تيليجرام.",
                 )}
             </p>
-            <Button variant="outline" className="w-full min-h-11" onClick={payLater} disabled={busy}>
-              {busy ? say("One moment...", "لحظة...") : say("Pay later", "ادفع لاحقاً")}
+            <Button variant={bank ? "default" : "outline"} className="w-full min-h-11" onClick={payLater} disabled={busy}>
+              {busy ? say("One moment...", "لحظة...") : bank ? say("Book now, pay later", "احجز الآن وادفع لاحقًا") : say("Pay later", "ادفع لاحقاً")}
             </Button>
           </>
         )}
@@ -83,6 +101,7 @@ export default function PayLaterCard(
         {result?.status === "no_group" && (
           <p className="text-sm">{say("Your booking is saved. We will send your group link on Telegram soon.", "حجزك محفوظ، وسنرسل لك رابط المجموعة على تيليجرام قريباً.")}</p>
         )}
+        {result && bank && askBank}
         {failed && <p className="text-sm text-destructive">{say("Something went wrong. Try again.", "حدثت مشكلة، حاول مرة أخرى.")}</p>}
         {result && (
           <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>

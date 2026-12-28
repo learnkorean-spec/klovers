@@ -5,6 +5,7 @@
 // paid (stripe-webhook, product_type "hu_group"). Egypt pays manually instead.
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { BANK_EN, CLASS_CARD_PAYMENT, PAY_WHATSAPP } from "../_shared/bankPay.ts";
 import { courseOf, huUsdPrice, isEgypt } from "../_shared/huGroup.ts";
 
 const SITE = "https://kloversegy.com";
@@ -31,6 +32,10 @@ Deno.serve(async (req) => {
   // Country first (a suggested-class seat has no label), label second.
   const { data: slot } = await supabase.from("hu_group_slots").select("name, course_language").eq("id", seat.slot_id).maybeSingle();
   const course = courseOf(slot);
+  // Cards are off for now: an older message may still carry this link.
+  if (!CLASS_CARD_PAYMENT) {
+    return page(`${BANK_EN.split("\n")[0]} <a href="${PAY_WHATSAPP}">WhatsApp</a>. Your seat stays saved.`, 200);
+  }
   const usd = huUsdPrice(seat, course);
   if (!usd) return page("We could not work out your price. Please message us on Telegram.", 409);
   // Without this secret stripe-webhook refuses every event: the money would be

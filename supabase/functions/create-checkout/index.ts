@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { CLASS_CARD_PAYMENT } from "../_shared/bankPay.ts";
 
 const ALLOWED_ORIGINS = [
   "https://kloversegy.com",
@@ -266,6 +267,9 @@ serve(async (req) => {
     if (!VALID_TIERS.includes(tier)) throw new Error("Invalid tier");
     if (!VALID_CLASS_TYPES.includes(classType)) throw new Error("Invalid classType");
     if (!VALID_DURATIONS.includes(Number(duration) as Duration)) throw new Error("Invalid duration");
+
+    // Classes are paid by bank transfer for now (Re, 28 Dec 2026).
+    if (!CLASS_CARD_PAYMENT) throw new Error("Card payment is not available right now");
 
     // Without this secret stripe-webhook refuses every event: the student would
     // pay and get no enrollment. No payment page until it is set.

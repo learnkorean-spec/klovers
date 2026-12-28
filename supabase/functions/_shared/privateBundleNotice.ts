@@ -5,6 +5,8 @@
 //
 // Arabic is masculine (neutral) Standard Arabic: Re's standing rule.
 
+import { BANK_AR, VODAFONE_AR } from "./bankPay.ts";
+
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
@@ -14,8 +16,8 @@ const SITE = "https://kloversegy.com";
 export function bundleNoticeText(b: { total_classes: number; total_price: number; credit_applied?: number | null; currency: string | null }): string {
   const currency = b.currency || "EGP";
   const how = currency === "EGP"
-    ? `ادفع عن طريق إنستا باي على الرقم ${INSTAPAY_NUMBER}.`
-    : "ستصلك طريقة الدفع من المعلّم.";
+    ? `ادفع عن طريق إنستا باي على الرقم ${INSTAPAY_NUMBER}.\n${VODAFONE_AR}`
+    : BANK_AR;
   const credit = Number(b.credit_applied ?? 0);
   const due = credit > 0 ? `\nدُفع منها ${credit} ${currency}، والمتبقي ${Math.max(0, b.total_price - credit)} ${currency}.` : "";
   return `باقتك في Klovers: ${b.total_classes} حصص بقيمة ${b.total_price} ${currency} 📦${due}\n${how}\n` +

@@ -3,6 +3,10 @@
 // an unpaid one, with the link back to the card step in her message. Stripe
 // still decides the price when she pays.
 
+// While cards are off (bankPay.ts) the same booking is paid by bank transfer:
+// no card link is kept, so nothing sends her to a closed card page.
+import { CLASS_CARD_PAYMENT } from "./bankPay.ts";
+
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
@@ -35,15 +39,16 @@ export async function cardBooking(supabase: Db, userId: string, body: Record<str
     timezone: text(body.timezone, 60),
     study_focus: plan === "private" ? text(body.study_focus, 300) : null,
   };
-  const note = `[card_link https://kloversegy.com${path}]`;
+  const note = CLASS_CARD_PAYMENT ? `[card_link https://kloversegy.com${path}]` : "";
+  const method = CLASS_CARD_PAYMENT ? "card" : "bank_transfer";
 
   const { data: open } = await supabase.from("enrollments")
     .select("id, admin_notes").eq("user_id", userId).eq("plan_type", plan)
-    .eq("approval_status", "PENDING_PAYMENT").eq("payment_method", "card").is("deleted_at", null)
+    .eq("approval_status", "PENDING_PAYMENT").in("payment_method", ["card", "bank_transfer"]).is("deleted_at", null)
     .order("created_at", { ascending: false }).limit(1);
   if (open?.[0]) {
-    const notes = String(open[0].admin_notes ?? "").replace(/\[card_link [^\]]*\]/, note);
-    const { error } = await supabase.from("enrollments").update({ ...fields, admin_notes: notes }).eq("id", open[0].id);
+    const notes = [String(open[0].admin_notes ?? "").replace(/\[card_link [^\]]*\]\n?/, "").trim(), note].filter(Boolean).join("\n") || null;
+    const { error } = await supabase.from("enrollments").update({ ...fields, payment_method: method, admin_notes: notes }).eq("id", open[0].id);
     if (error) throw error;
     return open[0].id;
   }
@@ -51,11 +56,11 @@ export async function cardBooking(supabase: Db, userId: string, body: Record<str
     ...fields,
     user_id: userId,
     payment_provider: "manual",
-    payment_method: "card",
+    payment_method: method,
     payment_status: "PENDING_PAYMENT",
     approval_status: "PENDING_PAYMENT",
     status: "PENDING_PAYMENT",
-    admin_notes: note,
+    admin_notes: note || null,
   }).select("id").single();
   if (error) throw error;
   return data.id;

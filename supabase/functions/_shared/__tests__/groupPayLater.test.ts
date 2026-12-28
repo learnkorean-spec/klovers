@@ -22,9 +22,12 @@ describe("group pay later", () => {
   it("says how many are still missing", () => {
     expect(groupWaitingText("Sara", "الهانغل", 2)).toContain("طالبين");
   });
-  it("sends a card payer to the card page, not InstaPay", () => {
-    const text = groupPayText("Sara", { ...e, admin_notes: "[card_link https://kloversegy.com/enroll-now?step=4]" }, "x", null);
-    expect(text).toContain("https://kloversegy.com/enroll-now?step=4");
+  it("sends a student outside Egypt to WhatsApp for the bank details, never to the card page", () => {
+    const text = groupPayText("Sara", { ...e, currency: "USD", admin_notes: "[card_link https://kloversegy.com/enroll-now?step=4]" }, "x", null);
+    expect(text).toContain("تحويل بنكي");
+    expect(text).toContain("https://wa.me/201010003084");
+    expect(text).toContain("/pay/e1");
+    expect(text).not.toContain("enroll-now?step=4");
     expect(text).not.toContain("01126762062");
   });
   it("leaves older paid group bookings alone", async () => {

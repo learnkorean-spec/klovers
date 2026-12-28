@@ -331,10 +331,10 @@ const CourseEnrollPage = () => {
                       <>
                         {price.currency === "EGP" && (
                           <Button type="button" size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }} onClick={payNow}>
-                            {tr("Pay now with InstaPay", "ادفع الآن بإنستا باي")}
+                            {tr("Pay now with InstaPay or Vodafone Cash", "ادفع الآن بإنستا باي أو فودافون كاش")}
                           </Button>
                         )}
-                        <PayLaterCard booking={booking} />
+                        <PayLaterCard booking={booking} bank={price.currency !== "EGP"} />
                         {payFailed && <p className="mt-2 text-sm text-destructive">{tr("Something went wrong. Try again.", "حدثت مشكلة، حاول مرة أخرى.")}</p>}
                       </>
                     )}
@@ -351,8 +351,11 @@ const CourseEnrollPage = () => {
                 <p className="mt-2 text-sm text-foreground/70">
                   {classType === "group"
                     ? tr(
-                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (card outside Egypt, InstaPay in Egypt).",
-                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (بالبطاقة خارج مصر، أو إنستا باي داخل مصر).")
+                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (InstaPay or Vodafone Cash in Egypt, bank transfer elsewhere).",
+                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (إنستا باي أو فودافون كاش داخل مصر، وتحويل بنكي خارجها).")
+                    : price?.currency !== "EGP" ? tr(
+                      "Book now and pay later by bank transfer: message us on WhatsApp for the account details. Your booking details go to your private Telegram group. Each extra weekly day is charged as another package.",
+                      "احجز الآن وادفع لاحقًا بتحويل بنكي: تواصل معنا على واتساب للحصول على بيانات الحساب. تصلك تفاصيل الحجز في مجموعة تيليجرام الخاصة بك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")
                     : tr(
                       "Pay now or later. Your booking details go to your private Telegram group, and after payment you get your class link and dashboard. Each extra weekly day is charged as another package.",
                       "ادفع الآن أو لاحقاً. تصلك تفاصيل الحجز في مجموعة تيليجرام الخاصة بك، وبعد الدفع يصلك رابط الحصة ولوحتك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")}

@@ -24,7 +24,7 @@ import {
   unsubscribeFooter, brandWrapper, brandButton,
 } from "./common.ts";
 
-// The only manual payment method is InstaPay, on this number.
+// InstaPay number (Egypt).
 const INSTAPAY_PHONE = "01126762062";
 const WA_URL = "https://wa.me/201010003084";
 
@@ -64,6 +64,8 @@ function formatAmount(p: EmailPayload): string {
   if (p.amount === undefined || p.amount === null) return "";
   return p.currency === "EGP"
     ? `${p.amount.toLocaleString()} EGP`
+    : p.currency && p.currency !== "USD"
+    ? `${p.amount.toLocaleString()} ${p.currency}`
     : `$${p.amount}`;
 }
 
@@ -78,19 +80,28 @@ function amountBox(amountStr: string, isAr: boolean): string {
     </div>`;
 }
 
-// InstaPay is the only manual payment method.
-function methodsBox(isAr: boolean): string {
+// Egypt: InstaPay or Vodafone Cash. Elsewhere: bank transfer, details on WhatsApp.
+function methodsBox(isAr: boolean, currency?: string | null): string {
+  if (currency && currency !== "EGP") {
+    return `
+    <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
+      <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">${isAr ? "طريقة الدفع" : "Payment method"}</p>
+      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">${isAr ? "تحويل بنكي. راسلنا على واتساب لنرسل لك بيانات الحساب." : "Bank transfer. Message us on WhatsApp and we will send you the account details."}</p>
+    </div>`;
+  }
   if (isAr) {
     return `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">طريقة الدفع</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">إنستا باي — <strong style="direction: ltr; unicode-bidi: embed;">${INSTAPAY_PHONE}</strong></p>
+      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">فودافون كاش: راسلنا على واتساب للحصول على الرقم.</p>
     </div>`;
   }
   return `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">Payment method</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">InstaPay — <strong>${INSTAPAY_PHONE}</strong></p>
+      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">Vodafone Cash: message us on WhatsApp for the number.</p>
     </div>`;
 }
 
@@ -124,7 +135,7 @@ export function buildPaymentMethodReminderEmail(p: EmailPayload) {
           : `<p>حصتك الأولى على وشك البدء.</p>`}
         <p>إليك تفاصيل الدفع حتى يكون مقعدك جاهزاً قبل بدايتها.</p>
         ${amountBox(amountStr, true)}
-        ${methodsBox(true)}
+        ${methodsBox(true, p.currency)}
         <p>بعد التحويل، ارفع صورة الإيصال من صفحة الدفع الخاصة بك:</p>
         <div style="margin: 24px 0; text-align: center;">
           ${brandButton("صفحة الدفع", payUrl)}
@@ -145,7 +156,7 @@ export function buildPaymentMethodReminderEmail(p: EmailPayload) {
         : `<p>Your first class is about to start.</p>`}
       <p>Here are the payment details, so your seat is ready before it begins.</p>
       ${amountBox(amountStr, false)}
-      ${methodsBox(false)}
+      ${methodsBox(false, p.currency)}
       <p>Once you've transferred, upload the receipt from your payment page:</p>
       <div style="margin: 24px 0; text-align: center;">
         ${brandButton("Payment page", payUrl)}
@@ -175,7 +186,7 @@ export function buildReceiptNudgeEmail(p: EmailPayload) {
           ? `<p>مقعدك في المجموعة التي بدأت يوم <strong>${dateStr}</strong> ما زال محفوظاً باسمك.</p>`
           : `<p>مقعدك في المجموعة ما زال محفوظاً باسمك.</p>`}
         ${amountBox(amountStr, true)}
-        ${methodsBox(true)}
+        ${methodsBox(true, p.currency)}
         <p>متى أحببت إتمام الدفع، ارفع صورة الإيصال من صفحة الدفع الخاصة بك:</p>
         <div style="margin: 24px 0; text-align: center;">
           ${brandButton("صفحة الدفع", payUrl)}
@@ -194,7 +205,7 @@ export function buildReceiptNudgeEmail(p: EmailPayload) {
         ? `<p>Your seat in the group that started on <strong>${dateStr}</strong> is still held in your name.</p>`
         : `<p>Your seat in the group is still held in your name.</p>`}
       ${amountBox(amountStr, false)}
-      ${methodsBox(false)}
+      ${methodsBox(false, p.currency)}
       <p>Whenever you'd like to complete the payment, upload the receipt from your payment page:</p>
       <div style="margin: 24px 0; text-align: center;">
         ${brandButton("Payment page", payUrl)}

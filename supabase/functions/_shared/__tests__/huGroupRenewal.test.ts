@@ -16,10 +16,12 @@ describe("renewal message", () => {
     expect(text).toContain("01126762062");
     expect(text).not.toMatch(/[—–]/);
   });
-  it("gives the card link outside Egypt, in English for the Arabic course", () => {
+  it("asks for the bank details on WhatsApp outside Egypt, in English for the Arabic course", () => {
     const text = renewalText({ ...seat, country: "Germany", price_label: "$60 · 1 month (4 classes)" }, { ...slot, course_language: "arabic" }, 4, 4);
     expect(text).toContain("Paid: 4 classes");
-    expect(text).toContain("hu-group-checkout?c=abcdefgh1234");
+    expect(text).toContain("bank transfer");
+    expect(text).toContain("https://wa.me/201010003084");
+    expect(text).not.toContain("hu-group-checkout");
     expect(text).not.toMatch(/[\u0600-\u06FF]/);
   });
 });

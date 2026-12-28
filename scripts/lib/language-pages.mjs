@@ -79,7 +79,7 @@ const DE = {
         <li>Ein Klovers-Zertifikat nach jeder Stufe</li>
       </ul>
       <h2>Zahlung und Garantie</h2>
-      <p>Außerhalb Ägyptens zahlst du mit Karte über Stripe. Nichts wird automatisch abgebucht oder verlängert. Wenn dir die erste bezahlte Stunde nicht zusagt, erstatten wir das Geld oder buchen dich um. Alle Bedingungen stehen in den <a href="/terms">Nutzungsbedingungen (Englisch)</a>.</p>
+      <p>Außerhalb Ägyptens buchst du zuerst und zahlst später per Banküberweisung. Nichts wird automatisch abgebucht oder verlängert. Wenn dir die erste bezahlte Stunde nicht zusagt, erstatten wir das Geld oder buchen dich um. Alle Bedingungen stehen in den <a href="/terms">Nutzungsbedingungen (Englisch)</a>.</p>
       <h2>Unsicher, welcher Plan passt?</h2>
       <p>Beginne mit der kostenlosen Probestunde oder dem kostenlosen Einstufungstest. Beide zeigen dir, welche Stufe passt.</p>
       <p><a href="/de/free-trial">Kostenlose Probestunde buchen</a> · <a href="/de/placement-test">Kostenloser Einstufungstest</a> · <a href="/de/courses">Kurse</a></p>`),
@@ -111,7 +111,7 @@ const DE = {
       <ol>
         <li><strong>Plan wählen</strong>: Gruppenunterricht oder Einzelunterricht, dein Land und eine Dauer. Der Preis richtet sich nach deinem Land.</li>
         <li><strong>Termin</strong>: Wähle deine Koreanisch-Stufe, deine Zeitzone und deinen Wunschtag.</li>
-        <li><strong>Zahlen und anmelden</strong>: Außerhalb Ägyptens zahlst du mit Karte über Stripe. Jede Zahlung ist einmalig, nichts wird automatisch verlängert.</li>
+        <li><strong>Zahlen und anmelden</strong>: Außerhalb Ägyptens buchst du zuerst und zahlst später per Banküberweisung. Jede Zahlung ist einmalig, nichts wird automatisch verlängert.</li>
       </ol>
       <h2>Wie geht es weiter?</h2>
       <ol>
@@ -294,7 +294,7 @@ const ID = {
         <li>Sertifikat Klovers setelah setiap level</li>
       </ul>
       <h2>Pembayaran dan jaminan</h2>
-      <p>Di luar Mesir, bayar dengan kartu melalui Stripe. Tidak ada penagihan otomatis. Jika kelas berbayar pertama tidak cocok, kami mengembalikan uangmu atau menjadwalkan ulang. Syarat lengkap ada di halaman <a href="/terms">Ketentuan Layanan (bahasa Inggris)</a>.</p>
+      <p>Di luar Mesir, pesan dulu dan bayar nanti lewat transfer bank. Tidak ada penagihan otomatis. Jika kelas berbayar pertama tidak cocok, kami mengembalikan uangmu atau menjadwalkan ulang. Syarat lengkap ada di halaman <a href="/terms">Ketentuan Layanan (bahasa Inggris)</a>.</p>
       <h2>Belum yakin memilih paket?</h2>
       <p>Mulai dengan kelas percobaan gratis atau tes penempatan gratis. Keduanya menunjukkan level yang cocok untukmu.</p>
       <p><a href="/id/free-trial">Pesan kelas percobaan gratis</a> · <a href="/id/placement-test">Tes penempatan gratis</a> · <a href="/id/courses">Kursus</a></p>`),
@@ -326,7 +326,7 @@ const ID = {
       <ol>
         <li><strong>Pilih paket</strong>: kelas grup atau privat, negaramu, dan durasi. Harga mengikuti negaramu.</li>
         <li><strong>Jadwal</strong>: pilih level bahasa Koreamu, zona waktu, dan hari yang kamu inginkan.</li>
-        <li><strong>Bayar dan daftar</strong>: di luar Mesir, bayar dengan kartu melalui Stripe. Setiap pembayaran hanya sekali, tidak ada perpanjangan otomatis.</li>
+        <li><strong>Bayar dan daftar</strong>: di luar Mesir, pesan dulu dan bayar nanti lewat transfer bank. Setiap pembayaran hanya sekali, tidak ada perpanjangan otomatis.</li>
       </ol>
       <h2>Apa selanjutnya?</h2>
       <ol>
@@ -509,7 +509,7 @@ const ZH = {
         <li>每完成一个级别获得 Klovers 结业证书</li>
       </ul>
       <h2>付款与保障</h2>
-      <p>埃及以外的学员通过 Stripe 用银行卡付款。不会自动扣费。如果第一节付费课不适合你，我们会退款或为你改约。完整条款见<a href="/terms">服务条款（英文）</a>。</p>
+      <p>埃及以外的学员先预约，之后用银行转账付款。不会自动扣费。如果第一节付费课不适合你，我们会退款或为你改约。完整条款见<a href="/terms">服务条款（英文）</a>。</p>
       <h2>不确定选哪个方案？</h2>
       <p>先上免费体验课或做免费分级测试，两者都能告诉你适合哪个级别。</p>
       <p><a href="/zh/free-trial">预约免费体验课</a> · <a href="/zh/placement-test">免费分级测试</a> · <a href="/zh/courses">课程</a></p>`),
@@ -541,7 +541,7 @@ const ZH = {
       <ol>
         <li><strong>选择方案</strong>：小班课或私教课、你的国家和时长。价格由国家决定。</li>
         <li><strong>安排时间</strong>：选择你的韩语级别、时区和希望上课的日子。</li>
-        <li><strong>付款报名</strong>：埃及以外的学员通过 Stripe 用银行卡付款。每次付款都是一次性的，不会自动续费。</li>
+        <li><strong>付款报名</strong>：埃及以外的学员先预约，之后用银行转账付款。每次付款都是一次性的，不会自动续费。</li>
       </ol>
       <h2>接下来</h2>
       <ol>

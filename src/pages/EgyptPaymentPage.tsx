@@ -1,4 +1,4 @@
-import { deT } from "@/i18n/deRuntime";
+import { de, deT } from "@/i18n/deRuntime";
 import { useState, useEffect, useCallback } from "react";
 import KloverIcon from "@/components/KloverIcon";
 import { useParams, useNavigate } from "react-router-dom";
@@ -19,7 +19,8 @@ import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { useLanguage } from "@/contexts/LanguageContext";
 import PayLaterCard from "@/components/PayLaterCard";
 import { alertReceiptUploaded, runPrivateConfirmed } from "@/lib/privateConfirmed";
-import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { CLASS_CARD_PAYMENT, INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import AskOnWhatsApp from "@/components/AskOnWhatsApp";
 
 const METHOD_DETAIL_KEYS: Record<string, { labelKey: string; value: string }> = {
   instapay:      { labelKey: "payment.sendToInstapay", value: INSTAPAY_NUMBER },
@@ -98,7 +99,7 @@ const OrderSummary = ({ enrollment }: { enrollment: EnrollmentData }) => {
         )}
         <div className="flex justify-between text-sm border-t border-border pt-2">
           <span className="font-semibold text-foreground">{t("payment.total")}</span>
-          <span className="font-bold text-lg text-foreground">{Math.round(enrollment.amount).toLocaleString()} EGP</span>
+          <span className="font-bold text-lg text-foreground">{Number(enrollment.amount).toLocaleString("en-US", { maximumFractionDigits: 2 })} {enrollment.currency || "EGP"}</span>
         </div>
         {enrollment.due_at && (
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -247,15 +248,23 @@ const PaymentForm = ({
   onSubmit: (method: string, date: string, file: File, txRef: string) => void;
   submitting: boolean;
 }) => {
-  const { t } = useLanguage();
-  const [paymentMethod, setPaymentMethod] = useState("instapay");
+  const { t, language } = useLanguage();
+  // Outside Egypt: bank transfer only. Its details, and the Vodafone Cash
+  // number, are given on WhatsApp and never printed here (Re, 28 Dec 2026).
+  const bank = (enrollment.currency || "EGP") !== "EGP";
+  const say = (en: string, ar: string) => (language === "ar" ? ar : de(en));
+  const [paymentMethod, setPaymentMethod] = useState(
+    bank ? "bank_transfer" : enrollment.payment_method === "vodafone_cash" ? "vodafone_cash" : "instapay",
+  );
   const [paymentDate, setPaymentDate] = useState("");
   const [txRef, setTxRef] = useState("");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
 
   const METHODS = [
     { value: "instapay", label: t("payment.instapay"), icon: "badge-blossom" },
+    { value: "vodafone_cash", label: t("payment.vodafoneCash"), icon: "badge-blossom" },
   ];
+  const shownMethods = bank ? [{ value: "bank_transfer", label: t("payment.bankTransfer"), icon: "badge-blossom" }] : METHODS;
 
   const copyAccount = () => {
     const detail = METHOD_DETAIL_KEYS[paymentMethod];
@@ -278,8 +287,8 @@ const PaymentForm = ({
         {/* Payment Method */}
         <div className="space-y-2">
           <Label id="payment-method-label">{t("payment.paymentMethodRequired")}</Label>
-          <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-labelledby="payment-method-label">
-            {METHODS.map((m) => (
+          <div className={`grid gap-2 ${bank ? "grid-cols-1" : "grid-cols-2"}`} role="radiogroup" aria-labelledby="payment-method-label">
+            {shownMethods.map((m) => (
               <button
                 key={m.value}
                 type="button"
@@ -311,6 +320,24 @@ const PaymentForm = ({
               </Button>
             </div>
           </div>
+        )}
+
+        {paymentMethod === "bank_transfer" && (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">{t("payment.bankTransferHelp")}</p>
+            <AskOnWhatsApp
+              label={say("Ask for the bank details on WhatsApp", "طلب بيانات الحساب البنكي على واتساب")}
+              message={say("Hi, I booked a class on Klovers and I would like to pay by bank transfer. Please send me the account details.", "مرحبًا، حجزت حصصًا على Klovers وأريد الدفع بتحويل بنكي. أرجو إرسال بيانات الحساب.")}
+              cta="bank_transfer_details"
+            />
+          </div>
+        )}
+        {paymentMethod === "vodafone_cash" && (
+          <AskOnWhatsApp
+            label={say("Ask for the Vodafone Cash number on WhatsApp", "طلب رقم فودافون كاش على واتساب")}
+            message={say("Hi, I booked a class on Klovers and I would like to pay by Vodafone Cash. Please send me the number.", "مرحبًا، حجزت حصصًا على Klovers وأريد الدفع بفودافون كاش. أرجو إرسال الرقم.")}
+            cta="vodafone_cash_number"
+          />
         )}
 
         {/* Payment Date */}
@@ -415,7 +442,7 @@ const EgyptPaymentPage = () => {
       }
       // Booked to pay by card: she pays on the card step, not by InstaPay.
       const cardPath = (data as any).admin_notes?.match(/\[card_link https:\/\/kloversegy\.com(\/enroll-now\?[^\]\s]*)\]/)?.[1];
-      if (cardPath && data.approval_status === "PENDING_PAYMENT") {
+      if (CLASS_CARD_PAYMENT && cardPath && data.approval_status === "PENDING_PAYMENT") {
         navigate(cardPath, { replace: true });
         return;
       }
@@ -582,7 +609,7 @@ const EgyptPaymentPage = () => {
             )}
             <PaymentForm enrollment={enrollment} onSubmit={handleSubmit} submitting={submitting} />
             {["private", "group"].includes(enrollment.plan_type) && enrollment.approval_status === "PENDING_PAYMENT" && (
-              <PayLaterCard enrollmentId={enrollment.id} isGroup={enrollment.plan_type === "group"} />
+              <PayLaterCard enrollmentId={enrollment.id} isGroup={enrollment.plan_type === "group"} bank={(enrollment.currency || "EGP") !== "EGP"} />
             )}
           </>
         )}

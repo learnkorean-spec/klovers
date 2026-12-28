@@ -7,6 +7,7 @@
 // The enrollment stays unpaid. Progress is marked in enrollments.admin_notes,
 // so a second click or a second /start never sends the message twice.
 
+import { BANK_AR, BANK_EN, CLASS_CARD_PAYMENT, VODAFONE_AR, VODAFONE_EN } from "./bankPay.ts";
 import { startProfileAsk } from "./profileAsk.ts";
 import { getTelegramConfig, sendText } from "./telegram.ts";
 
@@ -74,13 +75,13 @@ export function dayLines(preferredTime: string | null, preferredDay: string | nu
 export const cardLink = (notes: string | null | undefined): string | null =>
   notes?.match(/\[card_link (https:\/\/kloversegy\.com\/[^\]\s]+)\]/)?.[1] ?? null;
 
-/** How to pay, in her message: the card page, or InstaPay and the receipt page. */
+/** How to pay, in her message: InstaPay in Egypt, bank transfer elsewhere, and the receipt page. */
 export function payLines(e: Pick<PayLaterEnrollment, "id" | "currency" | "admin_notes">): string[] {
-  const card = cardLink(e.admin_notes);
+  const card = CLASS_CARD_PAYMENT ? cardLink(e.admin_notes) : null;
   if (card) return ["ادفع بالكارت من هنا:", card];
-  if (e.currency && e.currency !== "EGP") return ["الدفع بالبطاقة: سيرسل لك المعلّم رابط الدفع."];
+  if (e.currency && e.currency !== "EGP") return [BANK_AR, `بعد التحويل ارفع الإيصال هنا: ${SITE}/pay/${e.id}`];
   return [
-    ...(e.currency === "EGP" ? ["طريقة الدفع:", "• إنستا باي: 01126762062"] : []),
+    ...(e.currency === "EGP" ? ["طريقة الدفع:", "• إنستا باي: 01126762062", `• ${VODAFONE_AR}`] : []),
     `بعد الدفع ارفع الإيصال هنا: ${SITE}/pay/${e.id}`,
   ];
 }
@@ -165,8 +166,8 @@ export function payLaterText(
       "",
       ...(confirmed ? [] : ["Your teacher will confirm the times here."]),
       ...(e.currency === "EGP"
-        ? ["Pay by InstaPay to 01126762062, then upload the receipt:", `${SITE}/pay/${e.id}`]
-        : ["Your teacher will send you the card payment link."]),
+        ? ["Pay by InstaPay to 01126762062.", VODAFONE_EN, "Then upload the receipt:", `${SITE}/pay/${e.id}`]
+        : [BANK_EN, "After the transfer, upload the receipt:", `${SITE}/pay/${e.id}`]),
       "",
       `📊 Your dashboard:\n${SITE}/dashboard`,
     ].join("\n");

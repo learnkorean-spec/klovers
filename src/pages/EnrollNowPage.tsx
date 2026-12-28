@@ -26,7 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchPrivateAvailability } from "@/lib/privateAvailability";
 import { LEVEL_SELECT_OPTIONS, normalizeLevel, getLevelByKey } from "@/constants/levels";
-import { WHATSAPP_BASE } from "@/lib/siteConfig";
+import { CLASS_CARD_PAYMENT, WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp, logLeadEvent } from "@/lib/leadTracking";
 import { getAttribution } from "@/lib/leadSession";
 import { CURRENCY_NAMES_AR, chargedText, localPriceText } from "@/lib/localPrice";
@@ -172,7 +172,9 @@ const EnrollNowPage = () => {
   // (see "no phone anywhere in the enroll flow" — Nov 2026).
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
-  const [egyptPaymentMethod, setEgyptPaymentMethod] = useState<string>("");
+  const [pickedEgyptMethod, setEgyptPaymentMethod] = useState<string>("");
+  // Cards are off for now: "card" kept from before counts as nothing chosen.
+  const egyptPaymentMethod = pickedEgyptMethod === "card" && !CLASS_CARD_PAYMENT ? "" : pickedEgyptMethod;
   const nav = useNavigate();
 
   // Rehydrate from URL params first, then localStorage draft as fallback
@@ -572,6 +574,8 @@ const EnrollNowPage = () => {
   // create-checkout applies; InstaPay stays in EGP.
   const egyptCard = isEgypt && egyptPaymentMethod === "card";
   const payByCard = !isEgypt || egyptCard;
+  // Outside Egypt with cards off: book now, pay later by bank transfer (Re, 28 Dec 2026).
+  const bankOnly = payByCard && !CLASS_CARD_PAYMENT;
   // A code is only valid in one currency: drop it when the method (EGP <-> USD) changes.
   useEffect(() => { setPromoApplied(null); }, [payByCard, selectedCountry]);
   const priced = useMemo(() => {
@@ -615,6 +619,8 @@ const EnrollNowPage = () => {
 
   const phoneDigits = phone.replace(/[^0-9]/g, "");
   const phoneIsValid = phoneDigits.length >= 8 && phoneDigits.length <= 15;
+
+  const canBookLater = !!userId && !!duration && finalPrice !== null && !!selectedLevel && preferredDays.length > 0 && phoneIsValid;
 
   const canProceedStep1 = !!selectedCountry && !!tier && !!duration;
 
@@ -810,7 +816,7 @@ const EnrollNowPage = () => {
           duration: `${duration}mo`,
           schedule: preferredDays.join("/"),
           timezone: timezone,
-          source: isEgypt ? "egypt" : "stripe",
+          source: isEgypt ? "egypt" : CLASS_CARD_PAYMENT ? "stripe" : "bank_transfer",
           user_id: userId || undefined,
           utm_source: attribution.utm_source,
           utm_medium: attribution.utm_medium,
@@ -882,6 +888,9 @@ const EnrollNowPage = () => {
       await handleEgyptOrder();
       return;
     }
+
+    // Paid later by bank transfer: the booking button below does it.
+    if (bankOnly) return;
 
     // Auth is enforced — user must be logged in at this point
 
@@ -1642,7 +1651,8 @@ const EnrollNowPage = () => {
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { value: "instapay",      label: isAr ? "إنستا باي" : de("InstaPay") },
-                      { value: "card",          label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : de("Card (Visa / Mastercard)") },
+                      { value: "vodafone_cash", label: isAr ? "فودافون كاش" : "Vodafone Cash" },
+                      ...(CLASS_CARD_PAYMENT ? [{ value: "card", label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : de("Card (Visa / Mastercard)") }] : []),
                     ].map((m) => (
                       <button
                         key={m.value}
@@ -1664,14 +1674,14 @@ const EnrollNowPage = () => {
                 </div>
               )}
 
-              <Button
+              {!(bankOnly && canBookLater) && <Button
                 type="button"
                 className="w-full"
                 size="lg"
                 disabled={!duration || loading || (isEgypt && !egyptPaymentMethod)}
                 onClick={handlePay}
               >
-                {loading ? (!payByCard ? t("enrollNow.creatingOrder") : t("enrollNow.redirectingPayment")) : !payByCard ? (
+                {bankOnly ? (isAr ? "إكمال بيانات الحجز" : isId ? "Lengkapi data pemesanan" : de("Complete your booking details")) : loading ? (!payByCard ? t("enrollNow.creatingOrder") : t("enrollNow.redirectingPayment")) : !payByCard ? (
                   <>
                     <KloverIcon name="badge-blossom" className="mr-2 h-4 w-4" />
                     {t("enrollNow.confirmOrder")} ({finalPrice !== null ? money(finalPrice, currency) : "—"})
@@ -1682,11 +1692,18 @@ const EnrollNowPage = () => {
                     {t("enrollNow.payNow")} {finalPrice !== null ? money(finalPrice, currency) : "—"} {t("enrollNow.now")}
                   </>
                 )}
-              </Button>
+              </Button>}
 
-              {payByCard && userId && duration && finalPrice !== null && selectedLevel && preferredDays.length > 0 && phoneIsValid && (
+              {payByCard && canBookLater && (
                 <PayLaterCard
                   isGroup={classType === "group"}
+                  bank={bankOnly}
+                  onBook={bankOnly ? () => {
+                    submitLead();
+                    const contact = { ...(resolvedCountry ? { country: resolvedCountry } : {}), ...(phone.trim() ? { phone: phone.trim() } : {}) };
+                    if (userId && Object.keys(contact).length) supabase.from("profiles").update(contact).eq("user_id", userId).then(() => {});
+                    track.initiateCheckout({ value: finalPrice ?? 0, currency });
+                  } : undefined}
                   booking={() => ({
                     plan_type: classType,
                     duration,
@@ -1706,6 +1723,8 @@ const EnrollNowPage = () => {
               <p className="text-xs text-center text-muted-foreground">
                 {!payByCard
                   ? t("enrollNow.redirectReceipt")
+                  : bankOnly
+                    ? (isAr ? "لا يوجد دفع الآن. بعد التحويل يُرفع الإيصال ويُفعَّل التسجيل بعد المراجعة." : isId ? "Tidak ada pembayaran sekarang. Setelah transfer, unggah buktinya dan kami aktifkan setelah dicek." : de("Nothing to pay now. After the transfer you upload the receipt, and we activate your place once we have checked it."))
                   : userId
                     ? t("enrollNow.securePaymentSignedIn")
                     : t("enrollNow.securePayment")}

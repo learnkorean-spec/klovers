@@ -10,7 +10,13 @@ export const ENROLL_URL = `${SITE_URL}/enroll-now`;
 
 export const RETURNING_STUDENT_CODE = "KLOVERSOLDSTUDENT1";
 
-// The only manual payment method: InstaPay, to this number (Re, 22 Dec 2026).
+// Card payment for classes is off for now (Re, 28 Dec 2026). Egypt pays by
+// InstaPay or Vodafone Cash; everyone else books, pays later by bank transfer,
+// and writes to Re for the account details. The same switch for the server is
+// in supabase/functions/_shared/bankPay.ts.
+export const CLASS_CARD_PAYMENT: boolean = false;
+
+// InstaPay goes to this number (Re, 22 Dec 2026).
 export const INSTAPAY_NUMBER = "01126762062";
 
 // Temporarily disable trial-confirmation emails while admin reorganizes

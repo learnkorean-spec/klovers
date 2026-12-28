@@ -63,6 +63,11 @@ const EnrollPage = () => {
       if (profile?.country) setUserCountry(profile.country);
       // The profile's timezone wins over the browser's when we have one.
       if ((profile as any)?.timezone) setTimezone((profile as any).timezone);
+      // This form takes a receipt for an Egyptian payment. Everyone else books
+      // on /enroll-now and pays later by bank transfer (Re, 28 Dec 2026).
+      if (normalizeCountry(profile?.country ?? "", (profile as any)?.timezone || timezone) !== "Egypt") {
+        navigate("/enroll-now", { replace: true });
+      }
     };
     load();
   }, [navigate]);
@@ -238,6 +243,7 @@ const EnrollPage = () => {
                   <SelectTrigger aria-label={t("enrollForm.paymentMethod")}><SelectValue placeholder={t("enrollForm.paymentMethod")} /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="instapay">{t("enrollForm.instapay")}</SelectItem>
+                    <SelectItem value="vodafone_cash">{t("enrollForm.vodafoneCash")}</SelectItem>
                   </SelectContent>
                 </Select>
 

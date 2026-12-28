@@ -58,7 +58,7 @@ import { toast } from "@/hooks/use-toast";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Paperclip, Wallet, XCircle } from "lucide-react";
 import KloverIcon from "@/components/KloverIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { INSTAPAY_NUMBER, WHATSAPP_BASE } from "@/lib/siteConfig";
 import { amountDue } from "@/types/students";
 
 interface Props {
@@ -117,7 +117,9 @@ interface WeeklyClass {
 }
 
 // The value is what gets stored (Re reads it in MONEY IN); only the label is translated.
-const PAYMENT_METHODS = ["InstaPay"];
+// Egypt: InstaPay or Vodafone Cash. Any other currency: bank transfer (Re, 28 Dec 2026).
+const paymentMethods = (currency: string | null | undefined) =>
+  (currency || "EGP") === "EGP" ? ["InstaPay", "Vodafone Cash"] : ["Bank transfer"];
 const PAYMENT_METHOD_AR: Record<string, string> = {
   "Vodafone Cash": "فودافون كاش",
   Fawry: "فوري",
@@ -232,7 +234,8 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
   const [amount, setAmount] = useState("");
   const [currency, setCurrency] = useState("EGP");
   const [paidOn, setPaidOn] = useState(cairoToday());
-  const [method, setMethod] = useState(PAYMENT_METHODS[0]);
+  const [method, setMethod] = useState("InstaPay");
+  const payMethod = paymentMethods(currency).includes(method) ? method : paymentMethods(currency)[0];
   const [senderName, setSenderName] = useState("");
   const [note, setNote] = useState("");
   const [receipt, setReceipt] = useState<File | null>(null);
@@ -419,7 +422,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
       p_amount: value,
       p_currency: currency,
       p_paid_on: paidOn,
-      p_method: method,
+      p_method: payMethod,
       p_sender_name: senderName || null,
       p_note: note || null,
       p_bundle_id: bundle?.id ?? null,
@@ -623,8 +626,14 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
           <div className="rounded-lg border bg-ivory p-3 text-sm text-charcoal dark:bg-card dark:text-foreground">
             <p className="font-medium">{tr("How to pay", "طريقة الدفع", "Cara membayar")}</p>
             <p className="text-muted-foreground">
-              {tr("InstaPay on", "إنستا باي على الرقم", "InstaPay ke")}{" "}
-              <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.
+              {(bundle?.currency || "EGP") === "EGP" ? (
+                <>
+                  {tr("InstaPay on", "إنستا باي على الرقم", "InstaPay ke")}{" "}
+                  <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.{" "}
+                  {tr("Or Vodafone Cash: ask for the number on WhatsApp.", "أو فودافون كاش: يُطلب الرقم على واتساب.", "Atau Vodafone Cash: minta nomornya lewat WhatsApp.")}
+                </>
+              ) : tr("Bank transfer. Message us on WhatsApp for the account details.", "تحويل بنكي. بيانات الحساب تُطلب على واتساب.", "Transfer bank. Hubungi kami lewat WhatsApp untuk data rekening.")}{" "}
+              <a href={WHATSAPP_BASE} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline">{tr("WhatsApp", "واتساب", "WhatsApp")}</a>
             </p>
           </div>
 
@@ -687,11 +696,11 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
                 <label className="text-xs">
                   {tr("How you paid", "طريقة الدفع", "Cara bayar")}
                   <select
-                    value={method}
+                    value={payMethod}
                     onChange={e => setMethod(e.target.value)}
                     className="mt-1 w-full rounded-lg border bg-background px-2 py-1 text-sm"
                   >
-                    {PAYMENT_METHODS.map(m => <option key={m} value={m}>{methodLabel(m)}</option>)}
+                    {paymentMethods(currency).map(m => <option key={m} value={m}>{methodLabel(m)}</option>)}
                   </select>
                 </label>
               </div>

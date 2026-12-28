@@ -201,7 +201,6 @@
 "Select your preferred plan (Group or Private), duration, and complete the payment.": "Pilih paket (Grup atau Privat) dan durasi, lalu selesaikan pembayaran.",
 "View Pricing": "Lihat Harga",
 "Confirm Your Payment": "Konfirmasi Pembayaranmu",
-"In Egypt, upload your payment receipt on the enrollment page and it is reviewed before activation. Outside Egypt, card payment activates the enrollment automatically.": "Di Mesir, unggah bukti pembayaran di halaman pendaftaran dan kami periksa sebelum diaktifkan. Di luar Mesir, pembayaran kartu mengaktifkan pendaftaran secara otomatis.",
 "Enroll Now": "Daftar Sekarang",
 "Select your country": "Pilih negaramu",
 "Klovers student · Cairo": "Murid Klovers · Kairo",
@@ -276,5 +275,16 @@
 "About {0} in your currency.":"Sekitar {0} dalam mata uangmu.",
 "Charged as {0}": "Ditagih sebagai {0}",
 "About {0}": "Sekitar {0}",
-"/mo": "/bln"
+"/mo": "/bln",
+"In Egypt: InstaPay or Vodafone Cash. Outside Egypt: book first and pay later by bank transfer, after messaging us on WhatsApp for the account details. Upload the receipt and your place is activated after a manual check. Every payment is one-time; nothing renews or charges automatically.": "Di Mesir: InstaPay atau Vodafone Cash. Di luar Mesir: pesan dulu dan bayar nanti lewat transfer bank, setelah menghubungi kami di WhatsApp untuk data rekening. Unggah buktinya dan tempatmu diaktifkan setelah pemeriksaan manual. Setiap pembayaran hanya sekali, tidak ada perpanjangan otomatis.",
+"Upload your payment receipt and it is reviewed before activation. Outside Egypt you book first and pay later by bank transfer.": "Unggah bukti pembayaran dan kami periksa sebelum diaktifkan. Di luar Mesir, pesan dulu dan bayar nanti lewat transfer bank.",
+"Saving a seat is free. When the group has 3 students you get the payment details on Telegram (InstaPay or Vodafone Cash in Egypt, bank transfer elsewhere).": "Memesan tempat gratis. Saat grup sudah 3 siswa, detail pembayaran dikirim di Telegram (InstaPay atau Vodafone Cash di Mesir, transfer bank di negara lain).",
+"Pay now with InstaPay or Vodafone Cash": "Bayar sekarang dengan InstaPay atau Vodafone Cash",
+"Book now and pay later by bank transfer: message us on WhatsApp for the account details. Your booking details go to your private Telegram group. Each extra weekly day is charged as another package.": "Pesan sekarang dan bayar nanti lewat transfer bank: hubungi kami di WhatsApp untuk data rekening. Detail pesanan dikirim ke grup Telegram pribadimu. Setiap hari tambahan per minggu dihitung sebagai satu paket lagi.",
+"Book now and pay later by bank transfer. After booking, message us on WhatsApp and we send you the account details.": "Pesan sekarang dan bayar nanti lewat transfer bank. Setelah memesan, hubungi kami di WhatsApp dan kami kirim data rekeningnya.",
+"Book now, pay later": "Pesan sekarang, bayar nanti",
+"Ask for the bank details on WhatsApp": "Minta data rekening lewat WhatsApp",
+"Hi, I booked a class on Klovers and I would like to pay by bank transfer. Please send me the account details.": "Halo, saya sudah memesan kelas di Klovers dan ingin membayar lewat transfer bank. Tolong kirim data rekeningnya.",
+"Ask for the Vodafone Cash number on WhatsApp": "Minta nomor Vodafone Cash lewat WhatsApp",
+"Hi, I booked a class on Klovers and I would like to pay by Vodafone Cash. Please send me the number.": "Halo, saya sudah memesan kelas di Klovers dan ingin membayar dengan Vodafone Cash. Tolong kirim nomornya."
 }

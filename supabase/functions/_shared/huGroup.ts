@@ -3,6 +3,8 @@
 // Re, 19 Dec 2026: student picks a class, the bot catches them on Telegram at
 // that moment, asks for payment when 3 are in, links go out when she goes live.
 
+import { BANK_AR, BANK_EN, CLASS_CARD_PAYMENT, VODAFONE_AR } from "./bankPay.ts";
+
 // Same number as INSTAPAY_NUMBER in src/lib/siteConfig.ts.
 export const HU_INSTAPAY_NUMBER = "01126762062";
 
@@ -147,17 +149,17 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
     : seat.price_label;
   if (isEn(slot)) {
     const price = label ? `Price: ${label}${/month/.test(label) ? "" : " (4 classes a month)"}\n` : "";
-    const how = usd
+    const how = usd && CLASS_CARD_PAYMENT
       ? `Pay by card here (secure, through Stripe):\n${huPayUrl(seat)}\nYour seat is confirmed as soon as the payment goes through.`
-      : `I will send you the payment method for your country here shortly.`;
+      : `${BANK_EN}\nAfter the transfer, send the receipt here.`;
     return `The group is full 🎉 (${slot.min_to_run} students)\n${slotWhenEn(slot)}\n\n${price}${how}`;
   }
   const price = label ? `المبلغ: ${label}${/month/.test(label) ? "" : " (4 حصص في الشهر)"}\n` : "";
   const how = egypt
-    ? `ادفع عن طريق إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
-    : usd
+    ? `ادفع عن طريق إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\n${VODAFONE_AR}\nوابعت صورة التحويل هنا في الشات.`
+    : usd && CLASS_CARD_PAYMENT
     ? `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`
-    : `هنبعتلك هنا طريقة الدفع المناسبة لبلدك خلال وقت قصير، وبعدها ابعت صورة التحويل هنا في الشات.`;
+    : `${BANK_AR}\nوبعد التحويل ابعت صورة الإيصال هنا في الشات.`;
   return `المجموعة اكتملت 🎉 (${slot.min_to_run} طلاب)\n${slotWhen(slot, seat.timezone)}\n\n${price}${how}`;
 }
 
@@ -168,12 +170,12 @@ export const packageClasses = (label: string | null) => Number(/\((\d+) classes\
  * `took` counts only classes Re confirmed. Text in neutral Modern Standard Arabic. */
 export function renewalText(seat: HuSeat, slot: HuSlot, paidClasses: number, took: number): string {
   const course = courseOf(slot);
-  const card = !isEgypt(seat) && huUsdPrice(seat, course) !== null;
+  const card = CLASS_CARD_PAYMENT && !isEgypt(seat) && huUsdPrice(seat, course) !== null;
   const left = Math.max(0, paidClasses - took);
   if (isEn(slot)) {
     return `Hi ${seat.name} 👋\nYour paid classes in the Arabic group are finished.\n\n` +
       `Paid: ${paidClasses} classes\nTaken: ${took}\nLeft: ${left}\n\nTo keep your seat, renew the same package${seat.price_label ? ` (${seat.price_label})` : ""}.\n` +
-      (card ? `Pay by card here:\n${huPayUrl(seat)}` : `Write to us here and we will send you the payment method.`) +
+      (card ? `Pay by card here:\n${huPayUrl(seat)}` : `${BANK_EN}\nAfter the transfer, send the receipt here.`) +
       `\n\nWould you like to change the package or stop here? Just write to us in this chat.`;
   }
   const name = { hungarian: "المجرية", english: "الإنجليزية", arabic: "العربية" }[course];
@@ -184,20 +186,22 @@ export function renewalText(seat: HuSeat, slot: HuSlot, paidClasses: number, too
   return `مرحبًا ${seat.name} 👋\nاكتملت الحصص المدفوعة في مجموعة ${name}.\n\n` +
     `عدد الحصص المدفوعة: ${paidClasses}\nالحصص التي تم حضورها: ${took}\nالمتبقي: ${left}\n\nللاحتفاظ بالمقعد، يمكن تجديد الباقة نفسها${price}.\n` +
     (card ? `الدفع بالبطاقة من هذا الرابط:\n${huPayUrl(seat)}`
-      : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nثم إرسال صورة التحويل هنا.`
-      : `يكفي الرد هنا لنرسل طريقة الدفع المناسبة.`) +
+      : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\n${VODAFONE_AR}\nثم إرسال صورة التحويل هنا.`
+      : `${BANK_AR}\nوبعد التحويل يُرسل الإيصال هنا.`) +
     `\n\nلتغيير الباقة أو التوقف، يكفي كتابة ذلك في هذه المحادثة.`;
 }
 
 /** The class started and she has not paid yet: the link, and how to pay. */
 export function startedUnpaidText(seat: HuSeat, slot: HuSlot): string {
-  const card = !isEgypt(seat) && huUsdPrice(seat, courseOf(slot)) !== null;
+  const egypt = isEgypt(seat);
+  const card = CLASS_CARD_PAYMENT && !egypt && huUsdPrice(seat, courseOf(slot)) !== null;
   if (isEn(slot)) {
     return `Hi ${seat.name}, the group has started 🎉\n${slotWhenEn(slot)}${slot.start_date ? `\nFirst class: ${slot.start_date}` : ""}\n\nClass link:\n${slot.meeting_url}\n\n` +
-      (card ? `Your payment is still open. Pay by card here:\n${huPayUrl(seat)}` : "Your payment is still open. If you have paid, send the receipt here.");
+      (card ? `Your payment is still open. Pay by card here:\n${huPayUrl(seat)}` : `Your payment is still open. If you have paid, send the receipt here.${egypt ? "" : `\n${BANK_EN}`}`);
   }
   return `أهلاً ${seat.name}، المجموعة بدأت 🎉\n${slotWhen(slot, seat.timezone)}${slot.start_date ? `\nأول حصة: ${slot.start_date}` : ""}\n\nرابط الحصة:\n${slot.meeting_url}\n\n` +
     (card ? `الدفع لسه ما تمش. ادفع بالكارت من هنا:\n${huPayUrl(seat)}`
+      : !egypt ? `الدفع لسه ما تمش.\n${BANK_AR}\nوبعد التحويل ابعت صورة الإيصال هنا في الشات.`
       : `الدفع لسه ما تمش. إنستا باي على الرقم ${HU_INSTAPAY_NUMBER}، وابعت صورة التحويل هنا في الشات.`);
 }
 

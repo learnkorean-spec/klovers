@@ -38,8 +38,8 @@ const EN: LegalContent = {
     {
       heading: "Payments",
       paragraphs: [
-        "We accept InstaPay (Egypt) and card payment through Stripe.",
-        "Payments in Egypt are checked by hand before your enrolment is activated; card payments through Stripe are activated automatically. Every payment is one-time, with no automatic charges.",
+        "For classes we accept InstaPay and Vodafone Cash in Egypt, and bank transfer everywhere else.",
+        "Payments are checked by hand before your enrolment is activated. Every payment is one-time, with no automatic charges.",
       ],
     },
     {
@@ -111,8 +111,8 @@ const AR: LegalContent = {
     {
       heading: "الدفع",
       paragraphs: [
-        "نقبل إنستا باي (في مصر)، والدفع بالبطاقة عبر Stripe.",
-        "تُراجَع المدفوعات داخل مصر يدويًا قبل تفعيل الاشتراك، ويُفعَّل الدفع بالبطاقة عبر Stripe تلقائيًا. وكل دفعة تتم مرة واحدة، دون أي سحب تلقائي.",
+        "نقبل لدفع الحصص إنستا باي وفودافون كاش داخل مصر، والتحويل البنكي خارجها.",
+        "تُراجَع المدفوعات يدويًا قبل تفعيل الاشتراك. وكل دفعة تتم مرة واحدة، دون أي سحب تلقائي.",
       ],
     },
     {

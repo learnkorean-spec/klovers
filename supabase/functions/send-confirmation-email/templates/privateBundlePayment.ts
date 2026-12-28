@@ -155,7 +155,9 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
           : `<p><strong>المبلغ:</strong> ${amount} ${currency} للباقة كاملة.</p>`}
 
         <p style="margin-bottom: 4px;"><strong>طريقة الدفع</strong></p>
-        <p>إنستا باي على <strong dir="ltr">${INSTAPAY_NUMBER}</strong>.</p>
+        ${currency === "EGP"
+          ? `<p>إنستا باي على <strong dir="ltr">${INSTAPAY_NUMBER}</strong>، أو فودافون كاش (الرقم عبر واتساب).</p>`
+          : `<p>تحويل بنكي. بيانات الحساب تُرسل <a href="${WA_URL}">عبر واتساب</a>.</p>`}
 
         <p><strong>بعد التحويل</strong> ادخل صفحتك وارفع صورة الإيصال، وسأؤكد استلام المبلغ فور مراجعته.</p>
 
@@ -188,7 +190,9 @@ export function buildPrivateBundlePaymentEmail(p: EmailPayload) {
         : `<p><strong>Amount:</strong> ${amount} ${currency} for the whole package.</p>`}
 
       <p style="margin-bottom: 4px;"><strong>How to pay</strong></p>
-      <p>InstaPay on <strong dir="ltr">${INSTAPAY_NUMBER}</strong>.</p>
+      ${currency === "EGP"
+        ? `<p>InstaPay on <strong dir="ltr">${INSTAPAY_NUMBER}</strong>, or Vodafone Cash (ask for the number on WhatsApp).</p>`
+        : `<p>Bank transfer. <a href="${WA_URL}">Message us on WhatsApp</a> for the account details.</p>`}
 
       <p><strong>After you send it</strong>, open your page and upload a photo of the receipt. I will confirm it as soon as I see it.</p>
 
