@@ -12,7 +12,7 @@ import PaymentsBoard from "@/components/admin/PaymentsBoard";
 const AdminPayments = () => (
   <AdminShell activeId="payments-board">
     <div id="main-content">
-      <div className="mx-auto w-full max-w-3xl px-3 py-4 sm:px-5 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-5 sm:py-8">
         <PaymentsBoard />
       </div>
     </div>

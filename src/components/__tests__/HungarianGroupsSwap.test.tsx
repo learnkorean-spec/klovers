@@ -33,7 +33,7 @@ describe("HungarianGroups swap hint", () => {
   it("shows no hint when nothing qualifies", async () => {
     hints = [];
     render(<HungarianGroups />);
-    await waitFor(() => expect(screen.getByText(/Monday 18:00 Cairo/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Mon 18:00/)).toBeTruthy());
     expect(screen.queryByRole("alert")).toBeNull();
   });
 

@@ -29,6 +29,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSEO } from "@/hooks/useSEO";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SHOP_CARD_PAYMENT, WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trustCopy } from "@/lib/trustFigures";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import StoryMoment from "@/components/StoryMoment";
@@ -272,6 +273,12 @@ export default function KoreanInterviewPage() {
       setPurchasing(false);
     }
   };
+
+  const askHref = `${WHATSAPP_BASE}?text=${encodeURIComponent(
+    language === "ar" ? "مرحبًا، أريد فتح أسئلة المقابلة الإضافية (٥ دولارات). أرجو إرسال طريقة الدفع."
+      : language === "id" ? "Halo, saya ingin membuka pertanyaan wawancara tambahan ($5). Tolong kirim cara pembayarannya."
+      : de("Hi, I'd like to unlock the extra interview questions ($5). Please send me how to pay."),
+  )}`;
 
   const toggleLang = (lang: string) => {
     setSelectedLangs((prev) =>
@@ -520,7 +527,13 @@ export default function KoreanInterviewPage() {
                     <span className="text-sm text-muted-foreground">{t("koreanInterviewPage.upgradeOneTime")}</span>
                     <LocalShopPrice amount={500} currency="usd" isAr={language === "ar"} isId={language === "id"} className="text-sm" />
                   </div>
-                  <Button
+                  {!SHOP_CARD_PAYMENT ? (
+                    <Button asChild className="px-8 h-12 text-base">
+                      <a href={askHref} target="_blank" rel="noopener noreferrer">
+                        {language === "ar" ? "الطلب عبر واتساب" : language === "id" ? "Pesan lewat WhatsApp" : de("Order on WhatsApp")}
+                      </a>
+                    </Button>
+                  ) : <Button
                     onClick={handlePurchase}
                     disabled={purchasing}
                     className="gap-2 text-primary-foreground px-8 h-12 text-base"
@@ -530,7 +543,7 @@ export default function KoreanInterviewPage() {
                     ) : (
                       <><Lock className="h-5 w-5" /> {t("koreanInterviewPage.upgradeBtn")}</>
                     )}
-                  </Button>
+                  </Button>}
                 </CardContent>
               </Card>
             )}

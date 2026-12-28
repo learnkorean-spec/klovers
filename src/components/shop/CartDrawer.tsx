@@ -11,7 +11,7 @@ import {
 } from "@/lib/shop";
 import { ProductImage } from "./ProductCard";
 import KloverIcon from "@/components/KloverIcon";
-import { WHATSAPP_BASE, INSTAPAY_NUMBER } from "@/lib/siteConfig";
+import { SHOP_CARD_PAYMENT, WHATSAPP_BASE, INSTAPAY_NUMBER } from "@/lib/siteConfig";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -52,6 +52,17 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
       : isId
       ? `Halo, saya ingin membayar secara manual (tanpa kartu) untuk: ${items}.${total ? ` Total: ${total}.` : ""} Saya akan mengirim bukti transfer di sini.`
       : deT`Hi, I'd like to pay manually (no card) for: ${items}.${total ? ` Total: ${total}.` : ""} I'll send the transfer receipt here.`;
+    return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+  };
+
+  const bankHref = () => {
+    const items = lines.map((x) => `${productName(x.product, isAr)} × ${x.line.quantity}`).join(isAr ? "، " : ", ");
+    const total = currencies.size === 1 ? formatPrice(subtotal, [...currencies][0], isAr) : "";
+    const text = tr(
+      deT`Hi, I'd like to order: ${items}. Total: ${total}. Please send me the bank account details.`,
+      `مرحبًا، أريد طلب: ${items}. الإجمالي: ${total}. أرجو إرسال بيانات الحساب البنكي.`,
+      `Halo, saya ingin memesan: ${items}. Total: ${total}. Tolong kirim data rekeningnya.`,
+    );
     return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
   };
 
@@ -258,6 +269,22 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
                   whatsappHref={manualPayHref()}
                 />
               )}
+              {!isFreeBag && !SHOP_CARD_PAYMENT ? (
+                <>
+                  <Button asChild variant={isEgp ? "outline" : "default"} className="h-auto min-h-12 w-full whitespace-normal text-base font-semibold">
+                    <a href={bankHref()} target="_blank" rel="noopener noreferrer" onClick={() => trackShop({ event: "begin_checkout", items: lines.length, value: subtotal / 100, currency: [...currencies][0] ?? "" }, "bank_whatsapp")}>
+                      {isEgp ? tr("Outside Egypt? Order on WhatsApp", "خارج مصر؟ الطلب عبر واتساب", "Di luar Mesir? Pesan lewat WhatsApp") : tr("Order on WhatsApp", "الطلب عبر واتساب", "Pesan lewat WhatsApp")}
+                    </a>
+                  </Button>
+                  <p className="text-center text-xs text-muted-foreground">
+                    {tr(
+                      "Payment is by bank transfer. We send the account details on WhatsApp, and the book is added to My books once the transfer is confirmed.",
+                      "الدفع بتحويل بنكي. نرسل بيانات الحساب عبر واتساب، ويُضاف الكتاب إلى «كتبي» بعد تأكيد التحويل.",
+                      "Pembayaran lewat transfer bank. Data rekening kami kirim lewat WhatsApp, dan buku ditambahkan ke Buku Saya setelah transfer dikonfirmasi.",
+                    )}
+                  </p>
+                </>
+              ) : (<>
               <Button variant={isEgp && !isFreeBag ? "outline" : "default"} className="h-12 w-full text-base font-semibold" onClick={checkout} disabled={busy}>
                 {isFreeBag
                   ? (busy ? tr("Getting it ready…", "جارٍ التجهيز…", "Sedang disiapkan…") : tr("Check out and download free", "إتمام الطلب وتنزيل مجاني", "Checkout dan unduh gratis"))
@@ -273,6 +300,7 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
                       "Pembayaran kartu dilakukan di halaman pembayaran yang aman. Masuk akun diperlukan agar buku masuk ke Buku Saya.",
                     )}
               </p>
+              </>)}
               {!isFreeBag && (
                 <p className="text-center text-xs text-muted-foreground">
                   {tr(

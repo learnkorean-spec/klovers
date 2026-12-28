@@ -67,11 +67,11 @@ const SiteMessagesInbox = () => {
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-xs font-bold tracking-[0.08em] text-muted-foreground">
-          MESSAGES
+        <h2 className="flex items-center gap-2 text-base font-bold">
+          Messages from the site
           {unread > 0 && <Badge className="text-[11px]">{unread} new</Badge>}
         </h2>
-        <p className="text-xs text-muted-foreground">from the site message box · newest first</p>
+        <p className="text-xs text-muted-foreground">Newest first</p>
       </div>
 
       {isLoading ? (

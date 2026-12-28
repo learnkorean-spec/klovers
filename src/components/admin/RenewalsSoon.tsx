@@ -46,9 +46,9 @@ export default function RenewalsSoon() {
         </div>
         <ul className="flex flex-col gap-1.5 text-sm">
           {rows.slice(0, MAX_ROWS).map((r) => (
-            <li key={r.key} className="flex min-w-0 items-center justify-between gap-2">
-              <span className="min-w-0 truncate font-medium">{r.name}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">
+            <li key={r.key} className="min-w-0">
+              <span dir="auto" className="block truncate font-medium">{r.name}</span>
+              <span className="block text-xs text-muted-foreground">
                 {r.left <= 0 ? "no classes left" : "1 class left"} · {r.where}
               </span>
             </li>

@@ -16,6 +16,11 @@ export const RETURNING_STUDENT_CODE = "KLOVERSOLDSTUDENT1";
 // in supabase/functions/_shared/bankPay.ts.
 export const CLASS_CARD_PAYMENT: boolean = false;
 
+// Paid books and the interview pack: their card page answers "not available"
+// until STRIPE_WEBHOOK_SECRET is saved in Supabase, so the buttons send buyers
+// to WhatsApp instead of to an error (29 Dec 2026).
+export const SHOP_CARD_PAYMENT: boolean = false;
+
 // InstaPay goes to this number (Re, 22 Dec 2026).
 export const INSTAPAY_NUMBER = "01126762062";
 

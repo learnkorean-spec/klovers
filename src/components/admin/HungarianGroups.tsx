@@ -75,6 +75,7 @@ export default function HungarianGroups() {
   const [seats, setSeats] = useState<Seat[]>([]);
   const [marks, setMarks] = useState<{ seat_id: string; class_date: string; status: "present" | "absent" }[]>([]);
   const [show, setShow] = useState("all");
+  const [opened, setOpened] = useState<string[]>([]);
   const [hints, setHints] = useState<SwapHint[]>([]);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState<Record<string, { meeting: string; tg: string; start: string }>>({});
@@ -120,6 +121,9 @@ export default function HungarianGroups() {
   // One hint per student class: the empty regular class that has waited longest.
   const shownHints = hints.filter((h, i) => hints.findIndex((x) => x.suggested_slot === h.suggested_slot) === i);
 
+  const shownSlots = slots.filter((s) => show === "all" || (s.course_language ?? "hungarian") === show);
+  const empty = shownSlots.filter((s) => s.status === "forming" && !opened.includes(s.id) && !seats.some((q) => q.slot_id === s.id));
+
   return (
     <div className="space-y-3">
     {shownHints.map((h) => (
@@ -140,8 +144,27 @@ export default function HungarianGroups() {
         </Button>
       ))}
     </div>
+    {/* Classes with nobody in them are one line each: a card per empty class
+        buried the ones that have students. */}
+    {empty.length > 0 && (
+      <div className="rounded-lg border bg-card">
+        <p className="border-b px-4 py-2 text-sm font-semibold">Open for booking, nobody yet ({empty.length})</p>
+        <ul className="grid sm:grid-cols-2">
+          {empty.map((slot) => (
+            <li key={slot.id} className="flex items-center justify-between gap-2 px-4 py-1.5 text-sm">
+              <span className="min-w-0">
+                <span className="font-medium">{DAYS[slot.day_of_week].slice(0, 3)} {slot.start_time.slice(0, 5)}</span>{" "}
+                <span className="text-muted-foreground">{courseLabel(slot)}</span>
+              </span>
+              <Button type="button" size="sm" variant="ghost" aria-label={`Open ${courseLabel(slot)}, ${DAYS[slot.day_of_week]} ${slot.start_time.slice(0, 5)}`}
+                onClick={() => setOpened((o) => [...o, slot.id])}>Open</Button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div className="grid gap-3 md:grid-cols-2">
-      {slots.filter((s) => show === "all" || (s.course_language ?? "hungarian") === show).map((slot) => {
+      {shownSlots.filter((s) => !empty.includes(s)).map((slot) => {
         const mine = seats.filter((q) => q.slot_id === slot.id);
         const paid = mine.filter((q) => q.status === "paid").length;
         const f = form[slot.id] ?? { meeting: slot.meeting_url ?? "", tg: slot.telegram_invite_url ?? "", start: slot.start_date ?? "" };

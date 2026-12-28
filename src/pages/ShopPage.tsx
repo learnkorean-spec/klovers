@@ -299,8 +299,8 @@ export default function ShopPage() {
                 <ol className="mt-6 grid gap-3 md:grid-cols-3">
                   {[
                     { n: 1, en: "Pick a book and add it to the bag.", ar: "اختيار الكتاب وإضافته إلى الحقيبة.", id: "Pilih buku dan masukkan ke tas." },
-                    { n: 2, en: "Pay safely by card: in Egyptian pounds inside Egypt, in US dollars everywhere else.", ar: "الدفع الآمن بالبطاقة: بالجنيه المصري داخل مصر، وبالدولار الأمريكي خارجها.", id: "Bayar dengan aman memakai kartu: dalam pound Mesir di dalam Mesir, dalam dolar AS di luar Mesir." },
-                    { n: 3, en: "The book waits in My books at once, ready to download and print.", ar: "يصل الكتاب فورًا إلى «كتبي»، جاهزًا للتحميل والطباعة.", id: "Buku langsung tersedia di Buku Saya, siap diunduh dan dicetak." },
+                    { n: 2, en: "Pay by InstaPay in Egypt. Everywhere else, order on WhatsApp and pay by bank transfer.", ar: "الدفع بإنستا باي داخل مصر. وخارجها يكون الطلب عبر واتساب والدفع بتحويل بنكي.", id: "Bayar dengan InstaPay di Mesir. Di negara lain, pesan lewat WhatsApp dan bayar lewat transfer bank." },
+                    { n: 3, en: "Free books open at once. A paid book is added to My books once the payment is confirmed, ready to download and print.", ar: "الكتب المجانية تُفتح فورًا. والكتاب المدفوع يُضاف إلى «كتبي» بعد تأكيد الدفع، جاهزًا للتحميل والطباعة.", id: "Buku gratis langsung terbuka. Buku berbayar ditambahkan ke Buku Saya setelah pembayaran dikonfirmasi, siap diunduh dan dicetak." },
                   ].map((step) => (
                     <li key={step.n} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-klovers-yellow text-sm font-extrabold text-charcoal">

@@ -110,6 +110,11 @@ const PAY_CLS = {
   cancelled: "bg-muted text-muted-foreground border-border",
 } as const;
 
+/** Notes the system writes to itself (record ids, automatic renewals) are not for reading. */
+const readableNote = (note: string) =>
+  note.split(" | ").filter((n) => n.trim() && !/^enrollment:[0-9a-f-]+$/i.test(n.trim())).join(" | ")
+    .replace("Opened automatically: the previous package ran out and lessons were taught past it.", "باقة جديدة اتفتحت تلقائيًا بعد ما الباقة اللي قبلها خلصت.");
+
 function Tile({ label, value, tone, cls = "" }: { label: string; value: number; tone?: string; cls?: string }) {
   return (
     <Card className={cls}>
@@ -255,10 +260,10 @@ export default function PaymentsBoard() {
         </CardContent>
       </Card>
 
-      <ul className="space-y-2">
+      <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {data.map((r) => (
           <li key={r.key}>
-            <Card className={r.payment === "cancelled" ? "opacity-60" : ""}>
+            <Card className={`h-full ${r.payment === "cancelled" ? "opacity-60" : ""}`}>
               <CardContent className="space-y-1 p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -275,7 +280,7 @@ export default function PaymentsBoard() {
                     تسجيل الدفع
                   </Button>
                 )}
-                {r.note && <p dir="auto" className="line-clamp-2 break-words text-xs text-muted-foreground">{r.note}</p>}
+                {readableNote(r.note) && <p dir="auto" className="line-clamp-2 break-words text-xs text-muted-foreground">{readableNote(r.note)}</p>}
               </CardContent>
             </Card>
           </li>

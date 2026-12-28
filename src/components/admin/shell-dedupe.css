@@ -42,3 +42,9 @@
 .admin-shell #admin-tabs-root > div:first-child > div:first-child {
   display: none;
 }
+
+/* The site's WhatsApp bubble writes to Re herself, so on her own admin screens
+   it only covers buttons. (It lives outside the router, hence CSS.) */
+body:has(.admin-shell) [data-whatsapp-fab] {
+  display: none;
+}

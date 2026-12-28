@@ -5619,5 +5619,12 @@
  "Couldn't load this lesson": "Diese Lektion konnte nicht geladen werden",
  "Reset all cards": "Alle Karten zurücksetzen",
  "Hear pronunciation": "Aussprache anhören",
- "Hidden card": "Verdeckte Karte"
+ "Hidden card": "Verdeckte Karte",
+ "Order on WhatsApp": "Über WhatsApp bestellen",
+ "Outside Egypt? Order on WhatsApp": "Außerhalb Ägyptens? Über WhatsApp bestellen",
+ "Payment is by bank transfer. We send the account details on WhatsApp, and the book is added to My books once the transfer is confirmed.": "Die Zahlung erfolgt per Banküberweisung. Die Kontodaten schicken wir auf WhatsApp, und das Buch kommt nach Zahlungseingang in „Meine Bücher“.",
+ "Hi, I'd like to order: {0}. Total: {1}. Please send me the bank account details.": "Hallo, ich möchte bestellen: {0}. Gesamt: {1}. Bitte schickt mir die Kontodaten.",
+ "Pay by InstaPay in Egypt. Everywhere else, order on WhatsApp and pay by bank transfer.": "In Ägypten mit InstaPay zahlen. Überall sonst über WhatsApp bestellen und per Banküberweisung zahlen.",
+ "Free books open at once. A paid book is added to My books once the payment is confirmed, ready to download and print.": "Kostenlose Bücher öffnen sich sofort. Ein bezahltes Buch kommt nach Zahlungseingang in „Meine Bücher“ und kann heruntergeladen und gedruckt werden.",
+ "Hi, I'd like to unlock the extra interview questions ($5). Please send me how to pay.": "Hallo, ich möchte die zusätzlichen Interviewfragen freischalten (5 $). Bitte schickt mir die Zahlungsinfos."
 }

@@ -26,6 +26,7 @@ const WhatsAppButton = () => {
   return (
     <button
       type="button"
+      data-whatsapp-fab
       onClick={() => trackAndOpenWhatsApp(waUrl, { cta_label: "floating_fab" })}
       aria-label={t("whatsappFab.ariaLabel")}
       className={`group fixed right-5 z-50 ${bottomBarUp ? "bottom-28 sm:bottom-24" : "bottom-6"} flex items-center justify-center w-14 h-14 rounded-full bg-klovers-yellow border-2 border-charcoal shadow-lg hover:brightness-95 hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none`}

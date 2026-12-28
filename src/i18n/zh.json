@@ -5619,5 +5619,12 @@
  "Couldn't load this lesson": "这节课加载失败",
  "Reset all cards": "重置所有卡片",
  "Hear pronunciation": "听发音",
- "Hidden card": "背面朝上的卡片"
+ "Hidden card": "背面朝上的卡片",
+ "Order on WhatsApp": "通过 WhatsApp 订购",
+ "Outside Egypt? Order on WhatsApp": "在埃及境外？通过 WhatsApp 订购",
+ "Payment is by bank transfer. We send the account details on WhatsApp, and the book is added to My books once the transfer is confirmed.": "付款方式为银行转账。我们会通过 WhatsApp 发送账户信息，确认到账后，书会加入“我的书”。",
+ "Hi, I'd like to order: {0}. Total: {1}. Please send me the bank account details.": "你好，我想订购：{0}。合计：{1}。请把银行账户信息发给我。",
+ "Pay by InstaPay in Egypt. Everywhere else, order on WhatsApp and pay by bank transfer.": "埃及境内用 InstaPay 付款。其他地方请通过 WhatsApp 订购并用银行转账付款。",
+ "Free books open at once. A paid book is added to My books once the payment is confirmed, ready to download and print.": "免费书立即可打开。付费书在确认付款后加入“我的书”，可下载和打印。",
+ "Hi, I'd like to unlock the extra interview questions ($5). Please send me how to pay.": "你好，我想解锁更多面试问题（5 美元）。请告诉我付款方式。"
 }

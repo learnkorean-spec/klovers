@@ -31,6 +31,9 @@ import HungarianGroups from "@/components/admin/HungarianGroups";
 import TrialSessionsToOpen from "@/components/admin/TrialSessionsToOpen";
 import ClassRooms from "@/components/admin/ClassRooms";
 import MoneyIn from "@/components/admin/MoneyIn";
+import NextClasses from "@/components/admin/NextClasses";
+import TodaySection from "@/components/admin/TodaySection";
+import UnpaidBookings from "@/components/admin/UnpaidBookings";
 import SiteMessagesInbox from "@/components/admin/SiteMessagesInbox";
 import LazyMount from "@/components/admin/LazyMount";
 import RenewalsSoon from "@/components/admin/RenewalsSoon";
@@ -70,7 +73,6 @@ type Counts = {
   waitingArabic: number;
   waitingEnglish: number;
   unlevelled: number;
-  awaitingPayment: number;
   /** Same rule as the admin "Action needed" banner and the Enrollments badge. */
   toReview: number;
   /**
@@ -198,7 +200,6 @@ const AdminToday = () => {
           waitingAr,
           waitingEn,
           unlevelled,
-          payments,
           toReview,
           notifications,
           notificationsToday,
@@ -212,18 +213,6 @@ const AdminToday = () => {
           waitingBase().eq("class_language", "arabic"),
           waitingBase().eq("class_language", "english"),
           waitingBase().or("level.is.null,level.eq."),
-          supabase
-            .from("enrollments")
-            .select("*", { count: "exact", head: true })
-            // "Approved but not yet paid" lives in payment_status. The old
-            // filter looked for "pending%" in approval_status, a column that
-            // never holds it, so this card read 0 while a payment was owed.
-            .eq("approval_status", "APPROVED")
-            .eq("payment_status", "PENDING_PAYMENT")
-            // A cancelled enrollment is never going to pay. Without this the
-            // card counted 2 of them and disagreed with the payments board.
-            .eq("enrollment_status", "active")
-            .is("deleted_at", null),
           supabase
             .from("enrollments")
             .select("*", { count: "exact", head: true })
@@ -283,7 +272,7 @@ const AdminToday = () => {
         // Any failed request must surface as the banner. A rejected count
         // comes back as null, and `?? 0` below would present it as real data.
         const failed = [
-          waitingAll, waitingAr, waitingEn, unlevelled, payments, toReview,
+          waitingAll, waitingAr, waitingEn, unlevelled, toReview,
           notifications, notificationsToday, oldest, slotRows, packagesRes, pkgGroupsRes,
           signupsToday,
         ].find((r) => r.error);
@@ -362,7 +351,6 @@ const AdminToday = () => {
           waitingArabic: waitingAr.count ?? 0,
           waitingEnglish: waitingEn.count ?? 0,
           unlevelled: unlevelled.count ?? 0,
-          awaitingPayment: payments.count ?? 0,
           toReview: toReview.count ?? 0,
           notifications: notifications.count ?? 0,
           notificationsToday: notificationsToday.count ?? 0,
@@ -428,9 +416,12 @@ const AdminToday = () => {
             </Card>
           )}
 
+          <TodaySection id="next" title="Next classes" hint={<Link to="/admin/week" className="underline underline-offset-2">The whole week</Link>}>
+            <NextClasses />
+          </TodaySection>
+
           {/* NEEDS YOU */}
-          <section className="space-y-3">
-            <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">NEEDS YOU</h2>
+          <TodaySection id="needs-you" title="Needs you">
 
             {!counts && !error ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -450,6 +441,7 @@ const AdminToday = () => {
                   cta="Review"
                 />
 
+                {(invitingDone ? toAsk : counts.waitingTotal) > 0 && (
                 <ActionCard
                   icon={<CalendarDays className="h-4 w-4" />}
                   label={invitingDone ? "TRIAL CONFIRMATIONS" : "TRIAL INVITES"}
@@ -482,31 +474,23 @@ const AdminToday = () => {
                   }
                   primary
                 />
+                )}
 
                 <RenewalsSoon />
                 <GroupFillCard />
                 <TrialConversionCard />
 
-                <ActionCard
-                  icon={<GraduationCap className="h-4 w-4" />}
-                  label="PAYMENTS"
-                  value={counts.awaitingPayment}
-                  unit="awaiting payment"
-                  urgent={counts.awaitingPayment > 0}
-                  body="Enrollments approved but not yet paid."
-                  to="/admin?tab=enrollments"
-                  cta="Review"
-                />
-
+                {counts.unlevelled > 0 && (
                 <ActionCard
                   icon={<Users className="h-4 w-4" />}
                   label="UNLEVELLED"
                   value={counts.unlevelled}
                   unit="no level recorded"
-                  body="They cannot be seated until they sit a placement test — guessing a level puts them in the wrong class."
+                  body="They need a placement test before they can join a group."
                   to="/admin?tab=placement-tests"
                   cta="Placement tests"
                 />
+                )}
 
                 {/* "188 total" only ever grows and never asks for anything. What a
                     daily check wants is what arrived since this morning, and what
@@ -538,10 +522,56 @@ const AdminToday = () => {
 
               </div>
             ) : null}
-          </section>
+          </TodaySection>
 
-          {/* MESSAGES: whatever visitors wrote in the site message box. */}
-          <SiteMessagesInbox />
+          <TodaySection id="unpaid" title="Booked, not paid yet" hint="Outside Egypt they write to you for the bank details">
+            <UnpaidBookings />
+          </TodaySection>
+
+          {/* PRIVATE CLASSES TO CONFIRM
+              Money, not admin: until Re answers, the lesson is not counted
+              against the student's bundle and the balance she quotes is wrong.
+              It sat on My Students, a screen she has no reason to open on a day
+              with no scheduling to do — so a taught lesson could go unanswered
+              for a week without anything saying so. The strip is the same
+              component, and its buttons work here. */}
+          {privateToConfirm.length > 0 && (
+            <TodaySection id="confirm" title="Private classes to confirm" hint={<Link to="/admin?tab=my-students" className="underline underline-offset-2">My students</Link>}>
+              {/* Five, not eight: Today is a queue of decisions, not the place
+                  to work through a backlog. Anything past that is a Catch up. */}
+              <PrivateClassesToConfirm
+                limit={5}
+                overflow={hidden => (
+                  <p className="text-xs text-muted-foreground pt-1">
+                    …and {hidden} more —{" "}
+                    <Link
+                      to="/admin?tab=my-students"
+                      className="font-semibold text-foreground underline underline-offset-2"
+                    >
+                      do them together in My students
+                    </Link>
+                  </p>
+                )}
+              />
+            </TodaySection>
+          )}
+
+          {/* TRIAL — WHO CAME
+              The same question as the two cards above, asked about the other
+              half of the school. Nothing in the database has ever recorded that
+              a trial HAPPENED for a given student: attendance_response is what
+              she predicted days beforehand, and status is about the booking,
+              not the room. So the letter that follows a trial is aimed by the
+              clock and written in neutral words, and no report can say what a
+              session's turnout really was.
+
+              Here, under the private strips, because it is the same decision
+              and the same habit — answer for yesterday's teaching before
+              looking at tomorrow's. Renders nothing once every recent session
+              has been marked. */}
+          <TodaySection id="who-came" title="Trial: who came" hint="Not marked yet is not a no-show">
+            <LazyMount><TrialAttendance days={14} /></LazyMount>
+          </TodaySection>
 
           {/* TRIAL SIGNUPS — TODAY
               Re's own ask: show whoever booked a trial since local midnight
@@ -550,13 +580,7 @@ const AdminToday = () => {
               Trials and hunt for the number herself. Stays empty, not hidden,
               on a day with no signups, since "nothing yet today" is itself an
               answer to the question this section exists to answer. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                TRIAL SIGNUPS — TODAY
-              </h2>
-              <p className="text-xs text-muted-foreground">newest first · tap to message on WhatsApp</p>
-            </div>
+          <TodaySection id="signups" title="New trial signups today" hint="Newest first">
 
             {!todaySignups && !error ? (
               <Skeleton className="h-20 rounded-lg" />
@@ -619,8 +643,10 @@ const AdminToday = () => {
                 </CardContent>
               </Card>
             ) : null}
-          </section>
+          </TodaySection>
 
+          {/* MESSAGES: whatever visitors wrote in the site message box. */}
+          <SiteMessagesInbox />
 
           {/* MONEY IN
               What has actually been collected, group and private side by side.
@@ -633,173 +659,12 @@ const AdminToday = () => {
               above the queues. Private budgets are never converted: each
               student pays in their own currency and the system holds no rate.
               See MoneyIn.tsx. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                MONEY IN
-              </h2>
-              <p className="text-xs text-muted-foreground">what has been collected so far</p>
-            </div>
+          <TodaySection id="money" title="Money in" hint="What has been collected so far">
             <LazyMount><MoneyIn /></LazyMount>
-          </section>
-
-          {/* GROUPS TO START
-              The only action that makes a group real. `activate_pkg_group()`
-              has been live since 15 Sep and no screen called it, so no group
-              had a start_date, no student had a first_class_date, and both
-              payment letters — written, deployed and switched on the same day
-              — could not reach a single person. Eight active groups, none
-              started.
-
-              Above the rooms and the trial week because it is upstream of
-              both: a group that has not started has no first class to put a
-              room link on. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                GROUPS TO START
-              </h2>
-              <p className="text-xs text-muted-foreground">sets the first class date and the payment deadline</p>
-            </div>
-            <LazyMount><GroupsToStart /></LazyMount>
-          </section>
-
-          {/* HUNGARIAN GROUPS (19 Dec 2026): seats reserved on learn-hungarian, payments, go live. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">HUNGARIAN, ENGLISH AND ARABIC GROUPS</h2>
-              <p className="text-xs text-muted-foreground">the bot asks for payment at 3 seats and sends the class link when you go live</p>
-            </div>
-            <LazyMount><HungarianGroups /></LazyMount>
-          </section>
-
-          {/* PRIVATE CLASSES TO CONFIRM
-              Money, not admin: until Re answers, the lesson is not counted
-              against the student's bundle and the balance she quotes is wrong.
-              It sat on My Students, a screen she has no reason to open on a day
-              with no scheduling to do — so a taught lesson could go unanswered
-              for a week without anything saying so. The strip is the same
-              component, and its buttons work here. */}
-          {privateToConfirm.length > 0 && (
-            <section className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                  PRIVATE CLASSES TO CONFIRM
-                </h2>
-                <Link
-                  to="/admin?tab=my-students"
-                  className="text-xs text-muted-foreground underline underline-offset-2"
-                >
-                  My students
-                </Link>
-              </div>
-              {/* Five, not eight: Today is a queue of decisions, not the place
-                  to work through a backlog. Anything past that is a Catch up. */}
-              <PrivateClassesToConfirm
-                limit={5}
-                overflow={hidden => (
-                  <p className="text-xs text-muted-foreground pt-1">
-                    …and {hidden} more —{" "}
-                    <Link
-                      to="/admin?tab=my-students"
-                      className="font-semibold text-foreground underline underline-offset-2"
-                    >
-                      do them together in My students
-                    </Link>
-                  </p>
-                )}
-              />
-            </section>
-          )}
-
-          {/* PRIVATE CLASSES ALREADY ANSWERED
-              Directly under the strip above, because the correction this exists
-              for is always noticed right after the answer that needs it: a
-              class marked "did not happen" on Monday and then taught on
-              Wednesday. Until this card, that answer was final and the only
-              repairs on record were made by hand in the database. Renders
-              nothing when there are no recorded classes at all. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                PRIVATE CLASSES ALREADY ANSWERED
-              </h2>
-              <p className="text-xs text-muted-foreground">open one to change the date or the answer</p>
-            </div>
-            <LazyMount><RecordedClasses limit={6} /></LazyMount>
-          </section>
-
-          {/* TRIAL — WHO CAME
-              The same question as the two cards above, asked about the other
-              half of the school. Nothing in the database has ever recorded that
-              a trial HAPPENED for a given student: attendance_response is what
-              she predicted days beforehand, and status is about the booking,
-              not the room. So the letter that follows a trial is aimed by the
-              clock and written in neutral words, and no report can say what a
-              session's turnout really was.
-
-              Here, under the private strips, because it is the same decision
-              and the same habit — answer for yesterday's teaching before
-              looking at tomorrow's. Renders nothing once every recent session
-              has been marked. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                TRIAL — WHO CAME
-              </h2>
-              <p className="text-xs text-muted-foreground">undecided is not a no-show</p>
-            </div>
-            <LazyMount><TrialAttendance days={14} /></LazyMount>
-          </section>
-
-          {/* CLASS ROOMS
-              The joining link lived on one column of one table and appeared on
-              no screen at all. On 14 Sep six of the eight group classes had
-              none - including the one holding the only paying student - and
-              nothing anywhere said so. A class with no room looks exactly like
-              a class that is ready, right up until the hour it is supposed to
-              start.
-
-              Here because Today is the screen she opens, and because a missing
-              link is a decision waiting on her, which is what this page is for.
-              Rooms with no link sort first; the working ones are just a place
-              to copy from. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                CLASS ROOMS
-              </h2>
-              <p className="text-xs text-muted-foreground">the link students are sent</p>
-            </div>
-            <LazyMount><ClassRooms /></LazyMount>
-          </section>
-
-          {/* TRIAL SESSIONS — CAN THEY BE BOOKED
-              The grid below answers "are the booked ones coming". It could
-              never answer "can anyone book this", because it only ever listed
-              sessions with is_active = true — the same filter every other
-              trial view uses. On 15 Sep two future sessions, 20 and 26
-              September, were dated, had a room link, and were closed. They
-              appeared on no screen in the app, which is indistinguishable from
-              not existing. */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                TRIAL SESSIONS — OPEN OR CLOSED
-              </h2>
-              <p className="text-xs text-muted-foreground">whether a student can book it at all</p>
-            </div>
-            <LazyMount><TrialSessionsToOpen /></LazyMount>
-          </section>
+          </TodaySection>
 
           {/* TRIAL WEEK */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                NEXT TRIAL SESSIONS
-              </h2>
-              <p className="text-xs text-muted-foreground">who has said they are coming</p>
-            </div>
+          <TodaySection id="trials" title="Next trial sessions" hint="Who said they are coming">
 
             {!slots && !error ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -865,16 +730,69 @@ const AdminToday = () => {
                 </CardContent>
               </Card>
             ) : null}
-          </section>
+          </TodaySection>
+
+          {/* GROUPS TO START
+              The only action that makes a group real. `activate_pkg_group()`
+              has been live since 15 Sep and no screen called it, so no group
+              had a start_date, no student had a first_class_date, and both
+              payment letters — written, deployed and switched on the same day
+              — could not reach a single person. Eight active groups, none
+              started.
+
+              Above the rooms and the trial week because it is upstream of
+              both: a group that has not started has no first class to put a
+              room link on. */}
+          <TodaySection id="groups-start" title="Korean groups to start" hint="Sets the first class date and the payment deadline">
+            <LazyMount><GroupsToStart /></LazyMount>
+          </TodaySection>
+
+          {/* HUNGARIAN GROUPS (19 Dec 2026): seats reserved on learn-hungarian, payments, go live. */}
+          <TodaySection id="course-groups" title="Hungarian, English and Arabic groups" hint="The bot asks for payment at 3 seats">
+            <LazyMount><HungarianGroups /></LazyMount>
+          </TodaySection>
+
+          {/* PRIVATE CLASSES ALREADY ANSWERED
+              Directly under the strip above, because the correction this exists
+              for is always noticed right after the answer that needs it: a
+              class marked "did not happen" on Monday and then taught on
+              Wednesday. Until this card, that answer was final and the only
+              repairs on record were made by hand in the database. Renders
+              nothing when there are no recorded classes at all. */}
+          <TodaySection id="answered" title="Private classes already answered" hint="Open one to change the date or the answer" folded>
+            <LazyMount><RecordedClasses limit={6} /></LazyMount>
+          </TodaySection>
+
+          {/* CLASS ROOMS
+              The joining link lived on one column of one table and appeared on
+              no screen at all. On 14 Sep six of the eight group classes had
+              none - including the one holding the only paying student - and
+              nothing anywhere said so. A class with no room looks exactly like
+              a class that is ready, right up until the hour it is supposed to
+              start.
+
+              Here because Today is the screen she opens, and because a missing
+              link is a decision waiting on her, which is what this page is for.
+              Rooms with no link sort first; the working ones are just a place
+              to copy from. */}
+          <TodaySection id="rooms" title="Class rooms" hint="The link students are sent" folded>
+            <LazyMount><ClassRooms /></LazyMount>
+          </TodaySection>
+
+          {/* TRIAL SESSIONS — CAN THEY BE BOOKED
+              The grid below answers "are the booked ones coming". It could
+              never answer "can anyone book this", because it only ever listed
+              sessions with is_active = true — the same filter every other
+              trial view uses. On 15 Sep two future sessions, 20 and 26
+              September, were dated, had a room link, and were closed. They
+              appeared on no screen in the app, which is indistinguishable from
+              not existing. */}
+          <TodaySection id="trial-open" title="Trial sessions: open or closed" hint="Whether a student can book it" folded>
+            <LazyMount><TrialSessionsToOpen /></LazyMount>
+          </TodaySection>
 
           {/* GROUP CLASSES */}
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-xs font-bold tracking-[0.08em] text-muted-foreground">
-                SUGGESTED GROUP CLASSES
-              </h2>
-              <p className="text-xs text-muted-foreground">Cairo time · what a placed student is offered</p>
-            </div>
+          <TodaySection id="suggested" title="Suggested group classes" hint="Cairo time" folded>
 
             {!groupClasses && !error ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -902,7 +820,7 @@ const AdminToday = () => {
                       <p className="text-xs text-muted-foreground">
                         {p.groups > 0
                           ? `${p.groups} group${p.groups > 1 ? "s" : ""} running`
-                          : "No group created yet — she can pick this time, but cannot be seated"}
+                          : "No group created yet: students can pick this time but cannot be seated"}
                       </p>
                     </CardContent>
                   </Card>
@@ -915,7 +833,7 @@ const AdminToday = () => {
                 </CardContent>
               </Card>
             ) : null}
-          </section>
+          </TodaySection>
 
         </div>
       </div>
@@ -945,10 +863,12 @@ const AttendanceNote = ({
 
   const silent = Math.max(0, booked - confirmed - declined);
 
-  if (asked === 0) {
+  // Some confirm from the site or the bot without the letter, so "nobody was
+  // asked" is only true while nobody has answered either.
+  if (asked === 0 && silent > 0) {
     return (
       <>
-        <Link to="/admin?tab=trials" className="font-semibold text-foreground underline decoration-2 underline-offset-2">محدش اتسأل لسه — ابعتيلهم ←</Link>
+        <Link to="/admin?tab=trials" className="font-semibold text-foreground underline decoration-2 underline-offset-2">{silent} not asked yet. Ask now</Link>
         {declined > 0 && ` ${declined} already said no.`}
       </>
     );

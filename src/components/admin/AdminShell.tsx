@@ -347,7 +347,7 @@ const AdminShell = ({
           <Button
             variant="ghost"
             size="icon"
-            className="shrink-0"
+            className="ms-auto shrink-0"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             onClick={toggleTheme}
           >
