@@ -36,13 +36,14 @@ import { confirmDialog } from "@/lib/confirmDialog";
  * Arabic groups get the Arabic edition, English groups the English one.
  * This screen is for exceptions only — assign by hand, remove, or download.
  */
-type Shelf = "teaching" | "store" | "free" | "topik";
+type Shelf = "teaching" | "store" | "free" | "topik" | "archive";
 
 const SHELVES: { id: Shelf; title: string; note: string }[] = [
   { id: "teaching", title: "Teaching", note: "Level books — a free gift when a group starts (Arabic groups get the Arabic edition, English groups the English one)." },
   { id: "store", title: "Store", note: "Self-study editions sold in /shop. Same lessons; answer key open to the reader; licence = personal use of the buyer." },
   { id: "free", title: "Free", note: "Trial-class guides and the public Hangul starter sheets." },
   { id: "topik", title: "TOPIK past papers", note: "Official TOPIK I reading papers — for teachers and TOPIK practice. Assign to a student by hand; not given automatically." },
+  { id: "archive", title: "Archive", note: "Drafts, teacher copies and print masters, kept here so you can download them any time. Not for students." },
 ];
 
 /** Public PDFs on the site itself (not in book_assignments). */
