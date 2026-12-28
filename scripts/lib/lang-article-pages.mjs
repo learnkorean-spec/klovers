@@ -33,7 +33,13 @@
 import { zhPictures } from "./zh-pictures.mjs";
 import { LOCAL_LIBRARIES } from "./zh-library.mjs";
 import { articleLead } from "./article-lead.mjs";
+import { langArticleSeoTitle } from "./lang-article-titles.mjs";
 import { langArticleFaq, langArticleAnswer, FAQ_HEADING, ANSWER_HEADING } from "./lang-article-faqs.mjs";
+import { wordsTable, articleSources, WORDS_HEADING, SOURCES_HEADING } from "./lang-article-extras.mjs";
+import budaWords from "./lang-article-words/buda.mjs";
+import maktubWords from "./lang-article-words/maktub.mjs";
+
+const WORDS = { buda: budaWords, maktub: maktubWords };
 
 /** Brand shown in <title> on kloversegy.com pages (the pages live on the Klovers domain). */
 export const TITLE_BRAND = "Klovers";
@@ -223,6 +229,20 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
   const faqHtml = faq
     ? `<section><h2>${esc(FAQ_HEADING[lang])}</h2>` + faq.map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("") + `</section>`
     : "";
+  const words = wordsTable(brand.key, WORDS[brand.key], article.slug, lang);
+  const wordsHtml = words
+    ? `<section><h2>${esc(WORDS_HEADING[lang])}</h2><table><thead><tr>` +
+      words.columns.map((h) => `<th scope="col">${esc(h)}</th>`).join("") +
+      `</tr></thead><tbody>` +
+      words.rows.map((r) => `<tr>${r.map((v, k) => `<td lang="${words.langs[k]}" dir="auto">${esc(v)}</td>`).join("")}</tr>`).join("") +
+      `</tbody></table></section>`
+    : "";
+  const sources = articleSources(article.slug, lang);
+  const sourcesHtml = sources
+    ? `<section><h2>${esc(SOURCES_HEADING[lang])}</h2><ul>` +
+      sources.map(({ url, label }) => `<li><a href="${escAttr(url)}" rel="noopener">${esc(label)}</a></li>`).join("") +
+      `</ul></section>`
+    : "";
   const answer = langArticleAnswer(brand.key, article.slug, lang);
   const answerHtml = answer ? `<section><h2>${esc(ANSWER_HEADING[lang])}</h2><p>${esc(answer)}</p></section>` : "";
   return (
@@ -234,7 +254,9 @@ export function buildArticleBody(brand, article, next, more = [], lang = "ar", i
     (pics.hero ? `<figure>${imgTag(pics.hero, lang).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>` : "") +
     answerHtml +
     sections +
+    wordsHtml +
     faqHtml +
+    sourcesHtml +
     `<p><strong>${esc(c.tryTitle)}</strong> ${esc(c.tryText)} ` +
     `<a href="${escAttr(L(`${brand.path}${trialOf(brand)}`))}">${esc(c.book)}</a></p>` +
     `<p>${esc(c.next)}: <a href="${escAttr(L(`${brand.path}/articles/${next.slug}`))}">${esc(next.title)}</a></p>` +
@@ -313,7 +335,7 @@ export function buildLangArticleRoutes(baseUrl, brands) {
         routes.push({
           path: L(path),
           lang,
-          title: articleTitle(a.title),
+          title: langArticleSeoTitle(a.slug, lang, a.title),
           headline: a.title,
           description: a.description,
           body: buildArticleBody(brand, a, next, moreArticles(list, i), lang, images),

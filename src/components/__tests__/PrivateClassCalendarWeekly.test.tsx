@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
+// The calendar shows one month at a time, so at the end of a month the second day below
+// would fall on the next page. The clock stands on the 10th.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-03-10T08:00:00Z") });
+
 const rpc = vi.fn(async (name: string) => name === "get_free_times"
   // Two Mondays-or-whatever a week apart, plus another weekday.
   ? { data: [at(3, 9), at(3, 10), at(5, 12)], error: null }

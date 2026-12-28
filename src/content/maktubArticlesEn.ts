@@ -1130,7 +1130,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Practice",
     "paragraphs": [
-     "Guess the plurals using the patterns above, then check: مَلْعَب (mal'ab), playground; شُبّاك (shibbaak), window; دَرْس (dars), lesson; صاحِب (saahib), friend or owner. Answers: مَلاعِب (malaa'ib); شَبابيك (shabaabiik); دُروس (duruus); أَصْحاب (ashaab). If you guessed the first two from the four letter patterns, the system is already working for you.",
+     "Guess the plurals using the patterns above, then check: مَلْعَب (mal'ab), playground; شُبّاك (shubbaak), window; دَرْس (dars), lesson; صاحِب (saahib), friend or owner. Answers: مَلاعِب (malaa'ib); شَبابيك (shabaabiik); دُروس (duruus); أَصْحاب (ashaab). If you guessed the first two from the four letter patterns, the system is already working for you.",
      "Plurals stick much faster when you hear and use them in conversation instead of only on cards. If you want a teacher to drill them with you in real sentences, book a free trial lesson with maktub."
     ]
    }
@@ -2433,14 +2433,14 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Checking in at a hotel",
     "paragraphs": [
-     "عندي حجز باسم... (3andi 7agz bi-ism...), I have a reservation under the name... عايز أوضة لشخصين (3aawiz oora li-shakhsayn), I want a room for two people. أوضة بسريرين (oora bi-sireerayn), a room with two beds. الأوضة فيها تكييف؟ (il-oora fiiha takyiif?), does the room have air conditioning? الواي فاي شغال؟ (il-waay faay shaghghaal?), does the wifi work?",
-     "Other useful words: مفتاح (miftaa7), key. الفطار (il-fotaar), breakfast, and الفطار بيبدأ امتى؟ (il-fotaar biybda2 imta?), when does breakfast start? الدور التالت (id-door it-taalit), the third floor. الأسانسير (il-asansiir), the lift."
+     "عندي حجز باسم... (3andi 7agz bi-ism...), I have a reservation under the name... عايز أوضة لشخصين (3aawiz ooDa li-shakhsayn), I want a room for two people. أوضة بسريرين (ooDa bi-sireerayn), a room with two beds. الأوضة فيها تكييف؟ (il-ooDa fiiha takyiif?), does the room have air conditioning? الواي فاي شغال؟ (il-waay faay shaghghaal?), does the wifi work?",
+     "Other useful words: مفتاح (miftaa7), key. الفطار (il-fiTaar), breakfast, and الفطار بيبدأ امتى؟ (il-fiTaar biybda2 imta?), when does breakfast start? الدور التالت (id-door it-taalit), the third floor. الأسانسير (il-asansiir), the lift."
     ]
    },
    {
     "heading": "Reporting a problem",
     "paragraphs": [
-     "Problems happen, and being polite and specific helps. النت واقف (in-net waa2if), the internet is down. التكييف مش شغال (it-takyiif mish shaghghaal), the AC is not working. مفيش مية سخنة (mafiish mayya sukhna), there is no hot water. الكهربا قطعت (il-kahraba 2a-ta3it), the power is out. ممكن حد ييجي يبص عليه؟ (mumkin 7add yiigi yibuss 3aleeh?), can someone come and look at it?",
+     "Problems happen, and being polite and specific helps. النت واقف (in-net waa2if), the internet is down. التكييف مش شغال (it-takyiif mish shaghghaal), the AC is not working. مفيش مية سخنة (mafiish mayya sukhna), there is no hot water. الكهربا قطعت (il-kahraba 2aTa3it), the power is out. ممكن حد ييجي يبص عليه؟ (mumkin 7add yiigi yibuss 3aleeh?), can someone come and look at it?",
      "Say the problem first, then ask for help, and add شكرا with a smile. Staff in hotels will usually help quickly, and you will get a much warmer response than by simply complaining."
     ]
    },
@@ -2638,7 +2638,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "A five day phrase plan",
     "paragraphs": [
-     "Instead of memorising everything, assign a theme to each day before you travel. Day one: greetings and thanks. Day two: numbers and prices, so you can follow a shopkeeper. Day three: food and drink, including how to say you are vegetarian or have an allergy: أنا نباتي (ana nabaati), I am vegetarian. Day four: directions: وين؟ (wiin?), where, يمين، يسار، دغري (dughri), straight. Day five: polite small talk about your country and family. Ten minutes a day is enough. A common mistake is to try to sound perfect; Jordanians appreciate effort, and a slightly wrong sentence said with a smile works better than silence."
+     "Instead of memorising everything, assign a theme to each day before you travel. Day one: greetings and thanks. Day two: numbers and prices, so you can follow a shopkeeper. Day three: food and drink, including how to say you are vegetarian or have an allergy: أنا نباتي (ana nabaati), I am vegetarian. Day four: directions: وين؟ (ween?), where, يمين، يسار، دغري (dughri), straight. Day five: polite small talk about your country and family. Ten minutes a day is enough. A common mistake is to try to sound perfect; Jordanians appreciate effort, and a slightly wrong sentence said with a smile works better than silence."
     ]
    },
    {
@@ -3975,8 +3975,8 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Polite workplace phrases",
     "paragraphs": [
-     "Politeness carries a lot of weight. Start with صباح الخير (SabaaH il-khayr) and ask about the person before work: عامل إيه؟ (3aamil eeh?). For requests, use ممكن (mumkin), possible: ممكن تبعتلي الملف؟ (mumkin tiba3atli l-malaff?), could you send me the file? When you agree, say تمام (tamaam) or حاضر (Haadir), meaning at once.",
-     "To say you will do something, use إن شاء الله (in shaa2 allaah) naturally, but know that its meaning depends on context. It often just means I will try, while a clear commitment is usually stated with the time: هبعته الساعة تلاتة (habba3tu is-saa3a talaata), I will send it at three."
+     "Politeness carries a lot of weight. Start with صباح الخير (SabaaH il-khayr) and ask about the person before work: عامل إيه؟ (3aamil eeh?). For requests, use ممكن (mumkin), possible: ممكن تبعتلي الملف؟ (mumkin tib3atli l-malaff?), could you send me the file? When you agree, say تمام (tamaam) or حاضر (Haadir), meaning at once.",
+     "To say you will do something, use إن شاء الله (in shaa2 allaah) naturally, but know that its meaning depends on context. It often just means I will try, while a clear commitment is usually stated with the time: هبعته الساعة تلاتة (hab3atu is-saa3a talaata), I will send it at three."
     ]
    },
    {
@@ -4062,14 +4062,14 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Describing the day",
     "paragraphs": [
-     "The most useful sentences are short. الجو حر (il-gaw Harr), it is hot. الجو بارد (il-gaw baarid), it is cold. الجو جميل النهارده (il-gaw gamiil inn-nahaarda), the weather is nice today. In Fusha you say الطقس حار اليوم (aT-Taqs Haarr al-yawm). To say it is raining, Egyptians say الدنيا بتمطر (id-dunya bitmaTTar), and in Fusha you say تمطر السماء (tumTir as-samaa2).",
+     "The most useful sentences are short. الجو حر (il-gaw Harr), it is hot. الجو بارد (il-gaw baarid), it is cold. الجو جميل النهارده (il-gaw gamiil in-nahaarda), the weather is nice today. In Fusha you say الطقس حار اليوم (aT-Taqs Haarr al-yawm). To say it is raining, Egyptians say الدنيا بتمطر (id-dunya bitmaTTar), and in Fusha you say تمطر السماء (tumTir as-samaa2).",
      "Temperature comes with درجة (daraga), degree: الحرارة ثلاثين درجة (il-Haraara talaatiin daraga), the temperature is thirty degrees. Humidity is الرطوبة (ir-ruTuuba), a word that becomes very real in the Egyptian coast in summer."
     ]
    },
    {
     "heading": "Small talk that works",
     "paragraphs": [
-     "People enjoy a short exchange. One says الجو حر أوي النهارده! (il-gaw Harr awi inn-nahaarda), it is very hot today. The other answers ربنا يستر (rabbina yistur), may God protect us, or يا رب يعدي الصيف (ya rabb ya3di S-Sayf), let us hope the summer passes. People often say الدنيا حر (id-dunya Harr) too, using الدنيا for the world around us.",
+     "People enjoy a short exchange. One says الجو حر أوي النهارده! (il-gaw Harr awi in-nahaarda), it is very hot today. The other answers ربنا يستر (rabbina yistur), may God protect us, or يا رب يعدي الصيف (ya rabb ya3di S-Sayf), let us hope the summer passes. People often say الدنيا حر (id-dunya Harr) too, using الدنيا for the world around us.",
      "If it is cold, you can say الجو برد (il-gaw bard). You can add الدنيا برد أوي (id-dunya bard awi), it is very cold. Short, natural phrases like these sound far better than long textbook sentences."
     ]
    },
@@ -4478,7 +4478,7 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Proverbs about patience and effort",
     "paragraphs": [
-     "الصبر مفتاح الفرج (iS-Sabr miftaaH il-faraag), patience is the key to relief. It is used to encourage someone who is waiting for good news. Another is من جد وجد (man gadda wagada), whoever strives will find, which is said to praise hard work.",
+     "الصبر مفتاح الفرج (iS-Sabr miftaaH il-farag), patience is the key to relief. It is used to encourage someone who is waiting for good news. Another is من جد وجد (man gadda wagada), whoever strives will find, which is said to praise hard work.",
      "Another well known saying is العلم في الصغر كالنقش على الحجر (il-3ilm fiS-Sighar ka-n-naqsh 3ala l-Hagar), learning in youth is like carving in stone. It is often said to encourage children, but adult learners can enjoy it too."
     ]
    },
@@ -4673,8 +4673,8 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "Instructions and explanations",
     "paragraphs": [
-     "Keep instructions short. تنفس بعمق (tanaffas bi-3umq), breathe deeply. افتح بقك (iftaH bu22ak), open your mouth. اقعد هنا (u2ud hina), sit here. For medicine: قرص (qurS), tablet, مرتين في اليوم (marritayn fil-yoom), twice a day, بعد الأكل (ba3d il-akl), after food. For results, نتيجة (natiiga), and for tests, تحليل (taHliil) and أشعة (ash3a), x-ray.",
-     "Explain what you are doing before you do it: هقيس الضغط (ha2iis iD-Daghf), I will measure your blood pressure. This reduces fear and shows respect, especially when you examine someone."
+     "Keep instructions short. تنفس بعمق (tanaffas bi-3umq), breathe deeply. افتح بقك (iftaH bu22ak), open your mouth. اقعد هنا (u23ud hina), sit here. For medicine: قرص (qurS), tablet, مرتين في اليوم (marritayn fil-yoom), twice a day, بعد الأكل (ba3d il-akl), after food. For results, نتيجة (natiiga), and for tests, تحليل (taHliil) and أشعة (ash3a), x-ray.",
+     "Explain what you are doing before you do it: هقيس الضغط (ha2iis iD-DaghT), I will measure your blood pressure. This reduces fear and shows respect, especially when you examine someone."
     ]
    },
    {

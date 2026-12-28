@@ -2,9 +2,20 @@
 import { describe, it, expect } from "vitest";
 import { langArticleFaq, langArticleAnswer, LANG_ARTICLE_FAQ_SLUGS, FAQ_HEADING, ANSWER_HEADING } from "./lib/lang-article-faqs.mjs";
 import { ENGLISH_ARTICLE_SLUGS, HUNGARIAN_ARTICLE_SLUGS, ARABIC_ARTICLE_SLUGS } from "./lib/lang-articles.mjs";
+import { SEO_TITLES } from "./lib/lang-article-titles.mjs";
 import { LANG_BRANDS, buildLangArticleRoutes } from "./lib/lang-article-pages.mjs";
 
 const SLUGS = { voca: ENGLISH_ARTICLE_SLUGS, buda: HUNGARIAN_ARTICLE_SLUGS, maktub: ARABIC_ARTICLE_SLUGS };
+
+describe("lang-article short titles", () => {
+  it("belong to real articles and fit in a search result", () => {
+    const all = Object.values(SLUGS).flat();
+    for (const [slug, t] of Object.entries(SEO_TITLES)) {
+      expect(all).toContain(slug);
+      for (const s of Object.values(t)) expect([...s].length, s).toBeLessThanOrEqual(60);
+    }
+  });
+});
 
 describe("lang-article FAQs", () => {
   it("only names articles that exist, with full pairs in each language", () => {

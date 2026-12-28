@@ -372,6 +372,7 @@ export default {
     answer: ["Check the current format on the ETS website and the score your university asks for. Then give every skill time each week: two academic texts, a short lecture a day with notes, a one-minute recorded answer, and a paragraph to write and review.", "راجع الشكل الحالي للاختبار على موقع ETS والدرجة التي تطلبها جامعتك. ثم امنح كل مهارة وقتًا أسبوعيًا: نصان أكاديميان، ومحاضرة قصيرة يوميًا مع تدوين الملاحظات، وإجابة مسجلة لمدة دقيقة، وفقرة تكتبها وتراجعها."],
     faq: [
       ["What does the TOEFL iBT test?", "The English of university study: academic reading, lectures and discussions, speaking about study topics, and organised writing.", "ماذا يقيس اختبار TOEFL iBT؟", "إنجليزية الدراسة الجامعية: قراءة أكاديمية، ومحاضرات ونقاشات، وحديث عن موضوعات دراسية، وكتابة منظمة."],
+      ["How is the TOEFL iBT scored now?", "Since 21 January 2026 each section and the overall score are on a scale from 1 to 6. The overall score is the average of the four sections, rounded to the nearest half.", "كيف تُحسب درجة TOEFL iBT الآن؟", "منذ 21 يناير 2026 تكون درجة كل قسم والدرجة الكلية من 1 إلى 6. والدرجة الكلية هي متوسط الأقسام الأربعة مقرّبًا إلى أقرب نصف."],
       ["How many practice tests should I take?", "Fewer, with full review. One test whose mistakes you study helps more than three you rush through.", "كم اختبارًا تجريبيًا أحل؟", "عدد أقل مع مراجعة كاملة. فاختبار واحد تدرس أخطاءه أفيد من ثلاثة تمر عليها بسرعة."],
     ],
   },

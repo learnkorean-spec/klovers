@@ -1818,7 +1818,7 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
    {
     "heading": "What you need to know first",
     "paragraphs": [
-     "The TOEFL iBT is a test run by ETS and used by many universities around the world to admit international students. ETS has updated the test format and the way scores are reported in recent times, so don't rely on old books or advice that is years old without checking the official website for the current format.",
+     "The TOEFL iBT is a test run by ETS and used by many universities around the world to admit international students. The test changed on 21 January 2026: scores are now reported on a scale from 1 to 6 for each section and overall, and the task types are different, for example Listen and Repeat and Take an Interview in speaking. So don't rely on books or advice from before that date, and check the official website for the current format.",
      "More importantly, ask the university you want to apply to which score it requires and which test dates it accepts, because every institution has its own rules. Once you know your target, preparation becomes much clearer."
     ]
    },

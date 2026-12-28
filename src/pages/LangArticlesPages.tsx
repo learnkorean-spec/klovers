@@ -29,6 +29,8 @@ import type { LangArticle, LangArticleText } from "@/content/vocaArticles";
 import { articleLead } from "../../scripts/lib/article-lead.mjs";
 import type { ArticleQARows } from "../../scripts/lib/lang-article-faqs.mjs";
 import { faqFrom, answerFrom, FAQ_HEADING, ANSWER_HEADING } from "../../scripts/lib/lang-article-qa.mjs";
+import { wordsTable, articleSources, WORDS_HEADING, SOURCES_HEADING } from "../../scripts/lib/lang-article-extras.mjs";
+import { langArticleSeoTitle } from "../../scripts/lib/lang-article-titles.mjs";
 import { LANG_ARTICLE_IMAGES, type ArticlePicture } from "../../scripts/lib/lang-article-images.mjs";
 
 /**
@@ -50,6 +52,8 @@ export interface Brand {
   articlesEn: Record<string, LangArticleText>;
   /** Quick answers and questions, scripts/lib/lang-article-qa/<key>.mjs. */
   qa: ArticleQARows;
+  /** Words table rows, scripts/lib/lang-article-words/<key>.mjs. */
+  words?: Record<string, [string, string, string][]>;
   /** Set only on the Chinese and German editions: their pages live under /zh or /de and bring their own texts and pictures. */
   local?: {
     lang: "zh" | "de";
@@ -259,9 +263,13 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
   const pics = a ? picturesOf(brand, a.slug) : undefined;
   const qaLang = isAr ? "ar" : "en";
   const faq = !a ? null : brand.local ? brand.local.faqs[a.slug] : faqFrom(brand.qa, a.slug, qaLang);
+  const words = a && !brand.local ? wordsTable(brand.key, brand.words, a.slug, qaLang) : null;
+  const sources = a && !brand.local ? articleSources(a.slug, qaLang) : null;
   const answer = !a ? null : brand.local ? brand.local.answers[a.slug] : answerFrom(brand.qa, a.slug, qaLang);
   useSEO({
-    title: t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(deT`${brand.name} articles`, `مقالات ${brand.name}`),
+    title: a && t && !brand.local
+      ? langArticleSeoTitle(a.slug, qaLang, t.title)
+      : t ? ([...`${t.title} | Klovers`].length > 65 ? t.title : `${t.title} | Klovers`) : tr(deT`${brand.name} articles`, `مقالات ${brand.name}`),
     description: t?.description,
     canonical: `${BASE}${p(`${brand.path}/articles${a ? `/${a.slug}` : ""}`)}`,
     type: "article",
@@ -319,6 +327,31 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
                 {k === 0 && pics?.inline && <Picture pic={pics.inline} isAr={isAr} />}
               </section>
             ))}
+            {words && (
+              <section className="mb-10">
+                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{WORDS_HEADING[qaLang]}</h2>
+                <div className="mt-4 overflow-x-auto rounded-2xl border-2" style={{ borderColor: brand.ink }}>
+                  <table className="w-full border-collapse text-start text-base sm:text-lg">
+                    <thead className="text-white" style={{ backgroundColor: brand.ink }}>
+                      <tr>
+                        {words.columns.map((h) => <th key={h} scope="col" className="px-3 py-2 text-start font-bold sm:px-4">{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody className="bg-white text-[#111]">
+                      {words.rows.map((r) => (
+                        <tr key={r[0]} className="border-t border-black/10">
+                          {r.map((v, k) => (
+                            <td key={k} lang={words.langs[k]} className={`px-3 py-2 align-top sm:px-4 ${k === 0 ? "font-semibold" : ""}`}>
+                              <bdi>{v}</bdi>
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
             {faq && (
               <section className="mb-10">
                 <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{FAQ_HEADING[brand.local?.lang ?? qaLang]}</h2>
@@ -328,6 +361,18 @@ export const ArticleView = ({ brand }: { brand: Brand }) => {
                     <p className="mt-2 text-lg leading-loose text-foreground/85">{answer}</p>
                   </div>
                 ))}
+              </section>
+            )}
+            {sources && (
+              <section className="mb-10">
+                <h2 className="text-2xl font-bold" style={{ color: brand.ink }}>{SOURCES_HEADING[qaLang]}</h2>
+                <ul className="mt-4 list-disc space-y-2 ps-6 text-lg">
+                  {sources.map(({ url, label }) => (
+                    <li key={url}>
+                      <a href={url} target="_blank" rel="noopener" className="underline" style={{ color: brand.ink }}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
             <div className="mt-12 rounded-2xl p-6 text-white" style={{ backgroundColor: brand.ink }}>
