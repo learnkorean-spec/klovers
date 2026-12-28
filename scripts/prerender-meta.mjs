@@ -1316,7 +1316,8 @@ const DEFAULT_PAGE_TYPE = {
 };
 // 15 Dec 2026 (GEO audit): /courses said CollectionPage and nothing about the
 // courses themselves. Each level is now a Course node with provider, language
-// and, for the group levels, the published $60 a month for 4 live classes.
+// and, for the group levels, the monthly price range (it depends on the country:
+// $25, $40 or $60 for 4 live classes, src/lib/stripePrices.ts).
 {
   const provider = { "@type": "EducationalOrganization", "@id": `${BASE_URL}/#organization`, name: "Klovers" };
   const course = (name, description, extra = {}) => ({
@@ -1333,7 +1334,7 @@ const DEFAULT_PAGE_TYPE = {
       courseWorkload: extra.workload || "PT1H",
       instructor: { "@type": "Person", name: "Reham Elshrkawy" },
     },
-    ...(extra.offer ? { offers: { "@type": "Offer", category: "Group live classes, 4 classes per month", price: "60", priceCurrency: "USD", url: `${BASE_URL}/pricing` } } : {}),
+    ...(extra.offer ? { offers: { "@type": "AggregateOffer", category: "Group live classes, 4 classes per month", lowPrice: "25", highPrice: "60", priceCurrency: "USD", url: `${BASE_URL}/pricing` } } : {}),
   });
   const levels = [1, 2, 3, 4, 5, 6].map((n) =>
     course(`Korean Level ${n}`, `Live online Korean, Level ${n} of 6. 24 live classes over 6 months, taught in English or Arabic in small groups.`, { level: `Level ${n}`, offer: true })
