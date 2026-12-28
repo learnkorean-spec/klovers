@@ -98,7 +98,9 @@ export type { TierKey, ClassType, Duration, PriceInfo };
 // a price changed, and the whole point of country pricing is that a student in
 // Cairo and a student in Riyadh see different, correct numbers.
 //
-// Rates are approximate, May 2026. Lebanon, Syria, Sudan, Yemen and Argentina
+// Rates: 28 Dec 2026, the same as USD_RATES in localPrice.ts (Re asked for the
+// refresh). Egypt is set by hand; UAE, Saudi, Qatar, Bahrain and Oman are pegged
+// to the dollar and did not move. Lebanon, Syria, Sudan, Yemen and Argentina
 // appear in tierCountries but deliberately have no local row (unstable
 // currencies); callers fall back to the USD tier price.
 // ---------------------------------------------------------------------------
@@ -115,25 +117,25 @@ interface CountryLocal {
 const COUNTRY_LOCAL_PRICES: Record<string, CountryLocal> = {
   // Local tier
   "Egypt":   { currency: "EGP", group: [1200,   3300,    6100],    private: [2350,    6600,   11750] },
-  "Morocco": { currency: "MAD", group: [250,     700,    1300],    private: [500,     1400,    2500] },
-  "Tunisia": { currency: "TND", group: [78,      217,     403],    private: [155,      435,     775] },
-  "Algeria": { currency: "DZD", group: [3400,   9500,   17500],    private: [6750,   18900,   33750] },
-  "Libya":   { currency: "LYD", group: [122,     343,     637],    private: [245,      686,    1225] },
-  "Jordan":  { currency: "JOD", group: [18,       50,      92],    private: [36,        99,     178] },
-  "Iraq":    { currency: "IQD", group: [32750, 91700,  170300],    private: [65500, 183400,  327500] },
+  "Morocco": { currency: "MAD", group: [257, 720, 1340], private: [515, 1440, 2570] },
+  "Tunisia": { currency: "TND", group: [78, 218, 405], private: [156, 437, 780] },
+  "Algeria": { currency: "DZD", group: [3500, 9810, 18200], private: [7010, 19600, 35000] },
+  "Libya":   { currency: "LYD", group: [163, 457, 849], private: [326, 914, 1630] },
+  "Jordan":  { currency: "JOD", group: [17.7, 49.6, 92.2], private: [35.4, 99.3, 177] },
+  "Iraq":    { currency: "IQD", group: [37800, 106000, 197000], private: [75700, 212000, 378000] },
 
   // Regional tier
-  "Malaysia":    { currency: "MYR", group: [175,     485,     880],    private: [350,     970,    1672] },
-  "Indonesia":   { currency: "IDR", group: [648000, 1782000, 3240000], private: [1296000, 3564000, 6156000] },
-  "Thailand":    { currency: "THB", group: [1320,   3630,    6600],    private: [2640,    7260,   12540] },
-  "Vietnam":     { currency: "VND", group: [1016000, 2794000, 5080000], private: [2032000, 5588000, 9652000] },
-  "Philippines": { currency: "PHP", group: [2240,   6160,   11200],    private: [4480,   12320,   21280] },
-  "India":       { currency: "INR", group: [3360,   9240,   16800],    private: [6720,   18480,   31920] },
-  "Pakistan":    { currency: "PKR", group: [11160, 30690,   55800],    private: [22320,  61380,  106020] },
-  "Brazil":      { currency: "BRL", group: [228,    627,    1140],     private: [456,    1254,    2166] },
-  "Mexico":      { currency: "MXN", group: [680,   1870,    3400],     private: [1360,   3740,    6460] },
-  "Colombia":    { currency: "COP", group: [168000, 462000,  840000],  private: [336000,  924000, 1596000] },
-  "Turkey":      { currency: "TRY", group: [1520,  4180,    7600],     private: [3040,   8360,   14440] },
+  "Malaysia":    { currency: "MYR", group: [166, 457, 832], private: [333, 915, 1580] },
+  "Indonesia":   { currency: "IDR", group: [738000, 2028000, 3688000], private: [1475000, 4057000, 7007000] },
+  "Thailand":    { currency: "THB", group: [1360, 3740, 6800], private: [2720, 7480, 12900] },
+  "Vietnam":     { currency: "VND", group: [1037000, 2851000, 5184000], private: [2074000, 5702000, 9850000] },
+  "Philippines": { currency: "PHP", group: [2560, 7050, 12800], private: [5130, 14100, 24400] },
+  "India":       { currency: "INR", group: [3720, 10200, 18600], private: [7440, 20500, 35300] },
+  "Pakistan":    { currency: "PKR", group: [11100, 30400, 55300], private: [22100, 60900, 105000] },
+  "Brazil":      { currency: "BRL", group: [226, 621, 1130], private: [452, 1240, 2150] },
+  "Mexico":      { currency: "MXN", group: [794, 2180, 3970], private: [1590, 4370, 7550] },
+  "Colombia":    { currency: "COP", group: [136000, 374000, 681000], private: [272000, 749000, 1293000] },
+  "Turkey":      { currency: "TRY", group: [2070, 5680, 10300], private: [4130, 11400, 19600] },
 
   // Global tier
   "UAE":            { currency: "AED", group: [220,     624,    1100],   private: [440,    1210,    2130] },
@@ -141,15 +143,15 @@ const COUNTRY_LOCAL_PRICES: Record<string, CountryLocal> = {
   "Qatar":          { currency: "QAR", group: [218,     619,    1092],   private: [436,    1200,    2110] },
   "Bahrain":        { currency: "BHD", group: [22.6,   63.9,   112.8],  private: [45.1,   124.6,   218.5] },
   "Oman":           { currency: "OMR", group: [23.1,   65.5,   115.5],  private: [46.2,   127,     223] },
-  "Kuwait":         { currency: "KWD", group: [18.4,   52.2,    92.1],  private: [36.8,   101.3,   178] },
-  "United Kingdom": { currency: "GBP", group: [47,     134,     237],   private: [95,     261,     458] },
-  "Germany":        { currency: "EUR", group: [55,     156,     276],   private: [110,    304,     534] },
-  "France":         { currency: "EUR", group: [55,     156,     276],   private: [110,    304,     534] },
-  "Canada":         { currency: "CAD", group: [83,     235,     414],   private: [165,    455,     800] },
-  "Australia":      { currency: "AUD", group: [93,     264,     465],   private: [186,    512,     899] },
-  "Japan":          { currency: "JPY", group: [8940,  25330,  44700],   private: [17880, 49170,   86420] },
-  "South Korea":    { currency: "KRW", group: [82500, 233750, 412500],  private: [165000, 453750, 797500] },
-  "China":          { currency: "CNY", group: [436,   1236,    2181],   private: [872,   2399,    4217] },
+  "Kuwait":         { currency: "KWD", group: [18.7, 52.9, 93.4], private: [37.3, 103, 180] },
+  "United Kingdom": { currency: "GBP", group: [47, 133, 235], private: [94, 258, 454] },
+  "Germany":        { currency: "EUR", group: [56, 159, 280], private: [112, 308, 542] },
+  "France":         { currency: "EUR", group: [56, 159, 280], private: [112, 308, 542] },
+  "Canada":         { currency: "CAD", group: [86, 244, 430], private: [172, 473, 832] },
+  "Australia":      { currency: "AUD", group: [92, 261, 461], private: [184, 507, 891] },
+  "Japan":          { currency: "JPY", group: [9710, 27500, 48600], private: [19400, 53400, 93900] },
+  "South Korea":    { currency: "KRW", group: [80000, 227000, 400000], private: [160000, 440000, 774000] },
+  "China":          { currency: "CNY", group: [401, 1140, 2010], private: [802, 2210, 3880] },
 };
 
 const DURATIONS: Duration[] = [1, 3, 6];

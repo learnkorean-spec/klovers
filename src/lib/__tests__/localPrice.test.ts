@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { koreanPrice, localPriceText, shopLocalText, USD_ONLY, USD_RATES } from "@/lib/localPrice";
 import { packagePrice } from "@/lib/coursePackages";
-import { PRICED_COUNTRIES, getCurrencyForCountry } from "@/lib/stripePrices";
+import { PRICED_COUNTRIES, buildCountryLocalPrices, getCurrencyForCountry, getTierForCountry, tierPrices } from "@/lib/stripePrices";
 
 describe("course prices in the visitor's currency", () => {
   it("covers every country a visitor can choose", () => {
@@ -42,4 +42,12 @@ describe("Korean and shop prices in the visitor's currency", () => {
     expect(shopLocalText(700, "usd", false, false, "Egypt")).toBeNull();
     expect(shopLocalText(0, "usd", false, false, "China")).toBeNull();
   });
+});
+
+it("keeps the fixed Korean prices within 2% of the USD price", () => {
+  for (const [c, r] of Object.entries(USD_RATES)) for (const t of ["group", "private"] as const) for (const [i, m] of ([1, 3, 6] as const).entries()) {
+    const row = buildCountryLocalPrices()[c]; if (!row) continue;
+    const usd = tierPrices[getTierForCountry(c)!][t][m];
+    expect(Math.abs(row[t][i].local / (usd * r.rate) - 1), `${c} ${t} ${m}`).toBeLessThan(0.02);
+  }
 });

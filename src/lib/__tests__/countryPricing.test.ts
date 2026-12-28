@@ -21,6 +21,7 @@ import {
   PRICED_COUNTRIES,
 } from "@/lib/stripePrices";
 
+// Rates refreshed 28 Dec 2026 at Re's request, in both places.
 // --- verbatim from the pre-move PricingSection.tsx ---------------------------
 const DURATION_ROWS = [
   { duration: "1 Month", classes: "4 classes" },
@@ -37,39 +38,39 @@ function mkLocal(currency: string, g: [number, number, number], p: [number, numb
 
 const ORIGINAL = {
   "Egypt":   mkLocal("EGP", [1200,  3300,   6100],  [2350,  6600,  11750]),
-  "Morocco": mkLocal("MAD", [250,    700,   1300],   [500,   1400,   2500]),
-  "Tunisia": mkLocal("TND", [78,     217,    403],   [155,    435,    775]),
-  "Algeria": mkLocal("DZD", [3400,  9500,  17500],  [6750, 18900,  33750]),
-  "Libya":   mkLocal("LYD", [122,    343,    637],   [245,    686,   1225]),
-  "Jordan":  mkLocal("JOD", [18,      50,     92],   [36,      99,    178]),
-  "Iraq":    mkLocal("IQD", [32750, 91700, 170300],  [65500, 183400, 327500]),
+  "Morocco": mkLocal("MAD", [257, 720, 1340], [515, 1440, 2570]),
+  "Tunisia": mkLocal("TND", [78, 218, 405], [156, 437, 780]),
+  "Algeria": mkLocal("DZD", [3500, 9810, 18200], [7010, 19600, 35000]),
+  "Libya":   mkLocal("LYD", [163, 457, 849], [326, 914, 1630]),
+  "Jordan":  mkLocal("JOD", [17.7, 49.6, 92.2], [35.4, 99.3, 177]),
+  "Iraq":    mkLocal("IQD", [37800, 106000, 197000], [75700, 212000, 378000]),
 
-  "Malaysia":    mkLocal("MYR", [175,     485,     880],    [350,     970,    1672]),
-  "Indonesia":   mkLocal("IDR", [648000, 1782000, 3240000], [1296000, 3564000, 6156000]),
-  "Thailand":    mkLocal("THB", [1320,   3630,    6600],    [2640,    7260,   12540]),
-  "Vietnam":     mkLocal("VND", [1016000, 2794000, 5080000],[2032000, 5588000, 9652000]),
-  "Philippines": mkLocal("PHP", [2240,   6160,   11200],    [4480,   12320,   21280]),
-  "India":       mkLocal("INR", [3360,   9240,   16800],    [6720,   18480,   31920]),
-  "Pakistan":    mkLocal("PKR", [11160, 30690,   55800],    [22320,  61380,  106020]),
-  "Brazil":      mkLocal("BRL", [228,    627,    1140],     [456,    1254,    2166]),
-  "Mexico":      mkLocal("MXN", [680,   1870,    3400],     [1360,   3740,    6460]),
-  "Colombia":    mkLocal("COP", [168000, 462000,  840000],  [336000,  924000, 1596000]),
-  "Turkey":      mkLocal("TRY", [1520,  4180,    7600],     [3040,   8360,   14440]),
+  "Malaysia":    mkLocal("MYR", [166, 457, 832], [333, 915, 1580]),
+  "Indonesia":   mkLocal("IDR", [738000, 2028000, 3688000], [1475000, 4057000, 7007000]),
+  "Thailand":    mkLocal("THB", [1360, 3740, 6800], [2720, 7480, 12900]),
+  "Vietnam":     mkLocal("VND", [1037000, 2851000, 5184000], [2074000, 5702000, 9850000]),
+  "Philippines": mkLocal("PHP", [2560, 7050, 12800], [5130, 14100, 24400]),
+  "India":       mkLocal("INR", [3720, 10200, 18600], [7440, 20500, 35300]),
+  "Pakistan":    mkLocal("PKR", [11100, 30400, 55300], [22100, 60900, 105000]),
+  "Brazil":      mkLocal("BRL", [226, 621, 1130], [452, 1240, 2150]),
+  "Mexico":      mkLocal("MXN", [794, 2180, 3970], [1590, 4370, 7550]),
+  "Colombia":    mkLocal("COP", [136000, 374000, 681000], [272000, 749000, 1293000]),
+  "Turkey":      mkLocal("TRY", [2070, 5680, 10300], [4130, 11400, 19600]),
 
   "UAE":            mkLocal("AED", [220,     624,    1100],   [440,    1210,    2130]),
   "Saudi Arabia":   mkLocal("SAR", [225,     638,    1125],   [450,    1238,    2175]),
   "Qatar":          mkLocal("QAR", [218,     619,    1092],   [436,    1200,    2110]),
   "Bahrain":        mkLocal("BHD", [22.6,   63.9,   112.8],  [45.1,   124.6,   218.5]),
   "Oman":           mkLocal("OMR", [23.1,   65.5,   115.5],  [46.2,   127,     223]),
-  "Kuwait":         mkLocal("KWD", [18.4,   52.2,    92.1],  [36.8,   101.3,   178]),
-  "United Kingdom": mkLocal("GBP", [47,     134,     237],   [95,     261,     458]),
-  "Germany":        mkLocal("EUR", [55,     156,     276],   [110,    304,     534]),
-  "France":         mkLocal("EUR", [55,     156,     276],   [110,    304,     534]),
-  "Canada":         mkLocal("CAD", [83,     235,     414],   [165,    455,     800]),
-  "Australia":      mkLocal("AUD", [93,     264,     465],   [186,    512,     899]),
-  "Japan":          mkLocal("JPY", [8940,  25330,  44700],   [17880, 49170,   86420]),
-  "South Korea":    mkLocal("KRW", [82500, 233750, 412500],  [165000, 453750, 797500]),
-  "China":          mkLocal("CNY", [436,   1236,    2181],   [872,   2399,    4217]),
+  "Kuwait":         mkLocal("KWD", [18.7, 52.9, 93.4], [37.3, 103, 180]),
+  "United Kingdom": mkLocal("GBP", [47, 133, 235], [94, 258, 454]),
+  "Germany":        mkLocal("EUR", [56, 159, 280], [112, 308, 542]),
+  "France":         mkLocal("EUR", [56, 159, 280], [112, 308, 542]),
+  "Canada":         mkLocal("CAD", [86, 244, 430], [172, 473, 832]),
+  "Australia":      mkLocal("AUD", [92, 261, 461], [184, 507, 891]),
+  "Japan":          mkLocal("JPY", [9710, 27500, 48600], [19400, 53400, 93900]),
+  "South Korea":    mkLocal("KRW", [80000, 227000, 400000], [160000, 440000, 774000]),
+  "China":          mkLocal("CNY", [401, 1140, 2010], [802, 2210, 3880]),
 };
 
 const ORIGINAL_TIER_COUNTRIES = {
