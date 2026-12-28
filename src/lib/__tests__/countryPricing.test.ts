@@ -46,12 +46,12 @@ const ORIGINAL = {
   "Iraq":    mkLocal("IQD", [37800, 106000, 197000], [75700, 212000, 378000]),
 
   "Malaysia":    mkLocal("MYR", [166, 457, 832], [333, 915, 1580]),
-  "Indonesia":   mkLocal("IDR", [738000, 2028000, 3688000], [1475000, 4057000, 7007000]),
+  "Indonesia":   mkLocal("IDR", [461000, 1291000, 2397000], [922000, 2581000, 4610000]),
   "Thailand":    mkLocal("THB", [1360, 3740, 6800], [2720, 7480, 12900]),
-  "Vietnam":     mkLocal("VND", [1037000, 2851000, 5184000], [2074000, 5702000, 9850000]),
-  "Philippines": mkLocal("PHP", [2560, 7050, 12800], [5130, 14100, 24400]),
-  "India":       mkLocal("INR", [3720, 10200, 18600], [7440, 20500, 35300]),
-  "Pakistan":    mkLocal("PKR", [11100, 30400, 55300], [22100, 60900, 105000]),
+  "Vietnam":     mkLocal("VND", [648000, 1814000, 3370000], [1296000, 3629000, 6480000]),
+  "Philippines": mkLocal("PHP", [1600, 4490, 8340], [3210, 8980, 16000]),
+  "India":       mkLocal("INR", [2330, 6510, 12100], [4650, 13000, 23300]),
+  "Pakistan":    mkLocal("PKR", [6920, 19400, 36000], [13800, 38700, 69200]),
   "Brazil":      mkLocal("BRL", [226, 621, 1130], [452, 1240, 2150]),
   "Mexico":      mkLocal("MXN", [794, 2180, 3970], [1590, 4370, 7550]),
   "Colombia":    mkLocal("COP", [136000, 374000, 681000], [272000, 749000, 1293000]),
@@ -70,13 +70,13 @@ const ORIGINAL = {
   "Australia":      mkLocal("AUD", [92, 261, 461], [184, 507, 891]),
   "Japan":          mkLocal("JPY", [9710, 27500, 48600], [19400, 53400, 93900]),
   "South Korea":    mkLocal("KRW", [80000, 227000, 400000], [160000, 440000, 774000]),
-  "China":          mkLocal("CNY", [401, 1140, 2010], [802, 2210, 3880]),
+  "China":          mkLocal("CNY", [267, 735, 1340], [535, 1470, 2540]),
 };
 
 const ORIGINAL_TIER_COUNTRIES = {
-  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
-  regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "China"],
+  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
+  regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
 };
 // ----------------------------------------------------------------------------
 

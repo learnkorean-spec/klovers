@@ -326,15 +326,15 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
       <p>Priced by region, same lessons everywhere. 4 lessons a month, billed monthly. Choose private (1:1) or group.</p>
       <h3>Private (1:1)</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;15/lesson, &#36;60/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
+        <li><strong>Egypt, nearby &amp; part of Asia</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, India, Pakistan, Indonesia, the Philippines, Vietnam, and nearby): &#36;15/lesson, &#36;60/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong> (Malaysia, Thailand, China, Turkey, Brazil, Mexico, Colombia, Argentina): &#36;20/lesson, &#36;80/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;30/lesson, &#36;120/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
-        <li><strong>Egypt &amp; nearby</strong>: &#36;8/lesson, &#36;32/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
+        <li><strong>Egypt, nearby &amp; part of Asia</strong>: &#36;8/lesson, &#36;32/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;12.50/lesson, &#36;50/month</li>
       </ul>
       <p>Students in Egypt pay in pounds: group 1,750 EGP a month, private 3,250 EGP a month, 4 lessons.</p>
       <p>Group days and times are set with you on the free call.</p>
@@ -370,15 +370,15 @@ export const LEARN_ENGLISH_BODY_HTML = `<div id="learn-english-prerendered" lang
       <h3>Private (1:1)</h3>
       <ul>
         <li><strong>Egypt</strong>: 2,000 EGP/month</li>
-        <li><strong>Near Egypt</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;22.50/lesson, &#36;90/month</li>
+        <li><strong>Near Egypt &amp; part of Asia</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, India, Pakistan, Indonesia, the Philippines, Vietnam, and nearby): &#36;12.50/lesson, &#36;50/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong> (Malaysia, Thailand, China, Turkey, Brazil, Mexico, Colombia, Argentina): &#36;16.25/lesson, &#36;65/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;18.75/lesson, &#36;75/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
-        <li><strong>Egypt</strong>: 900 EGP/month</li>
-        <li><strong>Near Egypt</strong>: &#36;6.25/lesson, &#36;25/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
+        <li><strong>Egypt</strong>: 600 EGP/month</li>
+        <li><strong>Near Egypt &amp; part of Asia</strong>: &#36;5/lesson, &#36;20/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong>: &#36;7.50/lesson, &#36;30/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;12.50/lesson, &#36;50/month</li>
       </ul>
       <p>Each open group level has two weekly days to choose from.</p>
@@ -414,15 +414,15 @@ export const LEARN_ARABIC_BODY_HTML = `<div id="learn-arabic-prerendered" lang="
       <h3>Private (1:1)</h3>
       <ul>
         <li><strong>Egypt</strong>: 2,350 EGP/month</li>
-        <li><strong>Near Egypt</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, and nearby): &#36;12.50/lesson, &#36;50/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong> (Malaysia, Indonesia, India, Brazil, Mexico, Turkey, and nearby): &#36;20/lesson, &#36;80/month</li>
+        <li><strong>Near Egypt &amp; part of Asia</strong> (Morocco, Tunisia, Algeria, Jordan, Iraq, India, Pakistan, Indonesia, the Philippines, Vietnam, and nearby): &#36;12.50/lesson, &#36;50/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong> (Malaysia, Thailand, China, Turkey, Brazil, Mexico, Colombia, Argentina): &#36;17.50/lesson, &#36;70/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;25/lesson, &#36;100/month</li>
       </ul>
       <h3>Group</h3>
       <ul>
         <li><strong>Egypt</strong>: 1,200 EGP/month</li>
-        <li><strong>Near Egypt</strong>: &#36;6.25/lesson, &#36;25/month</li>
-        <li><strong>Southeast Asia &amp; Latin America</strong>: &#36;10/lesson, &#36;40/month</li>
+        <li><strong>Near Egypt &amp; part of Asia</strong>: &#36;6.25/lesson, &#36;25/month</li>
+        <li><strong>Malaysia, China, Turkey &amp; Latin America</strong>: &#36;7.50/lesson, &#36;30/month</li>
         <li><strong>Gulf, US, UK &amp; Europe</strong>: &#36;15/lesson, &#36;60/month</li>
       </ul>
       <p>Each open group level has two weekly days to choose from.</p>

@@ -71,11 +71,16 @@ export const tierPrices: Record<TierKey, Record<ClassType, Record<Duration, numb
   ])
 ) as Record<TierKey, Record<ClassType, Record<Duration, number>>>;
 
-/** Tier-to-country mapping — single source of truth */
+/**
+ * Tier-to-country mapping — single source of truth.
+ * 28 Dec 2026 (Re): grouped by income (World Bank GNI per person, 2025), so
+ * Indonesia, Vietnam, the Philippines, India and Pakistan moved to local, and
+ * China to regional. Project doc: klovers-fair-prices-check-2026-12-28.
+ */
 export const tierCountries: Record<TierKey, string[]> = {
-  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
-  regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "China"],
+  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
+  regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
 };
 
 /** Resolve country name → pricing tier */
@@ -126,12 +131,12 @@ const COUNTRY_LOCAL_PRICES: Record<string, CountryLocal> = {
 
   // Regional tier
   "Malaysia":    { currency: "MYR", group: [166, 457, 832], private: [333, 915, 1580] },
-  "Indonesia":   { currency: "IDR", group: [738000, 2028000, 3688000], private: [1475000, 4057000, 7007000] },
+  "Indonesia":   { currency: "IDR", group: [461000, 1291000, 2397000], private: [922000, 2581000, 4610000] },
   "Thailand":    { currency: "THB", group: [1360, 3740, 6800], private: [2720, 7480, 12900] },
-  "Vietnam":     { currency: "VND", group: [1037000, 2851000, 5184000], private: [2074000, 5702000, 9850000] },
-  "Philippines": { currency: "PHP", group: [2560, 7050, 12800], private: [5130, 14100, 24400] },
-  "India":       { currency: "INR", group: [3720, 10200, 18600], private: [7440, 20500, 35300] },
-  "Pakistan":    { currency: "PKR", group: [11100, 30400, 55300], private: [22100, 60900, 105000] },
+  "Vietnam":     { currency: "VND", group: [648000, 1814000, 3370000], private: [1296000, 3629000, 6480000] },
+  "Philippines": { currency: "PHP", group: [1600, 4490, 8340], private: [3210, 8980, 16000] },
+  "India":       { currency: "INR", group: [2330, 6510, 12100], private: [4650, 13000, 23300] },
+  "Pakistan":    { currency: "PKR", group: [6920, 19400, 36000], private: [13800, 38700, 69200] },
   "Brazil":      { currency: "BRL", group: [226, 621, 1130], private: [452, 1240, 2150] },
   "Mexico":      { currency: "MXN", group: [794, 2180, 3970], private: [1590, 4370, 7550] },
   "Colombia":    { currency: "COP", group: [136000, 374000, 681000], private: [272000, 749000, 1293000] },
@@ -151,7 +156,7 @@ const COUNTRY_LOCAL_PRICES: Record<string, CountryLocal> = {
   "Australia":      { currency: "AUD", group: [92, 261, 461], private: [184, 507, 891] },
   "Japan":          { currency: "JPY", group: [9710, 27500, 48600], private: [19400, 53400, 93900] },
   "South Korea":    { currency: "KRW", group: [80000, 227000, 400000], private: [160000, 440000, 774000] },
-  "China":          { currency: "CNY", group: [401, 1140, 2010], private: [802, 2210, 3880] },
+  "China":          { currency: "CNY", group: [267, 735, 1340], private: [535, 1470, 2540] },
 };
 
 const DURATIONS: Duration[] = [1, 3, 6];

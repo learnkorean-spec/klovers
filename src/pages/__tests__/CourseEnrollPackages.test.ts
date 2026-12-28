@@ -8,14 +8,14 @@ describe("course enrol packages (21 Dec 2026)", () => {
     expect(packagePrice("hungarian", "private", 1, "Malaysia")?.amount).toBe(80);
   });
   it("prices English and Arabic by their own table, in EGP for Egypt", () => {
-    expect(packagePrice("english", "group", 1, "Egypt")).toEqual({ amount: 900, currency: "EGP" });
+    expect(packagePrice("english", "group", 1, "Egypt")).toEqual({ amount: 600, currency: "EGP" });
     expect(packagePrice("arabic", "private", 1, "Egypt")).toEqual({ amount: 2350, currency: "EGP" });
     expect(packagePrice("english", "group", 1, "United States")).toEqual({ amount: 50, currency: "USD" });
     expect(packagePrice("arabic", "group", 1, "Nowhere")).toBeNull();
   });
   it("charges a group seat on the card what the page showed", () => {
     for (const course of ["english", "arabic", "hungarian"] as const) {
-      for (const country of ["Morocco", "Malaysia", "Saudi Arabia"]) {
+      for (const country of ["Morocco", "India", "Malaysia", "China", "Saudi Arabia"]) {
         expect(huUsdPrice({ country, price_label: null }, course)).toBe(packagePrice(course, "group", 1, country)?.amount);
       }
     }

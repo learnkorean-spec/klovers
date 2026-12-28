@@ -385,8 +385,8 @@ export const translations = {
       getStarted: "Get Started",
       tiers: {
         local: {
-          name: "Egypt & Nearby Prices", tagline: "Price group 1",
-          description: "The price for Egypt and nearby countries. Same classes, same teacher.",
+          name: "Egypt, Nearby & Asia Prices", tagline: "Price group 1",
+          description: "The price for Egypt, nearby countries and part of Asia. Same classes, same teacher.",
           discountLabel: "Discounted for students in Egypt",
         },
         regional: {
@@ -396,7 +396,7 @@ export const translations = {
         },
         global: {
           name: "International Prices", tagline: "Price group 3",
-          description: "The price for the Gulf, Europe, the Americas and East Asia. Same classes, same teacher.",
+          description: "The price for the Gulf, Europe, the US, Canada, Australia, Japan and Korea. Same classes, same teacher.",
         },
       },
       durations: {
@@ -2281,8 +2281,8 @@ export const translations = {
       getStarted: "البدء",
       tiers: {
         local: {
-          name: "أسعار مصر والدول القريبة", tagline: "فئة السعر ١",
-          description: "سعر مصر والدول القريبة. الحصص نفسها والمعلمة نفسها.",
+          name: "أسعار مصر والدول القريبة وآسيا", tagline: "فئة السعر ١",
+          description: "سعر مصر والدول القريبة وجزء من آسيا. الحصص نفسها والمعلمة نفسها.",
           discountLabel: "خصم للطلاب المصريين",
         },
         regional: {
@@ -2292,7 +2292,7 @@ export const translations = {
         },
         global: {
           name: "الأسعار الدولية", tagline: "فئة السعر ٣",
-          description: "سعر الخليج وأوروبا والأمريكتين وشرق آسيا. الحصص نفسها والمعلمة نفسها.",
+          description: "سعر الخليج وأوروبا وأمريكا وكندا وأستراليا واليابان وكوريا. الحصص نفسها والمعلمة نفسها.",
         },
       },
       durations: {
@@ -3941,8 +3941,8 @@ export const translations = {
       getStarted: "Mulai",
       tiers: {
         local: {
-          name: "Harga Mesir & Sekitarnya", tagline: "Kelompok harga 1",
-          description: "Harga untuk Mesir dan negara sekitarnya. Kelas sama, pengajar sama.",
+          name: "Harga Mesir, Sekitarnya & Asia", tagline: "Kelompok harga 1",
+          description: "Harga untuk Mesir, negara sekitarnya, dan sebagian Asia. Kelas sama, pengajar sama.",
           discountLabel: "Diskon untuk murid di Mesir",
         },
         regional: {
@@ -3952,7 +3952,7 @@ export const translations = {
         },
         global: {
           name: "Harga Internasional", tagline: "Kelompok harga 3",
-          description: "Harga untuk Teluk, Eropa, Amerika, dan Asia Timur. Kelas sama, pengajar sama.",
+          description: "Harga untuk Teluk, Eropa, AS, Kanada, Australia, Jepang, dan Korea. Kelas sama, pengajar sama.",
         },
       },
       durations: {

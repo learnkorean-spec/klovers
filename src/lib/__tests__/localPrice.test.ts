@@ -17,7 +17,7 @@ describe("course prices in the visitor's currency", () => {
     const p = (c: string) => packagePrice("english", "group", 1, c)!;
     expect(localPriceText(p("Saudi Arabia"), "Saudi Arabia", false)).toBe("188 SAR");
     expect(localPriceText(p("Saudi Arabia"), "Saudi Arabia", true)).toBe("188 ريال سعودي");
-    expect(localPriceText(p("China"), "China", false)).toBe("334 CNY");
+    expect(localPriceText(p("China"), "China", false)).toBe("201 CNY");
     expect(localPriceText(p("Kuwait"), "Kuwait", true, true)).toBe("١٥٫٦ دينار كويتي");
     expect(localPriceText(p("Egypt"), "Egypt", false)).toBeNull();
     expect(localPriceText(p("United States"), "United States", false)).toBeNull();

@@ -99,9 +99,9 @@ const VALID_DURATIONS: Duration[] = [1, 3, 6];
 // ---------------------------------------------------------------------------
 
 const tierCountries: Record<TierKey, string[]> = {
-  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
-  regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "China"],
+  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
+  regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
 };
 
 function getTierForCountry(country: string | null): TierKey | null {
@@ -113,7 +113,7 @@ function getTierForCountry(country: string | null): TierKey | null {
 }
 
 // Students in the global tier (UAE, Saudi, Gulf, UK, EU, Canada, Australia,
-// Japan, Korea, China) pay in their own currency (Re, 6 Oct 2026). The United
+// Japan, Korea) pay in their own currency (Re, 6 Oct 2026). The United
 // States has no local row and stays in dollars. The
 // amounts are the published AED / SAR rows in src/lib/stripePrices.ts
 // (COUNTRY_LOCAL_PRICES) -- change both files together. They are sent to
@@ -133,7 +133,6 @@ const LOCAL_CARD_PRICES: Record<string, { currency: string; group: number[]; pri
   "Australia":      { currency: "aud", group: [92, 261, 461], private: [184, 507, 891] },
   "Japan":          { currency: "jpy", group: [9710, 27500, 48600], private: [19400, 53400, 93900] },
   "South Korea":    { currency: "krw", group: [80000, 227000, 400000], private: [160000, 440000, 774000] },
-  "China":          { currency: "cny", group: [401, 1140, 2010], private: [802, 2210, 3880] },
 };
 // Stripe wants the amount in the currency's smallest unit: x100 for most,
 // x1 for the zero-decimal yen and won, x1000 (in steps of 10) for the Gulf dinars.

@@ -25,8 +25,8 @@ const TIERS: TierKey[] = ["local", "regional", "global"];
 
 const TIER_TEXT = {
   local: {
-    icon: "growth-chart", tag: ["Price group 1", "فئة السعر ١"], name: ["Egypt & Nearby Prices", "أسعار مصر والمنطقة"],
-    desc: ["The price for Egypt and nearby countries. Same classes, same teacher.", "سعر مصر والدول القريبة. نفس الحصص ونفس المدرّسة."],
+    icon: "growth-chart", tag: ["Price group 1", "فئة السعر ١"], name: ["Egypt, Nearby & Asia Prices", "أسعار مصر والمنطقة وآسيا"],
+    desc: ["The price for Egypt, nearby countries and part of Asia. Same classes, same teacher.", "سعر مصر والدول القريبة وجزء من آسيا. نفس الحصص ونفس المدرّسة."],
   },
   regional: {
     icon: "globe-plane", tag: ["Price group 2", "فئة السعر ٢"], name: ["Regional Prices", "الأسعار الإقليمية"],
@@ -34,7 +34,7 @@ const TIER_TEXT = {
   },
   global: {
     icon: "game-crown", tag: ["Price group 3", "فئة السعر ٣"], name: ["International Prices", "الأسعار الدولية"],
-    desc: ["The price for the Gulf, Europe, the Americas and East Asia. Same classes, same teacher.", "سعر الخليج وأوروبا والأمريكتين وشرق آسيا. نفس الحصص ونفس المدرّسة."],
+    desc: ["The price for the Gulf, Europe, the US, Canada, Australia, Japan and Korea. Same classes, same teacher.", "سعر الخليج وأوروبا وأمريكا وكندا وأستراليا واليابان وكوريا. نفس الحصص ونفس المدرّسة."],
   },
 } as const;
 

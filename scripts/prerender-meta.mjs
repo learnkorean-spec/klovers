@@ -94,15 +94,15 @@ const SITE_NAME = "Klovers";
  */
 const PERSONAL_LESSON_OFFERS = [
   { "@type": "Offer", name: "Egypt & nearby", price: "12.50", priceCurrency: "USD" },
-  { "@type": "Offer", name: "Southeast Asia & Latin America", price: "20.00", priceCurrency: "USD" },
+  { "@type": "Offer", name: "Malaysia, China, Turkey & Latin America", price: "20.00", priceCurrency: "USD" },
   { "@type": "Offer", name: "Gulf, US, UK & Europe", price: "30.00", priceCurrency: "USD" },
 ];
 
-/** English and Arabic (24 Dec 2026): EGP in Egypt, and their own Gulf/US/Europe price. */
-const courseLessonOffers = (egp, global) => [
+/** English and Arabic (28 Dec 2026): EGP in Egypt, and their own middle and Gulf/US/Europe prices. */
+const courseLessonOffers = (egp, regional, global) => [
   { "@type": "Offer", name: "Egypt", price: egp, priceCurrency: "EGP" },
   ...PERSONAL_LESSON_OFFERS.map((o) =>
-    o.name === "Egypt & nearby" ? { ...o, name: "Near Egypt" } : o.name.startsWith("Gulf") ? { ...o, price: global } : o),
+    o.name === "Egypt & nearby" ? { ...o, name: "Near Egypt & part of Asia" } : o.name.startsWith("Malaysia") ? { ...o, price: regional } : o.name.startsWith("Gulf") ? { ...o, price: global } : o),
 ];
 
 /** Hungarian (Buda) local tier differs: Re set $15 private on 10 Dec 2026. */
@@ -1006,7 +1006,7 @@ const MARKETING_ROUTES = [
       inLanguage: ["en", "ar"],
       courseMode: "online",
       teaches: "English, for work, interviews, travel, or IELTS/TOEFL exam preparation",
-      offers: courseLessonOffers("500", "22.50"),
+      offers: courseLessonOffers("500", "16.25", "18.75"),
     },
   },
   {
@@ -1034,7 +1034,7 @@ const MARKETING_ROUTES = [
       inLanguage: ["ar", "en"],
       courseMode: "online",
       teaches: "Arabic — Modern Standard Arabic (Fusha) and Egyptian dialect, for learners worldwide",
-      offers: courseLessonOffers("587.50", "25.00"),
+      offers: courseLessonOffers("587.50", "17.50", "25.00"),
     },
   },
   // Added in A1 — live routes that were missing from the prerender list.

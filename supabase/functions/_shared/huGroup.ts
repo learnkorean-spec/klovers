@@ -86,14 +86,14 @@ export function isEgypt(seat: HuSeat): boolean {
 // for UAE, Korea and Turkey, which the suggest-a-time form stores).
 // English and Arabic: the one-month group prices of packagePrice() in the same file.
 const GROUP_USD: Record<HuCourse, { local: number; regional: number; global: number }> = {
-  hungarian: { local: 32, regional: 40, global: 60 },
-  english: { local: 25, regional: 40, global: 50 },
-  arabic: { local: 25, regional: 40, global: 60 },
+  hungarian: { local: 32, regional: 40, global: 50 },
+  english: { local: 20, regional: 30, global: 50 },
+  arabic: { local: 25, regional: 30, global: 60 },
 };
 const HU_TIER_COUNTRIES: Record<"local" | "regional" | "global", string[]> = {
-  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen"],
-  regional: ["Malaysia", "Indonesia", "Thailand", "Vietnam", "Philippines", "India", "Pakistan", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey", "Türkiye"],
-  global: ["UAE", "United Arab Emirates", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "Korea", "China"],
+  local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
+  regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey", "Türkiye"],
+  global: ["UAE", "United Arab Emirates", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea", "Korea"],
 };
 
 /** USD group price for a seat outside Egypt, from its country first (the

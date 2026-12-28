@@ -17,7 +17,7 @@ const rows = [...table.matchAll(/"([^"]+)":\s*\{\s*currency:\s*"(\w+)",\s*group:
 
 describe("getPriceFor: card in local currency for the global tier", () => {
   it("parsed the edge function table", () => {
-    expect(rows.length).toBe(14);
+    expect(rows.length).toBe(13);
   });
   it("covers exactly the countries the client charges locally", () => {
     expect(rows.map((r) => r.country).sort()).toEqual([...CARD_IN_LOCAL_CURRENCY].sort());
