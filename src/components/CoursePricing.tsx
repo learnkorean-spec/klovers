@@ -1,15 +1,16 @@
 import { de, deT } from "@/i18n/deRuntime";
-import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
-import { useState } from "react";
+import { COUNTRY_AR } from "@/lib/priceCountry";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { localPriceText } from "@/lib/localPrice";
+import { ipCountry } from "@/hooks/useVisitorCountry";
+import { localPriceText, visitorCountry } from "@/lib/localPrice";
 import { durationsFor, packagePrice, type PackageCourse, type PackagePrice } from "@/lib/coursePackages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import KloverIcon from "@/components/KloverIcon";
-import { normalizeCountry, tierCountries, DURATION_CLASSES, type Duration, type TierKey, type ClassType } from "@/lib/stripePrices";
+import { tierCountries, DURATION_CLASSES, type Duration, type TierKey, type ClassType } from "@/lib/stripePrices";
 import { toArabicDigits } from "@/lib/trustFigures";
 
 /**
@@ -41,11 +42,7 @@ const TIER_TEXT = {
 const tierFor = (country: string): TierKey | null =>
   TIERS.find((t) => tierCountries[t].includes(country)) ?? null;
 
-const seedCountry = (): string => {
-  let tz = "";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* no timezone */ }
-  return normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "Egypt";
-};
+const seedCountry = (): string => visitorCountry() || "Egypt";
 
 interface Props {
   tr: (en: string, ar: string) => string;
@@ -60,7 +57,16 @@ interface Props {
 }
 
 const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingStyle, trialHref = "#trial", startHref = "#start" }: Props) => {
-  const [country, setCountry] = useState(seedCountry);
+  const [country, setSeeded] = useState(seedCountry);
+  const picked = useRef(false);
+  const setCountry = (c: string) => { picked.current = true; setSeeded(c); };
+  // A time zone that names no priced country: the IP address decides, not Egypt.
+  useEffect(() => {
+    if (visitorCountry()) return;
+    let live = true;
+    void ipCountry().then((c) => { if (live && !picked.current && tierFor(c)) setSeeded(c); });
+    return () => { live = false; };
+  }, []);
   const [classType, setClassType] = useState<ClassType>("group");
   const isAr = tr("en", "ar") === "ar";
   const countryLabel = (c: string) => (isAr ? COUNTRY_AR[c] ?? c : de(c));

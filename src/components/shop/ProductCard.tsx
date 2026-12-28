@@ -1,4 +1,4 @@
-import { shopLocalText } from "@/lib/localPrice";
+import { LocalShopPrice } from "@/components/shop/LocalShopPrice";
 import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { formatPrice, productName, type ShopProduct } from "@/lib/shop";
@@ -46,9 +46,7 @@ export function ProductCard({ product, isAr, isId }: { product: ShopProduct; isA
         </h3>
         <p className="mt-auto pt-1 text-sm font-semibold text-foreground/80">
           {formatPrice(product.price.amount, product.price.currency, isAr)}
-          {shopLocalText(product.price.amount, product.price.currency, isAr, isId) && (
-            <span className="block text-xs font-normal text-muted-foreground">{shopLocalText(product.price.amount, product.price.currency, isAr, isId)}</span>
-          )}
+          <LocalShopPrice amount={product.price.amount} currency={product.price.currency} isAr={isAr} isId={isId} className="block text-xs" />
         </p>
       </div>
     </Link>

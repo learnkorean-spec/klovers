@@ -31,7 +31,8 @@ const arNumber = (n: number): string =>
   toArabicDigits(n.toLocaleString("en-US")).replace(/,/g, "٬").replace(/\./g, "٫");
 
 
-import { CURRENCY_NAMES_AR, chargedText, koreanPrice, tidy } from "@/lib/localPrice";
+import { ipCountry } from "@/hooks/useVisitorCountry";
+import { CURRENCY_NAMES_AR, chargedText, koreanPrice, tidy, visitorCountry } from "@/lib/localPrice";
 type TierKey = "local" | "regional" | "global";
 
 const tierIcons: Record<TierKey, React.ReactNode> = {
@@ -131,7 +132,7 @@ const browserTimezone = (): string => {
 // Egypt stays the last resort only because the page must never render with no
 // country selected at all.
 const seedCountry = (country?: string | null): string =>
-  normalizeCountry(country ?? "", browserTimezone()) || "Egypt";
+  normalizeCountry(country ?? "", browserTimezone()) || visitorCountry() || "Egypt";
 
 const PricingSection = () => {
   const navigate = useNavigate();
@@ -170,6 +171,13 @@ const PricingSection = () => {
     let cancelled = false;
 
     const seedFromProfile = async () => {
+      // A time zone that names no priced country: ask the IP before settling on Egypt.
+      const ip = visitorCountry() ? "" : await ipCountry();
+      if (!cancelled && !pickedByVisitor.current && tierForCountry(ip)) {
+        setSelectedCountry(ip);
+        setActiveTier(tierForCountry(ip));
+      }
+
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !session) return;
 
@@ -184,7 +192,9 @@ const PricingSection = () => {
         return;
       }
 
-      const country = seedCountry((profile as any)?.country);
+      const stored = (profile as any)?.country;
+      if (!stored && ip) return;
+      const country = seedCountry(stored);
       if (cancelled || pickedByVisitor.current) return;
       setSelectedCountry(country);
       setActiveTier(tierForCountry(country));

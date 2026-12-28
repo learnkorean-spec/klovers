@@ -1,4 +1,4 @@
-import { PRICE_TIMEZONE_COUNTRY } from "@/lib/priceCountry";
+import { useVisitorCountry } from "@/hooks/useVisitorCountry";
 import { de } from "@/i18n/deRuntime";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -16,10 +16,8 @@ import { logLeadEvent } from "@/lib/leadTracking";
  * the Stripe price IDs are attached to. Change a price there and this line
  * changes with it.
  *
- * Country comes from the browser time zone, because that is all a first-time
- * visitor gives us. The map below is deliberately limited to zones that name
- * one country; anything else (or a zone we do not price) gets no number at all,
- * just a link to /pricing - a wrong price is worse than none.
+ * Country comes from the browser time zone, or from the IP address when the zone
+ * does not name one priced country (useVisitorCountry).
  *
  * Currency follows /pricing: the country's own currency where the table has a
  * local row (EGP, SAR, AED...), otherwise the USD tier price.
@@ -29,14 +27,6 @@ import { logLeadEvent } from "@/lib/leadTracking";
  */
 
 
-
-const zone = (): string => {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-  } catch {
-    return "";
-  }
-};
 
 /**
  * The visitor's starting group price.
@@ -55,9 +45,9 @@ const zone = (): string => {
  * A placed visitor reads their own currency (Re, 28 Dec 2026), the same figure
  * as their card on /pricing.
  */
-export const useStartingPrice = (): { amount: number; currency: string; resolved: boolean } | null =>
-  useMemo(() => {
-    const country = PRICE_TIMEZONE_COUNTRY[zone()];
+export const useStartingPrice = (): { amount: number; currency: string; resolved: boolean } | null => {
+  const country = useVisitorCountry();
+  return useMemo(() => {
     if (country) {
       const p = koreanPrice(country, "group", 1);
       if (p) return { ...p.shown, resolved: true };
@@ -66,7 +56,8 @@ export const useStartingPrice = (): { amount: number; currency: string; resolved
     return typeof fallback === "number"
       ? { amount: fallback, currency: "USD", resolved: false }
       : null;
-  }, []);
+  }, [country]);
+};
 
 const PriceTeaser = ({ className = "", source }: { className?: string; source: string }) => {
   const { language } = useLanguage();

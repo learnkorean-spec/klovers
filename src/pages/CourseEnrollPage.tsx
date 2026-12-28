@@ -17,6 +17,7 @@ import CourseTeacherChooser from "@/components/CourseTeacherChooser";
 import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
 import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/lib/courseLevels";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
+import { ipCountry } from "@/hooks/useVisitorCountry";
 import { localPriceText } from "@/lib/localPrice";
 import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
 
@@ -93,6 +94,14 @@ const CourseEnrollPage = () => {
     const c = normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
     return COUNTRIES.includes(c) ? c : "";
   });
+  // A time zone that names no priced country: preselect from the IP address.
+  useEffect(() => {
+    if (country) return;
+    let live = true;
+    void ipCountry().then((c) => { if (live && COUNTRIES.includes(c)) setCountry((now) => now || c); });
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
   const [step, setStep] = useState<1 | 2>(draft && !asked ? 2 : 1);
   // Level and Arabic track (22 Dec 2026). Hungarian has Level 1 only for now.
   const [track, setTrack] = useState<ArabicTrack>(asked?.track ?? draft?.track ?? "fusha");

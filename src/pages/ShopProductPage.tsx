@@ -1,4 +1,4 @@
-import { shopLocalText } from "@/lib/localPrice";
+import { LocalShopPrice } from "@/components/shop/LocalShopPrice";
 import { de, deT } from "@/i18n/deRuntime";
 /**
  * Klovers shop — one product, /shop/products/:slug (27 Sep 2026).
@@ -156,9 +156,7 @@ export default function ShopProductPage() {
                   <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl">{name}</h1>
                   <p className="mt-3 text-2xl font-semibold text-foreground">
                     {formatPrice(product.price.amount, product.price.currency, isAr)}
-                    {shopLocalText(product.price.amount, product.price.currency, isAr, isId) && (
-                      <span className="block text-sm font-normal text-muted-foreground">{shopLocalText(product.price.amount, product.price.currency, isAr, isId)}</span>
-                    )}
+                    <LocalShopPrice amount={product.price.amount} currency={product.price.currency} isAr={isAr} isId={isId} className="block text-sm" />
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {product.price.amount === 0 && product.bookId

@@ -1,4 +1,4 @@
-import { shopLocalText } from "@/lib/localPrice";
+import { LocalShopPrice } from "@/components/shop/LocalShopPrice";
 import { de, deDeep } from "@/i18n/deRuntime";
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -518,9 +518,7 @@ export default function KoreanInterviewPage() {
                   <div className="flex items-center justify-center gap-2">
                     <span className="text-3xl font-bold text-foreground">{t("koreanInterviewPage.upgradePrice")}</span>
                     <span className="text-sm text-muted-foreground">{t("koreanInterviewPage.upgradeOneTime")}</span>
-                    {shopLocalText(500, "usd", language === "ar", language === "id") && (
-                      <span className="text-sm text-muted-foreground">({shopLocalText(500, "usd", language === "ar", language === "id")})</span>
-                    )}
+                    <LocalShopPrice amount={500} currency="usd" isAr={language === "ar"} isId={language === "id"} className="text-sm" />
                   </div>
                   <Button
                     onClick={handlePurchase}
