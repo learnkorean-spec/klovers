@@ -12,6 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp } from "@/lib/leadTracking";
+import { chargedText, localPriceText } from "@/lib/localPrice";
 import { type ClassType, type Duration, getTierForCountry, normalizeCountry, getPriceFor, formatMoney, DURATION_CLASSES } from "@/lib/stripePrices";
 import { track } from "@/lib/tracking";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -79,6 +80,7 @@ const EnrollPage = () => {
 
   const price = priced?.amount ?? null;
   const currency = priced?.currency ?? "USD";
+  const localTotal = priced ? localPriceText(priced, normalizeCountry(userCountry, timezone), language === "ar", true) : null;
 
   const classesIncluded = duration ? DURATION_CLASSES[Number(duration) as Duration] : 0;
   const unitPrice = price && classesIncluded ? formatMoney(price / classesIncluded, currency) : formatMoney(0, currency);
@@ -224,7 +226,10 @@ const EnrollPage = () => {
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="font-semibold text-foreground">{t("enrollForm.total")}</span>
-                      <span className="font-bold text-2xl text-foreground">{formatMoney(price, currency)}</span>
+                      <span className="text-end">
+                        <span className="block font-bold text-2xl text-foreground">{localTotal ?? formatMoney(price, currency)}</span>
+                        {localTotal && <span className="block text-xs text-muted-foreground">{chargedText({ amount: price, currency }, language === "ar", language === "id")}</span>}
+                      </span>
                     </div>
                   </div>
                 )}

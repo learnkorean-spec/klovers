@@ -29,6 +29,7 @@ import { LEVEL_SELECT_OPTIONS, normalizeLevel, getLevelByKey } from "@/constants
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
 import { trackAndOpenWhatsApp, logLeadEvent } from "@/lib/leadTracking";
 import { getAttribution } from "@/lib/leadSession";
+import { CURRENCY_NAMES_AR, chargedText, localPriceText } from "@/lib/localPrice";
 import { type TierKey, type ClassType, type Duration, tierCountries, DURATION_CLASSES, normalizeCountry, resolveCurrency, getPriceFor, formatMoney, tierPrices } from "@/lib/stripePrices";
 import { toast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
@@ -61,15 +62,7 @@ const isPreferenceSlot = (id: string | null) => !!id && (id.startsWith("private-
 
 // Arabic currency names (same map as PricingSection), so an Arabic price reads
 // "١٬٢٠٠ جنيه" rather than "1,200 EGP".
-const CURRENCY_AR: Record<string, string> = {
-  EGP: "جنيه", USD: "دولار", MAD: "درهم مغربي", TND: "دينار تونسي", DZD: "دينار جزائري",
-  LYD: "دينار ليبي", JOD: "دينار أردني", IQD: "دينار عراقي", MYR: "رينجت", IDR: "روبية إندونيسية",
-  THB: "بات تايلاندي", VND: "دونغ فيتنامي", PHP: "بيزو فلبيني", INR: "روبية هندية", PKR: "روبية باكستانية",
-  BRL: "ريال برازيلي", MXN: "بيزو مكسيكي", COP: "بيزو كولومبي", TRY: "ليرة تركية", AED: "درهم إماراتي",
-  UAE: "درهم إماراتي", SAR: "ريال سعودي", QAR: "ريال قطري", BHD: "دينار بحريني", OMR: "ريال عُماني",
-  KWD: "دينار كويتي", GBP: "جنيه إسترليني", EUR: "يورو", CAD: "دولار كندي", AUD: "دولار أسترالي",
-  JPY: "ين ياباني", KRW: "وون كوري", CNY: "يوان صيني",
-};
+const CURRENCY_AR = CURRENCY_NAMES_AR;
 /** 1200 -> "١٬٢٠٠", 22.5 -> "٢٢٫٥": Arabic-Indic digits with Arabic separators. */
 const arNumber = (n: number): string =>
   toArabicDigits(n.toLocaleString("en-US", { maximumFractionDigits: 2 })).replace(/,/g, "٬").replace(/\./g, "٫");
@@ -597,10 +590,17 @@ const EnrollNowPage = () => {
   const monthsLabel = (d: number) => (isAr ? monthsAr(d) : isId ? `${d} bulan` : `${d} ${d === 1 ? t("enrollNow.month") : t("enrollNow.months")}`);
   const classesLabel = (n: number) => (isAr ? classesAr(n) : isId ? `${n} kelas` : `${n} ${t("enrollNow.classes")}`);
 
+  /** A USD charge in the student's own currency, or null when it is charged as shown. */
+  const local = (amount: number, cur: string) =>
+    egyptCard ? null : localPriceText({ amount, currency: cur }, normalizeCountry(selectedCountry, timezone), isAr, true);
   /** One duration button's price label, in the student's own currency. */
   const priceLabelFor = (d: Duration) => {
     const p = getPriceFor(selectedCountry, timezone, classType, d);
-    return p ? money(p.amount, p.currency) : "—";
+    return p ? local(p.amount, p.currency) ?? money(p.amount, p.currency) : "—";
+  };
+  const chargedLabelFor = (d: Duration) => {
+    const p = getPriceFor(selectedCountry, timezone, classType, d);
+    return p && local(p.amount, p.currency) ? chargedText(p, isAr, isId) : null;
   };
 
   const discountAmount = isFirstTime && originalPrice && payByCard ? Math.round(originalPrice * 0.1 * 100) / 100 : 0;
@@ -1130,6 +1130,7 @@ const EnrollNowPage = () => {
                           <p className="font-bold text-foreground">{monthsLabel(d)}</p>
                           <p className="text-xs text-muted-foreground">{classesLabel(durationClasses[d])}</p>
                           <p className="text-sm font-bold text-foreground mt-1">{priceLabelFor(d)}</p>
+                          {chargedLabelFor(d) && <p className="text-xs text-muted-foreground">{chargedLabelFor(d)}</p>}
                         </button>
                       ))}
                     </div>
@@ -1562,7 +1563,12 @@ const EnrollNowPage = () => {
 
                   <div className="border-t border-border pt-2 flex justify-between">
                     <span className="font-semibold text-foreground">{t("enrollNow.total")}</span>
-                    <span className="font-bold text-lg text-foreground">{money(finalPrice, currency)}</span>
+                    <span className="text-end">
+                      <span className="block font-bold text-lg text-foreground">{local(finalPrice, currency) ?? money(finalPrice, currency)}</span>
+                      {local(finalPrice, currency) && (
+                        <span className="block text-xs text-muted-foreground">{chargedText({ amount: finalPrice, currency }, isAr, isId)}</span>
+                      )}
+                    </span>
                   </div>
 
                   <div className="flex justify-between text-xs text-muted-foreground">

@@ -273,5 +273,8 @@
 "Persimmon-dyed galot": "Galot celup kesemek",
 "Welcome (Jeju dialect)": "Selamat datang (dialek Jeju)",
 "Charged as ${0}":"Ditagih sebagai ${0}",
-"About {0} in your currency.":"Sekitar {0} dalam mata uangmu."
+"About {0} in your currency.":"Sekitar {0} dalam mata uangmu.",
+"Charged as {0}": "Ditagih sebagai {0}",
+"About {0}": "Sekitar {0}",
+"/mo": "/bln"
 }

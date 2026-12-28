@@ -4,9 +4,9 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { buildCountryLocalPrices, getTierForCountry, tierPrices } from "@/lib/stripePrices";
+import { tierPrices } from "@/lib/stripePrices";
+import { koreanPrice, moneyText } from "@/lib/localPrice";
 import { logLeadEvent } from "@/lib/leadTracking";
-import { toArabicDigits } from "@/lib/trustFigures";
 
 /**
  * "Live group classes from X/month" - the homepage's one line about price.
@@ -29,19 +29,6 @@ import { toArabicDigits } from "@/lib/trustFigures";
  */
 
 
-const CURRENCY_AR: Record<string, string> = {
-  SAR: "ريال",
-  AED: "درهم",
-  EGP: "جنيه",
-  QAR: "ريال قطري",
-  KWD: "دينار كويتي",
-  BHD: "دينار بحريني",
-  OMR: "ريال عماني",
-  JOD: "دينار",
-  USD: "دولار",
-};
-
-const localPrices = buildCountryLocalPrices();
 
 const zone = (): string => {
   try {
@@ -65,20 +52,15 @@ const zone = (): string => {
  * the top tier so the figure is never lower than a real price, and `resolved`
  * tells the teaser whether to point at the country picker.
  *
- * Egypt still gets EGP by default (Re, 30 Sep 2026) - that is the home market
- * and the one currency the local table exists for. Every other country is
- * already quoted in USD, so the default is dollars for everyone else.
+ * A placed visitor reads their own currency (Re, 28 Dec 2026), the same figure
+ * as their card on /pricing.
  */
 export const useStartingPrice = (): { amount: number; currency: string; resolved: boolean } | null =>
   useMemo(() => {
     const country = PRICE_TIMEZONE_COUNTRY[zone()];
     if (country) {
-      // EGP for Egypt, USD for every other country (Re, 30 Sep 2026).
-      const local = country === "Egypt" ? localPrices[country]?.group?.[0] : undefined;
-      if (local) return { amount: local.local, currency: local.currency, resolved: true };
-      const tier = getTierForCountry(country);
-      const usd = (tier ? tierPrices[tier]?.group?.[1] : undefined) ?? tierPrices.global?.group?.[1];
-      if (typeof usd === "number") return { amount: usd, currency: "USD", resolved: true };
+      const p = koreanPrice(country, "group", 1);
+      if (p) return { ...p.shown, resolved: true };
     }
     const fallback = tierPrices.global?.group?.[1];
     return typeof fallback === "number"
@@ -101,13 +83,7 @@ const PriceTeaser = ({ className = "", source }: { className?: string; source: s
    * separator.
    */
   const amount = price
-    ? price.currency === "USD"
-      ? isAr
-        ? `${toArabicDigits(price.amount.toLocaleString("en-US"))} دولار`
-        : `$${price.amount}`
-      : isAr
-        ? `${toArabicDigits(price.amount.toLocaleString("en-US"))} ${CURRENCY_AR[price.currency] ?? price.currency}`
-        : `${price.amount.toLocaleString("en-US")} ${price.currency}`
+    ? moneyText(price, isAr)
     : null;
   // isId always takes the same non-Arabic rendering as English above (Latin
   // digits, same thousands separator); no separate branch needed there.

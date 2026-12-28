@@ -453,7 +453,7 @@ const HOME_BODY_HTML = `<div id="home-prerendered" lang="en" dir="ltr">
       <p><strong>Klovers is an online Korean academy that teaches live classes with a real teacher, in small groups or one to one, in English or in Arabic.</strong> It was founded by Reham Elshrkawy, who has taught Korean for 13 years. Every learner starts with a free trial class and a free placement test.</p>
       <p>Live online Korean classes with a real teacher, in small groups, and a clear path from beginner to confident conversation. Classes are taught in English or in Arabic.</p>
       <p><a href="/free-trial">Book a free class</a> or <a href="/placement-test">take the free placement test</a> to find your level.</p>
-      <p>Live group classes are priced in US dollars, at $60 a month for 4 live classes. Some countries have local pricing - Egypt is priced in Egyptian pounds - and <a href="/pricing">the pricing page</a> shows the price for your country.</p>
+      <p>Live group classes are priced in US dollars, at $60 a month for 4 live classes. Some countries have local pricing - Egypt is priced in Egyptian pounds - and <a href="/pricing">the pricing page</a> shows the price in your own currency.</p>
       <h2>How we teach</h2>
       <ul>
         <li><strong>Clear explanations</strong> - every point explained simply.</li>
@@ -485,7 +485,7 @@ const HOME_BODY_HTML_AR = `<div id="home-prerendered" lang="ar" dir="rtl">
       <p><strong>كلوفرز أكاديمية كورية عبر الإنترنت تقدّم حصصًا مباشرة مع معلمة حقيقية، في مجموعات صغيرة أو فردية، بالعربية أو بالإنجليزية.</strong> أسّسَتها ريهام الشرقاوي التي تُدرّس الكورية منذ ١٣ عامًا. تبدأ الرحلة بحصة تجريبية مجانية واختبار تحديد مستوى مجاني.</p>
       <p>حصص لغة كورية مباشرة عبر الإنترنت مع معلمة حقيقية، في مجموعات صغيرة، ومسار واضح من البداية حتى التحدث بثقة. تُقدَّم الحصص بالعربية أو بالإنجليزية.</p>
       <p><a href="/ar/free-trial">حجز حصة مجانية</a> أو <a href="/ar/placement-test">إجراء اختبار تحديد المستوى المجاني</a> لمعرفة المستوى.</p>
-      <p>أسعار الحصص الجماعية بالدولار الأمريكي: ٦٠ دولارًا شهريًا مقابل ٤ حصص مباشرة. بعض البلدان لها سعر محلي - ومصر سعرها بالجنيه المصري - و<a href="/ar/pricing">صفحة الأسعار</a> تعرض سعر بلدك.</p>
+      <p>أسعار الحصص الجماعية بالدولار الأمريكي: ٦٠ دولارًا شهريًا مقابل ٤ حصص مباشرة. بعض البلدان لها سعر محلي - ومصر سعرها بالجنيه المصري - و<a href="/ar/pricing">صفحة الأسعار</a> تعرض السعر بعملة بلدك.</p>
       <h2>طريقة التدريس</h2>
       <ul>
         <li><strong>شرح واضح</strong> - تُشرح كل نقطة ببساطة، بالعربية أو بالإنجليزية.</li>

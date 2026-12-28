@@ -5419,5 +5419,8 @@
  "Hindi": "印地语",
  "Malay": "马来语",
  "Charged as ${0}": "实际收费 ${0}",
- "About {0} in your currency.": "约合 {0}（您的货币）。"
+ "About {0} in your currency.": "约合 {0}（您的货币）。",
+"Charged as {0}": "实际收费 {0}",
+"About {0}": "约 {0}",
+"/mo": "/月"
 }

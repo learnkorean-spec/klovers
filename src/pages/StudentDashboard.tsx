@@ -1,3 +1,4 @@
+import { CURRENCY_NAMES_AR } from "@/lib/localPrice";
 import { de } from "@/i18n/deRuntime";
 import React, { lazy, Suspense, useEffect, useState, useMemo, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -1030,7 +1031,7 @@ const StudentDashboard = () => {
                       const remaining = enrollment.sessions_total - totalUsed;
                       const extra = remaining < 0 ? Math.abs(remaining) : 0;
                       const due = Math.round(extra * enrollment.unit_price);
-                      const curr = enrollment.currency === "EGP" ? t("dashboardPage.currencyEgp") : t("dashboardPage.currencyUsd");
+                      const curr = enrollment.currency === "EGP" ? t("dashboardPage.currencyEgp") : !enrollment.currency || enrollment.currency === "USD" ? t("dashboardPage.currencyUsd") : `${language === "ar" ? CURRENCY_NAMES_AR[enrollment.currency] ?? enrollment.currency : enrollment.currency} `;
                       return (
                         <Card className={remaining <= 0 && totalUsed > 0 ? "border-klovers-green border-2" : ""}>
                           <CardHeader className="pb-3">
@@ -1095,7 +1096,7 @@ const StudentDashboard = () => {
                     const remaining = enrollment.sessions_total - totalUsed;
                     const extra = remaining < 0 ? Math.abs(remaining) : 0;
                     const due = Math.round(extra * enrollment.unit_price);
-                    const curr = enrollment.currency === "EGP" ? t("dashboardPage.currencyEgp") : t("dashboardPage.currencyUsd");
+                    const curr = enrollment.currency === "EGP" ? t("dashboardPage.currencyEgp") : !enrollment.currency || enrollment.currency === "USD" ? t("dashboardPage.currencyUsd") : `${language === "ar" ? CURRENCY_NAMES_AR[enrollment.currency] ?? enrollment.currency : enrollment.currency} `;
                     return (
                       <Card key={enrollment.id}>
                         <CardHeader className="pb-3">

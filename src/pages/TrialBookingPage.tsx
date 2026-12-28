@@ -29,7 +29,8 @@ import KloverIcon from "@/components/KloverIcon";
 import { countryLabel } from "@/lib/countryNames";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { convertDateTimeToTimezone } from "@/lib/admin-utils";
-import { buildCountryLocalPrices, getTierForCountry, tierPrices } from "@/lib/stripePrices";
+import { tierPrices } from "@/lib/stripePrices";
+import { koreanPrice, moneyText } from "@/lib/localPrice";
 import { toArabicDigits } from "@/lib/trustFigures";
 
 // ── Country / pricing helpers ─────────────────────────────────────────────────
@@ -55,30 +56,6 @@ const TZ_TO_COUNTRY: Record<string, string> = {
   "Europe/Paris": "France", "Australia/Sydney": "Australia",
   "Asia/Tokyo": "Japan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China",
 };
-
-/**
- * Starting group price per country, read from the same table the pricing page
- * uses (@/lib/stripePrices): the country's own 1-month group price in its local
- * currency where one exists, otherwise its tier's USD price — exactly what
- * PricingSection shows for that country. The old hardcoded copy here showed
- * Malaysia "$40/mo" while the pricing page showed 175 MYR.
- */
-const countryLocalPrices = buildCountryLocalPrices();
-
-/** Arabic currency names, so the Arabic line stays in one script. */
-const CURRENCY_AR: Record<string, string> = {
-  EGP: "جنيه", USD: "دولار", MAD: "درهم مغربي", TND: "دينار تونسي", DZD: "دينار جزائري",
-  LYD: "دينار ليبي", JOD: "دينار أردني", IQD: "دينار عراقي", MYR: "رينجت", IDR: "روبية إندونيسية",
-  THB: "بات تايلاندي", VND: "دونغ فيتنامي", PHP: "بيزو فلبيني", INR: "روبية هندية", PKR: "روبية باكستانية",
-  BRL: "ريال برازيلي", MXN: "بيزو مكسيكي", COP: "بيزو كولومبي", TRY: "ليرة تركية", AED: "درهم إماراتي",
-  SAR: "ريال سعودي", QAR: "ريال قطري", BHD: "دينار بحريني", OMR: "ريال عُماني", KWD: "دينار كويتي",
-  GBP: "جنيه إسترليني", EUR: "يورو", CAD: "دولار كندي", AUD: "دولار أسترالي", JPY: "ين ياباني",
-  KRW: "وون كوري", CNY: "يوان صيني",
-};
-
-/** 1200 -> "١٬٢٠٠": Arabic-Indic digits with Arabic separators. */
-const arNumber = (n: number): string =>
-  toArabicDigits(n.toLocaleString("en-US")).replace(/,/g, "٬").replace(/\./g, "٫");
 
 /**
  * "Days left" in Arabic, with the noun and adjective in agreement:
@@ -146,16 +123,11 @@ const ALL_COUNTRIES = [
   "Vietnam","Yemen",
 ];
 
+/** Starting group price in the country's own currency, the same figure as /pricing (Re, 28 Dec 2026). */
 function getStartingPrice(country: string, isAr: boolean): string {
-  // EGP for Egypt, USD for every other country (Re, 30 Sep 2026).
-  const local = country === "Egypt" ? countryLocalPrices[country]?.group[0] : undefined;
-  if (local) {
-    return isAr
-      ? `${arNumber(local.local)} ${CURRENCY_AR[local.currency] ?? local.currency} شهريًا`
-      : deT`${local.local.toLocaleString("en-US")} ${local.currency}/mo`;
-  }
-  const usd = tierPrices[getTierForCountry(country) ?? "local"].group[1];
-  return isAr ? `${arNumber(usd)} دولار شهريًا` : deT`$${usd}/mo`;
+  const p = koreanPrice(country, "group", 1)?.shown ?? { amount: tierPrices.local.group[1], currency: "USD" };
+  const text = moneyText(p, isAr);
+  return isAr ? `${text} شهريًا` : `${text}${de("/mo")}`;
 }
 
 function guessCountryFromTz(): string {

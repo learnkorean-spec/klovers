@@ -1,11 +1,16 @@
-import type { PackagePrice } from "@/lib/coursePackages";
+import { getPriceFor, normalizeCountry, type ClassType, type Duration } from "@/lib/stripePrices";
+import { priceCountryFromTimezone } from "@/lib/priceCountry";
+import { deT } from "@/i18n/deRuntime";
 import { toArabicDigits } from "@/lib/trustFigures";
 
 /**
- * Course prices shown in the visitor's own currency (Re, 28 Dec 2026: "each
- * country they choose must show the native currency"). Display only: English,
- * Arabic and Hungarian are charged in USD outside Egypt, so the USD amount is
- * always printed next to these, and the booking still carries USD.
+ * Prices shown in the visitor's own currency, on the whole site (Re, 28 Dec 2026: "each
+ * country they choose must show the native currency", then "yes all website").
+ * This replaces her 30 Sep rule (USD for every country but Egypt).
+ * Display only. A price charged in USD keeps its USD amount next to it, and the
+ * booking still carries USD. Korean in the Gulf, Europe, East Asia, Canada and
+ * Australia is really charged in the local currency (getPriceFor), so that
+ * amount is shown as it is, never converted from here.
  *
  * Units per 1 USD, open.er-api.com, 28 Dec 2026. Refresh when they drift
  * (TRY and ARS move the fastest). Syria, Sudan and Yemen are left out on
@@ -51,18 +56,79 @@ export const USD_RATES: Record<string, { currency: string; rate: number; ar: str
 /** Countries that keep USD on purpose: the US itself, and three with no usable rate. */
 export const USD_ONLY = ["United States", "Syria", "Sudan", "Yemen"];
 
+/** Arabic currency names, for every currency the site can show. */
+export const CURRENCY_NAMES_AR: Record<string, string> = {
+  EGP: "جنيه", USD: "دولار",
+  ...Object.fromEntries(Object.values(USD_RATES).map((r) => [r.currency, r.ar])),
+};
+
+type Money = { amount: number; currency: string };
+
 /** 187.5 -> 188, 15.56 -> 15.6, 921950 -> 922000: amounts people can read. */
-function tidy(n: number): number {
+export function tidy(n: number): number {
   if (n < 100) return Math.round(n * 10) / 10;
   const step = n >= 100_000 ? 1000 : n >= 10_000 ? 100 : n >= 1000 ? 10 : 1;
   return Math.round(n / step) * step;
 }
 
-/** "188 SAR" / "188 ريال سعودي", or null when the price is already in the right currency. */
-export function localPriceText(p: PackagePrice, country: string, isAr: boolean, arabicDigits = false): string | null {
+/** A USD price converted for a country; anything else, or no rate, is null. */
+export function toLocal(p: Money, country: string): Money | null {
   const r = USD_RATES[country];
-  if (!r || p.currency !== "USD") return null;
-  const n = tidy(p.amount * r.rate).toLocaleString("en-US");
-  if (!isAr) return `${n} ${r.currency}`;
-  return `${arabicDigits ? toArabicDigits(n).replace(/,/g, "٬").replace(/\./g, "٫") : n} ${r.ar}`;
+  return r && p.currency === "USD" ? { amount: tidy(p.amount * r.rate), currency: r.currency } : null;
+}
+
+/** "$40", "1,200 EGP", "225 SAR" / "٤٠ دولار", "٢٢٥ ريال سعودي". */
+export function moneyText(p: Money, isAr: boolean, arabicDigits = isAr): string {
+  const n = p.amount.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  if (isAr) return `${arabicDigits ? toArabicDigits(n).replace(/,/g, "٬").replace(/\./g, "٫") : n} ${CURRENCY_NAMES_AR[p.currency] ?? p.currency}`;
+  return p.currency === "USD" ? `$${n}` : `${n} ${p.currency}`;
+}
+
+/** "188 SAR" / "188 ريال سعودي", or null when the price is already in the right currency. */
+export function localPriceText(p: Money, country: string, isAr: boolean, arabicDigits = false): string | null {
+  const local = toLocal(p, country);
+  return local ? moneyText(local, isAr, arabicDigits) : null;
+}
+
+/** "Charged as $40", printed under a converted price. */
+export function chargedText(p: Money, isAr: boolean, isId = false): string {
+  if (isAr) return `الدفع: ${moneyText(p, true)}`;
+  return isId ? `Ditagih sebagai ${moneyText(p, false)}` : deT`Charged as ${moneyText(p, false)}`;
+}
+
+/**
+ * One Korean bundle for one country: what to show, and the USD really charged
+ * when the shown amount is a conversion (null when it is charged as shown).
+ */
+export function koreanPrice(country: string, classType: ClassType, months: Duration): { shown: Money; charged: Money | null } | null {
+  const p = getPriceFor(country, "", classType, months);
+  if (!p) return null;
+  const local = toLocal(p, country);
+  return local ? { shown: local, charged: p } : { shown: p, charged: null };
+}
+
+/** The visitor's country from the browser time zone, "" when it names none. */
+export function visitorCountry(): string {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    return normalizeCountry("", tz) || priceCountryFromTimezone(tz) || "";
+  } catch {
+    return "";
+  }
+}
+
+const EGP_PER_USD = 53.88; // same source and day as USD_RATES
+
+/**
+ * "About 26 SAR" for a shop price in minor units. The shop charges EGP on the
+ * Arabic page and USD elsewhere, so this is only an extra line. Null for free
+ * items, for Egypt and where the country is unknown or uses USD.
+ */
+export function shopLocalText(minor: number, currency: string, isAr: boolean, isId = false, country = visitorCountry()): string | null {
+  const cur = currency.toUpperCase();
+  if (!minor || (cur !== "USD" && cur !== "EGP")) return null;
+  const usd = minor / 100 / (cur === "EGP" ? EGP_PER_USD : 1);
+  const text = localPriceText({ amount: usd, currency: "USD" }, country, isAr, true);
+  if (!text) return null;
+  return isAr ? `حوالي ${text}` : isId ? `Sekitar ${text}` : deT`About ${text}`;
 }

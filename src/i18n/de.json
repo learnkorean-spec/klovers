@@ -5419,5 +5419,8 @@
  "Hindi": "Hindi",
  "Malay": "Malaiisch",
  "Charged as ${0}": "Abgerechnet als ${0}",
- "About {0} in your currency.": "Etwa {0} in deiner Währung."
+ "About {0} in your currency.": "Etwa {0} in deiner Währung.",
+"Charged as {0}": "Abgerechnet als {0}",
+"About {0}": "Etwa {0}",
+"/mo": "/Monat"
 }

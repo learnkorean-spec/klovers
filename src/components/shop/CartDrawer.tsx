@@ -1,3 +1,4 @@
+import { shopLocalText } from "@/lib/localPrice";
 import { de, deT } from "@/i18n/deRuntime";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -241,6 +242,9 @@ export function CartDrawer({ open, onOpenChange, products, isAr, isId }: {
                   <span className="text-muted-foreground">{tr("Subtotal", "المجموع", "Subtotal")}</span>
                   <span className="font-semibold text-foreground">
                     {formatPrice(subtotal, [...currencies][0], isAr)}
+                    {shopLocalText(subtotal, [...currencies][0], isAr, isId) && (
+                      <span className="block text-end text-xs font-normal text-muted-foreground">{shopLocalText(subtotal, [...currencies][0], isAr, isId)}</span>
+                    )}
                   </span>
                 </div>
               )}

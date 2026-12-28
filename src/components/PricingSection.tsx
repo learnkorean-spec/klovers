@@ -15,7 +15,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "@/hooks/use-toast";
 import { logLeadEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
-import { buildCountryLocalPrices, normalizeCountry, tierCountries } from "@/lib/stripePrices";
+import { normalizeCountry, tierCountries } from "@/lib/stripePrices";
 import { RATING, toArabicDigits } from "@/lib/trustFigures";
 import { supabase } from "@/integrations/supabase/client";
 import KloverIcon from "@/components/KloverIcon";
@@ -25,20 +25,13 @@ const COUNTRY_AR: Record<string, string> = {"Egypt": "مصر", "Morocco": "ال�
 /** Bahasa (Indonesian/Malay) country names, since isId is Latin-script but
  *  country names are still worth localizing, same role as COUNTRY_AR. */
 const COUNTRY_ID: Record<string, string> = {"Egypt": "Mesir", "Morocco": "Maroko", "Tunisia": "Tunisia", "Algeria": "Aljazair", "Libya": "Libya", "Jordan": "Yordania", "Lebanon": "Lebanon", "Iraq": "Irak", "Syria": "Suriah", "Sudan": "Sudan", "Yemen": "Yaman", "Malaysia": "Malaysia", "Indonesia": "Indonesia", "Thailand": "Thailand", "Vietnam": "Vietnam", "Philippines": "Filipina", "India": "India", "Pakistan": "Pakistan", "Brazil": "Brasil", "Mexico": "Meksiko", "Colombia": "Kolombia", "Argentina": "Argentina", "Turkey": "Turki", "UAE": "UEA", "Saudi Arabia": "Arab Saudi", "Qatar": "Qatar", "Bahrain": "Bahrain", "Oman": "Oman", "Kuwait": "Kuwait", "United States": "Amerika Serikat", "United Kingdom": "Inggris Raya", "Germany": "Jerman", "France": "Prancis", "Canada": "Kanada", "Australia": "Australia", "Japan": "Jepang", "South Korea": "Korea Selatan", "China": "Tiongkok"};
-const CURRENCY_AR: Record<string, string> = {
-  EGP: "جنيه", USD: "دولار", MAD: "درهم مغربي", TND: "دينار تونسي", DZD: "دينار جزائري",
-  LYD: "دينار ليبي", JOD: "دينار أردني", IQD: "دينار عراقي", MYR: "رينجت", IDR: "روبية إندونيسية",
-  THB: "بات تايلاندي", VND: "دونغ فيتنامي", PHP: "بيزو فلبيني", INR: "روبية هندية", PKR: "روبية باكستانية",
-  BRL: "ريال برازيلي", MXN: "بيزو مكسيكي", COP: "بيزو كولومبي", TRY: "ليرة تركية", AED: "درهم إماراتي",
-  SAR: "ريال سعودي", QAR: "ريال قطري", BHD: "دينار بحريني", OMR: "ريال عُماني", KWD: "دينار كويتي",
-  GBP: "جنيه إسترليني", EUR: "يورو", CAD: "دولار كندي", AUD: "دولار أسترالي", JPY: "ين ياباني",
-  KRW: "وون كوري", CNY: "يوان صيني",
-};
+const CURRENCY_AR = CURRENCY_NAMES_AR;
 /** 3300 -> "٣٬٣٠٠", 22.6 -> "٢٢٫٦": Arabic-Indic digits with Arabic separators. */
 const arNumber = (n: number): string =>
   toArabicDigits(n.toLocaleString("en-US")).replace(/,/g, "٬").replace(/\./g, "٫");
 
 
+import { CURRENCY_NAMES_AR, chargedText, koreanPrice, tidy } from "@/lib/localPrice";
 type TierKey = "local" | "regional" | "global";
 
 const tierIcons: Record<TierKey, React.ReactNode> = {
@@ -67,7 +60,13 @@ const tierPrices: Record<TierKey, { duration: string; classes: string; usd: numb
 
 // Country prices, currencies and the tier-to-country map all live in
 // @/lib/stripePrices so this page and the admin bundle picker read one table.
-const countryLocalPrices = buildCountryLocalPrices();
+
+/** The visitor's own rows: their currency, and the USD charged when it is a conversion. */
+const rowsFor = (country: string, classType: "group" | "private") =>
+  ([["1 Month", "4 classes", 1], ["3 Months", "12 classes", 3], ["6 Months", "24 classes", 6]] as const).flatMap(([duration, classes, months]) => {
+    const p = koreanPrice(country, classType, months);
+    return p ? [{ duration, classes, local: p.shown.amount, currency: p.shown.currency, charged: p.charged }] : [];
+  });
 
 const privatePrices: Record<TierKey, { duration: string; classes: string; usd: number }[]> = {
   local: [
@@ -201,20 +200,21 @@ const PricingSection = () => {
     const months = /^(\d+)/.exec(price.duration)?.[1];
     const n = months ? parseInt(months, 10) : 1;
     if (n <= 1) return "";
-    if (price.local && price.currency) {
-      const per = Math.round(price.local / n);
+    if (price.local && price.currency && price.currency !== "USD") {
+      const per = tidy(price.local / n);
       return isAr
         ? `${arNumber(per)} ${CURRENCY_AR[price.currency] ?? price.currency} شهريًا`
         : isId
         ? `${per.toLocaleString()} ${price.currency}/bln`
         : deT`${per.toLocaleString()} ${price.currency}/mo`;
     }
-    if (price.usd) {
+    const usd = price.usd ?? price.local;
+    if (usd) {
       return isAr
-        ? `${toArabicDigits(Math.round(price.usd / n))} دولار شهريًا`
+        ? `${toArabicDigits(Math.round(usd / n))} دولار شهريًا`
         : isId
-        ? `$${Math.round(price.usd / n)}/bln`
-        : deT`$${Math.round(price.usd / n)}/mo`;
+        ? `$${Math.round(usd / n)}/bln`
+        : deT`$${Math.round(usd / n)}/mo`;
     }
     return "";
   };
@@ -223,12 +223,12 @@ const PricingSection = () => {
   // way as the per-month line under it: Arabic-Indic digits and the currency
   // name in Arabic ("٣٬٣٠٠ جنيه"), so the card is in one script.
   const formatMainPrice = (price: { usd?: number; local?: number; currency?: string }): string => {
-    if (price.local && price.currency) {
+    if (price.local && price.currency && price.currency !== "USD") {
       return isAr
         ? `${arNumber(price.local)} ${CURRENCY_AR[price.currency] ?? price.currency}`
         : `${price.local.toLocaleString()} ${price.currency}`;
     }
-    return isAr ? `${arNumber(price.usd ?? 0)} دولار` : `$${price.usd}`;
+    return isAr ? `${arNumber(price.usd ?? price.local ?? 0)} دولار` : `$${price.usd ?? price.local}`;
   };
 
   const openFlexPaymentChat = (tierKey: TierKey, ct: ClassType) => {
@@ -317,12 +317,9 @@ const PricingSection = () => {
             // 23 Sep 2026 every card read the selected country's row, so a
             // visitor from Vietnam saw 1,016,000 VND on Local, Regional and
             // Global alike. The other two cards show their own USD price.
-            // 30 Sep 2026 (Re): prices are in EGP for Egypt and in USD for every
-            // other country, so only Egypt reads its local row.
-            const localRows =
-              selectedCountry === "Egypt" && tierForCountry(selectedCountry) === tierKey
-                ? countryLocalPrices[selectedCountry]
-                : undefined;
+            // 28 Dec 2026 (Re): every country reads its own currency. This
+            // replaces the 30 Sep rule of USD for all but Egypt.
+            const localRows = tierForCountry(selectedCountry) === tierKey ? rowsFor(selectedCountry, classType) : undefined;
 
             return (
               <Card
@@ -400,7 +397,7 @@ const PricingSection = () => {
 
                   <div className="space-y-3 mb-6">
                     {classType === "group" ? (
-                      (localRows?.group ?? tierPrices[tierKey]).map((price: any) => {
+                      (localRows ?? tierPrices[tierKey]).map((price: any) => {
                         // 6 months is the cheapest per month in every tier (scan 27 Sep 2026).
                         const isBestValue = price.duration === "6 Months";
                         return (
@@ -429,6 +426,7 @@ const PricingSection = () => {
                             <p className="font-bold text-lg text-foreground">
                               {formatMainPrice(price)}
                             </p>
+                            {price.charged && <p className="text-[11px] text-muted-foreground">{chargedText(price.charged, isAr, isId)}</p>}
                             {derivePerMonth(price) && (
                               <p className="text-[11px] text-correct font-semibold">
                                 {derivePerMonth(price)}
@@ -439,7 +437,7 @@ const PricingSection = () => {
                         );
                       })
                     ) : (
-                      (localRows?.private ?? privatePrices[tierKey]).map((price: any) => {
+                      (localRows ?? privatePrices[tierKey]).map((price: any) => {
                         // 6 months is the cheapest per month in every tier (scan 27 Sep 2026).
                         const isBestValue = price.duration === "6 Months";
                         return (
@@ -468,6 +466,7 @@ const PricingSection = () => {
                             <p className="font-bold text-lg text-foreground">
                               {formatMainPrice(price)}
                             </p>
+                            {price.charged && <p className="text-[11px] text-muted-foreground">{chargedText(price.charged, isAr, isId)}</p>}
                             {derivePerMonth(price) && (
                               <p className="text-[11px] text-correct font-semibold">
                                 {derivePerMonth(price)}

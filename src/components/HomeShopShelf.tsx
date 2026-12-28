@@ -1,3 +1,4 @@
+import { shopLocalText } from "@/lib/localPrice";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -163,7 +164,7 @@ const HomeShopShelf = () => {
                   {listing ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-klovers-green bg-ivory px-3 py-1 text-sm font-bold text-charcoal">
                       <span className="h-2 w-2 rounded-full bg-klovers-green" aria-hidden="true" />
-                      {(() => { const p = localPrice(listing.price, currencyForLanguage(isAr)); return money(p.amount, p.currency, isAr, isId); })()}
+                      {(() => { const p = localPrice(listing.price, currencyForLanguage(isAr)); const about = shopLocalText(p.amount, p.currency, isAr, isId); return `${money(p.amount, p.currency, isAr, isId)}${about ? ` · ${about}` : ""}`; })()}
                     </span>
                   ) : listings !== null ? (
                     <span className="inline-block rounded-full bg-klovers-yellow px-3 py-1 text-xs font-bold text-charcoal">

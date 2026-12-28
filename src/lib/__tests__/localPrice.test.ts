@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localPriceText, USD_ONLY, USD_RATES } from "@/lib/localPrice";
+import { koreanPrice, localPriceText, shopLocalText, USD_ONLY, USD_RATES } from "@/lib/localPrice";
 import { packagePrice } from "@/lib/coursePackages";
 import { PRICED_COUNTRIES, getCurrencyForCountry } from "@/lib/stripePrices";
 
@@ -21,5 +21,25 @@ describe("course prices in the visitor's currency", () => {
     expect(localPriceText(p("Kuwait"), "Kuwait", true, true)).toBe("١٥٫٦ دينار كويتي");
     expect(localPriceText(p("Egypt"), "Egypt", false)).toBeNull();
     expect(localPriceText(p("United States"), "United States", false)).toBeNull();
+  });
+});
+
+describe("Korean and shop prices in the visitor's currency", () => {
+  it("shows what the card really charges where checkout uses local currency", () => {
+    expect(koreanPrice("Saudi Arabia", "group", 1)).toEqual({ shown: { amount: 225, currency: "SAR" }, charged: null });
+    expect(koreanPrice("Egypt", "group", 1)).toEqual({ shown: { amount: 1200, currency: "EGP" }, charged: null });
+  });
+  it("converts, and keeps the USD charged, everywhere else", () => {
+    expect(koreanPrice("Malaysia", "group", 1)).toEqual({ shown: { amount: 166, currency: "MYR" }, charged: { amount: 40, currency: "USD" } });
+    expect(koreanPrice("Syria", "group", 1)).toEqual({ shown: { amount: 25, currency: "USD" }, charged: null });
+  });
+  it("never shows USD to a country that has a currency row", () => {
+    for (const c of Object.keys(USD_RATES)) expect(koreanPrice(c, "private", 6)!.shown.currency).toBe(USD_RATES[c].currency);
+  });
+  it("adds a local line to shop prices outside Egypt", () => {
+    expect(shopLocalText(700, "usd", false, false, "Saudi Arabia")).toBe("About 26.3 SAR");
+    expect(shopLocalText(14900, "egp", true, false, "Saudi Arabia")).toBe("حوالي ١٠٫٤ ريال سعودي");
+    expect(shopLocalText(700, "usd", false, false, "Egypt")).toBeNull();
+    expect(shopLocalText(0, "usd", false, false, "China")).toBeNull();
   });
 });
