@@ -1,3 +1,5 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText } from "@/components/games/GameFeedbackText";
 import { Button } from "@/components/ui/button";
@@ -6,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import { useGameData, GameVocabItem } from "@/hooks/useGameData";
-import { gx } from "@/i18n/gameTexts";
 
 interface Question { korean: string; answer: string; options: string[]; }
 
@@ -44,6 +45,8 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const { t } = useLanguage();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -85,7 +88,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   const handleAnswer = (ans: string) => {
     if (feedback || questions.length === 0) return;
     setSelected(ans);
-    if (ans === questions[round].answer) { setScore(s => s + 1); setFeedback("correct"); }
+    if (tg(ans) === tg(questions[round].answer)) { setScore(s => s + 1); setFeedback("correct"); }
     else setFeedback("wrong");
   };
 
@@ -94,7 +97,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading vocab…")}</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading vocab…", "جارٍ تحميل المفردات…")}</div>
       </section>
     );
   }
@@ -118,26 +121,26 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{gx("📚 From your lessons")}</Badge>}
+            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.kdramaPrompt")}</p>
-          <p className="text-4xl font-bold text-foreground">{q.korean}</p>
+          <p className="text-4xl font-bold text-foreground"><bdi>{q.korean}</bdi></p>
           <p className="text-xs text-muted-foreground">{t("games.kdramaMeaning")}</p>
           <div className="grid gap-3">
             {q.options.map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
-                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-3 rounded-lg font-medium border-2 transition-all text-left ${
-                  feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
+                className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background p-3 rounded-lg font-medium border-2 transition-all text-start ${
+                  feedback && tg(opt) === tg(q.answer) ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{gx(opt)}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? <CorrectText korean="대박!" /> : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
+            {feedback === "correct" ? <CorrectText korean="대박!" /> : t("games.wrongPrefix").replace("{answer}", tg(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

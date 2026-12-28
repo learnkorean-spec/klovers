@@ -17,6 +17,7 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 // Shaped by toEntries() in @/lib/leaderboardApi. The old xp_leaderboard view is
 // being dropped: it was security_invoker=true against own-row RLS, so it
@@ -29,6 +30,7 @@ interface Lesson {
   id: number;
   emoji: string;
   title_en: string;
+  title_ar?: string;
   title_ko: string;
   sort_order: number;
   book: string;
@@ -39,6 +41,7 @@ const TextbookProgressPage = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const { language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -46,7 +49,7 @@ const TextbookProgressPage = () => {
     const fetchData = async () => {
       const [lbRes, lessonsRes] = await Promise.all([
         fetchXpLeaderboard(20),
-        supabase.from("textbook_lessons").select("id, emoji, title_en, title_ko, sort_order, book").eq("is_published", true).order("sort_order"),
+        supabase.from("textbook_lessons").select("id, emoji, title_en, title_ar, title_ko, sort_order, book").eq("is_published", true).order("sort_order"),
       ]);
       setLeaderboard(toEntries(lbRes));
       setLessons((lessonsRes.data as unknown as Lesson[]) || []);
@@ -150,8 +153,8 @@ const TextbookProgressPage = () => {
           <LeagueProgressBar totalXp={progress.totalXp} />
         </div>
 
-        <Tabs defaultValue="worlds" className="w-full">
-          <TabsList className="w-full grid grid-cols-4 mb-6">
+        <Tabs dir={isAr ? "rtl" : "ltr"} defaultValue="worlds" className="w-full">
+          <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
             <TabsTrigger value="worlds" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Map className="h-4 w-4 hidden sm:block" /> {isAr ? "العوالم" : isId ? "Dunia" : de("Worlds")}
             </TabsTrigger>
@@ -192,10 +195,10 @@ const TextbookProgressPage = () => {
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted"><Map className="h-5 w-5 text-foreground" aria-hidden="true" /></span>
                       <div className="flex-1">
                         <h3 className="font-bold text-foreground">
-                          {isAr ? world.nameAr : world.name}
+                          {lessonText(world.name, world.nameAr)}
                         </h3>
                         <p className="text-xs text-muted-foreground">
-                          {isAr ? world.descriptionAr : world.description}
+                          {lessonText(world.description, world.descriptionAr)}
                         </p>
                       </div>
                       <div className="text-right">
@@ -216,7 +219,7 @@ const TextbookProgressPage = () => {
                               "w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all hover:scale-110",
                               done ? "bg-klovers-green text-charcoal font-bold" : "bg-muted text-muted-foreground"
                             )}
-                            title={l.title_en}
+                            title={lessonText(l.title_en, l.title_ar)}
                           >
                             {/* needs Klovers icon: per-lesson icon; the mission number stands in for l.emoji */}
                             {l.sort_order}

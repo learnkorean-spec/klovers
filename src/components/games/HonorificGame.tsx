@@ -1,9 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 interface HonorificQuestion {
   casual: string;
@@ -19,7 +20,7 @@ const QUESTIONS: HonorificQuestion[] = [
     casual: "먹어요",
     casualMeaning: "(you/they) eat",
     honorific: "드세요",
-    options: ["드세요", "먹으세요", "잡수세요", "드려요"],
+    options: ["드세요", "먹으세요", "먹어세요", "드려요"],
     explanation: "먹다 (eat) → 드시다 (honorific). 드세요 is 드시다 + -어요. Used when speaking to or about someone you respect.",
     category: "Eating/Drinking",
   },
@@ -44,14 +45,14 @@ const QUESTIONS: HonorificQuestion[] = [
     casualMeaning: "(you/they) are / have",
     honorific: "계세요",
     options: ["계세요", "있으세요", "있으시어요", "되세요"],
-    explanation: "있다 (exist/be) → 계시다 (honorific). 계세요 is used when a person is present in a place. For 'have', use 있으세요.",
+    explanation: "있다 (exist/be) → 계시다 (honorific). 계세요 is used for people being present in a place or having something.",
     category: "Existence",
   },
   {
     casual: "아파요",
     casualMeaning: "(you/they) are sick",
     honorific: "편찮으세요",
-    options: ["편찮으세요", "아프세요", "불편하세요", "힘드세요"],
+    options: ["편찮으세요", "아파세요", "불편하세요", "힘드세요"],
     explanation: "아프다 (sick/in pain) → 편찮으시다 (honorific). Used when asking about or describing an elder's health.",
     category: "Health",
   },
@@ -75,7 +76,7 @@ const QUESTIONS: HonorificQuestion[] = [
     casual: "알아요",
     casualMeaning: "(you) know",
     honorific: "아세요",
-    options: ["아세요", "알으세요", "알고 계세요", "아시겠어요"],
+    options: ["아세요", "알으세요", "알아세요", "아시겠어요"],
     explanation: "알다 (know) + -시- (honorific marker) + -어요 = 아세요. The ㄹ drops before 시: 알 + 시 = 아시.",
     category: "Cognition",
   },
@@ -91,7 +92,7 @@ const QUESTIONS: HonorificQuestion[] = [
     casual: "집에 있어요",
     casualMeaning: "(you) are at home",
     honorific: "집에 계세요",
-    options: ["집에 계세요", "집에 있으세요", "집이세요", "집에 계십니까"],
+    options: ["집에 계세요", "집에 있으세요", "집이세요", "집에 되세요"],
     explanation: "있어요 (casual) → 계세요 (honorific) for people. 집에 계세요 = 'Are you at home?' / 'They are at home.'",
     category: "Location",
   },
@@ -99,7 +100,7 @@ const QUESTIONS: HonorificQuestion[] = [
     casual: "밥 먹었어요?",
     casualMeaning: "Did (you) eat?",
     honorific: "식사하셨어요?",
-    options: ["식사하셨어요?", "밥 드셨어요?", "먹으셨어요?", "식사하셨습니까?"],
+    options: ["식사하셨어요?", "밥 먹었으세요?", "먹으셨어요?", "식사했어요?"],
     explanation: "Both 밥 드셨어요? and 식사하셨어요? are correct honorifics. 식사하시다 uses the noun 식사 (meal) + 하시다. More formal than 드시다.",
     category: "Eating/Drinking",
   },
@@ -107,7 +108,7 @@ const QUESTIONS: HonorificQuestion[] = [
     casual: "어디 가요?",
     casualMeaning: "Where are you going?",
     honorific: "어디 가세요?",
-    options: ["어디 가세요?", "어디 가시어요?", "어디 가셔요?", "어디 가십니까?"],
+    options: ["어디 가세요?", "어디 가어요?", "어디 갔으세요?", "어디 계세요?"],
     explanation: "가다 (go) + -시- + -어요 = 가세요. The polite honorific form for asking elders/respected people where they are going.",
     category: "Daily Actions",
   },
@@ -123,6 +124,8 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -164,10 +167,10 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{gx("존댓말 Complete! 🙇")}</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? gx("🌟 Very respectful!") : pct >= 60 ? gx("👍 Getting there!") : gx("📚 Keep practicing!")}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
+        <h2 className="text-2xl font-bold">{tr("존댓말 Complete! 🙇", "اكتمل 존댓말! 🙇")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 Very respectful!", "🌟 في غاية الأدب!") : pct >= 60 ? tr("👍 Getting there!", "👍 تقدّم جيد!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -175,8 +178,8 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{gx("Question")} {round + 1} {gx("of")} {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
+        <span>{tr("Question", "السؤال")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -184,20 +187,20 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="text-xs">{gx(q.category)}</Badge>
+          <Badge variant="secondary" className="text-xs">{tg(q.category)}</Badge>
           <Badge className="bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs">존댓말</Badge>
         </div>
-        <p className="text-xs text-muted-foreground">{gx("What is the honorific (존댓말) form of:")}</p>
+        <p className="text-xs text-muted-foreground">{tr("What is the honorific (존댓말) form of:", "ما صيغة الاحترام (존댓말) من:")}</p>
         <div className="space-y-0.5">
-          <p className="text-2xl font-bold text-foreground">{q.casual}</p>
-          <p className="text-sm text-muted-foreground italic">"{gx(q.casualMeaning)}"</p>
+          <p className="text-2xl font-bold text-foreground"><bdi>{q.casual}</bdi></p>
+          <p className="text-sm text-muted-foreground italic">"{tg(q.casualMeaning)}"</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.honorific ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.honorific ? gx("✅ Correct!") : `❌ ${gx("Answer:")} ${q.honorific}`}</p>
-          <p className="text-xs text-muted-foreground">{gx(q.explanation)}</p>
+          <p className="font-semibold mb-1">{selected === q.honorific ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.honorific}`}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -211,7 +214,7 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-center px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {gx(opt)}
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}
@@ -219,7 +222,7 @@ const HonorificGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next")}</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next", "التالي")}</>}
         </Button>
       )}
     </div>

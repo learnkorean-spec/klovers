@@ -1,5 +1,4 @@
-import { gx } from "@/i18n/gameTexts";
-import { useGameTexts } from "@/hooks/useGameTexts";
+import { useGameText } from "@/i18n/useGameText";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { cloudVoiceFits, playCloudKorean } from "@/lib/cloudVoice";
@@ -28,8 +27,8 @@ export function VocabularyReview({
   onComplete,
   isLoading = false,
 }: VocabularyReviewProps) {
+  const tg = useGameText();
   const { language } = useLanguage();
-  useGameTexts();
   const isAr = language === "ar";
   const isId = language === "id";
   const tr = (en: string, ar: string, id?: string) => (isAr ? ar : isId ? id ?? de(en) : de(en));
@@ -159,7 +158,7 @@ export function VocabularyReview({
             {isFlipped ? (
               <div className="space-y-4">
                 <p className="text-sm text-muted-foreground">{tr("MEANING", "المعنى", "ARTI")}</p>
-                <p className="text-3xl font-bold text-foreground">{gx(currentCard.meaning)}</p>
+                <p className="text-3xl font-bold text-foreground">{tg(currentCard.meaning)}</p>
               </div>
             ) : (
               <div className="space-y-4">

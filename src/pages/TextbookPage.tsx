@@ -25,6 +25,7 @@ import { GRAMMAR_MASTERY_WORLDS } from "@/constants/grammarMasteryWorlds";
 import { PICTURE_VOCAB_WORLDS } from "@/constants/pictureVocabWorlds";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 interface Lesson {
   id: number;
@@ -58,6 +59,7 @@ const TextbookPage = () => {
   const [viewMode, setViewMode] = useState<"path" | "grid">("path");
   const { userId, progress, league, loading: gamLoading } = useGamification();
   const { t, language } = useLanguage();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
@@ -137,13 +139,13 @@ const TextbookPage = () => {
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
             {isDailyRoutine
-              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${DAILY_ROUTINE_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : isKDrama
-              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${KDRAMA_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : isGrammarMastery
-              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : isId ? "pelajaran · Semua 6 Level" : de("lessons · All 6 Levels")}`
+              ? `${GRAMMAR_MASTERY_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درسًا · جميع المستويات الست" : isId ? "pelajaran · Semua 6 Level" : de("lessons · All 6 Levels")}`
               : isPictureVocab
-              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : "worlds"} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : "lessons"}`
+              ? `${PICTURE_VOCAB_WORLDS.length} ${isAr ? "عوالم" : isId ? "dunia" : de("worlds")} · ${lessons.length} ${isAr ? "درس" : isId ? "pelajaran" : de("lessons")}`
               : `${WORLDS.filter(w => w.topikLevel === 1).length} ${isAr ? "عوالم توبيك ١" : isId ? "dunia TOPIK 1" : de("TOPIK 1 worlds")} · ${WORLDS.filter(w => w.topikLevel === 2).length} ${isAr ? "عوالم توبيك ٢" : isId ? "dunia TOPIK 2" : de("TOPIK 2 worlds")} · ${lessons.length} ${t("textbook.heroSubtitle")}`
             }
           </p>
@@ -292,11 +294,11 @@ const TextbookPage = () => {
                       {boss ? t("textbook.boss") : checkpoint ? t("textbook.checkpoint") : `${t("textbook.mission")} ${lesson.sort_order}`}
                     </p>
                     <h3 className="font-bold text-foreground text-lg leading-tight mb-0.5">
-                      {isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+                      {lessonText(lesson.title_en, lesson.title_ar)}
                     </h3>
                     <p className="text-sm text-muted-foreground mb-2">{lesson.title_ko}</p>
                     <p className="text-xs text-muted-foreground leading-relaxed mb-2">
-                      {isAr && lesson.description_ar ? lesson.description_ar : lesson.description}
+                      {lessonText(lesson.description, lesson.description_ar)}
                     </p>
                     {lp && <LessonProgressDots progress={lp} />}
                   </Link>

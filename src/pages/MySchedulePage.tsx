@@ -1,4 +1,4 @@
-import { de } from "@/i18n/deRuntime";
+import { de, deDeep } from "@/i18n/deRuntime";
 import SuggestTime from "@/components/SuggestTime";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -120,7 +120,7 @@ interface AlternativePkg {
 const MySchedulePage = () => {
   const { t, language } = useLanguage();
   const DAY_NAMES = language === "ar" ? DAY_NAMES_AR : DAY_NAMES_EN;
-  const HOLD_COPY = language === "ar" ? HOLD_COPY_AR : HOLD_COPY_EN;
+  const HOLD_COPY = language === "ar" ? HOLD_COPY_AR : (deDeep(HOLD_COPY_EN) as typeof HOLD_COPY_EN);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
@@ -419,7 +419,7 @@ const MySchedulePage = () => {
                   const sameZone = packageDetails.timezone === uTz;
                   return (
                 <div className="flex flex-wrap gap-3 items-center">
-                  <Badge variant="outline" className="text-sm">{de(getLevelShortLabel(packageDetails.level, language))}</Badge>
+                  <Badge variant="outline" className="text-sm">{de(getLevelShortLabel(packageDetails.level, language === "ar" ? "ar" : "en"))}</Badge>
                   <span className="text-sm text-foreground font-medium">{dayName}</span>
                   <span className="text-sm text-muted-foreground">
                     <bdi>{localClock(lcl.timeFormatted, language)}</bdi> · <bdi>{packageDetails.duration_min} {t("mySchedule.minutes")}</bdi>

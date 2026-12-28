@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "@/lib/siteConfig";
@@ -12,6 +13,7 @@ const OK_KEY = "klovers_service_ok_at";
 const OK_FOR_MS = 10 * 60_000;
 
 const ServiceDownBanner = () => {
+  useLanguage(); // render again once the reader's language table has loaded
   const [down, setDown] = useState(false);
 
   useEffect(() => {

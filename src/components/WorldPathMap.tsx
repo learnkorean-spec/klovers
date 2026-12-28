@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { Lock, CheckCircle2, Zap, Crown, Gamepad2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
+import { useTr } from "@/i18n/useTr";
 
 interface Lesson {
   id: number;
@@ -36,6 +38,7 @@ interface WorldPathMapProps {
 }
 
 function WorldHeader({ world, progress, isAr }: { world: World; progress: { completed: number; total: number; percent: number }; isAr: boolean }) {
+  const lessonText = useLessonTitle();
   const isComplete = progress.percent === 100;
 
   return (
@@ -51,10 +54,10 @@ function WorldHeader({ world, progress, isAr }: { world: World; progress: { comp
           <span className="text-4xl">{world.emoji}</span>
           <div className="flex-1">
             <h3 className="text-lg font-bold text-foreground">
-              {isAr ? world.nameAr : world.name}
+              {lessonText(world.name, world.nameAr)}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {isAr ? world.descriptionAr : world.description}
+              {lessonText(world.description, world.descriptionAr)}
             </p>
           </div>
           <div className="text-right">
@@ -83,6 +86,8 @@ function LessonNode({
   isAr: boolean;
   bookSlug: string;
 }) {
+  const lessonText = useLessonTitle();
+  const tr = useTr();
   const completed = lp?.chapter_completed;
   const boss = isBossChallenge(lesson.sort_order);
   const checkpoint = isCheckpointLesson(lesson.sort_order);
@@ -101,7 +106,7 @@ function LessonNode({
 
       <Link
         to={`/textbook/${bookSlug}/${lesson.sort_order}`}
-        aria-label={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+        aria-label={lessonText(lesson.title_en, lesson.title_ar)}
         className={cn(
           "group relative flex flex-col items-center transition-all hover:scale-105",
         )}
@@ -138,10 +143,10 @@ function LessonNode({
             "text-[10px] font-bold uppercase tracking-wider",
             boss ? "text-destructive" : checkpoint ? "text-primary" : "text-muted-foreground"
           )}>
-            {boss ? "🐉 Boss" : checkpoint ? "🏁 CP" : `M${lesson.sort_order}`}
+            {boss ? `🐉 ${tr("Boss", "الزعيم")}` : checkpoint ? "🏁 CP" : `M${lesson.sort_order}`}
           </p>
           <p className="text-xs font-semibold text-foreground leading-tight truncate">
-            {isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+            {lessonText(lesson.title_en, lesson.title_ar)}
           </p>
           {lp && <LessonProgressDots progress={lp} />}
         </div>

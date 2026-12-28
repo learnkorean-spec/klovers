@@ -1,3 +1,5 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CorrectText, AnswerText } from "@/components/games/GameFeedbackText";
 import { Button } from "@/components/ui/button";
@@ -6,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import Korean from "@/components/Korean";
 import { useGameData, GameVocabItem } from "@/hooks/useGameData";
-import { gx } from "@/i18n/gameTexts";
 
 interface Question { korean: string; romanization: string; meaning: string; }
 
@@ -36,6 +37,8 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
   const vocabRef = useRef(vocab);
@@ -80,17 +83,17 @@ const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number,
   };
 
   if (gameDataLoading || !questions.length) {
-    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading vocab…")}</div></section>;
+    return <section className="py-12 px-4"><div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading vocab…", "جارٍ تحميل المفردات…")}</div></section>;
   }
 
   if (round >= totalRounds) {
     return (
       <section className="py-12 px-4"><Card className="max-w-lg mx-auto p-8 text-center space-y-4">
         <Trophy className="h-12 w-12 mx-auto text-foreground" />
-        <h2 className="text-2xl font-bold text-foreground">{gx("Romanization Complete!")}</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct")}</p>
+        <h2 className="text-2xl font-bold text-foreground">{tr("Romanization Complete!", "اكتمل تدريب النطق!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct", "صحيحة")}</p>
         <Badge variant="secondary" className="text-lg px-4 py-1">+{score * 5} XP</Badge>
-        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
+        <Button onClick={initQuestions} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </Card></section>
     );
   }
@@ -100,27 +103,27 @@ const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number,
     <section className="py-12 px-4">
       <div className="max-w-lg mx-auto space-y-6">
         <div className="flex items-center justify-between">
-          <Badge variant="outline">{gx("Round")} {round + 1}/{totalRounds}</Badge>
+          <Badge variant="outline">{tr("Round", "الجولة")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">{gx("📚 From your lessons")}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 text-center space-y-4">
-          <p className="text-sm text-muted-foreground">{gx("Type the romanization (pronunciation) of:")}</p>
+          <p className="text-sm text-muted-foreground">{tr("Type the romanization (pronunciation) of:", "كتابة النطق بالحروف اللاتينية لـ:")}</p>
           <Korean className="text-5xl font-bold text-foreground block">{q.korean}</Korean>
-          <p className="text-muted-foreground text-sm">{gx(q.meaning)}</p>
+          <p className="text-muted-foreground text-sm">{tg(q.meaning)}</p>
           <div className="flex gap-2 justify-center">
             <input
               type="text"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === "Enter" && handleSubmit()}
-              placeholder={gx("e.g. annyeonghaseyo")}
+              placeholder={tr("e.g. annyeonghaseyo", "مثال: annyeonghaseyo")}
               disabled={!!feedback}
               className="border-2 border-border rounded-lg px-4 py-2 text-center text-lg bg-card text-foreground w-52 focus:outline-none focus:border-foreground/40"
             />
-            {!feedback && <Button onClick={handleSubmit}>{gx("Check")}</Button>}
+            {!feedback && <Button onClick={handleSubmit}>{tr("Check", "تحقق")}</Button>}
           </div>
           {feedback && (
             <p className={feedback === "correct" ? "text-foreground font-medium" : "text-destructive font-medium"}>
@@ -128,8 +131,8 @@ const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number,
             </p>
           )}
         </Card>
-        {feedback && <Button onClick={nextRound} className="w-full gap-2">{gx("Next")} <ArrowRight className="h-4 w-4" /></Button>}
-        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {gx("Restart")}</Button>
+        {feedback && <Button onClick={nextRound} className="w-full gap-2">{tr("Next", "التالي")} <ArrowRight className="h-4 w-4" /></Button>}
+        <Button variant="ghost" size="sm" onClick={initQuestions} className="w-full gap-1"><RotateCcw className="h-3 w-3" /> {tr("Restart", "ابدأ من جديد")}</Button>
       </div>
     </section>
   );

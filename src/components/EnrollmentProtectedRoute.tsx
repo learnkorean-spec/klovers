@@ -1,3 +1,4 @@
+import { useTr } from "@/i18n/useTr";
 import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +14,8 @@ const EnrollmentProtectedRoute = ({ children }: { children: React.ReactNode }) =
   const [status, setStatus] = useState<Status>("loading");
   const location = useLocation();
   const navigate = useNavigate();
+  const tr = useTr();
+  const enrollMessage = tr("Hi! I'd like to enroll in a Korean course.", "مرحبًا، أريد التسجيل في كورس الكورية.");
 
   useEffect(() => {
     const check = async () => {
@@ -56,7 +59,7 @@ const EnrollmentProtectedRoute = ({ children }: { children: React.ReactNode }) =
   if (status === "loading") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-muted-foreground">Checking access…</p>
+        <p className="text-muted-foreground">{tr("Checking access…", "جارٍ التحقق من الاشتراك…")}</p>
       </div>
     );
   }
@@ -64,12 +67,12 @@ const EnrollmentProtectedRoute = ({ children }: { children: React.ReactNode }) =
   if (status === "error") {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-background">
-        <p className="text-muted-foreground">Could not check your access. Check your connection and try again.</p>
+        <p className="text-muted-foreground">{tr("Could not check your access. Check your connection and try again.", "تعذّر التحقق من الاشتراك. يُرجى التأكد من الاتصال والمحاولة مرة أخرى.")}</p>
         <button
           className="rounded-md border px-3 py-1.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onClick={() => window.location.reload()}
         >
-          Try again
+          {tr("Try again", "إعادة المحاولة")}
         </button>
       </div>
     );
@@ -90,25 +93,27 @@ const EnrollmentProtectedRoute = ({ children }: { children: React.ReactNode }) =
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-foreground">Active Enrollment Required</h1>
+            <h1 className="text-2xl font-bold text-foreground">{tr("Active Enrollment Required", "يلزم اشتراك فعّال")}</h1>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              This feature is available to enrolled students with an active paid plan.
-              Enroll now to unlock the textbook, vocabulary review, daily quiz, and more.
+              {tr(
+                "This feature is available to enrolled students with an active paid plan. Enroll now to unlock the textbook, vocabulary review, daily quiz, and more.",
+                "هذه الميزة متاحة للطلاب أصحاب الاشتراك المدفوع الفعّال. بالتسجيل تُفتح دروس الكتاب ومراجعة المفردات والاختبار اليومي وغيرها.",
+              )}
             </p>
           </div>
 
           <div className="space-y-3">
             <Button size="lg" className="w-full gap-2" onClick={() => navigate("/enroll-now")}>
               <GraduationCap className="h-4 w-4" />
-              See Enrollment Plans
+              {tr("See Enrollment Plans", "عرض باقات الاشتراك")}
             </Button>
 
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I'd like to enroll in a Korean course.")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enrollMessage)}`}
               onClick={(e) => {
                 e.preventDefault();
                 trackAndOpenWhatsApp(
-                  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I'd like to enroll in a Korean course.")}`,
+                  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enrollMessage)}`,
                   { cta_label: "enroll_gate" },
                 );
               }}
@@ -116,14 +121,14 @@ const EnrollmentProtectedRoute = ({ children }: { children: React.ReactNode }) =
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
             >
-              <span className="text-base">💬</span> Ask us on WhatsApp
+              <span className="text-base">💬</span> {tr("Ask us on WhatsApp", "الاستفسار عبر واتساب")}
             </a>
 
             <button
               onClick={() => navigate("/dashboard")}
               className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Back to dashboard
+              {tr("Back to dashboard", "العودة إلى لوحة الطالب")}
             </button>
           </div>
         </div>

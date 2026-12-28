@@ -1,5 +1,4 @@
-import { gx } from "@/i18n/gameTexts";
-import { useGameTexts } from "@/hooks/useGameTexts";
+import { useGameText } from "@/i18n/useGameText";
 import { de } from "@/i18n/deRuntime";
 import { leagueName } from "@/lib/dashboardLocale";
 import { useEffect, useState, useCallback } from "react";
@@ -27,6 +26,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { MissionCompleteOverlay, XpFloatAnimation, StreakCelebration } from "@/components/XpAnimation";
 import { Progress } from "@/components/ui/progress";
 import { NextStepCard } from "@/components/NextStepCard";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
+import { useLessonNotes } from "@/i18n/useLessonNotes";
 
 interface Lesson {
   id: number;
@@ -47,6 +48,7 @@ interface ExerciseItem { id: string; question: string; options: string[]; correc
 interface ReadingItem { id: string; korean_text: string; english_text: string; }
 
 const LessonDetailPage = () => {
+  const tg = useGameText();
   const { lessonId, bookId } = useParams();
   const bookSlug = bookId || "korean-1";
   const lessonNum = parseInt(lessonId || "1", 10);
@@ -55,15 +57,16 @@ const LessonDetailPage = () => {
   const { userId, progress, league, markSectionDone, awardXp, awardBadge, streakCelebration, clearStreakCelebration } = useGamification();
   const { speakKorean, isSpeaking } = useSpeech();
   const { t, language } = useLanguage();
-  useGameTexts();
+  const lessonText = useLessonTitle();
   const isAr = language === "ar";
   const isId = language === "id";
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
-  const lessonTitle = lesson ? (isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en) : `Lesson ${lessonNum}`;
+  const note = useLessonNotes(lesson?.id);
+  const lessonTitle = lesson ? lessonText(lesson.title_en, lesson.title_ar) : `Lesson ${lessonNum}`;
   useSEO({
     title: `${lessonTitle} | Korean Textbook`,
-    description: lesson?.description || `Learn Korean in lesson ${lessonNum} on Klovers. Vocabulary, grammar, dialogues and exercises.`,
+    description: (lesson && lessonText(lesson.description, lesson.description_ar)) || `Learn Korean in lesson ${lessonNum} on Klovers. Vocabulary, grammar, dialogues and exercises.`,
     canonical: `https://kloversegy.com/textbook/${bookSlug}/${lessonNum}`,
   });
   const [totalLessons, setTotalLessons] = useState(0);
@@ -215,9 +218,9 @@ const LessonDetailPage = () => {
         <main id="main-content" className="pt-24 pb-16 flex items-center justify-center px-4">
           <div className="text-center space-y-4 max-w-sm">
             <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-            <h1 className="font-semibold text-foreground">Couldn't load this lesson</h1>
-            <p className="text-sm text-muted-foreground">{fetchError}</p>
-            <Button onClick={() => window.location.reload()} variant="outline">Refresh</Button>
+            <h1 className="font-semibold text-foreground">{isAr ? "تعذّر تحميل الدرس" : de("Couldn't load this lesson")}</h1>
+            <p className="text-sm text-muted-foreground">{isAr ? "تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى." : de("Check your connection and try again.")}</p>
+            <Button onClick={() => window.location.reload()} variant="outline">{isAr ? "تحديث" : de("Refresh")}</Button>
           </div>
         </main>
         <Footer />
@@ -310,7 +313,7 @@ const LessonDetailPage = () => {
       {/* Mission Complete Overlay */}
       {showMissionComplete && (
         <MissionCompleteOverlay
-          lessonTitle={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+          lessonTitle={lessonText(lesson.title_en, lesson.title_ar)}
           xpEarned={XP_VALUES.chapter}
           onContinue={() => {
             setShowMissionComplete(false);
@@ -326,14 +329,14 @@ const LessonDetailPage = () => {
             <ChevronLeft className="h-4 w-4" /> {t("textbook.allMissions")}
           </Link>
           <span className="text-muted-foreground">·</span>
-          <span className="text-sm text-muted-foreground">{isAr ? world.nameAr : world.name}</span>
+          <span className="text-sm text-muted-foreground">{lessonText(world.name, world.nameAr)}</span>
         </div>
 
         {/* Mission Start Banner */}
         <MissionStartBanner
           lessonNum={lesson.sort_order}
-          title={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
-          description={isAr && lesson.description_ar ? lesson.description_ar : lesson.description}
+          title={lessonText(lesson.title_en, lesson.title_ar)}
+          description={lessonText(lesson.description, lesson.description_ar)}
           isBoss={boss}
           isCheckpoint={checkpoint}
         />
@@ -356,9 +359,9 @@ const LessonDetailPage = () => {
               />
             );
           })()}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{t("textbook.missionLabel")} {lesson.sort_order}</p>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground">{isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}</h1>
+            <h1 className="break-words text-2xl font-bold text-foreground [hyphens:auto] sm:text-3xl md:text-4xl">{lessonText(lesson.title_en, lesson.title_ar)}</h1>
             <p className="text-muted-foreground text-lg">{lesson.title_ko}</p>
           </div>
         </div>
@@ -398,15 +401,15 @@ const LessonDetailPage = () => {
         {/* Visual Vocabulary Scene */}
         <VisualVocabScene
           lessonId={lesson.id}
-          title={lesson.title_en}
+          title={lessonText(lesson.title_en, lesson.title_ar)}
           titleKo={lesson.title_ko}
           sceneImageUrl={lesson.scene_image_url}
           vocab={vocab}
           isAdmin={false}
         />
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="w-full grid grid-cols-6 mb-8">
+        <Tabs dir={isAr ? "rtl" : "ltr"} value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="mb-8 grid h-auto w-full grid-cols-3 gap-1 sm:grid-cols-6">
             <TabsTrigger value="vocab" className="gap-1.5 text-xs sm:text-sm data-[state=active]:bg-klovers-yellow data-[state=active]:text-charcoal data-[state=active]:ring-1 data-[state=active]:ring-charcoal/15">
               <BookOpen className="h-4 w-4 hidden sm:block" /> {t("textbook.vocab")}
               {lp?.vocab_done && <CheckCircle2 className="h-3 w-3" />}
@@ -436,17 +439,18 @@ const LessonDetailPage = () => {
           {/* VOCAB — 3D flip cards */}
           <TabsContent value="vocab">
             {/* Header row */}
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 mb-2">
               <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-foreground" /> {t("textbook.vocabulary")}
-                <span className="text-xs text-muted-foreground">+{XP_VALUES.vocab} XP</span>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">+{XP_VALUES.vocab} XP</span>
               </h2>
               <div className="flex items-center gap-2">
                 <Button
                   variant="ghost" size="sm"
                   onClick={() => { setFlippedCards(new Set()); setStudiedCards(new Set()); }}
                   className="gap-1.5 text-xs"
-                  title="Reset all cards"
+                  title={isAr ? "إعادة كل البطاقات" : de("Reset all cards")}
+                  aria-label={isAr ? "إعادة كل البطاقات" : de("Reset all cards")}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </Button>
@@ -489,7 +493,7 @@ const LessonDetailPage = () => {
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => e.key === 'Enter' && toggleFlip(v.id)}
-                        aria-label={`${v.korean}: ${isFlipped ? gx(v.meaning) : 'tap to reveal'}`}
+                        aria-label={`${v.korean}: ${isFlipped ? tg(v.meaning) : isAr ? "اضغط لعرض المعنى" : de("Tap to reveal")}`}
                       >
                         <div
                           style={{
@@ -529,7 +533,7 @@ const LessonDetailPage = () => {
                               }}
                               disabled={isSpeaking}
                               className="gap-1 text-xs mt-1"
-                              title="Hear pronunciation"
+                              title={isAr ? "استمع إلى النطق" : de("Hear pronunciation")}
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                               {isAr ? "استماع" : isId ? "Dengar" : de("Hear")}
@@ -545,7 +549,7 @@ const LessonDetailPage = () => {
                             }}
                             className="absolute inset-0 rounded-xl border-2 border-klovers-yellow bg-ivory dark:bg-card flex flex-col items-center justify-center gap-2 p-4"
                           >
-                            <p className="text-lg font-bold text-foreground text-center">{gx(v.meaning)}</p>
+                            <p className="text-lg font-bold text-foreground text-center">{tg(v.meaning)}</p>
                             <p className="text-sm italic text-muted-foreground">{v.romanization}</p>
                             <p className="text-sm text-foreground font-medium mt-1 text-center">{v.korean}</p>
                           </div>
@@ -585,7 +589,7 @@ const LessonDetailPage = () => {
           <TabsContent value="grammar">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <Languages className="h-5 w-5 text-foreground" /> {t("textbook.grammar")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.grammar} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.grammar} XP</span>
             </h2>
             {grammar.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noGrammar")}</p>
@@ -596,18 +600,18 @@ const LessonDetailPage = () => {
                     <div key={g.id} className="rounded-xl border border-border bg-card p-5">
                       <div className="flex items-center gap-2 mb-2">
                         <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-klovers-yellow text-charcoal font-bold shadow-sm border border-charcoal/15">{gi + 1}</span>
-                        <h3 className="text-lg font-bold text-foreground">{g.title}</h3>
+                        <h3 className="text-lg font-bold text-foreground"><bdi>{note(g.title)}</bdi></h3>
                       </div>
                       {g.structure && (
-                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow">{g.structure}</p>
+                        <p className="text-sm font-semibold text-foreground bg-ivory dark:bg-muted inline-block px-3 py-1.5 rounded-lg mb-3 border border-klovers-yellow"><bdi>{note(g.structure)}</bdi></p>
                       )}
-                      <p className="text-sm text-muted-foreground mb-4">{g.explanation}</p>
+                      <p className="text-sm text-muted-foreground mb-4">{note(g.explanation)}</p>
                       {g.examples?.length > 0 && (
                         <div className="space-y-2 bg-muted/30 rounded-lg p-3">
                           {g.examples.map((ex, i) => (
-                            <div key={i} className="border-l-2 border-klovers-yellow pl-3">
-                              <p className="text-sm font-medium text-foreground">{ex.korean}</p>
-                              <p className="text-xs text-muted-foreground">{ex.english}</p>
+                            <div key={i} className="border-s-2 border-klovers-yellow ps-3">
+                              <p className="text-sm font-medium text-foreground"><bdi>{ex.korean}</bdi></p>
+                              <p className="text-xs text-muted-foreground">{note(ex.english)}</p>
                             </div>
                           ))}
                         </div>
@@ -624,7 +628,7 @@ const LessonDetailPage = () => {
           <TabsContent value="dialogue">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-foreground" /> {t("textbook.dialogue")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.dialogue} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.dialogue} XP</span>
             </h2>
             {dialogue.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noDialogue")}</p>
@@ -652,14 +656,14 @@ const LessonDetailPage = () => {
                               onClick={() => speakKorean(d.korean)}
                               disabled={isSpeaking}
                               className="gap-1 text-xs h-6 w-6 p-0 flex-shrink-0"
-                              title="Hear pronunciation"
+                              title={isAr ? "استمع إلى النطق" : de("Hear pronunciation")}
                             >
                               <Volume2 className="h-3 w-3" />
                             </Button>
                           </div>
-                          <p className="text-foreground font-medium text-lg">{d.korean}</p>
-                          {d.romanization && <p className="text-xs italic text-muted-foreground mt-0.5">{d.romanization}</p>}
-                          <p className="text-sm text-muted-foreground mt-1.5 border-t border-border/50 pt-1.5">{d.english}</p>
+                          <p className="text-foreground font-medium text-lg"><bdi>{d.korean}</bdi></p>
+                          {d.romanization && <p className="text-xs italic text-muted-foreground mt-0.5"><bdi>{d.romanization}</bdi></p>}
+                          <p className="text-sm text-muted-foreground mt-1.5 border-t border-border/50 pt-1.5">{note(d.english)}</p>
                         </div>
                       </div>
                     );
@@ -672,10 +676,10 @@ const LessonDetailPage = () => {
 
           {/* EXERCISES - Enhanced with score */}
           <TabsContent value="exercises">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="text-xl font-bold text-foreground flex items-center gap-2">
                 <Lightbulb className="h-5 w-5 text-foreground" /> {t("textbook.exercises")}
-                <span className="text-xs text-muted-foreground">+{XP_VALUES.exercise} XP</span>
+                <span className="whitespace-nowrap text-xs text-muted-foreground">+{XP_VALUES.exercise} XP</span>
               </h2>
               {allAnswered && (
                 <div className={cn(
@@ -708,7 +712,7 @@ const LessonDetailPage = () => {
                           : "border-[#FF3131]/60"
                         : "border-border"
                     )}>
-                      <p className="font-medium text-foreground mb-3">{idx + 1}. {ex.question}</p>
+                      <p className="font-medium text-foreground mb-3">{idx + 1}. {note(ex.question)}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {ex.options.map((opt, oi) => {
                           const selected = selectedAnswers[ex.id] === oi;
@@ -720,7 +724,7 @@ const LessonDetailPage = () => {
                               onClick={() => handleAnswer(ex.id, oi, ex.correct_index)}
                               disabled={revealed}
                               className={cn("focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", 
-                                "text-left px-4 py-3 rounded-lg border text-sm transition-all",
+                                "text-start px-4 py-3 rounded-lg border text-sm transition-all",
                                 revealed && isCorrect && "border-klovers-green bg-klovers-green/15 text-foreground font-medium",
                                 revealed && selected && !isCorrect && "border-[#FF3131] bg-[#FF3131]/10 text-foreground",
                                 !revealed && "border-border hover:border-klovers-yellow hover:bg-klovers-yellow/10 text-foreground",
@@ -731,7 +735,7 @@ const LessonDetailPage = () => {
                                 <span className="w-6 h-6 rounded-full border inline-flex items-center justify-center text-xs font-bold flex-shrink-0">
                                   {String.fromCharCode(65 + oi)}
                                 </span>
-                                {opt}
+                                <bdi>{note(String(opt))}</bdi>
                               </span>
                             </button>
                           );
@@ -747,7 +751,7 @@ const LessonDetailPage = () => {
                           {selectedAnswers[ex.id] === ex.correct_index
                             ? <Check className="me-1.5 inline h-4 w-4 rounded-full bg-klovers-green p-0.5 align-[-3px] text-charcoal" strokeWidth={3} aria-hidden="true" />
                             : <X className="me-1.5 inline h-4 w-4 rounded-full bg-[#FF3131] p-0.5 align-[-3px] text-charcoal" strokeWidth={3} aria-hidden="true" />}
-                          {ex.explanation}
+                          {note(ex.explanation)}
                         </div>
                       )}
                     </div>
@@ -786,7 +790,7 @@ const LessonDetailPage = () => {
           <TabsContent value="reading">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <FileText className="h-5 w-5 text-foreground" /> {t("textbook.reading")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.reading} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.reading} XP</span>
             </h2>
             {reading.length === 0 ? (
               <p className="text-muted-foreground">{t("textbook.noReading")}</p>
@@ -795,9 +799,9 @@ const LessonDetailPage = () => {
                 <div className="space-y-6">
                   {reading.map((r) => (
                     <div key={r.id} className="rounded-xl border border-border bg-card p-5">
-                      <p className="text-foreground text-lg leading-relaxed whitespace-pre-wrap mb-3">{r.korean_text}</p>
+                      <p className="text-foreground text-lg leading-relaxed whitespace-pre-wrap mb-3"><bdi>{r.korean_text}</bdi></p>
                       <hr className="border-border mb-3" />
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">{r.english_text}</p>
+                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">{note(r.english_text)}</p>
                     </div>
                   ))}
                 </div>
@@ -810,7 +814,7 @@ const LessonDetailPage = () => {
           <TabsContent value="writing">
             <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
               <PenLine className="h-5 w-5 text-foreground" /> {isAr ? "تمرين الكتابة" : isId ? "Latihan Menulis" : de("Writing Practice")}
-              <span className="text-xs text-muted-foreground ml-auto">+{XP_VALUES.writing} XP</span>
+              <span className="text-xs text-muted-foreground ms-auto">+{XP_VALUES.writing} XP</span>
             </h2>
             <p className="text-sm text-muted-foreground mb-6">
               {isAr
@@ -822,7 +826,7 @@ const LessonDetailPage = () => {
             <KoreanWritingTest
               vocab={vocab}
               dialogue={dialogue}
-              lessonTitle={isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+              lessonTitle={lessonText(lesson.title_en, lesson.title_ar)}
               onComplete={(score, total) => {
                 if (score > 0) {
                   handleMarkDone("writing_done");

@@ -1,9 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, Bug } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 interface ErrorQuestion {
   sentence: string;
@@ -89,32 +90,32 @@ const QUESTIONS: ErrorQuestion[] = [
   },
   {
     sentence: "비가 와서 우산을 안 가져왔어요.",
-    english: "Because it rained, I didn't bring an umbrella.",
+    english: "It rained, but I didn't bring an umbrella.",
     error: "와서",
     correction: "왔는데",
     options: ["왔는데", "오고", "오면", "왔어서"],
     correct: "왔는데",
-    explanation: "-아/어서 cannot be used in cause clauses when the result is negative/unexpected. Use -(으)는데 instead: 비가 왔는데 우산을 안 가져왔어요.",
+    explanation: "-아/어서 gives a reason, and rain is no reason to leave the umbrella at home. For a contrast ('but'), use -는데: 비가 왔는데 우산을 안 가져왔어요.",
     category: "Connecting Clause",
   },
   {
-    sentence: "저는 밥이 먹고 싶어요.",
+    sentence: "저는 밥을 먹어 싶어요.",
     english: "I want to eat rice.",
-    error: "이",
-    correction: "을",
-    options: ["을", "가", "는", "에"],
-    correct: "을",
-    explanation: "With -고 싶다, the object takes 을/를 (object particle). 밥을 먹고 싶다. (Note: 밥이 먹고 싶다 is sometimes heard in spoken Korean but 을 is grammatically standard.)",
-    category: "Particle",
+    error: "먹어 싶어요",
+    correction: "먹고 싶어요",
+    options: ["먹고 싶어요", "먹으면 싶어요", "먹는 싶어요", "먹게 싶어요"],
+    correct: "먹고 싶어요",
+    explanation: "'Want to' is verb stem + -고 싶다. 먹다 → 먹고 싶다 → 먹고 싶어요.",
+    category: "Verb Ending",
   },
   {
-    sentence: "저는 공부하기 때문에 피곤해요.",
-    english: "I'm tired because I study.",
-    error: "하기 때문에",
-    correction: "해서",
-    options: ["해서", "하는데", "하고", "하면"],
-    correct: "해서",
-    explanation: "-기 때문에 sounds overly formal for a simple reason. 공부해서 피곤해요 is more natural. -기 때문에 is used in written/formal contexts.",
+    sentence: "저는 피곤했어서 일찍 잤어요.",
+    english: "I was tired, so I went to bed early.",
+    error: "피곤했어서",
+    correction: "피곤해서",
+    options: ["피곤해서", "피곤하고", "피곤하면", "피곤하지만"],
+    correct: "피곤해서",
+    explanation: "-아/어서 never takes the past tense. The past goes on the final verb only: 피곤해서 일찍 잤어요.",
     category: "Connecting Clause",
   },
   {
@@ -150,11 +151,14 @@ function shuffleArray<T>(arr: T[]): T[] {
 
 const CATEGORY_COLORS: Record<string, string> = {
   "Particle": "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300",
+  "Verb Ending": "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300",
   "Connecting Clause": "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300",
   "Trick Question": "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300",
 };
 
 const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const totalRounds = 8;
   const [questions] = useState(() => shuffleArray(QUESTIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -197,10 +201,10 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{gx("Grammar Detective Done!")}</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} {gx("errors caught (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? gx("🔍 Master Detective!") : pct >= 60 ? gx("🕵️ Good eye!") : gx("📚 Keep sharpening!")}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
+        <h2 className="text-2xl font-bold">{tr("Grammar Detective Done!", "انتهت مهمة محقق القواعد!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("errors caught (", "أخطاء تم اكتشافها (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🔍 Master Detective!", "🔍 محقق بارع!") : pct >= 60 ? tr("🕵️ Good eye!", "🕵️ ملاحظة دقيقة!") : tr("📚 Keep sharpening!", "📚 واصل التدريب!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -208,8 +212,8 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{gx("Question")} {round + 1} {gx("of")} {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
+        <span>{tr("Question", "السؤال")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -218,14 +222,14 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
       {/* Category */}
       <div className="flex items-center gap-2">
         <Bug className="h-4 w-4 text-muted-foreground" />
-        <Badge className={CATEGORY_COLORS[q.category] || ""}>{gx(q.category)}</Badge>
-        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{gx("⚠️ May be correct!")}</span>}
+        <Badge className={CATEGORY_COLORS[q.category] || ""}>{tg(q.category)}</Badge>
+        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{tr("⚠️ May be correct!", "⚠️ قد تكون الجملة صحيحة!")}</span>}
       </div>
 
       {/* Sentence */}
       <Card className="p-5 space-y-2">
         <p className="text-xs text-muted-foreground">
-          {isTrick ? gx("Is this sentence correct, or is there an error?") : gx(`The underlined word is wrong. What should replace`)} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>?
+          {isTrick ? tr("Is this sentence correct, or is there an error?", "هل هذه الجملة صحيحة أم فيها خطأ؟") : tr("The underlined word is wrong. What should replace", "الكلمة التي تحتها خط خطأ. ما البديل الصحيح؟")} <span className="font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-1 rounded">{q.error}</span>
         </p>
         <p className="text-xl font-bold text-foreground leading-relaxed">
           {q.sentence.split(q.error).map((part, i, arr) => (
@@ -237,17 +241,17 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
             </span>
           ))}
         </p>
-        <p className="text-sm text-muted-foreground italic">"{gx(q.english)}"</p>
+        <p className="text-sm text-muted-foreground italic">"{tg(q.english)}"</p>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">
             {selected === q.correct
-              ? `✅ ${gx("Correct!")} ${isTrick && q.correct === q.error ? gx("The sentence was correct all along!") : ""}`
-              : `❌ ${gx("Should be:")} ${q.correct}`}
+              ? `✅ ${tr("Correct!", "صحيح!")} ${isTrick && q.correct === q.error ? tr("The sentence was correct all along!", "كانت الجملة صحيحة من البداية!") : ""}`
+              : `❌ ${tr("Should be:", "الصحيح:")} ${q.correct}`}
           </p>
-          <p className="text-xs text-muted-foreground">{gx(q.explanation)}</p>
+          <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}
 
@@ -265,7 +269,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
               disabled={!!selected}
               className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-center px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}
             >
-              {gx(opt)}
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}
@@ -273,7 +277,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next")}</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next", "التالي")}</>}
         </Button>
       )}
     </div>

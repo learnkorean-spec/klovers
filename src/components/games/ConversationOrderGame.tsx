@@ -1,9 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, CheckCircle2, XCircle, GripVertical } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 interface ConversationScene {
   title: string;
@@ -104,6 +105,8 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const totalRounds = 6;
   const [scenes] = useState(() => shuffleArray(SCENES).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -168,10 +171,10 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{gx("Conversation Order Complete!")}</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? gx("🌟 Outstanding!") : pct >= 50 ? gx("👍 Good effort!") : gx("📚 Practice more!")}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
+        <h2 className="text-2xl font-bold">{tr("Conversation Order Complete!", "اكتمل ترتيب المحادثة!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 Outstanding!", "🌟 رائع!") : pct >= 50 ? tr("👍 Good effort!", "👍 محاولة جيدة!") : tr("📚 Practice more!", "📚 يفيد التدريب أكثر!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -179,19 +182,19 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{gx("Round")} {round + 1} {gx("of")} {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
+        <span>{tr("Round", "الجولة")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
       </div>
 
       <div className="text-center">
-        <Badge variant="secondary" className="mb-1">{gx(scene.title)}</Badge>
-        <p className="text-xs text-muted-foreground italic">{gx(scene.context)}</p>
+        <Badge variant="secondary" className="mb-1">{tg(scene.title)}</Badge>
+        <p className="text-xs text-muted-foreground italic">{tg(scene.context)}</p>
       </div>
 
-      <p className="text-sm text-center text-muted-foreground">{gx("Arrange the dialogue lines in the correct order:")}</p>
+      <p className="text-sm text-center text-muted-foreground">{tr("Arrange the dialogue lines in the correct order:", "رتّب جمل الحوار بالترتيب الصحيح:")}</p>
 
       {/* Sortable lines */}
       <div className="space-y-2">
@@ -210,8 +213,8 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
                   {line.speaker}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{line.korean}</p>
-                  {submitted && <p className="text-xs text-muted-foreground">{gx(line.english)}</p>}
+                  <p className="text-sm font-medium text-foreground"><bdi>{line.korean}</bdi></p>
+                  {submitted && <p className="text-xs text-muted-foreground">{tg(line.english)}</p>}
                 </div>
                 {!submitted && (
                   <div className="flex flex-col gap-0.5 flex-shrink-0">
@@ -232,18 +235,18 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
 
       {submitted && !isCorrect && (
         <Card className="p-3 border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-sm">
-          <p className="font-semibold mb-1">{gx("Correct order:")}</p>
+          <p className="font-semibold mb-1">{tr("Correct order:", "الترتيب الصحيح:")}</p>
           {scene.lines.map((l, i) => (
-            <p key={i} className="text-xs text-muted-foreground">{i + 1}. ({l.speaker}) {l.korean}</p>
+            <p key={i} className="text-xs text-muted-foreground">{i + 1}. ({l.speaker}) <bdi>{l.korean}</bdi></p>
           ))}
         </Card>
       )}
 
       {!submitted ? (
-        <Button onClick={handleSubmit} className="w-full">{gx("Check Order")}</Button>
+        <Button onClick={handleSubmit} className="w-full">{tr("Check Order", "تحقق من الترتيب")}</Button>
       ) : (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next Round")}</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next Round", "الجولة التالية")}</>}
         </Button>
       )}
     </div>

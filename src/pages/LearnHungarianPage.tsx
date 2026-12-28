@@ -138,7 +138,7 @@ const BudaHeader = ({ isAr, tr }: { isAr: boolean; tr: TrFn; }) => {
           <BudaLogoMark className="h-8 w-8 shrink-0" />
           <span className="text-xl font-extrabold tracking-tight text-foreground">Buda</span>
         </a>
-        <nav className="hidden items-center gap-6 md:flex" aria-label={tr("Primary", "رئيسي")}>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={tr("Primary", "رئيسي")}>
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="text-sm font-medium text-foreground/75 hover:text-foreground">
               {link.label}
@@ -683,12 +683,12 @@ const LearnHungarianPage = () => {
               />
               {/* Free PDFs, built by books/qr/covers.py */}
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Button asChild variant="outline" className="rounded-full">
+                <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal rounded-full py-2 text-center">
                   <a href={`/books/Klovers-Hungarian-Alphabet-Sheet-${isAr ? "AR" : "EN"}.pdf`} download target="_blank" rel="noopener">
                     {tr("Free Hungarian alphabet sheet (PDF)", "ورقة الحروف المجرية المجانية (PDF)")}
                   </a>
                 </Button>
-                <Button asChild variant="outline" className="rounded-full">
+                <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal rounded-full py-2 text-center">
                   <a href={`/books/Klovers-Hungarian-Trial-Guide-${isAr ? "AR" : "EN"}.pdf`} download target="_blank" rel="noopener">
                     {tr("Trial class guide (PDF)", "دليل الحصة التجريبية (PDF)")}
                   </a>

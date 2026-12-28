@@ -41,7 +41,7 @@ const LegalDocument = ({ content: source, isAr }: { content: LegalContent; isAr:
             dir={isAr ? "rtl" : "ltr"}
             lang={isAr ? "ar" : "en"}
           >
-            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground mb-3">
               {content.title}
             </h1>
             <p className="text-sm text-muted-foreground mb-8">{content.updated}</p>

@@ -1,3 +1,4 @@
+import { de } from "@/i18n/deRuntime";
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -92,7 +93,7 @@ const CompleteProfilePage = () => {
   useSEO({ title: "Complete Your Profile", description: "Finish setting up your Klovers account.", noindex: true });
 
   const { t, language } = useLanguage();
-  const tx = (k: keyof typeof COPY["en"]) => COPY[language === "ar" ? "ar" : "en"][k];
+  const tx = (k: keyof typeof COPY["en"]) => (language === "ar" ? COPY.ar[k] : de(COPY.en[k]));
   const [searchParams] = useSearchParams();
   const emailFromUrl = searchParams.get("email") || "";
 

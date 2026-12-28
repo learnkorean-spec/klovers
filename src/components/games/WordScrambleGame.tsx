@@ -1,3 +1,5 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,7 +8,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import { useGameData, GameVocabItem } from "@/hooks/useGameData";
 import { SCRAMBLE_FALLBACK_VOCAB } from "@/constants/fallbackVocab";
-import { gx } from "@/i18n/gameTexts";
 
 interface Question { scrambled: string; answer: string; english: string; }
 
@@ -33,6 +34,8 @@ function buildQuestions(vocab: GameVocabItem[]): Question[] {
 }
 
 const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const { t } = useLanguage();
   const { vocab, loading: gameDataLoading } = useGameData();
   const totalRounds = 10;
@@ -83,7 +86,7 @@ const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number,
   if (gameDataLoading || questions.length === 0) {
     return (
       <section className="py-12 px-4">
-        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{gx("Loading vocab…")}</div>
+        <div className="max-w-lg mx-auto text-center text-muted-foreground animate-pulse">{tr("Loading vocab…", "جارٍ تحميل المفردات…")}</div>
       </section>
     );
   }
@@ -107,14 +110,14 @@ const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{gx("📚 From your lessons")}</Badge>}
+            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
         <Card className="p-6 text-center space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.scramblePrompt")}</p>
           <p className="text-5xl font-bold text-foreground tracking-widest">{q.scrambled}</p>
-          <p className="text-muted-foreground">{t("games.scrambleHint").replace("{hint}", gx(q.english))}</p>
+          <p className="text-muted-foreground">{t("games.scrambleHint").replace("{hint}", tg(q.english))}</p>
           <div className="flex gap-2 justify-center">
             <input
               type="text"
@@ -128,7 +131,7 @@ const WordScrambleGame = ({ onGameComplete }: { onGameComplete?: (score: number,
             {!feedback && <Button onClick={handleSubmit}>{t("games.scrambleCheck")}</Button>}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", tg(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

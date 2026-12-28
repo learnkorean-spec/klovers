@@ -1,3 +1,4 @@
+import { useLanguage } from "@/contexts/LanguageContext";
 import { deT } from "@/i18n/deRuntime";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -15,6 +16,7 @@ interface Answer {
 
 /** /trial-answer/:token: "will you come?" for the Hungarian, English and Arabic trials. */
 export default function TrialAnswerPage() {
+  useLanguage(); // render again once the reader's language table has loaded
   const { token } = useParams();
   const { isAr, tr, at } = useCourseLang();
   const [row, setRow] = useState<Answer | null>(null);

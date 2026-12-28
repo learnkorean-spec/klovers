@@ -1,10 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 const COLORS = [
   { korean: "빨간색", english: "Red", hex: "#EF4444" },
@@ -31,6 +31,7 @@ function generateQ(colors: typeof COLORS) {
 }
 
 const ColorMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const { t } = useLanguage();
   const totalRounds = 10;
   const [round, setRound] = useState(0);
@@ -89,11 +90,11 @@ const ColorMatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
                   feedback && opt === qData.question.english ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{gx(opt)}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.colorsWrong").replace("{answer}", gx(qData.question.english))}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.colorsWrong").replace("{answer}", tg(qData.question.english))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

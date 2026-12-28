@@ -8,6 +8,7 @@ import KloverIcon from "@/components/KloverIcon";
 import { BrandIcon } from "@/components/student-dashboard/premium/primitives";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTr } from "@/i18n/useTr";
 import { leagueName, badgeText } from "@/lib/dashboardLocale";
 
 // --- XP Badge (small inline) ---
@@ -69,7 +70,9 @@ export function LeagueProgressBar({ totalXp }: { totalXp: number }) {
 // --- League Card ---
 export function LeagueCard({ leagueKey, totalXp }: { leagueKey: string; totalXp: number }) {
   const currentLeague = getLeague(totalXp);
-  
+  const { language } = useLanguage();
+  const tr = useTr();
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
       {LEAGUES.map((l, i) => {
@@ -86,17 +89,17 @@ export function LeagueCard({ leagueKey, totalXp }: { leagueKey: string; totalXp:
             )}
           >
             <span className="text-3xl block mb-2">{l.emoji}</span>
-            <p className="font-bold text-sm text-foreground">{l.name}</p>
+            <p className="font-bold text-sm text-foreground">{leagueName(l, language)}</p>
             <p className="text-xs text-muted-foreground">
               {l.maxXp === Infinity ? `${l.minXp}+ XP` : `${l.minXp} – ${l.maxXp} XP`}
             </p>
             {isCurrent && (
               <span className="mt-2 inline-block text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full border border-black/25">
-                Current
+                {tr("Current", "الحالي")}
               </span>
             )}
             {unlocked && !isCurrent && (
-              <span className="mt-2 inline-block text-xs text-primary">✓ Unlocked</span>
+              <span className="mt-2 inline-block text-xs text-primary">{tr("✓ Unlocked", "✓ مفتوح")}</span>
             )}
           </div>
         );
@@ -115,6 +118,7 @@ export function StreakDisplay({
   longestStreak: number;
   isAtRisk?: boolean;
 }) {
+  const tr = useTr();
   return (
     <div className="flex items-center gap-6">
       <div className="flex items-center gap-2">
@@ -125,7 +129,7 @@ export function StreakDisplay({
         <div>
           <p className={cn("text-lg font-bold text-foreground", isAtRisk && "animate-shake")}>{currentStreak}</p>
           <p className="text-xs text-muted-foreground">
-            {isAtRisk ? "⚠️ At risk today!" : "Day Streak"}
+            {isAtRisk ? tr("⚠️ At risk today!", "⚠️ قد تنقطع اليوم!") : tr("Day Streak", "أيام متتالية")}
           </p>
         </div>
       </div>
@@ -133,7 +137,7 @@ export function StreakDisplay({
         <KloverIcon name="game-crown" className="h-7 w-7" />
         <div>
           <p className="text-lg font-bold text-foreground">{longestStreak}</p>
-          <p className="text-xs text-muted-foreground">Best Streak</p>
+          <p className="text-xs text-muted-foreground">{tr("Best Streak", "أطول سلسلة")}</p>
         </div>
       </div>
     </div>
@@ -283,6 +287,7 @@ export function MissionStartBanner({ lessonNum, title, description, isBoss, isCh
   isBoss: boolean;
   isCheckpoint: boolean;
 }) {
+  const tr = useTr();
   return (
     <div className={cn(
       "rounded-xl border p-5 mb-6",
@@ -292,19 +297,19 @@ export function MissionStartBanner({ lessonNum, title, description, isBoss, isCh
         {isBoss && <span className="text-lg">🐉</span>}
         {isCheckpoint && !isBoss && <span className="text-lg">🏁</span>}
         <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
-          {isBoss ? "Boss Challenge" : isCheckpoint ? "Checkpoint Mission" : `Mission ${lessonNum}`}
+          {isBoss ? tr("Boss Challenge", "تحدي الزعيم") : isCheckpoint ? tr("Checkpoint Mission", "مهمة المراجعة") : `${tr("Mission", "المهمة")} ${lessonNum}`}
         </span>
       </div>
       <h3 className="text-lg font-bold text-foreground">{title}</h3>
       <p className="text-sm text-muted-foreground">{description}</p>
       {isBoss && (
         <p className="text-xs text-destructive mt-2 font-medium">
-          ⚠️ This boss challenge tests reading, grammar, and vocabulary!
+          {tr("⚠️ This boss challenge tests reading, grammar, and vocabulary!", "⚠️ تحدي الزعيم يختبر القراءة والقواعد والمفردات!")}
         </p>
       )}
       {isCheckpoint && !isBoss && (
         <p className="text-xs text-amber-700 mt-2 font-medium">
-          🏁 Complete this checkpoint to earn bonus XP!
+          {tr("🏁 Complete this checkpoint to earn bonus XP!", "🏁 أكمل مهمة المراجعة لتكسب نقاط XP إضافية!")}
         </p>
       )}
     </div>

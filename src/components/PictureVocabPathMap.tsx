@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { CheckCircle2, Gamepad2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useLessonTitle } from "@/i18n/useLessonTitle";
 
 interface Lesson {
   id: number;
@@ -33,6 +34,7 @@ interface Props {
 }
 
 function WorldHeader({ world, progress, isAr }: { world: PictureVocabWorld; progress: { completed: number; total: number; percent: number }; isAr: boolean }) {
+  const lessonText = useLessonTitle();
   const isComplete = progress.percent === 100;
 
   return (
@@ -48,10 +50,10 @@ function WorldHeader({ world, progress, isAr }: { world: PictureVocabWorld; prog
           <span className="text-4xl">{world.emoji}</span>
           <div className="flex-1">
             <h3 className="text-lg font-bold text-foreground">
-              {isAr ? world.nameAr : world.name}
+              {lessonText(world.name, world.nameAr)}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {isAr ? world.descriptionAr : world.description}
+              {lessonText(world.description, world.descriptionAr)}
             </p>
           </div>
           <div className="text-right">
@@ -80,6 +82,7 @@ function LessonNode({
   isAr: boolean;
   bookSlug: string;
 }) {
+  const lessonText = useLessonTitle();
   const isId = useLanguage().language === "id";
   const completed = lp?.chapter_completed;
   const hasProgress = lp && (lp.vocab_done || lp.grammar_done || lp.dialogue_done || lp.exercises_done || lp.reading_done);
@@ -122,7 +125,7 @@ function LessonNode({
             {isAr ? `الدرس ${lesson.sort_order}` : isId ? `Pelajaran ${lesson.sort_order}` : deT`Lesson ${lesson.sort_order}`}
           </p>
           <p className="text-xs font-semibold text-foreground leading-tight truncate">
-            {isAr && lesson.title_ar ? lesson.title_ar : lesson.title_en}
+            {lessonText(lesson.title_en, lesson.title_ar)}
           </p>
           {lp && <LessonProgressDots progress={lp} />}
         </div>

@@ -1,10 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight, Clock } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 const TIME_QS = [
   { korean: "한 시", answer: "1:00", options: ["1:00", "2:00", "11:00", "10:00"] },
@@ -26,6 +26,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const TimeTellerGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const { t } = useLanguage();
   const totalRounds = 10;
   const [questions] = useState(() => shuffleArray(TIME_QS).slice(0, totalRounds));
@@ -71,7 +72,7 @@ const TimeTellerGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <Card className="p-6 text-center space-y-4">
           <Clock className="h-10 w-10 mx-auto text-muted-foreground" />
           <p className="text-sm text-muted-foreground">{t("games.timePrompt")}</p>
-          <p className="text-3xl font-bold text-foreground">{q.korean}</p>
+          <p className="text-3xl font-bold text-foreground"><bdi>{q.korean}</bdi></p>
           <div className="grid grid-cols-2 gap-3">
             {shuffleArray(q.options).map(opt => (
               <button key={opt} onClick={() => handleAnswer(opt)} disabled={!!feedback}
@@ -79,11 +80,11 @@ const TimeTellerGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
                   feedback && opt === q.answer ? "border-green-500 bg-green-500/10 text-foreground" :
                   feedback && opt === selected ? "border-destructive bg-destructive/10 text-foreground" :
                   "border-border bg-card text-foreground hover:border-foreground/30"
-                }`}>{gx(opt)}</button>
+                }`}><bdi>{tg(opt)}</bdi></button>
             ))}
           </div>
           {feedback && <p className={feedback === "correct" ? "text-green-600 dark:text-green-400 font-medium" : "text-destructive font-medium"}>
-            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", gx(q.answer))}
+            {feedback === "correct" ? t("games.correctFeedback") : t("games.wrongPrefix").replace("{answer}", tg(q.answer))}
           </p>}
         </Card>
         {feedback && <Button onClick={nextRound} className="w-full gap-2">{t("games.next")} <ArrowRight className="h-4 w-4" /></Button>}

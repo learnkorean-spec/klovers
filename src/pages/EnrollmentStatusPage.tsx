@@ -165,10 +165,10 @@ export default function EnrollmentStatusPage() {
                       </div>
                       <div>
                         <p className={`font-semibold text-sm ${step.done ? "text-foreground" : step.active ? "text-foreground" : "text-muted-foreground"}`}>
-                          {isAr ? step.labelAr : isId ? step.labelId : step.label}
+                          {isAr ? step.labelAr : isId ? step.labelId : de(step.label)}
                           {step.active && <span className="ms-2 text-xs font-normal text-muted-foreground">{isAr ? "المرحلة الحالية" : isId ? "Tahap saat ini" : de("Current step")}</span>}
                         </p>
-                        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? step.detailAr : isId ? step.detailId : step.detail}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{isAr ? step.detailAr : isId ? step.detailId : de(step.detail)}</p>
                       </div>
                     </li>
                   ))}

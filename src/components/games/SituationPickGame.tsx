@@ -1,9 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
+import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, MapPin } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 interface Situation {
   emoji: string;
@@ -86,7 +87,7 @@ const SITUATIONS: Situation[] = [
     goal: "Say the appropriate response in Korean.",
     options: ["왜 재채기해요?", "건강하세요!", "감기 걸렸어요?", "에취!"],
     correct: "건강하세요!",
-    explanation: "건강하세요! = 'Stay healthy!': a kind wish after a sneeze. Most Koreans say nothing at all.",
+    explanation: "건강하세요! = 'Be healthy!': a kind wish. Korean has no fixed 'Bless you!', and people often say nothing after a sneeze.",
   },
   {
     emoji: "🍺",
@@ -118,6 +119,8 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
+  const tr = useTr();
   const totalRounds = 8;
   const [situations] = useState(() => shuffleArray(SITUATIONS).slice(0, totalRounds));
   const [round, setRound] = useState(0);
@@ -159,10 +162,10 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{gx("Cultural Expert!")}</h2>
-        <p className="text-muted-foreground">{score}/{totalRounds} {gx("correct (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? gx("🌟 You'd fit right in Korea!") : pct >= 60 ? gx("👍 Getting culturally fluent!") : gx("📚 Study the culture more!")}</div>
-        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {gx("Play Again")}</Button>
+        <h2 className="text-2xl font-bold">{tr("Cultural Expert!", "خبير في الثقافة الكورية!")}</h2>
+        <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
+        <div className="text-3xl">{pct >= 80 ? tr("🌟 You'd fit right in Korea!", "🌟 كأنك تعيش في كوريا!") : pct >= 60 ? tr("👍 Getting culturally fluent!", "👍 تقترب من إتقان الثقافة!") : tr("📚 Study the culture more!", "📚 تعرّف على الثقافة أكثر!")}</div>
+        <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
   }
@@ -170,8 +173,8 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
   return (
     <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{gx("Situation")} {round + 1} {gx("of")} {totalRounds}</span>
-        <span className="font-medium text-foreground">{score} {gx("correct")}</span>
+        <span>{tr("Situation", "الموقف")} {round + 1} {tr("of", "من")} {totalRounds}</span>
+        <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
         <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${(round / totalRounds) * 100}%` }} />
@@ -180,18 +183,18 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
           <span className="text-3xl">{s.emoji}</span>
-          <Badge variant="secondary" className="gap-1"><MapPin className="h-3 w-3" />{gx(s.setting)}</Badge>
+          <Badge variant="secondary" className="gap-1"><MapPin className="h-3 w-3" />{tg(s.setting)}</Badge>
         </div>
-        <p className="text-sm font-medium text-foreground leading-relaxed">{gx(s.context)}</p>
+        <p className="text-sm font-medium text-foreground leading-relaxed">{tg(s.context)}</p>
         <div className="bg-primary/5 rounded-xl px-3 py-2">
-          <p className="text-xs text-primary font-medium">{gx("Your goal:")} {gx(s.goal)}</p>
+          <p className="text-xs text-primary font-medium">{tr("Your goal:", "هدفك:")} {tg(s.goal)}</p>
         </div>
       </Card>
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === s.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === s.correct ? gx("✅ Perfect!") : `❌ ${gx("Best answer:")} ${s.correct}`}</p>
-          <p className="text-xs text-muted-foreground">{gx(s.explanation)}</p>
+          <p className="font-semibold mb-1">{selected === s.correct ? tr("✅ Perfect!", "✅ ممتاز!") : `❌ ${tr("Best answer:", "أفضل إجابة:")} ${s.correct}`}</p>
+          <p className="text-xs text-muted-foreground">{tg(s.explanation)}</p>
         </Card>
       )}
 
@@ -204,8 +207,8 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
           }
           return (
             <button key={opt} onClick={() => handleSelect(opt)} disabled={!!selected}
-              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
-              {gx(opt)}
+              className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background w-full text-start px-4 py-3 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${selected ? extra || "border-border opacity-50" : "border-border hover:border-primary hover:bg-primary/5"}`}>
+              <bdi>{tg(opt)}</bdi>
             </button>
           );
         })}
@@ -213,7 +216,7 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
 
       {selected && (
         <Button onClick={next} className="w-full gap-2">
-          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {gx("See Results")}</> : <><ArrowRight className="h-4 w-4" /> {gx("Next Situation")}</>}
+          {round + 1 >= totalRounds ? <><Trophy className="h-4 w-4" /> {tr("See Results", "عرض النتيجة")}</> : <><ArrowRight className="h-4 w-4" /> {tr("Next Situation", "الموقف التالي")}</>}
         </Button>
       )}
     </div>

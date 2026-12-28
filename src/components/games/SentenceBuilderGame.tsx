@@ -1,10 +1,10 @@
+import { useGameText } from "@/i18n/useGameText";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RotateCcw, Trophy, Sparkles, ArrowRight } from "lucide-react";
-import { gx } from "@/i18n/gameTexts";
 
 interface Sentence {
   words: string[];
@@ -35,6 +35,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 const SentenceBuilderGame = ({ onGameComplete }: { onGameComplete?: (score: number, total: number) => void }) => {
+  const tg = useGameText();
   const { t } = useLanguage();
   const [round, setRound] = useState(0);
   const [score, setScore] = useState(0);
@@ -118,7 +119,7 @@ const SentenceBuilderGame = ({ onGameComplete }: { onGameComplete?: (score: numb
 
         <Card className="p-6 space-y-4">
           <p className="text-sm text-muted-foreground">{t("games.sentencePrompt")}</p>
-          <p className="text-lg font-semibold text-foreground">"{gx(currentSentence.english)}"</p>
+          <p className="text-lg font-semibold text-foreground">"{tg(currentSentence.english)}"</p>
 
           <div className="min-h-[48px] border-2 border-dashed border-border rounded-lg p-3 flex flex-wrap gap-2">
             {placed.length === 0 && <span className="text-muted-foreground text-sm">{t("games.sentencePlaceholder")}</span>}

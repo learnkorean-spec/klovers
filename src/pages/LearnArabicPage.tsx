@@ -135,7 +135,7 @@ const MaktubHeader = ({ isAr, tr }: { isAr: boolean; tr: TrFn; }) => {
             maktub
           </span>
         </a>
-        <nav className="hidden items-center gap-6 md:flex" aria-label={tr("Primary", "رئيسي")}>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={tr("Primary", "رئيسي")}>
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="text-sm font-medium text-foreground/75 hover:text-foreground">
               {link.label}
