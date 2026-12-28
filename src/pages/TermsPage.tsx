@@ -38,7 +38,7 @@ const EN: LegalContent = {
     {
       heading: "Payments",
       paragraphs: [
-        "For classes we accept InstaPay and Vodafone Cash in Egypt, and bank transfer everywhere else.",
+        "For classes we accept InstaPay in Egypt, and bank transfer everywhere else.",
         "Payments are checked by hand before your enrolment is activated. Every payment is one-time, with no automatic charges.",
       ],
     },
@@ -111,7 +111,7 @@ const AR: LegalContent = {
     {
       heading: "الدفع",
       paragraphs: [
-        "نقبل لدفع الحصص إنستا باي وفودافون كاش داخل مصر، والتحويل البنكي خارجها.",
+        "نقبل لدفع الحصص إنستا باي داخل مصر، والتحويل البنكي خارجها.",
         "تُراجَع المدفوعات يدويًا قبل تفعيل الاشتراك. وكل دفعة تتم مرة واحدة، دون أي سحب تلقائي.",
       ],
     },

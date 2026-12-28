@@ -243,7 +243,6 @@ const EnrollPage = () => {
                   <SelectTrigger aria-label={t("enrollForm.paymentMethod")}><SelectValue placeholder={t("enrollForm.paymentMethod")} /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="instapay">{t("enrollForm.instapay")}</SelectItem>
-                    <SelectItem value="vodafone_cash">{t("enrollForm.vodafoneCash")}</SelectItem>
                   </SelectContent>
                 </Select>
 

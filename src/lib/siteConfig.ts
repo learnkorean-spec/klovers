@@ -11,7 +11,7 @@ export const ENROLL_URL = `${SITE_URL}/enroll-now`;
 export const RETURNING_STUDENT_CODE = "KLOVERSOLDSTUDENT1";
 
 // Card payment for classes is off for now (Re, 28 Dec 2026). Egypt pays by
-// InstaPay or Vodafone Cash; everyone else books, pays later by bank transfer,
+// InstaPay; everyone else books, pays later by bank transfer,
 // and writes to Re for the account details. The same switch for the server is
 // in supabase/functions/_shared/bankPay.ts.
 export const CLASS_CARD_PAYMENT: boolean = false;

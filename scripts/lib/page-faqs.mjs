@@ -40,7 +40,7 @@ export const PAGE_FAQS = {
     ["How much do Korean classes cost?", "The price depends on your country. Group classes are from $25 to $60 a month for 4 live classes, and this page shows the price in your own currency.", "كم تكلفة حصص الكورية؟", "السعر حسب البلد. الحصص الجماعية من 25 إلى 60 دولارًا في الشهر مقابل 4 حصص مباشرة، وفي مصر بالجنيه. وتعرض هذه الصفحة السعر بعملة بلدك."],
     ["Does the plan renew automatically?", "No. Every payment is one-time, and nothing is charged automatically.", "هل يتجدد الاشتراك تلقائيًا؟", "لا. كل دفعة تُسدَّد مرة واحدة، ولا يُخصم شيء تلقائيًا."],
     ["What if I don't like the first class?", "If your first paid class isn't right for you, Klovers refunds you or books you another class.", "ماذا لو لم تناسبني الحصة الأولى؟", "إذا لم تناسبك أول حصة مدفوعة، تعيد لك كلوفرز المبلغ أو تحجز لك حصة أخرى."],
-    ["How can I pay?", "In Egypt by InstaPay or Vodafone Cash. Outside Egypt you book first and pay later by bank transfer: message us on WhatsApp for the account details.", "كيف أدفع؟", "في مصر عبر InstaPay أو فودافون كاش. وخارج مصر يكون الحجز أولًا والدفع لاحقًا بتحويل بنكي، وبيانات الحساب عبر واتساب."],
+    ["How can I pay?", "In Egypt by InstaPay. Outside Egypt you book first and pay later by bank transfer: message us on WhatsApp for the account details.", "كيف أدفع؟", "في مصر عبر InstaPay. وخارج مصر يكون الحجز أولًا والدفع لاحقًا بتحويل بنكي، وبيانات الحساب عبر واتساب."],
   ],
   "/free-trial": [
     ["Is the trial class really free?", "Yes. You need no credit card and no account, and there is no obligation after the class.", "هل الحصة التجريبية مجانية فعلًا؟", "نعم، دون بطاقة ودون حساب، ولا يوجد أي التزام بعدها."],

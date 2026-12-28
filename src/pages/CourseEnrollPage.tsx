@@ -331,7 +331,7 @@ const CourseEnrollPage = () => {
                       <>
                         {price.currency === "EGP" && (
                           <Button type="button" size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }} onClick={payNow}>
-                            {tr("Pay now with InstaPay or Vodafone Cash", "ادفع الآن بإنستا باي أو فودافون كاش")}
+                            {tr("Pay now with InstaPay", "ادفع الآن بإنستا باي")}
                           </Button>
                         )}
                         <PayLaterCard booking={booking} bank={price.currency !== "EGP"} />
@@ -351,8 +351,8 @@ const CourseEnrollPage = () => {
                 <p className="mt-2 text-sm text-foreground/70">
                   {classType === "group"
                     ? tr(
-                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (InstaPay or Vodafone Cash in Egypt, bank transfer elsewhere).",
-                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (إنستا باي أو فودافون كاش داخل مصر، وتحويل بنكي خارجها).")
+                      "Saving a seat is free. When the group has 3 students you get the payment details on Telegram (InstaPay in Egypt, bank transfer elsewhere).",
+                      "حجز المقعد مجاني. عندما تكتمل المجموعة بثلاثة طلاب تصلك تفاصيل الدفع على تيليجرام (إنستا باي داخل مصر، وتحويل بنكي خارجها).")
                     : price?.currency !== "EGP" ? tr(
                       "Book now and pay later by bank transfer: message us on WhatsApp for the account details. Your booking details go to your private Telegram group. Each extra weekly day is charged as another package.",
                       "احجز الآن وادفع لاحقًا بتحويل بنكي: تواصل معنا على واتساب للحصول على بيانات الحساب. تصلك تفاصيل الحجز في مجموعة تيليجرام الخاصة بك. كل يوم إضافي في الأسبوع يُحسب كباقة إضافية.")

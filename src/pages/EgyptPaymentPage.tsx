@@ -249,20 +249,17 @@ const PaymentForm = ({
   submitting: boolean;
 }) => {
   const { t, language } = useLanguage();
-  // Outside Egypt: bank transfer only. Its details, and the Vodafone Cash
-  // number, are given on WhatsApp and never printed here (Re, 28 Dec 2026).
+  // Outside Egypt: bank transfer only. Its details are
+  // given on WhatsApp and never printed here (Re, 28 Dec 2026).
   const bank = (enrollment.currency || "EGP") !== "EGP";
   const say = (en: string, ar: string) => (language === "ar" ? ar : de(en));
-  const [paymentMethod, setPaymentMethod] = useState(
-    bank ? "bank_transfer" : enrollment.payment_method === "vodafone_cash" ? "vodafone_cash" : "instapay",
-  );
+  const [paymentMethod, setPaymentMethod] = useState(bank ? "bank_transfer" : "instapay");
   const [paymentDate, setPaymentDate] = useState("");
   const [txRef, setTxRef] = useState("");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
 
   const METHODS = [
     { value: "instapay", label: t("payment.instapay"), icon: "badge-blossom" },
-    { value: "vodafone_cash", label: t("payment.vodafoneCash"), icon: "badge-blossom" },
   ];
   const shownMethods = bank ? [{ value: "bank_transfer", label: t("payment.bankTransfer"), icon: "badge-blossom" }] : METHODS;
 
@@ -287,7 +284,7 @@ const PaymentForm = ({
         {/* Payment Method */}
         <div className="space-y-2">
           <Label id="payment-method-label">{t("payment.paymentMethodRequired")}</Label>
-          <div className={`grid gap-2 ${bank ? "grid-cols-1" : "grid-cols-2"}`} role="radiogroup" aria-labelledby="payment-method-label">
+          <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-labelledby="payment-method-label">
             {shownMethods.map((m) => (
               <button
                 key={m.value}
@@ -331,13 +328,6 @@ const PaymentForm = ({
               cta="bank_transfer_details"
             />
           </div>
-        )}
-        {paymentMethod === "vodafone_cash" && (
-          <AskOnWhatsApp
-            label={say("Ask for the Vodafone Cash number on WhatsApp", "طلب رقم فودافون كاش على واتساب")}
-            message={say("Hi, I booked a class on Klovers and I would like to pay by Vodafone Cash. Please send me the number.", "مرحبًا، حجزت حصصًا على Klovers وأريد الدفع بفودافون كاش. أرجو إرسال الرقم.")}
-            cta="vodafone_cash_number"
-          />
         )}
 
         {/* Payment Date */}

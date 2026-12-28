@@ -117,9 +117,9 @@ interface WeeklyClass {
 }
 
 // The value is what gets stored (Re reads it in MONEY IN); only the label is translated.
-// Egypt: InstaPay or Vodafone Cash. Any other currency: bank transfer (Re, 28 Dec 2026).
+// Egypt: InstaPay. Any other currency: bank transfer (Re, 28 Dec 2026).
 const paymentMethods = (currency: string | null | undefined) =>
-  (currency || "EGP") === "EGP" ? ["InstaPay", "Vodafone Cash"] : ["Bank transfer"];
+  (currency || "EGP") === "EGP" ? ["InstaPay"] : ["Bank transfer"];
 const PAYMENT_METHOD_AR: Record<string, string> = {
   "Vodafone Cash": "فودافون كاش",
   Fawry: "فوري",
@@ -629,8 +629,7 @@ const StudentSelfService = ({ userId, paymentOnly = false, accent }: Props) => {
               {(bundle?.currency || "EGP") === "EGP" ? (
                 <>
                   {tr("InstaPay on", "إنستا باي على الرقم", "InstaPay ke")}{" "}
-                  <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.{" "}
-                  {tr("Or Vodafone Cash: ask for the number on WhatsApp.", "أو فودافون كاش: يُطلب الرقم على واتساب.", "Atau Vodafone Cash: minta nomornya lewat WhatsApp.")}
+                  <span className="inline-block whitespace-nowrap font-semibold" dir="ltr">{INSTAPAY_NUMBER}</span>.
                 </>
               ) : tr("Bank transfer. Message us on WhatsApp for the account details.", "تحويل بنكي. بيانات الحساب تُطلب على واتساب.", "Transfer bank. Hubungi kami lewat WhatsApp untuk data rekening.")}{" "}
               <a href={WHATSAPP_BASE} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline">{tr("WhatsApp", "واتساب", "WhatsApp")}</a>

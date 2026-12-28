@@ -173,8 +173,8 @@ const EnrollNowPage = () => {
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [pickedEgyptMethod, setEgyptPaymentMethod] = useState<string>("");
-  // Cards are off for now: "card" kept from before counts as nothing chosen.
-  const egyptPaymentMethod = pickedEgyptMethod === "card" && !CLASS_CARD_PAYMENT ? "" : pickedEgyptMethod;
+  // Cards are off for now, so InstaPay is the only method and is already chosen.
+  const egyptPaymentMethod = CLASS_CARD_PAYMENT ? pickedEgyptMethod : "instapay";
   const nav = useNavigate();
 
   // Rehydrate from URL params first, then localStorage draft as fallback
@@ -586,7 +586,12 @@ const EnrollNowPage = () => {
     }
     return getPriceFor(selectedCountry, timezone, classType, duration);
   }, [selectedCountry, timezone, classType, duration, egyptCard, tier]);
-  const originalPrice = priced?.amount ?? null;
+  // Each extra weekly day of a private booking is another package (Re, 28 Dec
+  // 2026). Egypt gets it on the pay page; a bank booking gets it here, and
+  // cardPayLater.ts checks the day count again on the server.
+  const weeklyDays = bankOnly && classType === "private" ? Math.max(1, privatePicks.length) : 1;
+  const totalClasses = duration ? durationClasses[duration] * weeklyDays : 0;
+  const originalPrice = priced ? priced.amount * weeklyDays : null;
   const currency = priced?.currency ?? resolveCurrency(selectedCountry, timezone);
 
   /** Price in the page language: "1,200 EGP" / "$25.00" in English, "١٬٢٠٠ جنيه" / "٢٥ دولار" in Arabic. */
@@ -1299,6 +1304,16 @@ const EnrollNowPage = () => {
                       : de("Pick one day, and add more days a week if you like (optional), from the same package. Times are in your time zone.")}
                   </p>
                 )}
+                {weeklyDays > 1 && priced && (
+                  <p className="text-sm font-semibold text-foreground">
+                    {((total: string) => isAr
+                      ? `كل يوم إضافي في الأسبوع يُحسب كباقة إضافية: ${total} مقابل ${totalClasses} حصة.`
+                      : isId
+                      ? `Setiap hari tambahan per minggu dihitung sebagai satu paket lagi: ${total} untuk ${totalClasses} kelas.`
+                      : deT`Each extra weekly day is charged as another package: ${total} for ${totalClasses} classes.`)(
+                      local(priced.amount * weeklyDays, currency) ?? money(priced.amount * weeklyDays, currency))}
+                  </p>
+                )}
                 {classType === "private" && isEgypt && !egyptCard && privatePicks.length > 1 && priced && duration && (
                   <p className="rounded-lg border border-charcoal/20 bg-accent dark:bg-muted p-3 text-sm font-semibold" role="status">
                     {isAr
@@ -1549,7 +1564,7 @@ const EnrollNowPage = () => {
                 <div className="bg-muted rounded-lg p-4 space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">
-                      {classType === "group" ? t("enrollNow.group") : t("enrollNow.private")} · {monthsLabel(duration)} ({classesLabel(durationClasses[duration])})
+                      {classType === "group" ? t("enrollNow.group") : t("enrollNow.private")} · {monthsLabel(duration)} ({classesLabel(totalClasses)})
                     </span>
                     <span className={`font-bold text-foreground ${isFirstTime && payByCard ? "line-through text-muted-foreground" : ""}`}>
                       {money(originalPrice, currency)}
@@ -1581,8 +1596,8 @@ const EnrollNowPage = () => {
                   </div>
 
                   <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>{isAr ? `${classesAr(durationClasses[duration])} مشمولة` : isId ? `${durationClasses[duration]} kelas termasuk` : `${durationClasses[duration]} ${t("enrollNow.classesIncluded")}`}</span>
-                    <span>{isAr ? `${formatMoneyAr(finalPrice / durationClasses[duration], currency)} للحصة` : isId ? `${formatMoney(finalPrice / durationClasses[duration], currency)} per kelas` : `${formatMoney(finalPrice / durationClasses[duration], currency)}${t("enrollNow.perClass")}`}</span>
+                    <span>{isAr ? `${classesAr(totalClasses)} مشمولة` : isId ? `${totalClasses} kelas termasuk` : `${totalClasses} ${t("enrollNow.classesIncluded")}`}</span>
+                    <span>{isAr ? `${formatMoneyAr(finalPrice / totalClasses, currency)} للحصة` : isId ? `${formatMoney(finalPrice / totalClasses, currency)} per kelas` : `${formatMoney(finalPrice / totalClasses, currency)}${t("enrollNow.perClass")}`}</span>
                   </div>
                 </div>
               )}
@@ -1648,10 +1663,9 @@ const EnrollNowPage = () => {
               {isEgypt && (
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-foreground">{isAr ? "طريقة الدفع" : isId ? "Metode pembayaran" : de("Payment method")}</p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid gap-2 [&>*:nth-child(1):last-child]:col-span-2 grid-cols-2">
                     {[
                       { value: "instapay",      label: isAr ? "إنستا باي" : de("InstaPay") },
-                      { value: "vodafone_cash", label: isAr ? "فودافون كاش" : "Vodafone Cash" },
                       ...(CLASS_CARD_PAYMENT ? [{ value: "card", label: isAr ? "بطاقة (Visa / Mastercard)" : isId ? "Kartu (Visa / Mastercard)" : de("Card (Visa / Mastercard)") }] : []),
                     ].map((m) => (
                       <button
@@ -1708,6 +1722,7 @@ const EnrollNowPage = () => {
                     plan_type: classType,
                     duration,
                     amount: finalPrice,
+                    weekly_days: weeklyDays,
                     currency,
                     level: normalizeLevel(selectedLevel),
                     package_id: selectedPackageId && !isPreferenceSlot(selectedPackageId) ? selectedPackageId : null,

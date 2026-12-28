@@ -17,7 +17,12 @@ const text = (v: unknown, max = 80) => (typeof v === "string" && v.trim() ? v.tr
 export async function cardBooking(supabase: Db, userId: string, body: Record<string, unknown>): Promise<string | null> {
   const plan = body.plan_type === "private" ? "private" : body.plan_type === "group" ? "group" : null;
   const duration = Number(body.duration);
-  const amount = Number(body.amount);
+  // Each extra weekly day of a private booking is another package (Re, 28 Dec
+  // 2026). The days are counted here; an open older page sends one day's price.
+  const days = plan === "private"
+    ? Math.max(1, (text(body.preferred_time, 200)?.match(/[A-Za-z]+\s+\d{1,2}:\d{2}/g) ?? []).length) : 1;
+  const pricedDays = Math.max(1, Math.floor(Number(body.weekly_days)) || 1);
+  const amount = Math.round(Number(body.amount) / pricedDays * days * 100) / 100;
   const currency = text(body.currency, 3);
   const path = text(body.return_url, 600);
   if (!plan || !CLASSES[duration] || !(amount > 0 && amount < 1_000_000) || !/^[A-Z]{3}$/.test(currency ?? "")) return null;
@@ -27,9 +32,9 @@ export async function cardBooking(supabase: Db, userId: string, body: Record<str
   const fields = {
     plan_type: plan,
     duration,
-    classes_included: CLASSES[duration],
-    sessions_total: CLASSES[duration],
-    sessions_remaining: CLASSES[duration],
+    classes_included: CLASSES[duration] * days,
+    sessions_total: CLASSES[duration] * days,
+    sessions_remaining: CLASSES[duration] * days,
     amount,
     currency,
     level: text(body.level, 20),

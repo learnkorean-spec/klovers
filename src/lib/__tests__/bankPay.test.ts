@@ -8,7 +8,7 @@ import { cardBooking } from "../../../supabase/functions/_shared/cardPayLater";
 import { bundleNoticeText } from "../../../supabase/functions/_shared/privateBundleNotice";
 
 // Re, 28 Dec 2026: outside Egypt classes are booked first and paid later by bank
-// transfer, after writing to her. Egypt keeps InstaPay and Vodafone Cash.
+// transfer, after writing to her. Egypt pays by InstaPay only.
 const e = {
   id: "abc", user_id: "u", plan_type: "private", duration: 1, classes_included: 4, amount: 40, currency: "USD",
   preferred_time: "Saturday 14:00", preferred_day: "Saturday", timezone: "Asia/Shanghai", admin_notes: null,
@@ -41,11 +41,11 @@ describe("classes paid by bank transfer outside Egypt", () => {
       expect(t).not.toContain("01126762062");
     }
   });
-  it("keeps InstaPay and Vodafone Cash in Egypt", () => {
+  it("keeps InstaPay only in Egypt", () => {
     for (const t of [payLines({ ...e, currency: "EGP" }).join("\n"), paymentText(seat("Egypt"), slot)]) {
       noCard(t);
       expect(t).toContain("01126762062");
-      expect(t).toContain("فودافون كاش");
+      expect(t).not.toMatch(/vodafone|فودافون/i);
       expect(t).not.toContain("تحويل بنكي");
     }
   });
@@ -55,6 +55,14 @@ describe("classes paid by bank transfer outside Egypt", () => {
     for (const k of ["select", "eq", "in", "is", "order"]) chain[k] = () => chain;
     chain.limit = async () => ({ data: [] });
     chain.insert = (r: Record<string, unknown>) => { row = r; return { select: () => ({ single: async () => ({ data: { id: "new" }, error: null }) }) }; };
+    const book = (b: Record<string, unknown>) => cardBooking({ from: () => chain }, "u", { plan_type: "private", currency: "USD", return_url: "/enroll-now?step=4", ...b });
+    // Two weekly days: two packages, whether the page sent the total or one day.
+    await book({ duration: 1, amount: 160, weekly_days: 2, preferred_time: "Sunday 14:00, Tuesday 15:00" });
+    expect(row).toMatchObject({ amount: 160, classes_included: 8, sessions_remaining: 8 });
+    await book({ duration: 1, amount: 80, preferred_time: "Sunday 14:00, Tuesday 15:00" });
+    expect(row).toMatchObject({ amount: 160, classes_included: 8 });
+    await book({ duration: 3, amount: 220, weekly_days: 1, preferred_time: "14:00" });
+    expect(row).toMatchObject({ amount: 220, classes_included: 12 });
     const id = await cardBooking({ from: () => chain }, "u", {
       plan_type: "group", duration: 1, amount: 40, currency: "USD", return_url: "/enroll-now?step=4",
     });

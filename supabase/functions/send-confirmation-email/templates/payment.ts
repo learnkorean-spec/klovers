@@ -80,7 +80,7 @@ function amountBox(amountStr: string, isAr: boolean): string {
     </div>`;
 }
 
-// Egypt: InstaPay or Vodafone Cash. Elsewhere: bank transfer, details on WhatsApp.
+// Egypt: InstaPay. Elsewhere: bank transfer, details on WhatsApp.
 function methodsBox(isAr: boolean, currency?: string | null): string {
   if (currency && currency !== "EGP") {
     return `
@@ -94,14 +94,12 @@ function methodsBox(isAr: boolean, currency?: string | null): string {
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">طريقة الدفع</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">إنستا باي — <strong style="direction: ltr; unicode-bidi: embed;">${INSTAPAY_PHONE}</strong></p>
-      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">فودافون كاش: راسلنا على واتساب للحصول على الرقم.</p>
     </div>`;
   }
   return `
     <div style="background-color: ${BRAND_GRAY}; border-radius: 8px; padding: 16px 18px; margin: 16px 0;">
       <p style="margin: 0 0 10px; font-weight: bold; color: ${BRAND_DARK}; font-size: 15px;">Payment method</p>
       <p style="margin: 0 0 6px; color: ${BRAND_TEXT}; font-size: 14px;">InstaPay — <strong>${INSTAPAY_PHONE}</strong></p>
-      <p style="margin: 0; color: ${BRAND_TEXT}; font-size: 14px;">Vodafone Cash: message us on WhatsApp for the number.</p>
     </div>`;
 }
 

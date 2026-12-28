@@ -3,7 +3,7 @@
 // Re, 19 Dec 2026: student picks a class, the bot catches them on Telegram at
 // that moment, asks for payment when 3 are in, links go out when she goes live.
 
-import { BANK_AR, BANK_EN, CLASS_CARD_PAYMENT, VODAFONE_AR } from "./bankPay.ts";
+import { BANK_AR, BANK_EN, CLASS_CARD_PAYMENT } from "./bankPay.ts";
 
 // Same number as INSTAPAY_NUMBER in src/lib/siteConfig.ts.
 export const HU_INSTAPAY_NUMBER = "01126762062";
@@ -156,7 +156,7 @@ export function paymentText(seat: HuSeat, slot: HuSlot): string {
   }
   const price = label ? `المبلغ: ${label}${/month/.test(label) ? "" : " (4 حصص في الشهر)"}\n` : "";
   const how = egypt
-    ? `ادفع عن طريق إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\n${VODAFONE_AR}\nوابعت صورة التحويل هنا في الشات.`
+    ? `ادفع عن طريق إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nوابعت صورة التحويل هنا في الشات.`
     : usd && CLASS_CARD_PAYMENT
     ? `ادفع بالكارت من الرابط ده (آمن عن طريق Stripe):\n${huPayUrl(seat)}\nالمقعد بيتأكد لوحده أول ما الدفع يتم.`
     : `${BANK_AR}\nوبعد التحويل ابعت صورة الإيصال هنا في الشات.`;
@@ -186,7 +186,7 @@ export function renewalText(seat: HuSeat, slot: HuSlot, paidClasses: number, too
   return `مرحبًا ${seat.name} 👋\nاكتملت الحصص المدفوعة في مجموعة ${name}.\n\n` +
     `عدد الحصص المدفوعة: ${paidClasses}\nالحصص التي تم حضورها: ${took}\nالمتبقي: ${left}\n\nللاحتفاظ بالمقعد، يمكن تجديد الباقة نفسها${price}.\n` +
     (card ? `الدفع بالبطاقة من هذا الرابط:\n${huPayUrl(seat)}`
-      : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\n${VODAFONE_AR}\nثم إرسال صورة التحويل هنا.`
+      : isEgypt(seat) ? `الدفع عبر إنستا باي على الرقم:\n${HU_INSTAPAY_NUMBER}\nثم إرسال صورة التحويل هنا.`
       : `${BANK_AR}\nوبعد التحويل يُرسل الإيصال هنا.`) +
     `\n\nلتغيير الباقة أو التوقف، يكفي كتابة ذلك في هذه المحادثة.`;
 }
