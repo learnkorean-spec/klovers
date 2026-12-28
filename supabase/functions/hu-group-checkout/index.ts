@@ -33,6 +33,12 @@ Deno.serve(async (req) => {
   const course = courseOf(slot);
   const usd = huUsdPrice(seat, course);
   if (!usd) return page("We could not work out your price. Please message us on Telegram.", 409);
+  // Without this secret stripe-webhook refuses every event: the money would be
+  // taken and nothing recorded. No payment page until it is set (28 Dec 2026).
+  if (!Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+    console.error("STRIPE_WEBHOOK_SECRET is not configured: card checkout is closed");
+    return page("Card payment is not available right now. Please message us on Telegram and we will send you another way to pay. Your seat stays saved.", 503);
+  }
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", { apiVersion: "2025-08-27.basil" });
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -46,8 +52,8 @@ Deno.serve(async (req) => {
     }],
     metadata: { product_type: "hu_group", hu_seat_id: seat.id },
     payment_intent_data: { metadata: { product_type: "hu_group", hu_seat_id: seat.id } },
-    success_url: `${SITE}/learn-hungarian?paid=1`,
-    cancel_url: `${SITE}/learn-hungarian`,
+    success_url: `${SITE}/learn-${course}?paid=1`,
+    cancel_url: `${SITE}/learn-${course}`,
   });
   return Response.redirect(session.url!, 303);
 });

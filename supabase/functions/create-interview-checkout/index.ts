@@ -40,6 +40,13 @@ Deno.serve(async (req) => {
     if (sessErr || !session) throw new Error("Session not found");
     if (session.payment_status === "paid") throw new Error("Already paid");
 
+    // Without this secret stripe-webhook refuses every event: the money would be
+    // taken and nothing recorded. No payment page until it is set (28 Dec 2026).
+    if (!Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+      console.error("STRIPE_WEBHOOK_SECRET is not configured: card checkout is closed");
+      throw new Error("Card payment is not available right now");
+    }
+
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",
     });

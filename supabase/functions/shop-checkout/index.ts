@@ -122,6 +122,13 @@ serve(async (req) => {
     // Anything that costs money needs an account so the book has somewhere to land.
     if (!user?.email) return reply({ error: "sign_in" }, 401);
 
+    // Without this secret stripe-webhook refuses every event: the money would be
+    // taken and nothing recorded. No payment page until it is set (28 Dec 2026).
+    if (!Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+      console.error("STRIPE_WEBHOOK_SECRET is not configured: card checkout is closed");
+      return reply({ error: "card_closed" }, 503);
+    }
+
     // ── A book she already has is not sold twice ──
     if (bookIds.length > 0) {
       const { data: owned } = await supabaseAdmin
