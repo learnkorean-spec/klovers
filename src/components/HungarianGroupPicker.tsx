@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ARABIC_LEVELS, ARABIC_TRACKS, ENGLISH_LEVELS, type ArabicTrack } from "@/lib/courseLevels";
 import { normalizeCountry, tierCountries, type TierKey } from "@/lib/stripePrices";
+import { localPriceText } from "@/lib/localPrice";
 import { packagePrice } from "@/lib/coursePackages";
 import SuggestTime from "@/components/SuggestTime";
 
@@ -92,8 +93,10 @@ function levelLabel(course: GroupCourse, s: Slot, tr: Tr): string | null {
   return t && l ? `${tr(t.name.en, t.name.ar)} · ${tr(l.name.en, l.name.ar)} (${l.cefr})` : null;
 }
 
-const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel, level, track, initialCountry }: {
+const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLabel, packageLocal, level, track, initialCountry }: {
   tr: Tr; accentColor: string; course?: GroupCourse; packageLabel?: string;
+  /** The package price in the student's currency, shown next to the label. The label itself stays in USD. */
+  packageLocal?: string | null;
   /** Show only this level (and Arabic track); chosen on the enrol page. */
   level?: string; track?: string;
   /** Country already chosen on the enrol page, so the student does not pick it twice. */
@@ -147,6 +150,12 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
     if (!country) return null;
     const p = packagePrice(course, "group", 1, country);
     return p ? (p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} EGP` : `$${p.amount}`) : null;
+  };
+
+  const localText = (): string | null => {
+    if (packageLabel) return packageLocal ?? null;
+    const p = country ? packagePrice(course, "group", 1, country) : null;
+    return p ? localPriceText(p, country, isAr) : null;
   };
 
   const when = (s: Slot) => {
@@ -315,6 +324,7 @@ const HungarianGroupPicker = ({ tr, accentColor, course = "hungarian", packageLa
                     {packageLabel
                       ? tr(deT`Your package: ${priceLabel()}.`, `باقتك: ${priceLabel()}.`)
                       : tr(deT`Price: ${priceLabel()} for 4 classes a month.`, `السعر: ${priceLabel()} لـ ٤ حصص في الشهر.`)}
+                    {localText() && ` ${tr(deT`About ${localText()} in your currency.`, `حوالي ${localText()} بعملتك.`)}`}
                   </p>
                 )}
                 {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

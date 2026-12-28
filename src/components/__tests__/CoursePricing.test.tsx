@@ -17,10 +17,11 @@ describe("CoursePricing", () => {
     expect(within(screen.getByTestId("tier-local")).getByText("3,250 EGP")).toBeInTheDocument();
   });
 
-  it("shows USD on the first card for a nearby country that is not Egypt", () => {
+  it("shows the local currency, with the USD charged, for a country that is not Egypt", () => {
     render(<CoursePricing tr={tr} ink="#111111" />);
     fireEvent.click(screen.getByRole("button", { name: "Jordan" }));
-    expect(within(screen.getByTestId("tier-local")).getByText("$32")).toBeInTheDocument();
+    expect(within(screen.getByTestId("tier-local")).getByText("22.7 JOD")).toBeInTheDocument();
+    expect(within(screen.getByTestId("tier-local")).getByText("Charged as $32")).toBeInTheDocument();
   });
 
   it("shows English and Arabic at their own 1, 3 and 6 month prices", () => {

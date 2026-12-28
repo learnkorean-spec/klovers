@@ -5417,5 +5417,7 @@
  "Government & Public Sector": "政府与公共部门",
  "Energy & Utilities": "能源与公用事业",
  "Hindi": "印地语",
- "Malay": "马来语"
+ "Malay": "马来语",
+ "Charged as ${0}": "实际收费 ${0}",
+ "About {0} in your currency.": "约合 {0}（您的货币）。"
 }

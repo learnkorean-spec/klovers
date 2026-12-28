@@ -17,6 +17,7 @@ import CourseTeacherChooser from "@/components/CourseTeacherChooser";
 import { normalizeCountry, tierCountries, DURATION_CLASSES, type ClassType, type Duration, type TierKey } from "@/lib/stripePrices";
 import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/lib/courseLevels";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
+import { localPriceText } from "@/lib/localPrice";
 import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
 
 /**
@@ -138,6 +139,9 @@ const CourseEnrollPage = () => {
   const monthsText = (d: number) => (d === 1 ? tr("1 month", "شهر واحد") : tr(deT`${d} months`, `${d} أشهر`));
   const money = (p: PackagePrice) =>
     p.currency === "EGP" ? `${p.amount.toLocaleString("en-US")} ${tr("EGP", "جنيه")}` : `$${p.amount}`;
+  // Their own currency first; the USD amount really charged stays next to it.
+  const local = (p: PackagePrice) => localPriceText(p, country, isAr);
+  const chargedText = (p: PackagePrice) => tr(deT`Charged as $${p.amount}`, `الدفع: $${p.amount}`);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -265,7 +269,8 @@ const CourseEnrollPage = () => {
                         style={months === d ? { borderColor: meta.color, backgroundColor: `${meta.color}1a` } : undefined}>
                         <div className="font-semibold">{monthsText(d)}</div>
                         <div className="text-xs text-foreground/60">{classesText(DURATION_CLASSES[d])}</div>
-                        <div className="mt-1 font-bold">{p ? money(p) : ""}</div>
+                        <div className="mt-1 font-bold">{p ? local(p) ?? money(p) : ""}</div>
+                        {p && local(p) && <div className="text-xs text-foreground/60">{chargedText(p)}</div>}
                       </button>
                     );
                   })}
@@ -286,7 +291,7 @@ const CourseEnrollPage = () => {
               <div>
                 <p className="text-sm text-foreground/60">{tr("Your package", "باقتك")}</p>
                 <p className="font-semibold">
-                  {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {price && money(price)} · {monthsText(months)} ({classesText(DURATION_CLASSES[months])})
+                  {classType === "group" ? tr("Group", "جماعي") : tr("Private", "خاص")} · {price && (local(price) ? `${local(price)} (${money(price)})` : money(price))} · {monthsText(months)} ({classesText(DURATION_CLASSES[months])})
                 </p>
               </div>
               <Button type="button" variant="ghost" size="sm" onClick={() => { forgetDraft(); setStep(1); }}>
@@ -295,7 +300,7 @@ const CourseEnrollPage = () => {
             </div>
 
             {classType === "group" ? (
-              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label} initialCountry={country}
+              <HungarianGroupPicker tr={tr} accentColor={meta.color} course={course} packageLabel={label} packageLocal={price ? local(price) : null} initialCountry={country}
                 level={course === "hungarian" ? undefined : level}
                 track={course === "arabic" ? track : undefined} />
             ) : (
@@ -306,7 +311,7 @@ const CourseEnrollPage = () => {
                 {picked.picks.length > 0 && price && (
                   <div className="mt-4">
                     <p className="text-sm font-semibold">
-                      {tr("Total", "الإجمالي")}: {money({ ...price, amount: price.amount * picked.picks.length })} · {classesText(DURATION_CLASSES[months] * picked.picks.length)}
+                      {tr("Total", "الإجمالي")}: {((t: PackagePrice) => (local(t) ? `${local(t)} (${money(t)})` : money(t)))({ ...price, amount: price.amount * picked.picks.length })} · {classesText(DURATION_CLASSES[months] * picked.picks.length)}
                     </p>
                     {signedIn === false && (
                       <Button asChild size="lg" className="mt-3 w-full text-white" style={{ backgroundColor: meta.color }}>

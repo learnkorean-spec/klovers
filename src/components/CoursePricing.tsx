@@ -2,6 +2,7 @@ import { de, deT } from "@/i18n/deRuntime";
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { localPriceText } from "@/lib/localPrice";
 import { durationsFor, packagePrice, type PackageCourse, type PackagePrice } from "@/lib/coursePackages";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +17,8 @@ import { toArabicDigits } from "@/lib/trustFigures";
  * as the Korean pricing page (PricingSection). It began as Hungarian only
  * (17 Dec 2026); since 24 Dec 2026 every course uses it, so each visitor picks
  * a country and sees the same amounts the enrol page charges
- * (coursePackages.ts). Egypt reads EGP where the course has an EGP price.
+ * (coursePackages.ts). Egypt reads EGP; every other visitor reads their own
+ * currency on their own card, with the USD amount charged under it (28 Dec 2026).
  */
 const TIERS: TierKey[] = ["local", "regional", "global"];
 
@@ -70,12 +72,20 @@ const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingS
       // toLocaleString first: Arabic digits with the Arabic thousands mark.
       ? (isAr ? `${toArabicDigits(p.amount.toLocaleString("en-US")).replace(/,/g, "٬")} جنيه` : deT`${p.amount.toLocaleString("en-US")} EGP`)
       : (isAr ? `${toArabicDigits(p.amount)} دولار` : `$${p.amount}`);
-  // EGP belongs to Egypt's own card only; every other card stays in USD, so a
+  // Local currency belongs to the visitor's own card only; the others stay in USD, so a
   // card is priced for the visitor's country or for the first one listed on it.
   const priceText = (tier: TierKey, months: Duration) => {
     const c = tierFor(country) === tier ? country : tierCountries[tier].find((x) => x !== "Egypt") ?? "";
     const p = packagePrice(course, classType, months, c);
     return p ? money(p) : "";
+  };
+  const localText = (tier: TierKey, months: Duration) => {
+    const p = activeTier === tier ? packagePrice(course, classType, months, country) : null;
+    return p ? localPriceText(p, country, isAr, true) : null;
+  };
+  const chargedText = (tier: TierKey, months: Duration) => {
+    const p = packagePrice(course, classType, months, country);
+    return p ? tr(deT`Charged as $${p.amount}`, `الدفع: ${priceText(tier, months)}`) : "";
   };
   const monthsText = (m: Duration) =>
     m === 1 ? tr("1 Month", "شهر واحد") : tr(deT`${m} Months`, `${toArabicDigits(m)} أشهر`);
@@ -172,7 +182,10 @@ const CoursePricing = ({ tr, course = "hungarian", id, background, ink, headingS
                           <p className="font-semibold text-foreground text-sm">{monthsText(m)}</p>
                           <p className="text-xs text-muted-foreground">{classesText(DURATION_CLASSES[m])}</p>
                         </div>
-                        <p className="font-bold text-lg text-foreground">{priceText(tier, m)}</p>
+                        <div className="text-end">
+                          <p className="font-bold text-lg text-foreground">{localText(tier, m) ?? priceText(tier, m)}</p>
+                          {localText(tier, m) && <p className="text-xs text-muted-foreground">{chargedText(tier, m)}</p>}
+                        </div>
                       </div>
                     ))}
                   </div>

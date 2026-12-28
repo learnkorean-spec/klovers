@@ -5417,5 +5417,7 @@
  "Government & Public Sector": "Behörden und öffentlicher Dienst",
  "Energy & Utilities": "Energie und Versorgung",
  "Hindi": "Hindi",
- "Malay": "Malaiisch"
+ "Malay": "Malaiisch",
+ "Charged as ${0}": "Abgerechnet als ${0}",
+ "About {0} in your currency.": "Etwa {0} in deiner Währung."
 }
