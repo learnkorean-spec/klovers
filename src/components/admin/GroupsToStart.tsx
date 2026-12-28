@@ -487,6 +487,7 @@ export default function GroupsToStart() {
   const [addFilter, setAddFilter] = useState("");
   const [addingBusy, setAddingBusy] = useState(false);
 
+  const [showEmpty, setShowEmpty] = useState(false);
   // Inline "members / remove" state — at most one card open at once.
   const [membersOpenId, setMembersOpenId] = useState<string | null>(null);
   const [removingUserId, setRemovingUserId] = useState<string | null>(null);
@@ -1106,6 +1107,9 @@ export default function GroupsToStart() {
   }
 
   const today = cairoTodayISO();
+  // Nobody in it and no start date: nothing to decide yet, so it is folded away.
+  const isEmptyWaiting = (g: (typeof groups)[number]) => !g.startDate && g.members.length === 0;
+  const emptyWaiting = groups.filter(isEmptyWaiting).length;
   const runningCount = groups.filter(g => lifecycleOf(g) === "running").length;
   const pausedCount = groups.filter(g => lifecycleOf(g) === "paused").length;
   const waitingCount = groups.filter(g => !g.startDate).length;
@@ -1173,8 +1177,14 @@ export default function GroupsToStart() {
         )}
       </p>
 
+      {emptyWaiting > 0 && (
+        <Button type="button" size="sm" variant="outline" aria-expanded={showEmpty} onClick={() => setShowEmpty(!showEmpty)}>
+          {showEmpty ? "Hide the empty groups" : `Show ${emptyWaiting} empty group${emptyWaiting === 1 ? "" : "s"} waiting for students`}
+        </Button>
+      )}
+
       <div className="grid gap-2 sm:grid-cols-2">
-        {ordered.map(g => {
+        {ordered.filter(g => showEmpty || !isEmptyWaiting(g)).map(g => {
           const clock = clockFor(g);
           const phase = lifecycleOf(g);
           const needed = Math.max(0, g.minToRun - g.members.length);
