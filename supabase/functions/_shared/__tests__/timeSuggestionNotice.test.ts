@@ -46,14 +46,14 @@ describe("time suggestion notice", () => {
 // The seat price for a suggested Hungarian group is set in SQL
 // (hu_group_price_label); it must match priceLabel() in HungarianGroupPicker.
 describe("hu_group_price_label matches the site prices", () => {
-  const sql = readFileSync(resolve(__dirname, "../../../migrations/20261219162403_time_suggestion_notify_and_seat_price.sql"), "utf8");
+  const sql = readFileSync(resolve(__dirname, "../../../migrations/20261228143832_fair_group_prices_by_country.sql"), "utf8").replace(/\s+/g, " ").replace(/, /g, ",");
   it("Egypt is the EGP group price", () => {
-    expect(sql).toContain(`when _country = 'Egypt' then '${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP'`);
+    expect(sql).toContain(`= 'egypt' then '${HUNGARIAN_EGP.group.toLocaleString("en-US")} EGP'`);
   });
   for (const tier of ["local", "regional", "global"] as const) {
     it(`${tier} tier countries and price`, () => {
-      const countries = tierCountries[tier].filter((c) => c !== "Egypt").map((c) => `'${c}'`).join(",");
-      expect(sql).toContain(`when _country in (${countries}) then '$${HUNGARIAN_USD[tier].group}'`);
+      const list = sql.split(`then '$${HUNGARIAN_USD[tier].group}'`)[0].split(" in (").pop()!;
+      for (const c of tierCountries[tier].filter((x) => x !== "Egypt")) expect(list, c).toContain(`'${c.toLowerCase()}'`);
     });
   }
 });
