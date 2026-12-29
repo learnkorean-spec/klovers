@@ -415,11 +415,11 @@ const LeadsPanel: React.FC = () => {
               </SelectContent>
             </Select>
           )}
-          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleDeduplicateLeads}>
+          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleDeduplicateLeads} aria-label={isMobile ? "Deduplicate" : undefined}>
             <Eraser className="h-4 w-4" />
             {!isMobile && <span className="ml-1">Deduplicate</span>}
           </Button>
-          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleLinkLeadsByEmail}>
+          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={handleLinkLeadsByEmail} aria-label={isMobile ? "Link All" : undefined}>
             <Sparkles className="h-4 w-4" />
             {!isMobile && <span className="ml-1">Link All</span>}
           </Button>
@@ -427,7 +427,7 @@ const LeadsPanel: React.FC = () => {
             <Mail className="h-4 w-4" />
             {!isMobile && <span className="ml-1">{sendingNameEmails ? "Sending…" : "Request Names"}</span>}
           </Button>
-          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={exportCSV}>
+          <Button variant="outline" size={isMobile ? "icon" : "sm"} onClick={exportCSV} aria-label={isMobile ? "Export CSV" : undefined}>
             <Download className="h-4 w-4" />
             {!isMobile && <span className="ml-1">Export CSV</span>}
           </Button>

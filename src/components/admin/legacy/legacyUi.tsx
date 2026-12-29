@@ -84,7 +84,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
 
 export function EmptyState({ title, body }: { title: string; body?: string }) {
   return (
-    <div className="rounded-lg border border-dashed p-6 text-center text-sm">
+    <div role="status" className="rounded-lg border border-dashed p-6 text-center text-sm">
       <p className="font-semibold">{title}</p>
       {body && <p className="mt-1 text-muted-foreground">{body}</p>}
     </div>

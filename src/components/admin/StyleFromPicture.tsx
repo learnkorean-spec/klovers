@@ -122,8 +122,8 @@ export default function StyleFromPicture({ headerAction }: { headerAction?: Reac
           picture and try as many prompts as you want.
         </p>
         <div className="grid gap-4 md:grid-cols-[220px_1fr]">
-          <div className="space-y-2">
-            <Label>1. Style picture</Label>
+          <div className="space-y-2" role="group" aria-labelledby="sfp-style-picture-heading">
+            <span id="sfp-style-picture-heading" className="text-sm font-medium leading-none">1. Style picture</span>
             {reference ? (
               <div className="relative">
                 <img src={reference} alt="Your style reference" className="w-full rounded-md border bg-white object-contain max-h-64" />

@@ -87,7 +87,7 @@ export default function FacebookPostsPanel() {
         </Button>
       </CardHeader>
       <CardContent className="space-y-3">
-        {isLoading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {isLoading && <p role="status" className="text-sm text-muted-foreground">Loading…</p>}
 
         {missingSetup && (
           <p className="text-sm text-muted-foreground">
@@ -96,7 +96,7 @@ export default function FacebookPostsPanel() {
         )}
 
         {!isLoading && !missingSetup && rows.length === 0 && (
-          <p className="text-sm text-muted-foreground">
+          <p role="status" className="text-sm text-muted-foreground">
             No posts saved yet. Press Refresh to read the Page's latest posts.
           </p>
         )}

@@ -1146,7 +1146,7 @@ const GroupAttendanceManager = ({
             </CardHeader>
             <CardContent>
               {enrichedLoading ? (
-                <p className="text-muted-foreground text-center py-4">Loading groups...</p>
+                <p className="text-muted-foreground text-center py-4" role="status">Loading groups...</p>
               ) : enrichedGroups.length === 0 ? (
                 <p className="text-muted-foreground text-center py-4" role="status">No groups yet.</p>
               ) : (

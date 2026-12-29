@@ -928,7 +928,7 @@ const TrialClassesManager = () => {
   const ongoingCount = bookings.filter(isOngoing).length;
   const pendingCount = bookings.filter((b) => b.status === "pending" && isOngoing(b)).length;
 
-  if (loading) return <p className="text-muted-foreground text-center py-8">Loading trial bookings...</p>;
+  if (loading) return <p role="status" className="text-muted-foreground text-center py-8">Loading trial bookings...</p>;
 
   const formatSessionLabel = (date: string | null, time: string | null, dow: number, slotTz?: string | null) => {
     if (!date || !time || time === "TBA" || date === "2099-12-31") return "TBA — Unscheduled";
@@ -1066,9 +1066,9 @@ const TrialClassesManager = () => {
               </div>
             )}
             {allSlotsQ.isLoading ? (
-              <p className="text-xs text-muted-foreground py-4">Loading schedule...</p>
+              <p role="status" className="text-xs text-muted-foreground py-4">Loading schedule...</p>
             ) : activeScheduleSlots.length === 0 ? (
-              <p className="text-xs text-muted-foreground py-4">No active trial slots configured.</p>
+              <p role="status" className="text-xs text-muted-foreground py-4">No active trial slots configured.</p>
             ) : (
               <div className="rounded-md border overflow-auto">
                 <Table>

@@ -783,7 +783,7 @@ const GroupMatcher = () => {
   };
 
   if (loading) {
-    return <p className="text-muted-foreground text-center py-8">Loading unmatched enrollments...</p>;
+    return <p role="status" className="text-muted-foreground text-center py-8">Loading unmatched enrollments...</p>;
   }
 
   return (

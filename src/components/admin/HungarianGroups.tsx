@@ -116,7 +116,7 @@ export default function HungarianGroups() {
     void load();
   };
 
-  if (slots.length === 0) return <p className="text-sm text-muted-foreground">No group classes set up yet.</p>;
+  if (slots.length === 0) return <p role="status" className="text-sm text-muted-foreground">No group classes set up yet.</p>;
 
   // One hint per student class: the empty regular class that has waited longest.
   const shownHints = hints.filter((h, i) => hints.findIndex((x) => x.suggested_slot === h.suggested_slot) === i);

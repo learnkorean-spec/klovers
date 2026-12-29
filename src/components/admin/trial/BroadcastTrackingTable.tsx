@@ -71,7 +71,7 @@ export default function BroadcastTrackingTable() {
     };
   }, [sends, campaign]);
 
-  if (isLoading) return <div className="p-6 text-sm text-muted-foreground">Loading broadcast data…</div>;
+  if (isLoading) return <div role="status" className="p-6 text-sm text-muted-foreground">Loading broadcast data…</div>;
   if (error) return <div className="p-4 text-sm text-destructive">{(error as Error).message}</div>;
 
   return (
@@ -187,7 +187,7 @@ export default function BroadcastTrackingTable() {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-3 py-6 text-center text-sm text-muted-foreground">
+                <td colSpan={7} role="status" className="px-3 py-6 text-center text-sm text-muted-foreground">
                   No records match the current filters.
                 </td>
               </tr>

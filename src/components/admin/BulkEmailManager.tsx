@@ -603,18 +603,19 @@ const BulkEmailManager = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label>Campaign Name</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Welcome Campaign" aria-label="Campaign name" />
+              <Label htmlFor="bulk-email-campaign-name">Campaign Name</Label>
+              <Input id="bulk-email-campaign-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Welcome Campaign" aria-label="Campaign name" />
             </div>
             <div className="space-y-2">
-              <Label>Subject</Label>
-              <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Welcome to Klovers" aria-label="Email subject" />
+              <Label htmlFor="bulk-email-subject">Subject</Label>
+              <Input id="bulk-email-subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Welcome to Klovers" aria-label="Email subject" />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>HTML Body</Label>
+            <Label htmlFor="bulk-email-html-body">HTML Body</Label>
             <Textarea
+              id="bulk-email-html-body"
               value={htmlBody}
               onChange={(e) => setHtmlBody(e.target.value)}
               rows={10}

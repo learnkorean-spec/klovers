@@ -174,13 +174,13 @@ function PostRow({ item }: { item: PostAuditResult }) {
                 {item.ai_alt1 && (
                   <div>
                     <span className="font-medium">Image 1: </span>
-                    <span dir={item.lang === "ar" ? "rtl" : "ltr"}>{item.ai_alt1}</span>
+                    <span dir={item.lang === "ar" ? "rtl" : "ltr"} lang={item.lang === "ar" ? "ar" : "en"}>{item.ai_alt1}</span>
                   </div>
                 )}
                 {item.ai_alt2 && (
                   <div>
                     <span className="font-medium">Image 2: </span>
-                    <span dir={item.lang === "ar" ? "rtl" : "ltr"}>{item.ai_alt2}</span>
+                    <span dir={item.lang === "ar" ? "rtl" : "ltr"} lang={item.lang === "ar" ? "ar" : "en"}>{item.ai_alt2}</span>
                   </div>
                 )}
               </div>

@@ -199,10 +199,10 @@ export default function PaymentsBoard() {
     staleTime: 30_000,
   });
 
-  if (isLoading) return <p dir="rtl" className="p-4 text-sm text-muted-foreground">جاري التحميل…</p>;
+  if (isLoading) return <p dir="rtl" lang="ar" role="status" className="p-4 text-sm text-muted-foreground">جاري التحميل…</p>;
   if (error || !data) {
     return (
-      <div dir="rtl" role="alert" className="space-y-2 p-4 text-sm">
+      <div dir="rtl" lang="ar" role="alert" className="space-y-2 p-4 text-sm">
         <p className="text-red-600">تعذر تحميل البيانات، فمش هنعرض أرقام ناقصة.</p>
         <Button size="sm" variant="outline" onClick={() => refetch()}>حاول تاني</Button>
       </div>

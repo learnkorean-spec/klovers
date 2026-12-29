@@ -136,6 +136,7 @@ export default function RealPlacePhotos({ headerAction }: { headerAction?: React
             <button
               key={p}
               type="button"
+              aria-pressed={picked.includes(p)}
               onClick={() => toggle(p)}
               className={`rounded-full border px-3 py-1 text-xs ${picked.includes(p) ? "bg-primary text-primary-foreground border-primary" : "bg-background hover:bg-muted"}`}
             >

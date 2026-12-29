@@ -1067,9 +1067,9 @@ const GroupsManager = () => {
         </Button>
       </div>
 
-      {loading && <p className="text-muted-foreground text-center py-8">Loading groups...</p>}
+      {loading && <p role="status" className="text-muted-foreground text-center py-8">Loading groups...</p>}
       {!loading && groups.length === 0 && (
-        <p className="text-muted-foreground text-center py-8">No active groups. Click "Sync + Clean" to auto-create from packages.</p>
+        <p role="status" className="text-muted-foreground text-center py-8">No active groups. Click "Sync + Clean" to auto-create from packages.</p>
       )}
 
       {/* Group cards */}
@@ -1425,8 +1425,8 @@ const WaitlistManager = () => {
     fetchWaitlist();
   };
 
-  if (loading) return <p className="text-muted-foreground text-center py-8">Loading waitlist...</p>;
-  if (rows.length === 0) return <p className="text-muted-foreground text-center py-8">No waitlisted students.</p>;
+  if (loading) return <p role="status" className="text-muted-foreground text-center py-8">Loading waitlist...</p>;
+  if (rows.length === 0) return <p role="status" className="text-muted-foreground text-center py-8">No waitlisted students.</p>;
 
   return (
     <div className="space-y-4">
@@ -1916,7 +1916,7 @@ const TrialBookingsManager = () => {
     }
   });
 
-  if (loading) return <p className="text-muted-foreground text-center py-8">Loading trial bookings...</p>;
+  if (loading) return <p role="status" className="text-muted-foreground text-center py-8">Loading trial bookings...</p>;
 
   const formatSessionLabel = (date: string, time: string) => {
     const d = new Date(`${date}T00:00:00`);

@@ -188,7 +188,7 @@ const NewTraffic = () => {
         </div>
       </CardHeader>
       <CardContent className="pt-0 pb-3 space-y-3">
-        {isLoading && <p className="text-xs text-muted-foreground">Loading…</p>}
+        {isLoading && <p role="status" className="text-xs text-muted-foreground">Loading…</p>}
 
         {data && data.bookings.length > 0 && (
           <div>

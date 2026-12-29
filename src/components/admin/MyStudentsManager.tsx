@@ -2227,7 +2227,7 @@ const MyStudentsManager = () => {
                 {invite.name} is saved. Send her this message. It flips to "Telegram ✓" on her card once she presses Start.
               </p>
               <textarea
-                readOnly value={invite.text} dir="rtl" rows={11}
+                readOnly value={invite.text} dir="rtl" lang="ar" rows={11}
                 className="w-full rounded-md border bg-background p-3 text-sm"
                 onFocus={e => e.currentTarget.select()}
               />

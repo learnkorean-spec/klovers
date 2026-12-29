@@ -2715,6 +2715,10 @@ export default function RehamTrainingPanel() {
                               )}
                             >
                               <button
+                                type="button"
+                                role="checkbox"
+                                aria-checked={learnedVocab.has(w.korean)}
+                                aria-label={`Mark "${w.english}" as learned`}
                                 className={cn(
                                   "w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                                   learnedVocab.has(w.korean)
@@ -2965,6 +2969,8 @@ export default function RehamTrainingPanel() {
                     return (
                       <button
                         key={w.korean}
+                        type="button"
+                        aria-current={fcCardIdx === i ? "true" : undefined}
                         className={cn(
                           "text-left p-2 rounded-lg border text-xs transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                           fcCardIdx === i && "ring-2 ring-blue-400",

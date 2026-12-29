@@ -351,7 +351,7 @@ export default function KoreanOrchestrator() {
                         {sectionStatusIcon(status)}
                       </div>
                       <p className="font-bold text-sm text-foreground">{section.name}</p>
-                      <p className="text-xs text-primary font-medium mb-1">{section.nameKo}</p>
+                      <p className="text-xs text-primary font-medium mb-1" lang="ko">{section.nameKo}</p>
                       <p className="text-xs text-muted-foreground leading-relaxed">{section.desc}</p>
                     </CardContent>
                   </Card>
