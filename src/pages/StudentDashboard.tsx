@@ -19,6 +19,7 @@ import StudentPrimaryAction from "@/components/StudentPrimaryAction";
 import type { PrimarySession } from "@/components/StudentPrimaryAction";
 import StudentAttendanceRequest from "@/components/StudentAttendanceRequest";
 import StudentSelfService from "@/components/StudentSelfService";
+import TelegramConnectButton from "@/components/TelegramConnectButton";
 import RegistrationChecklist from "@/components/RegistrationChecklist";
 import { useGamification } from "@/hooks/useGamification";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -716,6 +717,7 @@ const StudentDashboard = () => {
         pendingEnrollments={pendingEnrollments}
         checklistItems={checklistItems}
       />
+      <TelegramConnectButton language={language} />
       {changeClassButton}
       <MyTrialClassCard />
     </section>

@@ -572,7 +572,11 @@ function buildGroupConfirmed(p: EmailPayload, rows: [string, string][]) {
           ${brandButton(isAr ? "افتح تيليجرام واضغط Start" : "Open Telegram and press Start", p.telegram_url)}`)
         : ""}
       ${brandTable(rows)}
+      ${p.has_book ? `<p>${isAr ? "📚 كتاب المستوى جاهز للتحميل من لوحة الطالب." : "📚 Your level book is ready to download from your dashboard."}</p>` : ""}
       <div style="margin: 24px 0; text-align: center;">${brandButton(isAr ? "لوحة الطالب" : "Your dashboard", "https://kloversegy.com/dashboard")}</div>
+      <p style="font-size: 13px;">${isAr
+        ? "📱 لتثبيت تطبيق Klovers من kloversegy.com: على أندرويد (Chrome) من القائمة ⋮ ثم «تثبيت التطبيق»، وعلى آيفون (Safari) من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»."
+        : "📱 Get the Klovers app from kloversegy.com: on Android (Chrome) open the ⋮ menu and choose Install app, on iPhone (Safari) tap Share and then Add to Home Screen."}</p>
       <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "احتفظ بهذا البريد كإيصال للدفع. لأي سؤال، راسلنا على واتساب." : "Keep this email as your payment receipt. Any questions? Message us on WhatsApp."}</p>
     `, isAr),
     icsAttachment,

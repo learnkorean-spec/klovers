@@ -39,6 +39,10 @@ export async function addGroupClassDetails(supabase: any, p: EmailPayload): Prom
         .insert({ user_id: seat.user_id }).select("link_code, chat_id").maybeSingle());
     }
 
+    const { data: books } = await supabase.from("book_assignments")
+      .select("book_id").eq("user_id", seat.user_id).limit(1);
+
+    p.has_book = (books?.length ?? 0) > 0;
     p.group_name = group.name;
     p.slot_day = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][pkg.day_of_week];
     p.slot_time = time;

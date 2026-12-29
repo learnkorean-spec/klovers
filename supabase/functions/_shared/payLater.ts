@@ -372,11 +372,22 @@ export async function finishPayLater(
   if (paid?.[0]) await runConfirmed(supabase, paid[0], env);
 }
 
-/** The bot link for a signed-in private student whose Telegram is not connected yet. */
+/** The bot link for a signed-in student (private, or seated in a group) whose Telegram is not connected yet. */
 export async function telegramConnectUrl(supabase: Db, userId: string): Promise<string | null> {
   const { data: student } = await supabase.from("teacher_students")
     .select("id").eq("user_id", userId).limit(1).maybeSingle();
-  if (!student) return null;
+  if (!student) {
+    const { data: seat } = await supabase.from("pkg_group_members")
+      .select("group_id").eq("user_id", userId).eq("member_status", "active").limit(1).maybeSingle();
+    if (!seat) return null;
+    const { data: mine } = await supabase.from("telegram_links")
+      .select("link_code, chat_id").eq("user_id", userId).limit(1).maybeSingle();
+    if (mine) return mine.chat_id ? null : `https://t.me/${BOT}?start=${mine.link_code}`;
+    const { data: made, error } = await supabase.from("telegram_links")
+      .insert({ user_id: userId }).select("link_code").single();
+    if (error) throw error;
+    return `https://t.me/${BOT}?start=${made.link_code}`;
+  }
   const cfg = await getTelegramConfig(supabase);
   const link = await ensureLink(supabase, cfg.admin_chat_id, student.id, userId);
   return link.chat_id ? null : `https://t.me/${BOT}?start=${link.link_code}`;

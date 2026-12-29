@@ -277,8 +277,16 @@ export async function runGroupConfirmed(
 
   // Her payment may be the one that completes the class.
   const needed = pkg ? (await openIfReady(supabase, pkg, env)).needed : null;
+  // Re hears once that the student is not on the bot yet, as for a private one.
+  if (!e.admin_notes?.includes("[confirm_admin")) {
+    const told = await sendText(cfg.bot_token, cfg.admin_chat_id,
+      `✅ ${name}: تم تأكيد الدفع${pkg ? ` (${classLine(pkg)})` : ""}` +
+      (link.chat_id ? "" : "\n⚠️ لسه ما ربطش تيليجرام. الرابط موجود في إيميل التأكيد وفي لوحة الطالب."));
+    if (told.ok) await mark(supabase, e, "[confirm_admin");
+  }
   if (!link.chat_id) return { status: "saved" };
 
+  const { data: books } = await supabase.from("book_assignments").select("book_id").eq("user_id", e.user_id).limit(1);
   const group = pkg ? await siteGroup(supabase, pkg) : null;
   // Invite her only if she has not had one with the payment details.
   let invite: string | null = null;
@@ -304,6 +312,7 @@ export async function runGroupConfirmed(
     ...(invite ? ["", `جروب المجموعة:\n${invite}`] : []),
     "",
     `📊 لوحتك:\n${SITE}/dashboard`,
+    ...(books?.length ? ["📚 كتابك جاهز للتحميل من نفس الصفحة."] : []),
     "",
     "📱 حمّل تطبيق Klovers على الموبايل من kloversegy.com:",
     "• أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق»",
