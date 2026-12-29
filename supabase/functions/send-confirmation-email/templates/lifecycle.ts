@@ -619,7 +619,7 @@ export function buildClassLinkEmail(p: EmailPayload) {
         summary: "Korean Class — KLovers",
         description: `Join your KLovers Korean class here: ${linkUrl}`,
         dtstart: p.first_class_date,
-        durationMinutes: 90,
+        durationMinutes: 60,
         url: linkUrl,
       });
       icsAttachment = {
@@ -630,15 +630,39 @@ export function buildClassLinkEmail(p: EmailPayload) {
     } catch { /* skip if date parse fails */ }
   }
 
+  // The date of her first class: "Tuesday at 15:00" alone, sent on a Tuesday
+  // morning, does not say whether it means today (Re, 29 Dec 2026).
+  let firstClass = "";
+  if (p.first_class_date) {
+    try {
+      firstClass = new Intl.DateTimeFormat(isAr ? "ar-EG-u-nu-latn" : "en-GB", {
+        weekday: "long", day: "numeric", month: "long", timeZone: p.slot_timezone || "Africa/Cairo",
+      }).format(new Date(p.first_class_date));
+    } catch { /* no date line */ }
+  }
+  const firstClassLine = firstClass
+    ? `<p style="margin: 8px 0 0; font-size: 14px;">${isAr ? "حصتك الأولى" : "Your first class"}: <strong>${firstClass}</strong></p>`
+    : "";
+  const telegramBlock = p.telegram_url && /^https:\/\/t\.me\//.test(p.telegram_url)
+    ? `<div style="margin: 20px 0; text-align: center;">
+        <p style="margin: 0 0 12px; font-size: 14px;">${isAr
+          ? "اربط تيليجرام لتصلك دعوة جروب المجموعة وتذكير كل حصة:"
+          : "Connect Telegram to get your class group invite and a reminder before each class:"}</p>
+        ${brandButton(isAr ? "افتح البوت واضغط Start" : "Open the bot and press Start", p.telegram_url)}
+      </div>`
+    : "";
+
   const scheduleBlock = p.slot_day
     ? `<div style="background-color: ${BRAND_GRAY}; padding: 12px 16px; border-radius: 6px; margin: 12px 0;">
         <p style="margin: 0; font-size: 14px;">📅 <strong>${p.slot_day}</strong>${p.slot_time ? ` at ${p.slot_time}` : ""} <span style="color: ${BRAND_MUTED}; font-size: 12px;">(${tz})</span></p>
+        ${firstClassLine}
       </div>`
     : "";
 
   const scheduleBlockAr = p.slot_day
     ? `<div style="background-color: ${BRAND_GRAY}; padding: 12px 16px; border-radius: 6px; margin: 12px 0;">
         <p style="margin: 0; font-size: 14px;">📅 <strong>${p.slot_day}</strong>${p.slot_time ? ` الساعة ${p.slot_time}` : ""} <span style="color: ${BRAND_MUTED}; font-size: 12px;">(${tz})</span></p>
+        ${firstClassLine}
       </div>`
     : "";
 
@@ -653,6 +677,7 @@ export function buildClassLinkEmail(p: EmailPayload) {
           <p style="margin: 0 0 12px; font-weight: bold; font-size: 15px;">رابط الانضمام لحصتك:</p>
           ${brandButton("انضم للحصة الآن", linkUrl)}
         </div>
+        ${telegramBlock}
         <p style="color: ${BRAND_MUTED}; font-size: 13px; margin-top: 16px;">احتفظ بهذا الرابط — ستستخدمه للانضمام لجميع حصصك.</p>
         ${icsAttachment ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">📅 تم إرفاق دعوة التقويم بهذا البريد — افتحها لإضافة الحصة لتقويمك.</p>` : ""}
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">في حالة أي استفسار، تواصل معنا على واتساب.</p>
@@ -670,6 +695,7 @@ export function buildClassLinkEmail(p: EmailPayload) {
         <p style="margin: 0 0 12px; font-weight: bold; font-size: 15px;">Your class meeting link:</p>
         ${brandButton("Join Your Class", linkUrl)}
       </div>
+      ${telegramBlock}
       <p style="color: ${BRAND_MUTED}; font-size: 13px; margin-top: 16px;">Save this link — you'll use it to join all your classes.</p>
       ${icsAttachment ? `<p style="color: ${BRAND_MUTED}; font-size: 13px;">📅 A calendar invite is attached — open it to add your class to your calendar.</p>` : ""}
       <p style="color: ${BRAND_MUTED}; font-size: 13px;">Any questions? Message us on WhatsApp.</p>
