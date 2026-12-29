@@ -24,6 +24,8 @@
 //   { action: "pool" }   how many free groups are ready
 //   { action: "assign_group", pkg_group_id, title }  the Telegram group of a
 //        class group: the linked one, else the next free one.
+//   { action: "members", pkg_group_id }  who of the class is in its Telegram
+//        group. Reads only, sends nothing.
 //   { action: "invite_member", pkg_group_id, user_id }  a single-use invite to
 //        the class's Telegram group for a student already seated in it, sent to
 //        her private chat, or handed back when she is not on the bot. A student
@@ -132,6 +134,28 @@ Deno.serve(async (req) => {
       return json({ chat_id: g.chat_id });
     }
     return json({ chat_id: null, status: "no_free_group" });
+  }
+
+  if (body.action === "members") {
+    const groupId = body.pkg_group_id ?? "";
+    if (!UUID.test(groupId)) return json({ error: "pkg_group_id is required" }, 400);
+    const { data: chats } = await supabase.from("telegram_chats").select("chat_id, title").eq("pkg_group_id", groupId).limit(1);
+    if (!chats?.[0]) return json({ error: "This class has no Telegram group" }, 409);
+    const { data: seats } = await supabase.from("pkg_group_members").select("user_id").eq("group_id", groupId).eq("member_status", "active");
+    const ids = (seats ?? []).map((m: { user_id: string }) => m.user_id);
+    const { data: links } = await supabase.from("telegram_links").select("user_id, chat_id, tg_user_id").in("user_id", ids).gt("chat_id", 0);
+    const count = await tg<number>(cfg.bot_token, "getChatMemberCount", { chat_id: Number(chats[0].chat_id) });
+    const students = [];
+    for (const id of ids) {
+      const link = (links ?? []).find((l: { user_id: string }) => l.user_id === id);
+      students.push({
+        user_id: id,
+        status: link
+          ? await getMemberStatus(cfg.bot_token, Number(chats[0].chat_id), Number(link.tg_user_id ?? link.chat_id)) ?? "unknown"
+          : "not_on_bot",
+      });
+    }
+    return json({ group_members: count.ok ? count.result : null, group: chats[0].title, students });
   }
 
   if (body.action === "invite_member") {
