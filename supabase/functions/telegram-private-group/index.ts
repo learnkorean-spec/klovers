@@ -26,11 +26,13 @@
 //        class group: the linked one, else the next free one.
 //   { action: "invite_member", pkg_group_id, user_id }  a single-use invite to
 //        the class's Telegram group for a student already seated in it, sent to
-//        her private chat, or handed back when she is not on the bot.
+//        her private chat, or handed back when she is not on the bot. A student
+//        who is already in the group gets nothing.
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
 import { askForPhone } from "../_shared/studentPhone.ts";
 import { sendBundleNotice } from "../_shared/privateBundleNotice.ts";
+import { getMemberStatus } from "../_shared/classReminder.ts";
 import { getTelegramConfig, refreshChat, sendText, tg } from "../_shared/telegram.ts";
 
 const corsHeaders = {
@@ -142,13 +144,20 @@ Deno.serve(async (req) => {
     const { data: chats } = await supabase.from("telegram_chats")
       .select("chat_id, title").eq("pkg_group_id", groupId).eq("can_invite", true).limit(1);
     if (!chats?.[0]) return json({ error: "This class has no Telegram group" }, 409);
+    const { data: links } = await supabase.from("telegram_links").select("chat_id, tg_user_id").eq("user_id", userId).gt("chat_id", 0).limit(1);
+    // A private chat's id is the person's own id. Already inside: no second invite.
+    const member = links?.[0]
+      ? await getMemberStatus(cfg.bot_token, Number(chats[0].chat_id), Number(links[0].tg_user_id ?? links[0].chat_id))
+      : null;
+    if (["member", "administrator", "creator", "restricted"].includes(member ?? "")) {
+      return json({ status: "already_member", group: chats[0].title });
+    }
     const { data: profile } = await supabase.from("profiles").select("name").eq("user_id", userId).maybeSingle();
     const name = profile?.name?.trim() || "طالب";
     const made = await tg<{ invite_link: string }>(cfg.bot_token, "createChatInviteLink", {
       chat_id: Number(chats[0].chat_id), name: `Student: ${name}`.slice(0, 32), member_limit: 1,
     });
     if (!made.ok) return json({ status: "cannot_invite", detail: made.description }, 409);
-    const { data: links } = await supabase.from("telegram_links").select("chat_id").eq("user_id", userId).gt("chat_id", 0).limit(1);
     const message = `أهلاً ${name.split(/\s+/)[0]} 🌸\n` +
       `هذا جروب حصتك على تيليجرام. ادخل من هنا:\n${made.result.invite_link}\n` +
       `الرابط يعمل مرة واحدة فقط، فلا ترسله لأحد.`;
