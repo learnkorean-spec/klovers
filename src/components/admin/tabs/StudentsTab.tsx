@@ -134,6 +134,7 @@ export const StudentsTab = memo(function StudentsTab({
                   <Button
                     key={opt.value}
                     variant={studentFilter === opt.value ? "default" : "outline"}
+                    aria-pressed={studentFilter === opt.value}
                     size="sm"
                     className="rounded-full text-xs"
                     onClick={() => setStudentFilter(opt.value)}

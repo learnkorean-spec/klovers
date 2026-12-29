@@ -2242,6 +2242,7 @@ export default function RehamTrainingPanel() {
                   <Button
                     size="sm"
                     variant={quizShuffle ? "default" : "outline"}
+                    aria-pressed={quizShuffle}
                     className="gap-1 text-xs h-8"
                     onClick={() => {
                       setQuizShuffle(!quizShuffle);
@@ -2379,6 +2380,7 @@ export default function RehamTrainingPanel() {
                           key={n}
                           size="sm"
                           variant={mockCount === n ? "default" : "outline"}
+                          aria-pressed={mockCount === n}
                           onClick={() => setMockCount(n)}
                           className="text-xs"
                         >
@@ -2769,6 +2771,7 @@ export default function RehamTrainingPanel() {
                 <Button
                   size="sm"
                   variant={fcShuffle ? "default" : "outline"}
+                  aria-pressed={fcShuffle}
                   className="gap-1 text-xs h-8"
                   onClick={() => { setFcShuffle(!fcShuffle); setFcCardIdx(0); setFcFlipped(false); }}
                 >
@@ -2790,6 +2793,7 @@ export default function RehamTrainingPanel() {
                       key={lv}
                       size="sm"
                       variant={fcLevel === lv ? "default" : "outline"}
+                      aria-pressed={fcLevel === lv}
                       className={cn("text-xs h-7 px-2.5", fcLevel === lv && lv !== 0 && lvColors[lv])}
                       onClick={() => { setFcLevel(lv as TopikLevel | 0); setFcCategoryIdx(0); setFcCardIdx(0); setFcFlipped(false); }}
                     >
@@ -2806,6 +2810,7 @@ export default function RehamTrainingPanel() {
                     key={`${cat.level}-${cat.category}`}
                     size="sm"
                     variant={fcCategoryIdx === i ? "default" : "outline"}
+                    aria-pressed={fcCategoryIdx === i}
                     className="text-xs h-7"
                     onClick={() => { setFcCategoryIdx(i); setFcCardIdx(0); setFcFlipped(false); }}
                   >

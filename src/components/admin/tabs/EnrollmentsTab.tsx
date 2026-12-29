@@ -205,6 +205,7 @@ export const EnrollmentsTab = memo(function EnrollmentsTab({
                 <Button
                   size="sm"
                   variant={showOverdueOnly ? "default" : "outline"}
+                  aria-pressed={showOverdueOnly}
                   onClick={() => setShowOverdueOnly(v => !v)}
                   className="shrink-0 gap-1.5"
                 >

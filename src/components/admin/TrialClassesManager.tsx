@@ -1149,6 +1149,7 @@ const TrialClassesManager = () => {
           {pendingCount > 0 && (
             <Button
               variant={statusFilter === "pending" ? "default" : "outline"}
+              aria-pressed={statusFilter === "pending"}
               size="sm"
               className="h-7 text-xs"
               onClick={() => setStatusFilter(statusFilter === "pending" ? "all" : "pending")}

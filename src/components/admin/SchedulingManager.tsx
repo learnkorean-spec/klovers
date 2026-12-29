@@ -1622,6 +1622,7 @@ const PrivateTimeConfig = () => {
                     key={day}
                     size="sm"
                     variant={selected ? "default" : "outline"}
+                    aria-pressed={selected}
                     onClick={() => togglePrivateDay(day)}
                     disabled={savingDays}
                   >

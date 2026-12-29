@@ -384,7 +384,7 @@ const BookAssignmentManager = () => {
                               : <Chip tone="wait">Not in Stripe yet</Chip>)}
                           </div>
                           <div className="flex gap-1.5 pt-0.5">
-                            <Button variant={selected ? "default" : "outline"} size="sm" className="h-6 px-2 text-[11px]"
+                            <Button variant={selected ? "default" : "outline"} aria-pressed={selected} size="sm" className="h-6 px-2 text-[11px]"
                               onClick={() => setBookId(id)}>
                               {selected ? "Selected" : "Select"}
                             </Button>

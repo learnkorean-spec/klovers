@@ -74,6 +74,7 @@ export default function PrivateStudentPause({ student, onChanged, className }: P
       type="button"
       size="sm"
       variant={paused ? "default" : "outline"}
+      aria-pressed={paused}
       disabled={busy}
       onClick={() => void toggle()}
       className={

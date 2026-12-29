@@ -184,6 +184,7 @@ const EmailDeliveryPanel = () => {
               key={r.key}
               size="sm"
               variant={range === r.key ? "default" : "outline"}
+              aria-pressed={range === r.key}
               onClick={() => setRange(r.key)}
             >
               {r.label}

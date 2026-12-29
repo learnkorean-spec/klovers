@@ -139,7 +139,7 @@ export default function HungarianGroups() {
     ))}
     <div className="flex flex-wrap gap-1">
       {["all", ...Object.keys(COURSE_LABEL)].map((c) => (
-        <Button key={c} type="button" size="sm" variant={show === c ? "default" : "outline"} onClick={() => setShow(c)}>
+        <Button key={c} type="button" size="sm" variant={show === c ? "default" : "outline"} aria-pressed={show === c} onClick={() => setShow(c)}>
           {c === "all" ? "All" : COURSE_LABEL[c]}
         </Button>
       ))}

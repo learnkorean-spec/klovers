@@ -291,7 +291,7 @@ const PersonalTrialManager = () => {
             <div className="space-y-2">
               <div className="flex flex-wrap gap-1">
                 {["all", ...Object.keys(AUDIENCES)].map((c) => (
-                  <Button key={c} type="button" size="sm" variant={showCourse === c ? "default" : "outline"} onClick={() => setShowCourse(c)}>
+                  <Button key={c} type="button" size="sm" variant={showCourse === c ? "default" : "outline"} aria-pressed={showCourse === c} onClick={() => setShowCourse(c)}>
                     {c === "all" ? "All" : LANGUAGE_LABEL[c]}
                   </Button>
                 ))}
@@ -376,8 +376,8 @@ const PersonalTrialManager = () => {
                       </div>
                       {past && b.status === "confirmed" && (
                         <div className="mt-1 flex flex-wrap items-center gap-1" role="group" aria-label={`Did ${b.name} come?`}>
-                          <Button size="sm" className="h-8" variant={b.attended === true ? "default" : "outline"} disabled={busyId === b.id} onClick={() => void markAttended(b, true)}>Came</Button>
-                          <Button size="sm" className="h-8" variant={b.attended === false ? "default" : "outline"} disabled={busyId === b.id} onClick={() => void markAttended(b, false)}>Did not come</Button>
+                          <Button size="sm" className="h-8" variant={b.attended === true ? "default" : "outline"} aria-pressed={b.attended === true} disabled={busyId === b.id} onClick={() => void markAttended(b, true)}>Came</Button>
+                          <Button size="sm" className="h-8" variant={b.attended === false ? "default" : "outline"} aria-pressed={b.attended === false} disabled={busyId === b.id} onClick={() => void markAttended(b, false)}>Did not come</Button>
                         </div>
                       )}
                     </div>

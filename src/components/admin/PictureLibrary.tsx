@@ -111,6 +111,7 @@ export default function PictureLibrary() {
               key={k.id}
               size="sm"
               variant={kind === k.id ? "default" : "outline"}
+              aria-pressed={kind === k.id}
               onClick={() => setKind(k.id)}
             >
               {k.label}

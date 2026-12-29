@@ -162,7 +162,7 @@ export default function StyleFromPicture({ headerAction }: { headerAction?: Reac
             />
             <div className="flex flex-wrap items-center gap-2">
               {SIZES.map((s) => (
-                <Button key={s.id} type="button" size="sm" variant={size === s.id ? "default" : "outline"} onClick={() => setSize(s.id)}>
+                <Button key={s.id} type="button" size="sm" variant={size === s.id ? "default" : "outline"} aria-pressed={size === s.id} onClick={() => setSize(s.id)}>
                   {s.label}
                 </Button>
               ))}

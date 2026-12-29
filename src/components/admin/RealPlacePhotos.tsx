@@ -126,7 +126,7 @@ export default function RealPlacePhotos({ headerAction }: { headerAction?: React
         </p>
         <div className="flex flex-wrap gap-2">
           {Object.keys(COUNTRIES).map((c) => (
-            <Button key={c} size="sm" variant={country === c ? "default" : "outline"} onClick={() => { setCountry(c); setPicked([]); }}>
+            <Button key={c} size="sm" variant={country === c ? "default" : "outline"} aria-pressed={country === c} onClick={() => { setCountry(c); setPicked([]); }}>
               {c}
             </Button>
           ))}
@@ -160,7 +160,7 @@ export default function RealPlacePhotos({ headerAction }: { headerAction?: React
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {SIZES.map((s) => (
-            <Button key={s.id} size="sm" variant={size === s.id ? "default" : "outline"} onClick={() => setSize(s.id)}>
+            <Button key={s.id} size="sm" variant={size === s.id ? "default" : "outline"} aria-pressed={size === s.id} onClick={() => setSize(s.id)}>
               {s.label}
             </Button>
           ))}

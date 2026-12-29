@@ -287,11 +287,11 @@ export default function PictureCheck() {
                   </p>
                 )}
                 <div className="flex gap-1">
-                  <Button size="icon" variant={v.status === "good" && v.by === "re" ? "default" : "outline"} className="h-7 w-7" title="Good to go"
+                  <Button size="icon" variant={v.status === "good" && v.by === "re" ? "default" : "outline"} aria-pressed={v.status === "good" && v.by === "re"} className="h-7 w-7" title="Good to go"
                     onClick={() => setReview(p, { status: "good", reason: "", by: "re" })}>
                     <Check className="h-3.5 w-3.5" />
                   </Button>
-                  <Button size="icon" variant={v.status === "change" && v.by === "re" ? "destructive" : "outline"} className="h-7 w-7" title="Must change"
+                  <Button size="icon" variant={v.status === "change" && v.by === "re" ? "destructive" : "outline"} aria-pressed={v.status === "change" && v.by === "re"} className="h-7 w-7" title="Must change"
                     onClick={() => setReview(p, { status: "change", reason: v.reason && v.reason !== "lab-example" ? v.reason : "", by: "re" })}>
                     <X className="h-3.5 w-3.5" />
                   </Button>
