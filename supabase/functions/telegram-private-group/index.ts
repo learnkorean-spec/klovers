@@ -24,6 +24,9 @@
 //   { action: "pool" }   how many free groups are ready
 //   { action: "assign_group", pkg_group_id, title }  the Telegram group of a
 //        class group: the linked one, else the next free one.
+//   { action: "invite_member", pkg_group_id, user_id }  a single-use invite to
+//        the class's Telegram group for a student already seated in it, sent to
+//        her private chat, or handed back when she is not on the bot.
 
 import { authorizationError, authorizeRequest } from "../_shared/authorize.ts";
 import { askForPhone } from "../_shared/studentPhone.ts";
@@ -78,7 +81,7 @@ Deno.serve(async (req) => {
   if (!auth.ok) return authorizationError(auth, corsHeaders);
   const supabase = auth.serviceClient;
 
-  let body: { action?: string; teacher_student_id?: string; auto?: boolean; pkg_group_id?: string; hu_slot_id?: string; title?: string };
+  let body: { action?: string; teacher_student_id?: string; auto?: boolean; pkg_group_id?: string; hu_slot_id?: string; title?: string; user_id?: string };
   try {
     body = await req.json();
   } catch {
@@ -127,6 +130,30 @@ Deno.serve(async (req) => {
       return json({ chat_id: g.chat_id });
     }
     return json({ chat_id: null, status: "no_free_group" });
+  }
+
+  if (body.action === "invite_member") {
+    const groupId = body.pkg_group_id ?? "";
+    const userId = body.user_id ?? "";
+    if (!UUID.test(groupId) || !UUID.test(userId)) return json({ error: "pkg_group_id and user_id are required" }, 400);
+    const { data: seat } = await supabase.from("pkg_group_members")
+      .select("user_id").eq("group_id", groupId).eq("user_id", userId).eq("member_status", "active").maybeSingle();
+    if (!seat) return json({ error: "Student is not in this class" }, 404);
+    const { data: chats } = await supabase.from("telegram_chats")
+      .select("chat_id, title").eq("pkg_group_id", groupId).eq("can_invite", true).limit(1);
+    if (!chats?.[0]) return json({ error: "This class has no Telegram group" }, 409);
+    const { data: profile } = await supabase.from("profiles").select("name").eq("user_id", userId).maybeSingle();
+    const name = profile?.name?.trim() || "طالب";
+    const made = await tg<{ invite_link: string }>(cfg.bot_token, "createChatInviteLink", {
+      chat_id: Number(chats[0].chat_id), name: `Student: ${name}`.slice(0, 32), member_limit: 1,
+    });
+    if (!made.ok) return json({ status: "cannot_invite", detail: made.description }, 409);
+    const { data: links } = await supabase.from("telegram_links").select("chat_id").eq("user_id", userId).gt("chat_id", 0).limit(1);
+    const message = `أهلاً ${name.split(/\s+/)[0]} 🌸\n` +
+      `هذا جروب حصتك على تيليجرام. ادخل من هنا:\n${made.result.invite_link}\n` +
+      `الرابط يعمل مرة واحدة فقط، فلا ترسله لأحد.`;
+    const sent = links?.[0] ? await sendText(cfg.bot_token, Number(links[0].chat_id), message) : null;
+    return json({ sent_via: sent?.ok ? "telegram" : "manual", group: chats[0].title, invite_link: made.result.invite_link });
   }
 
   if (body.action !== "assign") return json({ error: "Unknown action" }, 400);
