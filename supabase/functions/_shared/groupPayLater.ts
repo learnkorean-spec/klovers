@@ -251,6 +251,17 @@ export async function runGroupPayLater(supabase: Db, e: GroupEnrollment, env: En
   return { status: "waiting", needed, url: null };
 }
 
+/** The date of the group's next class, today included ("الثلاثاء، 5 يناير"). */
+async function nextClassDate(supabase: Db, groupId: string): Promise<string | null> {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+  const { data } = await supabase.from("pkg_group_sessions").select("session_date")
+    .eq("group_id", groupId).gte("session_date", today).order("session_date").limit(1);
+  const date = data?.[0]?.session_date;
+  if (!date) return null;
+  return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" })
+    .format(new Date(`${date}T12:00:00Z`));
+}
+
 /** After the payment is confirmed. */
 export async function runGroupConfirmed(
   supabase: Db,
@@ -265,7 +276,7 @@ export async function runGroupConfirmed(
   const link = await userLink(supabase, cfg.admin_chat_id, e.user_id);
 
   // Her payment may be the one that completes the class.
-  if (pkg) await openIfReady(supabase, pkg, env);
+  const needed = pkg ? (await openIfReady(supabase, pkg, env)).needed : null;
   if (!link.chat_id) return { status: "saved" };
 
   const group = pkg ? await siteGroup(supabase, pkg) : null;
@@ -273,13 +284,19 @@ export async function runGroupConfirmed(
   let invite: string | null = null;
   if (group && !e.admin_notes?.includes(SENT)) {
     const { data: chats } = await supabase.from("telegram_chats")
-      .select("chat_id").eq("pkg_group_id", group.id).eq("can_invite", true).limit(1);
-    invite = await inviteLink(cfg.bot_token, chats?.[0] ? Number(chats[0].chat_id) : null, name);
+      .select("chat_id, can_invite").eq("pkg_group_id", group.id).limit(1);
+    let chatId: number | null = chats?.[0]?.can_invite ? Number(chats[0].chat_id) : null;
+    // Paid straight away (Re, 29 Dec 2026): a class with a start date, or one
+    // that is full enough, gets its Telegram group now, as a private student does.
+    if (!chats?.[0] && (group.start_date || needed === 0)) chatId = await telegramGroup(env, group.id, groupTitle(pkg!));
+    invite = await inviteLink(cfg.bot_token, chatId, name);
   }
+  const nextClass = group ? await nextClassDate(supabase, group.id) : null;
   const text = [
     `تم تأكيد دفعك يا ${first(name)} ✅`,
     `📦 ${e.classes_included} حصص جماعية، ${e.amount} ${e.currency ?? ""}`,
     ...(pkg ? [`🗓 ${classLine(pkg)}`] : []),
+    ...(nextClass ? [`📍 حصتك القادمة: ${nextClass}`] : []),
     "",
     group?.meeting_url
       ? `🎥 رابط الحصة (Google Meet):\n${group.meeting_url}`
@@ -302,7 +319,7 @@ export async function finishGroupPayLater(supabase: Db, userId: string, env: Env
   const { data: rows } = await supabase.from("enrollments")
     .select("id, user_id, plan_type, duration, classes_included, amount, currency, preferred_time, preferred_day, timezone, admin_notes, package_id, level, approval_status, payment_status, created_at")
     .eq("user_id", userId).eq("plan_type", "group").is("deleted_at", null)
-    .like("admin_notes", "%pay_later requested%")
+    .or(`admin_notes.like.*pay_later requested*,and(payment_status.eq.PAID,created_at.gte.${CONFIRM_SINCE})`)
     .order("created_at", { ascending: false }).limit(1);
   const e = rows?.[0];
   if (!e) return;
