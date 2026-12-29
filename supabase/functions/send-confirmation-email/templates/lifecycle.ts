@@ -470,6 +470,9 @@ export function buildPaymentConfirmedEmail(p: EmailPayload) {
       </div>
     </div>`;
 
+  // Already seated: one letter with the receipt, the class and Telegram.
+  if (p.plan_type === "group" && p.slot_day && p.slot_time) return buildGroupConfirmed(p, rows);
+
   // A private student has no group to wait for.
   if (p.plan_type === "private") {
     const dash = brandButton(isAr ? "افتح لوحة الطالب" : "Open your dashboard", "https://kloversegy.com/dashboard");
@@ -513,6 +516,66 @@ export function buildPaymentConfirmedEmail(p: EmailPayload) {
       <p style="color: ${BRAND_MUTED}; font-size: 13px;">No action is required from you right now. We'll be in touch soon.</p>
       <p style="color: ${BRAND_MUTED}; font-size: 13px; text-align: center; margin-top: 20px;">Join 200+ Arabic speakers learning Korean with KLovers 🌟</p>
     `, false),
+  };
+}
+
+const DAYS_AR: Record<string, string> = {
+  Sunday: "الأحد", Monday: "الإثنين", Tuesday: "الثلاثاء", Wednesday: "الأربعاء",
+  Thursday: "الخميس", Friday: "الجمعة", Saturday: "السبت",
+};
+
+/** The payment confirmation of a student who has her seat (groupClassDetails.ts). */
+function buildGroupConfirmed(p: EmailPayload, rows: [string, string][]) {
+  const isAr = p.language === "ar";
+  const tz = p.slot_timezone || "Africa/Cairo";
+  const city = tz === "Africa/Cairo" ? (isAr ? "بتوقيت القاهرة" : "Cairo time") : `(${tz.replace(/_/g, " ")})`;
+  const url = p.class_link_url;
+  const next = p.first_class_date
+    ? new Intl.DateTimeFormat(isAr ? "ar-EG-u-nu-latn" : "en-GB", {
+      weekday: "long", day: "numeric", month: "long", timeZone: tz,
+    }).format(new Date(p.first_class_date))
+    : "";
+  const icsAttachment = p.first_class_date && url
+    ? {
+      filename: "korean-class.ics",
+      content: btoa(unescape(encodeURIComponent(generateICS({
+        summary: "Korean Class, KLovers",
+        description: `Join your KLovers Korean class here: ${url}`,
+        dtstart: p.first_class_date, durationMinutes: 60, url,
+      })))),
+      content_type: "text/calendar",
+    }
+    : undefined;
+  const box = (inner: string) =>
+    `<div style="background-color: ${BRAND_GRAY}; padding: 16px; border-radius: 8px; margin: 16px 0; text-align: center;">${inner}</div>`;
+  const line = (text: string) => `<p style="margin: 0 0 10px; font-size: 15px;">${text}</p>`;
+  const when = isAr
+    ? `📅 كل يوم <strong>${DAYS_AR[p.slot_day!] ?? p.slot_day}</strong> الساعة <strong>${p.slot_time}</strong> ${city}`
+    : `📅 Every <strong>${p.slot_day}</strong> at <strong>${p.slot_time}</strong> ${city}`;
+
+  return {
+    subject: isAr ? "تم تأكيد الدفع، وهذه تفاصيل حصتك ✅" : "Payment confirmed, here are your class details ✅",
+    html: brandWrapper(`
+      <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${isAr ? "مرحباً" : "Hi"} ${p.name}! ✅</h1>
+      <p>${isAr ? "تم تأكيد الدفع وحجز المقعد في المجموعة. كل ما يلزم للبدء موجود هنا:" : "Your payment is confirmed and your seat is booked. Everything you need to start is here:"}</p>
+      ${box(`
+        ${line(when)}
+        ${next ? line(`${isAr ? "الحصة القادمة" : "Next class"}: <strong>${next}</strong>`) : ""}
+        ${url
+          ? brandButton(isAr ? "رابط الحصة (Google Meet)" : "Class link (Google Meet)", url)
+          : line(isAr ? "سيصل رابط الحصة قبل أول حصة." : "The class link will reach you before the first class.")}
+        ${url ? `<p style="margin: 10px 0 0; color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "نفس الرابط لكل الحصص." : "The same link works for every class."}</p>` : ""}
+      `)}
+      ${p.telegram_url
+        ? box(`
+          ${line(isAr ? "خطوة واحدة متبقية: افتح البوت واضغط Start لتصلك دعوة جروب المجموعة وتذكير قبل كل حصة." : "One step left: open the bot and press Start to get your class group invite and a reminder before each class.")}
+          ${brandButton(isAr ? "افتح تيليجرام واضغط Start" : "Open Telegram and press Start", p.telegram_url)}`)
+        : ""}
+      ${brandTable(rows)}
+      <div style="margin: 24px 0; text-align: center;">${brandButton(isAr ? "لوحة الطالب" : "Your dashboard", "https://kloversegy.com/dashboard")}</div>
+      <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "احتفظ بهذا البريد كإيصال للدفع. لأي سؤال، راسلنا على واتساب." : "Keep this email as your payment receipt. Any questions? Message us on WhatsApp."}</p>
+    `, isAr),
+    icsAttachment,
   };
 }
 

@@ -84,6 +84,8 @@ import {
   buildClassFeedbackEmail,
 } from "./templates/lifecycle.ts";
 
+import { addGroupClassDetails } from "./groupClassDetails.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -227,6 +229,7 @@ serve(async (req) => {
     }
 
     payload = await req.json();
+    if (payload) await addGroupClassDetails(authorization.serviceClient, payload);
     if (payload) await useTrialJoinLink(authorization.serviceClient, payload as unknown as Record<string, unknown>);
 
     // The templates render `level` / `group_level` straight into the letter,
@@ -434,9 +437,14 @@ serve(async (req) => {
         case "pending_review":
           ({ subject, html } = buildPendingReviewEmail(p));
           break;
-        case "payment_confirmed":
-          ({ subject, html } = buildPaymentConfirmedEmail(p));
+        case "payment_confirmed": {
+          const paid: { subject: string; html: string; icsAttachment?: { filename: string; content: string; content_type: string } } =
+            buildPaymentConfirmedEmail(p);
+          subject = paid.subject;
+          html = paid.html;
+          if (paid.icsAttachment) emailAttachments = [paid.icsAttachment];
           break;
+        }
         case "class_link": {
           const classLinkResult = buildClassLinkEmail(p);
           subject = classLinkResult.subject;
