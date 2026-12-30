@@ -4,6 +4,7 @@
 // invite link, the package, the day and how to pay. After the payment is
 // confirmed she gets the same kind of confirmation as a private student.
 
+import { sendGroupInvite } from "./groupJoin.ts";
 import { startProfileAsk } from "./profileAsk.ts";
 import { dayLines, mark, payLines, REQUESTED, SENT, weeklySlots } from "./payLater.ts";
 import { getTelegramConfig, sendText, tg, trialBotLink } from "./telegram.ts";
@@ -289,7 +290,7 @@ export async function runGroupConfirmed(
   const { data: books } = await supabase.from("book_assignments").select("book_id").eq("user_id", e.user_id).limit(1);
   const group = pkg ? await siteGroup(supabase, pkg) : null;
   // Invite her only if she has not had one with the payment details.
-  let invite: string | null = null;
+  let groupChat: number | null = null;
   if (group && !e.admin_notes?.includes(SENT)) {
     const { data: chats } = await supabase.from("telegram_chats")
       .select("chat_id, can_invite").eq("pkg_group_id", group.id).limit(1);
@@ -297,7 +298,7 @@ export async function runGroupConfirmed(
     // Paid straight away (Re, 29 Dec 2026): a class with a start date, or one
     // that is full enough, gets its Telegram group now, as a private student does.
     if (!chats?.[0] && (group.start_date || needed === 0)) chatId = await telegramGroup(env, group.id, groupTitle(pkg!));
-    invite = await inviteLink(cfg.bot_token, chatId, name);
+    groupChat = chatId;
   }
   const nextClass = group ? await nextClassDate(supabase, group.id) : null;
   const text = [
@@ -309,7 +310,6 @@ export async function runGroupConfirmed(
     group?.meeting_url
       ? `🎥 رابط الحصة (Google Meet):\n${group.meeting_url}`
       : "🎥 رابط الحصة سيصلك هنا قبل أول حصة.",
-    ...(invite ? ["", `جروب المجموعة:\n${invite}`] : []),
     "",
     `📊 لوحتك:\n${SITE}/dashboard`,
     ...(books?.length ? ["📚 كتابك جاهز للتحميل من نفس الصفحة."] : []),
@@ -320,6 +320,12 @@ export async function runGroupConfirmed(
   ].join("\n");
   if (!(await sendText(cfg.bot_token, link.chat_id, text)).ok) return { status: "saved" };
   await mark(supabase, e, "[confirm_sent");
+  // The group invite is its own message with a button; telegram-followups
+  // reminds her once and then tells Re.
+  if (groupChat) {
+    if (await sendGroupInvite(cfg, link.chat_id, groupChat, name)) await mark(supabase, e, `[group_invited chat=${groupChat}`);
+    else await sendText(cfg.bot_token, cfg.admin_chat_id, `⚠️ ${name}: ما قدرتش أعمل دعوة لجروب الحصة. ضيفيها بإيدك.`);
+  }
   return { status: "sent" };
 }
 

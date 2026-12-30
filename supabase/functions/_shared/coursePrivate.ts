@@ -30,7 +30,8 @@ export const COURSES = ["english", "arabic", "hungarian"] as const;
 export type Course = (typeof COURSES)[number];
 
 export function privatePrice(course: Course, months: number, country: string) {
-  const tier = (Object.keys(TIER_COUNTRIES) as Tier[]).find((t) => TIER_COUNTRIES[t].includes(country));
+  // "Other": a country outside the list pays the highest group (Re, 31 Dec 2026).
+  const tier = country === "Other" ? "global" : (Object.keys(TIER_COUNTRIES) as Tier[]).find((t) => TIER_COUNTRIES[t].includes(country));
   if (course === "hungarian") {
     if (months !== 1) return null;
     if (country === "Egypt") return { amount: HUNGARIAN_EGP_PRIVATE, currency: "EGP" };

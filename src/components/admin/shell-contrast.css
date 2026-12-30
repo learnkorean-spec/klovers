@@ -1,0 +1,18 @@
+/*
+ * Brand yellow as a line on white is 1.07:1 and nobody can see it. Re's rule
+ * (31 Dec 2026): inside the admin, a dark edge with the yellow kept inside.
+ * Light theme only: yellow on the dark theme is already clear. The public
+ * pages keep their yellow lines on purpose (Re, 3 Nov 2026).
+ */
+:root:not(.dark) .admin-shell .border-primary:not(.animate-spin) {
+  border-color: hsl(var(--foreground));
+}
+:root:not(.dark) .admin-shell [class~="border-primary/40"],
+:root:not(.dark) .admin-shell [class~="border-primary/50"],
+:root:not(.dark) .admin-shell [class~="border-primary/60"] {
+  border-color: hsl(var(--foreground) / 0.55);
+}
+/* A spinner keeps its open side, so only its colour changes. */
+:root:not(.dark) .admin-shell .animate-spin.border-primary {
+  --primary: var(--foreground);
+}

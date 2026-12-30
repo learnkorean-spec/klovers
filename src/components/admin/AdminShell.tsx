@@ -40,6 +40,7 @@ import { useUnreadAlerts } from "@/hooks/admin/useUnreadAlerts";
 import { useSidebarBadges } from "@/hooks/admin/useSidebarBadges";
 import { useTheme } from "@/contexts/ThemeContext";
 import "./shell-dedupe.css";
+import "./shell-contrast.css";
 
 export type NavItem = {
   /** `?tab=` value on /admin, or an absolute path of its own. */

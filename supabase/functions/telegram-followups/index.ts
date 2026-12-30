@@ -25,6 +25,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { bookingFollowups, groupRooms } from "../_shared/bookingFollowups.ts";
+import { groupJoinFollowups } from "../_shared/groupJoin.ts";
 import { ENROLL_NOW_LINK, firstName, getTelegramConfig, sendText } from "../_shared/telegram.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
   }
 
   const out = {
-    trial_reminders: 0, enroll_nudges: 0, absence_alerts: 0, links_carried: 0, booking_steps: 0, group_rooms: 0, errors: [] as string[],
+    trial_reminders: 0, enroll_nudges: 0, absence_alerts: 0, links_carried: 0, booking_steps: 0, group_rooms: 0, group_joins: 0, errors: [] as string[],
   };
 
   // 1. Trial reminders ------------------------------------------------------
@@ -236,6 +237,14 @@ Deno.serve(async (req) => {
     }
   } catch (e) {
     out.errors.push(`carry: ${String((e as Error)?.message ?? e)}`);
+  }
+
+  // 5. The class group: one reminder, then Re is told; one email to a paid
+  // student who never pressed Start.
+  try {
+    out.group_joins = await groupJoinFollowups(supabase, cfg, { url: SUPABASE_URL, serviceKey: SERVICE_ROLE_KEY }, cairoHour());
+  } catch (e) {
+    out.errors.push(`group join: ${String((e as Error)?.message ?? e)}`);
   }
 
   return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });

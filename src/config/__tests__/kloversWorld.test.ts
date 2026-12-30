@@ -313,7 +313,6 @@ describe("orphans — a story component nothing renders", () => {
     "ExitIntentModal",
     "GameIcon",
     "InterviewBannerChip",
-    "LeagueXpCard",
     "NavLink",
     "NpsModal",
     "PageErrorBoundary",
@@ -322,7 +321,6 @@ describe("orphans — a story component nothing renders", () => {
     "StudentGroupAttendance",
     "StudentPreferenceStep",
     "TrackedWaLink",
-    "VocabOfTheDayCard",
     "WhyKLovers",
     "whyLearnKoreanScenes",
   ]);

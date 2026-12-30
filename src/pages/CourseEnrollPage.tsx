@@ -19,7 +19,7 @@ import { ARABIC_TRACKS, levelsFor, notifyLevelUrl, type ArabicTrack } from "@/li
 import { COUNTRY_AR, priceCountryFromTimezone } from "@/lib/priceCountry";
 import { ipCountry } from "@/hooks/useVisitorCountry";
 import { localPriceText } from "@/lib/localPrice";
-import { durationsFor, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
+import { durationsFor, OTHER_COUNTRY, packageLabel, packagePrice, type PackagePrice } from "@/lib/coursePackages";
 
 /**
  * Enrol page with packages for Hungarian (Buda), English (Voca) and Arabic
@@ -54,7 +54,7 @@ const draftKey = (course: string) => `klovers_enroll_draft_${course}`;
 const readDraft = (course: string | undefined): EnrollDraft | null => {
   try {
     const d = JSON.parse(localStorage.getItem(draftKey(course ?? "")) ?? "null") as EnrollDraft | null;
-    return d && Date.now() - d.at < 24 * 60 * 60_000 && [1, 3, 6].includes(d.months) && COUNTRIES.includes(d.country)
+    return d && Date.now() - d.at < 24 * 60 * 60_000 && [1, 3, 6].includes(d.months) && (COUNTRIES.includes(d.country) || d.country === OTHER_COUNTRY)
       && Array.isArray(d.picks) ? d : null;
   } catch { return null; }
 };
@@ -98,7 +98,7 @@ const CourseEnrollPage = () => {
   useEffect(() => {
     if (country) return;
     let live = true;
-    void ipCountry().then((c) => { if (live && COUNTRIES.includes(c)) setCountry((now) => now || c); });
+    void ipCountry().then((c) => { if (live && c) setCountry((now) => now || (COUNTRIES.includes(c) ? c : OTHER_COUNTRY)); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
   }, []);
@@ -252,19 +252,13 @@ const CourseEnrollPage = () => {
                   className="w-full rounded-md border bg-background px-3 py-2">
                   <option value="">{tr("Choose your country", "اختر بلدك")}</option>
                   {COUNTRIES.map((c) => <option key={c} value={c}>{isAr ? COUNTRY_AR[c] ?? c : c}</option>)}
+                  <option value={OTHER_COUNTRY}>{tr("Another country", "بلد آخر")}</option>
                 </select>
                 {!country && (
                   <p className="mt-2 text-xs text-foreground/70">
                     {tr("Choose your country to see the price and continue.", "اختر بلدك لعرض السعر والمتابعة.")}
                   </p>
                 )}
-                <a
-                  href={`https://wa.me/201010003084?text=${encodeURIComponent(isAr ? `مرحبًا، بلدي غير موجود في القائمة وأريد التسجيل في دورة ${meta.ar}.` : `Hi, my country is not in the list and I want to enrol in ${meta.en}.`)}`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-11 items-center text-xs underline underline-offset-4 text-foreground/70"
-                >
-                  {tr("My country is not listed", "بلدي غير موجود في القائمة")}
-                </a>
               </div>
 
               <div>
