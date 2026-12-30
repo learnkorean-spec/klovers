@@ -84,7 +84,7 @@ function CloverMark() {
   );
 }
 
-const kbd = "min-w-6 rounded-md border border-ivory/30 bg-ivory/10 px-1.5 py-0.5 text-center font-display text-[11px] font-semibold text-ivory";
+const kbd = "min-w-6 rounded-md border border-ivory/30 bg-ivory/10 px-1.5 py-0.5 text-center font-display text-[12px] font-semibold text-ivory";
 
 /**
  * DOM overlay above the canvas. Quiet by default: the way out and the
@@ -256,7 +256,7 @@ export default function WorldHud(p: HudProps) {
           )}
           {/* Admin preview label: small, at the edge — never over the view. */}
           {p.preview && (
-            <p className="rounded-full border border-klovers-yellow/50 bg-charcoal/70 px-2.5 py-0.5 text-[11px] font-semibold text-ivory/90">{copy.previewNote}</p>
+            <p className="rounded-full border border-klovers-yellow/50 bg-charcoal/70 px-2.5 py-0.5 text-[12px] font-semibold text-ivory/90">{copy.previewNote}</p>
           )}
         </div>
       </div>
@@ -280,9 +280,9 @@ export default function WorldHud(p: HudProps) {
               </span>
             )}
             <span className="flex flex-col items-start gap-0.5 text-start">
-              {p.banner.eyebrow && <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ivory/65">{p.banner.eyebrow}</span>}
+              {p.banner.eyebrow && <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-ivory/65">{p.banner.eyebrow}</span>}
               <span className="font-display text-base font-bold leading-tight sm:text-lg [@media(max-height:500px)]:text-sm">{p.banner.title}</span>
-              <span className="max-w-sm text-xs text-ivory/80 sm:text-sm [@media(max-height:500px)]:line-clamp-1 [@media(max-height:500px)]:text-[11px]">{p.banner.line}</span>
+              <span className="max-w-sm text-xs text-ivory/80 sm:text-sm [@media(max-height:500px)]:line-clamp-1 [@media(max-height:500px)]:text-[12px]">{p.banner.line}</span>
             </span>
           </div>
         )}
@@ -294,7 +294,7 @@ export default function WorldHud(p: HudProps) {
       <div className="mx-auto flex max-w-full flex-col items-center gap-2 pb-2">
         {p.speech && (
           <div role="status" aria-live="polite" className="max-w-md rounded-2xl bg-ivory px-5 py-2.5 text-center text-charcoal shadow-lg">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">{p.speech.name}</p>
+            <p className="text-[12px] font-bold uppercase tracking-wide text-charcoal/60">{p.speech.name}</p>
             {p.speech.ko && (
               <p lang="ko" dir="ltr" className="font-ko text-xl font-bold">
                 {p.speech.ko}
@@ -329,7 +329,7 @@ export default function WorldHud(p: HudProps) {
 
       {!p.isTouch && p.pointerLocked && !p.sequence && (
         <p className="absolute bottom-4 end-4 flex items-center gap-1.5 text-xs text-charcoal/70">
-          <kbd className="rounded-md border border-charcoal/30 px-1.5 py-0.5 text-[11px] font-semibold">{h.esc.keys[0]}</kbd>
+          <kbd className="rounded-md border border-charcoal/30 px-1.5 py-0.5 text-[12px] font-semibold">{h.esc.keys[0]}</kbd>
           <span>{h.esc.label}</span>
         </p>
       )}
@@ -352,7 +352,7 @@ export default function WorldHud(p: HudProps) {
             // Keyboard / assistive activation only: a press already acted.
             if (performance.now() - pressedAt.current > 1000) p.onInteract();
           }}
-          style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))", right: "calc(1rem + env(safe-area-inset-right))" }}
+          style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom) + var(--slot-lift, 0px))", right: "calc(1rem + env(safe-area-inset-right))" }}
           dir="ltr"
           className="pointer-events-auto absolute flex touch-none select-none items-center gap-2 p-1 motion-safe:animate-in motion-safe:zoom-in-90"
         >
@@ -361,7 +361,7 @@ export default function WorldHud(p: HudProps) {
             {hasKeys ? (
               <>
                 <span>{h.pressPrefix}</span>
-                <kbd className="rounded-md border border-charcoal/40 bg-white px-1.5 py-0.5 font-display text-[11px] font-bold" dir="ltr">
+                <kbd className="rounded-md border border-charcoal/40 bg-white px-1.5 py-0.5 font-display text-[12px] font-bold" dir="ltr">
                   E
                 </kbd>
                 <span>{h.clickButton}</span>

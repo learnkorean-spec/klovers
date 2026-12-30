@@ -4,7 +4,6 @@ import type { ObjectiveId } from "../config/objectives";
 import type { DiscoveryKey } from "../config/discoveries";
 import { AVATARS, type AvatarId } from "../player/characters";
 import { LICENSE_URL, MODEL_CHANGES, MODEL_CREDITS, OTHER_SOURCES } from "../config/credits";
-import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 
 /** First person ("eyes") or over the shoulder ("behind"). */
 export type WorldView = "eyes" | "behind";
@@ -20,7 +19,7 @@ export type WorldView = "eyes" | "behind";
  * Every string comes from config/copy (EN / MSA Arabic, gender-neutral).
  */
 
-const cap = "rounded-md border border-charcoal/25 bg-white px-1.5 py-0.5 font-display text-[11px] font-bold text-charcoal";
+const cap = "rounded-md border border-charcoal/25 bg-white px-1.5 py-0.5 font-display text-[12px] font-bold text-charcoal";
 
 export function WelcomeCard({
   lang,
@@ -45,39 +44,25 @@ export function WelcomeCard({
     `min-h-10 flex-1 rounded-full border-2 px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal ${
       on ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/25 text-charcoal hover:border-charcoal/60"
     }`;
-  // The cookie notice (or install prompt) is `fixed bottom-0 inset-x-0 z-[150]`
-  // (CookieBanner.tsx) — far above this card's own z-20, and tall enough on a
-  // narrow phone (two-line text + two buttons) to sit directly over this
-  // card's own "let's go" button, swallowing the tap before the player ever
-  // reaches it. Found live: Playwright's own hit-test reported the button
-  // itself as unreachable, "intercepted" by `.klovers-consent`. Reserving
-  // extra bottom space pushes the centred card up clear of it, the same way
-  // HeroSection's proof strip already does with this same hook.
-  //
-  // The reserve amount below was later found, on a shorter phone (375x667,
-  // iPhone SE-class — this card had only ever been tested at 390x844), to
-  // still leave "لنبدأ" 100% covered: the original pb-44/pb-28 only cleared
-  // the one viewport height it was tuned against. Raised to the larger
-  // reserve InteractionCard/GardenReview/RushCard ended up needing for their
-  // own taller content, and confirmed live on both viewport heights.
-  const bottomSlotActive = useAnyBottomSlotActive();
+  // The cookie notice can stand under this card: the card keeps clear of its
+  // real height (--bottom-slot-h, set by CookieBanner) and scrolls inside
+  // what is left, so neither its title nor its button is ever cut off.
   return (
     <div
-      className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4 transition-[padding] ${
-        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
-      }`}
+      className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="world-welcome-title"
-        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-7 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-4"
+        className="flex max-h-[calc(100dvh-2rem-var(--bottom-slot-h,0px))] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-7 [@media(max-height:500px)]:max-w-xl text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 [@media(max-height:500px)]:gap-2 [@media(max-height:500px)]:p-4"
       >
         <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-klovers-yellow" />
         <h2 id="world-welcome-title" className="font-display text-2xl font-bold leading-tight [@media(max-height:500px)]:text-lg">
           {c.welcomeTitle}
         </h2>
         <p className="text-sm text-charcoal/80 [@media(max-height:500px)]:hidden">{c.welcomeLine}</p>
+        <div className="flex w-full flex-col gap-3 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:gap-4">
         {/* 1 · who walks; 2 · how the world is seen. */}
         <div role="group" aria-label={c.chooseAvatar} className="flex w-full flex-col gap-1.5">
           <p className="text-xs font-bold text-charcoal/60">
@@ -105,11 +90,12 @@ export function WelcomeCard({
             ))}
           </div>
         </div>
+        </div>
         <button
           ref={btnRef}
           type="button"
           onClick={onStart}
-          className="mt-2 min-h-11 rounded-full border-2 border-charcoal bg-klovers-yellow px-8 text-sm font-bold text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+          className="mt-2 min-h-11 shrink-0 rounded-full border-2 [@media(max-height:500px)]:mt-0 border-charcoal bg-klovers-yellow px-8 text-sm font-bold text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
         >
           {c.letsGo}
         </button>
@@ -153,20 +139,21 @@ export function ControlsCard({
     <div
       role="region"
       aria-label={c.controlsTitle}
-      className={`pointer-events-auto ${
+      // First steps: a drag that starts on this card still turns the view.
+      className={`${replay ? "pointer-events-auto" : "pointer-events-none"} ${
         replay
           ? "w-[min(20rem,calc(100vw-2rem))]"
           : // On a phone held sideways the middle of the screen is the view
             // itself (the egg, the person to meet): the first-steps card waits
             // low in the middle instead, between the joystick and the edge.
-            "w-[min(16rem,calc(100vw-2rem))] [@media(max-height:500px)]:absolute [@media(max-height:500px)]:inset-x-0 [@media(max-height:500px)]:bottom-[max(0.75rem,env(safe-area-inset-bottom))] [@media(max-height:500px)]:mx-auto [@media(max-height:500px)]:p-2"
+            "w-[min(16rem,calc(100vw-2rem))] [@media(max-height:500px)]:absolute [@media(max-height:500px)]:inset-x-0 [@media(max-height:500px)]:bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+var(--bottom-slot-h,0px))] [@media(max-height:500px)]:mx-auto [@media(max-height:500px)]:p-2"
       } rounded-2xl bg-ivory/95 p-3 text-charcoal shadow-xl transition-opacity duration-700 motion-safe:animate-in motion-safe:fade-in ${
         step === "done" && !replay ? "opacity-0" : "opacity-100"
       }`}
     >
       <div className="flex items-center justify-between gap-2 px-1 pb-1.5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/60">{c.controlsTitle}</p>
-        <button type="button" onClick={onClose} className="min-h-8 rounded-full px-2 text-xs font-semibold text-charcoal/70 underline-offset-2 hover:underline">
+        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-charcoal/60">{c.controlsTitle}</p>
+        <button type="button" onClick={onClose} className="pointer-events-auto min-h-9 rounded-full px-3 text-xs font-semibold text-charcoal/70 underline-offset-2 hover:underline">
           {c.close}
         </button>
       </div>
@@ -199,7 +186,7 @@ export function ControlsCard({
       </ul>
       {replay && (
         // CC BY credits for the 3D models used in the world.
-        <details className="mt-2 text-[11px] text-charcoal/70">
+        <details className="mt-2 text-[12px] text-charcoal/70">
           <summary className="cursor-pointer font-bold">{c.credits}</summary>
           <ul className="mt-1 flex flex-col gap-0.5" dir="ltr">
             {MODEL_CREDITS.map((m) => (
@@ -265,7 +252,7 @@ export function ObjectiveChip({
     >
       <span aria-hidden="true" className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${justDone ? "bg-klovers-green" : "bg-klovers-yellow"}`} />
       <span className="flex flex-col">
-        <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">
+        <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ivory/60">
           {justDone ? c.done : c.label}
           {!justDone && count ? (
             <span className="rounded-full bg-ivory/15 px-1.5 py-px tracking-normal text-ivory/85" dir="ltr">
@@ -298,7 +285,7 @@ export function LettersChip({ lang, letters, found }: { lang: WorldLang; letters
   const n = letters.filter((l) => found.includes(l)).length;
   return (
     <div role="status" aria-label={`${c.lettersLabel} ${n}/${letters.length}`} className="flex items-center gap-2 rounded-full bg-charcoal/85 px-3 py-1.5 text-ivory [@media(max-height:500px)]:px-2.5 [@media(max-height:500px)]:py-1">
-      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/65 max-sm:hidden [@media(max-height:500px)]:hidden">{c.lettersLabel}</span>
+      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-ivory/65 max-sm:hidden [@media(max-height:500px)]:hidden">{c.lettersLabel}</span>
       <span className="flex items-center gap-1.5 [@media(max-height:500px)]:gap-1" dir="ltr">
         {letters.map((l) => {
           const got = found.includes(l);
@@ -337,7 +324,7 @@ export function WayHint({ lang, ko, name }: { lang: WorldLang; ko: string; name:
   const c = WORLD_COPY[lang];
   return (
     <div role="status" className="flex items-center gap-2 rounded-full bg-charcoal/80 px-4 py-1.5 text-ivory motion-safe:animate-in motion-safe:fade-in">
-      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ivory/60">{c.wayEyebrow}</span>
+      <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-ivory/60">{c.wayEyebrow}</span>
       <span lang="ko" dir="ltr" className="font-ko text-base font-bold leading-tight">
         {ko}
       </span>

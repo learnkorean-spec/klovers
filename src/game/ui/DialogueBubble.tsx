@@ -128,7 +128,7 @@ export default function DialogueBubble({
             {copy.infoStats.map((st) => (
               <div key={st.label} className="rounded-2xl bg-white px-4 py-1.5">
                 <p className="font-display text-2xl font-extrabold leading-none">{st.big}</p>
-                <p className="text-[11px] font-semibold text-charcoal/70">{st.label}</p>
+                <p className="text-[12px] font-semibold text-charcoal/70">{st.label}</p>
               </div>
             ))}
           </div>
@@ -211,16 +211,16 @@ export default function DialogueBubble({
       // centre (over-the-shoulder camera), so the note sits to the right —
       // on a portrait phone, under the top bar. Short screens get a compact
       // card that always fits.
-      className="pointer-events-auto absolute left-1/2 top-[6rem] flex max-h-[calc(100dvh-9rem)] w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center gap-1.5 overflow-y-auto rounded-3xl border-b-4 border-klovers-yellow bg-ivory/95 px-5 pb-3 pt-3 text-center text-charcoal shadow-xl motion-safe:animate-in motion-safe:fade-in landscape:left-auto landscape:right-[max(1rem,4vw)] landscape:top-1/2 landscape:-translate-y-1/2 landscape:translate-x-0 [@media(max-height:500px)]:max-h-[calc(100dvh-5.5rem)] [@media(max-height:500px)]:landscape:top-[calc(50%+1.6rem)] [@media(max-height:500px)]:gap-1 [@media(max-height:500px)]:py-2"
+      className="pointer-events-auto absolute left-1/2 top-[6rem] flex max-h-[calc(100dvh-9rem-var(--bottom-slot-h,0px))] w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center gap-1.5 overflow-y-auto rounded-3xl border-b-4 border-klovers-yellow bg-ivory/95 px-5 pb-3 pt-3 text-center text-charcoal shadow-xl motion-safe:animate-in motion-safe:fade-in landscape:left-auto landscape:right-[max(1rem,4vw)] landscape:top-[calc(50%-var(--bottom-slot-h,0px)/2)] landscape:-translate-y-1/2 landscape:translate-x-0 [@media(max-height:500px)]:max-h-[calc(100dvh-5.5rem-var(--bottom-slot-h,0px))] [@media(max-height:500px)]:landscape:top-[calc(50%+1.6rem-var(--bottom-slot-h,0px)/2)] [@media(max-height:500px)]:gap-1 [@media(max-height:500px)]:py-2"
     >
-      {name && <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/60">{name}</p>}
+      {name && <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-charcoal/60">{name}</p>}
       <p lang="ko" dir="ltr" className={`font-ko font-bold leading-snug ${big ? "text-5xl [@media(max-height:500px)]:text-3xl" : "text-2xl [@media(max-height:500px)]:text-xl"}`} style={{ wordBreak: "keep-all" }}>
         {ko}
       </p>
       {lines}
       {listenable && (
         // The two steps, always named: hear it, then say it.
-        <ol dir={lang === "ar" ? "rtl" : "ltr"} className="flex items-center gap-1.5 pt-1 text-[11px] font-bold text-charcoal/60" aria-label={copy.card.steps.join(" → ")}>
+        <ol dir={lang === "ar" ? "rtl" : "ltr"} className="flex items-center gap-1.5 pt-1 text-[12px] font-bold text-charcoal/60" aria-label={copy.card.steps.join(" → ")}>
           {copy.card.steps.map((label, i) => (
             <li key={label} className="flex items-center gap-1.5">
               {i > 0 && <span aria-hidden="true" className="text-charcoal/35">{lang === "ar" ? "←" : "→"}</span>}

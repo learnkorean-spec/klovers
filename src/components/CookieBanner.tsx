@@ -1,5 +1,5 @@
 import { de } from "@/i18n/deRuntime";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -54,10 +54,31 @@ const CookieBanner = () => {
     setShow(false);
   };
 
-  if (!show || !allowed || inAdmin) return null;
+  // How much of the screen's bottom the notice really covers, for screens that
+  // must keep their own buttons clear of it (KLOVERS World): --bottom-slot-h.
+  const bar = useRef<HTMLDivElement>(null);
+  const shown = show && allowed && !inAdmin;
+  useEffect(() => {
+    const el = bar.current;
+    if (!shown || !el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--bottom-slot-h", `${Math.max(0, Math.round(window.innerHeight - el.getBoundingClientRect().top))}px`);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      root.style.removeProperty("--bottom-slot-h");
+    };
+  }, [shown]);
+
+  if (!shown) return null;
 
   return (
     <div
+      ref={bar}
       role="region"
       aria-label={isAr ? "إشعار ملفات تعريف الارتباط" : isId ? "Pemberitahuan cookie" : de("Cookie notice")}
       dir={isAr ? "rtl" : "ltr"}

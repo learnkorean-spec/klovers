@@ -44,7 +44,7 @@ export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { l
   };
 
   return (
-    <div className="absolute inset-0 z-40 flex items-center justify-center bg-charcoal/60 p-3" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="absolute inset-0 z-40 flex items-center justify-center bg-charcoal/60 p-3 pb-[calc(0.75rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
       <div role="dialog" aria-modal="true" aria-label={u.title} dir={lang === "ar" ? "rtl" : "ltr"} className="flex max-h-full w-full max-w-2xl flex-col gap-3 overflow-hidden rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
         <header className="flex items-center gap-3">
           <h2 className="flex-1 font-display text-lg font-bold">{u.title}</h2>
@@ -106,14 +106,14 @@ export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { l
                         <li key={w.ko}>
                           {met.includes(w.ko) ? (
                             <button type="button" onClick={() => speakKorean(w.example ? `${w.ko}. ${w.example.ko}` : w.ko)} className="relative flex h-full min-h-20 w-full flex-col items-center justify-center rounded-2xl border-2 border-charcoal/10 bg-white p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-charcoal">
-                              {misheard.includes(w.ko) && <span className="mb-1 rounded-full bg-klovers-yellow px-2 text-[10px] font-bold">{u.again2}</span>}
+                              {misheard.includes(w.ko) && <span className="mb-1 rounded-full bg-klovers-yellow px-2 text-[12px] font-bold">{u.again2}</span>}
                               <span lang="ko" dir="ltr" className="font-ko text-xl font-bold">
                                 {w.ko}
                               </span>
-                              <span className="text-[11px] text-charcoal/60">{w.roman}</span>
+                              <span className="text-[12px] text-charcoal/60">{w.roman}</span>
                               <span className="text-xs font-semibold">{w.meaning}</span>
                               {w.example && (
-                                <span lang="ko" dir="ltr" className="mt-1 font-ko text-[11px] text-charcoal/60">
+                                <span lang="ko" dir="ltr" className="mt-1 font-ko text-[12px] text-charcoal/60">
                                   {w.example.ko}
                                 </span>
                               )}
@@ -123,7 +123,7 @@ export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { l
                               <span aria-hidden="true" className="text-xl font-bold">
                                 ؟
                               </span>
-                              <span className="text-[11px]">{u.unknown}</span>
+                              <span className="text-[12px]">{u.unknown}</span>
                             </div>
                           )}
                         </li>

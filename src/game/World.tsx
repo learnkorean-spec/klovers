@@ -132,6 +132,8 @@ export interface WorldProps {
   garden?: { words: number; reviewed: number };
   /** Fired after the first frame has rendered — the loading veil can lift. */
   onReady?: () => void;
+  /** The graphics were taken away by the device and did not come back. */
+  onLost?: () => void;
   /** Fired the first time the learner looks around. */
   onFirstLook?: () => void;
   avatar: AvatarId;
@@ -738,6 +740,7 @@ export default function World(props: WorldProps) {
           onStruggle={quality.stillShadows && sunShadows ? () => setSunShadows(false) : quality.post && finish ? () => setFinish(false) : undefined}
         />
       )}
+      <LostGraphics onLost={() => cb.current.onLost?.()} />
       <WatercolorDriver />
       {quality.post && finish && watercolorMode() === "off" && <PostDriver />}
     </Canvas>
@@ -1239,6 +1242,44 @@ function AdaptiveResolution({ max, min, giveAt, onStruggle }: { max: number; min
       setDpr(s.dpr);
     }
   });
+  return null;
+}
+
+/**
+ * The device took the graphics away (WebGL context lost). three.js carries on
+ * by itself when the browser gives them back; if it hasn't two seconds after
+ * the page is in view again, `onLost` asks for a new scene.
+ */
+function LostGraphics({ onLost }: { onLost: () => void }) {
+  const gl = useThree((s) => s.gl);
+  const fn = useRef(onLost);
+  fn.current = onLost;
+  useEffect(() => {
+    const el = gl.domElement;
+    let lost = false;
+    let timer: number | undefined;
+    const wait = () => {
+      window.clearTimeout(timer);
+      if (lost && !document.hidden) timer = window.setTimeout(() => fn.current(), 2000);
+    };
+    const onGone = () => {
+      lost = true;
+      wait();
+    };
+    const onBack = () => {
+      lost = false;
+      window.clearTimeout(timer);
+    };
+    el.addEventListener("webglcontextlost", onGone);
+    el.addEventListener("webglcontextrestored", onBack);
+    document.addEventListener("visibilitychange", wait);
+    return () => {
+      window.clearTimeout(timer);
+      el.removeEventListener("webglcontextlost", onGone);
+      el.removeEventListener("webglcontextrestored", onBack);
+      document.removeEventListener("visibilitychange", wait);
+    };
+  }, [gl]);
   return null;
 }
 

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { SHOP_ITEMS, SHOP_PRICES, wonInKorean, type QuizId, type ShopId } from "../config/interactions";
 import { playClip, playClips, shopClip, stopVoice } from "../systems/voice";
@@ -223,7 +222,6 @@ export default function InteractionCard({
   // session: with the cookie banner unanswered, the Close button sat 100%
   // under it and a scripted click on it timed out. Reserving extra bottom
   // space keeps every card clear of it.
-  const bottomSlotActive = useAnyBottomSlotActive();
   // Chat: saying the fitting reply aloud (where the browser can listen).
   const listenable = useRef(canListen()).current;
   const [saying, setSaying] = useState(false);
@@ -782,7 +780,7 @@ export default function InteractionCard({
     const ui = copy.memoryUi;
     body = (
       <>
-        <p className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">
+        <p className="text-[12px] font-bold uppercase tracking-wide text-charcoal/60">
           {ui.label} · {ui.count(memoryNumber, MEMORY_ORDER.length)}
         </p>
         <h2 className="font-display text-xl font-bold">{m.title}</h2>
@@ -891,24 +889,13 @@ export default function InteractionCard({
     // The world stays in view: a light veil, and on wider screens the card
     // sits to one side like a note held up beside the scene.
     <div
-      className={`pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/20 p-4 transition-[padding] sm:justify-end sm:pe-10 lg:pe-20 ${
-        // A bottom-pinned overlay (cookie notice, install prompt — see
-        // bottomLayer.ts) can sit right over this card's own close/answer
-        // buttons on a short phone screen, the way it did the welcome card's
-        // "let's go" button. Confirmed live with the cookie banner
-        // unanswered: the Close button sat fully under it and a scripted
-        // click on it timed out. A bigger reserve than the welcome card's
-        // own, because this card runs taller (quiz buttons, shop rows) and
-        // extra *bottom-only* padding on a centred flex box only shifts the
-        // item's own centre up by half of what's added.
-        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
-      }`}
+      className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/20 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))] sm:justify-end sm:pe-10 lg:pe-20"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-6 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 ${kind === "chat" ? "[@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:p-4" : ""}`}
+        className={`flex max-h-[calc(100dvh-2rem-var(--bottom-slot-h,0px))] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-6 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 ${kind === "chat" ? "[@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:p-4" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         {body}

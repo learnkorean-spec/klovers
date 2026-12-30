@@ -877,16 +877,19 @@ Type, loaded in index.html:
   }
 }
 
-/* KLOVERS World on a phone: the joystick owns the bottom left and the round button the bottom right.
-   Held upright the notice stands above the round button; held sideways, between the two. */
+/* KLOVERS World: Arabic letters join, so they are never spaced apart (Safari breaks the joins). */
+body[data-world="true"] :lang(ar) { letter-spacing: normal !important; }
+
+/* KLOVERS World on a phone. Held upright the notice is a full-width strip at
+   the bottom and the joystick, the round button and the map stand above it
+   (--slot-lift). Held sideways it stands between the joystick and the button. */
+body[data-world="true"] { --slot-lift: var(--bottom-slot-h, 0px); }
 @media (pointer: coarse) {
-  body[data-world="true"] .klovers-consent {
-    inset-inline: auto;
-    right: 0;
-    bottom: 10rem;
-    width: 15rem;
-    padding: 0.5rem;
-  }
+  body[data-world="true"] .klovers-consent { padding: 0.5rem; }
+  body[data-world="true"] .klovers-consent > div { padding: 0.6rem 0.9rem; gap: 0.5rem; }
+}
+@media (orientation: landscape) {
+  body[data-world="true"] { --slot-lift: 0px; }
 }
 @media (pointer: coarse) and (orientation: landscape) {
   body[data-world="true"] .klovers-consent {

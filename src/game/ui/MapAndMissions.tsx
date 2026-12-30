@@ -315,7 +315,7 @@ export function MiniMap({ lang, pose, isOpen, steps, target, size, onOpen, showK
       >
         <canvas ref={ref} style={{ width: size, height: size, display: "block" }} />
       </button>
-      <span data-hud className="flex items-center gap-1.5 rounded-full bg-charcoal/85 px-2.5 py-0.5 text-[11px] font-bold text-ivory">
+      <span data-hud className="flex items-center gap-1.5 rounded-full bg-charcoal/85 px-2.5 py-0.5 text-[12px] font-bold text-ivory">
         <span ref={distRef} className="rounded-full bg-klovers-yellow px-1.5 text-charcoal" style={{ display: "none" }} />
         <span>{c.button}</span>
         {showKey && <kbd className="font-display text-ivory/70">{c.key}</kbd>}
@@ -382,7 +382,7 @@ export function FullMap({ lang, pose, isOpen, onClose, missionRoom }: Omit<MapPr
   };
   const name = (st: Stop) => (st.id === "seoul" ? c.later : copy.rooms[st.id].name);
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/55 p-4" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/55 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
       <div role="dialog" aria-modal="true" aria-label={c.title} className="flex max-h-full w-full max-w-md flex-col items-center gap-2 rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
         <p className="font-display text-lg font-bold">{c.road}</p>
         <div ref={scroller} className="w-full overflow-y-auto overscroll-contain rounded-2xl bg-[#EFE6D2]" style={{ maxHeight: "68vh" }}>
@@ -534,19 +534,19 @@ export function MissionsCard({
               <li key={m.id} className={`flex flex-col gap-1.5 rounded-2xl border-2 p-3 ${isActive ? "border-klovers-yellow bg-charcoal text-ivory" : "border-charcoal/10 bg-white"} ${open ? "" : "opacity-60"}`}>
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-display text-base font-bold leading-tight">{t.title}</p>
-                  <span className="shrink-0 rounded-full bg-charcoal/10 px-2 py-0.5 text-[10px] font-bold" dir="ltr">
+                  <span className="shrink-0 rounded-full bg-charcoal/10 px-2 py-0.5 text-[12px] font-bold" dir="ltr">
                     {missionSteps(m).length}
                   </span>
                 </div>
                 <p className={`text-xs ${isActive ? "text-ivory/80" : "text-charcoal/70"}`}>{t.line}</p>
-                <p className={`text-[11px] font-semibold ${isActive ? "text-ivory/70" : "text-charcoal/55"}`}>
+                <p className={`text-[12px] font-semibold ${isActive ? "text-ivory/70" : "text-charcoal/55"}`}>
                   {copy.rooms[m.room].name}
                   {m.seconds ? ` · ${u.timed} ${mmss(m.seconds)}` : ""}
                   {best[m.id] ? ` · ${u.best} ${mmss(best[m.id])}` : ""}
                   {finished ? ` · ${u.done}` : ""}
                 </p>
                 {!open ? (
-                  <p className="text-[11px] font-bold">{u.locked}</p>
+                  <p className="text-[12px] font-bold">{u.locked}</p>
                 ) : isActive ? (
                   <button type="button" onClick={onStop} className="min-h-9 self-start rounded-full border-2 border-ivory/40 px-4 text-xs font-bold">
                     {u.stop}
@@ -564,7 +564,7 @@ export function MissionsCard({
             );
   };
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-4" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
       {/* my-auto: centred when it fits, and scrollable from its very top when it is longer than the screen. */}
       <div role="dialog" aria-modal="true" aria-labelledby="world-missions-title" className="my-auto flex w-full max-w-lg flex-col gap-3 rounded-3xl bg-ivory p-5 text-charcoal shadow-2xl">
         <div className="flex items-center justify-between gap-3">
@@ -586,7 +586,7 @@ export function MissionsCard({
             <section key={c.id} aria-labelledby={`world-chapter-${c.id}`} className={`flex flex-col gap-2 rounded-2xl border-2 p-3 ${here ? "border-charcoal bg-white" : "border-charcoal/10"} ${open ? "" : "opacity-60"}`}>
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">
+                  <p className="text-[12px] font-bold uppercase tracking-wide text-charcoal/60">
                     {s.chapter(n + 1)}
                     {here ? ` · ${s.now}` : complete ? ` · ${s.done}` : !open ? ` · ${u.locked}` : ""}
                   </p>
@@ -605,7 +605,7 @@ export function MissionsCard({
                   <p className="font-display text-base font-bold leading-tight">{RUSH_UI[lang].title}</p>
                   <p className="text-xs text-charcoal/70">{RUSH_UI[lang].line}</p>
                   {rushBest > 0 && (
-                    <p className="text-[11px] font-semibold text-charcoal/55">
+                    <p className="text-[12px] font-semibold text-charcoal/55">
                       {RUSH_UI[lang].best} {rushBest}
                     </p>
                   )}
@@ -642,7 +642,7 @@ export function MissionsCard({
               {/* Cluby's memory of this chapter: kept here once it has returned. Never before he has hatched. */}
               {clubyHere && open && remembered.includes(MEMORY_OF[c.id]) && (
                 <div className="rounded-xl bg-klovers-green/25 p-3">
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">
+                  <p className="text-[12px] font-bold uppercase tracking-wide text-charcoal/60">
                     {copy.memoryUi.label} · {memoryText(lang, MEMORY_OF[c.id]).title}
                   </p>
                   <p className="pt-1 text-sm text-charcoal/85">{memoryText(lang, MEMORY_OF[c.id]).text}</p>
@@ -659,7 +659,7 @@ export function MissionsCard({
           );
         })}
         <section aria-labelledby="world-chapter-side" className="flex flex-col gap-2">
-          <h3 id="world-chapter-side" className="text-[11px] font-bold uppercase tracking-wide text-charcoal/60">
+          <h3 id="world-chapter-side" className="text-[12px] font-bold uppercase tracking-wide text-charcoal/60">
             {s.side}
           </h3>
           <ul className="grid gap-2 sm:grid-cols-2">{SIDE_MISSIONS.map(row)}</ul>
@@ -682,7 +682,7 @@ export function MissionChip({ lang, id, count, total, timeLeft, onOpen }: { lang
     >
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-klovers-yellow" />
       <span className="flex flex-col">
-        <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">
+        <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ivory/60">
           {copy.missionUi.active}
           <span className="rounded-full bg-ivory/15 px-1.5 py-px tracking-normal text-ivory/85" dir="ltr">
             {count}/{total}
@@ -719,7 +719,7 @@ export function NextChip({ lang, mission, more, signedIn, onStart, onLearn }: { 
       className="pointer-events-auto flex max-w-[17rem] items-center gap-3 rounded-2xl bg-charcoal/85 py-2 pe-2 ps-3 text-start text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-klovers-yellow motion-safe:animate-in motion-safe:fade-in"
     >
       <span className="flex min-w-0 flex-col">
-        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">{mission ? u.next : u.allDone}</span>
+        <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-ivory/60">{mission ? u.next : u.allDone}</span>
         <span className="text-sm font-semibold leading-snug">{mission ? copy.missions[mission].title : u.moreOpens}</span>
       </span>
       <span className="shrink-0 rounded-full bg-klovers-yellow px-3 py-1.5 text-xs font-bold text-charcoal">{mission ? u.start : signedIn ? u.learn : u.learnGuest}</span>
@@ -733,7 +733,7 @@ export function GatherChip({ lang, here, onGo }: { lang: WorldLang; here: boolea
   return (
     <div className="pointer-events-auto flex max-w-[17rem] items-center gap-3 rounded-2xl bg-charcoal/85 py-2 pe-2 ps-3 text-start text-ivory motion-safe:animate-in motion-safe:fade-in">
       <span className="flex min-w-0 flex-col pe-1">
-        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/60">{u.chip}</span>
+        <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-ivory/60">{u.chip}</span>
         <span className="text-sm font-semibold leading-snug">{u.chipLine}</span>
       </span>
       {!here && (

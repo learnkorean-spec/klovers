@@ -1,7 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useAnyBottomSlotActive } from "@/lib/bottomLayer";
 import { useSEO } from "@/hooks/useSEO";
 import { eggStageSeen, isClubyAwake } from "@/lib/clubyAwake";
 import { WORLD_COPY, type WorldLang } from "@/game/config/copy";
@@ -161,12 +160,9 @@ function Notice({ title, line, children }: { title: string; line: string; childr
   // welcome card): confirmed live that the no-WebGL and error screens' own
   // "back to games" button sat fully under an unanswered banner on a short
   // phone, with no way out of the page. Same fix, same tuned reserve.
-  const bottomSlotActive = useAnyBottomSlotActive();
   return (
     <div
-      className={`absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory transition-[padding] ${
-        bottomSlotActive ? "pb-[23rem] sm:pb-[14rem]" : ""
-      }`}
+      className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-charcoal px-6 text-center text-ivory pb-[calc(1rem+var(--bottom-slot-h,0px))]"
     >
       <h1 className="font-display text-2xl font-bold">{title}</h1>
       <p className="max-w-md text-sm text-ivory/80">{line}</p>
@@ -191,7 +187,6 @@ const WorldPage = () => {
   // reaches to on a phone — confirmed live: in English the banner's centered
   // card spans wide enough to fully cover it, a dead button, same bug class
   // as the joystick/cards already fixed elsewhere (Joystick.tsx, GatheringCard.tsx).
-  const bottomSlotActive = useAnyBottomSlotActive();
   const [ready, setReady] = useState(false);
   const [looked, setLooked] = useState(false);
   const [moved, setMoved] = useState(false);
@@ -222,6 +217,20 @@ const WorldPage = () => {
   const wayTimer = useRef<number>();
   const [idle, setIdle] = useState(false);
   const [currentRoom, setCurrentRoom] = useState<RoomId>("courtyard");
+  // A phone short of memory can take the 3D picture away (another app, a
+  // call, a locked screen): it stays black for good. The scene is then built
+  // again in the same room; everything learned lives outside it.
+  const [sceneNo, setSceneNo] = useState(0);
+  const revivedIn = useRef<RoomId>("courtyard");
+  const revive = () => {
+    revivedIn.current = currentRoom;
+    setReady(false);
+    setSequence(false);
+    setFading(false);
+    setFocus(null);
+    setNearby([]);
+    setSceneNo((n) => n + 1);
+  };
   const [helpOpen, setHelpOpen] = useState(false);
   // Returning learners who finished the tutorial never see it again unasked.
   const [tutorialGone, setTutorialGone] = useState(() => loadWorldState().tutorialDone);
@@ -878,7 +887,7 @@ const WorldPage = () => {
     <main
       id="main-content"
       aria-label={copy.seoTitle}
-      className="fixed inset-0 z-[90] overflow-hidden bg-charcoal"
+      className="fixed inset-0 z-[90] touch-manipulation overflow-hidden overscroll-none bg-charcoal"
     >
       <h1 className="sr-only">{copy.seoTitle}</h1>
       {!webgl ? (
@@ -906,16 +915,18 @@ const WorldPage = () => {
           >
             <Suspense fallback={null}>
               <World
+                key={sceneNo}
+                onLost={revive}
                 onReady={() => {
                   setReady(true);
                   // First thing seen: the world's name, then where one stands
                   // (after the welcome card on a first visit).
-                  if (savedRef.current.welcomed) arrive(startRoom, true);
+                  if (savedRef.current.welcomed) arrive(sceneNo ? revivedIn.current : startRoom, !sceneNo);
                 }}
                 onFirstLook={() => setLooked(true)}
                 onFirstMove={() => setMoved(true)}
                 onIdle={setIdle}
-                startRoom={startRoom}
+                startRoom={sceneNo ? revivedIn.current : startRoom}
                 avatar={avatar}
                 access={access}
                 clubyAwake={clubyAwake}
@@ -1121,7 +1132,7 @@ const WorldPage = () => {
                 sequence={sequence}
                 cardOpen={card !== null || bubble !== null || welcoming || missionsOpen || mapOpen || gatherOpen || rushOpen || albumOpen}
                 onSkip={() => api.current?.skip()}
-                landscapeTip={isTouch && portrait && !tipDismissed && !card && !bubble}
+                landscapeTip={isTouch && portrait && !tipDismissed && !showControls && !card && !bubble}
                 onDismissTip={() => {
                   setTipDismissed(true);
                   try {
@@ -1135,16 +1146,14 @@ const WorldPage = () => {
             {/* The walking map: a round radar that turns with the view. On a
                 phone it sits under the top-right controls (the joystick owns
                 the bottom-left); on a computer, bottom-left. */}
-            {ready && !welcoming && !card && !missionsOpen && !mapOpen && !albumOpen && !sequence && (
+            {ready && !welcoming && !card && !missionsOpen && !mapOpen && !albumOpen && !sequence && !(isTouch && portrait && showControls) && (
               <div
                 // Phone: bottom right, above the round button (the joystick owns
                 // the bottom left, the HUD the top). Computer: bottom left.
                 className={`pointer-events-none absolute z-[11] transition-[bottom] ${
                   isTouch
                     ? portrait
-                      ? bottomSlotActive
-                        ? "bottom-[21rem] end-4"
-                        : "bottom-[11.5rem] end-4"
+                      ? "bottom-[calc(11.5rem+var(--slot-lift,0px))] end-4"
                       : "end-4 top-[7.4rem] [@media(max-height:500px)]:top-[4.4rem]"
                     : "bottom-5 left-5"
                 }`}
