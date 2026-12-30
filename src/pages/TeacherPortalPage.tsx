@@ -197,7 +197,7 @@ const TeacherPortalPage = () => {
             <p className="leading-relaxed text-muted-foreground">
               {closed
                 ? tr("Thank you for your time. We cannot offer you a place now, and you are welcome to apply again later.", "شكرًا على الوقت والاهتمام. لا يتوفر مكان حاليًا، والتقديم مرة أخرى لاحقًا مرحب به.", "Terima kasih atas waktu Anda. Saat ini belum ada tempat, dan Anda boleh melamar lagi nanti.")
-                : tr("Nothing to do for now. We will email you, and your next steps will open on this page.", "لا يوجد مطلوب الآن. سنرسل بريدًا إلكترونيًا، وستظهر الخطوات التالية في هذه الصفحة.", "Tidak ada yang perlu dilakukan sekarang. Kami akan mengirim email, dan langkah berikutnya muncul di halaman ini.")}
+                : tr("Nothing to do for now. We will email you within one week of your application, and your next steps will open on this page.", "لا يوجد مطلوب الآن. سنرسل بريدًا إلكترونيًا خلال أسبوع من التقديم، وستظهر الخطوات التالية في هذه الصفحة.", "Tidak ada yang perlu dilakukan sekarang. Kami akan mengirim email dalam satu minggu sejak Anda melamar, dan langkah berikutnya muncul di halaman ini.")}
             </p>
           </div>
         </section>

@@ -37,7 +37,7 @@ describe("teacher application rules", () => {
     expect(availabilityReady({ availability: {}, timezone: "Africa/Cairo" })).toBe(false);
   });
   it("writes the email in the applicant's language, escaped, with no long dashes", () => {
-    for (const lang of ["en", "ar", "id"]) for (const kind of ["received", "accepted"] as const) {
+    for (const lang of ["en", "ar", "id", "de", "zh"]) for (const kind of ["received", "accepted"] as const) {
       const m = buildTeacherEmail(kind, lang, "<b>Sam</b>", "https://kloversegy.com/teach-with-us/my/x");
       expect(m.html).not.toContain("<b>Sam");
       expect(m.html + m.subject + m.text).not.toMatch(/[—–]/);
@@ -45,6 +45,15 @@ describe("teacher application rules", () => {
       expect(TEACHER_WHATSAPP).toBe(WHATSAPP_BASE);
       expect(m.html).toContain(WHATSAPP_BASE);
       expect(m.text).toContain(WHATSAPP_BASE);
+    }
+  });
+  it("promises an answer within one week in every language of the page", () => {
+    const week = { en: "within one week", ar: "خلال أسبوع", id: "dalam satu minggu", de: "innerhalb einer Woche", zh: "一周内" };
+    for (const [lang, words] of Object.entries(week)) {
+      const m = buildTeacherEmail("received", lang, "Sam", "https://kloversegy.com/teach-with-us/my/x");
+      expect(m.text).toContain(words);
+      expect(m.html).toContain(words);
+      expect(parseApplication({ ...good, ui_language: lang }).row?.ui_language).toBe(lang);
     }
   });
 });

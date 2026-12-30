@@ -63,7 +63,7 @@ export function parseApplication(b: Record<string, unknown>) {
     timezone: cleanTimezone(b.timezone),
     availability: cleanAvailability(b.availability),
     message: str(b.message, 1000) || null,
-    ui_language: ["ar", "en", "id"].includes(b.ui_language as string) ? (b.ui_language as string) : "en",
+    ui_language: ["ar", "en", "id", "de", "zh"].includes(b.ui_language as string) ? (b.ui_language as string) : "en",
   };
   const missing: string[] = [];
   if (row.full_name.length < 2) missing.push("full_name");
@@ -91,6 +91,8 @@ const ASK: Record<string, string> = {
   en: "Questions? Message us on WhatsApp",
   ar: "للاستفسار، يمكن مراسلتنا عبر واتساب",
   id: "Ada pertanyaan? Kirim pesan lewat WhatsApp",
+  de: "Fragen? Schreib uns auf WhatsApp",
+  zh: "有问题？请在 WhatsApp 上联系我们",
 };
 const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: string[]; cta: string }>> = {
   en: {
@@ -98,7 +100,7 @@ const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: st
       subject: "We received your application to teach with Klovers",
       hi: "Hi",
       lines: [
-        "Thank you for applying to teach with Klovers. Your application is saved and we read every one ourselves.",
+        "Thank you for applying to teach with Klovers. Your application is saved and we read every one ourselves. You will have our answer by email within one week.",
         "This private link shows where your application stands. Please keep it to yourself.",
       ],
       cta: "See my application",
@@ -118,7 +120,7 @@ const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: st
       subject: "وصلنا طلب التدريس مع كلوفرز",
       hi: "مرحبًا",
       lines: [
-        "شكرًا على التقديم للتدريس مع كلوفرز. الطلب محفوظ، ونقرأ كل طلب بأنفسنا.",
+        "شكرًا على التقديم للتدريس مع كلوفرز. الطلب محفوظ، ونقرأ كل طلب بأنفسنا. سيصل ردنا عبر البريد الإلكتروني خلال أسبوع.",
         "يوضح هذا الرابط الخاص مرحلة الطلب. يُرجى عدم مشاركته مع أحد.",
       ],
       cta: "متابعة الطلب",
@@ -138,7 +140,7 @@ const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: st
       subject: "Lamaran mengajar Anda di Klovers sudah kami terima",
       hi: "Halo",
       lines: [
-        "Terima kasih sudah melamar untuk mengajar di Klovers. Lamaran Anda tersimpan dan kami membaca semuanya sendiri.",
+        "Terima kasih sudah melamar untuk mengajar di Klovers. Lamaran Anda tersimpan dan kami membaca semuanya sendiri. Jawaban kami akan Anda terima lewat email dalam satu minggu.",
         "Tautan pribadi ini menunjukkan tahap lamaran Anda. Mohon jangan dibagikan.",
       ],
       cta: "Lihat lamaran saya",
@@ -151,6 +153,46 @@ const COPY: Record<string, Record<Kind, { subject: string; hi: string; lines: st
         "Halaman pribadi Anda kini menampilkan langkah sebelum kelas pertama. Awalnya cepat: foto, beberapa kalimat tentang Anda, dan waktu luang Anda.",
       ],
       cta: "Mulai langkah saya",
+    },
+  },
+  de: {
+    received: {
+      subject: "Wir haben deine Bewerbung als Lehrkraft bei Klovers erhalten",
+      hi: "Hallo",
+      lines: [
+        "Danke für deine Bewerbung als Lehrkraft bei Klovers. Sie ist gespeichert, und wir lesen jede selbst. Unsere Antwort bekommst du innerhalb einer Woche per E-Mail.",
+        "Dieser private Link zeigt dir den Stand deiner Bewerbung. Bitte gib ihn nicht weiter.",
+      ],
+      cta: "Meine Bewerbung ansehen",
+    },
+    accepted: {
+      subject: "Willkommen im Klovers Team",
+      hi: "Willkommen",
+      lines: [
+        "Deine Bewerbung wurde angenommen, und wir freuen uns, dass du dabei bist.",
+        "Deine private Seite zeigt jetzt die Schritte vor deiner ersten Stunde. Die ersten gehen schnell: ein Foto, ein paar Zeilen über dich und deine freien Zeiten.",
+      ],
+      cta: "Meine Schritte beginnen",
+    },
+  },
+  zh: {
+    received: {
+      subject: "我们已收到你在 Klovers 任教的申请",
+      hi: "你好",
+      lines: [
+        "感谢你申请在 Klovers 任教。申请已保存，每一份我们都会亲自阅读，并在一周内通过邮件回复你。",
+        "这个专属链接显示你的申请进展。请不要转发给别人。",
+      ],
+      cta: "查看我的申请",
+    },
+    accepted: {
+      subject: "欢迎加入 Klovers 教师团队",
+      hi: "欢迎",
+      lines: [
+        "你的申请已通过，很高兴你加入我们。",
+        "你的专属页面现在列出了第一节课之前的步骤。前几步很快：一张照片、几句自我介绍和你的空闲时间。",
+      ],
+      cta: "开始我的步骤",
     },
   },
 };

@@ -189,11 +189,18 @@ const TeachWithUsPage = () => {
               <h1 className="mb-4 text-4xl font-extrabold leading-tight text-foreground md:text-5xl">
                 {tr("Teach with Klovers", "التدريس مع كلوفرز", "Mengajar bersama Klovers")}
               </h1>
-              <p className="mb-8 max-w-prose text-lg leading-relaxed text-muted-foreground">
+              <p className="mb-4 max-w-prose text-lg leading-relaxed text-muted-foreground">
                 {tr(
                   "Today we teach Korean, English, Arabic and Hungarian live online. Teach another language or subject? Apply too.",
                   "نقدم اليوم حصصًا مباشرة أونلاين في الكورية والإنجليزية والعربية والمجرية. والتقديم مفتوح أيضًا لأي لغة أو مجال آخر.",
                   "Saat ini kami mengajar bahasa Korea, Inggris, Arab, dan Hungaria secara online. Mengajar bahasa atau bidang lain? Silakan melamar juga.",
+                )}
+              </p>
+              <p className="mb-8 max-w-prose font-semibold leading-relaxed text-foreground">
+                {tr(
+                  "Apply in about 3 minutes. You get our answer by email within one week.",
+                  "التقديم في نحو 3 دقائق، ويصل ردنا عبر البريد الإلكتروني خلال أسبوع.",
+                  "Lamar dalam sekitar 3 menit. Jawaban kami sampai lewat email dalam satu minggu.",
                 )}
               </p>
               <div className="hidden lg:block"><TeacherPath /></div>
@@ -214,12 +221,12 @@ const TeachWithUsPage = () => {
                           "يوجد طلب مفتوح بهذا البريد. الرابط الخاص موجود في البريد الإلكتروني، ويُنصح بمراجعة الرسائل غير المرغوبة أيضًا.",
                           "Ada lamaran terbuka dari email ini. Tautan pribadi Anda ada di kotak masuk, cek juga folder spam.")
                       : result.emailed
-                        ? tr("We read every application ourselves and reply by email. We also emailed you a private link to follow it.",
-                            "نقرأ كل طلب بأنفسنا ونرد عبر البريد الإلكتروني. أرسلنا أيضًا رابطًا خاصًا لمتابعة الطلب.",
-                            "Kami membaca setiap lamaran sendiri dan membalas lewat email. Tautan pribadi untuk memantaunya juga sudah kami kirim.")
-                        : tr("We read every application ourselves and reply by email. Save the page below to follow it.",
-                            "نقرأ كل طلب بأنفسنا ونرد عبر البريد الإلكتروني. يُنصح بحفظ الصفحة التالية لمتابعة الطلب.",
-                            "Kami membaca setiap lamaran sendiri dan membalas lewat email. Simpan halaman di bawah untuk memantaunya.")}
+                        ? tr("We read every application ourselves and reply by email within one week. We also emailed you a private link to follow it.",
+                            "نقرأ كل طلب بأنفسنا ونرد عبر البريد الإلكتروني خلال أسبوع. أرسلنا أيضًا رابطًا خاصًا لمتابعة الطلب.",
+                            "Kami membaca setiap lamaran sendiri dan membalas lewat email dalam satu minggu. Tautan pribadi untuk memantaunya juga sudah kami kirim.")
+                        : tr("We read every application ourselves and reply by email within one week. Save the page below to follow it.",
+                            "نقرأ كل طلب بأنفسنا ونرد عبر البريد الإلكتروني خلال أسبوع. يُنصح بحفظ الصفحة التالية لمتابعة الطلب.",
+                            "Kami membaca setiap lamaran sendiri dan membalas lewat email dalam satu minggu. Simpan halaman di bawah untuk memantaunya.")}
                   </p>
                   {result.token && (
                     <Button asChild size="lg" className="h-12 rounded-full px-8 text-base font-bold">
