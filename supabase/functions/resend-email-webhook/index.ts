@@ -1,10 +1,11 @@
 // Resend delivery webhook — stamps real delivery status onto whichever table
 // recorded the send: email_logs (transactional) or email_sends (campaigns).
 // Configure in Resend dashboard → Webhooks → add this function URL.
-// Events: email.delivered, email.bounced, email.complained
+// Events: email.delivered, email.bounced, email.complained, email.received
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { isOwnMail, passToOwner, type ReceivedMail } from "../_shared/inboundMail.ts";
 import { Webhook } from "https://esm.sh/svix@1.24.0";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -71,6 +72,17 @@ serve(async (req) => {
 
   if (!type || !emailId) {
     return new Response(JSON.stringify({ ok: true, ignored: "missing type/email_id" }));
+  }
+
+  // A letter somebody sent TO the academy. Only from a verified Resend call:
+  // without a secret anyone could make this function write to Re.
+  if (type === "email.received") {
+    const mail = payload.data as ReceivedMail;
+    if (!WEBHOOK_SECRET || isOwnMail(mail.from ?? "")) return new Response(JSON.stringify({ ok: true, ignored: "own or unverified mail" }));
+    const sendKey = Deno.env.get("RESEND_API_KEY");
+    const ok = !!sendKey && await passToOwner(mail, sendKey, Deno.env.get("RESEND_READ_KEY"));
+    // 500 makes Resend try again; the idempotency key stops doubles.
+    return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 500 });
   }
 
   const HANDLED = ["email.delivered", "email.bounced", "email.complained"];
