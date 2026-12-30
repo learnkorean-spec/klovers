@@ -171,9 +171,9 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{tr("부정문 Complete! ✋", "اكتمل 부정문! ✋")}</h2>
+        <h2 className="text-2xl font-bold">{tr("부정문 Complete!", "اكتمل 부정문!")}</h2>
         <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? tr("🌟 Excellent!", "🌟 ممتاز!") : pct >= 60 ? tr("👍 Good job!", "👍 أحسنت!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("Excellent!", "ممتاز!") : pct >= 60 ? tr("Good job!", "أحسنت!") : tr("Keep practicing!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -200,7 +200,7 @@ const NegationGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? tr("Correct!", "صحيح!") : `${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
           <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}

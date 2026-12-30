@@ -993,7 +993,13 @@ const StudentDashboard = () => {
 
             <SavedAudioCard />
 
-            <ClarityPulse onVote={(clear) => dashEvent({ name: clear ? "dashboard_clear_yes" : "dashboard_clear_no", tab, starter })} />
+            <ClarityPulse
+              onVote={(clear) => {
+                dashEvent({ name: clear ? "dashboard_clear_yes" : "dashboard_clear_no", tab, starter });
+                // Kept for Re on /admin/activity too; a failed save never bothers the student.
+                void (supabase as any).from("dashboard_clarity_votes").insert({ clear, tab, starter }).then(() => {}, () => {});
+              }}
+            />
           </TabsContent>
 
           {/* ── CLASSES: class, package, attendance, account ── */}

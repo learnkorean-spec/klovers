@@ -77,7 +77,7 @@ const FlashcardGame = ({ onGameComplete }: { onGameComplete?: (score: number, to
         <div className="flex items-center justify-between">
           <Badge variant="outline">{tr("Card", "البطاقة")} {index + 1}/{cards.length}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{tr("From your lessons", "من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{knew * 5} XP</Badge>
           </div>
         </div>

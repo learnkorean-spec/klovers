@@ -203,7 +203,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         </div>
         <h2 className="text-2xl font-bold">{tr("Grammar Detective Done!", "انتهت مهمة محقق القواعد!")}</h2>
         <p className="text-muted-foreground">{score}/{totalRounds} {tr("errors caught (", "أخطاء تم اكتشافها (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? tr("🔍 Master Detective!", "🔍 محقق بارع!") : pct >= 60 ? tr("🕵️ Good eye!", "🕵️ ملاحظة دقيقة!") : tr("📚 Keep sharpening!", "📚 واصل التدريب!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("Master Detective!", "محقق بارع!") : pct >= 60 ? tr("Good eye!", "ملاحظة دقيقة!") : tr("Keep sharpening!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -223,7 +223,7 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
       <div className="flex items-center gap-2">
         <Bug className="h-4 w-4 text-muted-foreground" />
         <Badge className={CATEGORY_COLORS[q.category] || ""}>{tg(q.category)}</Badge>
-        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{tr("⚠️ May be correct!", "⚠️ قد تكون الجملة صحيحة!")}</span>}
+        {isTrick && <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{tr("May be correct!", "قد تكون الجملة صحيحة!")}</span>}
       </div>
 
       {/* Sentence */}
@@ -248,8 +248,8 @@ const ErrorCatchGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
           <p className="font-semibold mb-1">
             {selected === q.correct
-              ? `✅ ${tr("Correct!", "صحيح!")} ${isTrick && q.correct === q.error ? tr("The sentence was correct all along!", "كانت الجملة صحيحة من البداية!") : ""}`
-              : `❌ ${tr("Should be:", "الصحيح:")} ${q.correct}`}
+              ? `${tr("Correct!", "صحيح!")} ${isTrick && q.correct === q.error ? tr("The sentence was correct all along!", "كانت الجملة صحيحة من البداية!") : ""}`
+              : `${tr("Should be:", "الصحيح:")} ${q.correct}`}
           </p>
           <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>

@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { useLearningGoals } from "@/hooks/useLearningGoals";
 import { Plus, Trash2, Clock } from "lucide-react";
-import KloverIcon from "@/components/KloverIcon";
+import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -67,15 +67,8 @@ export function LearningGoalsCard() {
     await deleteGoal(goalId);
   };
 
-  const getGoalEmoji = (goalType: string): string => {
-    const emojiMap: Record<string, string> = {
-      daily_vocab: "📚",
-      weekly_lessons: "📖",
-      monthly_xp: "⭐",
-      streak_days: "🔥",
-    };
-    return emojiMap[goalType] || "🎯";
-  };
+  const goalIcon = (goalType: string): KloverIconName =>
+    (({ daily_vocab: "books-stack", weekly_lessons: "klobi-reading", monthly_xp: "growth-chart", streak_days: "calendar-check" }) as Record<string, KloverIconName>)[goalType] ?? "game-checklist-pencil";
 
   if (goals.length === 0) {
     return (
@@ -253,7 +246,7 @@ export function LearningGoalsCard() {
               <div className="flex items-start justify-between">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-lg">{getGoalEmoji(goal.goal_type)}</span>
+                    <KloverIcon name={goalIcon(goal.goal_type)} className="h-7 w-7" />
                     <p className="font-medium text-foreground break-words">{goal.goal_name}</p>
                   </div>
                   <p className="text-xs text-muted-foreground" dir="ltr">

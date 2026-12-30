@@ -4517,6 +4517,7 @@
  "Set a new password for your Klovers account.": "Lege ein neues Passwort für dein Klovers-Konto fest.",
  "The password could not be saved": "Das Passwort konnte nicht gespeichert werden",
  "The server isn't responding. Please try again in a moment.": "Der Server antwortet nicht. Bitte versuch es gleich nochmal.",
+ "This password is well known and easy to guess. Please choose a different one.": "Dieses Passwort ist weit bekannt und leicht zu erraten. Bitte wähle ein anderes.",
  "This password is too weak": "Dieses Passwort ist zu schwach",
  "Please choose a longer password that mixes letters and numbers.": "Bitte wähle ein längeres Passwort mit Buchstaben und Zahlen.",
  "Please try again in a moment.": "Bitte versuch es gleich nochmal.",

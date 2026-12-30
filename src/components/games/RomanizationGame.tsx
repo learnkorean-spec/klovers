@@ -105,7 +105,7 @@ const RomanizationGame = ({ onGameComplete }: { onGameComplete?: (score: number,
         <div className="flex items-center justify-between">
           <Badge variant="outline">{tr("Round", "الجولة")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{tr("From your lessons", "من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>

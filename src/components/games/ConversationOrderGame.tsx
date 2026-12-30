@@ -14,7 +14,7 @@ interface ConversationScene {
 
 const SCENES: ConversationScene[] = [
   {
-    title: "Making a Reservation 📞",
+    title: "Making a Reservation",
     context: "A customer calls a restaurant to make a reservation.",
     lines: [
       { speaker: "A", korean: "여보세요, 거기 식당이에요?", english: "Hello, is this the restaurant?" },
@@ -24,7 +24,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Asking for Help 🤝",
+    title: "Asking for Help",
     context: "A student asks a teacher for help after class.",
     lines: [
       { speaker: "A", korean: "선생님, 잠깐 시간 있으세요?", english: "Teacher, do you have a moment?" },
@@ -34,7 +34,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Buying a Ticket 🎟️",
+    title: "Buying a Ticket",
     context: "Buying a KTX train ticket at the station.",
     lines: [
       { speaker: "A", korean: "서울에서 부산까지 표 한 장 주세요.", english: "One ticket from Seoul to Busan, please." },
@@ -44,7 +44,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "At the Pharmacy 💊",
+    title: "At the Pharmacy",
     context: "Getting medicine for a cold.",
     lines: [
       { speaker: "A", korean: "감기약 있어요?", english: "Do you have cold medicine?" },
@@ -54,7 +54,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Job Interview 💼",
+    title: "Job Interview",
     context: "A candidate at a Korean company interview.",
     lines: [
       { speaker: "B", korean: "자기소개를 해 주세요.", english: "Please introduce yourself." },
@@ -64,7 +64,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Catching Up 📱",
+    title: "Catching Up",
     context: "Two friends texting after not seeing each other.",
     lines: [
       { speaker: "A", korean: "요즘 어떻게 지내요?", english: "How have you been lately?" },
@@ -74,7 +74,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Lost and Found 🔍",
+    title: "Lost and Found",
     context: "Reporting a lost wallet at a department store.",
     lines: [
       { speaker: "A", korean: "실례합니다, 지갑을 잃어버렸어요.", english: "Excuse me, I lost my wallet." },
@@ -84,7 +84,7 @@ const SCENES: ConversationScene[] = [
     ],
   },
   {
-    title: "Planning a Trip ✈️",
+    title: "Planning a Trip",
     context: "Friends planning a trip to Jeju Island.",
     lines: [
       { speaker: "A", korean: "제주도 여행 어때요?", english: "How about a trip to Jeju Island?" },
@@ -173,7 +173,7 @@ const ConversationOrderGame = ({ onGameComplete }: { onGameComplete?: (score: nu
         </div>
         <h2 className="text-2xl font-bold">{tr("Conversation Order Complete!", "اكتمل ترتيب المحادثة!")}</h2>
         <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? tr("🌟 Outstanding!", "🌟 رائع!") : pct >= 50 ? tr("👍 Good effort!", "👍 محاولة جيدة!") : tr("📚 Practice more!", "📚 يفيد التدريب أكثر!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("Outstanding!", "رائع!") : pct >= 50 ? tr("Good effort!", "محاولة جيدة!") : tr("Practice more!", "يفيد التدريب أكثر!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );

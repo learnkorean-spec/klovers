@@ -222,9 +222,9 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{tr("All Stories Complete! 📖", "اكتملت كل القصص! 📖")}</h2>
+        <h2 className="text-2xl font-bold">{tr("All Stories Complete!", "اكتملت كل القصص!")}</h2>
         <p className="text-muted-foreground">{totalScore}/{total} {tr("gaps correct (", "فراغ صحيح (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? tr("🌟 Story master!", "🌟 بطل القصص!") : pct >= 60 ? tr("👍 Great reading!", "👍 قراءة رائعة!") : tr("📚 Keep at it!", "📚 واصل!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("Story master!", "بطل القصص!") : pct >= 60 ? tr("Great reading!", "قراءة رائعة!") : tr("Keep at it!", "واصل!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -283,7 +283,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === gap.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold">{selected === gap.correct ? `✅ ${tr("Correct!", "صحيح!")} "${gap.correct}"` : `❌ ${tr("Answer:", "الإجابة:")} "${gap.correct}"`}</p>
+          <p className="font-semibold">{selected === gap.correct ? `${tr("Correct!", "صحيح!")} "${gap.correct}"` : `${tr("Answer:", "الإجابة:")} "${gap.correct}"`}</p>
         </Card>
       )}
 

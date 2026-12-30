@@ -3,43 +3,22 @@
  *
  * Static on purpose. This page explains what the other admin buttons do, so
  * it must render when everything else is failing: no query, no state, no
- * fetch, no dependency beyond react-router's Link. If the dashboard is broken
- * at 2am, this page still tells her which sessions have been contacted.
+ * fetch, no dependency beyond react-router's Link.
  *
- * The session table is a SNAPSHOT, dated in the page itself, with the query
- * that regenerates it printed underneath. A figure that is visibly a snapshot
- * can be distrusted; a figure that pretends to be live cannot.
+ * No dated numbers on purpose (31 Dec 2026): the live list of sessions, seats
+ * and Meet links is /admin/trials. This page only says how the buttons work.
  */
 import { Link } from "react-router-dom";
 
 const BRAND = "#FFFF00";
 
-type Session = {
-  date: string;
-  local: string;
-  lang: string;
-  n: number;
-  sent: boolean;
-  meet: string;
-};
-
-/** Snapshot, 9 Sep 2026. Regenerate with the SQL printed at the foot of the page. */
-const SESSIONS: Session[] = [
-  { date: "الجمعة ١٨ سبتمبر", local: "٨:٣٠ م", lang: "عربي", n: 9, sent: true, meet: "meet.google.com/siw-icoz-fko" },
-  { date: "السبت ١٩ سبتمبر", local: "٨:٣٠ م", lang: "إنجليزي", n: 10, sent: false, meet: "meet.google.com/oye-khbo-zjc" },
-  { date: "الأحد ٢٠ سبتمبر", local: "٨:٠٠ م", lang: "إنجليزي", n: 10, sent: false, meet: "meet.google.com/tmn-ovdz-sdv" },
-  { date: "الجمعة ٢٥ سبتمبر", local: "٨:٣٠ م", lang: "عربي", n: 8, sent: false, meet: "meet.google.com/qdx-mngs-upq" },
-  { date: "السبت ٢٦ سبتمبر", local: "٨:٣٠ م", lang: "إنجليزي", n: 10, sent: false, meet: "meet.google.com/pww-usge-cpu" },
-  { date: "الأحد ٢٧ سبتمبر", local: "٨:٠٠ م", lang: "إنجليزي", n: 9, sent: false, meet: "meet.google.com/njo-jorg-gbd" },
-];
-
 const STEPS = [
   <>افتحي <Link to="/admin?tab=trials" className="underline decoration-2 underline-offset-4">تبويب الحصص التجريبية</Link>.</>,
   <>من قايمة <Ui>All statuses</Ui> اختاري <Ui>Pending</Ui> — بتخفي الحجوزات الملغية.</>,
   <>انزلي تحت قسم <Ui>TBA — Unscheduled</Ui> خالص. اللي فيه دلوقتي الحجوزات الجارية بس (الملغي مخفي)، وزراره بيعد اللي لسه ما اتبعتلوش.</>,
-  <>دوّري على عنوان الحصة — مثلًا <Ui>Saturday, Sep 19, 2026</Ui>.</>,
+  <>دوّري على عنوان الحصة — مثلًا <Ui>Friday, Jan 8, 2027</Ui>.</>,
   <>اضغطي <Ui go>Ask them to confirm</Ui> جنب العنوان. <b>ده مش إرسال</b> — بيفتح قايمة بالأسماء والعدد.</>,
-  <>طابقي العدد مع الجدول فوق. لو مختلف، اقفلي من غير ضغط.</>,
+  <>طابقي العدد مع صفحة الحصص التجريبية. لو مختلف، اقفلي من غير ضغط.</>,
   <>لو مطابق، اضغطي <Ui go>Send to N</Ui>.</>,
 ];
 
@@ -89,8 +68,6 @@ function H({ children }: { children: React.ReactNode }) {
 }
 
 export default function AdminGuide() {
-  const remaining = SESSIONS.filter((s) => !s.sent).reduce((a, s) => a + s.n, 0);
-
   return (
     <div dir="rtl" className="min-h-screen bg-background text-foreground">
       <header className="bg-[#111] px-5 py-8 text-white">
@@ -101,47 +78,17 @@ export default function AdminGuide() {
           </div>
           <h1 className="mb-2 text-3xl font-bold leading-snug">دليل إرسال دعوات الحصص التجريبية</h1>
           <p className="m-0 text-sm text-neutral-400">
-            الأرقام لقطة من ٩ سبتمبر ٢٠٢٦ — الاستعلام اللي بيجدّدها في آخر الصفحة
+            الخطوات هنا ثابتة. المواعيد والأعداد الحية في صفحة الحصص التجريبية.
           </p>
         </div>
       </header>
 
       <main className="mx-auto max-w-3xl px-5 pb-24 text-[16.5px] leading-[1.85]">
-        <H>فين وصلنا</H>
-        <p className="mb-4 pr-6 text-sm text-muted-foreground">
-          المواعيد بتوقيت القاهرة. في بانكوك زوّدي ٤ ساعات. فاضل <b>{remaining}</b> طالبة.
+        <H>المواعيد والأعداد</H>
+        <p className="mb-4">
+          افتحي <Link to="/admin/trials" className="underline decoration-2 underline-offset-4">صفحة الحصص التجريبية</Link>.
+          هتلاقي كل حصة جاية، وعدد الطلاب، ومين اتسأل ومين رد، ورابط الميت.
         </p>
-
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[15px] tabular-nums">
-            <thead>
-              <tr className="border-b-2 border-foreground text-xs tracking-wide text-muted-foreground">
-                <th className="pb-2 text-right font-medium">الحصة</th>
-                <th className="pb-2 pr-4 text-right font-medium">عندك</th>
-                <th className="pb-2 pr-4 text-right font-medium">اللغة</th>
-                <th className="pb-2 pr-4 text-right font-medium">عدد</th>
-                <th className="pb-2 pr-4 text-right font-medium">الحالة</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SESSIONS.map((s) => (
-                <tr key={s.date} className="border-b border-border last:border-0">
-                  <td className="py-3">{s.date}</td>
-                  <td className="py-3 pr-4">{s.local}</td>
-                  <td className="py-3 pr-4">{s.lang}</td>
-                  <td className="py-3 pr-4 font-semibold">{s.n}</td>
-                  <td className="py-3 pr-4 whitespace-nowrap font-semibold">
-                    {s.sent ? (
-                      <span className="text-emerald-600 dark:text-emerald-400">اتبعت</span>
-                    ) : (
-                      <span className="text-amber-600 dark:text-amber-400">لسه</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
 
         <H>إزاي تبعتي لحصة</H>
         <p className="mb-4 pr-6 text-sm text-muted-foreground">
@@ -187,9 +134,6 @@ export default function AdminGuide() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4">
-          أول دفعة تحضير: <b>١٧ سبتمبر</b>، ٩ رسايل، لحصة ١٨. مش محتاجة منك حاجة.
-        </p>
 
         <H>بعد ما تبعتي</H>
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -217,35 +161,8 @@ export default function AdminGuide() {
           </table>
         </div>
 
-        <H>روابط الميت</H>
-        <p className="mb-4 pr-6 text-sm text-muted-foreground">
-          متسجّلة في النظام وبتتحط في الرسايل لوحدها.
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[15px]">
-            <tbody>
-              {SESSIONS.map((s) => (
-                <tr key={s.meet} className="border-b border-border last:border-0">
-                  <td className="py-3 whitespace-nowrap">{s.date}</td>
-                  <td className="py-3 pr-4 font-mono text-[14px]" dir="ltr">{s.meet}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
         <footer className="mt-14 border-t border-border pt-5 text-sm text-muted-foreground">
-          <p>الأرقام فوق لقطة، مش حية. لتجديدها:</p>
-          <pre dir="ltr" className="mt-2 overflow-x-auto rounded bg-muted p-3 text-[12.5px] leading-relaxed">
-{`select trial_date,
-  count(*) filter (where coalesce(status,'') <> 'cancelled') as live,
-  count(*) filter (where coalesce(status,'') <> 'cancelled'
-                     and attendance_email_sent_at is not null) as asked
-from trial_bookings
-where trial_date >= current_date and trial_date < date '2099-01-01'
-group by trial_date order by trial_date;`}
-          </pre>
-          <p className="mt-4">
+          <p>
             <Link to="/admin/today" className="underline decoration-2 underline-offset-4">
               ← رجوع للوحة
             </Link>

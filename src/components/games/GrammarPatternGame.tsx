@@ -260,7 +260,7 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{tr("All 5 Levels Complete! 🎉", "اكتملت المستويات الخمسة! 🎉")}</h2>
+        <h2 className="text-2xl font-bold">{tr("All 5 Levels Complete!", "اكتملت المستويات الخمسة!")}</h2>
         <p className="text-muted-foreground">{score}/{totalAnswered} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         <div className="flex gap-2 flex-wrap justify-center">
           {LEVELS.map(l => <span key={l.level} className="text-2xl">{l.emoji}</span>)}
@@ -327,7 +327,7 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? tr("Correct!", "صحيح!") : `${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
           <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}

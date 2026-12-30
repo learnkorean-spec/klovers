@@ -141,6 +141,13 @@ const SignUpPage = () => {
         description = t("auth.serviceBusy");
       } else if (error.message?.includes("already registered")) {
         description = t("auth.accountExists") || "An account with this email already exists. Try logging in.";
+      } else if ((error as { code?: string }).code === "weak_password" || /weak|pwned/i.test(error.message ?? "")) {
+        // Leaked-password protection is on since 31 Dec 2026: say what to do, not just "failed".
+        description = language === "ar"
+          ? "كلمة المرور هذه معروفة وسهلة التخمين. يُرجى اختيار كلمة أخرى."
+          : language === "id"
+          ? "Kata sandi ini terlalu umum dan mudah ditebak. Silakan pilih yang lain."
+          : de("This password is well known and easy to guess. Please choose a different one.");
       } else if (error.message?.includes("rate limit")) {
         description = t("auth.rateLimited") || "Too many attempts. Please try again later.";
       }

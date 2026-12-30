@@ -104,7 +104,7 @@ const TypeKoreanGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="flex items-center justify-between">
           <Badge variant="outline">{tr("Round", "الجولة")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLesson && <Badge variant="outline" className="text-xs">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
+            {usingLesson && <Badge variant="outline" className="text-xs">{tr("From your lessons", "من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>
@@ -112,7 +112,7 @@ const TypeKoreanGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
           <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><PenLine className="h-4 w-4" /> {tr("Type the Korean word:", "كتابة الكلمة الكورية:")}</p>
           <p className="text-4xl font-bold text-foreground">{tg(q.meaning)}</p>
           <button onClick={() => setShowHint(h => !h)} className="text-xs text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-            {showHint ? `💡 ${q.romanization}` : tr("Show romanization hint", "اعرض تلميح النطق")}
+            {showHint ? `${q.romanization}` : tr("Show romanization hint", "اعرض تلميح النطق")}
           </button>
           <div className="flex gap-2 justify-center">
             <input

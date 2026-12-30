@@ -73,7 +73,7 @@ export function AchievementMilestoneCard() {
       {newlyAchieved && (
         <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
           <div className="animate-bounce text-center">
-            <div className="text-6xl mb-4">🎉</div>
+            <div className="mb-4 flex justify-center"><KloverIcon name="game-klobi-thumbsup" className="h-24 w-24" /></div>
             <p className="text-2xl font-bold text-amber-700">
               {milestoneLabel(newlyAchieved, language)}
             </p>
@@ -177,7 +177,7 @@ export function AchievementMilestoneCard() {
           <div className="p-3 rounded-lg bg-muted/50 border border-border text-center">
             <p className="text-xs text-muted-foreground">
               {completionPercentage === 100
-                ? tr("🌟 Amazing! You've achieved all milestones!", "🌟 رائع! حققت كل الإنجازات!")
+                ? tr("Amazing! You've achieved all milestones!", "رائع! حققت كل الإنجازات!")
                 : tr(deT`${100 - completionPercentage}% to go! Keep learning and unlock more achievements.`, `باقي ${100 - completionPercentage}%! واصل التعلّم لفتح إنجازات أكثر.`)}
             </p>
           </div>

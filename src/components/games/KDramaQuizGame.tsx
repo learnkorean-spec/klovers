@@ -121,7 +121,7 @@ const KDramaQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="flex items-center justify-between">
           <Badge variant="outline">{t("games.round")} {round + 1}/{totalRounds}</Badge>
           <div className="flex items-center gap-2">
-            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{tr("📚 From your lessons", "📚 من دروسك")}</Badge>}
+            {usingLessonVocab && <Badge variant="outline" className="text-xs gap-1">{tr("From your lessons", "من دروسك")}</Badge>}
             <Badge variant="secondary"><Sparkles className="h-3 w-3 mr-1" />{score * 5} XP</Badge>
           </div>
         </div>

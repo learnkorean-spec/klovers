@@ -4517,6 +4517,7 @@
  "Set a new password for your Klovers account.": "为你的 Klovers 账号设置新密码。",
  "The password could not be saved": "密码保存失败",
  "The server isn't responding. Please try again in a moment.": "服务器没有响应，请稍后再试。",
+ "This password is well known and easy to guess. Please choose a different one.": "这个密码太常见，容易被猜到。请换一个。",
  "This password is too weak": "密码强度太低",
  "Please choose a longer password that mixes letters and numbers.": "请设置更长的密码，同时包含字母和数字。",
  "Please try again in a moment.": "请稍后再试。",

@@ -22,6 +22,7 @@ import LanguageUrlSync from "./components/LanguageUrlSync";
 import RouteScroll from "@/components/RouteScroll";
 
 // Route guards — kept eager (tiny, needed immediately)
+import KoreanLangTagger from "./components/KoreanLangTagger";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import AuthProtectedRoute from "./components/AuthProtectedRoute";
 import ConfirmHost from "@/components/ConfirmHost";
@@ -250,6 +251,7 @@ const App = () => (
         <AppInner />
         <WhatsAppButton />
         <MessageBoxHost />
+        <KoreanLangTagger />
         <ServiceDownBanner />
         <BrowserRouter>
           <CookieBanner />

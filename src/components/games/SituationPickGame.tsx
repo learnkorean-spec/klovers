@@ -164,7 +164,7 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
         </div>
         <h2 className="text-2xl font-bold">{tr("Cultural Expert!", "خبير في الثقافة الكورية!")}</h2>
         <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
-        <div className="text-3xl">{pct >= 80 ? tr("🌟 You'd fit right in Korea!", "🌟 كأنك تعيش في كوريا!") : pct >= 60 ? tr("👍 Getting culturally fluent!", "👍 تقترب من إتقان الثقافة!") : tr("📚 Study the culture more!", "📚 تعرّف على الثقافة أكثر!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("You'd fit right in Korea!", "كأنك تعيش في كوريا!") : pct >= 60 ? tr("Getting culturally fluent!", "تقترب من إتقان الثقافة!") : tr("Study the culture more!", "تعرّف على الثقافة أكثر!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -193,7 +193,7 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === s.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === s.correct ? tr("✅ Perfect!", "✅ ممتاز!") : `❌ ${tr("Best answer:", "أفضل إجابة:")} ${s.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === s.correct ? tr("Perfect!", "ممتاز!") : `${tr("Best answer:", "أفضل إجابة:")} ${s.correct}`}</p>
           <p className="text-xs text-muted-foreground">{tg(s.explanation)}</p>
         </Card>
       )}

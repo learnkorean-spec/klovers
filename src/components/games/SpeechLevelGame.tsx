@@ -190,7 +190,7 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
           <h2 className="text-2xl font-bold">{tr("Speech Level Master!", "إتقان مستويات الكلام!")}</h2>
           <p className="text-muted-foreground mt-1">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         </div>
-        <div className="text-3xl">{pct >= 80 ? tr("🎖️ Excellent!", "🎖️ ممتاز!") : pct >= 60 ? tr("👍 Good job!", "👍 أحسنت!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <div className="text-3xl">{pct >= 80 ? tr("Excellent!", "ممتاز!") : pct >= 60 ? tr("Good job!", "أحسنت!") : tr("Keep practicing!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -222,7 +222,7 @@ const SpeechLevelGame = ({ onGameComplete }: { onGameComplete?: (score: number, 
 
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === q.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === q.correct ? tr("Correct!", "صحيح!") : `${tr("Answer:", "الإجابة:")} ${q.correct}`}</p>
           <p className="text-xs text-muted-foreground">{tg(q.explanation)}</p>
         </Card>
       )}

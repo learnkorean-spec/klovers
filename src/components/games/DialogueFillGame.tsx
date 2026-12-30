@@ -19,7 +19,7 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    title: "At a Café ☕",
+    title: "At a Café",
     context: "You're ordering coffee at a Korean café.",
     dialogue: [
       { speaker: "A", text: "어서 오세요! 뭘 드릴까요?", english: "Welcome! What can I get you?" },
@@ -31,7 +31,7 @@ const SCENES: Scene[] = [
     explanation: "주세요 = 'please give me'. Use it when ordering or requesting something politely.",
   },
   {
-    title: "Meeting a Friend 👋",
+    title: "Meeting a Friend",
     context: "You run into a Korean friend you haven't seen in a while.",
     dialogue: [
       { speaker: "A", text: "오랜만이에요! 잘 지냈어요?", english: "Long time no see! Have you been well?" },
@@ -43,7 +43,7 @@ const SCENES: Scene[] = [
     explanation: "어떻게 지냈어요? = 'How have you been?': the natural follow-up when replying to this greeting.",
   },
   {
-    title: "Asking for Directions 🗺️",
+    title: "Asking for Directions",
     context: "You're lost and need to find the subway station.",
     dialogue: [
       { speaker: "A", text: "지하철역이 어디 있어요?", english: "Where is the subway station?" },
@@ -55,7 +55,7 @@ const SCENES: Scene[] = [
     explanation: "직진하다 = go straight, 왼쪽 = left, -고 = and then. Directions use -세요 for polite commands.",
   },
   {
-    title: "Studying Together 📚",
+    title: "Studying Together",
     context: "You're asking a classmate to study together.",
     dialogue: [
       { speaker: "A", text: "오늘 같이 공부할 수 있어요?", english: "Can we study together today?" },
@@ -67,7 +67,7 @@ const SCENES: Scene[] = [
     explanation: "약속 = promise / appointment / plans. 다른 약속이 있어요 is the natural way to say 'I have other plans'.",
   },
   {
-    title: "At a Restaurant 🍽️",
+    title: "At a Restaurant",
     context: "The waiter asks if you enjoyed your meal.",
     dialogue: [
       { speaker: "A", text: "음식이 맛있었어요?", english: "Was the food delicious?" },
@@ -79,7 +79,7 @@ const SCENES: Scene[] = [
     explanation: "맛있었어요 = past tense of 맛있다 (delicious). 정말 = really/very. 감사합니다 = thank you (formal).",
   },
   {
-    title: "Making Plans 📅",
+    title: "Making Plans",
     context: "A friend invites you to see a movie on Saturday.",
     dialogue: [
       { speaker: "A", text: "토요일에 영화 보러 갈래요?", english: "Do you want to go see a movie on Saturday?" },
@@ -91,7 +91,7 @@ const SCENES: Scene[] = [
     explanation: "좋아요! = Great! / Sounds good! 몇 시에요? = What time?: a natural follow-up to accepting plans.",
   },
   {
-    title: "Shopping 🛍️",
+    title: "Shopping",
     context: "You want to try on clothes in a store.",
     dialogue: [
       { speaker: "A", text: "도와드릴까요?", english: "Can I help you?" },
@@ -103,7 +103,7 @@ const SCENES: Scene[] = [
     explanation: "-어 봐도 돼요? = 'Is it okay to try ~?' The 봐도 되다 pattern asks for permission to do something.",
   },
   {
-    title: "Introducing Yourself 🤝",
+    title: "Introducing Yourself",
     context: "First day of Korean class: introducing yourself.",
     dialogue: [
       { speaker: "A", text: "안녕하세요! 이름이 뭐예요?", english: "Hello! What's your name?" },
@@ -115,7 +115,7 @@ const SCENES: Scene[] = [
     explanation: "저는 [name]예요/이에요 = 'I am [name]'. 반가워요 = 'Nice to meet you' (informal polite).",
   },
   {
-    title: "At the Doctor 🏥",
+    title: "At the Doctor",
     context: "You're at the clinic and the doctor asks about your symptoms.",
     dialogue: [
       { speaker: "A", text: "어디가 아프세요?", english: "Where does it hurt?" },
@@ -127,7 +127,7 @@ const SCENES: Scene[] = [
     explanation: "머리 = head, 아프다 = to hurt, -고 = and, 열이 있다 = to have a fever. -고 connects two related facts.",
   },
   {
-    title: "Apologising 😅",
+    title: "Apologising",
     context: "You accidentally bumped into someone.",
     dialogue: [
       { speaker: "A", text: "아, 죄송합니다!", english: "Oh, I'm sorry!" },
@@ -200,7 +200,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
           <h2 className="text-2xl font-bold text-foreground">{tr("Conversation Complete!", "اكتملت المحادثة!")}</h2>
           <p className="text-muted-foreground mt-1">{tr("You got", "النتيجة")} {score} {tr("out of", "من")} {totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         </div>
-        <div className="text-4xl font-bold text-primary">{pct >= 80 ? tr("🌟 Excellent!", "🌟 ممتاز!") : pct >= 60 ? tr("👍 Good job!", "👍 أحسنت!") : tr("📚 Keep practicing!", "📚 واصل التدريب!")}</div>
+        <div className="text-4xl font-bold text-primary">{pct >= 80 ? tr("Excellent!", "ممتاز!") : pct >= 60 ? tr("Good job!", "أحسنت!") : tr("Keep practicing!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );
@@ -257,7 +257,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
       {/* Feedback */}
       {selected && (
         <Card className={`p-3 border-l-4 text-sm ${selected === scene.correct ? "border-green-500 bg-green-50 dark:bg-green-950/30" : "border-red-500 bg-red-50 dark:bg-red-950/30"}`}>
-          <p className="font-semibold mb-1">{selected === scene.correct ? tr("✅ Correct!", "✅ صحيح!") : `❌ ${tr("The answer was:", "الإجابة:")} ${scene.correct}`}</p>
+          <p className="font-semibold mb-1">{selected === scene.correct ? tr("Correct!", "صحيح!") : `${tr("The answer was:", "الإجابة:")} ${scene.correct}`}</p>
           <p className="text-muted-foreground text-xs">{tg(scene.explanation)}</p>
         </Card>
       )}

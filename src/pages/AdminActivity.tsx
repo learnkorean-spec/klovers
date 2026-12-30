@@ -47,6 +47,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import AdminShell from "@/components/admin/AdminShell";
+import ClarityVotes from "@/components/admin/ClarityVotes";
 import { useWeekReview, WEEK_DAYS } from "@/hooks/admin/useWeekReview";
 import { useCountryBreakdown, NO_COUNTRY } from "@/hooks/admin/useCountryBreakdown";
 import {
@@ -242,6 +243,14 @@ const AdminActivity = () => {
                     </CardContent>
                   </Card>
                 )}
+              </Section>
+
+              {/* IS THE DASHBOARD CLEAR? */}
+              <Section
+                title="IS THE STUDENT DASHBOARD CLEAR?"
+                note="What students answered to the one question at the bottom of their dashboard, all time."
+              >
+                <ClarityVotes />
               </Section>
 
               {/* WHERE THEY COME FROM */}
