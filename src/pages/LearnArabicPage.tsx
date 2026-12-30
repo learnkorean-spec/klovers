@@ -639,6 +639,14 @@ const LearnArabicPage = () => {
                 ar: "مرحبًا، أرغب في حجز حصة عربية تجريبية مجانية لكن المواعيد المتاحة لا تناسبني. هل يمكننا الاتفاق على موعد آخر؟",
               }}
             />
+            {/* Free letters sheet (31 Dec 2026), the twin of Buda's. English only: it teaches Arabic to foreigners. */}
+            <div className="mt-6 flex justify-center">
+              <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal rounded-full py-2 text-center">
+                <a href="/books/Maktub-Arabic-Alphabet-Sheet-EN.pdf" download target="_blank" rel="noopener">
+                  {tr("Free Arabic alphabet sheet (PDF)", "ورقة الحروف العربية المجانية (PDF بالإنجليزية)")}
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 
