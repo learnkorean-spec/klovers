@@ -53,7 +53,7 @@ const TZ_TO_COUNTRY: Record<string, string> = {
   "America/New_York": "United States", "America/Los_Angeles": "United States",
   "America/Chicago": "United States", "America/Toronto": "Canada",
   "Europe/London": "United Kingdom", "Europe/Berlin": "Germany",
-  "Europe/Paris": "France", "Australia/Sydney": "Australia",
+  "Europe/Paris": "France", "Europe/Budapest": "Hungary", "Australia/Sydney": "Australia",
   "Asia/Tokyo": "Japan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China",
 };
 
@@ -116,7 +116,7 @@ function tzLabelAr(tz: string): string {
 
 const ALL_COUNTRIES = [
   "Algeria","Argentina","Australia","Bahrain","Brazil","Canada","China",
-  "Colombia","Egypt","France","Germany","India","Indonesia","Iraq","Japan",
+  "Colombia","Egypt","France","Germany","Hungary","India","Indonesia","Iraq","Japan",
   "Jordan","Kuwait","Lebanon","Libya","Malaysia","Mexico","Morocco","Oman",
   "Pakistan","Philippines","Qatar","Saudi Arabia","South Korea","Sudan",
   "Syria","Thailand","Tunisia","Turkey","UAE","United Kingdom","United States",

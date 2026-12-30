@@ -19,6 +19,7 @@ export const PRICE_TIMEZONE_COUNTRY: Record<string, string> = {
   "Europe/London": "United Kingdom",
   "Europe/Berlin": "Germany",
   "Europe/Paris": "France",
+  "Europe/Budapest": "Hungary",
   "Europe/Istanbul": "Turkey",
   "America/New_York": "United States",
   "America/Chicago": "United States",
@@ -50,4 +51,4 @@ export const PRICE_TIMEZONE_COUNTRY: Record<string, string> = {
 export const priceCountryFromTimezone = (tz: string): string | null => PRICE_TIMEZONE_COUNTRY[tz] ?? null;
 
 /** Arabic names of the priced countries. */
-export const COUNTRY_AR: Record<string, string> = {"Egypt":"مصر","Morocco":"المغرب","Tunisia":"تونس","Algeria":"الجزائر","Libya":"ليبيا","Jordan":"الأردن","Lebanon":"لبنان","Iraq":"العراق","Syria":"سوريا","Sudan":"السودان","Yemen":"اليمن","Malaysia":"ماليزيا","Indonesia":"إندونيسيا","Thailand":"تايلاند","Vietnam":"فيتنام","Philippines":"الفلبين","India":"الهند","Pakistan":"باكستان","Brazil":"البرازيل","Mexico":"المكسيك","Colombia":"كولومبيا","Argentina":"الأرجنتين","Turkey":"تركيا","UAE":"الإمارات","Saudi Arabia":"السعودية","Qatar":"قطر","Bahrain":"البحرين","Oman":"عُمان","Kuwait":"الكويت","United States":"الولايات المتحدة","United Kingdom":"المملكة المتحدة","Germany":"ألمانيا","France":"فرنسا","Canada":"كندا","Australia":"أستراليا","Japan":"اليابان","South Korea":"كوريا الجنوبية","China":"الصين"};
+export const COUNTRY_AR: Record<string, string> = {"Egypt":"مصر","Morocco":"المغرب","Tunisia":"تونس","Algeria":"الجزائر","Libya":"ليبيا","Jordan":"الأردن","Lebanon":"لبنان","Iraq":"العراق","Syria":"سوريا","Sudan":"السودان","Yemen":"اليمن","Malaysia":"ماليزيا","Indonesia":"إندونيسيا","Thailand":"تايلاند","Vietnam":"فيتنام","Philippines":"الفلبين","India":"الهند","Pakistan":"باكستان","Brazil":"البرازيل","Mexico":"المكسيك","Colombia":"كولومبيا","Argentina":"الأرجنتين","Turkey":"تركيا","UAE":"الإمارات","Saudi Arabia":"السعودية","Qatar":"قطر","Bahrain":"البحرين","Oman":"عُمان","Kuwait":"الكويت","United States":"الولايات المتحدة","United Kingdom":"المملكة المتحدة","Germany":"ألمانيا","France":"فرنسا","Hungary":"المجر","Canada":"كندا","Australia":"أستراليا","Japan":"اليابان","South Korea":"كوريا الجنوبية","China":"الصين"};

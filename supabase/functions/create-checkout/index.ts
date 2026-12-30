@@ -102,7 +102,7 @@ const VALID_DURATIONS: Duration[] = [1, 3, 6];
 const tierCountries: Record<TierKey, string[]> = {
   local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
   regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Hungary", "Canada", "Australia", "Japan", "South Korea"],
 };
 
 function getTierForCountry(country: string | null): TierKey | null {
@@ -154,7 +154,7 @@ const ISO_TO_COUNTRY: Record<string, string> = {
   IN: "India", PK: "Pakistan", BR: "Brazil", MX: "Mexico", CO: "Colombia",
   AR: "Argentina", TR: "Turkey",
   AE: "UAE", SA: "Saudi Arabia", QA: "Qatar", BH: "Bahrain", OM: "Oman", KW: "Kuwait",
-  US: "United States", GB: "United Kingdom", DE: "Germany", FR: "France",
+  US: "United States", GB: "United Kingdom", DE: "Germany", FR: "France", HU: "Hungary",
   CA: "Canada", AU: "Australia", JP: "Japan", KR: "South Korea", CN: "China",
 };
 

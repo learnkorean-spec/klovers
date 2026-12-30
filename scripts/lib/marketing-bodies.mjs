@@ -328,7 +328,7 @@ export const LEARN_HUNGARIAN_BODY_HTML = `<div id="learn-hungarian-prerendered" 
       <ul>
         <li><strong>Egypt, nearby &amp; part of Asia</strong> (Egypt, Morocco, Tunisia, Algeria, Jordan, Iraq, India, Pakistan, Indonesia, the Philippines, Vietnam, and nearby): &#36;15/lesson, &#36;60/month</li>
         <li><strong>Malaysia, China, Turkey &amp; Latin America</strong> (Malaysia, Thailand, China, Turkey, Brazil, Mexico, Colombia, Argentina): &#36;20/lesson, &#36;80/month</li>
-        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, and nearby): &#36;30/lesson, &#36;120/month</li>
+        <li><strong>Gulf, US, UK &amp; Europe</strong> (UAE, Saudi Arabia, the US, the UK, Germany, Hungary, and nearby): &#36;30/lesson, &#36;120/month</li>
       </ul>
       <h3>Group</h3>
       <ul>

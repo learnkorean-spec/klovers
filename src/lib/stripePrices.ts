@@ -80,7 +80,7 @@ export const tierPrices: Record<TierKey, Record<ClassType, Record<Duration, numb
 export const tierCountries: Record<TierKey, string[]> = {
   local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
   regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Hungary", "Canada", "Australia", "Japan", "South Korea"],
 };
 
 /** Resolve country name → pricing tier */
@@ -163,7 +163,8 @@ const DURATIONS: Duration[] = [1, 3, 6];
 
 /**
  * Countries whose card payment is taken in their own currency: every global-tier
- * country that has a local row (all but the United States). Mirrors
+ * country that has a local row (all but the United States and Hungary, which are
+ * charged in USD; Hungary added 30 Dec 2026, shown in forint). Mirrors
  * LOCAL_CARD_PRICES in create-checkout; a test keeps the two in step.
  */
 export const CARD_IN_LOCAL_CURRENCY: string[] = tierCountries.global.filter((c) => c in COUNTRY_LOCAL_PRICES);

@@ -14,7 +14,7 @@ type Tier = "local" | "regional" | "global";
 const TIER_COUNTRIES: Record<Tier, string[]> = {
   local: ["Egypt", "Morocco", "Tunisia", "Algeria", "Libya", "Jordan", "Lebanon", "Iraq", "Syria", "Sudan", "Yemen", "Indonesia", "Vietnam", "Philippines", "India", "Pakistan"],
   regional: ["Malaysia", "China", "Thailand", "Brazil", "Mexico", "Colombia", "Argentina", "Turkey"],
-  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Canada", "Australia", "Japan", "South Korea"],
+  global: ["UAE", "Saudi Arabia", "Qatar", "Bahrain", "Oman", "Kuwait", "United States", "United Kingdom", "Germany", "France", "Hungary", "Canada", "Australia", "Japan", "South Korea"],
 };
 const PRIVATE_USD: Record<"english" | "arabic", Record<Tier, Record<number, number>>> = {
   english: { local: { 1: 50, 3: 140, 6: 250 }, regional: { 1: 65, 3: 180, 6: 310 }, global: { 1: 75, 3: 210, 6: 360 } },

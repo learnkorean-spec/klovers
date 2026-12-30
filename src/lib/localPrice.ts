@@ -46,6 +46,7 @@ export const USD_RATES: Record<string, { currency: string; rate: number; ar: str
   "United Kingdom": { currency: "GBP", rate: 0.782, ar: "جنيه إسترليني" },
   "Germany": { currency: "EUR", rate: 0.9347, ar: "يورو" },
   "France": { currency: "EUR", rate: 0.9347, ar: "يورو" },
+  "Hungary": { currency: "HUF", rate: 343, ar: "فورنت" }, // 30 Dec 2026
   "Canada": { currency: "CAD", rate: 1.434, ar: "دولار كندي" },
   "Australia": { currency: "AUD", rate: 1.536, ar: "دولار أسترالي" },
   "Japan": { currency: "JPY", rate: 161.9, ar: "ين ياباني" },
