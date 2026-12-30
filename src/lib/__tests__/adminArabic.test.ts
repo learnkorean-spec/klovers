@@ -14,7 +14,8 @@ describe("admin in Arabic", () => {
     expect(toArabic("Friday, January 8, 2027", d)).toBe("الجمعة، يناير 8، 2027");
   });
   it("paints the page, follows changes and skips fields", async () => {
-    document.body.innerHTML = '<button title="Refresh">Save</button><textarea>Save</textarea><p id="p">Paid</p>';
+    document.body.innerHTML = '<div data-admin-root lang="ar"><button title="Refresh">Save</button></div><textarea>Save</textarea><p id="p">Paid</p>';
+    document.documentElement.lang = "ar";
     const stop = startAdminArabic(d);
     expect(document.querySelector("button")!.textContent).toBe("احفظي");
     expect(document.querySelector("button")!.title).toBe("تحديث");
@@ -23,5 +24,6 @@ describe("admin in Arabic", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(document.getElementById("p")!.textContent).toBe("مش مدفوع");
     stop();
+    document.documentElement.lang = "en";
   });
 });

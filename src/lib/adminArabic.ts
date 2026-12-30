@@ -14,7 +14,8 @@ const KEY = "kl-admin-lang";
 
 export const adminLang = (): AdminLang => {
   try {
-    return localStorage.getItem(KEY) === "ar" ? "ar" : "en";
+    // Arabic unless she picked English in the top bar.
+    return localStorage.getItem(KEY) === "en" ? "en" : "ar";
   } catch {
     return "en";
   }
@@ -63,7 +64,7 @@ export function toArabic(text: string, dict: Record<string, string>): string | n
   return null;
 }
 
-const SKIP = "script,style,textarea,code,pre,[contenteditable],[lang='ar'],[lang='ko'],[data-no-ar]";
+const SKIP = "script,style,textarea,code,pre,[contenteditable],[lang='ar']:not(html):not([data-admin-root]),[lang='ko'],[data-no-ar]";
 const ATTRS = ["placeholder", "title", "aria-label"];
 
 /** Lays the dictionary over the page and keeps it there. Returns the off switch. */
