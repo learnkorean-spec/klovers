@@ -106,21 +106,23 @@ export default function ConversationAudio() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
                     size="sm"
+                    variant="ghost"
+                    title="Needs a working OpenAI key. Replaces the live audio at once."
                     onClick={() => generate(c.code)}
                     disabled={run.running}
                   >
                     {run.running && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                    {run.results ? "Generate again" : "Generate audio"}
+                    {run.results ? "OpenAI again" : "OpenAI voices"}
                   </Button>
                   <Button
                     size="sm"
-                    variant="outline"
+                    className="order-first"
                     onClick={() => generate(c.code, "polly")}
                     disabled={preview.running}
                     title="Amazon Polly voices (AWS credits). Writes a preview only — the live book audio is not changed."
                   >
                     {preview.running && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                    Try Amazon voices
+                    Make a preview (Amazon voices)
                   </Button>
                   <a
                     href={`/c/${c.code}`}

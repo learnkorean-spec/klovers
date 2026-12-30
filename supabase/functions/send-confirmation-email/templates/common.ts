@@ -59,6 +59,8 @@ export interface EmailPayload {
   telegram_url?: string;
   /** Her level book is on her dashboard (groupClassDetails.ts). */
   has_book?: boolean;
+  /** A private student's weekly classes, in her own time zone (groupClassDetails.ts). */
+  private_times?: { day: string; time: string }[];
   meeting_url?: string;
   class_language?: string;
   confirmed_count?: number;

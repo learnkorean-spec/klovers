@@ -476,15 +476,33 @@ export function buildPaymentConfirmedEmail(p: EmailPayload) {
   // A private student has no group to wait for.
   if (p.plan_type === "private") {
     const dash = brandButton(isAr ? "افتح لوحة الطالب" : "Open your dashboard", "https://kloversegy.com/dashboard");
+    const times = p.private_times ?? [];
+    const tz = p.slot_timezone || "Africa/Cairo";
+    const city = tz === "Africa/Cairo" ? (isAr ? "بتوقيت القاهرة" : "Cairo time") : `(${tz.replace(/_/g, " ")})`;
+    const box = (inner: string) =>
+      `<div style="background-color: ${BRAND_GRAY}; padding: 16px; border-radius: 8px; margin: 16px 0; text-align: center;">${inner}</div>`;
+    const line = (text: string) => `<p style="margin: 0 0 10px; font-size: 15px;">${text}</p>`;
+    const details = times.length || p.class_link_url
+      ? box(times.map((t) => line(isAr
+          ? `📅 كل يوم <strong>${DAYS_AR[t.day] ?? t.day}</strong> الساعة <strong>${t.time}</strong> ${city}`
+          : `📅 Every <strong>${t.day}</strong> at <strong>${t.time}</strong> ${city}`)).join("") +
+        (p.class_link_url ? brandButton(isAr ? "رابط الحصة (Google Meet)" : "Class link (Google Meet)", p.class_link_url) : ""))
+      : `<p>${isAr
+          ? "مواعيد حصصك ورابط الحصة تجدها في لوحة الطالب، ونرسلها لك على تيليجرام إذا كان حسابك مربوطاً."
+          : "Your class times and class link are on your dashboard. We also send them on Telegram once your account is connected."}</p>`;
+    const bot = p.telegram_url
+      ? box(line(isAr ? "خطوة واحدة متبقية: افتح البوت واضغط Start ليصلك تذكير قبل كل حصة." : "One step left: open the bot and press Start to get a reminder before each class.") +
+        brandButton(isAr ? "افتح تيليجرام واضغط Start" : "Open Telegram and press Start", p.telegram_url))
+      : "";
     return {
       subject: isAr ? "KLovers — تم استلام دفعتك ✅" : "KLovers — Payment received ✅",
       html: brandWrapper(`
         <h1 style="color: ${BRAND_DARK}; font-size: 22px;">${isAr ? "مرحباً" : "Hi"} ${p.name}! ✅</h1>
         <p>${isAr ? "تم تأكيد دفعتك لحصصك الخاصة." : "Your payment for your private classes is confirmed."}</p>
+        ${details}
+        ${bot}
         ${brandTable(rows)}
-        <p>${isAr
-          ? "مواعيد حصصك ورابط الحصة تجدها في لوحة الطالب، ونرسلها لك على تيليجرام إذا كان حسابك مربوطاً."
-          : "Your class times and class link are on your dashboard. We also send them on Telegram once your account is connected."}</p>
+        ${p.has_book ? `<p>${isAr ? "📚 كتابك جاهز للتحميل من لوحة الطالب." : "📚 Your book is ready to download from your dashboard."}</p>` : ""}
         <div style="margin: 24px 0; text-align: center;">${dash}</div>
         <p style="color: ${BRAND_MUTED}; font-size: 13px;">${isAr ? "احتفظ بهذا البريد كإيصال للدفع." : "Save this email as your payment receipt."}</p>
       `, isAr, ((p as { course_language?: string }).course_language ?? "korean") === "korean" ? undefined : "Language Academy"),

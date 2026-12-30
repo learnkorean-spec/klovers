@@ -1116,10 +1116,11 @@ export const VOICE_BY_SPEAKER: Record<string, string> = {
 /**
  * Amazon Polly voices (16 Nov 2026), paid from the AWS credits. Only used by
  * the admin "Try Amazon voices" preview until Re approves them. Polly has one
- * male Korean voice (Hyunduk), so it goes to Adam; Minsu keeps OpenAI's onyx
- * so the two men still sound different.
+ * male Korean voice (Hyunduk), so it goes to Adam; Minsu shares
+ * him since 31 Dec 2026, when Re chose Polly for all the book audio.
  */
 export const POLLY_VOICE_BY_SPEAKER: Record<string, string> = {
   "리나": "Seoyeon:generative", // Lina — Polly's most natural Korean voice
   "아담": "Hyunduk:generative", // Adam — Polly's only male Korean voice
+  "민수": "Hyunduk:generative", // Minsu
 };

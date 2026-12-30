@@ -62,6 +62,9 @@ import { toast } from "@/hooks/use-toast";
 
 type Kind = "trial" | "cohort" | "cohort-closed" | "blocked";
 
+/** Running courses and private lessons. A trial slot or an unopened course is only an offer. */
+const isBusy = (kind: Kind) => kind === "cohort" || kind === "blocked";
+
 interface Block {
   id: string;
   weekday: number;      // 0 = Sunday, in the VIEWING zone
@@ -338,12 +341,15 @@ const WeekTimetable = () => {
   const { data: rows, isLoading, error } = useScheduleRows();
   const [view, setView] = useState<ViewZone>("cairo");
   const [period, setPeriod] = useState<"now" | "after">("now");
+  /** Busy only: just what already takes her time, no open trial hours. */
+  const [busyOnly, setBusyOnly] = useState(false);
 
   const blocks = useMemo<Block[]>(() => {
     if (!rows) return [];
     const anchor = period === "now" ? sundayOf(new Date()) : AFTER_ANCHOR;
     const tz = VIEW_TZ[view];
     return rows.flatMap(r => {
+      if (busyOnly && !isBusy(r.kind)) return [];
       const date = addDays(anchor, r.weekday);
       // Dated out of the week being viewed: not drawn here, still in the table.
       if (!inEffect(r, date)) return [];
@@ -361,7 +367,7 @@ const WeekTimetable = () => {
         minutes: Math.min(r.minutes, 1440 - at.minutes),
       }];
     });
-  }, [rows, view, period]);
+  }, [rows, view, period, busyOnly]);
 
   /**
    * The rooms list under the grid. Rooms that are MISSING sort first — the one
@@ -447,6 +453,13 @@ const WeekTimetable = () => {
           <div className="flex gap-1 rounded-lg border p-1">
             <button type="button" className={seg(period === "now")} onClick={() => setPeriod("now")}>This week</button>
             <button type="button" className={seg(period === "after")} onClick={() => setPeriod("after")}>After 30 Oct</button>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground">SHOW</p>
+          <div className="flex gap-1 rounded-lg border p-1">
+            <button type="button" aria-pressed={!busyOnly} className={seg(!busyOnly)} onClick={() => setBusyOnly(false)}>Everything</button>
+            <button type="button" aria-pressed={busyOnly} className={seg(busyOnly)} onClick={() => setBusyOnly(true)}>Busy only</button>
           </div>
         </div>
       </div>
