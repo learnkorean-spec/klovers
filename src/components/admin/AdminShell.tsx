@@ -136,7 +136,9 @@ export const ADMIN_NAV: {
         { id: "promos", label: "Promo codes", to: "/admin?tab=promos" },
         { id: "lead-funnel", label: "Lead funnel", to: "/admin?tab=lead-funnel" },
         { id: "sales", label: "Sales", to: "/admin?tab=sales" },
-        { id: "students", label: "Students (legacy list)", to: "/admin?tab=students" },
+        // The old student list. "My students" and "Payments & classes" show the same people
+        // with live balances, so it left the menu on 31 Dec 2026 (Re: one place, not two).
+        { id: "students", label: "Students (legacy list)", to: "/admin?tab=students", hidden: true },
         // Reachable only from the palette. Retiring them is a separate decision;
         // until it is taken, they stay findable rather than quietly lost.
         { id: "group-matcher", label: "Group matcher", to: "/admin?tab=group-matcher", hidden: true },
