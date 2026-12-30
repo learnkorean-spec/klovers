@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { adminLang, startAdminArabic } from "@/lib/adminArabic";
 
 /**
  * The admin screens are written in English, so they always read left to right —
@@ -11,19 +12,33 @@ import { useEffect } from "react";
  * would be overwritten. Instead we hold <html> at ltr/en while an admin screen
  * is mounted (this also covers dialogs, menus and toasts, which render outside
  * the admin tree), and hand it back to the site language when leaving.
+ *
+ * 31 Dec 2026: Re can switch the admin to Arabic (button in the top bar). Then the
+ * same hold keeps <html> at rtl/ar, and the dictionary is laid over the screen.
  */
 export const useAdminLtr = () => {
   useEffect(() => {
     const html = document.documentElement;
+    const lang = adminLang();
+    const dir = lang === "ar" ? "rtl" : "ltr";
+    let stop: (() => void) | null = null;
+    let left = false;
+    if (lang === "ar") {
+      void import("@/i18n/adminAr.json").then((m) => {
+        if (!left) stop = startAdminArabic(m.default as Record<string, string>);
+      }).catch(() => { /* the English screen is still complete */ });
+    }
     const hold = () => {
-      if (html.dir !== "ltr") html.dir = "ltr";
-      if (html.lang !== "en") html.lang = "en";
+      if (html.dir !== dir) html.dir = dir;
+      if (html.lang !== lang) html.lang = lang;
     };
     hold();
     const watcher = new MutationObserver(hold);
     watcher.observe(html, { attributes: true, attributeFilter: ["dir", "lang"] });
 
     return () => {
+      left = true;
+      stop?.();
       watcher.disconnect();
       let siteLang = "en";
       try {

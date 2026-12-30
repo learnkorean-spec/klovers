@@ -39,6 +39,7 @@ import {
 import { useUnreadAlerts } from "@/hooks/admin/useUnreadAlerts";
 import { useSidebarBadges } from "@/hooks/admin/useSidebarBadges";
 import { useTheme } from "@/contexts/ThemeContext";
+import { adminLang, setAdminLang } from "@/lib/adminArabic";
 import "./shell-dedupe.css";
 import "./shell-contrast.css";
 
@@ -347,8 +348,18 @@ const AdminShell = ({
 
           <Button
             variant="ghost"
-            size="icon"
+            size="sm"
             className="ms-auto shrink-0"
+            data-no-ar
+            onClick={() => setAdminLang(adminLang() === "ar" ? "en" : "ar")}
+          >
+            {adminLang() === "ar" ? <span lang="en">English</span> : <span lang="ar">العربية</span>}
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="shrink-0"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             onClick={toggleTheme}
           >

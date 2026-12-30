@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminLtr } from "@/hooks/admin/useAdminLtr";
+import { adminLang } from "@/lib/adminArabic";
 import { withTimeout } from "@/lib/withTimeout";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  // Admin screens are English: always left to right, whatever the site language.
+  // The admin has its own language switch, separate from the site language.
   useAdminLtr();
+  const lang = adminLang();
+  const dir = lang === "ar" ? "rtl" : "ltr";
   const [status, setStatus] = useState<"loading" | "authorized" | "unauthorized" | "error">("loading");
 
   useEffect(() => {
@@ -59,7 +62,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
   if (status === "loading") {
     return (
-      <div dir="ltr" lang="en" className="min-h-screen flex items-center justify-center bg-background">
+      <div dir={dir} lang={lang} className="min-h-screen flex items-center justify-center bg-background">
         <p className="text-muted-foreground" role="status">Loading...</p>
       </div>
     );
@@ -67,7 +70,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
   if (status === "error") {
     return (
-      <div dir="ltr" lang="en" className="min-h-screen flex flex-col items-center justify-center gap-3 bg-background">
+      <div dir={dir} lang={lang} className="min-h-screen flex flex-col items-center justify-center gap-3 bg-background">
         <p className="text-muted-foreground">Could not check your access. Check your connection and try again.</p>
         <button className="rounded-md border px-3 py-1.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => window.location.reload()}>Try again</button>
       </div>
@@ -78,7 +81,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     return <Navigate to="/admin/login" replace />;
   }
 
-  return <div dir="ltr" lang="en">{children}</div>;
+  return <div dir={dir} lang={lang}>{children}</div>;
 };
 
 export default ProtectedRoute;
