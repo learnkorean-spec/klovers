@@ -13,7 +13,7 @@ describe("mail to learnkorean@", () => {
     expect(n.html).toContain("&lt;img onerror=1&gt; hi");
   });
   it("does not copy our own letters", () => {
-    expect(isOwnMail("Klovers <learnkorean@kloversegy.com>")).toBe(true);
+    expect(isOwnMail("Klovers <noreply@kloversegy.com>")).toBe(true);
     expect(isOwnMail("x@notkloversegy.com")).toBe(false);
     expect(bareAddress("a@b.co")).toBe("a@b.co");
   });
