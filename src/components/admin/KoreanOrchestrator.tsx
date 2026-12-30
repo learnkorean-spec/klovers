@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -179,7 +180,7 @@ export default function KoreanOrchestrator() {
         ))}
       </div>
 
-      <Tabs defaultValue="seed">
+      <Tabs dir={adminDir()} defaultValue="seed">
         <TabsList className="mb-6">
           <TabsTrigger value="seed">🌱 Step 1 — Seed Lessons</TabsTrigger>
           <TabsTrigger value="orchestrate">🎼 Step 2 — Run Orchestra</TabsTrigger>

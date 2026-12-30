@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { useState, useEffect, useCallback, memo, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -2076,7 +2077,7 @@ const TrialBookingsManager = () => {
       </div>
 
       {/* Upcoming / History tabs */}
-      <Tabs value={viewTab} onValueChange={(v) => setViewTab(v as "upcoming" | "history")}>
+      <Tabs dir={adminDir()} value={viewTab} onValueChange={(v) => setViewTab(v as "upcoming" | "history")}>
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <TabsList>
             <TabsTrigger value="upcoming">Upcoming Trials ({upcomingBookings.length})</TabsTrigger>
@@ -2128,7 +2129,7 @@ const SchedulingManager = () => {
     () => new URLSearchParams(window.location.search).get("section") || "packages",
   );
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab}>
+    <Tabs dir={adminDir()} value={activeTab} onValueChange={setActiveTab}>
       <TabsList className="mb-4">
         <TabsTrigger value="packages">Teacher Available Slots</TabsTrigger>
         <TabsTrigger value="groups">Groups</TabsTrigger>

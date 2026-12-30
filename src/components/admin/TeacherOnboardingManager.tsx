@@ -14,6 +14,7 @@
  * nullable) — onboarding can start before an account exists. See the
  * migration's own header comment for the rest of the data-model rationale.
  */
+import { adminDir } from "@/lib/adminArabic";
 import { useMemo, useState } from "react";
 import {
   GraduationCap, Plus, Trash2, Pencil, Loader2, UserPlus, AlertCircle, Mail, Phone,
@@ -517,7 +518,7 @@ export default function TeacherOnboardingManager() {
         <Button onClick={() => { setAcceptSource(null); setAddOpen(true); }}><UserPlus className="h-4 w-4 mr-1.5" /> Add teacher</Button>
       </div>
 
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "roster" | "applications")}>
+      <Tabs dir={adminDir()} value={activeTab} onValueChange={(v) => setActiveTab(v as "roster" | "applications")}>
         <TabsList>
           <TabsTrigger value="roster" className="gap-1.5"><GraduationCap className="h-3.5 w-3.5" /> Roster</TabsTrigger>
           <TabsTrigger value="applications" className="gap-1.5">

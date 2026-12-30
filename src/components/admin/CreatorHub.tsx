@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { useState, useRef, useCallback, useEffect, memo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -179,7 +180,7 @@ function PlatformGridPreviews({ posts, template, theme, bgImage, postTemplates }
   const cols = 3;
 
   return (
-    <Tabs defaultValue="instagram" className="w-full">
+    <Tabs dir={adminDir()} defaultValue="instagram" className="w-full">
       <TabsList className="w-full justify-start">
         <TabsTrigger value="instagram" className="text-xs gap-1.5">
           <Grid3X3 className="h-3.5 w-3.5" /> Instagram

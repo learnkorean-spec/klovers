@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -1925,7 +1926,7 @@ export default function RehamTrainingPanel() {
           </div>
         )}
 
-        <Tabs value={activeSubTab} onValueChange={setActiveSubTab}>
+        <Tabs dir={adminDir()} value={activeSubTab} onValueChange={setActiveSubTab}>
           <TabsList className="mb-4 grid h-auto w-full grid-cols-3 gap-1 md:inline-flex md:h-10 md:w-auto md:gap-0">
             <TabsTrigger value="introduction" className="gap-1 text-xs py-2 md:py-1.5">
               <BookOpen className="h-3.5 w-3.5" /> Script

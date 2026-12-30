@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { useEffect, useState, memo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -754,7 +755,7 @@ const GroupAttendanceManager = ({
 
   return (
     <div className="space-y-4">
-      <Tabs defaultValue="attendance">
+      <Tabs dir={adminDir()} defaultValue="attendance">
         <TabsList>
           <TabsTrigger value="attendance">Attendance</TabsTrigger>
           <TabsTrigger value="log-attendance">Log Attendance</TabsTrigger>

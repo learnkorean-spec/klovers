@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { memo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -189,7 +190,7 @@ export const EnrollmentsTab = memo(function EnrollmentsTab({
           ) : (
             // Keyed on the URL status so a second tile click (a different
             // ?status=) re-opens on that list instead of keeping the old one.
-            <Tabs key={wantedStatus ?? "auto"} defaultValue={initialStatus} onValueChange={() => { setEnrollmentPage(() => 0); setSelectedEnrollmentIds(() => new Set()); }}>
+            <Tabs dir={adminDir()} key={wantedStatus ?? "auto"} defaultValue={initialStatus} onValueChange={() => { setEnrollmentPage(() => 0); setSelectedEnrollmentIds(() => new Set()); }}>
               <div className="flex gap-2 mb-3">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

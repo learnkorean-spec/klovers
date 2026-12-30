@@ -21,6 +21,9 @@ export const adminLang = (): AdminLang => {
   }
 };
 
+/** For Radix parts (Tabs), which fall back to left-to-right on their own. */
+export const adminDir = (): "rtl" | "ltr" => (adminLang() === "ar" ? "rtl" : "ltr");
+
 export const setAdminLang = (lang: AdminLang): void => {
   try {
     localStorage.setItem(KEY, lang);

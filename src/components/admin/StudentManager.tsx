@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import LoadError from "@/components/admin/LoadError";
 import { useState, useMemo, memo, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -581,7 +582,7 @@ const StudentManager = () => {
 
   return (
     <div className="space-y-4">
-      <Tabs defaultValue="overview">
+      <Tabs dir={adminDir()} defaultValue="overview">
         <TabsList className="w-full flex gap-2 h-auto bg-transparent p-0">
           <TabsTrigger value="overview" className="shrink-0 rounded-full px-4 py-2 text-sm border border-border data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary bg-background">
             Students Overview ({overviewRows.length})

@@ -1,3 +1,4 @@
+import { adminDir } from "@/lib/adminArabic";
 import { Component, ReactNode, lazy, Suspense, useEffect, useState, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import "@/i18n/config";
@@ -1187,7 +1188,7 @@ const AdminDashboard = () => {
           )}
 
           <Suspense fallback={<TabLoader />}>
-          <Tabs id="admin-tabs-root" value={adminTab} onValueChange={setAdminTab}>
+          <Tabs dir={adminDir()} id="admin-tabs-root" value={adminTab} onValueChange={setAdminTab}>
             {/* Two-level navigation: group selector + contextual tabs */}
             <div className="w-full bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
               {/* Group selector */}
