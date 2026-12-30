@@ -21,10 +21,10 @@ def _wrap(x,pat):
     out.append(html.escape(x[i:])); return "".join(out)
 
 CSS = """
-@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2)}
-@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2)}
-@font-face{font-family:KR;font-weight:400;src:url(fonts/noto-sans-kr-korean-400-normal.woff2)}
-@font-face{font-family:KR;font-weight:700;src:url(fonts/noto-sans-kr-korean-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:400;src:url(../fonts/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:KR;font-weight:400;src:url(../fonts/noto-sans-kr-korean-400-normal.woff2)}
+@font-face{font-family:KR;font-weight:700;src:url(../fonts/noto-sans-kr-korean-700-normal.woff2)}
 @page{size:148mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Cairo,KR,sans-serif;color:#1a1a1a;direction:rtl;background:#FFF9EC}
@@ -34,7 +34,7 @@ body{font-family:Cairo,KR,sans-serif;color:#1a1a1a;direction:rtl;background:#FFF
 .hd{position:absolute;top:5mm;left:8mm;right:8mm;display:flex;justify-content:space-between;align-items:center;font-size:7.5pt;border-bottom:.3mm solid #1a1a1a;padding-bottom:1.5mm}
 .hd .logo{display:flex;align-items:center;gap:2mm;font-weight:700}.hd img{width:7mm;height:7mm;border-radius:50%}
 .ft{position:absolute;bottom:4mm;left:8mm;right:8mm;display:flex;justify-content:space-between;font-size:6.5pt;color:#555;border-top:.2mm solid #ccc;padding-top:1.5mm}
-.kr{font-family:KR,Cairo;direction:ltr;unicode-bidi:isolate}
+.kr{font-family:KR,Cairo,"Noto Sans CJK KR",sans-serif;direction:ltr;unicode-bidi:isolate}
 h1{font-size:20pt;margin:4mm 0 1mm}h2{font-size:12pt;margin:4mm 0 2mm}
 .sub{font-size:9pt;color:#444;margin-bottom:3mm}
 .box{background:#FFF9EC;border:.35mm solid #FFFF00;border-radius:3mm;padding:2.5mm 4mm;margin:2mm 0}
@@ -48,11 +48,11 @@ table{width:100%;border-collapse:collapse;font-size:9pt}td,th{border:.3mm solid 
 .big{font-size:20pt;font-weight:700;text-align:center}
 .dl{display:grid;grid-template-columns:1fr 1fr 12mm;direction:ltr;gap:3mm;margin:2.2mm 0;align-items:center;border-bottom:.2mm dotted #bbb;padding-bottom:2mm}
 .who{min-width:11mm;font-size:8pt;font-weight:700;background:#FFFF00;border-radius:1.5mm;text-align:center;padding:.6mm}
-.dk{font-family:KR,Cairo;font-size:10.5pt;font-weight:700;direction:ltr;text-align:left}.da{font-size:9pt;color:#333;direction:rtl;text-align:right}
+.dk{font-family:KR,Cairo,"Noto Sans CJK KR",sans-serif;font-size:10.5pt;font-weight:700;direction:ltr;text-align:left}.da{font-size:9pt;color:#333;direction:rtl;text-align:right}
 .cl{margin-top:3mm;border:.35mm solid #1a1a1a;border-radius:3mm;padding:2.5mm 3.5mm;font-size:8.5pt;background:#FFF9EC}
 .num{display:inline-block;min-width:5mm;text-align:center;background:#FFFF00;border-radius:1.5mm;font-size:8pt;font-weight:700;margin-left:1.5mm}
 .ch{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm}.ch div{font-size:10.5pt;border-bottom:.2mm dotted #bbb;padding:1.2mm 0;display:flex;justify-content:space-between}
-.fl{display:flex;gap:2mm;align-items:center;direction:ltr;margin:.9mm 0;font-size:10pt;border-bottom:.2mm dotted #bbb;padding:.5mm 0}.fl .ln{flex:1;border-bottom:.3mm solid #1a1a1a;height:4mm}.kko{direction:ltr;text-align:left;font-family:KR,Cairo;font-weight:700}.aar{direction:rtl;text-align:right}\n.opt{display:inline-block;margin-left:5mm;font-size:10pt}
+.fl{display:flex;gap:2mm;align-items:center;direction:ltr;margin:.9mm 0;font-size:10pt;border-bottom:.2mm dotted #bbb;padding:.5mm 0}.fl .ln{flex:1;border-bottom:.3mm solid #1a1a1a;height:4mm}.kko{direction:ltr;text-align:left;font-family:KR,Cairo,"Noto Sans CJK KR",sans-serif;font-weight:700}.aar{direction:rtl;text-align:right}\n.opt{display:inline-block;margin-left:5mm;font-size:10pt}
 """
 
 def frame(body, idx, total, title, u):

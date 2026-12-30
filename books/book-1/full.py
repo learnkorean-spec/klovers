@@ -69,8 +69,8 @@ EXTRA_CSS = """
 .as{margin:.5mm 0}.al{font-weight:700;font-size:7.5pt;color:#444}
 .ag{display:flex;flex-wrap:wrap;gap:.6mm 3.2mm;direction:ltr}
 .ak{direction:ltr;white-space:nowrap}.ak b{background:#FFFF00;border-radius:1mm;padding:0 1mm;font-size:7pt}
-.hints{margin-top:1mm;border-top:.2mm dotted #999;padding-top:.8mm;font-size:7.2pt}.hn{margin-left:3mm;white-space:nowrap}
-.toc td,.toc th{font-size:7.6pt;padding:.35mm 2mm;line-height:1.25}.toc td.ko{font-family:KR,Cairo;direction:ltr;text-align:left;font-weight:700}
+.hints{margin-top:1mm;border-top:.2mm dotted #999;padding-top:.8mm;font-size:7.2pt}.hn{display:inline-block;margin-left:3mm;white-space:nowrap}
+.toc td,.toc th{font-size:7.6pt;padding:.35mm 2mm;line-height:1.25}.toc td.ko{font-family:KR,Cairo,"Noto Sans CJK KR",sans-serif;direction:ltr;text-align:left;font-weight:700}
 .end{text-align:center;margin-top:38mm}.end h2{font-size:22pt}.cr{font-size:9.5pt;line-height:1.9;margin-top:10mm}
 """
 
@@ -266,12 +266,12 @@ def reflow(units, safe=1.0):
         for pg, us in zip(pages, useds):
             notes = ""
             if us * Z < cap * 0.6:
-                notes = ('<div class="box" style="flex:1 1 auto;margin-top:4mm;display:flex;flex-direction:column"><p class="sub"><b>مساحة للكتابة: ملاحظاتي وكلماتي الجديدة</b></p>'
+                notes = ('<div class="box" style="flex:1 1 0;min-height:0;margin-top:4mm;display:flex;flex-direction:column"><p class="sub"><b>مساحة للكتابة: ملاحظاتي وكلماتي الجديدة</b></p>'
                          '<div style="flex:1;overflow:hidden;min-height:20mm">' + '<div style="height:8.4mm;border-bottom:.3mm solid #cfc7b2"></div>' * 30 + '</div></div>')
                 us = cap * 0.9 / Z
             hh = min(cap * 0.955, us * Z * 1.3) / Z
             hmm = hh / 2.835
-            st = "display:flex;flex-direction:column;justify-content:space-between;min-height:%.1fmm" % hmm if (len(pg) > 1 or notes) else ""
+            st = "display:flex;flex-direction:column;justify-content:space-between;%s:%.1fmm" % ("height" if notes else "min-height", hmm) if (len(pg) > 1 or notes) else ""
             if Z != 1.0: st += (";" if st else "") + "zoom:%.2f" % Z
             out_pages.append(f'<div style="{st}">' + "".join(f"<div>{B.blk(b)}</div>" for b in pg) + notes + "</div>")
         result[U["number"]] = out_pages

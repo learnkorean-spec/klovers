@@ -14,3 +14,6 @@ Status: units 5-24 done. Units 1-4 still need their JSON.
 units 1-24 with whole-book page numbers, answer key (`answers_key.json`, parsed from the old key; reading answers
 come from the unit JSON), end page and copyright page. Status: all 24 units authored. Still open: teacher review of the
 Korean, conversation scene images, audio for the remaining pages.
+
+Needs `pip install pymupdf qrcode pillow`. A correct build is 185 pages with Cairo embedded; about 155 to 160 pages means
+the fonts did not load (the paths in `build.py` are relative to `out/`).
