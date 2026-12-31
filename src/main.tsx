@@ -9,6 +9,7 @@ import { ThemeProvider } from "./contexts/ThemeContext.tsx";
 import { initSentry } from "./lib/sentry";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { installJsonLdDedupe } from "./lib/jsonLdDedupe";
+import { keepStaticCopy } from "./lib/staticCopy";
 
 // Sentry was initialised TWICE here: once through `initSentry()` and again
 // through a second `Sentry.init` in this file, each with its own integration
@@ -74,6 +75,9 @@ if (typeof window !== "undefined") {
 // Static HTML carries JSON-LD for crawlers; pages also add their own. Keep one
 // copy of each @type (see src/lib/jsonLdDedupe.ts).
 installJsonLdDedupe();
+
+// Before anything is mounted: mounting wipes the article text that came in the HTML.
+keepStaticCopy();
 
 // One boundary, not two.
 //

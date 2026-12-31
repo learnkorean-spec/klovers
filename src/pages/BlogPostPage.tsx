@@ -1,3 +1,5 @@
+import StaticArticle from "@/components/StaticArticle";
+import { staticCopyFor } from "@/lib/staticCopy";
 import { blogAuthorLd, blogByline } from "../../scripts/lib/blog-author.mjs";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useState, useCallback, useMemo } from "react";
@@ -520,6 +522,21 @@ const BlogPostPage = () => {
   const mdComponents = useMemoVocabComponents(vocab, post?.slug ?? "", post?.lang === "ar");
   // The first related card becomes "your next stop"; the rest stay a grid.
   const [nextStop, ...nearbyCards] = cards;
+
+  // The text that came in the HTML stands in while the live copy loads, and stays
+  // when it cannot be read (see staticCopy.ts). While loading only in the reader's
+  // own language, so nobody sees an English text flash into an Arabic one.
+  const landed = slug ? staticCopyFor(window.location.pathname) : null;
+  const landedInOwnLanguage = !!landed && (landed.lang === language || (landed.lang === "en" && !isAr && !isId));
+  if (landed && (fetchError || (loading && landedInOwnLanguage))) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <StaticArticle copy={landed} />
+        <Footer />
+      </div>
+    );
+  }
 
   if (fetchError) {
     return (

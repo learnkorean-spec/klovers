@@ -22,6 +22,8 @@ import LanguageUrlSync from "./components/LanguageUrlSync";
 import RouteScroll from "@/components/RouteScroll";
 
 // Route guards — kept eager (tiny, needed immediately)
+import StaticArticle from "./components/StaticArticle";
+import { staticCopyFor } from "./lib/staticCopy";
 import KoreanLangTagger from "./components/KoreanLangTagger";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import AuthProtectedRoute from "./components/AuthProtectedRoute";
@@ -218,6 +220,9 @@ const AppInner = () => {
 // Minimal full-screen spinner shown while a lazy chunk loads
 // Reads the page language from <html lang> so it works outside the language provider.
 const PageLoader = () => {
+  // Landed on an article: its text came with the HTML, so show it instead of a spinner.
+  const landed = typeof window !== "undefined" ? staticCopyFor(window.location.pathname) : null;
+  if (landed) return <StaticArticle copy={landed} />;
   const isAr = typeof document !== "undefined" && document.documentElement.lang === "ar";
   const isId = typeof document !== "undefined" && document.documentElement.lang === "id";
   // On the homepage, index.html's static hero shell is already on screen while

@@ -1,5 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from "react";
 import { captureException } from "@/lib/sentry";
+import { staticCopyFor } from "@/lib/staticCopy";
+import StaticArticle from "@/components/StaticArticle";
 
 interface Props {
   children: ReactNode;
@@ -34,6 +36,9 @@ class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
+      // A part of the app did not arrive, but the article itself did.
+      const landed = staticCopyFor(window.location.pathname);
+      if (landed) return <StaticArticle copy={landed} />;
       return (
         <div className="min-h-screen flex items-center justify-center p-8 text-center">
           <div className="space-y-4 max-w-md">
