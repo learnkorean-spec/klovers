@@ -21,7 +21,7 @@ export function keepStaticCopy(): void {
   const el = document.querySelector<HTMLElement>('#root > #article-prerendered, #root > #lang-article-prerendered');
   // Shorter than this is a stub, not an article.
   if (!el || (el.textContent ?? "").trim().length < 600) return;
-  copy = { path: clean(window.location.pathname), html: el.innerHTML, lang: el.lang || "en", dir: el.dir || "ltr" };
+  copy = { path: clean(window.location.pathname), html: el.innerHTML.replace(/<(\/?)main\b/g, "<$1div"), lang: el.lang || "en", dir: el.dir || "ltr" };
 }
 
 export const staticCopyFor = (pathname: string): StaticCopy | null => (copy && copy.path === clean(pathname) ? copy : null);
