@@ -1,3 +1,4 @@
+import { photoTexture } from "../systems/photoTexture";
 import { CanvasTexture, Color, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, TextureLoader, type Texture } from "three";
 import { PALETTE } from "./world";
 
@@ -118,7 +119,7 @@ export function upgradeMaterialDetails(): void {
   upgraded = true;
   const loader = new TextureLoader();
   const load = (name: string, srgb: boolean) =>
-    loader.loadAsync(`/assets/world/tex/${name}.webp`).then((t) => {
+    loader.loadAsync(photoTexture(name)).then((t) => {
       t.wrapS = RepeatWrapping;
       t.wrapT = RepeatWrapping;
       t.anisotropy = 16;
