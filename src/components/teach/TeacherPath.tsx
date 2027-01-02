@@ -1,9 +1,11 @@
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { useTr } from "./teachCopy";
+import { toArabicDigits } from "@/lib/trustFigures";
 
 /** The four stages from applying to teaching. Shared by the homepage and the application page. */
 export default function TeacherPath({ layout = "column" }: { layout?: "column" | "row" }) {
   const { tr } = useTr();
+  const num = (n: number) => tr(`${n}`, toArabicDigits(n), `${n}`);
   const stages: { icon: KloverIconName; title: string; body: string }[] = [
     {
       icon: "game-topik-sheet", title: tr("Apply", "التقديم", "Lamar"),
@@ -32,7 +34,7 @@ export default function TeacherPath({ layout = "column" }: { layout?: "column" |
           <li key={s.icon} className="flex items-center gap-3 md:block">
             <KloverIcon name={s.icon} className="h-12 w-12 md:mb-3 md:h-16 md:w-16" />
             <span>
-              <span className="block text-sm font-bold text-foreground md:text-base">{i + 1}. {s.title}</span>
+              <span className="block text-sm font-bold text-foreground md:text-base">{num(i + 1)}. {s.title}</span>
               <span className="mt-1 hidden text-sm leading-relaxed text-muted-foreground md:block">{s.body}</span>
             </span>
           </li>
