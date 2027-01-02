@@ -416,8 +416,8 @@ export const BOOKS = {
     badge: "1",
     titleAr: "الكورية: أول محادثة، المستوى ١ (النسخة الجديدة)",
     titleEn: "Level 1, new edition in the A0 style (Arabic)",
-    subtitleAr: "٢٤ وحدة · ١٨٥ صفحة · لم تصل للطلاب بعد",
-    subtitleEn: "24 units · 185 pages · not given to students yet",
+    subtitleAr: "٢٤ وحدة · ١٨٦ صفحة · لم تصل للطلاب بعد",
+    subtitleEn: "24 units · 186 pages · not given to students yet",
   },
   "book-1-en-new": {
     use: "archive",

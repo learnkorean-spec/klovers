@@ -583,6 +583,22 @@ export const LIBRARY_ICONS: LibraryIcon[] = [
   { file: "b1i188", ko: "일요일", ar: "الحد", lesson: 16 },
   { file: "b1i189", ko: "시", ar: "الساعة", lesson: 16 },
   { file: "b1i190", ko: "분", ar: "دقيقة", lesson: 16 },
+  { file: "b1i191", ko: "위", ar: "فوق", lesson: 4 },
+  { file: "b1i192", ko: "아래", ar: "تحت", lesson: 4 },
+  { file: "b1i193", ko: "안", ar: "داخل", lesson: 4 },
+  { file: "b1i194", ko: "옆", ar: "بجانب", lesson: 4 },
+  { file: "b1i195", ko: "앞", ar: "أمام", lesson: 4 },
+  { file: "b1i196", ko: "뒤", ar: "خلف", lesson: 4 },
+  { file: "b1i197", ko: "여기", ar: "هنا", lesson: 4 },
+  { file: "b1i198", ko: "모두", ar: "الكل / المجموع", lesson: 8 },
+  { file: "b1i199", ko: "피자", ar: "بيتزا", lesson: 8 },
+  { file: "b1i200", ko: "스파게티", ar: "سباغيتي", lesson: 8 },
+  { file: "b1i201", ko: "얼마예요?", ar: "بكم؟", lesson: 8 },
+  { file: "b1i202", ko: "와!", ar: "واو!", lesson: 13 },
+  { file: "b1i203", ko: "가다", ar: "يذهب", lesson: 2 },
+  { file: "b1i204", ko: "오다", ar: "يأتي", lesson: 2 },
+  { file: "b1i205", ko: "있다 / 없다", ar: "يوجد / لا يوجد", lesson: 4 },
+  { file: "b1i206", ko: "어서 오세요", ar: "أهلًا وسهلًا", lesson: 8 },
 ];
 
 export const LIBRARY_SHEETS: LibraryScene[] = [
