@@ -8,6 +8,7 @@
  * No dated numbers on purpose (31 Dec 2026): the live list of sessions, seats
  * and Meet links is /admin/trials. This page only says how the buttons work.
  */
+import { adminDir } from "@/lib/adminArabic";
 import { Link } from "react-router-dom";
 
 const BRAND = "#FFFF00";
@@ -69,7 +70,7 @@ function H({ children }: { children: React.ReactNode }) {
 
 export default function AdminGuide() {
   return (
-    <div dir="rtl" className="min-h-screen bg-background text-foreground">
+    <div dir={adminDir()} className="min-h-screen bg-background text-foreground">
       <header className="bg-[#111] px-5 py-8 text-white">
         <div className="mx-auto max-w-3xl">
           <div className="mb-4 flex items-center gap-2">

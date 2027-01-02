@@ -34,6 +34,7 @@
  * snapshot dated 9 September 2026 and says so in its own subtitle. These
  * numbers are read when the page opens.
  */
+import { adminDir } from "@/lib/adminArabic";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -203,7 +204,7 @@ export default function AdminTrials() {
 
   return (
     <AdminShell activeId="trials">
-    <div dir="rtl" className="min-h-screen bg-background text-foreground">
+    <div dir={adminDir()} className="min-h-screen bg-background text-foreground">
       <header className="bg-[#111] px-5 py-8 text-white">
         <div className="mx-auto max-w-3xl">
           <div className="mb-4 flex items-center gap-2">

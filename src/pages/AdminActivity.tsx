@@ -40,6 +40,7 @@
  * A route of its own, not a `?tab=` deep link, for the same reason Today and
  * The week are: it is not a screen inside AdminDashboard.tsx.
  */
+import { getLevelShortLabel } from "@/constants/levels";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
@@ -230,7 +231,7 @@ const AdminActivity = () => {
                             <p className="text-xs text-muted-foreground truncate">{p.email}</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            {p.level && <Badge variant="secondary">{p.level}</Badge>}
+                            {p.level && <Badge variant="secondary">{getLevelShortLabel(p.level)}</Badge>}
                             {p.country
                               ? <Badge variant="outline">{p.country}</Badge>
                               // The country is what decides which currency she is

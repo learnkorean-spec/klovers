@@ -209,4 +209,14 @@ describe("trialConversion", () => {
   it("is zero with no attendees", () => {
     expect(trialConversion([], new Set()).percent).toBe(0);
   });
+
+  it("leaves out the sign-up row of a paused private student", () => {
+    const mariam = {
+      id: "e1", user_id: "mariam", payment_status: "PAID", approval_status: "APPROVED", enrollment_status: "active",
+      sessions_remaining: 4, sessions_total: 4, created_at: "2026-07-04",
+    };
+    const input = { enrollments: [mariam], members: [], profileNames: { mariam: "Mariam" }, bundles: [] };
+    expect(buildBoard(input)).toHaveLength(1);
+    expect(buildBoard({ ...input, privateUserIds: ["mariam"] })).toEqual([]);
+  });
 });

@@ -49,6 +49,9 @@ export async function fetchCollectedRevenue(): Promise<CollectedRevenue> {
       .eq("payment_status", "PAID")
       .eq("approval_status", "APPROVED")
       .is("deleted_at", null)
+      // Private sign-ups become a package in My students and are counted
+      // there: Mariam's 2,350 was in both tiles (2 Jan 2027).
+      .or("plan_type.is.null,plan_type.neq.private")
       .order("id", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
 

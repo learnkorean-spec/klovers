@@ -78,6 +78,8 @@ export interface BoardInput {
   /** user_id -> display name */
   profileNames: Record<string, string>;
   bundles: BundleInput[];
+  /** Everyone in My students, paused and stopped ones too. */
+  privateUserIds?: string[];
 }
 
 const isPaid = (s: string | null) => (s ?? "").toUpperCase() === "PAID";
@@ -133,9 +135,13 @@ export function buildBoard(input: BoardInput): BoardRow[] {
   }
 
   // 2. Group students, one row per user, skipping anyone a bundle already covers.
+  const privateUsers = new Set(input.privateUserIds ?? []);
   const byUser = new Map<string, EnrollmentInput[]>();
   for (const e of input.enrollments) {
     if (!e.user_id || bundleUsers.has(e.user_id)) continue;
+    // A paused private student has no bundle here, but her old sign-up row
+    // never counts down: Mariam showed 4 of 4 left after taking all 4 (2 Jan 2027).
+    if (privateUsers.has(e.user_id) && !seated.has(e.id)) continue;
     if ((e.approval_status ?? "").toUpperCase() === "REJECTED") continue;
     const stale =
       (e.payment_status ?? "").toUpperCase() === "PENDING_PAYMENT" &&
