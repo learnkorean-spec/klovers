@@ -897,6 +897,40 @@ const KoreanPlacementPage = () => {
                   </p>
                 </div>
 
+                {/* One button, because there is now one test. The second choice
+                    below it is not a variant of the test — it is the answer for
+                    the student the first question would already be too hard for,
+                    and it is styled quietly so it reads as a way out rather than
+                    a competing option.
+
+                    Right under the title (2 Jan 2027): in the 28 days before, 30
+                    sessions opened this page and 12 began. On a phone the button
+                    stood a screen and a half down, below everything that is now
+                    after it. */}
+                <div className="space-y-2.5">
+                  <Button size="lg" className="w-full font-semibold" onClick={startTest}>
+                    {t("بدء الاختبار", "Start the test", "Mulai tes")}
+                    <ArrowRight className={cn("h-4 w-4 ms-1.5", isAr && "rotate-180")} />
+                  </Button>
+
+                  <button
+                    type="button"
+                    onClick={handleCannotReadHangul}
+                    className="w-full text-start rounded-xl border border-border bg-muted/40 px-4 py-3 hover:border-primary/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <span className="block text-sm font-bold leading-snug">
+                      {t("لا أستطيع قراءة الهانغول بعد: عرض مستواي",
+                         "I can't read Hangul yet, show me my level",
+                         "Saya belum bisa membaca Hangul, tunjukkan level saya")}
+                    </span>
+                    <span className="block text-xs text-muted-foreground leading-snug mt-0.5">
+                      {t("دون أسئلة: انتقال مباشر إلى النتيجة.",
+                         "No questions, this takes you straight to your result.",
+                         "Tanpa soal, langsung menuju hasilmu.")}
+                    </span>
+                  </button>
+                </div>
+
                 {/* What the test can answer. Shown before they start, because a
                     named result is a clearer promise than "we'll tell you". */}
                 <div>
@@ -959,35 +993,6 @@ const KoreanPlacementPage = () => {
                     </span>
                   </button>
                 )}
-
-                {/* One button, because there is now one test. The second choice
-                    below it is not a variant of the test — it is the answer for
-                    the student the first question would already be too hard for,
-                    and it is styled quietly so it reads as a way out rather than
-                    a competing option. */}
-                <div className="space-y-2.5 pt-1">
-                  <Button size="lg" className="w-full font-semibold" onClick={startTest}>
-                    {t("بدء الاختبار", "Start the test", "Mulai tes")}
-                    <ArrowRight className={cn("h-4 w-4 ms-1.5", isAr && "rotate-180")} />
-                  </Button>
-
-                  <button
-                    type="button"
-                    onClick={handleCannotReadHangul}
-                    className="w-full text-start rounded-xl border border-border bg-muted/40 px-4 py-3 hover:border-primary/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  >
-                    <span className="block text-sm font-bold leading-snug">
-                      {t("لا أستطيع قراءة الهانغول بعد: عرض مستواي",
-                         "I can't read Hangul yet, show me my level",
-                         "Saya belum bisa membaca Hangul, tunjukkan level saya")}
-                    </span>
-                    <span className="block text-xs text-muted-foreground leading-snug mt-0.5">
-                      {t("دون أسئلة: انتقال مباشر إلى النتيجة.",
-                         "No questions, this takes you straight to your result.",
-                         "Tanpa soal, langsung menuju hasilmu.")}
-                    </span>
-                  </button>
-                </div>
 
               </CardContent>
             </Card>
