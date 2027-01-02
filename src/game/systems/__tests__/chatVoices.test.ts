@@ -6,49 +6,14 @@ import { MEMORY_ORDER } from "../../config/memories";
 const DIR = "public/assets/world/voice/";
 
 /**
- * The newFriends mission's fourth turn with each of the seven market friends
- * (added 25 Dec 2026, round 4 of the 900-push): real new dialogue, not yet
- * sent through OpenAI TTS (world-voice's recording step costs money, and
- * that round's rule was no spending). Until Re OKs recording them, these
- * lines use `speakFriend`'s existing, intentional fallback — the browser's
- * own Korean voice (InteractionCard.tsx) — the same path any line without a
- * file already takes. Remove an id here once its clips are recorded.
+ * Lines with no recording yet: they use the browser's own Korean voice. Empty
+ * since 2 Jan 2027, when the last 20 (the fourth turns of the seven market
+ * friends, the cafe, Mrs. Yoon, Mr. Seo and Grandpa Baek) were recorded with
+ * Amazon Polly on Re's word. The older 160 are ElevenLabs voices, so a person's
+ * fourth turn sounds a little different from their first three. A new turn goes
+ * at the END of a person's turns: chatClip() keys files to the turn's position.
  */
-const PENDING_VOICE = new Set([
-  "chat/jihoon-3.mp3",
-  "chat/jihoon-3-r0.mp3",
-  "chat/park-3.mp3",
-  "chat/kim-3.mp3",
-  "chat/kim-3-r0.mp3",
-  "chat/yuna-3.mp3",
-  "chat/yuna-3-r0.mp3",
-  "chat/seoyeon-3.mp3",
-  "chat/seoyeon-3-r0.mp3",
-  "chat/taeyang-3.mp3",
-  "chat/taeyang-3-r0.mp3",
-  "chat/hana-3.mp3",
-  "chat/hana-3-r0.mp3",
-  // The cafe mission's own fourth turn with Junho (round 5, 25 Dec 2026):
-  // same reason, same fallback, same thing to remove once recorded.
-  "chat/cafe-3.mp3",
-  "chat/cafe-3-r0.mp3",
-  // The neighbour's (Mrs. Yoon's) own fourth turn, reused by both hello and
-  // consonants (round 7, 25 Dec 2026): same reason, same fallback.
-  "chat/neighbour-3.mp3",
-  "chat/neighbour-3-r0.mp3",
-  // The sign painter's own fourth turn, reused by both consonants and vowels
-  // (round 8, 25 Dec 2026): same reason, same fallback. No right-answer
-  // reply this time (a reading turn, same as his other three), so no -r0.
-  "chat/painter-3.mp3",
-  // Grandpa Baek the gardener's own fourth turn (round 9, 25 Dec 2026): same
-  // reason, same fallback. Added at the END of his turns (turn index 3),
-  // after the existing goodbye turn, not in the middle — chatClip() keys a
-  // recorded file to a turn's array position, so inserting a new turn
-  // between two already-recorded ones would silently misalign every
-  // recording after it with the wrong turn's text.
-  "chat/gardener-3.mp3",
-  "chat/gardener-3-r0.mp3",
-]);
+const PENDING_VOICE = new Set<string>([]);
 
 /** Every line a person says has its recording, and no recording is left over. */
 describe("recorded voices of the conversations", () => {
