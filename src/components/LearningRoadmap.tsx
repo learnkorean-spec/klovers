@@ -4,6 +4,7 @@ import { ArrowRight, Clock, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import HomeClip from "@/components/HomeClip";
 import { COURSE_CARDS } from "@/constants/courseCards";
 import { LEVEL_KEYS } from "@/constants/levels";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
@@ -310,7 +311,23 @@ const LearningRoadmap = () => {
                     {isAr ? active.blurb_ar : de(active.blurb_en)}
                   </p>
 
-                  {activeWorld && activeWorldImg && (
+                  {activeWorld?.world === "hangul-village" && activeWorldImg && (
+                    <div className="mt-3 w-64 max-w-full">
+                      <HomeClip
+                        src="/videos/home/hangul-village.mp4"
+                        poster={activeWorldImg}
+                        isAr={isAr}
+                        label={
+                        isAr
+                          ? `رسمة ${WORLD_NAMES[activeWorld.world].ar} من عالم كلوفرز`
+                          : deT`${WORLD_NAMES[activeWorld.world].en}, a painted scene from the Klovers world`
+                      }
+                        className="aspect-video w-full rounded-xl object-cover"
+                      />
+                    </div>
+                  )}
+
+                  {activeWorld && activeWorld.world !== "hangul-village" && activeWorldImg && (
                     <img
                       key={activeWorldImg}
                       src={activeWorldImg}

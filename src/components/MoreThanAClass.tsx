@@ -2,6 +2,7 @@ import { de } from "@/i18n/deRuntime";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import HomeClip from "@/components/HomeClip";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { logLeadEvent } from "@/lib/leadTracking";
 
@@ -172,16 +173,19 @@ const MoreThanAClass = () => {
           </div>
 
           {/* The hanok-alley scene, end side, large screens only. */}
-          <img
-            src="/assets/cluby/scene-hanok.webp"
-            alt={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : isId ? "Adam, Lina, dan Cluby berjalan di gang hanok di bawah bunga sakura" : de("Adam, Lina and Cluby walking through a hanok alley under cherry blossoms")}
+          <div className="hidden lg:block">
+          <HomeClip
+            src="/videos/home/hanok.mp4"
+            poster="/assets/cluby/scene-hanok.webp"
+            isAr={isAr}
+            loop={false}
+            label={isAr ? "آدم ولينا وكلوبي يمشون في زقاق هانوك تحت أزهار الكرز" : isId ? "Adam, Lina, dan Cluby berjalan di gang hanok di bawah bunga sakura" : de("Adam, Lina and Cluby walking through a hanok alley under cherry blossoms")}
             width={1086}
             height={1448}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full lg:block"
+            className="aspect-[1086/1448] h-auto w-full object-cover"
             style={SOFT_EDGE}
           />
+          </div>
         </div>
 
         <p className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">

@@ -4,6 +4,7 @@ import { type KloverIconName } from "@/components/KloverIcon";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import HomeClip from "@/components/HomeClip";
 import { logLeadEvent } from "@/lib/leadTracking";
 import PriceTeaser from "@/components/PriceTeaser";
 
@@ -85,14 +86,14 @@ const HowItWorks = () => {
             </span>
           </p>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-6">
-            <img
-              src="/assets/cluby/online-class.webp"
-              alt={isAr ? "صديقان في حصة كورية مباشرة أونلاين على اللابتوب" : isId ? "Dua teman dalam kelas Korea langsung secara online di laptop" : de("Two friends in a live online Korean class on a laptop")}
+            <HomeClip
+              src="/videos/home/first-class.mp4"
+              poster="/assets/cluby/online-class.webp"
+              isAr={isAr}
+              label={isAr ? "صديقان في حصة كورية مباشرة أونلاين على اللابتوب" : isId ? "Dua teman dalam kelas Korea langsung secara online di laptop" : de("Two friends in a live online Korean class on a laptop")}
               width={1058}
               height={960}
-              loading="lazy"
-              decoding="async"
-              className="mx-auto h-auto w-full max-w-md lg:max-w-none"
+              className="mx-auto aspect-[1058/960] h-auto w-full max-w-md object-cover lg:max-w-none"
               style={SOFT_EDGE}
             />
             <ul className="space-y-2.5">
