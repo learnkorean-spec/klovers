@@ -1196,5 +1196,550 @@
     "a": "Für einen längeren Aufenthalt in der Regel ja. Die genauen Regeln stehen auf den Seiten der ungarischen Behörden."
    }
   ]
+ },
+ {
+  "slug": "hungarian-doctor-pharmacy",
+  "minutes": 3,
+  "pic": "hungarian-doctor-pharmacy",
+  "altHero": "Patientin im Gespräch mit einer Ärztin in Budapest",
+  "altInline": "Medikamente und Notizzettel mit ungarischen Wörtern",
+  "title": "Arzt und Apotheke in Ungarn: die Wörter, die du brauchst",
+  "description": "Was tut weh, seit wann, wogegen bist du allergisch? Ungarische Sätze für Praxis, Apotheke und Notfall, mit Aussprachehilfe.",
+  "answer": "Der wichtigste Satz ist Fáj a ..., also „... tut weh“: Fáj a fejem, mein Kopf tut weh. In der Apotheke fragst du Van valami fejfájásra? Im Notfall wählst du in ganz Ungarn 112.",
+  "sections": [
+   {
+    "heading": "Im Notfall zuerst die Nummer",
+    "paragraphs": [
+     "112 gilt in der ganzen EU, auch in Ungarn. Der direkte Rettungsdienst hat die 104. Die wichtigsten Wörter am Telefon: Segítség! Hilfe! Mentőt kérek! Einen Krankenwagen, bitte! Dann sagst du, wo du bist, am besten mit Straße und Hausnummer."
+    ]
+   },
+   {
+    "heading": "Sagen, was weh tut",
+    "paragraphs": [
+     "Das Muster ist fáj plus Körperteil mit Besitzendung. Fáj a fejem: Kopf. Fáj a hasam: Bauch. Fáj a torkom: Hals. Fáj a fogam: Zahn. Fáj a hátam: Rücken. Das m am Ende heißt mein.",
+     "Ausgesprochen wird fáj wie faaj, mit langem a. Zeige im Zweifel auf die Stelle und sage Itt fáj, hier tut es weh."
+    ]
+   },
+   {
+    "heading": "Weitere Beschwerden",
+    "paragraphs": [
+     "Lázas vagyok: Ich habe Fieber. Köhögök: Ich huste. Náthás vagyok: Ich bin erkältet. Hányingerem van: Mir ist übel. Szédülök: Mir ist schwindlig.",
+     "Die Ärztin fragt oft Mióta? Seit wann? Du antwortest Tegnap óta, seit gestern, oder Két napja, seit zwei Tagen."
+    ]
+   },
+   {
+    "heading": "Allergien und Medikamente",
+    "paragraphs": [
+     "Diesen Satz solltest du auswendig können: Allergiás vagyok a penicillinre, ich bin allergisch gegen Penicillin. Setze dein Wort ein und hänge ra oder re an.",
+     "Ezt a gyógyszert szedem: Dieses Medikament nehme ich. Halte dabei die Packung hin. Terhes vagyok: Ich bin schwanger. Schreibe dir Allergien und Medikamente auf einen Zettel, dann hängt nichts von deiner Aussprache ab."
+    ]
+   },
+   {
+    "heading": "In der Apotheke",
+    "paragraphs": [
+     "Apotheke heißt gyógyszertár oder patika. Vorn steht gy, ein weiches dj wie in Nadja. Van valami köhögésre? Haben Sie etwas gegen Husten? Recept nélkül kapható? Gibt es das ohne Rezept?",
+     "Auf der Packung steht naponta kétszer, zweimal täglich, oder étkezés után, nach dem Essen. Frage nach, wenn du unsicher bist: Hogyan kell szedni? Wie muss man es nehmen?"
+    ]
+   },
+   {
+    "heading": "Versicherung und Ausweis",
+    "paragraphs": [
+     "Mit der Europäischen Krankenversicherungskarte hast du als gesetzlich Versicherte in der EU Anspruch auf medizinisch notwendige Behandlung im öffentlichen System. Private Praxen rechnen direkt mit dir ab. In Budapest sprechen dort viele Ärztinnen Englisch, manche auch Deutsch.",
+     "Wer in Ungarn lebt und versichert ist, braucht die TAJ-Nummer. TAJ szám? heißt also: Ihre Versicherungsnummer?",
+     "Übe die drei wichtigsten Sätze vor der Reise laut: was weh tut, seit wann, wogegen du allergisch bist. Gesund lernt es sich leichter als mit Fieber."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kann ich in Ungarn beim Arzt Deutsch sprechen?",
+    "a": "Manchmal, vor allem in Westungarn, am Balaton und in Privatpraxen. Verlass dich nicht darauf und frage vorher: Beszél németül?"
+   },
+   {
+    "q": "Wie erkenne ich eine Apotheke?",
+    "a": "An einem grünen Kreuz und am Wort Gyógyszertár oder Patika."
+   },
+   {
+    "q": "Was heißt Notaufnahme auf Ungarisch?",
+    "a": "Sürgősségi osztály. Auf Schildern steht oft nur Sürgősségi oder die Abkürzung SBO."
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-days-months-dates",
+  "minutes": 3,
+  "pic": "hungarian-days-months-dates",
+  "altHero": "Wandkalender mit ungarischen Monatsnamen",
+  "altInline": "Hand trägt einen Termin in einen Kalender ein",
+  "title": "Wochentage, Monate und Datum auf Ungarisch",
+  "description": "Hétfő, kedd, szerda: die Namen, ihre Logik und die Reihenfolge Jahr, Monat, Tag. Mit Endungen für „am Montag“ und „im Mai“.",
+  "answer": "Die Woche heißt hétfő, kedd, szerda, csütörtök, péntek, szombat, vasárnap. Das Datum läuft vom Großen zum Kleinen: 2027. május 3. Am Montag heißt hétfőn, im Mai heißt májusban.",
+  "sections": [
+   {
+    "heading": "Die Woche und ihre kleine Logik",
+    "paragraphs": [
+     "Hétfő ist das Haupt der Woche: hét heißt Woche, fő heißt Haupt. Kedd kommt vom alten Wort für zwei. Szerda, csütörtök, péntek und szombat sind slawische Lehnwörter, deshalb erinnert szombat an Samstag und Sabbat. Vasárnap ist der Markttag: vásár heißt Markt, nap heißt Tag.",
+     "Alle Wochentage und Monate schreibst du klein."
+    ]
+   },
+   {
+    "heading": "am Montag: die Endung n",
+    "paragraphs": [
+     "Hétfőn, kedden, szerdán, csütörtökön, pénteken, szombaton: Montag bis Samstag bekommen n mit passendem Vokal. Nur der Sonntag bleibt nackt. Vasárnap heißt Sonntag und am Sonntag.",
+     "Jeden Montag ist minden hétfőn. Ab Montag ist hétfőtől, bis Freitag péntekig. Diese beiden liest du auf jedem Ladenschild."
+    ]
+   },
+   {
+    "heading": "Die Monate kennst du schon",
+    "paragraphs": [
+     "Január, február, március, április, május, június, július, augusztus, szeptember, október, november, december. Die Betonung liegt immer auf der ersten Silbe, auch bei október und november.",
+     "Im Mai ist májusban, im September szeptemberben. Ban oder ben richtet sich nach der Vokalharmonie."
+    ]
+   },
+   {
+    "heading": "Das Datum läuft rückwärts",
+    "paragraphs": [
+     "Ungarn schreibt Jahr, Monat, Tag: 2027. május 3. Kurz: 2027. 05. 03. Nach jeder Zahl steht ein Punkt. Das ist praktisch, weil sich Dateien so von selbst sortieren, und gefährlich, wenn du 03. 05. als 3. Mai liest. Es ist der 5. März.",
+     "Gesprochen sagst du május harmadika, also der dritte des Mai. Am dritten Mai ist május harmadikán."
+    ]
+   },
+   {
+    "heading": "Ordnungszahlen für Termine",
+    "paragraphs": [
+     "Elseje der erste, másodika der zweite, harmadika der dritte, negyedike der vierte, ötödike der fünfte, tizedike der zehnte, huszadika der zwanzigste, harmincadika der dreißigste. Für am kommt n dazu: elsején, ötödikén.",
+     "Merke dir zuerst nur deinen Geburtstag. Mikor van a születésnapod? Wann hast du Geburtstag? Július tizedikén."
+    ]
+   },
+   {
+    "heading": "Heute, morgen, nächste Woche",
+    "paragraphs": [
+     "Ma heute, tegnap gestern, holnap morgen, tegnapelőtt vorgestern, holnapután übermorgen. Jövő héten nächste Woche, múlt héten letzte Woche. Jövő kedden heißt nächsten Dienstag.",
+     "Übung: Sag jeden Morgen laut das heutige Datum. Ma hétfő van, május harmadika. Nach zwei Wochen kommen Wochentage und Zahlen von allein."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Mit welchem Tag beginnt die Woche in Ungarn?",
+    "a": "Mit Montag, wie in Deutschland. Das steckt schon im Namen hétfő."
+   },
+   {
+    "q": "Was bedeutet hétvége?",
+    "a": "Wochenende, gebaut wie im Deutschen: hét ist Woche, vége ist das Ende. Am Wochenende heißt hétvégén."
+   },
+   {
+    "q": "Warum hat hét zwei Bedeutungen?",
+    "a": "Hét heißt Woche und sieben. Eine Woche hat sieben Tage, so kannst du dir beides merken."
+   }
+  ]
+ },
+ {
+  "slug": "official-hungarian-language-exams",
+  "minutes": 3,
+  "pic": "official-hungarian-language-exams",
+  "altHero": "Lernende bei einer schriftlichen Sprachprüfung",
+  "altInline": "Prüfungsbogen, Stift und Uhr auf einem Tisch",
+  "title": "Ungarisch-Prüfungen im Überblick: ECL, Origó und welche passt",
+  "description": "Brauchst du überhaupt ein Zertifikat? Die wichtigsten Ungarischprüfungen, ihre Teile und ein Plan für die letzten acht Wochen.",
+  "answer": "Für Ausländer ist ECL die bekannteste Wahl, weil man Ungarisch auch außerhalb Ungarns ablegen kann. Origó von der ELTE ist vor allem in Ungarn verbreitet. Frage zuerst Hochschule oder Behörde, welches Zertifikat und welche Stufe sie anerkennt.",
+  "sections": [
+   {
+    "heading": "Zuerst die Frage: Wofür?",
+    "paragraphs": [
+     "Für Urlaub, Familie und Alltag brauchst du kein Zertifikat. Für ein Studium auf Ungarisch, manche Stellen oder eine staatliche Anerkennung schon. Lass dir vor der Anmeldung schriftlich geben, welche Prüfung und welche Stufe akzeptiert wird. Das spart im schlimmsten Fall eine ganze Prüfungsgebühr."
+    ]
+   },
+   {
+    "heading": "ECL: auch im Ausland möglich",
+    "paragraphs": [
+     "ECL prüft Sprachen auf den Stufen A2, B1, B2 und C1. Das Zentrum sitzt an der Universität Pécs, Prüfungsorte gibt es in mehreren Ländern. Die Prüfung hat vier Teile: Lesen, Schreiben, Hören und Sprechen.",
+     "Die mündliche Prüfung läuft normalerweise zu zweit. Ihr unterhaltet euch über ein Thema und beschreibt Bilder. Wer das mit einer Lernpartnerin übt, hat am Prüfungstag weniger Herzklopfen."
+    ]
+   },
+   {
+    "heading": "Origó: stark in Ungarn",
+    "paragraphs": [
+     "Origó gehört zum Prüfungszentrum der Eötvös-Loránd-Universität in Budapest. Dort werden viele Sprachen geprüft, auch Ungarisch als Fremdsprache. Die Stufen heißen in Ungarn oft alapfok, középfok und felsőfok. Das entspricht B1, B2 und C1."
+    ]
+   },
+   {
+    "heading": "Und die Einbürgerung?",
+    "paragraphs": [
+     "Für die ungarische Staatsbürgerschaft zählt nicht automatisch ein Sprachzertifikat. Je nach Verfahren wird im Gespräch oder in einer eigenen Prüfung in ungarischer Sprache festgestellt, was du kannst. Die Regeln ändern sich, also frage das ungarische Konsulat nach dem aktuellen Stand."
+    ]
+   },
+   {
+    "heading": "Welche Stufe ist realistisch?",
+    "paragraphs": [
+     "Mit zwei bis drei Stunden Unterricht und täglicher Wiederholung ist A2 nach etwa einem Jahr ein vernünftiges Ziel, B1 nach rund zwei Jahren. Ungarisch hat wenig Wörter, die du aus dem Deutschen kennst, deshalb wächst der Wortschatz am Anfang langsam."
+    ]
+   },
+   {
+    "heading": "Die letzten acht Wochen",
+    "paragraphs": [
+     "Woche 1 und 2: eine Musterprüfung von der offiziellen Seite ohne Zeitdruck lösen und Lücken notieren. Woche 3 bis 5: jeden Tag ein Hörtext, zweimal pro Woche ein kurzer Text mit Korrektur. Woche 6 und 7: zwei Prüfungen mit Uhr. Woche 8: nur noch sprechen und wiederholen.",
+     "Lerne außerdem die Arbeitsanweisungen auswendig: olvassa el lesen Sie, válassza ki wählen Sie aus, egészítse ki ergänzen Sie, írja le schreiben Sie auf. Wer die Aufgabe sofort versteht, gewinnt Minuten."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie lange ist ein ECL-Zertifikat gültig?",
+    "a": "Das Zertifikat selbst läuft nicht ab. Hochschulen oder Arbeitgeber können aber einen neueren Nachweis verlangen."
+   },
+   {
+    "q": "Gibt es eine A1-Prüfung für Ungarisch?",
+    "a": "Bei ECL beginnt es mit A2. Für A1 genügt fast immer die Bestätigung deiner Sprachschule."
+   },
+   {
+    "q": "Kann ich die Teile getrennt ablegen?",
+    "a": "Bei vielen Anbietern gibt es mündliche und schriftliche Teilprüfungen. Ob das für dich zählt, sagt dir nur die Stelle, die das Zertifikat verlangt."
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-question-words",
+  "minutes": 3,
+  "pic": "hungarian-question-words",
+  "altHero": "Zwei Lernende fragen einander auf Ungarisch ab",
+  "altInline": "Notizbuch mit ungarischen Fragewörtern",
+  "title": "ki, mi, hol, mikor: ungarische Fragewörter mit System",
+  "description": "Wer, was, wo, wohin, woher: Im Ungarischen steckt die Endung schon in der Frage. Alle Fragewörter mit Antworten, die dazu passen.",
+  "answer": "Die Grundwörter sind ki wer, mi was, hol wo, mikor wann, miért warum, hogyan wie, mennyi wie viel und hány wie viele. Das Fragewort zeigt dir oft schon, welche Endung die Antwort braucht.",
+  "sections": [
+   {
+    "heading": "Die acht Wörter für den Anfang",
+    "paragraphs": [
+     "Ki vagy? Wer bist du? Mi ez? Was ist das? Hol vagy? Wo bist du? Mikor jössz? Wann kommst du? Miért? Warum? Hogy vagy? Wie geht es dir? Mennyibe kerül? Wie viel kostet es? Hány éves vagy? Wie alt bist du?",
+     "Hogyan und hogy heißen beide wie. In kurzen Fragen hörst du fast immer hogy."
+    ]
+   },
+   {
+    "heading": "Wo, wohin, woher",
+    "paragraphs": [
+     "Wie im Deutschen gibt es drei Richtungen. Hol? wo, hova? wohin, honnan? woher. Hol laksz? Wo wohnst du? Hova mész? Wohin gehst du? Honnan jössz? Woher kommst du?",
+     "Die Antwort trägt die passende Endung: Budapesten in Budapest, Budapestre nach Budapest, Budapestről aus Budapest. Bei vielen ausländischen Städten heißt es Berlinben, Berlinbe, Berlinből."
+    ]
+   },
+   {
+    "heading": "Fragen mit Endung",
+    "paragraphs": [
+     "Ki und mi nehmen dieselben Endungen wie Nomen. Kit látsz? Wen siehst du? Mit kérsz? Was möchtest du? Kivel jössz? Mit wem kommst du? Mivel utazol? Womit fährst du? Kinek adod? Wem gibst du es?",
+     "Das ist ein Geschenk. Wenn du die Endung in der Frage hörst, wiederholst du sie in der Antwort: Kivel? Annával. Mit? Kávét."
+    ]
+   },
+   {
+    "heading": "hány oder mennyi",
+    "paragraphs": [
+     "Hány zählt Stücke: Hány testvéred van? Wie viele Geschwister hast du? Mennyi misst Mengen: Mennyi idő? Wie viel Zeit? Nach hány steht das Nomen im Singular, weil im Ungarischen nach jeder Zahl der Singular kommt.",
+     "Hány óra van? und Mennyi az idő? fragen beide nach der Uhrzeit."
+    ]
+   },
+   {
+    "heading": "melyik und milyen",
+    "paragraphs": [
+     "Melyik wählt aus: Melyik busz megy a központba? Welcher Bus fährt ins Zentrum? Milyen fragt nach der Art: Milyen az idő? Wie ist das Wetter? Das deutsche welcher deckt beides ab, also überlege kurz, ob du auswählst oder beschreibst."
+    ]
+   },
+   {
+    "heading": "Fragen ohne Fragewort",
+    "paragraphs": [
+     "Für ja oder nein ändert sich die Wortstellung nicht. Beszélsz németül? Sprichst du Deutsch? Entscheidend ist die Melodie: Bei längeren Fragen steigt die Stimme auf der vorletzten Silbe und fällt dann. Übst du das nicht, klingt deine Frage wie eine Aussage.",
+     "Zum Trainieren beantworte jeden Abend fünf Fragen über deinen Tag: Hol voltál? Kivel? Mikor? Mit csináltál? Miért? Kurze Antworten genügen."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wo steht das Fragewort im Satz?",
+    "a": "Direkt vor dem Verb: Te hol laksz? oder Hol laksz te? Zwischen hol und laksz passt nichts."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen hova und hová?",
+    "a": "Keiner. Beide Schreibweisen sind richtig und bedeuten wohin."
+   },
+   {
+    "q": "Wie frage ich höflich?",
+    "a": "Mit der Sie-Form und Elnézést am Anfang: Elnézést, hol van a pályaudvar? Entschuldigung, wo ist der Bahnhof?"
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-negation-nem-sem-semmi",
+  "minutes": 3,
+  "pic": "hungarian-negation-nem-sem-semmi",
+  "altHero": "Lernende schreibt verneinte Sätze an eine Tafel",
+  "altInline": "Karten mit nem, ne und nincs",
+  "title": "nem, ne, nincs, sem: Verneinung im Ungarischen",
+  "description": "Kein einzelnes Wort für „kein“, dafür doppelte Verneinung als Pflicht. Vier kleine Wörter und die Stelle, an die sie gehören.",
+  "answer": "nem verneint Aussagen, ne verbietet, nincs heißt „es gibt nicht“, und sem heißt „auch nicht“. Mit senki oder semmi verneinst du zusätzlich das Verb: Nem látok semmit, ich sehe nichts.",
+  "sections": [
+   {
+    "heading": "nem steht vor dem, was es verneint",
+    "paragraphs": [
+     "Nem tudom: Ich weiß es nicht. Nem értem: Ich verstehe es nicht. Im normalen Satz steht nem direkt vor dem Verb, nicht am Ende wie oft im Deutschen.",
+     "Verneinst du etwas anderes, rückt nem dorthin: Nem én kértem kávét. Nicht ich habe Kaffee bestellt. So trägt die Wortstellung die Betonung."
+    ]
+   },
+   {
+    "heading": "kein gibt es nicht",
+    "paragraphs": [
+     "Ich habe keinen Hunger: Nem vagyok éhes, wörtlich ich bin nicht hungrig. Ich trinke keinen Alkohol: Nem iszom alkoholt. Du verneinst das Verb und lässt das Nomen in Ruhe."
+    ]
+   },
+   {
+    "heading": "nincs statt nem van",
+    "paragraphs": [
+     "Van heißt ist oder es gibt. Verneint wird daraus nincs, im Plural nincsenek. Nincs időm: Ich habe keine Zeit. Nincs itt: Er ist nicht hier. Nem van ist ein Anfängerfehler, den jeder einmal macht.",
+     "Bei Beschreibungen in der dritten Person fehlt van ohnehin, deshalb steht dort nur nem: A ház nem nagy. Das Haus ist nicht groß."
+    ]
+   },
+   {
+    "heading": "ne: etwas verbieten",
+    "paragraphs": [
+     "In Aufforderungen nimmst du ne: Ne menj el! Geh nicht weg! Ne félj! Hab keine Angst! Auf Schildern liest du oft Tilos, verboten: Tilos a dohányzás, Rauchen verboten."
+    ]
+   },
+   {
+    "heading": "Doppelt verneint ist richtig",
+    "paragraphs": [
+     "Nem látok semmit: Ich sehe nichts. Senki nem jött oder Senki sem jött: Niemand ist gekommen. Soha nem voltam ott: Ich war nie dort. Was im Deutschen wie ein Fehler klingt, ist im Ungarischen Pflicht.",
+     "Die Wörter mit se sind eine Familie: semmi nichts, senki niemand, sehol nirgends, soha nie, sehogy auf keine Weise. Vergleiche mi, ki, hol: Das Fragewort steckt noch drin."
+    ]
+   },
+   {
+    "heading": "sem: auch nicht",
+    "paragraphs": [
+     "Én sem tudom: Ich weiß es auch nicht. Sem steht direkt hinter dem Wort, auf das es sich bezieht. Weder noch baust du mit sem ... sem: Sem kávét, sem teát nem kérek. Ich möchte weder Kaffee noch Tee."
+    ]
+   },
+   {
+    "heading": "Vorsilben springen nach hinten",
+    "paragraphs": [
+     "Megeszem heißt ich esse es auf. Verneint trennt sich die Vorsilbe: Nem eszem meg. Das kennst du aus dem Deutschen: Ich esse es nicht auf.",
+     "Übung: Nimm fünf Sätze über dich und verneine sie. Van autóm wird zu Nincs autóm. Szeretem a halat wird zu Nem szeretem a halat. Sprich beide Versionen laut."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie sage ich höflich nein?",
+    "a": "Köszönöm, nem. Danke, nein. Ein bloßes Nem klingt schnell schroff."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen sem und se?",
+    "a": "In der Umgangssprache wird se oft statt sem benutzt. In Aufforderungen mit ne ist se die richtige Form."
+   },
+   {
+    "q": "Wie antworte ich auf eine verneinte Frage?",
+    "a": "Nem jössz? Kommst du nicht? Mit De, jövök! widersprichst du, genau wie mit dem deutschen doch."
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-family-words",
+  "minutes": 3,
+  "pic": "hungarian-family-words",
+  "altHero": "Drei Generationen am Esstisch",
+  "altInline": "Familienfotos mit ungarischen Bezeichnungen",
+  "title": "Familie auf Ungarisch: Warum es kein Wort für „Bruder“ gibt",
+  "description": "Älter oder jünger? Ungarisch will es bei Geschwistern genau wissen. Familienwörter mit Besitzendungen und Sätzen zum Erzählen.",
+  "answer": "Im Alltag unterscheidet Ungarisch nach Alter: báty älterer Bruder, öcs jüngerer Bruder, nővér ältere Schwester, húg jüngere Schwester. Geschwister allgemein heißen testvér. Meist sagst du die Wörter mit Besitzendung: a bátyám, mein großer Bruder.",
+  "sections": [
+   {
+    "heading": "Eltern und Großeltern",
+    "paragraphs": [
+     "Anya Mutter, apa Vater, szülők Eltern. Nagymama Oma, nagypapa Opa, nagyszülők Großeltern. Nagy heißt groß, genau wie im deutschen Wort. Kinder rufen anyu und apu, das entspricht Mama und Papa.",
+     "Mit Endung: anyám meine Mutter, apám mein Vater. Freundlicher im Gespräch klingt az anyukám und az apukám."
+    ]
+   },
+   {
+    "heading": "Geschwister: erst das Alter",
+    "paragraphs": [
+     "Van egy bátyám és egy húgom: Ich habe einen älteren Bruder und eine jüngere Schwester. Lerne die vier Wörter gleich mit mein: bátyám, öcsém, nővérem, húgom. Bei öcs schiebt sich ein é ein, deshalb öcsém.",
+     "Weißt du das Alter nicht, hilft testvér: Van testvéred? Hast du Geschwister? Fiútestvér ist ein Bruder, lánytestvér eine Schwester, ohne Aussage über das Alter."
+    ]
+   },
+   {
+    "heading": "Partner und Kinder",
+    "paragraphs": [
+     "Férj Ehemann, feleség Ehefrau: a férjem, a feleségem. Barát Freund, barátnő Freundin. Wie im Deutschen bleibt a barátom offen, ob es ein Freund oder mein Freund ist.",
+     "Gyerek Kind, fia sein oder ihr Sohn, lánya seine oder ihre Tochter. A fiam ist mein Sohn, a lányom meine Tochter. Das ungarische gy klingt wie dj."
+    ]
+   },
+   {
+    "heading": "Verwandte und Schwiegerfamilie",
+    "paragraphs": [
+     "Nagynéni Tante, nagybácsi Onkel, unokatestvér Cousin oder Cousine, unoka Enkel. Unokatestvér heißt wörtlich Enkelgeschwister: Ihr habt dieselben Großeltern.",
+     "Anyós Schwiegermutter, após Schwiegervater. Kinder nennen auch nicht verwandte Erwachsene oft néni oder bácsi, etwa Kati néni. Das ist höflich und keine Verwandtschaft."
+    ]
+   },
+   {
+    "heading": "Familiennamen stehen vorn",
+    "paragraphs": [
+     "In Ungarn kommt der Nachname zuerst: Nagy Anna heißt mit Vornamen Anna. Stellst du dich auf Ungarisch vor, kannst du deinen ausländischen Namen in der gewohnten Reihenfolge lassen.",
+     "Manche verheiratete Frauen tragen den Namen des Mannes mit né: Kovács Péterné ist die Frau von Péter Kovács."
+    ]
+   },
+   {
+    "heading": "Erzähl von deiner Familie",
+    "paragraphs": [
+     "Drei Muster reichen: Van egy ... ich habe ein, nincs ... ich habe kein, und ... éves, Jahre alt. Van egy húgom. Húsz éves. Nincs bátyám.",
+     "Nimm ein Familienfoto und stelle jede Person mit zwei Sätzen vor: Name und Alter, Beruf oder Wohnort. Ő a nővérem, Éva. Bécsben lakik. Sie ist meine ältere Schwester Éva. Sie wohnt in Wien."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Gibt es er und sie im Ungarischen?",
+    "a": "Nein, ő steht für beide. Ob es ein Mann oder eine Frau ist, zeigt der Zusammenhang."
+   },
+   {
+    "q": "Was heißt Familie auf Ungarisch?",
+    "a": "Család. Das cs klingt wie tsch. Meine Familie ist a családom."
+   },
+   {
+    "q": "Wie sage ich Halbbruder oder Stiefmutter?",
+    "a": "Féltestvér ist das Halbgeschwister, mostohaanya die Stiefmutter. Im Alltag nennt man oft einfach den Vornamen."
+   }
+  ]
+ },
+ {
+  "slug": "budapest-transport-shopping-words",
+  "minutes": 3,
+  "pic": "budapest-transport-shopping-words",
+  "altHero": "Gelbe Straßenbahn an der Donau in Budapest",
+  "altInline": "Fahrkarte und Einkaufstasche auf einer Bank",
+  "title": "Unterwegs in Budapest: Ungarisch für Metro, Tram und Laden",
+  "description": "Jegy, bérlet, megálló: Wörter auf Schildern und Automaten, Sätze für den Einkauf und was die Kontrolleure sehen wollen.",
+  "answer": "Jegy ist das Ticket, bérlet die Zeitkarte, megálló die Haltestelle. Entwerte ein Einzelticket gleich am Anfang der Fahrt. Im Laden reichen Ezt kérem, das hier bitte, und Kártyával fizetek, ich zahle mit Karte.",
+  "sections": [
+   {
+    "heading": "Wörter, die du überall liest",
+    "paragraphs": [
+     "Bejárat Eingang, kijárat Ausgang, húzni ziehen, tolni drücken. Nyitva offen, zárva geschlossen. Pénztár ist die Kasse. Vigyázat heißt Vorsicht.",
+     "Merke dir be für hinein und ki für hinaus, dann sind bejárat und kijárat kein Rätsel mehr."
+    ]
+   },
+   {
+    "heading": "Tickets und Kontrolle",
+    "paragraphs": [
+     "In Budapest heißt das Verkehrsunternehmen BKK. Du kaufst Tickets am Automaten, den du auf mehrere Sprachen umstellen kannst, oder in der App. Egy jegyet kérek: ein Ticket, bitte. Jegy ist ein einzelnes Ticket, napijegy eine Tageskarte, bérlet eine Karte für längere Zeit.",
+     "Papiertickets musst du entwerten, sonst gelten sie nicht. Die Kontrolle sagt Jegyeket, bérleteket! Alle Fahrkarten, bitte! Wer kein gültiges Ticket hat, zahlt pótdíj, ein erhöhtes Fahrgeld."
+    ]
+   },
+   {
+    "heading": "Fahren und fragen",
+    "paragraphs": [
+     "Metró, villamos Straßenbahn, busz, troli Oberleitungsbus, hév Vorortbahn. Melyik villamos megy a Deák térre? Welche Tram fährt zum Deák tér? Hol kell leszállni? Wo muss ich aussteigen?",
+     "Tér ist ein Platz, út eine große Straße, utca eine kleinere, híd eine Brücke, pályaudvar ein Bahnhof. Die Ansage következő megálló kündigt die nächste Haltestelle an."
+    ]
+   },
+   {
+    "heading": "Im Laden",
+    "paragraphs": [
+     "Jó napot! gehört zu jedem Eintreten. Segíthetek? Kann ich helfen? Csak nézelődöm: Ich schaue nur. Mennyibe kerül? Was kostet das? Ezt kérem: Das hier, bitte.",
+     "Kérek egy szatyrot: eine Tüte, bitte. Das deutsche Brot ist kenyér, Wasser víz, Milch tej. Bei Wasser heißt szénsavas mit und szénsavmentes ohne Kohlensäure."
+    ]
+   },
+   {
+    "heading": "Bezahlen",
+    "paragraphs": [
+     "Die Währung ist der Forint, auf Preisschildern Ft. Kártyával fizetek: Ich zahle mit Karte. Készpénzzel: bar. Kérek számlát ist eine Rechnung für die Firma, der einfache Kassenbon heißt nyugta oder blokk.",
+     "Große Zahlen machen am Anfang nervös. Ezer ist tausend, kétezer zweitausend, ötezer fünftausend. Bitte die Kassiererin im Zweifel, es aufzuschreiben: Leírná, kérem?"
+    ]
+   },
+   {
+    "heading": "Dein Übungsweg",
+    "paragraphs": [
+     "Nimm dir eine Strecke vor, zum Beispiel vom Keleti pályaudvar zum Deák tér. Lies jeden Stationsnamen laut mit, bevor die Ansage kommt. Betone immer die erste Silbe. So trainierst du Aussprache, Zahlen und Ortsnamen, ohne ein Buch zu öffnen."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Verstehen die Leute in Budapest Deutsch?",
+    "a": "In Hotels und bei älteren Menschen manchmal. Englisch hilft öfter. Ein ungarischer Gruß am Anfang öffnet in jedem Fall Türen."
+   },
+   {
+    "q": "Wie spreche ich villamos aus?",
+    "a": "Willamosch. Das ll ist hier ein langes l, und das s am Ende ist ein sch."
+   },
+   {
+    "q": "Kann ich überall mit Karte zahlen?",
+    "a": "In Läden und Restaurants fast immer. Auf Märkten und in kleinen Orten ist etwas Bargeld sinnvoll."
+   }
+  ]
+ },
+ {
+  "slug": "hungarian-postpositions",
+  "minutes": 3,
+  "pic": "hungarian-postpositions",
+  "altHero": "Tisch mit Gegenständen zum Üben von Ortsangaben",
+  "altInline": "Zeichnung mit Katze unter und neben einem Stuhl",
+  "title": "„Der Tisch unter“: ungarische Postpositionen",
+  "description": "alatt, mellett, előtt, után: kleine Wörter, die hinter dem Nomen stehen. Mit dem Dreierschritt wo, wohin, woher und einer Übung.",
+  "answer": "Postpositionen stehen hinter dem Nomen, das dabei ohne Endung bleibt: az asztal alatt, unter dem Tisch. Für Orte gibt es je drei Formen: alatt wo, alá wohin, alól woher.",
+  "sections": [
+   {
+    "heading": "Deutsch kennt das auch, ein bisschen",
+    "paragraphs": [
+     "Den Fluss entlang, meiner Meinung nach: Auch im Deutschen stehen manche Verhältniswörter hinten. Im Ungarischen ist das die Regel. Einen Fall musst du dabei nicht beachten, denn das Nomen bleibt meistens in der Grundform."
+    ]
+   },
+   {
+    "heading": "Die sechs wichtigsten für Orte",
+    "paragraphs": [
+     "Alatt unter, felett oder fölött über, mellett neben, előtt vor, mögött hinter, között zwischen. A ház előtt: vor dem Haus. A bank mellett: neben der Bank. A posta és a bolt között: zwischen Post und Laden.",
+     "In, auf und an sind dagegen Endungen: a házban im Haus, az asztalon auf dem Tisch."
+    ]
+   },
+   {
+    "heading": "Wo, wohin, woher",
+    "paragraphs": [
+     "Im Deutschen wechselst du den Fall: unter dem Tisch, unter den Tisch. Ungarisch wechselt das Wort. Alatt, alá, alól. Mellett, mellé, mellől. Előtt, elé, elől. Mögött, mögé, mögül.",
+     "A macska az asztal alatt van: Die Katze ist unter dem Tisch. A macska az asztal alá megy: Sie geht unter den Tisch. A macska kijön az asztal alól: Sie kommt unter dem Tisch hervor."
+    ]
+   },
+   {
+    "heading": "Zeitangaben",
+    "paragraphs": [
+     "Előtt heißt auch vor und után nach: ebéd előtt vor dem Mittagessen, munka után nach der Arbeit. Alatt heißt bei Zeit während: az óra alatt während der Stunde. Óta heißt seit: tavaly óta seit letztem Jahr. Múlva zeigt in die Zukunft: két nap múlva in zwei Tagen."
+    ]
+   },
+   {
+    "heading": "Grund und Meinung",
+    "paragraphs": [
+     "Miatt wegen: az eső miatt, wegen des Regens. Helyett statt: kávé helyett tea, Tee statt Kaffee. Szerint nach Meinung von: Anna szerint, laut Anna. Nélkül ohne: cukor nélkül, ohne Zucker. Der letzte Ausdruck lohnt sich schon beim ersten Kaffee."
+    ]
+   },
+   {
+    "heading": "unter mir, neben dir",
+    "paragraphs": [
+     "Mit Personen bekommt die Postposition selbst eine Endung: mellettem neben mir, melletted neben dir, mellette neben ihm oder ihr. Előttem vor mir, nélküled ohne dich, szerintem meiner Meinung nach.",
+     "Szerintem ist eines der nützlichsten Wörter überhaupt. Stell es an den Satzanfang und du hast eine Meinung: Szerintem ez jó."
+    ]
+   },
+   {
+    "heading": "Übung mit einer Tasse",
+    "paragraphs": [
+     "Stell eine Tasse auf den Tisch und bewege sie. Sag bei jedem Schritt, wo sie ist: a könyv mellett, a könyv mögött, a szék alatt. Danach mit Bewegung: a könyv mellé teszem, ich stelle sie neben das Buch. Fünf Minuten reichen, und die Dreierreihen sitzen nach einer Woche."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie viele Postpositionen muss ich lernen?",
+    "a": "Für den Alltag reichen etwa fünfzehn. Beginne mit alatt, mellett, előtt, mögött, után und nélkül."
+   },
+   {
+    "q": "Steht das Nomen wirklich nie mit Endung?",
+    "a": "Meistens nicht. Einige verlangen eine, zum Beispiel együtt: Annával együtt, zusammen mit Anna."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen felett und fölött?",
+    "a": "Keiner. Beide heißen über, und du kannst die Form nehmen, die dir leichter fällt."
+   }
+  ]
  }
 ]

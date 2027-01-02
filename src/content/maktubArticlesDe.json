@@ -1204,5 +1204,583 @@
     "a": "Am sichersten zusammen mit Einheimischen, zügig und gleichmäßig. Wo es Ampeln gibt, nutze sie."
    }
   ]
+ },
+ {
+  "slug": "arabic-question-words",
+  "minutes": 3,
+  "pic": "arabic-question-words",
+  "altHero": "Zwei Lernende üben arabische Fragen",
+  "altInline": "Notizbuch mit arabischen Fragewörtern",
+  "title": "Arabische Fragewörter auf Hocharabisch und Ägyptisch",
+  "description": "Man, mā, ayna oder mīn, ēh, fēn? Die Fragewörter in beiden Varianten nebeneinander, mit der Stelle im Satz und kurzen Beispielen.",
+  "answer": "Auf Hocharabisch fragst du man (wer), mā (was), ayna (wo), matā (wann), limādhā (warum), kayfa (wie) und kam (wie viel). In Ägypten heißt es mīn, ēh, fēn, emta, lēh, ezzāy und kām, und das Fragewort steht dort oft am Ende.",
+  "sections": [
+   {
+    "heading": "Die Liste zum Abschreiben",
+    "paragraphs": [
+     "Wer: man مَنْ‎, ägyptisch mīn مين‎. Was: mā ما oder mādhā ماذا‎, ägyptisch ēh إيه‎. Wo: ayna أَيْنَ‎, ägyptisch fēn فين‎. Wann: matā متى‎, ägyptisch emta إمتى‎.",
+     "Warum: limādhā لماذا‎, ägyptisch lēh ليه‎. Wie: kayfa كيف‎, ägyptisch ezzāy إزاي‎. Wie viel: kam كم‎, ägyptisch kām كام‎. Welcher: ayy أيّ‎, ägyptisch auch anhi أنهي‎."
+    ]
+   },
+   {
+    "heading": "mā oder mādhā",
+    "paragraphs": [
+     "Mā steht vor einem Nomen: Mā ismuka? Wie heißt du, wörtlich was ist dein Name? Mādhā steht vor einem Verb: Mādhā taʾkul? Was isst du?",
+     "Im Deutschen ist beides was. Merke dir die zwei Beispielsätze, dann musst du nicht über die Regel nachdenken."
+    ]
+   },
+   {
+    "heading": "Wo steht das Fragewort?",
+    "paragraphs": [
+     "Hocharabisch macht es wie Deutsch: Das Fragewort steht vorn. Ayna al-ḥammām? Wo ist die Toilette?",
+     "In Kairo wandert es oft nach hinten: el-ḥammām fēn? Ismak ēh? Wie heißt du, zu einem Mann. Ismik ēh? zu einer Frau. Das klingt erst ungewohnt, hat aber einen Vorteil: Du kannst anfangen zu sprechen und fragst am Schluss."
+    ]
+   },
+   {
+    "heading": "Ja oder nein fragen",
+    "paragraphs": [
+     "Hocharabisch setzt hal هل an den Anfang: Hal tatakallam al-almāniyya? Sprichst du Deutsch? Im Ägyptischen gibt es dieses Wort nicht. Du hebst nur die Stimme: Bititkallim almāni?"
+    ]
+   },
+   {
+    "heading": "Zusammengesetzte Fragen",
+    "paragraphs": [
+     "Woher: min ayna من أين‎, ägyptisch minēn منين‎. Enta minēn? Woher kommst du? Mit wem: maʿa man مع من‎, ägyptisch maʿa mīn. Wie spät ist es: kam as-sāʿa? كم الساعة؟ und ägyptisch es-sāʿa kām?",
+     "Was kostet das fragst du in Ägypten mit Bikām da? بكام ده؟ Diesen Satz brauchst du am ersten Tag."
+    ]
+   },
+   {
+    "heading": "Nach kam kommt der Singular",
+    "paragraphs": [
+     "Kam kitāban? heißt wie viele Bücher, aber das Nomen steht in der Einzahl. Ägyptisch ebenso: Kām kitāb? Deutschsprachige setzen automatisch den Plural. Denke an drei Stück oder fünf Kilo, da bleibt das Wort im Deutschen auch gleich."
+    ]
+   },
+   {
+    "heading": "Übung: das Interview",
+    "paragraphs": [
+     "Schreibe sieben Fragen an eine Person, die du gern treffen würdest, jede mit einem anderen Fragewort. Beantworte sie dann selbst in kurzen Sätzen. Mache das an einem Tag auf Hocharabisch und am nächsten auf Ägyptisch. So merkst du, welche Wörter sich ähneln und welche du getrennt lernen musst."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Versteht man mich in Ägypten mit den hocharabischen Fragewörtern?",
+    "a": "Ja, jeder kennt sie aus Schule und Nachrichten. Es klingt nur förmlich, etwa wie ein vorgelesener Satz."
+   },
+   {
+    "q": "Gibt es ein arabisches Fragezeichen?",
+    "a": "Ja, es ist gespiegelt: ؟‎. Auch das Komma ist gedreht: ،‎."
+   },
+   {
+    "q": "Welche Fragewörter lerne ich zuerst?",
+    "a": "Was, wo und wie viel. Damit kommst du durch Laden, Taxi und Restaurant."
+   }
+  ]
+ },
+ {
+  "slug": "arabic-negation",
+  "minutes": 3,
+  "pic": "arabic-negation",
+  "altHero": "Lernende notiert verneinte arabische Sätze",
+  "altInline": "Karten mit lā, lam, lan und laysa",
+  "title": "Arabische Verneinung: lā, lam, lan, laysa und das ägyptische mish",
+  "description": "Ein deutsches „nicht“, aber vier arabische Wörter. Welches zu welcher Zeit gehört und warum Ägypter das Verb einrahmen.",
+  "answer": "Auf Hocharabisch verneint lā die Gegenwart, lam die Vergangenheit, lan die Zukunft und laysa Sätze ohne Verb. In Ägypten nimmst du mish für Nomen und Adjektive und ma ... sh um das Verb herum.",
+  "sections": [
+   {
+    "heading": "Vier Wörter, vier Aufgaben",
+    "paragraphs": [
+     "Lā aʿrif لا أعرف‎: Ich weiß nicht. Lam aʿrif لم أعرف‎: Ich wusste nicht. Lan aʿrif لن أعرف‎: Ich werde es nicht wissen. Lastu ṭabīban لستُ طبيبًا‎: Ich bin kein Arzt.",
+     "Das Verb nach lā, lam und lan steht immer in der Gegenwartsform. Die Zeit steckt allein im Verneinungswort. Das ist praktisch: Du brauchst für die verneinte Vergangenheit keine neue Verbform."
+    ]
+   },
+   {
+    "heading": "laysa: nicht sein",
+    "paragraphs": [
+     "Arabisch hat in der Gegenwart kein Wort für bin und ist. Verneint taucht plötzlich eines auf: lastu ich bin nicht, lasta du bist nicht (Mann), lasti du bist nicht (Frau), laysa er ist nicht, laysat sie ist nicht.",
+     "Al-bayt kabīr: Das Haus ist groß. Laysa al-bayt kabīran: Das Haus ist nicht groß."
+    ]
+   },
+   {
+    "heading": "Ein eigenes Wort für kein gibt es nicht",
+    "paragraphs": [
+     "Ich habe kein Auto: Laysa ʿindī sayyāra ليس عندي سيارة‎, wörtlich nicht ist bei mir ein Auto. Im Ägyptischen: Maʿandīsh ʿarabiyya معنديش عربية‎.",
+     "Keinen Zucker, bitte heißt in Kairo min ghēr sukkar من غير سكر‎, ohne Zucker."
+    ]
+   },
+   {
+    "heading": "Ägyptisch: mish für alles ohne Verb",
+    "paragraphs": [
+     "Ana mish taʿbān أنا مش تعبان‎: Ich bin nicht müde. Da mish ktābi ده مش كتابي‎: Das ist nicht mein Buch. Mish bleibt immer gleich, egal wer spricht. Auch vor der Zukunft steht mish: Mish harūḥ, ich werde nicht gehen."
+    ]
+   },
+   {
+    "heading": "Ägyptisch: das Verb einrahmen",
+    "paragraphs": [
+     "Vor das Verb kommt ma, dahinter sh: Aʿraf ich weiß, maʿrafsh معرفش ich weiß nicht. Baḥibb ich mag, mabaḥibbish مبحبش ich mag nicht. Kalt ich habe gegessen, makaltish مكلتش ich habe nicht gegessen.",
+     "Das erinnert an das französische ne ... pas. Sprich die drei Beispiele oft, bis sie wie ein Wort klingen."
+    ]
+   },
+   {
+    "heading": "Verbieten",
+    "paragraphs": [
+     "Hocharabisch nimmst du lā mit der verkürzten Form: Lā tadhhab! Geh nicht! Auf Schildern steht mamnūʿ ممنوع‎, verboten: mamnūʿ at-tadkhīn, Rauchen verboten. Dieses Wort lohnt sich auch zum Lesen."
+    ]
+   },
+   {
+    "heading": "Nein sagen, ohne zu verletzen",
+    "paragraphs": [
+     "Lā allein klingt hart. In Ägypten sagt man laʾ, shukran لأ شكرًا‎, nein danke, und legt oft die Hand aufs Herz. Wird dir beim Besuch ein drittes Mal Tee angeboten, ist ein freundliches al-ḥamdulillāh ein klares Zeichen, dass du genug hast.",
+     "Zum Üben nimm fünf wahre Sätze über dich und verneine sie in beiden Varianten. Schreib daneben, welches Verneinungswort du gewählt hast und warum."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Warum steht nach lam die Gegenwartsform?",
+    "a": "Lam macht aus ihr eine Vergangenheit. Merke dir das Paar: dhahaba er ging, lam yadhhab er ging nicht."
+   },
+   {
+    "q": "Gibt es auch mā als Verneinung?",
+    "a": "Ja, mā dhahabtu heißt ebenfalls ich ging nicht. In modernen Texten ist lam üblicher."
+   },
+   {
+    "q": "Welche Form lerne ich zuerst?",
+    "a": "Für Reisen nach Ägypten mish und maʿrafsh, für Lesen und Nachrichten lā und laysa."
+   }
+  ]
+ },
+ {
+  "slug": "arabic-broken-plurals",
+  "minutes": 3,
+  "pic": "arabic-broken-plurals",
+  "altHero": "Lernende sortiert arabische Wortkarten nach Mustern",
+  "altInline": "Buchseite mit kitāb und kutub",
+  "title": "Gebrochene Plurale: Warum kitāb im Plural kutub heißt",
+  "description": "Der arabische Plural wechselt oft das Innere des Wortes, ähnlich wie Mutter und Mütter. Die häufigsten Muster und eine Lernmethode.",
+  "answer": "Viele arabische Nomen bilden den Plural nicht mit einer Endung, sondern durch neue Vokale zwischen denselben Konsonanten: kitāb, kutub. Lerne jedes Nomen sofort mit seinem Plural. Nach etwa hundert Wörtern erkennst du die Muster.",
+  "sections": [
+   {
+    "heading": "Deutsch kann das auch",
+    "paragraphs": [
+     "Vater, Väter. Vogel, Vögel. Mutter, Mütter. Der Plural steckt hier nur im Vokal. Im Deutschen gibt es außerdem Endungen ohne klare Regel, und trotzdem lernst du Nomen mit Plural. Arabisch verlangt genau dasselbe."
+    ]
+   },
+   {
+    "heading": "Was gleich bleibt",
+    "paragraphs": [
+     "Die Konsonanten der Wurzel bleiben: k t b in kitāb Buch und kutub Bücher. Nur das Gerüst aus Vokalen wechselt. Deshalb kannst du ein unbekanntes Pluralwort oft auf ein bekanntes Wort zurückführen."
+    ]
+   },
+   {
+    "heading": "Muster 1: aCCāC",
+    "paragraphs": [
+     "Walad Junge, awlād أولاد‎. Qalam Stift, aqlām أقلام‎. Bāb Tür, abwāb أبواب‎. Yawm Tag, ayyām أيام‎. Dieses Muster ist sehr häufig, vor allem bei kurzen Wörtern."
+    ]
+   },
+   {
+    "heading": "Muster 2: CuCūC",
+    "paragraphs": [
+     "Bayt Haus, buyūt بيوت‎. Dars Lektion, durūs دروس‎. Qalb Herz, qulūb قلوب‎. Malik König, mulūk ملوك‎. Du hörst zweimal u, das zweite lang."
+    ]
+   },
+   {
+    "heading": "Muster 3: CuCuC und CiCāC",
+    "paragraphs": [
+     "Kitāb Buch, kutub كتب‎. Madīna Stadt, mudun مدن‎. Mit langem a: rajul Mann, rijāl رجال‎. Kalb Hund, kilāb كلاب‎. Kabīr groß, kibār كبار‎."
+    ]
+   },
+   {
+    "heading": "Muster 4: lange Wörter mit maCāCiC",
+    "paragraphs": [
+     "Maktab Büro, makātib مكاتب‎. Madrasa Schule, madāris مدارس‎. Maṭʿam Restaurant, maṭāʿim مطاعم‎. Viele Ortswörter beginnen mit ma, und fast alle folgen diesem Muster. Das ist das verlässlichste von allen."
+    ]
+   },
+   {
+    "heading": "Was der Plural im Satz macht",
+    "paragraphs": [
+     "Plurale von Sachen behandelt Arabisch wie ein einzelnes weibliches Wort: al-kutub jadīda الكتب جديدة‎, die Bücher sind neu. Bei Menschen steht das Adjektiv im Plural: ar-rijāl kibār.",
+     "Nicht jedes Wort hat einen gebrochenen Plural. Wörter auf a mit tāʾ marbūṭa nehmen oft āt: sayyāra Auto, sayyārāt سيارات‎. Viele Berufe nehmen ūn: muhandis Ingenieur, muhandisūn مهندسون‎."
+    ]
+   },
+   {
+    "heading": "So lernst du sie",
+    "paragraphs": [
+     "Schreibe auf jede Karte Einzahl und Mehrzahl und sprich sie wie einen Reim: bayt buyūt, dars durūs, qalb qulūb. Sortiere am Ende der Woche die Karten nach Klang, nicht nach Thema. So entstehen Gruppen im Ohr, und neue Wörter finden von allein ihren Platz.",
+     "Frage beim Raten nie, welche Regel gilt, sondern welches bekannte Wort ähnlich klingt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kann man den Plural aus der Einzahl ableiten?",
+    "a": "Nicht sicher. Mit Übung rätst du oft richtig, aber im Wörterbuch nachzusehen bleibt nötig."
+   },
+   {
+    "q": "Sind die Plurale im Dialekt gleich?",
+    "a": "Meistens ja, nur die Aussprache ist anders. Aus buyūt wird in Kairo biyūt."
+   },
+   {
+    "q": "Wie viele Muster muss ich kennen?",
+    "a": "Es gibt Dutzende, aber mit sechs bis acht deckst du einen großen Teil des Alltagswortschatzes ab."
+   }
+  ]
+ },
+ {
+  "slug": "arabic-days-months-hijri-calendar",
+  "minutes": 3,
+  "pic": "arabic-days-months-hijri-calendar",
+  "altHero": "Kalender mit arabischen Monatsnamen",
+  "altInline": "Notizbuch mit Wochentagen auf Arabisch",
+  "title": "Arabische Wochentage, Monate und der Hidschri-Kalender",
+  "description": "Die Woche zählt fast nur durch, Monate haben je nach Land zwei Namen, und Ramadan wandert. Kalenderwissen für Lernende und Reisende.",
+  "answer": "Die Wochentage von Sonntag bis Donnerstag heißen wörtlich Tag eins bis fünf. Freitag ist yawm al-jumʿa. In Ägypten heißen die Monate yanāyir, fibrāyir, māris, in Syrien kānūn ath-thānī, shubāṭ, ādhār. Religiöse Feste folgen dem Mondkalender.",
+  "sections": [
+   {
+    "heading": "Die Woche zählt",
+    "paragraphs": [
+     "Al-aḥad Sonntag, der erste. Al-ithnayn Montag, der zweite. Ath-thulāthāʾ Dienstag, der dritte. Al-arbiʿāʾ Mittwoch, der vierte. Al-khamīs Donnerstag, der fünfte. Kennst du die Zahlen, kennst du fast die halbe Woche.",
+     "Al-jumʿa الجمعة Freitag kommt von sich versammeln, wegen des gemeinsamen Gebets. As-sabt السبت Samstag ist mit Sabbat verwandt. Davor steht oft yawm يوم‎, Tag."
+    ]
+   },
+   {
+    "heading": "Wochenende ist nicht überall gleich",
+    "paragraphs": [
+     "In Ägypten, Saudi-Arabien und vielen Nachbarländern sind Freitag und Samstag frei, und die Arbeitswoche beginnt am Sonntag. Die Vereinigten Arabischen Emirate haben auf Samstag und Sonntag umgestellt, mit einem kürzeren Freitag. Plane Termine also mit Blick auf das Land."
+    ]
+   },
+   {
+    "heading": "Zwei Listen für die Monate",
+    "paragraphs": [
+     "In Ägypten und am Golf klingen die Monate vertraut: yanāyir, fibrāyir, māris, abrīl, māyū, yūniyū, yūliyū, aghusṭus, sibtambir, uktūbar, nūfambir, dīsambir.",
+     "In Syrien, Libanon, Jordanien und im Irak benutzt man alte Namen: kānūn ath-thānī Januar, shubāṭ, ādhār, nīsān, ayyār, ḥazīrān, tammūz, āb, aylūl, tishrīn al-awwal, tishrīn ath-thānī, kānūn al-awwal Dezember. Lerne zuerst die Liste des Landes, das dich interessiert."
+    ]
+   },
+   {
+    "heading": "Der Hidschri-Kalender",
+    "paragraphs": [
+     "Der islamische Kalender zählt ab der Auswanderung des Propheten Mohammed nach Medina im Jahr 622. Ein Jahr hat zwölf Mondmonate und etwa 354 Tage, also rund elf Tage weniger als unser Jahr.",
+     "Deshalb rutscht Ramadan jedes Jahr etwa elf Tage nach vorn und wandert in gut dreißig Jahren durch alle Jahreszeiten. Der genaue Beginn hängt in vielen Ländern von der Sichtung des Mondes ab und steht erst kurz vorher fest."
+    ]
+   },
+   {
+    "heading": "Die Monate, die du hören wirst",
+    "paragraphs": [
+     "Ramaḍān رمضان ist der Fastenmonat, der neunte. Shawwāl beginnt mit dem Fest des Fastenbrechens. Dhū al-Ḥijja ist der Monat der Pilgerfahrt mit dem Opferfest. Muḥarram eröffnet das Jahr.",
+     "Auf Briefen und Zeitungen siehst du manchmal zwei Daten. Hinter dem Hidschri-Jahr steht ein ه‎, hinter dem gregorianischen ein م‎."
+    ]
+   },
+   {
+    "heading": "Ein Datum sagen",
+    "paragraphs": [
+     "Al-yawm al-jumʿa, khamsa māris: Heute ist Freitag, der fünfte März. In Ägypten: en-naharda eg-gomʿa. Geschrieben läuft das Datum von rechts nach links, beginnt aber mit dem Tag: ٥ مارس ٢٠٢٧‎.",
+     "Stell dein Handy für eine Woche auf arabische Datumsanzeige und lies den Sperrbildschirm jeden Morgen laut. Nach sieben Tagen hast du jeden Wochentag einmal gebraucht."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie sage ich „am Freitag“?",
+    "a": "Yawm al-jumʿa. Eine eigene Präposition brauchst du nicht. Ägyptisch: yōm eg-gomʿa."
+   },
+   {
+    "q": "Wie rechne ich ein Hidschri-Jahr um?",
+    "a": "Im Kopf nur grob. Nimm einen Online-Umrechner, denn die Jahre sind unterschiedlich lang."
+   },
+   {
+    "q": "Was sage ich zu Ramadan?",
+    "a": "Ramaḍān karīm oder Ramaḍān mubārak. Beides wird auch von Nichtmuslimen gern gehört."
+   }
+  ]
+ },
+ {
+  "slug": "arabizi-texting-in-arabic",
+  "minutes": 3,
+  "pic": "arabizi-texting-in-arabic",
+  "altHero": "Chatverlauf mit arabischen Wörtern in lateinischen Buchstaben",
+  "altInline": "Hand tippt eine Nachricht am Handy",
+  "title": "3, 7 und 2 im arabischen Chat: Arabizi lesen und verstehen",
+  "description": "Warum schreibt deine Freundin „3amel eh?“ Die Zahlen im Chat-Arabisch erklärt, mit Abkürzungen und der Frage, ob du es selbst nutzen solltest.",
+  "answer": "3amla eh? B: kwayesa el7amdolellah, w enti? A: tmam. fadya bokra? B: aywa, net2abel el sa3a 5?",
+  "sections": [
+   {
+    "heading": "Woher das kommt",
+    "paragraphs": [
+     "Frühe Handys und Chatprogramme konnten oft keine arabische Schrift. Also schrieb man mit lateinischen Buchstaben und half sich mit Zahlen, die den arabischen Zeichen ähneln. Die 3 sieht aus wie ein gespiegeltes ع‎, die 7 erinnert an ح‎.",
+     "Heute kann jedes Handy Arabisch, aber viele Jüngere haben die Gewohnheit behalten, vor allem in Ägypten und im Libanon."
+    ]
+   },
+   {
+    "heading": "Die Zahlen im Einzelnen",
+    "paragraphs": [
+     "2 steht für ء‎, den kleinen Stopp wie in be-achten, und in Ägypten auch für das gesprochene q: 2alb Herz. 3 steht für ع‎: 3arabi Arabisch. 7 steht für ح‎: 7abibi mein Lieber.",
+     "5 steht für خ‎, das deutsche ch in Bach: 5alas fertig. Manche schreiben dafür kh oder 7 mit Apostroph. Seltener sind 6 für ط‎, 8 oder gh für غ und 9 für ص‎."
+    ]
+   },
+   {
+    "heading": "Ein echter Chat",
+    "paragraphs": [
+     "Auf Deutsch: Wie geht's dir? Gut, Gott sei Dank, und dir? Alles gut. Hast du morgen Zeit? Ja, treffen wir uns um 5? Die letzte 5 ist hier wirklich eine Zahl. Der Zusammenhang entscheidet."
+    ]
+   },
+   {
+    "heading": "Keine feste Rechtschreibung",
+    "paragraphs": [
+     "Jeder schreibt ein wenig anders. Habibi, 7abibi und 7bibi sind dasselbe Wort. In Marokko und Tunesien färbt Französisch ab, deshalb siehst du ch für den Laut sch. Lies im Zweifel laut, dann erkennst du das Wort meistens am Klang."
+    ]
+   },
+   {
+    "heading": "Abkürzungen und Englisch",
+    "paragraphs": [
+     "Isa steht für in shāʾ allāh, hmd für al-ḥamdulillāh. Lol und ok gehören längst dazu. Auch englische Wörter mitten im Satz sind normal: el meeting et2aggel, das Meeting wurde verschoben."
+    ]
+   },
+   {
+    "heading": "Solltest du so schreiben?",
+    "paragraphs": [
+     "Lesen ja, als Lernweg nein. Wer nur Arabizi benutzt, lernt die Schrift nie richtig und hört den Unterschied zwischen h und ḥ nicht sauber. Installiere die arabische Tastatur gleich in der ersten Woche und antworte auf Arabisch, auch wenn es langsamer geht.",
+     "In Bewerbungen, E-Mails und Texten für ältere Menschen hat Arabizi keinen Platz."
+    ]
+   },
+   {
+    "heading": "Übung",
+    "paragraphs": [
+     "Nimm den Chat oben und schreibe ihn in arabischer Schrift ab: عاملة إيه؟ كويسة الحمد لله‎. Suche dann unter dem Video einer ägyptischen Sängerin drei Kommentare in Arabizi und schreibe auch diese um. So übst du Schrift, Hören und Dialekt auf einmal."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Gibt es Arabizi auch für Hocharabisch?",
+    "a": "Kaum. Es ist die Schreibweise für gesprochenen Dialekt im Chat."
+   },
+   {
+    "q": "Was heißt 7abibi genau?",
+    "a": "Mein Lieber oder mein Schatz, zu einer Frau 7abibti. Unter Freunden ist es oft nur freundlich gemeint."
+   },
+   {
+    "q": "Warum ist 2 manchmal ein q?",
+    "a": "In Kairo wird q als Stimmabsatz gesprochen. Aus qalb wird also alb mit Stopp am Anfang, geschrieben 2alb."
+   }
+  ]
+ },
+ {
+  "slug": "levantine-arabic-basics",
+  "minutes": 3,
+  "pic": "levantine-arabic-basics",
+  "altHero": "Marktgasse in einer levantinischen Altstadt",
+  "altInline": "Notizbuch mit levantinischen Grußformeln",
+  "title": "Levantinisch für den Anfang: So klingt syrisches Arabisch",
+  "description": "Kīfak, shū, biddī: die Wörter, an denen du Levantinisch erkennst, erste Sätze und was es für Deutschland besonders nützlich macht.",
+  "answer": "Levantinisch sprechen Menschen in Syrien, Libanon, Jordanien und Palästina. Du erkennst es an shū für was, biddī für ich will und hallaʾ für jetzt. In Deutschland begegnet es dir oft, weil viele Arabischsprachige hier aus Syrien kommen.",
+  "sections": [
+   {
+    "heading": "Warum gerade dieser Dialekt?",
+    "paragraphs": [
+     "Wer in Deutschland mit Nachbarn, Kolleginnen oder in der Flüchtlingshilfe Arabisch sprechen will, trifft sehr häufig auf Syrisch. Auch die Unterschiede innerhalb der Region sind überschaubar: Ein Mann aus Damaskus und eine Frau aus Amman verstehen sich mühelos."
+    ]
+   },
+   {
+    "heading": "Grüßen",
+    "paragraphs": [
+     "Marḥaba مرحبا‎: Hallo. Kīfak? كيفك؟ Wie geht's, zu einem Mann. Kīfik? zu einer Frau. Mnīḥ منيح‎: gut, als Frau mnīḥa. Shū akhbārak? Was gibt's Neues?",
+     "Auf marḥaba hörst du oft marḥabtēn oder ahlēn, also zweimal hallo. Freundlichkeit wird gern verdoppelt."
+    ]
+   },
+   {
+    "heading": "Die Erkennungswörter",
+    "paragraphs": [
+     "Shū شو was. Lēsh ليش warum. Wēn وين wo. Hallaʾ هلّق jetzt. Hōn هون hier. Ktīr كتير viel oder sehr: ktīr ṭayyib, sehr lecker.",
+     "Ägyptisch wäre das ēh, lēh, fēn, dilwaʾti, hena und ʾawi. Du siehst: Kurze Wörter unterscheiden die Dialekte mehr als lange."
+    ]
+   },
+   {
+    "heading": "Ich will, ich kann",
+    "paragraphs": [
+     "Biddī بدّي ich will, biddak du willst (Mann), biddik du willst (Frau), biddo er will. Danach folgt direkt ein Verb oder ein Nomen: Biddī mayy, ich möchte Wasser. Biddī rūḥ, ich will gehen.",
+     "Fīnī فيني oder fiyyī heißt ich kann: Fīnī sāʿdak? Kann ich dir helfen?"
+    ]
+   },
+   {
+    "heading": "Aussprache",
+    "paragraphs": [
+     "Das q wird in den Städten meist zum Stimmabsatz wie in Kairo: qahwa wird zu ahwe. Auf dem Land und in Teilen Jordaniens hörst du g. Das j bleibt weich wie in Journal und wird nicht zum ägyptischen g.",
+     "Typisch ist das e am Wortende: madrase statt madrasa, sayyāra bleibt dagegen auf a. Der Laut davor entscheidet."
+    ]
+   },
+   {
+    "heading": "Verneinen und Gegenwart",
+    "paragraphs": [
+     "Mū مو oder mish verneint Nomen und Adjektive: mū hōn, nicht hier. Das Verb verneinst du mit mā davor: mā baʿrif ما بعرف‎, ich weiß nicht.",
+     "Die Gegenwart beginnt wie im Ägyptischen mit b: bḥibb ich mag, btḥibb du magst. Passiert es gerade, setzt man ʿam davor: ʿam bākul, ich esse gerade."
+    ]
+   },
+   {
+    "heading": "Die erste Woche",
+    "paragraphs": [
+     "Lerne zehn Ausdrücke: marḥaba, kīfak, mnīḥ, shū, wēn, biddī, mā baʿrif, ktīr, shukran, yallah. Sprich sie mit einer echten Person, denn schon drei davon lösen ein Lächeln aus. Parallel dazu lernst du die Schrift, die für alle Dialekte gleich ist.",
+     "Gute Hörquellen sind syrische Serien und synchronisierte türkische Serien, die oft auf Syrisch laufen. Schau eine Szene zweimal und notiere nur die Wörter, die du wiedererkennst."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Levantinisch oder Ägyptisch: Was ist leichter?",
+    "a": "Beide sind etwa gleich schwer. Nimm den Dialekt der Menschen, mit denen du wirklich sprechen wirst."
+   },
+   {
+    "q": "Versteht man mich damit in Kairo?",
+    "a": "Größtenteils ja. Libanesische Musik und syrische Serien sind dort bekannt, nur einzelne Wörter brauchen eine Erklärung."
+   },
+   {
+    "q": "Muss ich zuerst Hocharabisch lernen?",
+    "a": "Nein, aber die Schrift solltest du lernen. Für Lesen, Nachrichten und Behörden brauchst du später auch Hocharabisch."
+   }
+  ]
+ },
+ {
+  "slug": "arabic-past-tense-verbs",
+  "minutes": 3,
+  "pic": "arabic-past-tense-verbs",
+  "altHero": "Lernende trägt Verbendungen in eine Tabelle ein",
+  "altInline": "Arabische Verbformen in einem Heft",
+  "title": "Arabische Vergangenheit: ein Stamm und ein paar Endungen",
+  "description": "kataba, katabtu, katabat: Warum die Vergangenheit der beste Einstieg in arabische Verben ist, mit Endungen und ägyptischer Variante.",
+  "answer": "Die Vergangenheit entsteht aus dem Stamm plus Endung: katabtu ich schrieb, katabta du schriebst (Mann), kataba er schrieb, katabat sie schrieb. Eine Form reicht für „ich schrieb“ und „ich habe geschrieben“.",
+  "sections": [
+   {
+    "heading": "Warum du hier beginnen solltest",
+    "paragraphs": [
+     "Im Wörterbuch steht kein Infinitiv, sondern er schrieb: kataba كتب‎. Diese Form ist die einfachste von allen, drei Konsonanten mit Vokalen. Alle anderen Personen hängen nur hinten etwas an. Die Gegenwart arbeitet dagegen vorn und hinten gleichzeitig."
+    ]
+   },
+   {
+    "heading": "Die Endungen für den Alltag",
+    "paragraphs": [
+     "Ich: katabtu كتبتُ‎. Du, Mann: katabta كتبتَ‎. Du, Frau: katabti كتبتِ‎. Er: kataba كتبَ‎. Sie: katabat كتبتْ‎.",
+     "Wir: katabnā كتبنا‎. Ihr: katabtum كتبتم‎. Sie, mehrere: katabū كتبوا‎. Das stumme Alif am Ende von katabū schreibst du, aber du sprichst es nicht.",
+     "Ohne Vokalzeichen sehen vier dieser Formen gleich aus: كتبت‎. Nur der Satz verrät, wer gemeint ist."
+    ]
+   },
+   {
+    "heading": "Keine Pronomen nötig",
+    "paragraphs": [
+     "Weil die Endung die Person zeigt, lässt du ich und du meistens weg: Katabtu risāla, ich schrieb einen Brief. Mit anā davor betonst du: Ich war es, niemand sonst."
+    ]
+   },
+   {
+    "heading": "Ein Ersatz für zwei deutsche Formen",
+    "paragraphs": [
+     "Deutsch hat schrieb und habe geschrieben, Arabisch kommt mit einer Form aus. Willst du sagen, dass etwas schon erledigt ist, stellst du qad قد davor: qad waṣala, er ist bereits angekommen.",
+     "Auch ein Hilfsverb haben oder sein gibt es dafür nicht. Dhahabtu heißt ich bin gegangen, ohne bin."
+    ]
+   },
+   {
+    "heading": "Häufige Verben zum Üben",
+    "paragraphs": [
+     "Dhahaba gehen, akala essen, shariba trinken, qaraʾa lesen, sakana wohnen, darasa lernen, fahima verstehen. Alle nehmen dieselben Endungen: dhahabtu, akaltu, sharibtu, qaraʾtu.",
+     "Verben mit w oder y in der Wurzel verändern sich: qāla er sagte, aber qultu ich sagte. Kāna er war, aber kuntu ich war. Lerne bei diesen gleich zwei Formen."
+    ]
+   },
+   {
+    "heading": "In Ägypten",
+    "paragraphs": [
+     "Die kurzen Endvokale fallen weg: katabt ich schrieb und du schriebst (Mann), katabti du schriebst (Frau), katab er, katabit sie, katabna wir, katabtu ihr, katabu sie.",
+     "Achtung: Katabtu ist auf Hocharabisch ich und auf Ägyptisch ihr. Solche Überschneidungen sind selten, aber diese lohnt sich zu kennen."
+    ]
+   },
+   {
+    "heading": "Erzähl von gestern",
+    "paragraphs": [
+     "Gestern heißt ams أمس‎, ägyptisch embāreḥ. Schreibe jeden Abend drei Sätze: Was hast du gegessen, was getrunken, wohin bist du gegangen? Akaltu khubzan. Sharibtu shāyan. Dhahabtu ilā al-ʿamal. Nach zwei Wochen gehört die erste Person dir. Dann erzählst du dasselbe über eine Freundin und übst so die Endung at."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie verneine ich die Vergangenheit?",
+    "a": "Mit lam und der Gegenwartsform: lam aktub, ich schrieb nicht. Ägyptisch: makatabtish."
+   },
+   {
+    "q": "Warum hat Arabisch eine eigene Form für zwei Personen?",
+    "a": "Der Dual ist eine alte Kategorie: katabā, sie beide schrieben. Im Alltag und im Dialekt brauchst du ihn bei Verben kaum."
+   },
+   {
+    "q": "Muss ich die kurzen Endvokale sprechen?",
+    "a": "In sorgfältigem Hocharabisch ja. Im Gespräch werden sie am Satzende meistens weggelassen."
+   }
+  ]
+ },
+ {
+  "slug": "shopping-and-bargaining-in-egyptian-arabic",
+  "minutes": 3,
+  "pic": "shopping-and-bargaining-in-egyptian-arabic",
+  "altHero": "Marktstand mit Gewürzen in Kairo",
+  "altInline": "Ägyptische Geldscheine neben einer Einkaufstasche",
+  "title": "Handeln auf Ägyptisch: Einkaufen im Basar ohne schlechtes Gefühl",
+  "description": "Bikām, ghāli ʾawi, ākhir kalām: die Sätze zum Fragen, Handeln und freundlichen Gehen, und wo feste Preise gelten.",
+  "answer": "Frage mit Bikām da? nach dem Preis, antworte lächelnd Da ghāli ʾawi, das ist sehr teuer, und nenne dein Angebot. Gehandelt wird im Basar und bei Souvenirs, nicht im Supermarkt, in der Apotheke oder im Restaurant.",
+  "sections": [
+   {
+    "heading": "Wo man handelt und wo nicht",
+    "paragraphs": [
+     "In Basaren wie Khan el-Khalili gehört Handeln dazu, besonders bei Souvenirs, Stoffen und Schmuck. In Supermärkten, Apotheken, Restaurants und Läden mit Preisschild gilt der angegebene Preis. Obst auf der Straße hat meist einen üblichen Preis, den du bei zwei Ständen vergleichen kannst."
+    ]
+   },
+   {
+    "heading": "Der erste Satz",
+    "paragraphs": [
+     "Bikām da? بكام ده؟ Wie viel kostet das? Für weibliche Wörter sagst du di statt da, aber mit da und einem Fingerzeig versteht dich jeder. Mumkin ashūf da? ممكن أشوف ده؟ Darf ich das sehen?",
+     "ʿAyiz عايز ich möchte, als Frau ʿayza عايزة‎. ʿAyza wāḥid, ich möchte eins. Batfarrag bass بتفرج بس heißt ich schaue nur, für Männer und Frauen gleich."
+    ]
+   },
+   {
+    "heading": "Zahlen hören",
+    "paragraphs": [
+     "Die Antwort ist eine Zahl, also übe sie vorher: ʿashara 10, ʿishrīn 20, khamsīn 50, miyya 100, mitēn 200, tultumiyya 300. Gineh جنيه ist das ägyptische Pfund. Verstehst du nichts, bitte um die Zahl im Handy: Iktibha, law samaḥt. Schreib es bitte auf."
+    ]
+   },
+   {
+    "heading": "Freundlich handeln",
+    "paragraphs": [
+     "Da ghāli ʾawi ده غالي أوي‎: Das ist sehr teuer. Mumkin takhfīḍ? ممكن تخفيض؟ Geht ein Rabatt? Ākhir kalām? آخر كلام؟ Ihr letztes Wort?",
+     "Nenne einen Preis, den du wirklich zahlen würdest. Wird er angenommen, kaufst du auch. Ein Angebot machen und dann gehen gilt als unhöflich. Lächeln, Zeit und ein kurzes Gespräch bringen mehr als Härte.",
+     "Wie viel Nachlass möglich ist, hängt vom Laden ab. Vergleiche zwei oder drei Stände, bevor du beginnst, dann hast du ein Gefühl für den Preis."
+    ]
+   },
+   {
+    "heading": "Annehmen oder ablehnen",
+    "paragraphs": [
+     "Māshi, hākhdu ماشي، هاخده‎: Gut, ich nehme es. Laʾ, shukran لأ شكرًا‎: Nein, danke. Einmal klar sagen und weitergehen reicht. Wird dir Tee angeboten, darfst du ihn trinken, ohne etwas zu kaufen.",
+     "Sagt der Verkäufer khallīha ʿalēna خليها علينا‎, geht aufs Haus, ist das eine Höflichkeit. Du bedankst dich und bezahlst trotzdem."
+    ]
+   },
+   {
+    "heading": "Bezahlen",
+    "paragraphs": [
+     "Habe kleine Scheine dabei, denn Wechselgeld fehlt oft. Maʿāk fakka? معاك فكة؟ Hast du Kleingeld? Zähle dein Wechselgeld ruhig nach, das ist normal und kein Misstrauen."
+    ]
+   },
+   {
+    "heading": "Rollenspiel für zu Hause",
+    "paragraphs": [
+     "Lege fünf Dinge auf den Tisch und spiele beide Rollen. Frage nach dem Preis, staune, mach ein Angebot, einigt euch. Nimm dich dabei auf. Wenn du alle sechs Sätze ohne Zettel schaffst, bist du bereit für den echten Markt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie viel sollte ich bieten?",
+    "a": "Eine feste Regel gibt es nicht. Vergleiche vorher Preise und biete, was dir das Stück wert ist."
+   },
+   {
+    "q": "Ist Handeln unhöflich?",
+    "a": "Auf dem Basar nicht, dort gehört es dazu. Unhöflich ist nur, sich zu einigen und dann nicht zu kaufen."
+   },
+   {
+    "q": "Spreche ich Verkäuferinnen anders an?",
+    "a": "Ja. Zu einer Frau sagst du law samaḥti und maʿāki, zu einem Mann law samaḥt und maʿāk."
+   }
+  ]
  }
 ]

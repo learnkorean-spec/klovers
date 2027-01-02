@@ -739,6 +739,14 @@ export const VOCA_DE_SLUGS = [
   "learning-from-films-and-series",
   "twenty-minutes-a-day-routine",
   "phone-calls-in-english",
+  "english-tenses-map",
+  "british-or-american-english",
+  "modal-verbs-can-could-should-must",
+  "passive-voice-english",
+  "confusing-english-words",
+  "english-cv-and-cover-letter",
+  "cefr-levels-explained",
+  "comparatives-and-superlatives",
 ];
 export const MAKTUB_DE_SLUGS = [
   "starting-arabic-from-zero",
@@ -761,6 +769,14 @@ export const MAKTUB_DE_SLUGS = [
   "arabic-idafa-possession",
   "arabic-to-be-and-to-have",
   "directions-and-taxis-in-cairo",
+  "arabic-question-words",
+  "arabic-negation",
+  "arabic-broken-plurals",
+  "arabic-days-months-hijri-calendar",
+  "arabizi-texting-in-arabic",
+  "levantine-arabic-basics",
+  "arabic-past-tense-verbs",
+  "shopping-and-bargaining-in-egyptian-arabic",
 ];
 export const BUDA_DE_SLUGS = [
   "hungarian-from-zero-first-month",
@@ -783,6 +799,14 @@ export const BUDA_DE_SLUGS = [
   "common-mistakes-german-speakers-hungarian",
   "small-talk-with-hungarians",
   "renting-a-flat-in-hungary",
+  "hungarian-doctor-pharmacy",
+  "hungarian-days-months-dates",
+  "official-hungarian-language-exams",
+  "hungarian-question-words",
+  "hungarian-negation-nem-sem-semmi",
+  "hungarian-family-words",
+  "budapest-transport-shopping-words",
+  "hungarian-postpositions",
 ];
 const localPaths = (lang, site, slugs) => (slugs.length ? [`/${lang}/${site}/articles`, ...slugs.map((s) => `/${lang}/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
@@ -801,3 +825,22 @@ export const LANG_ARTICLE_PATHS = [
   "/learn-arabic/articles",
   ...ARABIC_ARTICLE_SLUGS.map((s) => `/learn-arabic/articles/${s}`),
 ];
+
+/**
+ * The Chinese and German editions of an English article, as [hreflang, path]
+ * (2 Jan 2027). Same slug means same topic for the same reader need, so the
+ * pages form one hreflang cluster; an article written only for Chinese or
+ * German speakers has no English twin and stays on its own.
+ */
+const EN_PATHS = new Set(LANG_ARTICLE_PATHS);
+const LOCAL_PATHS = new Set([...ZH_ARTICLE_PATHS, ...DE_ARTICLE_PATHS]);
+export const articleLocalAlternatesOf = (enPath) =>
+  EN_PATHS.has(enPath)
+    ? [["zh-CN", `/zh${enPath}`], ["de", `/de${enPath}`]].filter(([, path]) => LOCAL_PATHS.has(path))
+    : [];
+
+/** The en/ar pair a /zh or /de article belongs to, or null when it has no twin. */
+export const articlePairOfLocal = (path) => {
+  const en = path.replace(/^\/(?:zh|de)(?=\/)/, "");
+  return en !== path && LOCAL_PATHS.has(path) && EN_PATHS.has(en) ? { en, ar: `/ar${en}` } : null;
+};

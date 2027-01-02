@@ -631,6 +631,14 @@ Written for Chinese speakers learning English. Voca classes are taught in Englis
 - [Mit Serien Englisch lernen: Die Zwei-Minuten-Methode](https://kloversegy.com/de/learn-english/articles/learning-from-films-and-series)
 - [Englisch in 20 Minuten am Tag: Ein Plan für Berufstätige](https://kloversegy.com/de/learn-english/articles/twenty-minutes-a-day-routine)
 - [Telefonieren auf Englisch: Vom ersten Satz bis zum Auflegen](https://kloversegy.com/de/learn-english/articles/phone-calls-in-english)
+- [Englische Zeiten im Überblick: Welche sechs du wirklich brauchst](https://kloversegy.com/de/learn-english/articles/english-tenses-map)
+- [Britisches oder amerikanisches Englisch: Was passt zu dir?](https://kloversegy.com/de/learn-english/articles/british-or-american-english)
+- [can, could, should, must: englische Modalverben richtig wählen](https://kloversegy.com/de/learn-english/articles/modal-verbs-can-could-should-must)
+- [Das englische Passiv: is done, was done, will be done](https://kloversegy.com/de/learn-english/articles/passive-voice-english)
+- [make oder do, say oder tell? 10 verwechselte englische Wortpaare](https://kloversegy.com/de/learn-english/articles/confusing-english-words)
+- [Lebenslauf auf Englisch: CV und Cover Letter ohne deutsche Muster](https://kloversegy.com/de/learn-english/articles/english-cv-and-cover-letter)
+- [A1 bis C2: Was die Englischniveaus wirklich bedeuten](https://kloversegy.com/de/learn-english/articles/cefr-levels-explained)
+- [bigger, more beautiful, best: Steigerung im Englischen](https://kloversegy.com/de/learn-english/articles/comparatives-and-superlatives)
 
 ## Arabisch lernen: Artikel auf Deutsch
 
@@ -655,6 +663,14 @@ Written for Chinese speakers learning English. Voca classes are taught in Englis
 - [Das Buch des Lehrers: die Iḍāfa ohne Kopfschmerzen](https://kloversegy.com/de/learn-arabic/articles/arabic-idafa-possession)
 - [sein und haben im Arabischen: Warum beide Wörter fehlen](https://kloversegy.com/de/learn-arabic/articles/arabic-to-be-and-to-have)
 - [Taxi und Wegfragen in Kairo: Sätze, die wirklich gebraucht werden](https://kloversegy.com/de/learn-arabic/articles/directions-and-taxis-in-cairo)
+- [Arabische Fragewörter auf Hocharabisch und Ägyptisch](https://kloversegy.com/de/learn-arabic/articles/arabic-question-words)
+- [Arabische Verneinung: lā, lam, lan, laysa und das ägyptische mish](https://kloversegy.com/de/learn-arabic/articles/arabic-negation)
+- [Gebrochene Plurale: Warum kitāb im Plural kutub heißt](https://kloversegy.com/de/learn-arabic/articles/arabic-broken-plurals)
+- [Arabische Wochentage, Monate und der Hidschri-Kalender](https://kloversegy.com/de/learn-arabic/articles/arabic-days-months-hijri-calendar)
+- [3, 7 und 2 im arabischen Chat: Arabizi lesen und verstehen](https://kloversegy.com/de/learn-arabic/articles/arabizi-texting-in-arabic)
+- [Levantinisch für den Anfang: So klingt syrisches Arabisch](https://kloversegy.com/de/learn-arabic/articles/levantine-arabic-basics)
+- [Arabische Vergangenheit: ein Stamm und ein paar Endungen](https://kloversegy.com/de/learn-arabic/articles/arabic-past-tense-verbs)
+- [Handeln auf Ägyptisch: Einkaufen im Basar ohne schlechtes Gefühl](https://kloversegy.com/de/learn-arabic/articles/shopping-and-bargaining-in-egyptian-arabic)
 
 ## Ungarisch lernen: Artikel auf Deutsch
 
@@ -679,3 +695,11 @@ Written for Chinese speakers learning English. Voca classes are taught in Englis
 - [Neun typische Fehler von Deutschsprachigen im Ungarischen](https://kloversegy.com/de/learn-hungarian/articles/common-mistakes-german-speakers-hungarian)
 - [Small Talk mit Ungarn: ernstes Gesicht, warmes Herz](https://kloversegy.com/de/learn-hungarian/articles/small-talk-with-hungarians)
 - [Wohnung mieten in Ungarn: rezsi, kaució und die richtigen Fragen](https://kloversegy.com/de/learn-hungarian/articles/renting-a-flat-in-hungary)
+- [Arzt und Apotheke in Ungarn: die Wörter, die du brauchst](https://kloversegy.com/de/learn-hungarian/articles/hungarian-doctor-pharmacy)
+- [Wochentage, Monate und Datum auf Ungarisch](https://kloversegy.com/de/learn-hungarian/articles/hungarian-days-months-dates)
+- [Ungarisch-Prüfungen im Überblick: ECL, Origó und welche passt](https://kloversegy.com/de/learn-hungarian/articles/official-hungarian-language-exams)
+- [ki, mi, hol, mikor: ungarische Fragewörter mit System](https://kloversegy.com/de/learn-hungarian/articles/hungarian-question-words)
+- [nem, ne, nincs, sem: Verneinung im Ungarischen](https://kloversegy.com/de/learn-hungarian/articles/hungarian-negation-nem-sem-semmi)
+- [Familie auf Ungarisch: Warum es kein Wort für „Bruder“ gibt](https://kloversegy.com/de/learn-hungarian/articles/hungarian-family-words)
+- [Unterwegs in Budapest: Ungarisch für Metro, Tram und Laden](https://kloversegy.com/de/learn-hungarian/articles/budapest-transport-shopping-words)
+- [„Der Tisch unter“: ungarische Postpositionen](https://kloversegy.com/de/learn-hungarian/articles/hungarian-postpositions)

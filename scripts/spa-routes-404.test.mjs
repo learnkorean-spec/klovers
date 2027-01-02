@@ -21,9 +21,12 @@ const spaRewrite = vercel.rewrites.find((r) => r.destination === "/app.html");
 const allow = new RegExp(`^${spaRewrite.source}$`);
 
 // /blog/:slug has its own rewrite (api/blog-not-found) and "*" is NotFound.
+// Every course article is a prerendered file, served before the rewrites, so an
+// article address that reaches them does not exist (2 Jan 2027).
+const ARTICLE = /^(?:\/(?:ar|de|zh))?\/learn-(?:english|hungarian|arabic)\/articles\/:slug$/;
 const SKIP = new Set(["/", "*", "/blog/:slug"]);
 
-const paths = [...app.matchAll(/<Route path="([^"]+)"/g)].map((m) => m[1]).filter((p) => !SKIP.has(p));
+const paths = [...app.matchAll(/<Route path="([^"]+)"/g)].map((m) => m[1]).filter((p) => !SKIP.has(p) && !ARTICLE.test(p));
 
 describe("every SPA route is reachable in production", () => {
   it("finds the routes", () => {
@@ -37,7 +40,7 @@ describe("every SPA route is reachable in production", () => {
 
 describe("unknown URLs get a real 404", () => {
   it("does not allowlist made-up paths", () => {
-    for (const p of ["/nope", "/courses/extra", "/admin/a/b/c"]) expect(allow.test(p)).toBe(false);
+    for (const p of ["/nope", "/courses/extra", "/admin/a/b/c", "/learn-english/articles/nope", "/ar/learn-arabic/articles/nope", "/de/learn-hungarian/articles/nope"]) expect(allow.test(p)).toBe(false);
   });
   it("sends everything else to /api/not-found, after the allowlist", () => {
     const i = vercel.rewrites.indexOf(spaRewrite);

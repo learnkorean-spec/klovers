@@ -32,6 +32,7 @@
  */
 import { zhPictures } from "./zh-pictures.mjs";
 import { LOCAL_LIBRARIES } from "./zh-library.mjs";
+import { articlePairOfLocal } from "./lang-articles.mjs";
 import { articleLead } from "./article-lead.mjs";
 import { langArticleSeoTitle } from "./lang-article-titles.mjs";
 import { langArticleFaq, langArticleAnswer, FAQ_HEADING, ANSWER_HEADING } from "./lang-article-faqs.mjs";
@@ -359,7 +360,8 @@ export function buildLangArticleRoutes(baseUrl, brands) {
 
 /**
  * /zh/<site>/articles (26 Dec 2026) and /de/<site>/articles (27 Dec 2026). They are written for those readers,
- * so they are not translations of the other editions and carry no hreflang pair.
+ * so they are not word for word translations. One with the same slug as an English article is its
+ * edition for those readers and joins that hreflang cluster (2 Jan 2027); the others stay alone.
  */
 export function buildLocalArticleRoutes(baseUrl, brand, articles, lang) {
   const c = COPY[lang];
@@ -367,6 +369,10 @@ export function buildLocalArticleRoutes(baseUrl, brand, articles, lang) {
   const indexPath = `/${lang}${brand.path}/articles`;
   const at = (a) => `${indexPath}/${a.slug}`;
   const p = (t) => `<p>${esc(t)}</p>`;
+  const pairOf = (path) => {
+    const alternates = articlePairOfLocal(path);
+    return alternates ? { alternates } : {};
+  };
   const publisher = { "@id": `${baseUrl}/#organization` };
   const book = `<p><a href="${escAttr(`${brand.path}${trialOf(brand)}`)}">${esc(c.book)}</a></p>`;
   const crumbs = [
@@ -378,6 +384,7 @@ export function buildLocalArticleRoutes(baseUrl, brand, articles, lang) {
     {
       path: indexPath,
       lang,
+      ...pairOf(indexPath),
       title: lib.title,
       description: lib.description(articles.length),
       body: wrap(
@@ -396,6 +403,7 @@ export function buildLocalArticleRoutes(baseUrl, brand, articles, lang) {
       return {
         path: at(a),
         lang,
+        ...pairOf(at(a)),
         title: articleTitle(a.title),
         headline: a.title,
         description: a.description,

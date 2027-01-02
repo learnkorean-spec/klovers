@@ -2,7 +2,7 @@
 export const DE_TEASER: Record<string, { heading: string; count: number; list: { slug: string; title: string; description: string }[] }> = {
   "/learn-english": {
     "heading": "Englisch lernen: Artikel auf Deutsch",
-    "count": 20,
+    "count": 28,
     "list": [
       {
         "slug": "english-from-zero-first-month",
@@ -23,7 +23,7 @@ export const DE_TEASER: Record<string, { heading: string; count: number; list: {
   },
   "/learn-arabic": {
     "heading": "Arabisch lernen: Artikel auf Deutsch",
-    "count": 20,
+    "count": 28,
     "list": [
       {
         "slug": "starting-arabic-from-zero",
@@ -44,7 +44,7 @@ export const DE_TEASER: Record<string, { heading: string; count: number; list: {
   },
   "/learn-hungarian": {
     "heading": "Ungarisch lernen: Artikel auf Deutsch",
-    "count": 20,
+    "count": 28,
     "list": [
       {
         "slug": "hungarian-from-zero-first-month",

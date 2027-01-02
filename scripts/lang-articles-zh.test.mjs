@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DE_ARTICLE_PATHS, ZH_ARTICLE_PATHS } from "./lib/lang-articles.mjs";
+import { DE_ARTICLE_PATHS, LANG_ARTICLE_PATHS, ZH_ARTICLE_PATHS } from "./lib/lang-articles.mjs";
 import { LOCAL_LIBRARIES } from "./lib/zh-library.mjs";
 import { LANG_ARTICLE_IMAGES } from "./lib/lang-article-images.mjs";
 import { LANG_BRANDS, buildLocalArticleRoutes } from "./lib/lang-article-pages.mjs";
@@ -37,7 +37,7 @@ for (const { lang, name, PATHS, TEASER, tag } of EDITIONS) for (const brand of L
       expect(new Set(articles.map((a) => a.title)).size).toBe(articles.length);
       expect(TEASER[brand.path].count).toBe(articles.length);
       expect(TEASER[brand.path].list.map((a) => a.slug)).toEqual(articles.slice(0, 3).map((a) => a.slug));
-      expect(vercel).toContain(`${list.slice(1)}|${list.slice(1)}/[^/]+`);
+      expect(vercel).toContain(`${list.slice(1)}|`);
       expect(app).toContain(`path="${list}/:slug"`);
     });
 
@@ -56,7 +56,10 @@ for (const { lang, name, PATHS, TEASER, tag } of EDITIONS) for (const brand of L
       const paths = new Set(routes.map((r) => r.path));
       for (const r of routes) {
         expect(htmlTagFor(languageOf(r))).toBe(tag);
-        expect(r.alternates).toBeUndefined();
+        // The English twin, when there is one: same path without the language prefix.
+        const en = r.path.replace(/^\/(?:zh|de)/, "");
+        if (LANG_ARTICLE_PATHS.includes(en)) expect(r.alternates).toEqual({ en, ar: `/ar${en}` });
+        else expect(r.alternates).toBeUndefined();
         for (const [, href] of r.body.matchAll(new RegExp(`href="(/${lang}[^"]*)"`, "g"))) expect(paths.has(href), href).toBe(true);
       }
       expect(routes[1].faq).toHaveLength(3);

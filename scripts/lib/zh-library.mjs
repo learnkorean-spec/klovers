@@ -49,7 +49,7 @@ export const DE_LIBRARY = {
     h1: "Englisch lernen: Artikel auf Deutsch",
     description: (n) => `${n} Artikel für Deutschsprachige: falsche Freunde, Zeiten, Aussprache, Englisch im Beruf und Prüfungen, mit Beispielen und Übungen.`,
     intro: (n) => `${n} praktische Artikel für alle, die Deutsch sprechen und Englisch sicher benutzen wollen. Mit den Fehlern, die Deutschsprachigen besonders oft passieren.`,
-    batches: [{ from: 0, date: "2026-12-27" }],
+    batches: [{ from: 0, date: "2026-12-27" }, { from: 20, date: "2027-01-02" }],
   },
   maktub: {
     file: "maktubArticlesDe.json",
@@ -59,7 +59,7 @@ export const DE_LIBRARY = {
     h1: "Arabisch lernen: Artikel auf Deutsch",
     description: (n) => `${n} Artikel für Deutschsprachige: Alphabet, Aussprache, Hocharabisch oder Ägyptisch, Wortwurzeln, Grammatik und Gespräche im Alltag.`,
     intro: (n) => `${n} praktische Artikel: womit man anfängt, was wirklich schwer ist und wie man früh ins Sprechen kommt.`,
-    batches: [{ from: 0, date: "2026-12-27" }],
+    batches: [{ from: 0, date: "2026-12-27" }, { from: 20, date: "2027-01-02" }],
   },
   buda: {
     file: "budaArticlesDe.json",
@@ -69,7 +69,7 @@ export const DE_LIBRARY = {
     h1: "Ungarisch lernen: Artikel auf Deutsch",
     description: (n) => `${n} Artikel für Deutschsprachige: Aussprache, Vokalharmonie, Endungen, Verben und Ungarisch für Studium, Arbeit und Alltag in Ungarn.`,
     intro: (n) => `${n} praktische Artikel: warum Ungarisch anders ist, was leichter ist als gedacht und welche Sätze man wirklich braucht.`,
-    batches: [{ from: 0, date: "2026-12-27" }],
+    batches: [{ from: 0, date: "2026-12-27" }, { from: 20, date: "2027-01-02" }],
   },
 };
 

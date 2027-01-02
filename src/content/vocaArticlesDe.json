@@ -1214,5 +1214,554 @@
     "a": "Wenn du schon gesprochen hast: It's Jan again. Und Ich rufe zurück ist I'll call you back."
    }
   ]
+ },
+ {
+  "slug": "english-tenses-map",
+  "minutes": 3,
+  "pic": "english-tenses-map",
+  "altHero": "Lernende mit einer Übersicht der englischen Zeiten am Schreibtisch",
+  "altInline": "Hand zeichnet eine Zeitlinie in ein Notizbuch",
+  "title": "Englische Zeiten im Überblick: Welche sechs du wirklich brauchst",
+  "description": "Zwölf Zeitformen stehen im Buch, sechs davon tragen fast jedes Gespräch. Eine Übersicht mit Signalwörtern, Beispielen und dem Vergleich zum Deutschen.",
+  "answer": "Lerne zuerst Present Simple, Present Continuous, Past Simple, Present Perfect, will und going to. Jede Form beantwortet eine Frage: Gilt es immer, passiert es gerade, ist es vorbei, reicht es bis jetzt, oder liegt es vor dir?",
+  "sections": [
+   {
+    "heading": "Zwei Fragen statt zwölf Tabellen",
+    "paragraphs": [
+     "Jede englische Zeitform besteht aus zwei Entscheidungen. Erstens: Wann? Gegenwart, Vergangenheit oder Zukunft. Zweitens: Wie siehst du die Handlung? Als Tatsache, als laufenden Vorgang oder als etwas mit Folgen für jetzt.",
+     "Die zweite Frage stellt das Deutsche kaum. Ich lese kann heißen, dass du gern liest oder dass du gerade ein Buch in der Hand hast. Im Englischen musst du dich festlegen: I read oder I'm reading."
+    ]
+   },
+   {
+    "heading": "Gegenwart: I work oder I'm working",
+    "paragraphs": [
+     "Present Simple steht für Gewohnheiten und Tatsachen: I work in Leipzig. She drinks tea. Typische Wörter sind always, usually, often, every day.",
+     "Present Continuous steht für das, was jetzt oder in dieser Phase läuft: I'm working from home this week. Typische Wörter sind now, at the moment, this week. Verben wie know, like, want und need bleiben fast immer im Present Simple: I know him, nicht I'm knowing him."
+    ]
+   },
+   {
+    "heading": "Vergangenheit: fertig oder bis jetzt",
+    "paragraphs": [
+     "Past Simple erzählt Abgeschlossenes mit klarem Zeitpunkt: I moved to Berlin in 2019. Yesterday, last year und ago verlangen diese Form.",
+     "Present Perfect verbindet früher mit jetzt: I've lived in Berlin since 2019. Ich wohne also noch dort. Im Deutschen steht hier die Gegenwart, und genau deshalb rutscht vielen I live here since 2019 heraus. Mit since und for brauchst du have."
+    ]
+   },
+   {
+    "heading": "Zukunft: will, going to oder einfach die Gegenwart",
+    "paragraphs": [
+     "Going to passt zu Plänen: I'm going to visit my parents. Will passt zu spontanen Entscheidungen, Angeboten und Vermutungen: I'll help you. Für feste Termine nimmst du Present Continuous: I'm meeting Anna at six.",
+     "Ich komme morgen wird also nicht zu I come tomorrow, sondern zu I'm coming tomorrow oder I'll come tomorrow."
+    ]
+   },
+   {
+    "heading": "Die anderen Formen: erst erkennen, dann benutzen",
+    "paragraphs": [
+     "Past Continuous ist die nützlichste Ergänzung: I was cooking when you called. Danach kommt Past Perfect für das, was noch früher war: The train had left when we arrived.",
+     "Formen wie will have been working triffst du selten. Es reicht, wenn du sie beim Lesen verstehst."
+    ]
+   },
+   {
+    "heading": "Übung für fünf Minuten",
+    "paragraphs": [
+     "Nimm ein Verb, zum Beispiel cook, und schreibe sechs wahre Sätze über dich, einen je Zeitform. I cook every Sunday. I'm not cooking now. I cooked pasta yesterday. I've never cooked fish. I'm going to cook tonight. I'll cook if you're hungry.",
+     "Wiederhole das eine Woche lang mit einem neuen Verb pro Tag. Danach wählst du die Form, ohne an eine Tabelle zu denken."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie viele Zeiten gibt es im Englischen?",
+    "a": "Lehrbücher zählen meist zwölf Formen: drei Zeiten mal vier Sichtweisen. Im Alltag decken etwa sechs davon fast alles ab."
+   },
+   {
+    "q": "Welche Zeit lerne ich zuerst?",
+    "a": "Present Simple, danach Past Simple. Mit beiden kannst du dich vorstellen und von gestern erzählen."
+   },
+   {
+    "q": "Warum ist Present Perfect so schwer für Deutschsprachige?",
+    "a": "Weil ich habe gesehen gleich gebaut ist, aber anders benutzt wird. Im Deutschen geht ich habe ihn gestern gesehen, im Englischen nur I saw him yesterday."
+   }
+  ]
+ },
+ {
+  "slug": "british-or-american-english",
+  "minutes": 3,
+  "pic": "british-or-american-english",
+  "altHero": "Zwei Lernende vergleichen Notizen vor einer Weltkarte",
+  "altInline": "Notizbuch mit Wortpaaren neben einer Tasse Tee",
+  "title": "Britisches oder amerikanisches Englisch: Was passt zu dir?",
+  "description": "Aussprache, Wortschatz, Schreibweise: die Unterschiede, die du wirklich bemerkst, und eine einfache Entscheidungshilfe für Schule, Beruf und Prüfung.",
+  "answer": "Beide Varianten werden überall verstanden. Nimm Britisch, wenn du in Europa studierst oder arbeitest, und Amerikanisch, wenn Firma, Kunden oder Serien aus den USA kommen. Wichtig ist nur, dass du beim Schreiben bei einer bleibst.",
+  "sections": [
+   {
+    "heading": "Der Unterschied ist kleiner als sein Ruf",
+    "paragraphs": [
+     "Die Grammatik ist fast gleich, und der größte Teil des Wortschatzes auch. Ein Brite und eine Amerikanerin brauchen keinen Dolmetscher, so wie sich Hamburg und Wien trotz Tüte und Sackerl verstehen.",
+     "In deutschen Schulen wird oft Britisch gelehrt, während Serien und YouTube eher Amerikanisch liefern. Deshalb sprechen viele Deutschsprachige eine Mischung. Das ist kein Problem, solange man dich versteht."
+    ]
+   },
+   {
+    "heading": "Aussprache: drei Dinge fallen auf",
+    "paragraphs": [
+     "Erstens das r: Amerikaner sprechen es in car und hard deutlich aus, die meisten Briten nicht. Zweitens das t zwischen Vokalen: Water klingt amerikanisch fast wie wadder. Drittens das a in bath und dance: britisch im Süden lang wie in Vater, amerikanisch wie in cat.",
+     "Für Deutschsprachige ist das britische car leicht, weil auch das deutsche r am Wortende fast verschwindet."
+    ]
+   },
+   {
+    "heading": "Wörter, bei denen es Missverständnisse gibt",
+    "paragraphs": [
+     "Wohnung: flat und apartment. Aufzug: lift und elevator. Urlaub: holiday und vacation. Herbst: autumn und fall. Müll: rubbish und trash. Handy heißt in beiden nie handy, sondern mobile in Großbritannien und cell phone in den USA.",
+     "Vorsicht bei pants: In den USA ist das die Hose, in Großbritannien die Unterhose. Football meint je nach Land zwei verschiedene Sportarten. Und the first floor ist britisch der erste Stock, amerikanisch das Erdgeschoss."
+    ]
+   },
+   {
+    "heading": "Schreibweise: hier musst du dich entscheiden",
+    "paragraphs": [
+     "Britisch: colour, centre, travelling, defence. Amerikanisch: color, center, traveling, defense. Bei organise und organize gilt: z ist in den USA Pflicht und in Großbritannien ebenfalls möglich.",
+     "Beim Datum lauert die größte Falle. 03/04/2027 ist in Großbritannien der 3. April und in den USA der 4. März. Schreibe den Monat in E-Mails immer aus: 3 April 2027."
+    ]
+   },
+   {
+    "heading": "Kleine Unterschiede in der Grammatik",
+    "paragraphs": [
+     "Mit just, already und yet hörst du britisch meist I've just eaten und amerikanisch oft auch I just ate. Britisch sagt man häufig Have you got a pen?, amerikanisch eher Do you have a pen? Das zweite versteht und benutzt man überall, also ist es die sichere Wahl."
+    ]
+   },
+   {
+    "heading": "So entscheidest du",
+    "paragraphs": [
+     "Frage dich: Mit wem werde ich am meisten sprechen? Welche Stimmen höre ich gern? Nimm diese Variante als Vorbild für die Aussprache. Stelle dann die Rechtschreibprüfung im Textprogramm auf UK oder US um. Damit ist die Sache erledigt, und du kannst dich um wichtigere Dinge kümmern."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Welche Variante verlangen IELTS, TOEFL und Cambridge?",
+    "a": "Du darfst in allen drei Prüfungen Britisch oder Amerikanisch schreiben. Achte nur darauf, innerhalb eines Textes nicht zu wechseln."
+   },
+   {
+    "q": "Ist eine der beiden Varianten leichter?",
+    "a": "Nein. Die Variante, die du öfter hörst, kommt dir leichter vor."
+   },
+   {
+    "q": "Darf ich beide mischen?",
+    "a": "Beim Sprechen ja, das merkt kaum jemand. In Bewerbungen und Prüfungen solltest du bei einer Schreibweise bleiben."
+   }
+  ]
+ },
+ {
+  "slug": "modal-verbs-can-could-should-must",
+  "minutes": 3,
+  "pic": "modal-verbs-can-could-should-must",
+  "altHero": "Lernende üben höfliche Fragen in einem Café",
+  "altInline": "Karten mit englischen Modalverben auf einem Tisch",
+  "title": "can, could, should, must: englische Modalverben richtig wählen",
+  "description": "must not heißt nicht „muss nicht“. Die wichtigsten Modalverben mit deutschen Entsprechungen, höflichen Bitten und der Falle, die fast alle trifft.",
+  "answer": "can heißt können oder dürfen, could macht Bitten höflich, should ist ein Rat, must und have to sind Pflicht. Die große Falle: You must not heißt „du darfst nicht“. „Du musst nicht“ ist You don't have to.",
+  "sections": [
+   {
+    "heading": "Drei Regeln, die immer gelten",
+    "paragraphs": [
+     "Nach einem Modalverb steht der Infinitiv ohne to: I can swim, nicht I can to swim. Es gibt kein s bei he, she, it: She can swim. Und Fragen gehen ohne do: Can you swim?",
+     "Anders als im Deutschen darf das zweite Verb nicht fehlen. Ich kann Englisch wird zu I can speak English. Ich muss nach Hause wird zu I have to go home."
+    ]
+   },
+   {
+    "heading": "can und could: können, dürfen, bitten",
+    "paragraphs": [
+     "Fähigkeit: I can drive. Erlaubnis: Can I sit here? Vergangene Fähigkeit: I could read when I was five.",
+     "Für Bitten ist could die freundliche Variante: Could you help me, please? Can you help me? ist unter Freunden in Ordnung. I want a coffee klingt dagegen wie ein Befehl. Sag lieber Could I have a coffee? oder I'd like a coffee."
+    ]
+   },
+   {
+    "heading": "must, have to und die große Falle",
+    "paragraphs": [
+     "Have to ist im Alltag häufiger als must: I have to work on Saturday. Must klingt stärker und steht oft auf Schildern oder in Regeln.",
+     "Verneint gehen beide auseinander. You must not park here: Parken verboten. You don't have to park here: Du kannst auch woanders parken. Wer einem Gast sagt You must not bring anything, verbietet ihm also, etwas mitzubringen. Gemeint war You don't have to bring anything."
+    ]
+   },
+   {
+    "heading": "should: ein Rat, kein Befehl",
+    "paragraphs": [
+     "You should see a doctor heißt du solltest zum Arzt gehen. Das deutsche sollen ist schwieriger. Ich soll Milch kaufen, weil jemand es gesagt hat, ist I'm supposed to buy milk. Und er soll reich sein, also ein Gerücht, ist He's said to be rich."
+    ]
+   },
+   {
+    "heading": "may und might: vielleicht",
+    "paragraphs": [
+     "It might rain: Es regnet vielleicht. Might und may sind hier fast gleich. May I come in? ist sehr höflich und etwas förmlich.",
+     "Achte auf das Verb will: I will heißt ich werde, nicht ich will. Ich will ein Bier bestellen ist I want to order a beer."
+    ]
+   },
+   {
+    "heading": "Mini-Übung",
+    "paragraphs": [
+     "Übersetze laut: Du musst nicht warten. Du darfst hier nicht rauchen. Könnten Sie das wiederholen? Ich soll um acht da sein. Lösungen: You don't have to wait. You mustn't smoke here. Could you repeat that? I'm supposed to be there at eight.",
+     "Nimm dir danach drei echte Regeln aus deinem Alltag vor, etwa aus der Hausordnung oder dem Büro, und formuliere sie mit can, have to und mustn't."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was ist der Unterschied zwischen must und have to?",
+    "a": "Im Alltag ist er klein. Have to klingt neutraler und geht in allen Zeiten: I had to, I'll have to. Must gibt es nur in der Gegenwart."
+   },
+   {
+    "q": "Heißt may dasselbe wie das deutsche mag?",
+    "a": "Nein. Ich mag dich ist I like you. May heißt darf oder vielleicht."
+   },
+   {
+    "q": "Wie sage ich „ich durfte nicht“?",
+    "a": "I wasn't allowed to. Could not geht oft auch, sagt aber eher, dass es nicht möglich war."
+   }
+  ]
+ },
+ {
+  "slug": "passive-voice-english",
+  "minutes": 3,
+  "pic": "passive-voice-english",
+  "altHero": "Lernende markiert Verbformen in einem englischen Zeitungstext",
+  "altInline": "Notizbuch mit Beispielsätzen im Passiv",
+  "title": "Das englische Passiv: is done, was done, will be done",
+  "description": "Im Deutschen werden und sein, im Englischen nur be. So bildest du das Passiv in jeder Zeit, wann es natürlich klingt und wann Aktiv besser ist.",
+  "answer": "Passiv ist eine Form von be plus die dritte Verbform: The letter is written, was written, has been written, will be written. Nimm es, wenn die Handlung wichtiger ist als die Person, die sie ausführt.",
+  "sections": [
+   {
+    "heading": "Eine Formel für alle Zeiten",
+    "paragraphs": [
+     "Das Muster ist immer gleich: be in der passenden Zeit, dazu das Partizip. It is made in Italy. It was made in 1990. It is being made now. It has been made. It will be made. It can be made.",
+     "Du musst also nur be beugen können und die dritte Form kennen: made, done, written, sold, built, sent."
+    ]
+   },
+   {
+    "heading": "werden oder sein? Im Englischen egal",
+    "paragraphs": [
+     "Im Deutschen unterscheidest du: Die Tür wird geschlossen ist ein Vorgang, die Tür ist geschlossen ein Zustand. Englisch sagt in beiden Fällen The door is closed.",
+     "Willst du den Vorgang betonen, hilft die Verlaufsform: The door is being closed. Und Vorsicht mit become: Das Haus wurde gebaut ist The house was built, nie became built."
+    ]
+   },
+   {
+    "heading": "Wer hat es getan? by, aber nur wenn es zählt",
+    "paragraphs": [
+     "Die handelnde Person kommt mit by: The book was written by a nurse. In den meisten Passivsätzen lässt du sie weg, weil sie unbekannt, offensichtlich oder unwichtig ist: My bike was stolen.",
+     "Das deutsche von wird hier nicht zu from. Written from a nurse ist ein typischer Fehler."
+    ]
+   },
+   {
+    "heading": "Ein Satz, den es im Deutschen nicht gibt",
+    "paragraphs": [
+     "Bei Verben mit zwei Objekten kann die Person zum Subjekt werden: I was given a second chance. She was offered a job. Im Deutschen heißt das mir wurde eine zweite Chance gegeben.",
+     "Im Englischen klingt I was given viel natürlicher als To me was given, und das ist sogar falsch. Merke dir fünf Verben: give, offer, send, show, tell."
+    ]
+   },
+   {
+    "heading": "Und das deutsche man?",
+    "paragraphs": [
+     "Man spricht hier Deutsch wird gern zum Passiv: German is spoken here. In der gesprochenen Sprache nimmst du oft you oder they: You can see the lake from here. They say it's the best bakery in town. One klingt sehr förmlich."
+    ]
+   },
+   {
+    "heading": "Wann Aktiv besser ist",
+    "paragraphs": [
+     "In E-Mails wirkt zu viel Passiv kühl und unklar. The report was not finished verschweigt, wer zuständig ist. We haven't finished the report yet ist ehrlicher und freundlicher.",
+     "Gut passt Passiv dagegen in Nachrichten, Anleitungen, Laborberichten und bei IELTS Writing Task 1, wenn du einen Ablauf beschreibst: The beans are dried, then they are roasted.",
+     "Zum Üben nimm eine Meldung aus einer englischen Zeitung und unterstreiche jede Form von be mit Partizip. Zwei oder drei findest du fast immer."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Wie bilde ich das Passiv mit Modalverben?",
+    "a": "Modalverb plus be plus Partizip: It must be paid today. It can be changed."
+   },
+   {
+    "q": "Ist get auch ein Passiv?",
+    "a": "Ja, in der Umgangssprache: I got invited. He got fired. In formellen Texten bleibst du bei be."
+   },
+   {
+    "q": "Gibt es Verben ohne Passiv?",
+    "a": "Ja, alle ohne Objekt: happen, arrive, sleep, die. The accident was happened ist falsch, richtig ist The accident happened."
+   }
+  ]
+ },
+ {
+  "slug": "confusing-english-words",
+  "minutes": 3,
+  "pic": "confusing-english-words",
+  "altHero": "Lernende sortiert ähnliche englische Wörter auf Karten",
+  "altInline": "Zwei Spalten mit Wortpaaren in einem Heft",
+  "title": "make oder do, say oder tell? 10 verwechselte englische Wortpaare",
+  "description": "Zwei englische Wörter, ein deutsches: Genau dort passieren die Fehler. Zehn Paare mit einer kurzen Regel und je einem Satz zum Merken.",
+  "answer": "Die meisten Verwechslungen entstehen, weil Deutsch nur ein Wort hat: machen, sagen, leihen, bis. Lerne deshalb nie das einzelne Wort, sondern immer eine feste Verbindung wie make a mistake oder do homework.",
+  "sections": [
+   {
+    "heading": "machen: make oder do",
+    "paragraphs": [
+     "Make ergibt ein Produkt oder Ergebnis: make a cake, make a plan, make a mistake. Do steht für Tätigkeiten und Aufgaben: do the dishes, do sport, do your homework.",
+     "Ein Foto machen ist take a photo, eine Pause machen ist take a break oder have a break, und eine Party machen ist have a party. Hier hilft nur Auswendiglernen."
+    ]
+   },
+   {
+    "heading": "sagen: say oder tell",
+    "paragraphs": [
+     "Nach tell kommt die Person: Tell me the truth. Nach say kommt das Gesagte: She said hello. Sie sagte mir ist also She told me, nicht She said me. Mit Person geht say nur so: She said to me."
+    ]
+   },
+   {
+    "heading": "leihen: borrow oder lend",
+    "paragraphs": [
+     "Borrow holt zu dir hin, lend gibt weg. Can I borrow your pen? Can you lend me your pen? Beide Fragen wollen dasselbe, nur das Subjekt wechselt."
+    ]
+   },
+   {
+    "heading": "bis: until oder by",
+    "paragraphs": [
+     "Until heißt die ganze Zeit bis dahin: I'm working until six. By heißt spätestens: Please send it by Friday. Send it until Friday würde bedeuten, dass jemand ununterbrochen bis Freitag sendet."
+    ]
+   },
+   {
+    "heading": "wenn: when oder if",
+    "paragraphs": [
+     "When ist sicher: When I get home, I'll call you. If ist unsicher: If I win, I'll call you. Wer schreibt When you get the job, geht schon fest davon aus. Das kann nett klingen oder unpassend."
+    ]
+   },
+   {
+    "heading": "lernen: learn oder study",
+    "paragraphs": [
+     "Study ist das Pauken: I'm studying for a test. Learn ist das Ergebnis oder der Erwerb einer Fähigkeit: I learned to swim. Ich muss heute lernen heißt I have to study today."
+    ]
+   },
+   {
+    "heading": "Noch vier kurze Paare",
+    "paragraphs": [
+     "sehen: watch TV, aber look at a picture, und see ohne Absicht. Reise: trip für die ganze Reise, travel meist nur als Verb oder allgemein. sicher: safe ohne Gefahr, sure ohne Zweifel. aktuell: current, denn actually heißt eigentlich."
+    ]
+   },
+   {
+    "heading": "So übst du, ohne zu verwechseln",
+    "paragraphs": [
+     "Lerne nie beide Wörter eines Paares am selben Tag. Nimm heute borrow mit drei Sätzen, und lend erst, wenn borrow sitzt. Schreibe auf deine Karte immer den ganzen Satz. Nach zwei Wochen mischst du die Karten und prüfst, ob du noch zögerst."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Warum verwechsle ich die Wörter trotz Regel?",
+    "a": "Weil du im Gespräch keine Zeit für Regeln hast. Ganze Wortverbindungen kommen schneller als eine Erklärung."
+   },
+   {
+    "q": "Gibt es eine sichere Regel für make und do?",
+    "a": "Keine für alle Fälle. Ergebnis ist meist make, Tätigkeit meist do, der Rest sind feste Verbindungen."
+   },
+   {
+    "q": "Was ist der peinlichste Fehler?",
+    "a": "Become statt get: I become a steak heißt, dass du dich in ein Steak verwandelst. Richtig ist I'd like a steak."
+   }
+  ]
+ },
+ {
+  "slug": "english-cv-and-cover-letter",
+  "minutes": 3,
+  "pic": "english-cv-and-cover-letter",
+  "altHero": "Bewerberin schreibt am Laptop einen englischen Lebenslauf",
+  "altInline": "Ausgedruckter Lebenslauf mit Notizen am Rand",
+  "title": "Lebenslauf auf Englisch: CV und Cover Letter ohne deutsche Muster",
+  "description": "Kein Foto, kein Geburtsdatum, starke Verben: Was in einen englischen CV gehört, was du streichst und wie das Anschreiben beginnt.",
+  "answer": "Ein englischer CV hat ein bis zwei Seiten, kein Foto und keine Angaben zu Alter oder Familienstand. Statt Aufgaben nennst du Ergebnisse mit starken Verben. Das Anschreiben ist kürzer und direkter als im Deutschen.",
+  "sections": [
+   {
+    "heading": "CV oder Resume?",
+    "paragraphs": [
+     "In Großbritannien, Irland und Europa heißt das Dokument CV. In den USA und Kanada heißt es Resume, hat meist eine Seite, und CV meint dort den langen akademischen Lebenslauf. Schau in die Anzeige und übernimm das Wort, das dort steht."
+    ]
+   },
+   {
+    "heading": "Was du weglässt",
+    "paragraphs": [
+     "Für Großbritannien und die USA gilt: kein Foto, kein Geburtsdatum, keine Nationalität, kein Familienstand, keine Unterschrift. Arbeitgeber wollen dort keine Angaben, die nach Diskriminierung aussehen könnten. Ob du arbeiten darfst, sagst du nur, wenn danach gefragt wird.",
+     "Auch die Grundschule und der Beruf der Eltern haben keinen Platz. Oben stehen Name, Ort, E-Mail, Telefon und LinkedIn."
+    ]
+   },
+   {
+    "heading": "Ergebnisse statt Aufgaben",
+    "paragraphs": [
+     "Zuständig für den Kundenservice ist eine Aufgabe. Handled 40 customer requests a day and cut reply time from two days to one ist ein Ergebnis. Nimm nur Zahlen, die du belegen kannst.",
+     "Beginne jede Zeile mit einem Verb in der Vergangenheit: managed, organised, built, trained, reduced, improved. Das Wort I lässt du weg."
+    ]
+   },
+   {
+    "heading": "Abschlüsse verständlich machen",
+    "paragraphs": [
+     "Übersetze nicht wörtlich, sondern erkläre. Abitur wird zu Abitur (German university entrance qualification). Ausbildung wird zu Apprenticeship as an industrial clerk (three-year vocational training). Schreibe die Note nur dazu, wenn sie gut ist, und nenne die Skala: 1.7 (1 is the best grade)."
+    ]
+   },
+   {
+    "heading": "Das Anschreiben in vier Absätzen",
+    "paragraphs": [
+     "Erster Absatz: welche Stelle und warum du passt, in zwei Sätzen. Zweiter Absatz: dein stärkstes Beispiel. Dritter Absatz: warum diese Firma. Vierter Absatz: ein freundlicher Schluss.",
+     "Ein guter Anfang: I'm applying for the position of project assistant. In my current role I coordinate events for up to 200 guests. Vermeide I hereby apply, das klingt wie ein Amtsbrief."
+    ]
+   },
+   {
+    "heading": "Anrede und Schluss",
+    "paragraphs": [
+     "Dear Ms Taylor endet mit Yours sincerely. Ohne Namen schreibst du Dear Hiring Manager und endest mit Kind regards. Nach der Anrede beginnt der erste Satz groß, anders als im Deutschen.",
+     "Lies am Ende alles laut vor und lass eine zweite Person auf Tippfehler schauen. Stelle die Sprache im Textprogramm auf Englisch, sonst verbessert es dir englische Wörter in deutsche."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Brauche ich ein Foto für Bewerbungen auf Englisch?",
+    "a": "In Großbritannien, Irland, den USA und Kanada nicht. Bei einer deutschen Firma mit englischer Anzeige ist es freiwillig."
+   },
+   {
+    "q": "Wie gebe ich mein Sprachniveau an?",
+    "a": "Mit Wort und Stufe: German (native), English (fluent, C1). Nenne ein Zertifikat, wenn du eins hast."
+   },
+   {
+    "q": "Muss ich Arbeitszeugnisse übersetzen?",
+    "a": "Meist nicht. Üblicher sind Referenzen: References available on request reicht, bis man danach fragt."
+   }
+  ]
+ },
+ {
+  "slug": "cefr-levels-explained",
+  "minutes": 3,
+  "pic": "cefr-levels-explained",
+  "altHero": "Lernende prüft ihr Sprachniveau am Laptop",
+  "altInline": "Treppe aus sechs Stufen in einem Notizbuch",
+  "title": "A1 bis C2: Was die Englischniveaus wirklich bedeuten",
+  "description": "B1 im Zeugnis, aber im Gespräch stumm? Was du auf jeder Stufe kannst, wie viel Zeit dazwischen liegt und wie du dich ehrlich einschätzt.",
+  "answer": "A1 und A2 sind Grundlagen, B1 und B2 heißt selbstständig, C1 und C2 heißt sehr sicher. Für Reisen reicht A2 bis B1, für viele Bürojobs und Studiengänge wird B2 verlangt, für anspruchsvolle Stellen C1.",
+  "sections": [
+   {
+    "heading": "Woher die Stufen kommen",
+    "paragraphs": [
+     "A1 bis C2 stammen aus dem Gemeinsamen Europäischen Referenzrahmen des Europarats. Er beschreibt nicht, welche Grammatik du gelernt hast, sondern was du mit der Sprache tun kannst. Deshalb gelten dieselben Stufen für Englisch, Ungarisch und Arabisch."
+    ]
+   },
+   {
+    "heading": "Die Stufen in je einem Bild",
+    "paragraphs": [
+     "A1: Du stellst dich vor und bestellst einen Kaffee. A2: Du sprichst über Familie, Arbeit und Wochenende in einfachen Sätzen.",
+     "B1: Du kommst auf Reisen allein zurecht und kannst erzählen, was passiert ist. B2: Du diskutierst im Meeting mit und verstehst Artikel zu aktuellen Themen.",
+     "C1: Du drückst dich flüssig aus, auch bei schwierigen Themen, und verstehst Andeutungen. C2: Du verstehst praktisch alles und formulierst feine Unterschiede. C2 heißt nicht, dass du wie eine Muttersprachlerin klingst."
+    ]
+   },
+   {
+    "heading": "Warum dein Niveau nicht überall gleich ist",
+    "paragraphs": [
+     "Fast niemand ist in allem gleich gut. Typisch für Deutschsprachige ist B2 beim Lesen und B1 beim Sprechen, weil in der Schule mehr gelesen als geredet wurde.",
+     "Schreibe dir deshalb vier Werte auf: Lesen, Hören, Sprechen, Schreiben. Der niedrigste zeigt dir, woran du arbeiten solltest."
+    ]
+   },
+   {
+    "heading": "Wie lange dauert eine Stufe?",
+    "paragraphs": [
+     "Als grobe Richtung gelten 150 bis 200 Lernstunden pro Stufe, weiter oben eher mehr. Mit drei Stunden pro Woche brauchst du also etwa ein Jahr von B1 nach B2. Mit sechs Stunden ungefähr die Hälfte. Das sind Erfahrungswerte und keine Garantie."
+    ]
+   },
+   {
+    "heading": "Welches Niveau brauchst du?",
+    "paragraphs": [
+     "Urlaub: A2. Arbeiten in einem internationalen Team: B2. Studium auf Englisch: meist B2 oder C1, die genaue Zahl steht auf der Seite der Hochschule. Englisch unterrichten oder übersetzen: C1 bis C2.",
+     "Viele Stellenanzeigen schreiben verhandlungssicher. Gemeint ist meist C1."
+    ]
+   },
+   {
+    "heading": "Schätze dich in zehn Minuten ein",
+    "paragraphs": [
+     "Nimm dich zwei Minuten lang auf, ohne Vorbereitung: Was hast du letztes Jahr erreicht, und was würdest du anders machen? Höre dann zu. Nur einfache Hauptsätze in der Gegenwart? Eher A2. Vergangenheit klappt, aber du suchst oft Wörter? B1. Du begründest und vergleichst ohne lange Pausen? B2.",
+     "Ein kostenloser Einstufungstest im Netz misst meistens nur Lesen und Grammatik. Nimm ihn als Anhaltspunkt und lass dein Sprechen von einem Menschen beurteilen."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Welches Niveau hat man nach dem Abitur?",
+    "a": "Offizielles Ziel ist meist B2, in Teilen C1. Wer danach jahrelang kein Englisch spricht, rutscht beim Sprechen oft auf B1."
+   },
+   {
+    "q": "Kann ich eine Stufe überspringen?",
+    "a": "Du kannst schneller durchgehen, aber Lücken bleiben spürbar. Prüfe lieber, was dir in der Stufe noch fehlt."
+   },
+   {
+    "q": "Ist B2 fließend?",
+    "a": "Im Alltag ja, mit kleinen Pausen und Fehlern. Viele nennen B2 die Stufe, ab der Gespräche Spaß machen."
+   }
+  ]
+ },
+ {
+  "slug": "comparatives-and-superlatives",
+  "minutes": 3,
+  "pic": "comparatives-and-superlatives",
+  "altHero": "Lernende vergleicht zwei Bilder in einem Kurs",
+  "altInline": "Karten mit big, bigger, biggest nebeneinander",
+  "title": "bigger, more beautiful, best: Steigerung im Englischen",
+  "description": "Kurze Wörter bekommen er und est, lange more und most. Dazu as ... as, than statt then und die Fehler, die aus dem Deutschen kommen.",
+  "answer": "Kurze Adjektive: small, smaller, the smallest. Lange: more expensive, the most expensive. Ausnahmen: good, better, the best und bad, worse, the worst. Im Vergleich steht than, bei Gleichheit as ... as.",
+  "sections": [
+   {
+    "heading": "Kurz oder lang?",
+    "paragraphs": [
+     "Eine Silbe: er und est. Cheap, cheaper, the cheapest. Zwei Silben mit y am Ende ebenso: easy, easier, the easiest. Ab zwei Silben sonst meist more und most: more modern, more interesting.",
+     "Im Deutschen hängst du immer er an, auch bei interessanter. Interestinger gibt es aber nicht. Und doppelt geht auch nicht: more cheaper ist immer falsch."
+    ]
+   },
+   {
+    "heading": "Kleine Regeln beim Schreiben",
+    "paragraphs": [
+     "Kurzer Vokal plus ein Konsonant: Der Konsonant wird verdoppelt. Big, bigger. Hot, hotter. Aus y wird i: happy, happier. Endet das Wort auf e, kommt nur r dazu: nice, nicer."
+    ]
+   },
+   {
+    "heading": "Die Ausnahmen",
+    "paragraphs": [
+     "Good, better, the best. Bad, worse, the worst. Far, further, the furthest. Much und many werden zu more und the most, little zu less und the least.",
+     "Lerne sie als Dreierreihe und sprich sie laut. Nach ein paar Tagen sitzen sie wie gut, besser, am besten."
+    ]
+   },
+   {
+    "heading": "als und wie: than und as",
+    "paragraphs": [
+     "Größer als ist bigger than. Achte auf die Schreibung, denn then heißt dann. Bigger as oder bigger like sind wörtliche Übersetzungen und klingen sofort deutsch.",
+     "So groß wie ist as big as. Verneint: not as big as. Dieser Satz ist oft höflicher als ein Vergleich nach unten: The second hotel isn't as quiet as the first."
+    ]
+   },
+   {
+    "heading": "am schnellsten: das the nicht vergessen",
+    "paragraphs": [
+     "Vor dem Superlativ steht fast immer the: This is the best café in town. Nach dem Superlativ nimmst du für Orte in: the tallest building in the world, nicht of the world.",
+     "Am besten als Ausdruck der Vorliebe ist best oder most: I like tea best."
+    ]
+   },
+   {
+    "heading": "Nützliche Muster für Gespräche",
+    "paragraphs": [
+     "Viel größer: much bigger, nicht very bigger. Ein bisschen teurer: a bit more expensive. Immer besser: better and better. Je früher, desto besser: the sooner, the better. Bei weitem das Beste: by far the best."
+    ]
+   },
+   {
+    "heading": "Übung",
+    "paragraphs": [
+     "Vergleiche zwei Städte, die du kennst, mit fünf Sätzen: Preise, Größe, Wetter, Menschen, Essen. Munich is more expensive than Leipzig, but Leipzig isn't as close to the mountains. Dann füge bei zwei Sätzen much oder a bit ein. So übst du alle Muster in drei Minuten."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Heißt es funner oder more fun?",
+    "a": "More fun. Fun ist eigentlich ein Nomen, deshalb passt die Endung er nicht."
+   },
+   {
+    "q": "Sagt man bigger than me oder bigger than I?",
+    "a": "Im Alltag bigger than me. Ganz korrekt und neutral ist bigger than I am."
+   },
+   {
+    "q": "Wann benutze ich less?",
+    "a": "Bei langen Adjektiven und nicht zählbaren Dingen: less expensive, less time. Bei zählbaren Dingen nimmst du fewer: fewer people."
+   }
+  ]
  }
 ]

@@ -157,7 +157,14 @@ export const useSEO = ({
       document.head.appendChild(el);
       hreflangEls.push(el);
     };
-    if (altEn && altAr) {
+    // A prerendered cluster that names this very URL is complete: it also lists
+    // the Chinese and German article, which this hook does not know. Keep it.
+    // One left over from another page (in-app navigation) goes away.
+    const existing = [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')];
+    const ownCluster = existing.some((el) => el.href === `${BASE_URL}${path}` || el.href === `${BASE_URL}${path}/`);
+    if (ownCluster) {
+      // nothing to add
+    } else if (altEn && altAr) {
       document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
       createHreflang("en", altEn);
       createHreflang("ar", altAr);
@@ -167,6 +174,8 @@ export const useSEO = ({
       createHreflang("en", canonicalHref);
       createHreflang("ar", hreflangAr);
       createHreflang("x-default", canonicalHref);
+    } else {
+      existing.forEach((el) => el.remove());
     }
 
     // Cleanup: restore defaults on unmount

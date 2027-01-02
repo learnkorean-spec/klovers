@@ -65,6 +65,7 @@ import {
   arabicTwinOf,
 } from "./lib/arabic-pages.mjs";
 import { COURSE_PAGE_PATHS } from "./lib/arabic-page-meta.mjs";
+import { articleLocalAlternatesOf } from "./lib/lang-articles.mjs";
 import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, hreflangOf, localAlternatesOf, localTwinOf } from "./lib/language-page-meta.mjs";
 import { ARTICLES_MARKER, LANGUAGE_PAGES } from "./lib/language-pages.mjs";
 import {
@@ -471,7 +472,14 @@ const HOME_BODY_HTML = `<div id="home-prerendered" lang="en" dir="ltr">
         <li><a href="/courses">Learning path</a> - Hangul, then Levels 1 to 6.</li>
         <li><a href="/blog">The Journal</a> - articles on Korean culture and study tips in English and Arabic.</li>
       </ul>
+      <h2>Other languages at Klovers</h2>
+      <ul>
+        <li><a href="/learn-english">Learn English</a> - private and group classes, and <a href="/learn-english/articles">English articles</a>.</li>
+        <li><a href="/learn-arabic">Learn Arabic</a> - private and group classes, and <a href="/learn-arabic/articles">Arabic articles</a>.</li>
+        <li><a href="/learn-hungarian">Learn Hungarian</a> - private and group classes, and <a href="/learn-hungarian/articles">Hungarian articles</a>.</li>
+      </ul>
       ${faqHtml(HOME_FAQ_EN, "Frequently asked questions")}
+      <p><a href="/hangul-starter">Free Hangul Sheet</a> · <a href="/journey">Korea Journey</a> · <a href="/topik-exam-preparation">TOPIK Preparation</a> · <a href="/learn-korean-kdramas">Learn Korean with K-Dramas</a> · <a href="/learn-korean-arabic-speakers">Korean for Arabic speakers</a> · <a href="/scholarships">Scholarships</a> · <a href="/interview-training">Interview training</a> · <a href="/shop">Klovers Supply</a> · <a href="/affiliate">Affiliate program</a></p>
       <p><a href="/courses">Courses</a> · <a href="/pricing">Pricing</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/contact">Contact</a></p>
     </div>`;
 
@@ -503,7 +511,14 @@ const HOME_BODY_HTML_AR = `<div id="home-prerendered" lang="ar" dir="rtl">
         <li><a href="/ar/courses">مسار التعلّم</a> - الهانغول، ثم المستويات من ١ إلى ٦.</li>
         <li><a href="/ar/blog">المجلة</a> - مقالات بالعربية عن الثقافة الكورية ونصائح للمذاكرة.</li>
       </ul>
+      <h2>لغات أخرى في كلوفرز</h2>
+      <ul>
+        <li><a href="/ar/learn-english">تعلّم الإنجليزية</a> - حصص خاصة وجماعية، و<a href="/ar/learn-english/articles">مقالات الإنجليزية</a>.</li>
+        <li><a href="/ar/learn-arabic">تعلّم العربية</a> - حصص خاصة وجماعية، و<a href="/ar/learn-arabic/articles">مقالات العربية</a>.</li>
+        <li><a href="/ar/learn-hungarian">تعلّم المجرية</a> - حصص خاصة وجماعية، و<a href="/ar/learn-hungarian/articles">مقالات المجرية</a>.</li>
+      </ul>
       ${faqHtml(HOME_FAQ_AR, "الأسئلة الشائعة")}
+      <p><a href="/ar/hangul-starter">ورقة هانغول المجانية</a> · <a href="/ar/journey">رحلة كوريا</a> · <a href="/ar/topik-exam-preparation">التحضير لاختبار TOPIK</a> · <a href="/ar/learn-korean-kdramas">تعلّم الكورية من الدراما</a> · <a href="/ar/learn-korean-arabic-speakers">الكورية للناطقين بالعربية</a> · <a href="/ar/scholarships">المنح الدراسية</a> · <a href="/ar/interview-training">التدريب على المقابلات</a> · <a href="/ar/shop">متجر كلوفرز</a> · <a href="/ar/affiliate">برنامج التسويق بالعمولة</a></p>
       <p><a href="/ar/courses">الدورات</a> · <a href="/ar/pricing">الأسعار</a> · <a href="/ar/about">من نحن</a> · <a href="/ar/faq">الأسئلة الشائعة</a> · <a href="/ar/contact">التواصل</a></p>
     </div>`;
 
@@ -1502,7 +1517,7 @@ async function loadLangArticles(file, exportName, kind = "list") {
         lang,
         title,
         description,
-        body: `<div id="hu-levels-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p>${esc(meta[lang].note)}</p><p><a href="${at("/learn-hungarian#trial")}">${esc(L.trial)}</a></p></main></div>`,
+        body: `<div id="hu-levels-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p>${esc(meta[lang].note)}</p><p><a href="${at("/placement-test/hungarian")}">${lang === "ar" ? "اختبار مستوى المجرية" : "Hungarian level test"}</a> · <a href="${at("/practice/hungarian")}">${lang === "ar" ? "تدريب المجرية" : "Hungarian practice"}</a></p><p><a href="${at("/learn-hungarian#trial")}">${esc(L.trial)}</a></p></main></div>`,
         alternates: { en: path, ar: `/ar${path}` },
         articleLd: false,
         published: "2026-12-14",
@@ -1547,11 +1562,11 @@ async function loadLangArticles(file, exportName, kind = "list") {
   for (const lang of ["en", "ar"]) {
     const L = labels[lang];
     const at = (p) => (lang === "ar" ? `/ar${p}` : p);
-    const page = (c, path, { title, description }, inner, crumbs = [], faq = null) => {
+    const page = (key, c, path, { title, description }, inner, crumbs = [], faq = null) => {
       made.push(path);
       MARKETING_ROUTES.push({
         path: at(path), lang, title, description,
-        body: `<div id="course-pages-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p><a href="${at(c.levels)}">${esc(L.all)}</a></p><p><a href="${at(c.trial)}">${esc(L.trial)}</a></p></main></div>`,
+        body: `<div id="course-pages-prerendered" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><main>${inner}<p><a href="${at(c.levels)}">${esc(L.all)}</a></p><p><a href="${at(`/placement-test/${key}`)}">${esc(tests[key][lang].h1)}</a> · <a href="${at(`/practice/${key}`)}">${esc(practice[key][lang].h1)}</a></p><p><a href="${at(c.trial)}">${esc(L.trial)}</a></p></main></div>`,
         alternates: { en: path, ar: `/ar${path}` },
         articleLd: false, published: "2026-12-24", modified: "2026-12-25",
         ...(faq ? { faq } : {}),
@@ -1561,22 +1576,22 @@ async function loadLangArticles(file, exportName, kind = "list") {
     for (const [key, c] of Object.entries(courses)) {
       const set = sets[key];
       if (set) {
-        page(c, set.path, set[lang], `<h1>${esc(set[lang].h1)}</h1><p>${esc(set[lang].intro)}</p><ul>${set.pages
+        page(key, c, set.path, set[lang], `<h1>${esc(set[lang].h1)}</h1><p>${esc(set[lang].intro)}</p><ul>${set.pages
           .map((l) => `<li><a href="${at(`${set.path}/${l.id}`)}">${esc(l.code)} ${esc(l.name[lang])}</a>: ${esc(l.summary[lang])}</li>`).join("")}</ul><p>${esc(set[lang].note)}</p>`);
         for (const l of set.pages) {
           // Same words as courseLevelMeta() in courseLevelPages.ts.
           const meta = lang === "ar"
             ? { title: `${key === "english" ? "الإنجليزية " : ""}${l.code} (${l.name.ar}): ماذا تتعلم | ${c.brand}`, description: `${l.summary.ar} ${l.can.ar.slice(0, 3).join("، و")}.` }
             : { title: `${key === "english" ? "English " : ""}${l.code} (${l.name.en}): what you learn | ${c.brand}`, description: `${l.summary.en} ${l.can.en.slice(0, 2).join(". ")}.` };
-          page(c, `${set.path}/${l.id}`, meta,
+          page(key, c, `${set.path}/${l.id}`, meta,
             `<h1>${esc(l.code)} ${esc(l.name[lang])}</h1><p>${esc(l.summary[lang])}</p>${l.hours ? `<p>${esc(L.hours)}: ${esc(l.hours[lang])}</p>` : ""}` +
               `<h2>${esc(L.can)}</h2>${ul(l.can[lang])}<h2>${esc(L.learn)}</h2>${ul(l.learn[lang])}` +
               `<h2>${esc(L.example)}</h2><p lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${esc(l.example.text)}</p><p>${esc(l.example[lang])}</p>`,
             [{ name: set[lang].h1, item: `${BASE_URL}${at(set.path)}` }], levelFaq(key, l, lang));
         }
       }
-      page(c, `/placement-test/${key}`, tests[key][lang], `<h1>${esc(tests[key][lang].h1)}</h1><p>${esc(tests[key][lang].description)}</p>`);
-      page(c, `/practice/${key}`, practice[key][lang], `<h1>${esc(practice[key][lang].h1)}</h1><p>${esc(practice[key][lang].description)}</p>${themes
+      page(key, c, `/placement-test/${key}`, tests[key][lang], `<h1>${esc(tests[key][lang].h1)}</h1><p>${esc(tests[key][lang].description)}</p>`);
+      page(key, c, `/practice/${key}`, practice[key][lang], `<h1>${esc(practice[key][lang].h1)}</h1><p>${esc(practice[key][lang].description)}</p>${themes
         .map((t) => `<h2>${esc(t[lang])}</h2><ul lang="${c.lang}" dir="${c.lang === "ar" ? "rtl" : "ltr"}">${t.rows.map((r) => `<li>${esc(r[c.col])}</li>`).join("")}</ul>`).join("")}`);
     }
   }
@@ -1902,7 +1917,7 @@ function buildHeadTags(route) {
     const ar = `${BASE_URL}${route.alternates.ar}`;
     tags.push(`  <link rel="alternate" hreflang="en" href="${attr(en)}" />`);
     tags.push(`  <link rel="alternate" hreflang="ar" href="${attr(ar)}" />`);
-    for (const [hreflang, path] of localAlternatesOf(route.alternates.en))
+    for (const [hreflang, path] of [...localAlternatesOf(route.alternates.en), ...articleLocalAlternatesOf(route.alternates.en)])
       tags.push(`  <link rel="alternate" hreflang="${hreflang}" href="${attr(`${BASE_URL}${path}`)}" />`);
     tags.push(`  <link rel="alternate" hreflang="x-default" href="${attr(en)}" />`);
     tags.push(
