@@ -80,7 +80,7 @@ export const translations = {
       cta: "Book a Free Class with Reham",
     },
     howItWorks: {
-      title: "You'll Be Speaking in Your First Class",
+      title: "How the Classes Work",
       subtitle: "Not memorizing. Not watching. Actually speaking, explained clearly so it clicks from minute one.",
       steps: [
         { title: "Clear Explanations", description: "Your teacher breaks down Korean in a way that makes it truly click, not just memorized sounds." },
@@ -1976,7 +1976,7 @@ export const translations = {
       cta: "حجز حصة مجانية مع ريهام",
     },
     howItWorks: {
-      title: "التحدّث بالكورية من الحصة الأولى",
+      title: "كيف تسير الحصص؟",
       subtitle: "لا حفظ ولا مشاهدة فقط، بل حديث حقيقي، مع شرح بالعربية يوضّح كل شيء من الدقيقة الأولى.",
       steps: [
         { title: "شرح بالعربية", description: "المعلمة تشرح الكورية بالعربية، للفهم الحقيقي لا لحفظ الأصوات فقط." },
@@ -3871,7 +3871,7 @@ export const translations = {
       cta: "Pesan Kelas Gratis bersama Reham",
     },
     howItWorks: {
-      title: "Kamu Akan Mulai Bicara di Kelas Pertama",
+      title: "Bagaimana Kelasnya Berjalan",
       subtitle: "Bukan menghafal. Bukan hanya menonton. Benar-benar bicara, dijelaskan dengan jelas supaya langsung paham sejak menit pertama.",
       steps: [
         { title: "Penjelasan yang Jelas", description: "Pengajar menjelaskan bahasa Korea dengan cara yang membuatmu benar-benar paham, bukan sekadar menghafal bunyi." },
