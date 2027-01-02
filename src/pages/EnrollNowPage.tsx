@@ -40,6 +40,7 @@ import { convertSlotToTimezone } from "@/lib/admin-utils";
 import { setUserTimezone } from "@/lib/viewerTimezone";
 import { RATING, STUDENTS_TAUGHT, TEACHING_YEARS_COUNT, toArabicDigits } from "@/lib/trustFigures";
 import { countryLabel } from "@/lib/countryNames";
+import { ipCountry } from "@/hooks/useVisitorCountry";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -201,7 +202,19 @@ const EnrollNowPage = () => {
   useEffect(() => {
     if (selectedCountry || profileCountry === null) return;
     const seeded = normalizeCountry(profileCountry, timezone);
-    if (seeded) setSelectedCountry(seeded);
+    if (seeded) {
+      setSelectedCountry(seeded);
+      return;
+    }
+    // Still unknown: the IP address, as on the pricing page (2 Jan 2027). Most
+    // time zones name no country, so a visitor from, say, New York saw no price
+    // and a grey Next: 26 sessions opened this step in 28 days and 8 passed it.
+    // Only a country that is on the list, and never over her own choice.
+    let live = true;
+    void ipCountry().then((c) => {
+      if (live && allCountries.some((x) => x.country === c)) setSelectedCountry((cur) => cur || c);
+    });
+    return () => { live = false; };
   }, [selectedCountry, profileCountry, timezone]);
   const [preferredDays, setPreferredDays] = useState<string[]>(() => {
     const d = p("days") || p("day");
