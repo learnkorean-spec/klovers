@@ -130,16 +130,16 @@ describe("FREE_GAME_IDS — the guest gate", () => {
   });
 
   it("contains `match`", () => {
-    // `match` is the initial activeGame, so it renders on mount before
-    // selectGame ever runs. Dropping it from this list would show every
-    // signed-out visitor a locked wall as the page loads.
+    // It was the game the page opened on until 2 Jan 2027 and is still one
+    // that guests can play.
     expect(FREE_GAME_IDS).toContain("match");
   });
 
-  it("keeps `match` as the game the page opens on", () => {
+  it("opens the page on a free game", () => {
     // The other half of the same invariant: if the default changes to a game
     // that is not free, the wall comes back on load even with match still free.
-    const m = gamesPageSrc.match(/useState<string>\("([a-z]+)"\)/);
+    // Hangul since 2 Jan 2027; ?game=<id> can ask for another one.
+    const m = gamesPageSrc.match(/asked! : "([a-z]+)"/);
     expect(m).not.toBeNull();
     expect(FREE_GAME_IDS).toContain(m[1]);
   });

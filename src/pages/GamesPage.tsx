@@ -155,7 +155,13 @@ const GamesPage = () => {
   const isAr = language === "ar";
   const isId = language === "id";
   useSEO({ title: isAr ? "ألعاب تعلّم الكورية" : isId ? "Game Belajar Bahasa Korea" : de("Korean Learning Games"), description: isAr ? "تدريب على الكورية بألعاب تفاعلية في كلوفرز: الذاكرة، والهانغول، وترتيب الكلمات، وغيرها." : isId ? "Berlatih bahasa Korea dengan game interaktif di Klovers: mencocokkan ingatan, kuis Hangul, menyusun kata, dan banyak lagi." : de("Practice Korean with interactive games on Klovers. Memory match, Hangul quiz, word scramble, and more fun vocabulary games."), canonical: isAr ? "https://kloversegy.com/ar/games" : "https://kloversegy.com/games", alternates: { en: "https://kloversegy.com/games", ar: "https://kloversegy.com/ar/games" } });
-  const [activeGame, setActiveGame] = useState<string>("match");
+  // 2 Jan 2027: opens on the Hangul game, or on ?game=<id> (the articles link
+  // here). It opened on Memory Match: 199 sessions met it in 28 days and 22
+  // began, while 79 of the 90 who picked the Hangul game began it.
+  const [activeGame, setActiveGame] = useState<string>(() => {
+    const asked = new URLSearchParams(window.location.search).get("game");
+    return GAMES_CATALOG.some((g) => g.id === asked) ? asked! : "hangul";
+  });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showSignupNudge, setShowSignupNudge] = useState(false);
   // 4 Nov 2026 (G0c follow-up): shown after EVERY completion, guest or
@@ -254,13 +260,20 @@ const GamesPage = () => {
     // The default game renders on mount without selectGame ever running, so
     // without this it would be the one game with starts and completions
     // against zero opens — which is worse than missing data, because it is
-    // shaped like data. It is also `match`: the first of the ten games
-    // playable without an account, and therefore the likeliest first game
-    // of the logged-out visitor this whole step exists to measure.
+    // shaped like data.
     void logGameEvent({ source_type: "game_opened", cta_label: activeGame });
     // activeGame is read once at mount on purpose — later changes come
     // through selectGame, which logs its own game_opened.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sent here for one game: start at the game, not at the list above it.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).get("game")) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("active-game-area")?.scrollIntoView({ block: "start" });
+    }, 400);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {

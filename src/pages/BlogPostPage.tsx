@@ -1,3 +1,4 @@
+import { ArticleEarlyCta, ArticleEndCta, usesArticleCta } from "@/components/journal/ArticleCta";
 import StaticArticle from "@/components/StaticArticle";
 import { staticCopyFor } from "@/lib/staticCopy";
 import { blogAuthorLd, blogByline } from "../../scripts/lib/blog-author.mjs";
@@ -619,7 +620,14 @@ const BlogPostPage = () => {
   // the English URLs, so an Arabic reader who clicked landed on English copy.
   const localPath = (path: string) => (isRtl && path.startsWith("/") ? arabicTwinOf(path) ?? path : path);
 
-  const ctaBlock = (position: "early" | "end") => (
+  // 2 Jan 2027: most articles now offer one small step early and the free
+  // class at the end (ArticleCta.tsx). The block below stays for articles with
+  // a destination of their own: textbook, placement test, scholarships, contact.
+  const ownCta = !usesArticleCta(post.cta_url);
+  const offer = { slug: post.slug, ctaText: post.cta_text, isAr, isId, arabicArticle: isRtl };
+  const ctaBlock = (position: "early" | "end") => !ownCta ? (
+    position === "early" ? <ArticleEarlyCta {...offer} /> : <ArticleEndCta {...offer} />
+  ) : (
     <div className="mt-12 p-8 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-2xl text-center space-y-4">
       <p className="text-sm font-bold text-foreground uppercase tracking-widest">
         {post.cta_text
@@ -849,7 +857,8 @@ const BlogPostPage = () => {
             </div>
           )}
 
-          {/* Free trial CTA — conversion bridge mid-article journey */}
+          {/* Free trial CTA — conversion bridge mid-article journey. Only where the end block is not already the free class. */}
+          {ownCta && (
           <div className="my-10 bg-primary/5 border border-primary/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-foreground/70 uppercase tracking-wider mb-1">
@@ -872,6 +881,7 @@ const BlogPostPage = () => {
               </Link>
             </Button>
           </div>
+          )}
 
           {/* Related posts — the curated block when the article has one, the
               article_type suggestions otherwise. Placed before the comments:
