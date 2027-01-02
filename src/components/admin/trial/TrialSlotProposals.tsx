@@ -1,3 +1,4 @@
+import { adminLang } from "@/lib/adminArabic";
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -100,13 +101,12 @@ function explainError(raw: string): Bilingual {
   return { en: raw, ar: raw };
 }
 
-/** English on top, Arabic under it, each reading in its own direction. */
+/** In the language the admin is shown in. */
 function BilingualText({ text, tone = 'muted' }: { text: Bilingual; tone?: 'muted' | 'destructive' }) {
   const colour = tone === 'destructive' ? 'text-destructive' : 'text-muted-foreground';
   return (
     <div className={`space-y-1 text-xs ${colour}`}>
-      <p dir="ltr">{text.en}</p>
-      <p lang="ar" dir="rtl" className="text-right">{text.ar}</p>
+      <p>{adminLang() === "ar" ? text.ar : text.en}</p>
     </div>
   );
 }

@@ -60,7 +60,7 @@ beforeEach(() => {
     pkg_group_members: [{ enrollment_id: "e1", user_id: "u1", member_status: "active", group_id: "g1" }],
     pkg_groups: [{ id: "g1", name: "Hangul Friday" }],
     profiles: [{ user_id: "u1", name: "Yasmeen" }],
-    teacher_students: [{ id: "s1", full_name: "Menna", user_id: null, subject: "korean" }],
+    teacher_students: [{ id: "s1", full_name: "Menna", user_id: null, subject: "korean", status: "active" }],
     student_bundles: [{ id: "b1", student_id: "s1", label: "4 classes", paid_on: "2026-10-26", note: null }],
   };
   balances = [{ student_id: "s1", bundle_id: "b1", label: "4 classes", total_classes: 4, remaining_classes: 0 }];

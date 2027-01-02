@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { adminLang, startAdminArabic } from "@/lib/adminArabic";
+import { adminLang, startAdminArabic, startAdminEnglish } from "@/lib/adminArabic";
 
 /**
  * The admin screens are written in English, so they always read left to right —
@@ -27,6 +27,10 @@ export const useAdminLtr = () => {
       void import("@/i18n/adminAr.json").then((m) => {
         if (!left) stop = startAdminArabic(m.default as Record<string, string>);
       }).catch(() => { /* the English screen is still complete */ });
+    } else {
+      void import("@/i18n/adminEn.json").then((m) => {
+        if (!left) stop = startAdminEnglish(m.default as Record<string, string>);
+      }).catch(() => { /* a few screens stay in Arabic */ });
     }
     const hold = () => {
       if (html.dir !== dir) html.dir = dir;

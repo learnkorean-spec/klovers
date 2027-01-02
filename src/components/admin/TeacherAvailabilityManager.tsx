@@ -30,6 +30,7 @@
  * WeekTimetable.tsx, for the same reason: a hardcoded offset is right until it
  * silently is not.
  */
+import { nextCairoClockChange } from "@/lib/cairoClock";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -63,8 +64,7 @@ const SLOT_TZ = ZONES.thailand.tz;
  */
 const ASSUMED_MIN = 60;
 
-/** 1 Nov 2026 is a Sunday, and Egypt has left summer time by then. */
-const AFTER_ANCHOR = "2026-11-01";
+const CLOCK = nextCairoClockChange();
 
 /* ── time helpers ─────────────────────────────────────────────────────────── */
 
@@ -255,16 +255,16 @@ const TeacherAvailabilityManager = () => {
    */
   const clashesFor = useCallback((slot: Slot): string[] => {
     const found = new Map<string, string>();
-    for (const anchor of [thisWeek, AFTER_ANCHOR]) {
+    for (const anchor of CLOCK ? [thisWeek, CLOCK.sunday] : [thisWeek]) {
       const myStart = instantOf(addDays(anchor, slot.day_of_week), slot.start_time, SLOT_TZ).getTime();
       const myEnd = myStart + ASSUMED_MIN * 60_000;
       for (const c of commitments) {
         const cs = instantOf(addDays(anchor, c.weekday), c.start, c.tz).getTime();
         const ce = cs + c.minutes * 60_000;
         if (myStart < ce && cs < myEnd) {
-          const when = anchor === thisWeek ? "now" : "from 30 Oct";
+          const when = anchor === thisWeek ? "now" : `from ${CLOCK?.label}`;
           const prev = found.get(c.what);
-          found.set(c.what, prev && prev !== when ? "now and from 30 Oct" : when);
+          found.set(c.what, prev && prev !== when ? `now and from ${CLOCK?.label}` : when);
         }
       }
     }
@@ -575,9 +575,8 @@ const TeacherAvailabilityManager = () => {
         <p className="flex items-start gap-2 border-t pt-3 text-[11px] leading-relaxed text-muted-foreground">
           <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
           <span>
-            Clashes are checked on two weeks — this one and a November one — because Klovers classes
-            are anchored to Cairo and your own hours to Malaysia, and the two move an hour apart when
-            Egypt leaves summer time on 30&nbsp;October. The full week, including the classes already
+            Clashes are checked on two weeks — this one and one after Egypt changes its clock — because Klovers classes
+            are anchored to Cairo and your own hours to Malaysia, and the two move an hour apart then. The full week, including the classes already
             running, is on <strong className="font-semibold text-foreground">/admin/week</strong>.
           </span>
         </p>

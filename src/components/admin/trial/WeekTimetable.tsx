@@ -59,6 +59,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { AlertTriangle, Copy, Link2, Video } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { nextCairoClockChange } from "@/lib/cairoClock";
 
 type Kind = "trial" | "cohort" | "cohort-closed" | "blocked";
 
@@ -99,8 +100,8 @@ const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const VIEW_TZ = { cairo: "Africa/Cairo", thailand: "Asia/Kuala_Lumpur" } as const;
 type ViewZone = keyof typeof VIEW_TZ;
 
-/** The week the "after the clock change" view is anchored to. 1 Nov 2026 is a Sunday. */
-const AFTER_ANCHOR = "2026-11-01";
+/** The week the "after the clock change" view is anchored to. */
+const CLOCK = nextCairoClockChange();
 
 /* ── time helpers ──────────────────────────────────────────────────────────── */
 
@@ -346,7 +347,7 @@ const WeekTimetable = () => {
 
   const blocks = useMemo<Block[]>(() => {
     if (!rows) return [];
-    const anchor = period === "now" ? sundayOf(new Date()) : AFTER_ANCHOR;
+    const anchor = period === "now" ? sundayOf(new Date()) : CLOCK?.sunday ?? sundayOf(new Date());
     const tz = VIEW_TZ[view];
     return rows.flatMap(r => {
       if (busyOnly && !isBusy(r.kind)) return [];
@@ -436,7 +437,7 @@ const WeekTimetable = () => {
           </strong>
           , and each trial carries its own date.
           Klovers classes are anchored to Cairo; private lessons are not — so the two sets move
-          apart when Egypt leaves summer time on 30&nbsp;October.
+          apart when Egypt changes its clock.
         </p>
       </div>
 
@@ -452,7 +453,7 @@ const WeekTimetable = () => {
           <p className="text-[11px] font-bold tracking-[0.08em] text-muted-foreground">PERIOD</p>
           <div className="flex gap-1 rounded-lg border p-1">
             <button type="button" className={seg(period === "now")} onClick={() => setPeriod("now")}>This week</button>
-            <button type="button" className={seg(period === "after")} onClick={() => setPeriod("after")}>After 30 Oct</button>
+            {CLOCK && <button type="button" className={seg(period === "after")} onClick={() => setPeriod("after")}>{`After ${CLOCK.label}`}</button>}
           </div>
         </div>
         <div className="space-y-1.5">

@@ -20,6 +20,7 @@
  * Everything is read-only. This screen never writes.
  */
 import { useQuery } from "@tanstack/react-query";
+import { needsAttendanceDecision } from "@/lib/attendanceDecision";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllPages } from "@/lib/fetchAllPages";
 
@@ -100,6 +101,39 @@ export interface WeekReview {
   adminActions: AdminAction[];
   warnings: SystemWarning[];
   emails: { template: string; count: number }[];
+}
+
+/**
+ * Group classes waiting for an answer, by the same rule as Notifications. This
+ * screen counted private lessons only and said 1 while Notifications said 4.
+ */
+async function unansweredGroupClasses(today: string): Promise<LessonRow[]> {
+  const { data: open, error } = await supabase
+    .from("pkg_attendance")
+    .select("session_id, user_id, status")
+    .eq("admin_approved", false)
+    .limit(1000);
+  if (error) throw error;
+  const rows = (open ?? []) as Array<{ session_id: string; user_id: string; status: string }>;
+  if (rows.length === 0) return [];
+  const [sessions, members, people] = await Promise.all([
+    supabase.from("pkg_group_sessions").select("id, session_date, group_id").in("id", [...new Set(rows.map(r => r.session_id))]),
+    supabase.from("pkg_group_members").select("user_id, group_id").eq("member_status", "active"),
+    supabase.from("profiles").select("user_id, name").in("user_id", [...new Set(rows.map(r => r.user_id))]),
+  ]);
+  for (const r of [sessions, members, people]) if (r.error) throw r.error;
+  const session = new Map(((sessions.data ?? []) as Array<{ id: string; session_date: string; group_id: string }>).map(s => [s.id, s] as const));
+  const seats = new Set((members.data ?? []).map(m => `${m.user_id}|${m.group_id}`));
+  const names = new Map(((people.data ?? []) as Array<{ user_id: string; name: string | null }>).map(p => [p.user_id, p.name] as const));
+  return rows.flatMap(r => {
+    const s = session.get(r.session_id);
+    if (!s || !seats.has(`${r.user_id}|${s.group_id}`)) return [];
+    if (!needsAttendanceDecision(s.session_date, today, r.status !== "absent")) return [];
+    return [{
+      id: `g-${r.session_id}-${r.user_id}`, student: names.get(r.user_id) ?? "—",
+      session_date: s.session_date, start_time: "", outcome: "scheduled",
+    }];
+  });
 }
 
 /** "2026-09-14" in the viewer's own zone — the boundary "already passed" uses. */
@@ -261,8 +295,8 @@ export function useWeekReview(days: number = WEEK_DAYS) {
       // A lesson the generator put on the calendar, whose day has come and
       // gone with no answer. Until it is answered the bundle's remaining count
       // is too high — which is why this is on the report at all.
-      const lessonsUnanswered = allLessons
-        .filter(l => l.outcome === "scheduled" && l.session_date < today)
+      const lessonsUnanswered = [...allLessons
+        .filter(l => l.outcome === "scheduled" && l.session_date < today), ...await unansweredGroupClasses(today)]
         .sort((a, b) => a.session_date.localeCompare(b.session_date));
 
       // --- who did what in the admin ---------------------------------------

@@ -32,12 +32,16 @@ export interface CountryBreakdown {
   withCountry: number;
 }
 
+/** Cities people typed in the country box. */
+const EGYPT_CITIES = new Set(["cairo", "giza", "alexandria", "ismailia", "suez", "port said", "mansoura", "tanta", "zagazig", "assiut", "luxor", "aswan"]);
+
 /** "  egypt " and "Egypt" are one country; placeholders are no country. */
 export function normaliseCountry(raw: string | null | undefined): string {
   const t = (raw ?? "").trim();
   if (!t) return NO_COUNTRY;
   const lower = t.toLowerCase();
   if (lower === "unknown" || lower === "other" || lower === "n/a") return NO_COUNTRY;
+  if (EGYPT_CITIES.has(lower)) return "Egypt";
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
