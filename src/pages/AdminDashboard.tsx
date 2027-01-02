@@ -1,4 +1,5 @@
-import { adminDir } from "@/lib/adminArabic";
+
+import { adminDir, adminLang } from "@/lib/adminArabic";
 import { Component, ReactNode, lazy, Suspense, useEffect, useState, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import "@/i18n/config";
@@ -1427,7 +1428,7 @@ const AdminDashboard = () => {
             </div>
 
             {TAB_HINTS[adminTab] && (
-              <p dir="rtl" lang="ar" className="mt-3 px-1 text-sm text-muted-foreground">{TAB_HINTS[adminTab]}</p>
+              <p dir={adminDir()} lang={adminLang()} className="mt-3 px-1 text-sm text-muted-foreground">{TAB_HINTS[adminTab]}</p>
             )}
 
             {/* STUDENTS TAB */}

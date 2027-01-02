@@ -129,11 +129,11 @@ const PlatformLanguages = () => {
           })}
         </ul>
 
-        {/* 18 Nov 2026 (Re): the language-journey line (canon languageJourney),
-            moved under the choice so it introduces the numbers. */}
+        {/* 2 Jan 2027: the "Korea first. Then the world." line was here and again
+            in the story card (WhyLearnKorean). It now appears once, there. */}
         <p className="mt-14 text-center font-display text-xl font-extrabold text-charcoal md:text-2xl">
           <span className="bg-klovers-yellow px-2 box-decoration-clone">
-            {tr("Korea first. Then the world.", "كوريا أولًا. ثم العالم.", "Korea dulu. Lalu dunia.")}
+            {tr("Klovers in numbers", "كلوفرز بالأرقام", "Klovers dalam angka")}
           </span>
         </p>
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/10 lg:grid-cols-4">

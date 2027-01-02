@@ -12,6 +12,7 @@
  * and is not edited from here. Same shape as /admin/today, which was added
  * the same way and for the same reason.
  */
+import { adminDir, adminLang } from "@/lib/adminArabic";
 import AdminShell from "@/components/admin/AdminShell";
 import WeekTimetable from "@/components/admin/trial/WeekTimetable";
 
@@ -19,7 +20,7 @@ const AdminWeek = () => (
   <AdminShell activeId="week">
     <div id="main-content">
       <div className="mx-auto w-full max-w-6xl px-5 py-8">
-        <p dir="rtl" lang="ar" className="mb-4 text-sm text-muted-foreground">
+        <p dir={adminDir()} lang={adminLang()} className="mb-4 text-sm text-muted-foreground">
           جدول التدريس للأسبوع: راجعيه قبل ما تنقلي حصة أو تضيفي تجربة أو تبعتي دعوة.
         </p>
         <WeekTimetable />

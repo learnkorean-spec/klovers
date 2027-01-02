@@ -55,8 +55,12 @@ const HomeExitNudge = () => {
       }
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (e.clientY < 60) trigger();
+    // 2 Jan 2027: the pointer has to LEAVE the page through the top (towards
+    // the tabs or the address bar). "Above 60px" was the site's own menu, so the
+    // card came up whenever someone reached for a link: 40 sessions saw it in
+    // 28 days and nobody pressed it.
+    const handleMouseOut = (e: MouseEvent) => {
+      if (!e.relatedTarget && e.clientY <= 0) trigger();
     };
 
     let scrolledUp = 0;
@@ -67,19 +71,20 @@ const HomeExitNudge = () => {
       if (y < lastY) scrolledUp += lastY - y;
       else scrolledUp = 0;
       lastY = y;
-      if (scrolledUp > 250) trigger();
+      // On a phone: a long way back up, not one flick to re-read a line.
+      if (scrolledUp > window.innerHeight * 1.5) trigger();
     };
 
     // Engagement gate: don't fire on landing — wait until they've spent
     // 8s reading. Filters out instant-bouncers from search-result mistakes.
     let timer: number | null = window.setTimeout(() => {
-      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseout", handleMouseOut);
       window.addEventListener("scroll", handleScroll, { passive: true });
     }, 8000);
 
     return () => {
       if (timer) window.clearTimeout(timer);
-      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseout", handleMouseOut);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);

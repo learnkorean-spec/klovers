@@ -149,7 +149,7 @@ const MeetTeacher = () => {
                   <div className="w-12 h-12 rounded-xl bg-ivory flex items-center justify-center mb-3 border border-klovers-yellow">
                     <KloverIcon name={icon} className="h-10 w-10" />
                   </div>
-                  <span className="text-foreground font-extrabold text-base sm:text-xl leading-none" dir={isAr && valueAr ? "rtl" : "ltr"}>{isAr ? (valueAr ?? toArabicDigits(value)) : isId ? (valueId ?? value) : value}</span>
+                  <span className="text-foreground font-extrabold text-base sm:text-xl leading-tight" dir={isAr && valueAr ? "rtl" : "ltr"}>{isAr ? (valueAr ?? toArabicDigits(value)) : isId ? (valueId ?? value) : value}</span>
                   <span className="text-muted-foreground text-xs md:text-sm mt-1 leading-snug">{isAr ? ar : isId ? id : de(en)}</span>
                 </div>
               ))}

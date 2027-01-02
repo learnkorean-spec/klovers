@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { adminDir, adminLang } from "@/lib/adminArabic";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllPages } from "@/lib/fetchAllPages";
 import {
@@ -46,7 +47,7 @@ export async function loadBoard(): Promise<BoardRow[]> {
     ),
     fetchAllPages((from, to) => supabase.from("pkg_groups").select("id, name").order("id").range(from, to)),
     fetchAllPages((from, to) =>
-      supabase.from("teacher_students").select("id, full_name, user_id, subject").eq("status", "active").order("id").range(from, to),
+      supabase.from("teacher_students").select("id, full_name, user_id, subject, status").order("id").range(from, to),
     ),
     fetchAllPages((from, to) =>
       supabase.from("student_bundles").select("id, student_id, label, paid_on, note").eq("status", "active").order("id").range(from, to),
@@ -63,7 +64,7 @@ export async function loadBoard(): Promise<BoardRow[]> {
   if (failed) throw new Error(`Could not read ${failed[0]}`);
 
   const groupName = new Map((grp.data ?? []).map((g) => [g.id as string, g.name as string]));
-  const students = new Map((stu.data ?? []).map((s) => [s.id as string, s]));
+  const students = new Map((stu.data ?? []).filter((s) => s.status === "active").map((s) => [s.id as string, s]));
   const bundleMeta = new Map((bun.data ?? []).map((b) => [b.id as string, b]));
 
   const profileNames: Record<string, string> = {};
@@ -100,6 +101,7 @@ export async function loadBoard(): Promise<BoardRow[]> {
     })),
     profileNames,
     bundles,
+    privateUserIds: (stu.data ?? []).map((s) => s.user_id as string | null).filter((u): u is string => !!u),
   });
 }
 
@@ -158,7 +160,7 @@ function MarkPaidDialog({ row, onClose }: { row: BoardRow | null; onClose: () =>
 
   return (
     <Dialog open={!!row} onOpenChange={(o) => { if (!o && !busy) close(); }}>
-      <DialogContent dir="rtl" lang="ar" className="max-w-sm">
+      <DialogContent dir={adminDir()} lang={adminLang()} className="max-w-sm">
         <DialogHeader>
           <DialogTitle>تسجيل دفع {row?.name}</DialogTitle>
           <DialogDescription>
@@ -199,10 +201,10 @@ export default function PaymentsBoard() {
     staleTime: 30_000,
   });
 
-  if (isLoading) return <p dir="rtl" lang="ar" role="status" className="p-4 text-sm text-muted-foreground">جاري التحميل…</p>;
+  if (isLoading) return <p dir={adminDir()} lang={adminLang()} role="status" className="p-4 text-sm text-muted-foreground">جاري التحميل…</p>;
   if (error || !data) {
     return (
-      <div dir="rtl" lang="ar" role="alert" className="space-y-2 p-4 text-sm">
+      <div dir={adminDir()} lang={adminLang()} role="alert" className="space-y-2 p-4 text-sm">
         <p className="text-red-600">تعذر تحميل البيانات، فمش هنعرض أرقام ناقصة.</p>
         <Button size="sm" variant="outline" onClick={() => refetch()}>حاول تاني</Button>
       </div>
@@ -210,17 +212,17 @@ export default function PaymentsBoard() {
   }
 
   if (data.length === 0) {
-    return <p dir="rtl" lang="ar" role="status" className="p-8 text-center text-sm text-muted-foreground">مفيش طلاب نشطين دلوقتي.</p>;
+    return <p dir={adminDir()} lang={adminLang()} role="status" className="p-8 text-center text-sm text-muted-foreground">مفيش طلاب نشطين دلوقتي.</p>;
   }
 
   const t = boardTiles(data);
   const max = Math.max(1, ...data.map((r) => r.total));
   const updated = dataUpdatedAt
-    ? new Date(dataUpdatedAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+    ? new Date(dataUpdatedAt).toLocaleTimeString(adminLang() === "ar" ? "ar-EG" : "en-GB", { hour: "2-digit", minute: "2-digit" })
     : "";
 
   return (
-    <div dir="rtl" lang="ar" className="space-y-4 pb-24">
+    <div dir={adminDir()} lang={adminLang()} className="space-y-4 pb-24">
       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>{updated && `آخر تحديث ${updated}`}</span>
         <Button size="sm" variant="outline" disabled={isFetching} onClick={() => refetch()}>

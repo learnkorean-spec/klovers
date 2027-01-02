@@ -6,7 +6,7 @@ import SubjectField from "@/components/teach/SubjectField";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import rehamPhoto from "@/assets/reham-welcome.jpg";
 import { deT } from "@/i18n/deRuntime";
-import { TEACHING_YEARS_COUNT } from "@/lib/trustFigures";
+import { TEACHING_YEARS_COUNT, toArabicDigits } from "@/lib/trustFigures";
 import { logEngagementEvent } from "@/lib/leadTracking";
 import { COURSE_LANGUAGES } from "@/lib/courses";
 import { languageLabel, useTr } from "@/components/teach/teachCopy";
@@ -94,7 +94,7 @@ const JoinOurTeam = () => {
               <figcaption className="p-4 text-sm leading-relaxed text-foreground md:p-5 md:text-base">
                 <strong className="font-bold">{tr("Meet Reham first.", "البداية مع ريهام.", "Kenalan dulu dengan Reham.")}</strong>{" "}
                 {language === "ar"
-                  ? `تدرّس الكورية منذ ${years} عامًا، وترافق كل معلم جديد في الاستعداد.`
+                  ? `تدرّس الكورية منذ ${toArabicDigits(years)} عامًا، وترافق كل معلم جديد في الاستعداد.`
                   : language === "id"
                     ? `Ia mengajar bahasa Korea selama ${years} tahun dan mendampingi persiapan setiap pengajar baru.`
                     : deT`She has taught Korean for ${years} years and gets every new teacher ready.`}

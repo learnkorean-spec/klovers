@@ -9,7 +9,10 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, useSortable, arrayMove } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useMyStudents, useBundleBalances, useReorderStudents } from "@/hooks/admin/useMyStudents";
+import {
+  useAllBundles, useMyStudents, useBundleBalances, useBundleSessionSummaries, useReorderStudents,
+} from "@/hooks/admin/useMyStudents";
+import { privatePaidBalance, type PaidBalance } from "@/lib/paidBalance";
 import PrivateStudentPause from "@/components/admin/PrivateStudentPause";
 import {
   formatMoney,
@@ -142,6 +145,8 @@ interface Props {
 type Row = {
   student: MyStudentWithClasses;
   balance: BundleBalance | undefined;
+  /** The same account My students shows: paid, taken, paid classes left. */
+  money: PaidBalance | null;
 };
 
 /** The account a private student is linked to, or null when there is none. */
@@ -236,10 +241,11 @@ function attentionReason(row: Row): string | null {
  * list render because `useSortable` is a hook: it cannot be called from
  * inside a `.map()` callback in the parent, only from its own component. */
 function SortablePrivateRow({
-  student, balance, reason, account, accountsLoaded, paused, classmate, onChanged,
+  student, balance, money, reason, account, accountsLoaded, paused, classmate, onChanged,
 }: {
   student: MyStudentWithClasses;
   balance: BundleBalance | undefined;
+  money: PaidBalance | null;
   reason: string | null;
   account: Account | undefined;
   accountsLoaded: boolean;
@@ -300,11 +306,15 @@ function SortablePrivateRow({
         )}
         {balance && (
           <span className="text-xs text-muted-foreground">
-            {balance.label} · {balance.used_classes} of {balance.total_classes} used ·{" "}
-            <span className="text-foreground">
-              {balance.remaining_classes} left
-            </span>{" "}
-            · {formatMoney(balance.total_price, balance.currency)}
+            {balance.label}
+          </span>
+        )}
+        {money && (
+          <span className="text-xs text-muted-foreground">
+            {`Paid ${formatMoney(money.paid, money.currency)} = ${money.covered} classes · took ${money.taken} · `}
+            <span className={money.left < 0 ? "font-medium text-destructive" : "text-foreground"}>
+              {money.left < 0 ? `${-money.left} classes taken and not paid` : `${money.left} paid classes left`}
+            </span>
           </span>
         )}
         <PrivateStudentPause
@@ -353,6 +363,8 @@ function SortablePrivateRow({
 export default function OngoingStudentsStrip({ setAdminTab }: Props) {
   const studentsQ = useMyStudents();
   const balancesQ = useBundleBalances();
+  const { data: allBundles } = useAllBundles();
+  const { data: sessionSummaries } = useBundleSessionSummaries();
   const [accounts, setAccounts] = useState<Map<string, Account> | null>(null);
   const [groupStudents, setGroupStudents] = useState<GroupStudent[] | null>(null);
 
@@ -465,8 +477,16 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
     const balances = balancesQ.data;
     return students
       .filter((s) => s.status === "active" || s.status === "paused")
-      .map((student) => ({ student, balance: balances?.get(student.id) }));
-  }, [studentsQ.data, balancesQ.data]);
+      .map((student) => ({
+        student,
+        balance: balances?.get(student.id),
+        money: allBundles && sessionSummaries
+          ? privatePaidBalance(
+              allBundles.get(student.id) ?? [], (id) => sessionSummaries.get(id)?.used ?? 0, [], Number(student.credit_balance ?? 0),
+            )
+          : null,
+      }));
+  }, [studentsQ.data, balancesQ.data, allBundles, sessionSummaries]);
 
   function reload() {
     void studentsQ.refetch();
@@ -653,12 +673,13 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
                 >
                   <SortableContext items={soloRows.map((r) => r.student.id)} strategy={verticalListSortingStrategy}>
                     <ul className="space-y-2">
-                      {soloRows.map(({ student, balance }) => (
+                      {soloRows.map(({ student, balance, money }) => (
                         <SortablePrivateRow
                           key={student.id}
                           student={student}
                           balance={balance}
-                          reason={attentionReason({ student, balance })}
+                          money={money}
+                          reason={attentionReason({ student, balance, money })}
                           account={accounts?.get(student.id)}
                           accountsLoaded={!!accounts}
                           paused={student.status === "paused"}
@@ -685,12 +706,13 @@ export default function OngoingStudentsStrip({ setAdminTab }: Props) {
                 >
                   <SortableContext items={pairedRows.map((r) => r.student.id)} strategy={verticalListSortingStrategy}>
                     <ul className="space-y-2">
-                      {pairedRows.map(({ student, balance }) => (
+                      {pairedRows.map(({ student, balance, money }) => (
                         <SortablePrivateRow
                           key={student.id}
                           student={student}
                           balance={balance}
-                          reason={attentionReason({ student, balance })}
+                          money={money}
+                          reason={attentionReason({ student, balance, money })}
                           account={accounts?.get(student.id)}
                           accountsLoaded={!!accounts}
                           paused={student.status === "paused"}
