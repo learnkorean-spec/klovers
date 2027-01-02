@@ -1,3 +1,4 @@
+import { photoTexture } from "../systems/photoTexture";
 import { useEffect, useMemo, useState } from "react";
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader, type Texture } from "three";
 import { NATURAL } from "../config/materials";
@@ -95,14 +96,13 @@ export const paintMadang: Paint = (ctx, size) => slabs(ctx, size, NATURAL.madang
 type PhotoKind = "paving" | "planks";
 type PhotoSet = { map: Texture; normal: Texture; rough: Texture };
 const photoCache = new Map<PhotoKind, Promise<PhotoSet>>();
-const TEX = "/assets/world/tex/";
 
 function loadPhoto(kind: PhotoKind): Promise<PhotoSet> {
   let p = photoCache.get(kind);
   if (!p) {
     const loader = new TextureLoader();
     const one = (name: string, srgb: boolean) =>
-      loader.loadAsync(`${TEX}${kind}_${name}.webp`).then((t) => {
+      loader.loadAsync(photoTexture(`${kind}_${name}`)).then((t) => {
         t.wrapS = RepeatWrapping;
         t.wrapT = RepeatWrapping;
         t.anisotropy = 16;
