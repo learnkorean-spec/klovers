@@ -51,6 +51,17 @@ export default function ConversationAudio() {
     }
   };
 
+  const [bulk, setBulk] = useState("");
+  /** Every Book 1 preview, one conversation after another (about 2,300 characters in all). */
+  const previewBook1 = async () => {
+    const codes = CONVERSATIONS.filter((c) => c.code.startsWith("b1-")).map((c) => c.code);
+    for (let i = 0; i < codes.length; i++) {
+      setBulk(`${i + 1} / ${codes.length}`);
+      await generate(codes[i], "polly");
+    }
+    setBulk("");
+  };
+
   /** Copies the previewed Amazon lines over the live audio the QR plays. */
   const publish = async (code: string) => {
     const preview = state[`${code}:polly`];
@@ -80,6 +91,10 @@ export default function ConversationAudio() {
           character. Generate lesson 1 and listen before running the rest — the
           learner copies whatever they hear.
         </p>
+        <Button size="sm" variant="outline" className="mt-3" onClick={previewBook1} disabled={bulk !== ""}>
+          {bulk && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+          {bulk ? `Book 1 previews: ${bulk}` : "Make all Book 1 previews (Amazon voices)"}
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

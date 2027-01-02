@@ -1123,4 +1123,7 @@ export const POLLY_VOICE_BY_SPEAKER: Record<string, string> = {
   "리나": "Seoyeon:generative", // Lina — Polly's most natural Korean voice
   "아담": "Hyunduk:generative", // Adam — Polly's only male Korean voice
   "민수": "Hyunduk:generative", // Minsu
+  "선생님": "Seoyeon:generative", // the teacher (Book 1)
+  "상인": "Jihye:neural", // the market vendor (Book 1)
+  "직원": "Jihye:neural", // the shop clerk (Book 1)
 };

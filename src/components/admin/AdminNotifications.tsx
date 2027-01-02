@@ -1,3 +1,4 @@
+import { needsAttendanceDecision } from "@/lib/attendanceDecision";
 import { runPrivateConfirmed } from "@/lib/privateConfirmed";
 import { useState, useEffect, useCallback, useRef, memo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -404,6 +405,15 @@ interface PendingGroupAttendance {
   group_name: string;
 }
 
+/** "Aya · 01 Jan · Hangul Friday": each part keeps its own direction, so the date is not split in Arabic. */
+const ClaimLabel = ({ name, date, group }: { name: string; date: string; group?: string }) => (
+  <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+    <bdi className="text-sm font-semibold text-foreground">{name}</bdi>
+    {date && <bdi className="font-medium text-foreground">{date}</bdi>}
+    {group && <bdi className="text-muted-foreground">{group}</bdi>}
+  </span>
+);
+
 const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: AttendanceClaimPanelProps) => {
   const uid = notification.related_user_id;
   const [mode, setMode] = useState<"loading" | "private" | "group" | "none">("loading");
@@ -472,7 +482,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
       // other "has this class happened yet" check in this app.
       const { data: pending, error: pendingError } = await supabase
         .from("pkg_attendance")
-        .select("session_id")
+        .select("session_id, status")
         .eq("user_id", uid)
         .eq("admin_approved", false)
         .order("created_at", { ascending: false })
@@ -501,8 +511,13 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
       }
 
       const todayCairo = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date()); // YYYY-MM-DD
+      // Re, 2 Jan 2027 ("why aya all those lines?"): October's rows were the
+      // same placeholders, from before the bot asked anyone. Nobody claimed
+      // them, and settling one would take a class off the balance. An old row
+      // belongs here only if the student answered it.
+      const answered = new Set((pending || []).filter((p) => p.status !== "absent").map((p) => p.session_id));
       const pastOrTodaySessions = (sessions || [])
-        .filter((s) => (s.session_date ?? "") <= todayCairo)
+        .filter((s) => needsAttendanceDecision(s.session_date, todayCairo, answered.has(s.id)))
         .sort((a, b) => (b.session_date ?? "").localeCompare(a.session_date ?? ""))
         .slice(0, 5);
       const sessionIds = pastOrTodaySessions.map((s) => s.id);
@@ -614,7 +629,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
     <div className={standalone ? "space-y-2" : "mt-3 border-t border-border pt-3 space-y-2"}>
       {mode === "private" && privateRows.map((r) => (
         <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 text-xs bg-muted/40 rounded px-3 py-2">
-          <span className="font-medium text-foreground">{studentName} — {dateLabel(r.session_date)}</span>
+          <ClaimLabel name={studentName} date={dateLabel(r.session_date)} />
           <div className="flex gap-1 flex-wrap">
             <Button size="sm" className="h-7 text-xs" disabled={busyId === r.id} onClick={() => resolvePrivate(r.id, "attended")}>
               Attended
@@ -630,9 +645,7 @@ const AttendanceClaimPanel = ({ notification, onAllResolved, standalone }: Atten
       ))}
       {mode === "group" && groupRows.map((r) => (
         <div key={r.session_id} className="flex flex-wrap items-center justify-between gap-2 text-xs bg-muted/40 rounded px-3 py-2">
-          <span className="font-medium text-foreground">
-            {studentName}{r.group_name && ` — ${r.group_name}`}{r.session_date && ` · ${dateLabel(r.session_date)}`}
-          </span>
+          <ClaimLabel name={studentName} date={dateLabel(r.session_date)} group={r.group_name} />
           <div className="flex gap-1 flex-wrap">
             <Button size="sm" className="h-7 text-xs" disabled={busyId === r.session_id} onClick={() => resolveGroup(r.session_id, "present")}>
               Attended
