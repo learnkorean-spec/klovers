@@ -73,5 +73,39 @@ export const DE_LIBRARY = {
   },
 };
 
-/** Libraries by the language of the URL (/zh/..., /de/...). */
-export const LOCAL_LIBRARIES = { zh: ZH_LIBRARY, de: DE_LIBRARY };
+/** Indonesian libraries (2 Jan 2027), under /id/<site>/articles. */
+export const ID_LIBRARY = {
+  voca: {
+    file: "vocaArticlesId.json",
+    path: "/learn-english",
+    crumb: "Artikel Voca",
+    title: "Belajar Bahasa Inggris: Artikel Bahasa Indonesia | Klovers",
+    h1: "Belajar bahasa Inggris: artikel dalam bahasa Indonesia",
+    description: (n) => `${n} artikel belajar bahasa Inggris untuk orang Indonesia: mulai dari nol, tenses, kosakata, percakapan, IELTS, dan bahasa Inggris untuk kerja.`,
+    intro: (n) => `${n} artikel praktis untuk penutur bahasa Indonesia: mulai dari mana, apa yang benar-benar sulit, dan cara maju selangkah demi selangkah.`,
+    batches: [{ from: 0, date: "2027-01-02" }],
+  },
+  maktub: {
+    file: "maktubArticlesId.json",
+    path: "/learn-arabic",
+    crumb: "Artikel maktub",
+    title: "Belajar Bahasa Arab: Artikel Bahasa Indonesia | Klovers",
+    h1: "Belajar bahasa Arab: artikel dalam bahasa Indonesia",
+    description: (n) => `${n} artikel belajar bahasa Arab untuk orang Indonesia: huruf dan pelafalan, tata bahasa, percakapan, bahasa Arab umrah, dan dialek Mesir.`,
+    intro: (n) => `${n} artikel praktis untuk penutur bahasa Indonesia: dari bisa membaca huruf Arab sampai benar-benar paham dan berani bicara.`,
+    batches: [{ from: 0, date: "2027-01-02" }],
+  },
+  buda: {
+    file: "budaArticlesId.json",
+    path: "/learn-hungarian",
+    crumb: "Artikel Buda",
+    title: "Belajar Bahasa Hungaria: Artikel Bahasa Indonesia | Klovers",
+    h1: "Belajar bahasa Hungaria: artikel dalam bahasa Indonesia",
+    description: (n) => `${n} artikel belajar bahasa Hungaria untuk orang Indonesia: pelafalan, kalimat sehari-hari, tata bahasa, kuliah dan kerja di Hungaria.`,
+    intro: (n) => `${n} artikel praktis untuk penutur bahasa Indonesia: kalimat pertama, tata bahasa yang masuk akal, dan bahasa untuk kuliah serta hidup di Hungaria.`,
+    batches: [{ from: 0, date: "2027-01-02" }],
+  },
+};
+
+/** Libraries by the language of the URL (/zh/..., /de/..., /id/...). */
+export const LOCAL_LIBRARIES = { zh: ZH_LIBRARY, de: DE_LIBRARY, id: ID_LIBRARY };

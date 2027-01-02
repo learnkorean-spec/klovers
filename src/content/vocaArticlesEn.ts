@@ -4596,5 +4596,71 @@ export const VOCA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "learn-english-with-ai": {
+  "title": "How to learn English with AI: 7 exercises that really work",
+  "description": "Use a free AI chatbot as a speaking partner, a writing corrector and a quiz maker, with prompts to copy and the mistakes to avoid.",
+  "sections": [
+      {
+        "heading": "What AI is good at, and what it isn't",
+        "paragraphs": [
+          "A chatbot never gets tired, never laughs at you and is awake at midnight. That makes it perfect for the step many learners skip: producing a lot of simple English without fear. It can explain the same rule five times in five ways, and change the level when you ask.",
+          "It is weaker at other things. It can sound certain and still be wrong, especially about exceptions and rare words. Most written tools don't hear your pronunciation. And it is so polite that it may accept an unnatural sentence. Treat it like a friendly classmate, not a judge."
+        ]
+      },
+      {
+        "heading": "Exercise 1: a role play with a goal",
+        "paragraphs": [
+          "Copy this prompt: You are a receptionist at a hotel in London. I am a guest and my room is noisy. Speak simple English, level A2. Ask one question at a time and wait for my answer. After ten messages, list my three most important mistakes.",
+          "The goal matters. A noisy room, a late parcel or a doctor's appointment forces you to explain, ask and react. A general chat about hobbies lets you repeat what you already know."
+        ]
+      },
+      {
+        "heading": "Exercise 2: correct me, but not everything",
+        "paragraphs": [
+          "If every word comes back in red, you learn nothing. Write five sentences about your day, then ask: Correct only the three mistakes that matter most, explain each in one line, and show me the sentence again with a gap for me to fill.",
+          "Now write the same text again from memory. That second version is where the learning happens, and most people skip it."
+        ]
+      },
+      {
+        "heading": "Exercise 3: the same text at three levels",
+        "paragraphs": [
+          "Paste a short news article and ask for versions at A2, B1 and B2. Read the easy one first, then the next. By the time you reach the hardest text you already know the story, so you can look at the language.",
+          "Underline five words in the B2 version that replaced easier ones. Those are your words for the week."
+        ]
+      },
+      {
+        "heading": "Exercise 4: a quiz made from your own mistakes",
+        "paragraphs": [
+          "Keep a note with your corrected sentences. Once a week, paste it and ask: Make a ten-question quiz from these mistakes. Don't show the answers until I finish. This is better than any ready-made test, because every question is about you."
+        ]
+      },
+      {
+        "heading": "Exercise 5: speaking aloud",
+        "paragraphs": [
+          "If your app has a voice mode, set a timer for five minutes and describe your plans for tomorrow. Ask it to interrupt you with questions. If there is no voice mode, record yourself on your phone, turn the recording into text, and paste that in for correction. You will see every sentence you started and never finished."
+        ]
+      },
+      {
+        "heading": "Exercises 6 and 7: explain it back, and shadowing",
+        "paragraphs": [
+          "Explain a grammar point in your own words, for example the difference between I've been and I went, and ask whether your explanation is correct. If you can teach it, you know it.",
+          "Then ask for a short dialogue on a topic you need, play it with a text-to-speech voice, and repeat each line right after the voice. Copy the rhythm, not only the words."
+        ]
+      },
+      {
+        "heading": "Mistakes that waste your time",
+        "paragraphs": [
+          "Don't ask AI to write your homework or your emails and then only read them. Don't translate every sentence into your language. Don't change apps every week. And don't paste private information, such as passport numbers or company documents, into a chatbot.",
+          "Check anything important in a dictionary or a grammar book, above all when the answer surprises you."
+        ]
+      },
+      {
+        "heading": "A plan for one week",
+        "paragraphs": [
+          "Monday and Thursday: role play. Tuesday: five corrected sentences. Wednesday: one text at two levels. Friday: speak for five minutes. Saturday: the quiz. Sunday: nothing, or a film. Fifteen minutes a day is enough, and a weekly lesson with a teacher shows you what the chatbot is too polite to say."
+        ]
+      }
+    ]
  }
 };

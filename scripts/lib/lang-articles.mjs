@@ -125,6 +125,7 @@ export const ENGLISH_ARTICLE_SLUGS = [
   "stay-motivated-learning-english",
   "teenagers-learning-english-tips",
   "spaced-repetition-english-vocabulary-review",
+  "learn-english-with-ai",
 ];
 
 export const HUNGARIAN_ARTICLE_SLUGS = [
@@ -241,6 +242,7 @@ export const HUNGARIAN_ARTICLE_SLUGS = [
   "hungarian-market-bakery-butcher-greengrocer-words",
   "hungarian-thermal-baths-spa-pool-words",
   "hungarian-library-campus-student-services-words",
+  "stipendium-hungaricum-2027-2028-how-to-apply",
 ];
 
 /** maktub (Arabic), moved in from mkatub.kloversegy.com on 10 Dec 2026. */
@@ -358,6 +360,7 @@ export const ARABIC_ARTICLE_SLUGS = [
   "arabic-for-ngo-and-humanitarian-work",
   "arabic-business-meetings-and-emails",
   "building-a-weekly-arabic-study-routine",
+  "arabic-for-umrah-and-hajj",
 ];
 
 /**
@@ -808,6 +811,26 @@ export const BUDA_DE_SLUGS = [
   "budapest-transport-shopping-words",
   "hungarian-postpositions",
 ];
+/** Indonesian editions (2 Jan 2027). */
+export const VOCA_ID_SLUGS = [
+  "english-from-zero-first-month",
+  "english-tenses-map",
+  "prepositions-in-on-at",
+  "learn-english-with-ai",
+];
+export const MAKTUB_ID_SLUGS = [
+  "starting-arabic-from-zero",
+  "from-reciting-the-quran-to-understanding-arabic",
+  "arabic-for-umrah-and-hajj",
+  "arabic-question-words",
+];
+export const BUDA_ID_SLUGS = [
+  "stipendium-hungaricum-2027-2028-how-to-apply",
+  "first-phrases-greetings-te-on",
+  "why-hungarian-is-called-hard",
+  "hungarian-for-work-in-hungary",
+];
+
 const localPaths = (lang, site, slugs) => (slugs.length ? [`/${lang}/${site}/articles`, ...slugs.map((s) => `/${lang}/${site}/articles/${s}`)] : []);
 export const ZH_ARTICLE_PATHS = [
   ...localPaths("zh", "learn-english", VOCA_ZH_SLUGS),
@@ -815,6 +838,7 @@ export const ZH_ARTICLE_PATHS = [
   ...localPaths("zh", "learn-hungarian", BUDA_ZH_SLUGS),
 ];
 export const DE_ARTICLE_PATHS = [...localPaths("de", "learn-english", VOCA_DE_SLUGS), ...localPaths("de", "learn-hungarian", BUDA_DE_SLUGS), ...localPaths("de", "learn-arabic", MAKTUB_DE_SLUGS)];
+export const ID_ARTICLE_PATHS = [...localPaths("id", "learn-english", VOCA_ID_SLUGS), ...localPaths("id", "learn-hungarian", BUDA_ID_SLUGS), ...localPaths("id", "learn-arabic", MAKTUB_ID_SLUGS)];
 
 /** Index page first, then one path per article, for each door. */
 export const LANG_ARTICLE_PATHS = [
@@ -827,20 +851,20 @@ export const LANG_ARTICLE_PATHS = [
 ];
 
 /**
- * The Chinese and German editions of an English article, as [hreflang, path]
+ * The Chinese, German and Indonesian editions of an English article, as [hreflang, path]
  * (2 Jan 2027). Same slug means same topic for the same reader need, so the
  * pages form one hreflang cluster; an article written only for Chinese or
  * German speakers has no English twin and stays on its own.
  */
 const EN_PATHS = new Set(LANG_ARTICLE_PATHS);
-const LOCAL_PATHS = new Set([...ZH_ARTICLE_PATHS, ...DE_ARTICLE_PATHS]);
+const LOCAL_PATHS = new Set([...ZH_ARTICLE_PATHS, ...DE_ARTICLE_PATHS, ...ID_ARTICLE_PATHS]);
 export const articleLocalAlternatesOf = (enPath) =>
   EN_PATHS.has(enPath)
-    ? [["zh-CN", `/zh${enPath}`], ["de", `/de${enPath}`]].filter(([, path]) => LOCAL_PATHS.has(path))
+    ? [["zh-CN", `/zh${enPath}`], ["de", `/de${enPath}`], ["id", `/id${enPath}`]].filter(([, path]) => LOCAL_PATHS.has(path))
     : [];
 
-/** The en/ar pair a /zh or /de article belongs to, or null when it has no twin. */
+/** The en/ar pair a /zh, /de or /id article belongs to, or null when it has no twin. */
 export const articlePairOfLocal = (path) => {
-  const en = path.replace(/^\/(?:zh|de)(?=\/)/, "");
+  const en = path.replace(/^\/(?:zh|de|id)(?=\/)/, "");
   return en !== path && LOCAL_PATHS.has(path) && EN_PATHS.has(en) ? { en, ar: `/ar${en}` } : null;
 };

@@ -121,12 +121,18 @@ const VocaArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/VocaArt
 const VocaArticlePageZh = lazy(() => import("./pages/lang-articles/VocaArticlesZh").then(m => ({ default: m.VocaArticlePageZh })));
 const VocaArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/VocaArticlesDe").then(m => ({ default: m.VocaArticlesIndexPageDe })));
 const VocaArticlePageDe = lazy(() => import("./pages/lang-articles/VocaArticlesDe").then(m => ({ default: m.VocaArticlePageDe })));
+const VocaArticlesIndexPageId = lazy(() => import("./pages/lang-articles/VocaArticlesId").then(m => ({ default: m.VocaArticlesIndexPageId })));
+const VocaArticlePageId = lazy(() => import("./pages/lang-articles/VocaArticlesId").then(m => ({ default: m.VocaArticlePageId })));
 const MaktubArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/MaktubArticlesDe").then(m => ({ default: m.MaktubArticlesIndexPageDe })));
 const MaktubArticlePageDe = lazy(() => import("./pages/lang-articles/MaktubArticlesDe").then(m => ({ default: m.MaktubArticlePageDe })));
+const MaktubArticlesIndexPageId = lazy(() => import("./pages/lang-articles/MaktubArticlesId").then(m => ({ default: m.MaktubArticlesIndexPageId })));
+const MaktubArticlePageId = lazy(() => import("./pages/lang-articles/MaktubArticlesId").then(m => ({ default: m.MaktubArticlePageId })));
 const MaktubArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/MaktubArticlesZh").then(m => ({ default: m.MaktubArticlesIndexPageZh })));
 const MaktubArticlePageZh = lazy(() => import("./pages/lang-articles/MaktubArticlesZh").then(m => ({ default: m.MaktubArticlePageZh })));
 const BudaArticlesIndexPageDe = lazy(() => import("./pages/lang-articles/BudaArticlesDe").then(m => ({ default: m.BudaArticlesIndexPageDe })));
 const BudaArticlePageDe = lazy(() => import("./pages/lang-articles/BudaArticlesDe").then(m => ({ default: m.BudaArticlePageDe })));
+const BudaArticlesIndexPageId = lazy(() => import("./pages/lang-articles/BudaArticlesId").then(m => ({ default: m.BudaArticlesIndexPageId })));
+const BudaArticlePageId = lazy(() => import("./pages/lang-articles/BudaArticlesId").then(m => ({ default: m.BudaArticlePageId })));
 const BudaArticlesIndexPageZh = lazy(() => import("./pages/lang-articles/BudaArticlesZh").then(m => ({ default: m.BudaArticlesIndexPageZh })));
 const BudaArticlePageZh = lazy(() => import("./pages/lang-articles/BudaArticlesZh").then(m => ({ default: m.BudaArticlePageZh })));
 const VocaArticlePage = lazy(() => import("./pages/lang-articles/VocaArticles").then(m => ({ default: m.VocaArticlePage })));
@@ -435,14 +441,20 @@ const App = () => (
                 <Route path="/learn-english" element={<LearnEnglishPage />} />
                 <Route path="/de/learn-english/articles" element={<VocaArticlesIndexPageDe />} />
                 <Route path="/de/learn-english/articles/:slug" element={<VocaArticlePageDe />} />
+                <Route path="/id/learn-english/articles" element={<VocaArticlesIndexPageId />} />
+                <Route path="/id/learn-english/articles/:slug" element={<VocaArticlePageId />} />
                 <Route path="/zh/learn-english/articles" element={<VocaArticlesIndexPageZh />} />
                 <Route path="/zh/learn-english/articles/:slug" element={<VocaArticlePageZh />} />
                 <Route path="/de/learn-arabic/articles" element={<MaktubArticlesIndexPageDe />} />
                 <Route path="/de/learn-arabic/articles/:slug" element={<MaktubArticlePageDe />} />
+                <Route path="/id/learn-arabic/articles" element={<MaktubArticlesIndexPageId />} />
+                <Route path="/id/learn-arabic/articles/:slug" element={<MaktubArticlePageId />} />
                 <Route path="/zh/learn-arabic/articles" element={<MaktubArticlesIndexPageZh />} />
                 <Route path="/zh/learn-arabic/articles/:slug" element={<MaktubArticlePageZh />} />
                 <Route path="/de/learn-hungarian/articles" element={<BudaArticlesIndexPageDe />} />
                 <Route path="/de/learn-hungarian/articles/:slug" element={<BudaArticlePageDe />} />
+                <Route path="/id/learn-hungarian/articles" element={<BudaArticlesIndexPageId />} />
+                <Route path="/id/learn-hungarian/articles/:slug" element={<BudaArticlePageId />} />
                 <Route path="/zh/learn-hungarian/articles" element={<BudaArticlesIndexPageZh />} />
                 <Route path="/zh/learn-hungarian/articles/:slug" element={<BudaArticlePageZh />} />
                 <Route path="/learn-english/articles" element={<VocaArticlesIndexPage />} />

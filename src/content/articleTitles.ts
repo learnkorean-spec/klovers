@@ -805,6 +805,13 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "شرح المراجعة المتباعدة ببطاقات ودفتر بسيط: متى تراجعون الكلمة، وكيف تكتبونها في جملة، وأخطاء تضيع الوقت.",
    "titleEn": "Spaced repetition: how to fix English in your long term memory",
    "descriptionEn": "Spaced repetition explained with simple cards or a notebook: when to review a word, how to write it in a sentence, and mistakes that waste time."
+  },
+  {
+   "slug": "learn-english-with-ai",
+   "title": "تعلّم الإنجليزية بالذكاء الاصطناعي: 7 تمارين عملية",
+   "description": "كيف يصبح روبوت المحادثة المجاني شريكًا في الكلام ومصححًا للكتابة وصانعًا للاختبارات، مع أوامر جاهزة للنسخ وأخطاء يجب تجنبها.",
+   "titleEn": "How to learn English with AI: 7 exercises that really work",
+   "descriptionEn": "Use a free AI chatbot as a speaking partner, a writing corrector and a quiz maker, with prompts to copy and the mistakes to avoid."
   }
  ],
  "/learn-hungarian": [
@@ -1612,6 +1619,13 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "كلمات وجمل للمكتبة والحرم الجامعي في المجر: الاستعارة والتمديد والقاعات والطوابق والمطعم الجامعي والمشرف والرسالة، مع تمرين على السؤال عن الأماكن.",
    "titleEn": "Library and campus words in Hungarian: borrowing and rooms",
    "descriptionEn": "Words and sentences for the library and campus in Hungary: borrowing, renewing, rooms, floors, canteen, supervisor and thesis, with a practice task."
+  },
+  {
+   "slug": "stipendium-hungaricum-2027-2028-how-to-apply",
+   "title": "المنحة المجرية 2027/2028: آخر موعد وطريقة التقديم",
+   "description": "امتد آخر موعد للمنحة المجرية إلى 1 فبراير 2027. من يحق له التقديم، والطلبان المطلوبان، والأوراق، وكم تحتاج من اللغة المجرية.",
+   "titleEn": "Stipendium Hungaricum 2027/2028: deadline and how to apply",
+   "descriptionEn": "The 2027/2028 deadline moved to 1 February 2027. Who can apply, the two applications you need, the documents, and how much Hungarian it takes."
   }
  ],
  "/learn-arabic": [
@@ -2419,6 +2433,13 @@ export const ARTICLE_TITLES: Record<string, { slug: string; title: string; descr
    "description": "خطة أسبوعية واقعية لتعلم العربية: جلسات قصيرة ومهارات متنوعة وكيف تختار الفصحى أو العامية بحسب هدفك.",
    "titleEn": "Build a weekly Arabic study routine you can actually keep",
    "descriptionEn": "A realistic weekly plan for learning Arabic: short sessions, mixed skills, and how to choose Fusha or dialect for your own goal."
+  },
+  {
+   "slug": "arabic-for-umrah-and-hajj",
+   "title": "عربية العمرة والحج: 40 كلمة وعبارة لغير الناطقين بها",
+   "description": "كلمات اللافتات في مكة والمدينة، وأسئلة مهذبة، وعبارات الفندق والتاكسي والصيدلية، وما يقوله من ضاع عن مجموعته.",
+   "titleEn": "Arabic for Umrah and Hajj: 40 useful words and phrases",
+   "descriptionEn": "Words on the signs in Makkah and Madinah, polite questions, hotel, taxi and pharmacy phrases, and what to say if you lose your group."
   }
  ]
 };

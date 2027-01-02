@@ -7,6 +7,7 @@
 import { deT, de } from "@/i18n/deRuntime";
 import { ZH_TEASER } from "@/content/articleTitlesZh";
 import { DE_TEASER } from "@/content/articleTitlesDe";
+import { ID_TEASER } from "@/content/articleTitlesId";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 import { ARTICLE_TITLES } from "@/content/articleTitles";
@@ -23,7 +24,7 @@ interface Props {
 const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
   const { language } = useLanguage();
   // Chinese and German readers get the site's own articles in their language, or the English ones where there are none yet.
-  const own = language === "zh" ? ZH_TEASER[path] : language === "de" ? DE_TEASER[path] : undefined;
+  const own = language === "zh" ? ZH_TEASER[path] : language === "de" ? DE_TEASER[path] : language === "id" ? ID_TEASER[path] : undefined;
   const all = ARTICLE_TITLES[path] ?? [];
   const list = own ? own.list.map((a) => ({ ...a, titleEn: a.title, descriptionEn: a.description })) : all;
   const count = own ? own.count : all.length;
@@ -40,7 +41,7 @@ const ArticlesTeaser = ({ path, ink, paper, isAr, langAr, langEn }: Props) => {
             {isAr ? `كل المقالات (${count})` : deT`All ${count} articles`}
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : own ? (language === "zh" ? "zh-CN" : "de") : "en"}>
+        <div className="mt-8 grid gap-5 md:grid-cols-3" dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : own ? (language === "zh" ? "zh-CN" : language) : "en"}>
           {list.slice(0, 3).map((a) => (
             <Link
               key={a.slug}

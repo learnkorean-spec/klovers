@@ -54,9 +54,9 @@ export interface Brand {
   qa: ArticleQARows;
   /** Words table rows, scripts/lib/lang-article-words/<key>.mjs. */
   words?: Record<string, [string, string, string][]>;
-  /** Set only on the Chinese and German editions: their pages live under /zh or /de and bring their own texts and pictures. */
+  /** Set only on the Chinese and German editions: their pages live under /zh, /de or /id and bring their own texts and pictures. */
   local?: {
-    lang: "zh" | "de";
+    lang: "zh" | "de" | "id";
     title: string; h1: string; description: string; intro: string;
     pictures: Record<string, { hero?: ArticlePicture; inline?: ArticlePicture; thumb?: string }>;
     answers: Record<string, string>;
@@ -148,7 +148,7 @@ const useArticleLang = (brand: Brand) => {
   const text = (a: LangArticle): LangArticleText => (isAr || brand.local ? a : brand.articlesEn[a.slug] ?? a);
   // Arabic pages live under /ar (10 Dec 2026), so links and canonicals follow the language.
   const p = (path: string) => (isAr ? `/ar${path}` : brand.local && path.includes("/articles") ? `/${brand.local.lang}${path}` : path);
-  return { isAr, tr, text, p, dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : brand.local ? (brand.local.lang === "zh" ? "zh-CN" : "de") : "en" } as const;
+  return { isAr, tr, text, p, dir: isAr ? "rtl" : "ltr", lang: isAr ? "ar" : brand.local ? (brand.local.lang === "zh" ? "zh-CN" : brand.local.lang) : "en" } as const;
 };
 
 const BrandBar = ({ brand }: { brand: Brand }) => {

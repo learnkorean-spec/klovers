@@ -1,0 +1,650 @@
+{
+ "target": 150,
+ "updated": "2027-01-02",
+ "note": "New topics shared by every language. Use the same slug in every course edition, so the pages join one hreflang cluster. demand = what people search, by language, from Google and Baidu suggestions, 2 Jan 2027.",
+ "course": {
+  "voca": [
+   {
+    "slug": "learn-english-with-ai",
+    "topic": "AI chatbots as a practice partner"
+   },
+   {
+    "slug": "daily-english-conversation-two-people",
+    "topic": "ready dialogues between two people",
+    "demand": "ar: محادثة انجليزية بين شخصين; id: percakapan; zh: 日常对话"
+   },
+   {
+    "slug": "english-at-work-conversations",
+    "topic": "small dialogues at work",
+    "demand": "ar: محادثة في العمل; de: Business Englisch Vokabeln"
+   },
+   {
+    "slug": "business-english-vocabulary-100",
+    "topic": "100 business words in groups",
+    "demand": "de: business englisch vokabeln; zh: 商务英语"
+   },
+   {
+    "slug": "business-email-phrases-english",
+    "topic": "openings, requests, apologies, endings"
+   },
+   {
+    "slug": "used-to-be-used-to-get-used-to",
+    "topic": "used to, be used to, get used to",
+    "demand": "de: used to"
+   },
+   {
+    "slug": "irregular-verbs-list-groups",
+    "topic": "irregular verbs by sound group",
+    "demand": "id: V1 V2 V3; de: unregelmäßige Verben"
+   },
+   {
+    "slug": "english-pronouns-explained",
+    "topic": "I, me, my, mine, myself",
+    "demand": "ar: الفرق بين الضمائر"
+   },
+   {
+    "slug": "first-and-second-conditional-practice",
+    "topic": "practice and traps",
+    "demand": "de: conditional 1 und 2"
+   },
+   {
+    "slug": "english-writing-formal-letter",
+    "topic": "formal letter and complaint"
+   },
+   {
+    "slug": "english-words-from-arabic",
+    "topic": "English words of Arabic origin",
+    "demand": "ar: كلمات انجليزية اصلها عربي; id: kata serapan"
+   },
+   {
+    "slug": "beautiful-english-words-meaning",
+    "topic": "beautiful and deep English words",
+    "demand": "ar: كلمات انجليزية جميلة قصيرة"
+   },
+   {
+    "slug": "british-vs-american-words-list",
+    "topic": "word pairs list",
+    "demand": "id: british dan amerika"
+   },
+   {
+    "slug": "say-tell-speak-talk",
+    "topic": "say, tell, speak, talk"
+   },
+   {
+    "slug": "b1-vs-b2-english-difference",
+    "topic": "what changes from B1 to B2",
+    "demand": "de: unterschied b1 und b2"
+   },
+   {
+    "slug": "b2-vs-c1-english-difference",
+    "topic": "what changes from B2 to C1",
+    "demand": "de: b2 und c1"
+   },
+   {
+    "slug": "english-proof-for-visa-and-university",
+    "topic": "which certificate for which purpose",
+    "demand": "check official pages"
+   },
+   {
+    "slug": "step-test-saudi-guide",
+    "topic": "STEP test by Qiyas",
+    "demand": "ar-SA: ستيب; check qiyas.sa; other editions: English tests in Saudi Arabia"
+   },
+   {
+    "slug": "toefl-vs-ielts-indonesia-scholarship",
+    "topic": "test choice for scholarships",
+    "demand": "id: toefl, beasiswa; keep general for others"
+   },
+   {
+    "slug": "pte-vs-ielts-comparison",
+    "topic": "PTE or IELTS",
+    "demand": "zh: pte和雅思的区别"
+   },
+   {
+    "slug": "ielts-listening-tips",
+    "topic": "IELTS listening by section"
+   },
+   {
+    "slug": "ielts-reading-strategies",
+    "topic": "IELTS reading, True False Not Given"
+   },
+   {
+    "slug": "english-for-older-learners",
+    "topic": "starting after 50",
+    "demand": "de: englisch lernen für rentner"
+   },
+   {
+    "slug": "english-for-tourism-workers",
+    "topic": "guides, drivers, shops",
+    "demand": "id: Bali; ar: مرشد سياحي"
+   },
+   {
+    "slug": "english-for-job-abroad-gulf",
+    "topic": "words for hotels, contracts and HR in the Gulf"
+   },
+   {
+    "slug": "english-for-nurses-and-caregivers",
+    "topic": "care work phrases",
+    "demand": "de, id"
+   },
+   {
+    "slug": "english-time-expressions-ago-since-for",
+    "topic": "ago, since, for, during, until"
+   },
+   {
+    "slug": "stative-verbs-english",
+    "topic": "know, like, want without ing"
+   },
+   {
+    "slug": "english-compliments-and-thanks",
+    "topic": "how to praise and thank"
+   },
+   {
+    "slug": "how-to-disagree-politely-english",
+    "topic": "polite disagreement"
+   },
+   {
+    "slug": "english-apologies-and-excuses",
+    "topic": "sorry in every situation"
+   },
+   {
+    "slug": "telling-a-story-in-english",
+    "topic": "past tenses in a story"
+   },
+   {
+    "slug": "english-exclamations-and-fillers",
+    "topic": "well, actually, you know"
+   },
+   {
+    "slug": "numbers-and-graphs-in-english",
+    "topic": "describing figures at work"
+   },
+   {
+    "slug": "english-abbreviations-in-messages",
+    "topic": "asap, btw, fyi, tbh"
+   }
+  ],
+  "maktub": [
+   {
+    "slug": "arabic-for-umrah-and-hajj",
+    "topic": "language for the journey, not rulings"
+   },
+   {
+    "slug": "arabic-words-of-love",
+    "topic": "love words by relationship and how strong they sound",
+    "demand": "en: arabic words for love, husband, wife; de: auf arabisch ich liebe dich"
+   },
+   {
+    "slug": "arabic-phrases-with-deep-meaning",
+    "topic": "phrases and what they really say",
+    "demand": "en: deep meaning"
+   },
+   {
+    "slug": "good-morning-good-night-arabic",
+    "topic": "greetings by time of day",
+    "demand": "de: guten morgen; id: selamat pagi"
+   },
+   {
+    "slug": "how-to-say-thank-you-in-arabic",
+    "topic": "shukran and ten other ways",
+    "demand": "all"
+   },
+   {
+    "slug": "condolences-and-get-well-in-arabic",
+    "topic": "what to say when someone dies or is ill",
+    "demand": "en: when someone dies"
+   },
+   {
+    "slug": "happy-birthday-and-congratulations-arabic",
+    "topic": "mabruk, kull sana",
+    "demand": "de: alles gute zum geburtstag"
+   },
+   {
+    "slug": "god-bless-you-and-blessings-arabic",
+    "topic": "blessings in daily speech",
+    "demand": "en: god bless you"
+   },
+   {
+    "slug": "arabic-words-in-german-and-english",
+    "topic": "Zucker, Kaffee, Alkohol, Ziffer",
+    "demand": "de: arabische wörter im deutschen"
+   },
+   {
+    "slug": "arabic-words-in-indonesian-and-spanish",
+    "topic": "loan words and changed meanings",
+    "demand": "id; en"
+   },
+   {
+    "slug": "arabic-youth-slang-wallah-yallah",
+    "topic": "wallah, yallah, habibi, khalas",
+    "demand": "de: arabische wörter jugendsprache"
+   },
+   {
+    "slug": "write-your-name-in-arabic",
+    "topic": "how names are spelled, tattoo warning",
+    "demand": "de: namen auf arabisch schreiben; en: tattoo"
+   },
+   {
+    "slug": "arabic-keyboard-and-typing",
+    "topic": "phone and computer keyboard",
+    "demand": "zh: 键盘"
+   },
+   {
+    "slug": "arabic-alphabet-in-three-forms",
+    "topic": "all 28 letters with beginning, middle, end",
+    "demand": "all"
+   },
+   {
+    "slug": "arabic-pronunciation-hard-letters",
+    "topic": "ain, ha, qaf, emphatic letters"
+   },
+   {
+    "slug": "arabic-script-in-other-languages",
+    "topic": "Persian, Urdu, Jawi, Pegon",
+    "demand": "id: pegon; de: arabische schrift länder"
+   },
+   {
+    "slug": "nahwu-shorof-for-beginners",
+    "topic": "grammar terms in plain words",
+    "demand": "id: nahwu shorof"
+   },
+   {
+    "slug": "arabic-daily-conversation-50-sentences",
+    "topic": "50 sentences",
+    "demand": "id: percakapan sehari hari; zh: 100句"
+   },
+   {
+    "slug": "introducing-yourself-in-arabic",
+    "topic": "name, country, work"
+   },
+   {
+    "slug": "arabic-conversation-at-the-airport",
+    "topic": "passport, baggage, taxi"
+   },
+   {
+    "slug": "arabic-for-work-in-saudi-arabia",
+    "topic": "workplace words",
+    "demand": "zh: 沙特工作; id"
+   },
+   {
+    "slug": "saudi-dialect-basics",
+    "topic": "common Saudi words",
+    "demand": "en, zh"
+   },
+   {
+    "slug": "egyptian-proverbs-and-sayings",
+    "topic": "amthal with use",
+    "demand": "en: egyptian arabic sayings"
+   },
+   {
+    "slug": "egyptian-series-and-films-to-start",
+    "topic": "what to watch by level",
+    "demand": "en: egyptian arabic shows"
+   },
+   {
+    "slug": "egyptian-vs-tunisian-arabic",
+    "topic": "how far apart dialects are",
+    "demand": "ar: المصرية والتونسية"
+   },
+   {
+    "slug": "upper-egyptian-saidi-dialect",
+    "topic": "Saidi features",
+    "demand": "ar: الصعيدية"
+   },
+   {
+    "slug": "arabic-and-hebrew-compared",
+    "topic": "similar roots, neutral tone",
+    "demand": "ar, zh: 希伯来语"
+   },
+   {
+    "slug": "arabic-and-persian-compared",
+    "topic": "script shared, family different",
+    "demand": "ar: الفارسية"
+   },
+   {
+    "slug": "is-arabic-hard-to-learn",
+    "topic": "honest answer per native language",
+    "demand": "de, zh: 难学吗"
+   },
+   {
+    "slug": "arabic-for-couples-and-in-laws",
+    "topic": "living with an Arab family",
+    "demand": "de, en"
+   },
+   {
+    "slug": "arabic-for-teachers-and-social-workers",
+    "topic": "first words with refugee families",
+    "demand": "de"
+   },
+   {
+    "slug": "arabic-months-ramadan-2027-vocabulary",
+    "topic": "Ramadan 2027 words and greetings",
+    "demand": "publish before 8 Feb 2027; check dates"
+   },
+   {
+    "slug": "arabic-polite-words-please-sorry",
+    "topic": "please, sorry, excuse me"
+   },
+   {
+    "slug": "arabic-words-for-family-in-law-and-respect",
+    "topic": "amm, khala, hagg"
+   },
+   {
+    "slug": "arabic-jobs-and-professions",
+    "topic": "jobs in both genders"
+   }
+  ],
+  "buda": [
+   {
+    "slug": "stipendium-hungaricum-2027-2028-how-to-apply",
+    "topic": "deadline and steps"
+   },
+   {
+    "slug": "hungarian-phrases-for-tourists",
+    "topic": "30 phrases with pronunciation",
+    "demand": "en: for tourists; de"
+   },
+   {
+    "slug": "i-love-you-in-hungarian",
+    "topic": "szeretlek, pet names, puszi",
+    "demand": "en, de, id"
+   },
+   {
+    "slug": "thank-you-and-please-in-hungarian",
+    "topic": "köszönöm, kérem, légy szíves",
+    "demand": "all"
+   },
+   {
+    "slug": "good-morning-and-good-night-in-hungarian",
+    "topic": "by time of day",
+    "demand": "de: guten morgen"
+   },
+   {
+    "slug": "cheers-in-hungarian-egeszsegedre",
+    "topic": "toasts and table words",
+    "demand": "de: prost"
+   },
+   {
+    "slug": "happy-birthday-and-holidays-in-hungarian",
+    "topic": "birthday, Christmas, name day"
+   },
+   {
+    "slug": "congratulations-and-condolences-hungarian",
+    "topic": "what to say"
+   },
+   {
+    "slug": "yes-no-maybe-in-hungarian",
+    "topic": "igen, nem, talán, persze"
+   },
+   {
+    "slug": "counting-in-hungarian-1-to-1000",
+    "topic": "numbers",
+    "demand": "de: zählen"
+   },
+   {
+    "slug": "hungarian-language-family-origin",
+    "topic": "Uralic, Finnish, myths",
+    "demand": "en: language family; id: mirip bahasa apa"
+   },
+   {
+    "slug": "hungarian-and-finnish-compared",
+    "topic": "how close",
+    "demand": "en, zh"
+   },
+   {
+    "slug": "hungarian-and-turkish-words",
+    "topic": "loan words",
+    "demand": "en"
+   },
+   {
+    "slug": "hungarian-words-in-german-and-english",
+    "topic": "Kutsche, coach, paprika",
+    "demand": "de: ungarische wörter im deutschen"
+   },
+   {
+    "slug": "funny-hungarian-words-and-tongue-twisters",
+    "topic": "long words",
+    "demand": "en, de: lustig"
+   },
+   {
+    "slug": "hungarian-words-with-no-translation",
+    "topic": "untranslatable words",
+    "demand": "en"
+   },
+   {
+    "slug": "hungarian-names-and-surnames",
+    "topic": "surname first, nicknames",
+    "demand": "de"
+   },
+   {
+    "slug": "citizenship-interview-hungarian-questions",
+    "topic": "language of the interview, not legal advice; check official pages",
+    "demand": "en"
+   },
+   {
+    "slug": "moving-to-hungary-checklist-language",
+    "topic": "words for each office",
+    "demand": "de: auswandern"
+   },
+   {
+    "slug": "retiring-in-hungary-language",
+    "topic": "doctor, house, neighbours",
+    "demand": "de: rentner, balaton"
+   },
+   {
+    "slug": "cost-of-living-hungary-vocabulary",
+    "topic": "rent, bills, shopping words with checked prices",
+    "demand": "de: kosten; ar: تكاليف"
+   },
+   {
+    "slug": "living-in-hungary-pros-and-cons",
+    "topic": "balanced view",
+    "demand": "en"
+   },
+   {
+    "slug": "studying-in-hungary-costs-and-language",
+    "topic": "fees, cities",
+    "demand": "ar: تكاليف الدراسة في المجر; zh: 费用"
+   },
+   {
+    "slug": "student-jobs-in-hungary-hungarian",
+    "topic": "student work words; check rules",
+    "demand": "zh, ar, id"
+   },
+   {
+    "slug": "working-in-hungary-salary-words",
+    "topic": "payslip, net and gross; check figures",
+    "demand": "ar: رواتب; id: gaji"
+   },
+   {
+    "slug": "hungarian-for-nurses-and-doctors",
+    "topic": "medical students with patients"
+   },
+   {
+    "slug": "buying-a-house-in-hungary-words",
+    "topic": "property words",
+    "demand": "de"
+   },
+   {
+    "slug": "hungarian-with-dogs-commands",
+    "topic": "dog words and commands",
+    "demand": "de: sitz auf ungarisch"
+   },
+   {
+    "slug": "hungarian-for-couples-and-in-laws",
+    "topic": "family visit",
+    "demand": "en, de"
+   },
+   {
+    "slug": "hungarian-recipes-vocabulary-goulash",
+    "topic": "reading a recipe",
+    "demand": "de: gulasch"
+   },
+   {
+    "slug": "hungarian-pronunciation-drills",
+    "topic": "sounds in minimal pairs",
+    "demand": "zh: 发音"
+   },
+   {
+    "slug": "hungarian-sentence-patterns-50",
+    "topic": "50 sentences",
+    "demand": "zh: 入门100句"
+   },
+   {
+    "slug": "hungarian-verb-to-want-need-like",
+    "topic": "akar, kell, szeret"
+   },
+   {
+    "slug": "hungarian-most-common-100-words",
+    "topic": "100 words in groups",
+    "demand": "en: common words; id: kosakata"
+   },
+   {
+    "slug": "hungarian-a1-self-test",
+    "topic": "what A1 means and a test"
+   }
+  ]
+ },
+ "korean_blog": [
+  {
+   "slug": "how-to-say-i-love-you-in-korean",
+   "topic": "saranghae and levels"
+  },
+  {
+   "slug": "how-to-say-thank-you-in-korean",
+   "topic": "gamsahamnida, gomawo"
+  },
+  {
+   "slug": "how-to-say-sorry-in-korean",
+   "topic": "how to say sorry in korean"
+  },
+  {
+   "slug": "how-to-say-happy-birthday-in-korean",
+   "topic": "how to say happy birthday in korean"
+  },
+  {
+   "slug": "how-to-say-good-morning-and-good-night-in-korean",
+   "topic": "how to say good morning and good night in korean"
+  },
+  {
+   "slug": "how-to-say-how-are-you-in-korean",
+   "topic": "how to say how are you in korean"
+  },
+  {
+   "slug": "how-to-say-please-in-korean",
+   "topic": "how to say please in korean"
+  },
+  {
+   "slug": "how-to-say-yes-and-no-in-korean",
+   "topic": "how to say yes and no in korean"
+  },
+  {
+   "slug": "how-to-say-goodbye-in-korean",
+   "topic": "how to say goodbye in korean"
+  },
+  {
+   "slug": "how-to-say-congratulations-and-good-luck-in-korean",
+   "topic": "how to say congratulations and good luck in korean"
+  },
+  {
+   "slug": "how-to-say-i-miss-you-in-korean",
+   "topic": "how to say i miss you in korean"
+  },
+  {
+   "slug": "beautiful-korean-words-with-meaning",
+   "topic": "short words for bios"
+  },
+  {
+   "slug": "korean-alphabet-vs-chinese-and-japanese-writing",
+   "topic": "korean alphabet vs chinese and japanese writing"
+  },
+  {
+   "slug": "double-consonants-and-vowels-hangul",
+   "topic": "double consonants and vowels hangul"
+  },
+  {
+   "slug": "korean-pronouns-explained",
+   "topic": "korean pronouns explained"
+  },
+  {
+   "slug": "korean-adverbs-list",
+   "topic": "korean adverbs list"
+  },
+  {
+   "slug": "korean-progressive-go-itda",
+   "topic": "korean progressive go itda"
+  },
+  {
+   "slug": "korean-noun-modifiers",
+   "topic": "korean noun modifiers"
+  },
+  {
+   "slug": "korean-honorific-si",
+   "topic": "korean honorific si"
+  },
+  {
+   "slug": "korean-keyboard-typing-guide",
+   "topic": "korean keyboard typing guide"
+  },
+  {
+   "slug": "konglish-words-list",
+   "topic": "konglish words list"
+  },
+  {
+   "slug": "hanja-in-korean-explained",
+   "topic": "hanja in korean explained"
+  },
+  {
+   "slug": "write-your-name-in-korean",
+   "topic": "write your name in korean"
+  },
+  {
+   "slug": "korean-listening-practice-by-level",
+   "topic": "korean listening practice by level"
+  },
+  {
+   "slug": "korean-speaking-practice-alone",
+   "topic": "korean speaking practice alone"
+  },
+  {
+   "slug": "topik-2-writing-guide",
+   "topic": "topik 2 writing guide"
+  },
+  {
+   "slug": "topik-1-study-plan-8-weeks",
+   "topic": "topik 1 study plan 8 weeks"
+  },
+  {
+   "slug": "gks-scholarship-2027-guide",
+   "topic": "check studyinkorea.go.kr"
+  },
+  {
+   "slug": "k-eta-and-visa-words-korea",
+   "topic": "check k-eta.go.kr"
+  },
+  {
+   "slug": "busan-trip-korean-phrases",
+   "topic": "busan trip korean phrases"
+  },
+  {
+   "slug": "jeju-trip-korean-phrases",
+   "topic": "jeju trip korean phrases"
+  },
+  {
+   "slug": "korean-bbq-ordering-guide",
+   "topic": "korean bbq ordering guide"
+  },
+  {
+   "slug": "korean-jobs-and-professions-vocabulary",
+   "topic": "korean jobs and professions vocabulary"
+  },
+  {
+   "slug": "korean-classroom-and-school-words",
+   "topic": "korean classroom and school words"
+  },
+  {
+   "slug": "korean-learning-games-guide",
+   "topic": "links to /games, our strongest page"
+  }
+ ]
+}

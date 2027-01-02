@@ -1,10 +1,14 @@
-"""Append Chinese or German articles to a library and update every list. Run from the repo root:
-  python3 scripts/add-local-articles.py zh|de voca|maktub|buda FILE
+"""Append Chinese, German or Indonesian articles to a library and update every list. Run from the repo root:
+  python3 scripts/add-local-articles.py zh|de|id voca|maktub|buda FILE
 FILE: '=== slug | picture slug | hero alt | inline alt', then 'T: ' title, 'D: ' description, 'A: ' quick answer,
 '## ' headings with paragraph lines, and three 'Q: ' / 'R: ' pairs. Problems are printed; DUP and NOPIC are skipped."""
 import re,json,sys,datetime
 L_,B,F=sys.argv[1:4];S_=L_.capitalize();K='./'
-SITE=dict(voca='learn-english',maktub='learn-arabic',buda='learn-hungarian');HEAD=dict(voca='Englisch lernen: Artikel auf Deutsch',maktub='Arabisch lernen: Artikel auf Deutsch',buda='Ungarisch lernen: Artikel auf Deutsch') if L_=='de' else dict(voca='学英语的中文文章',maktub='学阿拉伯语的中文文章',buda='学匈牙利语的中文文章')
+SITE=dict(voca='learn-english',maktub='learn-arabic',buda='learn-hungarian')
+HEAD=dict(de=dict(voca='Englisch lernen: Artikel auf Deutsch',maktub='Arabisch lernen: Artikel auf Deutsch',buda='Ungarisch lernen: Artikel auf Deutsch'),
+ id=dict(voca='Belajar bahasa Inggris: artikel bahasa Indonesia',maktub='Belajar bahasa Arab: artikel bahasa Indonesia',buda='Belajar bahasa Hungaria: artikel bahasa Indonesia'),
+ zh=dict(voca='学英语的中文文章',maktub='学阿拉伯语的中文文章',buda='学匈牙利语的中文文章'))[L_]
+ALL=dict(de='Alle Artikel',id='Semua artikel',zh='全部文章')[L_]
 lib=lambda b:f'{K}src/content/{b}Articles{S_}.json'
 A=json.load(open(lib(B)));start=len(A);have={a['slug'] for a in A};T={a['title'] for a in A}
 imgs=open(K+'scripts/lib/lang-article-images.mjs').read()
@@ -20,12 +24,12 @@ for b in ('\n'+open(F).read()).split('\n=== ')[1:]:
         elif l.startswith('Q: '):a['faq'].append(dict(q=l[3:]))
         elif l.startswith('R: '):a['faq'][-1]['a']=l[3:]
         elif l:a['sections'][-1]['paragraphs'].append(l)
-    txt=''.join(p for s in a['sections'] for p in s['paragraphs']);n=len(txt);a['minutes']=max(3,round(n/(1100 if L_=='de' else 350)));e=[]
+    txt=''.join(p for s in a['sections'] for p in s['paragraphs']);n=len(txt);a['minutes']=max(3,round(n/(350 if L_=='zh' else 1100)));e=[]
     if slug in have:e.append('DUP')
     if a['title'] in T:e.append('DUPTITLE')
     if len(a['faq'])!=3 or len(a['sections'])<4 or not all('a' in f for f in a['faq']):e.append('SHAPE')
     if re.search('[—–]',json.dumps(a,ensure_ascii=False)):e.append('DASH')
-    if n<(1500 if L_=='de' else 600):e.append(f'SHORT{n}')
+    if n<(600 if L_=='zh' else 1500):e.append(f'SHORT{n}')
     if f'articles/{B}/{pic}' not in imgs:e.append('NOPIC '+pic)
     # a foreign word glued straight into Chinese text is usually a slip
     for m in re.finditer(r'(?:^|[。！？])([\u0600-\u06ff]+) ?(?=[\u4e00-\u9fff]{2})',txt):
@@ -47,8 +51,8 @@ for b in SITE:
 open(K+f'src/content/articleTitles{S_}.ts','w').write('/** Light list for the article block on the landing pages; the texts are in src/content/*Articles'+S_+'.json. */\nexport const '+L_.upper()+'_TEASER: Record<string, { heading: string; count: number; list: { slug: string; title: string; description: string }[] }> = '+json.dumps(t,ensure_ascii=False,indent=2)+';\n')
 f=K+'public/llms.txt';s=open(f).read();P=f'https://kloversegy.com/{L_}/{SITE[B]}/articles'
 if P not in s:
-    last=[l for l in s.split('\n') if re.search('kloversegy.com/(zh|de)/learn',l) and '/articles/' in l][-1]
-    s=s.replace(last,last+f'\n\n## {HEAD[B]}\n\n- [{"Alle Artikel" if L_=="de" else "全部文章"}]({P})')
+    last=[l for l in s.split('\n') if re.search('kloversegy.com/(zh|de|id)/learn',l) and '/articles/' in l][-1]
+    s=s.replace(last,last+f'\n\n## {HEAD[B]}\n\n- [{ALL}]({P})')
 have=set(re.findall(re.escape(P)+r'/([\w-]+)',s));anchor=[l for l in s.split('\n') if P in l][-1]
 s=s.replace(anchor,anchor+''.join(f'\n- [{a["title"]}]({P}/{a["slug"]})' for a in A if a['slug'] not in have));open(f,'w').write(s)
 d=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()

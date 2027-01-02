@@ -826,4 +826,12 @@ export default {
       ["How do I know I am improving?", "Ask what you can do now that you couldn't do a month ago, such as ordering food or reading a sign.", "كيف أعرف أنني أتقدم؟", "اسأل ما الذي تستطيعه الآن ولم تكن تستطيعه قبل شهر، مثل طلب الطعام أو قراءة لافتة."],
     ],
   },
+  "arabic-for-umrah-and-hajj": {
+    answer: ["For Umrah or Hajj, learn three things first: the words on signs (bāb gate, makhraj exit, mughlaq closed), five questions with ayna (where), and one sentence for emergencies: aḍaʿtu majmūʿatī, I have lost my group. Simple standard Arabic is understood everywhere in Makkah and Madinah.", "يكفي متعلم العربية قبل العمرة أو الحج ثلاثة أشياء: كلمات اللافتات مثل باب ومخرج ومغلق، وخمسة أسئلة تبدأ بكلمة «أين»، وجملة للطوارئ هي «أضعت مجموعتي». والفصحى البسيطة مفهومة في كل مكان في مكة والمدينة."],
+    faq: [
+      ["Do I need to speak Arabic for Umrah?", "No. Many people in Makkah and Madinah know some English or other languages. A few Arabic phrases make the trip calmer and help you ask for help quickly.", "هل يجب أن أتكلم العربية لأداء العمرة؟", "لا، فكثيرون في مكة والمدينة يعرفون الإنجليزية أو لغات أخرى. لكن بضع عبارات عربية تجعل الرحلة أهدأ وطلب المساعدة أسرع."],
+      ["Is the Arabic in Makkah different from Quranic Arabic?", "People speak the Hijazi dialect among themselves, but they understand simple standard Arabic. The words on signs are standard Arabic.", "هل تختلف عربية مكة عن عربية القرآن؟", "يتحدث أهلها باللهجة الحجازية، ويفهمون الفصحى البسيطة. وكلمات اللافتات كلها بالفصحى."],
+      ["What is the most important sentence to learn?", "Aḍaʿtu majmūʿatī, I have lost my group, together with the name of your hotel. Practise it until you can say it when you are nervous.", "ما أهم جملة؟", "«أضعت مجموعتي» مع اسم الفندق. وتُكرر حتى تخرج بسهولة وقت القلق."],
+    ],
+  },
 };

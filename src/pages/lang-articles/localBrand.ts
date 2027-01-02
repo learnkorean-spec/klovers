@@ -7,7 +7,7 @@ import { LANG_ARTICLE_IMAGES } from "../../../scripts/lib/lang-article-images.mj
 
 type LocalArticle = LangArticle & { pic: string; altHero: string; altInline: string; answer: string; faq: { q: string; a: string }[] };
 
-export const localBrand = (lang: "zh" | "de", look: Omit<Brand, "articles" | "articlesEn" | "qa">, json: unknown): Brand => {
+export const localBrand = (lang: "zh" | "de" | "id", look: Omit<Brand, "articles" | "articlesEn" | "qa">, json: unknown): Brand => {
   const articles = json as LocalArticle[];
   const lib = LOCAL_LIBRARIES[lang][look.key];
   return {

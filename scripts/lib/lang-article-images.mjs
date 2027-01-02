@@ -1967,6 +1967,23 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       }
+    },
+    "learn-english-with-ai": {
+      "hero": {
+        "src": "/images/articles/voca/everyday-technology-vocabulary-english.jpg",
+        "altEn": "A tangle of charging cables and a wireless router with blinking lights on a tidy home desk",
+        "altAr": "صورة توضيحية لمقال: مفردات التقنية اليومية بالإنجليزية: من الهاتف إلى المشاكل التقنية",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/voca/everyday-technology-vocabulary-english-sm.jpg",
+      "inline": {
+        "src": "/images/articles/voca/everyday-technology-vocabulary-english-2.jpg",
+        "altEn": "A person seen from behind fixing a laptop at a sunny Amman cafe table with hills in the background",
+        "altAr": "صورة توضيحية لمقال: مفردات التقنية اليومية بالإنجليزية: من الهاتف إلى المشاكل التقنية",
+        "width": 1440,
+        "height": 960
+      }
     }
   },
   "buda": {
@@ -3924,6 +3941,23 @@ export const LANG_ARTICLE_IMAGES = {
         "width": 1440,
         "height": 960
       }
+    },
+    "stipendium-hungaricum-2027-2028-how-to-apply": {
+      "hero": {
+        "src": "/images/articles/buda/hungarian-for-stipendium-hungaricum.jpg",
+        "altEn": "International students outside a historic Budapest university",
+        "altAr": "طلاب دوليون أمام جامعة تاريخية في بودابست",
+        "width": 1440,
+        "height": 960
+      },
+      "thumb": "/images/articles/buda/hungarian-for-stipendium-hungaricum-sm.jpg",
+      "inline": {
+        "src": "/images/articles/buda/hungarian-for-stipendium-hungaricum-2.jpg",
+        "altEn": "A student preparing scholarship application papers",
+        "altAr": "طالبة تجهّز أوراق التقديم على المنحة",
+        "width": 1440,
+        "height": 960
+      }
     }
   },
   "maktub": {
@@ -5878,6 +5912,23 @@ export const LANG_ARTICLE_IMAGES = {
         "src": "/images/articles/maktub/reading-arabic-without-diacritics-strategies-2.jpg",
         "altEn": "Reader seen from behind in a Sharjah library aisle, partly obscured by a shelf, soft blue light",
         "altAr": "صورة توضيحية لمقال: قراءة العربية بلا تشكيل: ست استراتيجيات تنفع",
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "arabic-for-umrah-and-hajj": {
+      "hero": {
+        "src": "/images/articles/maktub/mosque-and-religious-vocabulary-for-learners.jpg",
+        "altEn": "Domed minaret of a historic Fes mosque against a pale morning sky, shot from a distant rooftop",
+        "altAr": "صورة توضيحية لمقال: مفردات المسجد والحياة الدينية: كلمات محترمة يعرفها كل متعلم",
+        "width": 1600,
+        "height": 900
+      },
+      "thumb": "/images/articles/maktub/mosque-and-religious-vocabulary-for-learners-sm.jpg",
+      "inline": {
+        "src": "/images/articles/maktub/mosque-and-religious-vocabulary-for-learners-2.jpg",
+        "altEn": "Prayer beads and a wooden Quran stand resting on a rug in a quiet Amman room, soft light, no people",
+        "altAr": "صورة توضيحية لمقال: مفردات المسجد والحياة الدينية: كلمات محترمة يعرفها كل متعلم",
         "width": 1600,
         "height": 900
       }

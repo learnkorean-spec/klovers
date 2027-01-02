@@ -23,7 +23,7 @@ const allow = new RegExp(`^${spaRewrite.source}$`);
 // /blog/:slug has its own rewrite (api/blog-not-found) and "*" is NotFound.
 // Every course article is a prerendered file, served before the rewrites, so an
 // article address that reaches them does not exist (2 Jan 2027).
-const ARTICLE = /^(?:\/(?:ar|de|zh))?\/learn-(?:english|hungarian|arabic)\/articles\/:slug$/;
+const ARTICLE = /^(?:\/(?:ar|de|id|zh))?\/learn-(?:english|hungarian|arabic)\/articles\/:slug$/;
 const SKIP = new Set(["/", "*", "/blog/:slug"]);
 
 const paths = [...app.matchAll(/<Route path="([^"]+)"/g)].map((m) => m[1]).filter((p) => !SKIP.has(p) && !ARTICLE.test(p));

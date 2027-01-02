@@ -4600,5 +4600,60 @@ export const BUDA_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "stipendium-hungaricum-2027-2028-how-to-apply": {
+  "title": "Stipendium Hungaricum 2027/2028: deadline and how to apply",
+  "description": "The 2027/2028 deadline moved to 1 February 2027. Who can apply, the two applications you need, the documents, and how much Hungarian it takes.",
+  "sections": [
+      {
+        "heading": "The deadline, and the second one people miss",
+        "paragraphs": [
+          "The organiser, Tempus Public Foundation, first set the closing date at 15 January and then extended it to 1 February 2027, 2 p.m. Central European Time. That is 3 p.m. in Cairo, 4 p.m. in Riyadh and 8 p.m. in Jakarta. The PDF of the call may still show the old date, so trust the news page on stipendiumhungaricum.hu.",
+          "There is a second deadline. Your country has a Sending Partner, usually the ministry of education or a scholarship office, and it has to nominate you. Some partners close earlier than the Hungarian system. Check theirs today, before you write a single line of your motivation letter."
+        ]
+      },
+      {
+        "heading": "Who can apply",
+        "paragraphs": [
+          "You must be a citizen of a Sending Partner country and turn 18 by 31 August 2027. Egypt, Jordan, Morocco, Indonesia, Malaysia, China and many others are on the list. What counts is your citizenship, not where you live now, so an Egyptian living in Dubai applies through Egypt.",
+          "The scholarship covers bachelor's, master's, one-tier master's and doctoral programmes, as well as some exchange semesters. Not every country can apply for every level, so read your own country's row in the official call."
+        ]
+      },
+      {
+        "heading": "What the scholarship pays",
+        "paragraphs": [
+          "Tuition is free for the whole programme. Bachelor's and master's students get a monthly stipend of 43,700 forints, and doctoral students get more. You also get a free dormitory place or a contribution to your rent, and health insurance.",
+          "Be honest with your budget. The stipend for bachelor's and master's students does not cover a normal month in Budapest, so most students bring savings or support from home. Cities such as Debrecen, Szeged and Pécs are usually cheaper than the capital."
+        ]
+      },
+      {
+        "heading": "Documents to prepare now",
+        "paragraphs": [
+          "You need the online form, a motivation letter, your school or university certificates with transcripts, proof of language skills for your programme, and a copy of your passport. Papers that are not in English or Hungarian need a translation. Some missing documents can be handed in later, but never assume it: section 3.3 of the call says which ones.",
+          "You can choose up to two study programmes and you put them in order. That order cannot be changed after the deadline. Choose the first one because you want it, not because it looks easy to get into."
+        ]
+      },
+      {
+        "heading": "Writing a motivation letter that sounds like you",
+        "paragraphs": [
+          "Answer three questions in one page: why this subject, why this university, and what you will do with it afterwards. Name one course from the programme page and say why you need it. Skip the long history of Hungary and the sentence about a dream since childhood.",
+          "Write a separate letter for each programme. Then read it aloud. If a sentence could be sent to any university in the world, delete it."
+        ]
+      },
+      {
+        "heading": "Do you need Hungarian?",
+        "paragraphs": [
+          "Not to apply for an English programme. But full-time bachelor's and master's students must take a free Hungarian course for two semesters and pass the exam, or they lose all or part of their stipend. Doctoral and part-time students are exempt.",
+          "So start early. If you arrive able to say Jó napot kívánok, count to one hundred and ask where the office is, the course becomes the easiest exam of your first year. Learn the alphabet in the first week, greetings and numbers in the second, and simple questions after that."
+        ]
+      },
+      {
+        "heading": "What happens after you apply",
+        "paragraphs": [
+          "Sending Partners send their nominations by the end of February. Universities hold entrance exams and interviews from March to May, often online. Results come from the end of June, and students arrive in September.",
+          "In the interview, expect simple questions about your letter and your subject. Practise answering aloud for two minutes without notes. It is the part candidates prepare least and regret most."
+        ]
+      }
+    ]
  }
 };

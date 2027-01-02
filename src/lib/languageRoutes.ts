@@ -7,12 +7,13 @@
 import { LANGUAGE_PAGE_META, PAGE_LANGUAGES, localTwinOf as pageTwinOf, type PageLanguage } from "../../scripts/lib/language-page-meta.mjs";
 
 /**
- * The Chinese and German article libraries (/zh/learn-english/articles and so on) are written for those readers, so
+ * The Chinese, German and Indonesian article libraries (/zh/learn-english/articles and so on) are written for those readers, so
  * only the list pairs with the English one: leaving the language on any article goes to the English list.
  */
 const LOCAL_LISTS: Record<string, string[]> = {
   zh: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
   de: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
+  id: ["/learn-english/articles", "/learn-arabic/articles", "/learn-hungarian/articles"],
 };
 
 export const localTwinOf = (path: string, lang: string): string | null =>

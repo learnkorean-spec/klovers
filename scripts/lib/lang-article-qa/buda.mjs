@@ -825,4 +825,12 @@ export default {
       ["What do Nyitva and Zárva mean?", "Nyitva means open and Zárva means closed.", "ما معنى Nyitva و Zárva؟", "Nyitva مفتوح، و Zárva مغلق."],
     ],
   },
+  "stipendium-hungaricum-2027-2028-how-to-apply": {
+    answer: ["The deadline for the 2027/2028 Stipendium Hungaricum was extended to 1 February 2027, 2 p.m. Central European Time. You apply in the online system and also to your country's Sending Partner, which may close earlier. You don't need Hungarian to apply for a programme taught in English.", "امتد آخر موعد للمنحة المجرية Stipendium Hungaricum لعام 2027/2028 إلى 1 فبراير 2027، الساعة 2 ظهرًا بتوقيت وسط أوروبا. التقديم يكون على النظام الإلكتروني وعند الجهة المرشِّحة في بلدك أيضًا، وقد تغلق أبكر. ولا تُشترط المجرية للبرامج التي تُدرَّس بالإنجليزية."],
+    faq: [
+      ["When is the Stipendium Hungaricum deadline for 2027/2028?", "1 February 2027, 2 p.m. Central European Time. It was extended from 15 January. Your Sending Partner may have an earlier deadline.", "متى آخر موعد للمنحة المجرية 2027/2028؟", "1 فبراير 2027 الساعة 2 ظهرًا بتوقيت وسط أوروبا، بعد أن كان 15 يناير. وقد يكون موعد الجهة المرشِّحة في بلدك أبكر."],
+      ["Can I apply without an English certificate?", "It depends on the programme. Some universities accept a later certificate or other proof. Check the language requirement on the page of your programme and section 3.3 of the call.", "هل يمكن التقديم دون شهادة إنجليزية؟", "يعتمد ذلك على البرنامج. فبعض الجامعات تقبل الشهادة لاحقًا أو إثباتًا آخر. والمرجع هو صفحة البرنامج والبند 3.3 من الإعلان."],
+      ["Is there an application fee?", "No. Applying in the official system is free. Be careful with anyone who asks for money to guarantee a place, because nobody can guarantee one.", "هل للتقديم رسوم؟", "لا، التقديم على النظام الرسمي مجاني. ولا أحد يستطيع ضمان القبول، فاحذر ممن يطلب مالًا مقابل ذلك."],
+    ],
+  },
 };

@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DE_ARTICLE_PATHS, LANG_ARTICLE_PATHS, ZH_ARTICLE_PATHS } from "./lib/lang-articles.mjs";
+import { DE_ARTICLE_PATHS, ID_ARTICLE_PATHS, LANG_ARTICLE_PATHS, ZH_ARTICLE_PATHS } from "./lib/lang-articles.mjs";
 import { LOCAL_LIBRARIES } from "./lib/zh-library.mjs";
 import { LANG_ARTICLE_IMAGES } from "./lib/lang-article-images.mjs";
 import { LANG_BRANDS, buildLocalArticleRoutes } from "./lib/lang-article-pages.mjs";
 import { htmlTagFor, languageOf } from "./lib/document-language.mjs";
 import { ZH_TEASER } from "../src/content/articleTitlesZh.ts";
+import { ID_TEASER } from "../src/content/articleTitlesId.ts";
 import { DE_TEASER } from "../src/content/articleTitlesDe.ts";
 
 const vercel = readFileSync("vercel.json", "utf8");
@@ -14,6 +15,7 @@ const app = readFileSync("src/App.tsx", "utf8");
 const EDITIONS = [
   { lang: "zh", name: "Chinese", PATHS: ZH_ARTICLE_PATHS, TEASER: ZH_TEASER, tag: '<html lang="zh-CN" dir="ltr">' },
   { lang: "de", name: "German", PATHS: DE_ARTICLE_PATHS, TEASER: DE_TEASER, tag: '<html lang="de" dir="ltr">' },
+  { lang: "id", name: "Indonesian", PATHS: ID_ARTICLE_PATHS, TEASER: ID_TEASER, tag: '<html lang="id" dir="ltr">' },
 ];
 
 for (const { lang, name, PATHS, TEASER, tag } of EDITIONS) for (const brand of LANG_BRANDS) {
@@ -57,7 +59,7 @@ for (const { lang, name, PATHS, TEASER, tag } of EDITIONS) for (const brand of L
       for (const r of routes) {
         expect(htmlTagFor(languageOf(r))).toBe(tag);
         // The English twin, when there is one: same path without the language prefix.
-        const en = r.path.replace(/^\/(?:zh|de)/, "");
+        const en = r.path.replace(/^\/(?:zh|de|id)/, "");
         if (LANG_ARTICLE_PATHS.includes(en)) expect(r.alternates).toEqual({ en, ar: `/ar${en}` });
         else expect(r.alternates).toBeUndefined();
         for (const [, href] of r.body.matchAll(new RegExp(`href="(/${lang}[^"]*)"`, "g"))) expect(paths.has(href), href).toBe(true);

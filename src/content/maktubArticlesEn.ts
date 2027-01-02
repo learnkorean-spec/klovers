@@ -4840,5 +4840,65 @@ export const MAKTUB_ARTICLES_EN: Record<string, LangArticleText> = {
     ]
    }
   ]
+ },
+ "arabic-for-umrah-and-hajj": {
+  "title": "Arabic for Umrah and Hajj: 40 useful words and phrases",
+  "description": "Words on the signs in Makkah and Madinah, polite questions, hotel, taxi and pharmacy phrases, and what to say if you lose your group.",
+  "sections": [
+      {
+        "heading": "Which Arabic should you learn for the trip?",
+        "paragraphs": [
+          "Millions of visitors with dozens of languages meet in Makkah and Madinah, and many shop workers and drivers are not Arabs themselves. Short, clear standard Arabic works well, often together with English, Urdu or Indonesian. You don't need a dialect course for a journey of two weeks.",
+          "If you can already read the Quran, you have a head start. You know the letters, so signs are open to you. What is missing is everyday vocabulary, and that is a small list."
+        ]
+      },
+      {
+        "heading": "The words of the journey itself",
+        "paragraphs": [
+          "Iḥrām إحرام is the state you enter and the clothing that goes with it. Mīqāt ميقات is the place where you enter it. Ṭawāf طواف is walking around the Kaaba seven times, and saʿy سعي is walking between Safa and Marwa. Taqṣīr تقصير is shortening the hair at the end.",
+          "You will hear these words in announcements and from guides, so it helps to recognise them by ear. For the rules of worship themselves, ask a qualified scholar or your group's guide. This article is only about the language."
+        ]
+      },
+      {
+        "heading": "Signs you will see",
+        "paragraphs": [
+          "Bāb باب gate, with a number or a name. Makhraj مخرج exit. Madkhal مدخل entrance. Nisāʾ نساء women, rijāl رجال men. Mughlaq مغلق closed. Mamnūʿ ممنوع forbidden. Dawrāt al-miyāh دورات المياه toilets.",
+          "Take a photo of the gate where you enter and learn its number in Arabic. This one habit saves more trouble than any phrasebook. Numbers on signs may be written as ١٢٣, so practise those ten shapes before you fly."
+        ]
+      },
+      {
+        "heading": "Finding your way",
+        "paragraphs": [
+          "Start every question with law samaḥt لو سمحت, please or excuse me. To a woman, say law samaḥti. Then: Ayna bāb al-Malik Fahd? Where is King Fahd Gate? Ayna al-funduq? Where is the hotel? Ayna maḥaṭṭat al-ḥāfilāt? Where is the bus station?",
+          "The answer will contain a direction: yamīn right, yasār left, ʿalā ṭūl straight on, qarīb near, baʿīd far. If you miss it, say marra ukhrā, law samaḥt, once more, please, and watch the hand."
+        ]
+      },
+      {
+        "heading": "Hotel, food and shopping",
+        "paragraphs": [
+          "ʿIndī ḥajz عندي حجز I have a booking. Al-miftāḥ, law samaḥt: the key, please. Al-mukayyif lā yaʿmal: the air conditioning isn't working. Urīd māʾ أريد ماء I want water. Bidūn filfil بدون فلفل without chilli.",
+          "Bikam hādhā? بكم هذا؟ How much is this? Ghālī qalīlan: a little expensive. Say it with a smile, take the lower price if it comes, and thank the seller with shukran, jazāk Allāhu khayran."
+        ]
+      },
+      {
+        "heading": "Health and emergencies",
+        "paragraphs": [
+          "Anā marīḍ أنا مريض I am ill, and a woman says marīḍa. Aḥtāj ṭabīb: I need a doctor. Ayna aṣ-ṣaydaliyya? Where is the pharmacy? ʿIndī sukkar: I have diabetes. Write your medicines and allergies on a card in Arabic and English and keep it with you.",
+          "If you are separated from your group: Aḍaʿtu majmūʿatī أضعت مجموعتي. Hādhā ismu funduqī: this is the name of my hotel. Keep the hotel card in your pocket and your guide's number on paper, because phone batteries run out on long days."
+        ]
+      },
+      {
+        "heading": "Small words that open hearts",
+        "paragraphs": [
+          "As-salāmu ʿalaykum opens every conversation, and wa ʿalaykumu s-salām is the reply. Taqabbal Allāh تقبل الله, may God accept it, is what people say to each other after prayer or Umrah. You can answer minnā wa minkum, from us and from you. ʿAfwan means you're welcome, and also excuse me when you pass through a crowd."
+        ]
+      },
+      {
+        "heading": "A ten-day plan before you travel",
+        "paragraphs": [
+          "Days 1 to 3: signs and numbers. Days 4 to 6: five questions with ayna and the directions. Days 7 and 8: hotel and shop. Day 9: health and the lost group sentence. Day 10: play the whole journey aloud with a friend, from the airport to the hotel. Fifteen minutes a day is enough."
+        ]
+      }
+    ]
  }
 };

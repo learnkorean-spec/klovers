@@ -86,6 +86,7 @@ const ARTICLE_BATCHES = [
   { from: 18, date: "2026-12-10" },
   { from: 48, date: "2026-12-12" },
   { from: 70, date: "2026-12-13" },
+  { from: 115, date: "2027-01-02" },
 ];
 export const articleDates = (index) => {
   const published = ARTICLE_BATCHES.filter((b) => index >= b.from).at(-1).date;
@@ -143,6 +144,16 @@ const COPY = {
     next: "Nächster Artikel",
     related: "Ähnliche Artikel",
     crumbHome: "Startseite",
+  },
+  id: {
+    allArticles: "Semua artikel",
+    book: "Pesan kelas percobaan",
+    minutes: (n) => `${n} menit baca · Reham Elshrkawy`,
+    tryTitle: "Coba satu kelas bersama Reham",
+    tryText: "Kelas percobaan singkat untuk mengetahui levelmu dan apa yang benar-benar kamu butuhkan. Kelas diajarkan dalam bahasa Inggris.",
+    next: "Artikel berikutnya",
+    related: "Artikel terkait",
+    crumbHome: "Beranda",
   },
   zh: {
     allArticles: "全部文章",

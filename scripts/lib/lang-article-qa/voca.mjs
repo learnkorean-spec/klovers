@@ -829,4 +829,12 @@ export default {
       ["What should I write on a vocabulary card?", "The word or phrase on one side, and its meaning with a short sentence about your own life on the other.", "ماذا أكتب على بطاقة الكلمة؟", "الكلمة أو العبارة على وجه، ومعناها مع جملة قصيرة عن حياتك على الوجه الآخر."],
     ],
   },
+  "learn-english-with-ai": {
+    answer: ["Use AI for practice, not for answers. Ask it to play a role, to correct only your three biggest mistakes, and to quiz you on your own errors. Write or speak first, then let it correct you. It can't replace a person who hears your pronunciation and notices when you hide behind easy words.", "استخدم الذكاء الاصطناعي للتدريب لا للحصول على الإجابات. اطلب منه أن يمثل دورًا، وأن يصحح أهم ثلاثة أخطاء فقط، وأن يختبرك في أخطائك. اكتب أو تكلم أولًا ثم اطلب التصحيح. ولا يغني ذلك عن شخص يسمع نطقك."],
+    faq: [
+      ["Can I learn English only with AI?", "You can improve your reading, writing and vocabulary a lot. For pronunciation, real conversation and honest feedback you still need people.", "هل يمكن تعلم الإنجليزية بالذكاء الاصطناعي وحده؟", "يمكن تحسين القراءة والكتابة والمفردات كثيرًا. أما النطق والمحادثة الحقيقية والملاحظات الصريحة فتحتاج إلى الناس."],
+      ["Which AI app is best for learning English?", "The one you will open every day. The prompts in this article work in any general chatbot, and the free versions are enough to start.", "ما أفضل تطبيق ذكاء اصطناعي لتعلم الإنجليزية؟", "التطبيق الذي ستفتحه كل يوم. والأوامر هنا تعمل في أي روبوت محادثة عام، والنسخ المجانية تكفي للبداية."],
+      ["What level do I need to start?", "About A1. Ask for very short sentences and translations of new words. From A2 on, ask it to stay in English.", "أي مستوى أحتاج لأبدأ؟", "المستوى A1 تقريبًا، مع طلب جمل قصيرة جدًا وترجمة الكلمات الجديدة. ومن A2 يُطلب منه البقاء بالإنجليزية."],
+    ],
+  },
 };
