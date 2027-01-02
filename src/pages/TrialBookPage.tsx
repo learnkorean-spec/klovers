@@ -239,7 +239,7 @@ function TrialAgendaAr() {
 /* Why Korean */
 function TrialWhyAr() {
   const reasons = [
-    { icon:"🎬", title:"K-Drama و K-Pop",    body:"اكثر من ٢ مليار مشاهدة يومياً. تخيل إنك تفهم كل كلمة بدون ترجمة!" },
+    { icon:"🎬", title:"K-Drama و K-Pop",    body:"تخيل إنك تفهم كل كلمة في مسلسلك المفضل بدون ترجمة!" },
     { icon:"✈️", title:"السفر لكوريا",        body:"كوريا الجنوبية وجهة أحلام الكثيرين. لغتهم تفتح لك أبواباً مختلفة تماماً." },
     { icon:"💼", title:"فرص العمل",           body:"شركات كورية ضخمة (Samsung، Hyundai، LG) تبحث دائماً عن متحدثي اللغة." },
     { icon:"🧠", title:"سهلة جداً للعرب",    body:"الهانغول أبجدية علمية منطقية، ممكن تتعلمها في يومين فقط!" },
@@ -636,7 +636,7 @@ function TrialAgendaEn() {
 
 function TrialWhyEn() {
   const reasons = [
-    { icon:"🎬", title:"K-Drama & K-Pop",    body:"Over 2 billion views daily. Imagine understanding every word without subtitles!" },
+    { icon:"🎬", title:"K-Drama & K-Pop",    body:"Imagine understanding every word of your favourite drama without subtitles!" },
     { icon:"✈️", title:"Travel to Korea",     body:"South Korea is a dream destination. The language opens completely different doors." },
     { icon:"💼", title:"Career Opportunities", body:"Korean giants (Samsung, Hyundai, LG) always look for Korean speakers." },
     { icon:"🧠", title:"Easier Than You Think", body:"Hangul is a scientific alphabet, you can learn it in 2 days!" },

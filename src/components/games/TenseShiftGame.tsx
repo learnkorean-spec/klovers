@@ -175,7 +175,7 @@ const TenseShiftGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
         <div className="w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
           <Trophy className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
         </div>
-        <h2 className="text-2xl font-bold">{tr("시제 Master! ⏱️", "إتقان 시제! ⏱️")}</h2>
+        <h2 className="text-2xl font-bold">{tr("시제 Master!", "إتقان 시제!")}</h2>
         <p className="text-muted-foreground">{score}/{totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         <div className="text-3xl">{pct >= 80 ? tr("Time master!", "بطل الأزمنة!") : pct >= 60 ? tr("Good work!", "عمل جيد!") : tr("Keep practicing!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>

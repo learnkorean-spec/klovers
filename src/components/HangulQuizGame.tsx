@@ -177,7 +177,7 @@ const HangulQuizGame = ({ onGameComplete }: { onGameComplete?: (score: number, t
                 {currentChar.char}
               </span>
               <Badge variant="outline" className="text-xs">
-                {currentChar.type === "vowel" ? `🔴 ${t("games.vowel")}` : `🔵 ${t("games.consonant")}`}
+                {currentChar.type === "vowel" ? t("games.vowel") : t("games.consonant")}
               </Badge>
               {showHint && (
                 <p className="text-xs text-muted-foreground mt-2 animate-in fade-in">

@@ -99,7 +99,7 @@ export function LeagueCard({ leagueKey, totalXp }: { leagueKey: string; totalXp:
               </span>
             )}
             {unlocked && !isCurrent && (
-              <span className="mt-2 inline-block text-xs text-primary">{tr("✓ Unlocked", "✓ مفتوح")}</span>
+              <span className="mt-2 inline-block text-xs text-foreground">{tr("✓ Unlocked", "✓ مفتوح")}</span>
             )}
           </div>
         );

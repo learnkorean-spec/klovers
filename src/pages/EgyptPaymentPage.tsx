@@ -642,7 +642,7 @@ const EgyptPaymentPage = () => {
                       <Sparkles className="h-5 w-5 text-primary" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-1">{t("payment.upgradeAvailable")}</p>
+                      <p className="text-xs font-semibold text-foreground uppercase tracking-widest mb-1">{t("payment.upgradeAvailable")}</p>
                       <h3 className="font-bold text-foreground mb-1">{t("payment.upgradeTitle")}</h3>
                       <p className="text-sm text-muted-foreground mb-3">
                         {t("payment.upgradeDesc")}

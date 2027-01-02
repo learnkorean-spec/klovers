@@ -1,3 +1,4 @@
+import KloverIcon from "@/components/KloverIcon";
 import { de, deT } from "@/i18n/deRuntime";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -130,7 +131,7 @@ const HangulMiniGame = ({ totalGames }: { totalGames: number }) => {
 
       {done ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6 text-center">
-          <p className="text-5xl" aria-hidden="true">{xp >= 40 ? "🏆" : "👏"}</p>
+          <KloverIcon name={xp >= 40 ? "game-crown" : "game-klobi-thumbsup"} className="h-20 w-20" />
           <p className="text-3xl font-extrabold text-klovers-yellow" dir="ltr">+{xp} XP</p>
           <p className="max-w-xs text-sm text-ivory/80">
             {tr(

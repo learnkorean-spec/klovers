@@ -78,7 +78,7 @@ export function AnalyticsSection() {
               <>
                 <div className="mb-4 p-4 rounded-lg bg-primary/5 border border-primary/20">
                   <p className="text-sm text-muted-foreground">{tr("Total XP (Last 8 weeks)", "مجموع النقاط (آخر 8 أسابيع)")}</p>
-                  <p className="text-3xl font-bold text-primary">{totalXp}</p>
+                  <p className="text-3xl font-bold text-foreground">{totalXp}</p>
                 </div>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={weeklyXp} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>

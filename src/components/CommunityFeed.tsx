@@ -144,7 +144,7 @@ export default function CommunityFeed() {
                 <span className="text-2xl" aria-hidden="true">{badge.emoji}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground truncate">
-                    <span className="text-primary">{item.displayName}</span>
+                    <span className="text-foreground">{item.displayName}</span>
                     {" earned "}
                     <span className="font-semibold">{badge.name}</span>
                   </p>

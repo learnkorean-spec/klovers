@@ -159,7 +159,7 @@ export default function GrammarMasteryPathMap({ lessons, lessonProgress, userId,
                     >
                       <span className="text-2xl">{lesson.emoji}</span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-primary uppercase tracking-wide truncate">
+                        <p className="text-xs font-semibold text-foreground uppercase tracking-wide truncate">
                           {isAr
                             ? `نمط ${lesson.sort_order}`
                             : deT`Pattern ${lesson.sort_order}`}

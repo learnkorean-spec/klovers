@@ -200,7 +200,7 @@ const DialogueFillGame = ({ onGameComplete }: { onGameComplete?: (score: number,
           <h2 className="text-2xl font-bold text-foreground">{tr("Conversation Complete!", "اكتملت المحادثة!")}</h2>
           <p className="text-muted-foreground mt-1">{tr("You got", "النتيجة")} {score} {tr("out of", "من")} {totalRounds} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         </div>
-        <div className="text-4xl font-bold text-primary">{pct >= 80 ? tr("Excellent!", "ممتاز!") : pct >= 60 ? tr("Good job!", "أحسنت!") : tr("Keep practicing!", "واصل التدريب!")}</div>
+        <div className="text-4xl font-bold text-foreground">{pct >= 80 ? tr("Excellent!", "ممتاز!") : pct >= 60 ? tr("Good job!", "أحسنت!") : tr("Keep practicing!", "واصل التدريب!")}</div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
     );

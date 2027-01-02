@@ -180,7 +180,7 @@ const HomeGamesSection = () => {
                 {/* Badge: Hot (charcoal) or Free. Top corner, opposite the drawing. */}
                 {HOT_GAME_IDS.has(game.id) ? (
                   <span className="absolute end-3 top-3 rounded-full bg-charcoal px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ivory">
-                    {tr("Hot", "رائج")} 🔥
+                    {tr("Hot", "رائج")}
                   </span>
                 ) : isFree ? (
                   <span className={`absolute end-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${look.badge}`}>
@@ -243,7 +243,7 @@ const HomeGamesSection = () => {
             </div>
           </div>
           <div className="flex gap-2 text-xs shrink-0">
-            {[tr("🥇 Top Learner", "🥇 الأفضل"), tr("🔥 On Fire", "🔥 مندفع"), tr("📚 Scholar", "📚 باحث")].map((b) => (
+            {[tr("Top Learner", "الأفضل"), tr("On Fire", "مندفع"), tr("Scholar", "باحث")].map((b) => (
               <span key={b} className="rounded-md bg-klovers-yellow px-2.5 py-1 font-bold text-charcoal">{b}</span>
             ))}
           </div>

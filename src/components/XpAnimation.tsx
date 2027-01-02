@@ -137,7 +137,7 @@ export function StreakCelebration({
               <span
                 className={cn(
                   "text-xs font-bold",
-                  day.isToday ? "text-primary" : "text-muted-foreground"
+                  day.isToday ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 {day.label}
@@ -235,7 +235,7 @@ export function LeaguePromotionModal({
               {leagueName(from, isAr ? "ar" : "en")} {isAr ? "←" : "→"}{" "}
             </span>
           )}
-          <span className="font-bold text-primary">{leagueName(to, isAr ? "ar" : "en")}</span>
+          <span className="font-bold text-foreground">{leagueName(to, isAr ? "ar" : "en")}</span>
         </p>
         <p className="text-sm text-muted-foreground mb-6">
           {isAr
@@ -307,7 +307,7 @@ export function MissionCompleteOverlay({ lessonTitle, xpEarned, onContinue }: {
           {isAr ? "اكتملت المهمة!" : isId ? "Misi Selesai!" : de("Mission Complete!")}
         </h2>
         <p className="text-muted-foreground mb-4">{lessonTitle}</p>
-        <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary font-bold text-lg mb-6">
+        <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-foreground font-bold text-lg mb-6">
           <Zap className="h-5 w-5" /> {xpLabel(xpEarned, isAr, isId)}
         </div>
         <button

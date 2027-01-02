@@ -1,3 +1,4 @@
+import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
@@ -7,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trophy, ArrowRight, MapPin } from "lucide-react";
 
 interface Situation {
-  emoji: string;
+  icon: KloverIconName;
   context: string;
   setting: string;
   goal: string;
@@ -18,7 +19,7 @@ interface Situation {
 
 const SITUATIONS: Situation[] = [
   {
-    emoji: "🏪",
+    icon: "world-vocab-market",
     context: "You enter a Korean store and the shopkeeper greets you.",
     setting: "Shop",
     goal: "Politely greet back and let them know you're just browsing.",
@@ -27,7 +28,7 @@ const SITUATIONS: Situation[] = [
     explanation: "그냥 구경할게요 = 'I'm just browsing.' Starting with 안녕하세요 is polite. -(으)ㄹ게요 expresses your intention.",
   },
   {
-    emoji: "📞",
+    icon: "game-chat-smile",
     context: "You call a Korean business and someone picks up.",
     setting: "Phone call",
     goal: "Politely say who you are and ask to speak with Mr. Kim.",
@@ -36,7 +37,7 @@ const SITUATIONS: Situation[] = [
     explanation: "On formal calls: introduce yourself first, then ask if the person is available using 계세요? (honorific for 있어요?).",
   },
   {
-    emoji: "🎂",
+    icon: "game-lucky-bag",
     context: "It's your Korean friend's birthday and they receive your gift.",
     setting: "Birthday",
     goal: "Wish them a happy birthday in Korean.",
@@ -45,7 +46,7 @@ const SITUATIONS: Situation[] = [
     explanation: "생일 축하해요! = Happy birthday! (polite). 생일 축하합니다! is more formal. Both are correct and warm.",
   },
   {
-    emoji: "🚌",
+    icon: "game-subway",
     context: "You're on a bus and an elderly person is standing.",
     setting: "Public transport",
     goal: "Offer your seat respectfully.",
@@ -54,7 +55,7 @@ const SITUATIONS: Situation[] = [
     explanation: "여기 앉으세요 = 'Please sit here.' Using -(으)세요 to an elder is the natural respectful offer of your seat.",
   },
   {
-    emoji: "🍽️",
+    icon: "bibimbap",
     context: "You're about to eat with Korean colleagues.",
     setting: "Meal",
     goal: "Say the traditional phrase before eating.",
@@ -63,7 +64,7 @@ const SITUATIONS: Situation[] = [
     explanation: "잘 먹겠습니다 = 'I will eat well': said before a meal as thanks to whoever prepared/provided the food. Essential Korean etiquette.",
   },
   {
-    emoji: "🎓",
+    icon: "diploma-scroll",
     context: "Your Korean teacher gave you feedback that really helped you improve.",
     setting: "Classroom",
     goal: "Thank your teacher sincerely in an appropriate way.",
@@ -72,7 +73,7 @@ const SITUATIONS: Situation[] = [
     explanation: "덕분에 = 'thanks to'. 덕분에 많이 늘었어요 = 'I improved a lot thanks to you.' Adding this personal acknowledgment makes the thank-you more sincere.",
   },
   {
-    emoji: "🏠",
+    icon: "game-hanok-cloud",
     context: "You arrive as a guest at a Korean person's home.",
     setting: "Someone's home",
     goal: "Say the phrase for entering someone's home as a guest.",
@@ -81,7 +82,7 @@ const SITUATIONS: Situation[] = [
     explanation: "실례합니다 = 'Excuse me / I'm intruding.' 들어가도 돼요? = 'May I come in?': polite way to announce your arrival.",
   },
   {
-    emoji: "🤧",
+    icon: "chat-annyeong",
     context: "Your Korean colleague sneezes loudly.",
     setting: "Office",
     goal: "Say the appropriate response in Korean.",
@@ -90,7 +91,7 @@ const SITUATIONS: Situation[] = [
     explanation: "건강하세요! = 'Be healthy!': a kind wish. Korean has no fixed 'Bless you!', and people often say nothing after a sneeze.",
   },
   {
-    emoji: "🍺",
+    icon: "game-hello-bubble",
     context: "An older Korean colleague pours you a drink at a company dinner.",
     setting: "Dinner / hoesik",
     goal: "Accept the drink properly using Korean drinking culture etiquette.",
@@ -99,7 +100,7 @@ const SITUATIONS: Situation[] = [
     explanation: "두 손으로 받다 = 'receive with two hands'. Receiving a drink with both hands from an elder is respectful Korean etiquette.",
   },
   {
-    emoji: "📸",
+    icon: "palace-blossoms",
     context: "You want to take a photo of a Korean person's traditional house.",
     setting: "Sightseeing",
     goal: "Ask politely if you can take a photo.",
@@ -182,12 +183,12 @@ const SituationPickGame = ({ onGameComplete }: { onGameComplete?: (score: number
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <span className="text-3xl">{s.emoji}</span>
+          <KloverIcon name={s.icon} className="h-12 w-12" />
           <Badge variant="secondary" className="gap-1"><MapPin className="h-3 w-3" />{tg(s.setting)}</Badge>
         </div>
         <p className="text-sm font-medium text-foreground leading-relaxed">{tg(s.context)}</p>
         <div className="bg-primary/5 rounded-xl px-3 py-2">
-          <p className="text-xs text-primary font-medium">{tr("Your goal:", "هدفك:")} {tg(s.goal)}</p>
+          <p className="text-xs text-foreground font-medium">{tr("Your goal:", "هدفك:")} {tg(s.goal)}</p>
         </div>
       </Card>
 

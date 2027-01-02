@@ -166,7 +166,7 @@ const AboutPage = () => {
         {/* Mid-page CTA */}
         <section className="py-16 bg-card border-y border-border">
           <div className="container mx-auto px-4 text-center max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">{isAr ? "البداية الآن" : isId ? "Siap untuk memulai?" : de("Ready to start?")}</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-3">{isAr ? "البداية الآن" : isId ? "Siap untuk memulai?" : de("Ready to start?")}</p>
             {/* Was "Join thousands of students learning Korean". The figure is
                 200+, and it counts students Reham has taught, not a crowd on
                 this site. */}

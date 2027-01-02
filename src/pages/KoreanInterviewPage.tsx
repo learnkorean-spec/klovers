@@ -450,7 +450,7 @@ export default function KoreanInterviewPage() {
                 </Button>
                 {!user && !authLoading && (
                   <p className="text-xs text-center text-muted-foreground">
-                    {t("koreanInterviewPage.authNotice")} <Link to="/login?redirect=/interview-training" className="text-primary underline">{t("koreanInterviewPage.authSignIn")}</Link>{t("koreanInterviewPage.authOr")}<Link to="/signup?redirect=/interview-training" className="text-primary underline">{t("koreanInterviewPage.authCreate")}</Link>{t("koreanInterviewPage.authPeriod")}
+                    {t("koreanInterviewPage.authNotice")} <Link to="/login?redirect=/interview-training" className="text-foreground underline">{t("koreanInterviewPage.authSignIn")}</Link>{t("koreanInterviewPage.authOr")}<Link to="/signup?redirect=/interview-training" className="text-primary underline">{t("koreanInterviewPage.authCreate")}</Link>{t("koreanInterviewPage.authPeriod")}
                   </p>
                 )}
               </CardContent>

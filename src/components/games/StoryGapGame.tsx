@@ -1,3 +1,4 @@
+import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
@@ -15,7 +16,7 @@ interface StoryGap {
 
 interface Story {
   title: string;
-  emoji: string;
+  icon: KloverIconName;
   level: string;
   parts: string[]; // even indices = text, odd indices = gap markers "[  ]"
   gaps: StoryGap[];
@@ -25,7 +26,7 @@ interface Story {
 const STORIES: Story[] = [
   {
     title: "민준의 아침",
-    emoji: "🌅",
+    icon: "calendar-blossom",
     level: "Intermediate",
     english: "Minjun's Morning",
     parts: [
@@ -44,7 +45,7 @@ const STORIES: Story[] = [
   },
   {
     title: "서울 여행",
-    emoji: "🗼",
+    icon: "namsan-tower",
     level: "Intermediate",
     english: "A Trip to Seoul",
     parts: [
@@ -63,7 +64,7 @@ const STORIES: Story[] = [
   },
   {
     title: "한국어 공부",
-    emoji: "📚",
+    icon: "books-stack",
     level: "Beginner–Intermediate",
     english: "Studying Korean",
     parts: [
@@ -82,7 +83,7 @@ const STORIES: Story[] = [
   },
   {
     title: "카페에서",
-    emoji: "☕",
+    icon: "world-conversation-cafe",
     level: "Beginner",
     english: "At the Café",
     parts: [
@@ -101,7 +102,7 @@ const STORIES: Story[] = [
   },
   {
     title: "날씨가 추워요",
-    emoji: "❄️",
+    icon: "hanok-cherry-tree",
     level: "Intermediate",
     english: "The Weather is Cold",
     parts: [
@@ -208,7 +209,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
         );
       }
       if (isCurrentGap) {
-        return <span key={i} className="inline-block border-b-2 border-primary text-primary font-bold px-2 min-w-[3rem] text-center">___</span>;
+        return <span key={i} className="inline-block border-b-2 border-primary text-foreground font-bold px-2 min-w-[3rem] text-center">___</span>;
       }
       return <span key={i} className="inline-block border-b-2 border-muted-foreground/30 px-2 min-w-[3rem] text-center text-muted-foreground">___</span>;
     });
@@ -235,7 +236,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
       <div className="flex flex-col gap-5 max-w-xl mx-auto px-2">
         <Card className="p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">{story.emoji}</span>
+            <KloverIcon name={story.icon} className="h-10 w-10" />
             <div>
               <p className="font-bold text-foreground"><bdi>{story.title}</bdi></p>
               <p className="text-xs text-muted-foreground">{tg(story.english)}</p>
@@ -266,7 +267,7 @@ const StoryGapGame = ({ onGameComplete }: { onGameComplete?: (score: number, tot
       {/* Story */}
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <span className="text-2xl">{story.emoji}</span>
+          <KloverIcon name={story.icon} className="h-10 w-10" />
           <div>
             <p className="font-bold text-foreground"><bdi>{story.title}</bdi></p>
             <Badge variant="secondary" className="text-xs">{tg(story.level)}</Badge>

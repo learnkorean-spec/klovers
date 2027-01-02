@@ -184,7 +184,7 @@ const ExitIntentModal = () => {
                 <Gift className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <p className="text-xs font-bold text-primary uppercase tracking-widest mb-0.5">
+                <p className="text-xs font-bold text-foreground uppercase tracking-widest mb-0.5">
                   {isAr ? "قبل المغادرة" : de("Before you go")}
                 </p>
                 <h3 className="text-lg font-black text-foreground leading-tight">

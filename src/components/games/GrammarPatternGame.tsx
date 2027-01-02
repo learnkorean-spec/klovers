@@ -1,3 +1,4 @@
+import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { useGameText } from "@/i18n/useGameText";
 import { useTr } from "@/i18n/useTr";
 import { useState, useRef, useEffect } from "react";
@@ -18,7 +19,7 @@ interface PatternQuestion {
 interface GrammarLevel {
   level: number;
   title: string;
-  emoji: string;
+  icon: KloverIconName;
   description: string;
   questions: PatternQuestion[];
 }
@@ -27,7 +28,7 @@ const LEVELS: GrammarLevel[] = [
   {
     level: 1,
     title: "Connecting Actions",
-    emoji: "🔗",
+    icon: "game-particle-puzzle",
     description: "Pattern: V + -고 (and then / and)",
     questions: [
       {
@@ -59,7 +60,7 @@ const LEVELS: GrammarLevel[] = [
   {
     level: 2,
     title: "Cause & Effect",
-    emoji: "💡",
+    icon: "lightbulb-sprout",
     description: "Pattern: V/A + -아/어서 (because / so)",
     questions: [
       {
@@ -91,7 +92,7 @@ const LEVELS: GrammarLevel[] = [
   {
     level: 3,
     title: "Conditions & Hypotheticals",
-    emoji: "🔀",
+    icon: "game-flashcard-han",
     description: "Pattern: V/A + -(으)면 (if / when)",
     questions: [
       {
@@ -123,7 +124,7 @@ const LEVELS: GrammarLevel[] = [
   {
     level: 4,
     title: "Ability & Permission",
-    emoji: "💪",
+    icon: "growth-chart",
     description: "Pattern: V + -(으)ㄹ 수 있다/없다 (can/cannot)",
     questions: [
       {
@@ -155,7 +156,7 @@ const LEVELS: GrammarLevel[] = [
   {
     level: 5,
     title: "Desire & Intention",
-    emoji: "🎯",
+    icon: "game-checklist-pencil",
     description: "Patterns: -고 싶다 (want to) · -(으)려고 하다 (intend to)",
     questions: [
       {
@@ -263,7 +264,7 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
         <h2 className="text-2xl font-bold">{tr("All 5 Levels Complete!", "اكتملت المستويات الخمسة!")}</h2>
         <p className="text-muted-foreground">{score}/{totalAnswered} {tr("correct (", "إجابة صحيحة (")}{pct}%)</p>
         <div className="flex gap-2 flex-wrap justify-center">
-          {LEVELS.map(l => <span key={l.level} className="text-2xl">{l.emoji}</span>)}
+          {LEVELS.map(l => <KloverIcon key={l.level} name={l.icon} className="h-9 w-9" />)}
         </div>
         <Button onClick={restart} className="gap-2"><RotateCcw className="h-4 w-4" /> {tr("Play Again", "العب مرة أخرى")}</Button>
       </div>
@@ -274,13 +275,13 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
   if (levelDone) {
     return (
       <div className="flex flex-col items-center gap-6 py-10 text-center px-4 max-w-md mx-auto">
-        <div className="text-6xl">{level.emoji}</div>
+        <KloverIcon name={level.icon} className="mx-auto h-20 w-20" />
         <h2 className="text-2xl font-bold">{tr("Level", "المستوى")} {level.level} {tr("Complete!", "اكتمل!")}</h2>
         <p className="text-muted-foreground text-sm">{tg(level.title)}: {tg(level.description)}</p>
         {currentLevel + 1 < LEVELS.length && (
           <Card className="p-4 w-full text-start bg-primary/5 border-primary/20">
             <p className="text-xs text-muted-foreground mb-1">{tr("Next up:", "التالي:")}</p>
-            <p className="font-bold text-foreground">{LEVELS[currentLevel + 1].emoji} {tr("Level", "المستوى")} {LEVELS[currentLevel + 1].level}: {LEVELS[currentLevel + 1].title}</p>
+            <p className="font-bold text-foreground">{tr("Level", "المستوى")} {LEVELS[currentLevel + 1].level}: {LEVELS[currentLevel + 1].title}</p>
             <p className="text-sm text-muted-foreground">{LEVELS[currentLevel + 1].description}</p>
           </Card>
         )}
@@ -297,13 +298,13 @@ const GrammarPatternGame = ({ onGameComplete }: { onGameComplete?: (score: numbe
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {LEVELS.map((l, i) => (
           <div key={l.level} className={`flex items-center gap-1 flex-shrink-0 px-2 py-1 rounded-lg text-xs font-medium transition-colors ${i === currentLevel ? "bg-primary text-primary-foreground" : i < currentLevel ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300" : "bg-muted text-muted-foreground"}`}>
-            {i < currentLevel ? "✓" : l.emoji} {tr("Lv", "م")}{l.level}
+            {i < currentLevel && "✓ "}{tr("Lv", "م")}{l.level}
           </div>
         ))}
       </div>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{level.emoji} {tg(level.title)}</span>
+        <span className="inline-flex items-center gap-1.5"><KloverIcon name={level.icon} className="h-6 w-6" />{tg(level.title)}</span>
         <span className="font-medium text-foreground">{score} {tr("correct", "صحيحة")}</span>
       </div>
       <div className="h-1.5 bg-muted rounded-full overflow-hidden">
