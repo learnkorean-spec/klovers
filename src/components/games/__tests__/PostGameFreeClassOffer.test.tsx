@@ -5,6 +5,12 @@ import { MemoryRouter } from "react-router-dom";
 const logGameEvent = vi.fn();
 vi.mock("@/lib/leadTracking", () => ({ logGameEvent: (...a: unknown[]) => logGameEvent(...a) }));
 
+let nextClass: string | null = null;
+vi.mock("@/components/NextFreeClassTime", () => ({
+  useNextFreeClass: () => nextClass,
+  freeClassHref: (n: string | null) => (n ? "/trial-booking" : "/free-trial"),
+}));
+
 import { PostGameFreeClassOffer, NudgeFreeClassLink } from "@/components/games/PostGameFreeClassOffer";
 
 let ioCallback: ((entries: { isIntersecting: boolean }[]) => void) | null = null;
@@ -20,6 +26,7 @@ const scrollIntoView = vi.fn();
 
 beforeEach(() => {
   logGameEvent.mockReset();
+  nextClass = null;
   scrollIntoView.mockReset();
   ioCallback = null;
   vi.stubGlobal("IntersectionObserver", FakeIO);
@@ -40,6 +47,13 @@ describe("PostGameFreeClassOffer", () => {
     const ar = screen.getByRole("link", { name: "احجز حصتك المجانية" });
     expect(ar.getAttribute("href")).toBe("/free-trial");
     expect(screen.queryByText("حجز مجانًا")).toBeNull();
+  });
+
+  it("names the next class and opens the times when one is open", () => {
+    nextClass = "Next class: Friday, January 8, 11:00 AM, your time";
+    banner();
+    expect(screen.getByText(nextClass)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Book my free class" }).getAttribute("href")).toBe("/trial-booking");
   });
 
   it("still tracks the click as post_game_cta_clicked, with the game and placement", () => {

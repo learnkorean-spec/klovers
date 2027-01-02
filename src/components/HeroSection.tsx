@@ -39,7 +39,7 @@ const heroVideo = "/videos/hero-korea-video-new.mp4";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { logLeadEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
-import { useUpcomingTrialSlots, viewerTimezone } from "@/hooks/useUpcomingTrialSlots";
+import { pickNextSlot, useUpcomingTrialSlots, viewerTimezone } from "@/hooks/useUpcomingTrialSlots";
 
 /**
  * The first screen.
@@ -127,11 +127,9 @@ const HeroSection = () => {
   const nextClass = useMemo(() => {
     // Bahasa visitors see English-taught classes, same as any other
     // non-Arabic visitor (see translations.ts's "id" block comment).
-    const want = isAr ? "ar" : "en";
-    const mine = slots.find((s) => (s.language ?? "").toLowerCase().startsWith(want));
-    const next = mine ?? slots[0];
-    if (!next) return null;
     const tz = viewerTimezone();
+    const next = pickNextSlot(slots, isAr, tz);
+    if (!next) return null;
     const locale = isAr ? "ar-EG" : isId ? "id-ID" : language === "de" ? de("de-DE") : language === "zh" ? de("zh-CN") : "en-US";
     const day = next.startsAt.toLocaleDateString(locale, { weekday: "long", month: "short", day: "numeric", timeZone: tz });
     const time = next.startsAt.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", hour12: language !== "de" && language !== "zh", timeZone: tz });

@@ -153,3 +153,27 @@ export function viewerTimezone(): string {
     return "Africa/Cairo";
   }
 }
+
+/** Hours a person is likely to say yes to, on their own clock. */
+const DAY_STARTS = 8;
+const DAY_ENDS = 22;
+
+const localHour = (d: Date, tz: string): number =>
+  Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: tz }).format(d));
+
+/**
+ * The one class worth naming to this visitor: taught in their language, and at
+ * an hour they are awake. The list also holds a 04:00 Cairo class that exists
+ * for the USA, and a class that is 3 am in Sydney, so "soonest" alone can offer
+ * a time nobody would take. Falls back to the soonest in their language, then
+ * to the soonest of all.
+ */
+export function pickNextSlot(slots: UpcomingTrialSlot[], isAr: boolean, tz: string): UpcomingTrialSlot | null {
+  const want = isAr ? "ar" : "en";
+  const mine = slots.filter((s) => (s.language ?? "").toLowerCase().startsWith(want));
+  const awake = mine.find((s) => {
+    const h = localHour(s.startsAt, tz);
+    return h >= DAY_STARTS && h < DAY_ENDS;
+  });
+  return awake ?? mine[0] ?? slots[0] ?? null;
+}

@@ -15,6 +15,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import UpcomingSessionsCard from "@/components/UpcomingSessionsCard";
 import MyTrialClassCard from "@/components/MyTrialClassCard";
+import NextFreeClassTime from "@/components/NextFreeClassTime";
 import StudentPrimaryAction from "@/components/StudentPrimaryAction";
 import type { PrimarySession } from "@/components/StudentPrimaryAction";
 import StudentAttendanceRequest from "@/components/StudentAttendanceRequest";
@@ -798,6 +799,7 @@ const StudentDashboard = () => {
               enrolment, and "pay for a course" was the big button while the
               free class was the quiet one beside it. Of 44 recent signups who
               never booked, 5 ever saw the trial page. */}
+          <NextFreeClassTime />
           <div className="flex flex-col sm:flex-row gap-2">
             <Button size="lg" onClick={() => navigate("/free-trial")} className="flex-1">{t("dashboardPage.bookFreeTrial")}</Button>
             <Button variant="outline" onClick={() => navigate("/enroll-now")} size="lg" className="flex-1">{t("dashboardPage.enrollNow")}</Button>
