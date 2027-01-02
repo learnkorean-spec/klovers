@@ -23,3 +23,10 @@ the fonts did not load (the paths in `build.py` are relative to `out/`).
 `python3 make_en.py` builds `out-en/book-1-en.pdf` (176 pages): the same units, pictures and answer key, left to right.
 English text lives in `en.json` (Arabic source string -> English). If a unit's Arabic text changes, add its new line there;
 the build stops on any string with no English.
+
+
+## Line by line check, 2 January 2027
+
+All 24 units, the answer key and the English text were read and corrected. Some Arabic notes hold invisible direction marks
+(U+200F beside a bracket that touches Korean, U+2066 and U+2069 around a Korean sentence). Keep them: without them the brackets
+turn over and the Korean is shown in the wrong order. The same marks are in the keys of `en.json`.
