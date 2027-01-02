@@ -384,7 +384,7 @@ mint-green tail with small spikes.
 
 ## ١١. ما لم أتحقق منه (بصراحة)
 
-1. **`public/videos/hero-korea-video-new.mp4` (32MB)** — لا يوجد `ffmpeg` على هذا الجهاز، فلم
+1. (اتحل 2 يناير 2027: نسختين 3.6 و1.6 ميجا بدل 32) **`public/videos/hero-korea-video-new.mp4` (32MB)** — لا يوجد `ffmpeg` على هذا الجهاز، فلم
    أستطع استخراج إطار وفحصه. هو فيديو الهيرو الحيّ (`HeroSection.tsx:15`). **يحتاج فحصًا بشريًا**
    للتأكد أنه تصوير حقيقي وليس أنيميشن.
 2. **أيقونات `public/assets/icons/library/*.png`** — الـ20 ملفًا الكبيرة: فحصت منها

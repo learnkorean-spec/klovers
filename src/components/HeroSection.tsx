@@ -1,7 +1,7 @@
 import { de } from "@/i18n/deRuntime";
 import { useRef, useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import KloverIcon, { type KloverIconName } from "@/components/KloverIcon";
 import { TapCluby } from "@/components/TapCluby";
@@ -35,7 +35,9 @@ const HERO_SRCSET = import.meta.env.PROD
   ? [828, 1200, 1920].map((w) => `/_vercel/image?url=%2Fhero-learner-v2.jpg&w=${w}&q=70 ${w}w`).join(", ")
   : undefined;
 const HERO_SIZES = "(max-width: 767px) 155vh, 100vw";
-const heroVideo = "/videos/hero-korea-video-new.mp4";
+/** The same Seoul street film in two crops, 9 s, no sound, looping without a cut (2 Jan 2027). */
+const HERO_VIDEO_WIDE = "/videos/hero-korea-street-wide.mp4";
+const HERO_VIDEO_PHONE = "/videos/hero-korea-street-phone.mp4";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { logLeadEvent, trackAndOpenWhatsApp } from "@/lib/leadTracking";
 import { WHATSAPP_BASE } from "@/lib/siteConfig";
@@ -152,30 +154,13 @@ const HeroSection = () => {
   const [videoReady, setVideoReady] = useState(false);
 
   /*
-   * THE HERO VIDEO IS 32.5 MB AND NOW LOADS ONLY ON A CLICK.
+   * THE HERO VIDEO LOADS ONLY ON A CLICK.
    *
-   * It used to start itself two seconds after load, behind three gates
-   * (reduced-motion, saveData, and a "not slow" connection test). The gates
-   * were right and the default was still wrong: on wifi, without data-saver,
-   * every visitor paid 32.5 MB - roughly 160x the weight of every other asset
-   * on the page combined - for a loop that plays behind a headline they are
-   * trying to read. A gate that most visitors pass is not a gate.
-   *
-   * So the default is now "not fetched". The poster below carries the same
-   * image, so the section is complete without it; the <video> renders with no
-   * `src` at all (which is what guarantees no request) and gets one only when
-   * someone presses Play. That is also the honest reading of WCAG 2.2.2: the
-   * motion is user-initiated, so it needs no pause control.
-   *
-   * `saveData` hides the button rather than honouring it on click. A visitor
-   * who turned data-saver on told the browser, in the only place the browser
-   * lets them, not to spend bytes on decoration - and a Play button is an
-   * invitation to spend 32.5 of them.
-   *
-   * Known limit: this cannot make the file smaller. There is no ffmpeg in this
-   * workspace, so re-encoding the MP4 to a few MB has to happen off-machine.
-   * Until then this is the lever: the video still exists for anyone who wants
-   * it, and nobody downloads it by accident.
+   * It was one 32.5 MB file. Since 2 Jan 2027 it is 1.6 MB on phones and
+   * 3.6 MB on wider screens. It still is not fetched by itself: that is more
+   * than the rest of the page together, for a loop behind the headline. The
+   * <video> has no `src` (so no request) until someone presses Play, and the
+   * same button stops it again. `saveData` hides the button.
    */
   const [offerVideo] = useState(() => {
     try {
@@ -186,13 +171,21 @@ const HeroSection = () => {
     }
   });
 
-  const playVideo = () => {
+  const [videoOn, setVideoOn] = useState(false);
+  const toggleVideo = () => {
     const video = videoRef.current;
-    // `video.src` is "" until the first press, so this is idempotent.
-    if (!video || video.src) return;
-    video.src = heroVideo;
-    video.load();
-    video.play().catch(() => {});
+    if (!video) return;
+    if (videoOn) {
+      video.pause();
+      setVideoOn(false);
+      return;
+    }
+    if (!video.src) {
+      video.src = window.matchMedia("(max-width: 767px)").matches ? HERO_VIDEO_PHONE : HERO_VIDEO_WIDE;
+      video.load();
+    }
+    setVideoOn(true);
+    video.play().catch(() => setVideoOn(false));
   };
 
   /** The board's four promise cards, under the photo. */
@@ -247,12 +240,11 @@ const HeroSection = () => {
           fetchPriority="high"
           decoding="async"
           className={`absolute inset-0 w-full h-full object-cover object-[5%_center] lg:object-[50%_18%] transition-opacity duration-1000 motion-safe:animate-ken-burns brightness-110 saturate-[1.15] ${
-            videoReady ? "opacity-0" : "opacity-100"
+            videoOn && videoReady ? "opacity-0" : "opacity-100"
           }`}
         />
         {/* Always rendered, never sourced. A <video> with no `src` makes no
-            request, which is what makes "do not fetch 32.5 MB" the default
-            rather than a race against a timer. */}
+            request until someone presses Play. */}
         <video
           ref={videoRef}
           preload="none"
@@ -262,7 +254,7 @@ const HeroSection = () => {
           aria-hidden="true"
           onCanPlay={() => setVideoReady(true)}
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-            videoReady ? "opacity-100" : "opacity-0"
+            videoOn && videoReady ? "opacity-100" : "opacity-0"
           }`}
         />
 
@@ -392,16 +384,17 @@ const HeroSection = () => {
         {/* The video's only door. Top-end, under the header and clear of the
             centred content column on every breakpoint, because the button must
             not become a sixth thing competing with the headline, paragraph,
-            action, proof line and next-class chip. It disappears once the
-            video is playing. */}
-        {offerVideo && !videoReady && (
+            action, proof line and next-class chip. Press again to stop. */}
+        {offerVideo && (
           <button
             type="button"
-            onClick={playVideo}
+            onClick={toggleVideo}
             className="absolute top-24 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-ivory/35 bg-charcoal/70 px-4 text-xs font-semibold text-ivory backdrop-blur-sm transition-colors hover:border-ivory/60 hover:bg-charcoal/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-            {isAr ? "تشغيل الفيديو" : isId ? "Putar video" : de("Play video")}
+            {videoOn ? <Pause className="h-4 w-4 fill-current" aria-hidden="true" /> : <Play className="h-4 w-4 fill-current" aria-hidden="true" />}
+            {videoOn
+              ? isAr ? "إيقاف الفيديو" : isId ? "Hentikan video" : de("Stop video")
+              : isAr ? "تشغيل الفيديو" : isId ? "Putar video" : de("Play video")}
           </button>
         )}
       </section>
