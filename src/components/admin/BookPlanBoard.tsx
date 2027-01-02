@@ -35,6 +35,7 @@ const STATE_ICON: Record<BookState, typeof CheckCircle2> = {
 };
 
 function ar(n: number) {
+  if (adminLang() === "en") return String(n);
   return String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
 }
 
@@ -115,7 +116,7 @@ export default function BookPlanBoard() {
             <thead>
               <tr className="bg-[#2E2E2E] text-[#FFFF00]">
                 {["المستوى", "TOPIK", "الحصص", "الحالة"].map((h) => (
-                  <th key={h} className="whitespace-nowrap p-2.5 text-right text-xs font-extrabold">
+                  <th key={h} className="whitespace-nowrap p-2.5 text-start text-xs font-extrabold">
                     {h}
                   </th>
                 ))}
@@ -213,7 +214,7 @@ export default function BookPlanBoard() {
                 <div className="flex items-center gap-2 text-sm font-extrabold">
                   <AlertTriangle className="h-4 w-4 text-destructive" /> {b.titleAr}
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">{b.bodyAr}</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{b.bodyAr.replace(/<\/?b>|\*\*/g, "")}</p>
               </CardContent>
             </Card>
           ))}

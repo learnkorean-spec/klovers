@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { startAdminArabic, toArabic, toEnglish } from "../adminArabic";
 import dict from "@/i18n/adminAr.json";
 import dictEn from "@/i18n/adminEn.json";
+import { BOOK_BLOCKERS, BOOK_LADDER, BOOK_RULES, BOOK_SHELF } from "@/constants/bookPlan";
 
 const d = { ...dict, "# classes left": "فاضل # حصص" } as Record<string, string>;
 
@@ -26,6 +27,14 @@ describe("admin in Arabic", () => {
     expect(toEnglish("طلاب نشطين", en)).toBe("Active students");
     expect(toEnglish("فاطمه", en)).toBeNull();
     expect(Object.values(en).filter((v) => /[\u0600-\u06FF]/.test(v))).toEqual([]);
+  });
+  it("has English for every line of the book plan", () => {
+    const en = dictEn as Record<string, string>;
+    const lines = [
+      ...BOOK_SHELF.flatMap((b) => [b.titleAr, b.noteAr, b.statusAr]), ...BOOK_LADDER.flatMap((l) => [l.nameAr, l.statusAr]),
+      ...BOOK_RULES.flatMap((r) => [r.titleAr, ...r.pointsAr]), ...BOOK_BLOCKERS.flatMap((b) => [b.titleAr, b.bodyAr.replace(/<\/?b>|\*\*/g, "")]),
+    ];
+    expect(lines.filter((l) => toEnglish(l, en) === null)).toEqual([]);
   });
   it("paints the page, follows changes and skips fields", async () => {
     document.body.innerHTML = '<div data-admin-root lang="ar"><button title="Refresh">Save</button></div><textarea>Save</textarea><p id="p">Paid</p>';
