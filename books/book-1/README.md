@@ -17,3 +17,9 @@ Korean, conversation scene images, audio for the remaining pages.
 
 Needs `pip install pymupdf qrcode pillow`. A correct build is 185 pages with Cairo embedded; about 155 to 160 pages means
 the fonts did not load (the paths in `build.py` are relative to `out/`).
+
+## English edition
+
+`python3 make_en.py` builds `out-en/book-1-en.pdf` (176 pages): the same units, pictures and answer key, left to right.
+English text lives in `en.json` (Arabic source string -> English). If a unit's Arabic text changes, add its new line there;
+the build stops on any string with no English.

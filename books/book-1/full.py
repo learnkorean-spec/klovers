@@ -61,7 +61,7 @@ EXTRA_CSS = """
 .op .osub{margin:0 0 5mm;font-size:11pt;line-height:1.8;color:#444}
 .op .ogoals{margin:0 0 6mm;padding:4mm 5mm;list-style:none;font-size:10.5pt;line-height:1.9;background:#fff;border:.4mm solid #1a1a1a;border-radius:3mm}.op .ogoals li{position:relative;padding-right:5mm}
 .op .ogoals li:before{content:"";position:absolute;right:0;top:2.3mm;width:2.2mm;height:2.2mm;border-radius:50%;background:#FFFF00;border:.3mm solid #1a1a1a}
-.op .opills{display:flex;gap:2.5mm;flex-wrap:wrap}.op .opills span{background:#FFFF00;border:.3mm solid #1a1a1a;border-radius:5mm;padding:.8mm 3.5mm;font-size:8.5pt;font-weight:700}
+.op .opills{display:flex;gap:2.5mm;flex-wrap:wrap}.op .opills span{background:#FFFF00;border:.3mm solid #1a1a1a;border-radius:5mm;padding:.8mm 3.5mm;font-size:8.5pt;font-weight:700}.op .opills span span{background:none;border:0;padding:0}
 .op .oft{position:absolute;bottom:0;left:0;right:0;height:9mm;display:flex;justify-content:space-between;align-items:center;padding:0 8mm;font-size:6.5pt;color:#555;border-top:.2mm solid #1a1a1a;z-index:3}
 
 .ac{border:.3mm solid #1a1a1a;border-radius:2.5mm;padding:1.6mm 2.6mm;margin:1.6mm 0;font-size:8pt;background:#FFF9EC}
