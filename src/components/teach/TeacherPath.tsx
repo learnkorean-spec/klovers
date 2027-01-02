@@ -9,7 +9,7 @@ export default function TeacherPath({ layout = "column" }: { layout?: "column" |
   const stages: { icon: KloverIconName; title: string; body: string }[] = [
     {
       icon: "game-topik-sheet", title: tr("Apply", "التقديم", "Lamar"),
-      body: tr("Four short steps, about 3 minutes.", "أربع خطوات قصيرة في نحو 3 دقائق.", "Empat langkah singkat, sekitar 3 menit."),
+      body: tr("Four short steps, about 3 minutes.", "أربع خطوات قصيرة في نحو ٣ دقائق.", "Empat langkah singkat, sekitar 3 menit."),
     },
     {
       icon: "chat-annyeong", title: tr("We read it and reply", "نقرأ الطلب ونرد", "Kami baca dan balas"),
