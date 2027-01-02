@@ -80,7 +80,7 @@ export const BOOK_SHELF: PlannedBook[] = [
   {
     cover: "cover_b2",
     titleAr: "المستوى ٢ · مقهى المحادثة",
-    noteAr: "٢٤ حصة · القواعد ٣٣–٦٥ · ٢٩٤ صفحة · كل المشاهد مركّبة",
+    noteAr: "٢٤ حصة · القواعد ٣٣–٦٥ · ٢٩٤ صفحة · النسخة الجديدة على رف Archive",
     state: "partial",
     statusAr: "ينتظر مراجعة الكوري",
     bookId: "book-2",

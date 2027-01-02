@@ -15,6 +15,10 @@ import pymupdf as M
 ROOT = pathlib.Path(__file__).resolve().parent
 FONTS = ROOT.parent / "book-1" / "fonts"
 AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+FROM_AR = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+num_ar = lambda n: str(n).translate(AR)
+CREAM = (1, .9765, .9255)
+LAST = [("حصص تنقلك", "أربع وعشرون وحدة تنقلك من الكلمة المفردة إلى الجملة الكاملة. تتعلّم فيها كيف تصف، وكيف"), ("قواعد من توبيك", "٣٣ قاعدة من توبيك ١"), ("ثمانون كلمة", "أكثر من ٣٠٠ كلمة بالصور"), ("ست محادثات", "٢٠ محادثة كاملة"), ("واجب كتابة", "واجب كتابة لكل وحدة"), ("مكان الباركود", "QR")]
 SAND = (.9725, .9451, .8863)
 TITLES = json.load(open(ROOT / "titles.json"))            # unit -> Arabic title
 _L = json.load(open(ROOT / "lines.json"))
@@ -36,6 +40,7 @@ def recolour(doc):
             done.add(x); s = doc.xref_stream(x).decode("latin1")
             sand = "%.4f %.4f %.4f" % SAND
             t = re.sub(r"(?<![\d.])1 1 \.8(?:\d*)? (RG|rg)", lambda m: f"{sand} {m[1]}", s)
+            t = re.sub(r"1 \.894[0-9]* \.984[0-9]* (RG|rg)", lambda m: f"{sand} {m[1]}", t)
             def fix(m):
                 return f"{sand} RG {sand} rg\n/G3 gs" if m[1] in faint else m[0]
             t = re.sub(r"1 1 0 RG 1 1 0 rg\n/(\w+) gs", fix, t)
@@ -82,8 +87,26 @@ def main(src, dst, span=None):
         vocab = any("مفردات" in text_of(l) and l["bbox"][1] < 75 for l in lines)
         for l in lines:
             t = text_of(l).strip(); r = M.Rect(l["bbox"]); sp = l["spans"][0]; size, col = sp["size"], sp["color"]
-            m = re.match(r"^(.*?)—? ?([٠-٩]+) الحصة$", t)
-            if m and r.y1 < 36:                            # running head
+            if r.y0 > 555:                                 # footer: one page later, because of the page added after the cover
+                mid = [M.Rect(x["bbox"]) for x in l["spans"] if x["text"].strip() and 150 < x["bbox"][0] < 300]
+                if mid and i < len(doc) - 1:
+                    if not any(x[0] == i and x[2].startswith("الصفحة") for x in over.items): over.put(i, (165, 563, 262, 585), f"الصفحة {num_ar(i + 2)} من {num_ar(len(doc) + 1)}", 7.6, 0x595959, 400, "center", CREAM)
+                    kill += mid; continue
+            if i in (1, 2) and r.y0 > (175 if i == 1 else 128):                 # page numbers of the contents
+                for x in l["spans"]:
+                    q, tx = M.Rect(x["bbox"]), x["text"].strip()
+                    if q.x0 > 350 and re.match(r"^[٠-٩]+$", tx):
+                        over.put(i, (q.x0 - 12, q.y0, q.x1 + 12, q.y1), num_ar(int(tx[::-1].translate(FROM_AR)) + 1), x["size"], x["color"], align="center"); kill.append(q)
+            last = next((v for k, v in LAST if i == len(doc) - 1 and re.search(k, t)), None)
+            if last:
+                own = [M.Rect(x["bbox"]) for x in l["spans"] if "kloversegy" not in x["text"]]; kill += own
+                if last != "QR": over.put(i, (r.x0 - 25, r.y0, r.x1 + 25, r.y1) if r.y0 < 300 else (r.x0 - 60, r.y0, r.x1, r.y1), last, size, col, 400 if r.y0 < 300 else 700, "center" if r.y0 < 300 else "right")
+                continue
+            if r.y1 < 36 and re.search(r"[٠-٩]+ الحصة", t):  # running head (the logo may share the line)
+                r = M.Rect(next(x for x in reversed(l["spans"]) if "الحصة" in x["text"])["bbox"]); col, size = 0x2e2e2e, 8.8
+                own = [M.Rect(x["bbox"]) for x in l["spans"] if x["bbox"][0] > 86 or x["text"].strip() not in ("K", "كلوفرز") and x["bbox"][2] > 200]
+                for x in own: r |= x
+                r.x0 = max(r.x0, 100)
                 over.put(i, (r.x1 - 230, r.y0, r.x1, r.y1), f"الوحدة {str(unit_at(doc, i)).translate(AR)} — {TITLES[str(unit_at(doc, i))]}", size, col); kill.append(r); continue
             if re.match(r"^[٠-٩]+ الحصة$", t) and size < 10 and r.y0 > 300:   # opener pill
                 over.put(i, (r.x0 - 12, r.y0, r.x1 + 12, r.y1), f"الوحدة {str(unit_at(doc, i)).translate(AR)}", size, col, align="center"); kill.append(r); continue
@@ -135,10 +158,30 @@ def main(src, dst, span=None):
         if drop_gfx: pg.apply_redactions(images=M.PDF_REDACT_IMAGE_NONE, graphics=M.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED, text=M.PDF_REDACT_TEXT_NONE)
     for pno, dest, clip in moves: doc[pno].show_pdf_page(dest, base, pno, clip=clip)
     over.render(doc)
+    if not span: finish(doc)
     if span: doc.select(list(range(a - 1, b)))
     doc.save(dst, garbage=4, deflate=True, use_objstms=1)
     print("pages", len(doc), "moved rows", len(moves) // 2, "new words", len(over.items))
     for x in log: print("LEFT", *x)
+
+INTRO = [("وصف الأشياء والأشخاص بجملة كاملة", "لا بكلمة واحدة: «الخبز الذي أصنعه كل يوم»"), ("٣٣ قاعدة جديدة", "من القاعدة ٣٣ إلى ٦٥، استكمالًا للكتاب الأول"), ("٢٠ محادثة في مقهى المحادثة", "بالصوت: امسح الرمز المطبوع على صورة المحادثة"), ("أكثر من ٣٠٠ كلمة بالصور", "١٦ كلمة في كل وحدة، ومعها تدريب"), ("الاستعداد لامتحان TOPIK I", "أسئلة بنمط الامتحان وواجب كتابة في كل وحدة")]
+def finish(doc):
+    """A QR code in place of the "QR goes here" box, and the "what you will learn" page after the cover."""
+    import qrcode, io
+    q = qrcode.QRCode(border=1, box_size=8); q.add_data("https://kloversegy.com/ar"); q.make(); b = io.BytesIO(); q.make_image().save(b, format="PNG")
+    doc[-1].insert_image(M.Rect(324, 496, 360, 532), stream=b.getvalue())
+    css = "".join(f"@font-face{{font-family:{f};font-weight:{w};src:url({FONTS.as_uri()}/{n}-{w}-normal.woff2)}}" for f, n in (("Cairo", "cairo-arabic"), ("KR", "noto-sans-kr-korean")) for w in (400, 700))
+    rows = "".join(f'<div class="r"><b class="n">{num_ar(k + 1)}</b><div><b>{h}</b><p>{p}</p></div></div>' for k, (h, p) in enumerate(INTRO))
+    page = f"<!doctype html><html dir=rtl><meta charset=utf-8><style>{css}@page{{size:420pt 595.92pt;margin:0}}*{{margin:0;box-sizing:border-box}}body{{font-family:Cairo,'Liberation Sans';color:#2e2e2e;background:#FFF9EC;width:420pt;height:594pt;padding:44pt 32pt;-webkit-print-color-adjust:exact}}h1{{font-size:20pt;margin:8pt 0 4pt}}.u{{width:52pt;height:4pt;border-radius:2pt;background:#FFFF00;margin-bottom:16pt}}.r{{display:flex;gap:12pt;align-items:center;background:#fff;border:1.2pt solid #FFFF00;border-radius:12pt;padding:10pt 14pt;margin-bottom:10pt;font-size:12pt}}.n{{background:#FFFF00;border-radius:50%;width:28pt;height:28pt;line-height:28pt;text-align:center;flex:none}}p{{font-size:9.5pt;color:#595959}}.d{{background:#2e2e2e;color:#fff;border-radius:12pt;padding:12pt 16pt;font-size:10.5pt;margin-top:16pt}}.d b{{color:#FFFF00}}</style><h1>ماذا ستتعلّم في هذا الكتاب؟</h1><div class=u></div>{rows}<div class=d><b>٢٤ وحدة:</b> ٢٠ وحدة جديدة و٤ وحدات مراجعة، ومفتاح إجابات كامل في آخر الكتاب.</div></html>"
+    with tempfile.TemporaryDirectory() as tmp:
+        h = pathlib.Path(tmp) / "i.html"; h.write_text(page, encoding="utf-8"); p = pathlib.Path(tmp) / "i.pdf"
+        subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--no-pdf-header-footer", f"--print-to-pdf={p}", h.as_uri()], check=True, capture_output=True)
+        one = M.open("pdf", p.read_bytes()); assert len(one) == 1
+    # head and foot come from the contents page, so they match the rest of the book
+    src = M.open("pdf", doc.tobytes())
+    one[0].show_pdf_page(M.Rect(0, 0, 420, 36), src, 1, clip=M.Rect(0, 0, 420, 36)); one[0].show_pdf_page(M.Rect(0, 558, 420, 595.9), src, 1, clip=M.Rect(0, 558, 420, 595.9))
+    over = Overlay(); over.put(0, (250, 13, 389, 30), "نظرة سريعة", 8.8, 0x2e2e2e, 700, "right", CREAM); over.put(0, (165, 567, 262, 581), f"الصفحة ٢ من {num_ar(len(doc) + 1)}", 7.6, 0x595959, 400, "center", CREAM); over.render(one)
+    doc.insert_pdf(one, start_at=1)
 
 def norm(s): return re.sub(r"[^\u0621-\u064a]", "", s)
 _units = None
