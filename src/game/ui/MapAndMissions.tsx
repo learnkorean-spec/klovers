@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { INTERACTABLES } from "../config/interactions";
 import { MISSIONS, missionRooms, missionSteps, type Mission, type MissionId } from "../config/missions";
@@ -355,6 +356,7 @@ export function FullMap({ lang, pose, isOpen, onClose, missionRoom }: Omit<MapPr
   const c = copy.map;
   const rtl = lang === "ar";
   const here = pose()?.room ?? "courtyard";
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   const scroller = useRef<HTMLDivElement>(null);
   const hereRef = useRef<SVGGElement>(null);
   useEffect(() => {
@@ -383,7 +385,7 @@ export function FullMap({ lang, pose, isOpen, onClose, missionRoom }: Omit<MapPr
   const name = (st: Stop) => (st.id === "seoul" ? c.later : copy.rooms[st.id].name);
   return (
     <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center bg-charcoal/55 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
-      <div role="dialog" aria-modal="true" aria-label={c.title} className="flex max-h-full w-full max-w-md flex-col items-center gap-2 rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={c.title} className="flex max-h-full w-full max-w-md flex-col items-center gap-2 rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
         <p className="font-display text-lg font-bold">{c.road}</p>
         <div ref={scroller} className="w-full overflow-y-auto overscroll-contain rounded-2xl bg-[#EFE6D2]" style={{ maxHeight: "68vh" }}>
           <svg viewBox={`0 0 ${ROAD_W} ${ROAD_H}`} className="block w-full" style={{ direction: "ltr" }} role="img" aria-label={`${c.here}: ${copy.rooms[here].name}`}>
@@ -515,6 +517,7 @@ export function MissionsCard({
   onClose: () => void;
 }) {
   const copy = WORLD_COPY[lang];
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   const u = copy.missionUi;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -566,7 +569,7 @@ export function MissionsCard({
   return (
     <div className="pointer-events-auto absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-charcoal/55 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
       {/* my-auto: centred when it fits, and scrollable from its very top when it is longer than the screen. */}
-      <div role="dialog" aria-modal="true" aria-labelledby="world-missions-title" className="my-auto flex w-full max-w-lg flex-col gap-3 rounded-3xl bg-ivory p-5 text-charcoal shadow-2xl">
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="world-missions-title" className="my-auto flex w-full max-w-lg flex-col gap-3 rounded-3xl bg-ivory p-5 text-charcoal shadow-2xl">
         <div className="flex items-center justify-between gap-3">
           <h2 id="world-missions-title" className="font-display text-xl font-bold">
             {s.title}

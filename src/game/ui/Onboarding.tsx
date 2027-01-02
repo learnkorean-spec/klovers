@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import type { ObjectiveId } from "../config/objectives";
 import type { DiscoveryKey } from "../config/discoveries";
@@ -38,6 +39,7 @@ export function WelcomeCard({
 }) {
   const copy = WORLD_COPY[lang];
   const c = copy.onboarding;
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   const btnRef = useRef<HTMLButtonElement>(null);
   useEffect(() => btnRef.current?.focus(), []);
   const choice = (on: boolean) =>
@@ -52,6 +54,8 @@ export function WelcomeCard({
       className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-charcoal/45 p-4 pb-[calc(1rem+var(--bottom-slot-h,0px))]"
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="world-welcome-title"

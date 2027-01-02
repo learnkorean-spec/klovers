@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { useSpeech } from "@/hooks/useSpeech";
 import { GATHER_UI, gatherTurns, type GatherTurn } from "../config/gathering";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
@@ -84,11 +85,14 @@ export default function GatheringCard({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   useEffect(() => main.current?.focus(), [at, right]);
 
   const ended = at >= turns.length;
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-labelledby="gathering-title"
       dir={lang === "ar" ? "rtl" : "ltr"}

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RoomId } from "../config/rooms";
 import { Soundscape } from "./soundscape";
+import { SOUND_KEY, stopVoice } from "./voice";
 
-const KEY = "klovers-world-sound";
+const KEY = SOUND_KEY;
 /** Metres between two footsteps. */
 const STRIDE = 0.72;
 
@@ -75,6 +76,14 @@ export function useSoundscape(room: RoomId, pose: () => { x: number; z: number }
       /* private mode: this visit only */
     }
     if (next) start();
+    else {
+      stopVoice(); // a line already being said stops at once
+      try {
+        window.speechSynthesis?.cancel();
+      } catch {
+        /* no browser voice here */
+      }
+    }
     sound.current?.setMuted(!next);
   }, [start]);
 

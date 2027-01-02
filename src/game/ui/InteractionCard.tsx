@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { SHOP_ITEMS, SHOP_PRICES, wonInKorean, type QuizId, type ShopId } from "../config/interactions";
 import { playClip, playClips, shopClip, stopVoice } from "../systems/voice";
@@ -227,6 +228,7 @@ export default function InteractionCard({
   const [saying, setSaying] = useState(false);
   const [said, setSaid] = useState<SayResult | null>(null);
   const listener = useRef<{ stop: () => void } | null>(null);
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   useEffect(() => () => listener.current?.stop(), []);
   const sayReply = (ko: string) => {
     listener.current?.stop();
@@ -893,6 +895,8 @@ export default function InteractionCard({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         className={`flex max-h-[calc(100dvh-2rem-var(--bottom-slot-h,0px))] w-full max-w-sm flex-col items-center gap-3 overflow-y-auto rounded-3xl bg-ivory p-6 text-center text-charcoal shadow-2xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 ${kind === "chat" ? "[@media(max-height:500px)]:max-w-2xl [@media(max-height:500px)]:p-4" : ""}`}

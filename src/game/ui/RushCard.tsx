@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { useSpeech } from "@/hooks/useSpeech";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
 import { missed, nextOrder, points, RUSH_BY_EAR, RUSH_ITEMS, RUSH_SECONDS, RUSH_UI, same, type Order, type RushQueue } from "../config/rush";
@@ -102,6 +103,7 @@ export default function RushCard({ lang, best, onScore, onRight, onClose }: { la
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   useEffect(() => main.current?.focus(), [phase, verdict]);
 
   // Same bottom-pinned-overlay risk as the other full-screen cards (see
@@ -122,6 +124,8 @@ export default function RushCard({ lang, best, onScore, onRight, onClose }: { la
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="rush-title"

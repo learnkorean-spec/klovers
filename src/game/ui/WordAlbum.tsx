@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { useSpeech } from "@/hooks/useSpeech";
 import { albumCount, albumWords, ALBUM_UI, listenRound, LISTEN_MIN } from "../config/album";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
@@ -17,6 +18,7 @@ export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { l
   const [round, setRound] = useState<ReturnType<typeof listenRound>>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   const close = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export default function WordAlbum({ lang, met, misheard, onHeard, onClose }: { l
 
   return (
     <div className="absolute inset-0 z-40 flex items-center justify-center bg-charcoal/60 p-3 pb-[calc(0.75rem+var(--bottom-slot-h,0px))]" onPointerDown={(e) => e.stopPropagation()}>
-      <div role="dialog" aria-modal="true" aria-label={u.title} dir={lang === "ar" ? "rtl" : "ltr"} className="flex max-h-full w-full max-w-2xl flex-col gap-3 overflow-hidden rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={u.title} dir={lang === "ar" ? "rtl" : "ltr"} className="flex max-h-full w-full max-w-2xl flex-col gap-3 overflow-hidden rounded-3xl bg-ivory p-4 text-charcoal shadow-2xl">
         <header className="flex items-center gap-3">
           <h2 className="flex-1 font-display text-lg font-bold">{u.title}</h2>
           <span className="rounded-full bg-charcoal px-3 py-1 text-xs font-bold text-ivory" dir="ltr">

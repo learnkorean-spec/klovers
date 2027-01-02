@@ -53,6 +53,18 @@ function unlock(): void {
   }
 }
 
+/** The world's own sound button (useSoundscape.ts keeps the choice under this key). */
+export const SOUND_KEY = "klovers-world-sound";
+
+/** "Turn sound off" means the people too, not only the music and footsteps. */
+function soundOff(): boolean {
+  try {
+    return localStorage.getItem(SOUND_KEY) === "off";
+  } catch {
+    return false;
+  }
+}
+
 export function stopVoice(): void {
   current?.pause();
   current = null;
@@ -61,6 +73,7 @@ export function stopVoice(): void {
 /** Play a recorded file (path under /assets/world/voice/). Call from the tap itself. */
 export function playClip(path: string, fallback: () => void, onLength?: (seconds: number) => void): void {
   stopVoice();
+  if (soundOff()) return;
   unlock();
   if (typeof Audio === "undefined" || unavailable.has(path)) return fallback();
   const a = new Audio(BASE + path);
@@ -109,6 +122,7 @@ export const shopClip = {
  * the element that started in the tap carry on). Missing ones are skipped.
  */
 export function playClips(paths: string[], fallback: () => void): void {
+  if (soundOff()) return;
   const list = paths.filter((p) => p && !unavailable.has(p));
   if (!list.length) return fallback();
   stopVoice();

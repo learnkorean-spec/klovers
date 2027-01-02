@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useDialogFocus } from "../systems/useDialogFocus";
 import { VocabularyReview } from "@/components/VocabularyReview";
 import { useSRS } from "@/hooks/useSRS";
 import { WORLD_COPY, type WorldLang } from "../config/copy";
@@ -12,6 +13,7 @@ import { WORLD_COPY, type WorldLang } from "../config/copy";
  */
 export default function GardenReview({ lang, onClose }: { lang: WorldLang; onClose: () => void }) {
   const { dueCards, loading, recordReview } = useSRS();
+  const dialogRef = useDialogFocus<HTMLDivElement>();
   const t = WORLD_COPY[lang].garden;
   // Same bottom-pinned-overlay risk as InteractionCard.tsx: this card is
   // centred the same way and ends in its own Close button, which a cookie
@@ -30,6 +32,8 @@ export default function GardenReview({ lang, onClose }: { lang: WorldLang; onClo
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={t.title}
